@@ -218,7 +218,7 @@
    "Do not claim the `message` is announced on first mount, because the page marks live region behaviour for a Text mounted with it as UNVERIFIED."
   ]
  },
- "forge/inputs/PrecisionScrubber": {
+ "shell/PrecisionScrubber": {
   "do": [
    "Set `min`, `max` and `step` with `max` above `min` and `step` above 0, since all three are required for the range.",
    "Return a promise from `onCommit` for async saves, because the control is disabled while it is pending and a rejection shows its message.",
@@ -228,30 +228,6 @@
    "Do not pass a blank `label`, a bad `scope` or a bad `revision`, because the identity check throws `RangeError('Invalid scrubber identity')`.",
    "Do not set `targetSize` below 44 or non-finite, because it throws a RangeError.",
    "Do not rely on the default `bg-border` rail at 1.58:1 as accessible, because the review is UNVERIFIED on rail and tick contrast (F15)."
-  ]
- },
- "forge/inputs/PropertyInspector": {
-  "do": [
-   "Give every entry in `fields` a unique `id`, since duplicate ids throw and the maximum is 128 fields.",
-   "Set `disabledReason` to explain why editing is locked, because it disables every field and shows the text as an error.",
-   "Set `min`, `max` and `step` on number fields with `min` below `max`, since `validateInspectorFields` rejects anything else."
-  ],
-  "dont": [
-   "Do not rely on the root `accessibilityLabel` as the group name, because the root has no role and the review is FAIL (F03).",
-   "Do not pass a number `value` outside `min` and `max`, or a non-integer when `integer` is set, because validation throws a RangeError.",
-   "Do not claim `Button` `accessibilityState` announces as a toggle for boolean fields, because the page marks it UNVERIFIED."
-  ]
- },
- "forge/office/office-controls": {
-  "do": [
-   "Set `checked` to `\"mixed\"` for partial selections, since it sets `accessibilityState.checked` and uses the `togglebutton` role.",
-   "Set `iconOnly` with a clear `label`, because the label stays as the accessible name while the text is hidden.",
-   "Use `OFFICE_TOUCH_TARGET` (44) when you size neighbouring controls, so hit areas match `ToolButton`."
-  ],
-  "dont": [
-   "Do not leave `checked` undefined on a toggle, because `undefined` makes a plain `button` with no pressed state.",
-   "Do not claim how screen readers announce `togglebutton` states, because the page marks it UNVERIFIED.",
-   "Do not assume `PlayGlyph` draws identically on every host, because the `transformOrigin` clipping is UNVERIFIED."
   ]
  },
  "gestures/PanResponderDrag": {

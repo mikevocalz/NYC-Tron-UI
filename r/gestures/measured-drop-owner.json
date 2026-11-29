@@ -1,0 +1,30 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "gestures/measured-drop-owner",
+  "title": "measured drop owner",
+  "description": "measured drop owner, a gesture helper module. Exports createMeasuredDropOwner.",
+  "files": [
+    {
+      "path": "packages/ui/src/components/gestures/measured-drop-owner.ts",
+      "content": "/** Imperative gesture/measurement ownership, never serialized product state. */\nexport type DropToken=object;\nexport function createMeasuredDropOwner<T>(){\n let active:{token:DropToken;boundary:string;phase:'drag'|'drop';geometry?:T}|undefined;\n const current=(token:DropToken,boundary:string,phase?:'drag'|'drop')=>!!active&&active.token===token&&active.boundary===boundary&&(phase===undefined||active.phase===phase);\n return{\n  begin(boundary:string){const token={};active={token,boundary,phase:'drag'};return token;},current,\n  cancel(token?:DropToken){if(token!==undefined&&active?.token!==token)return false;active=undefined;return true;},\n  record(token:DropToken,boundary:string,geometry:T){if(!current(token,boundary,'drag'))return false;active!.geometry=geometry;return true;},\n  release(token:DropToken,boundary:string){if(!current(token,boundary,'drag'))return undefined;const geometry=active!.geometry;if(geometry===undefined){active=undefined;return undefined;}active!.phase='drop';return geometry;},\n  finish(token:DropToken,boundary:string){if(!current(token,boundary))return false;active=undefined;return true;},\n };\n}\n",
+      "type": "registry:lib",
+      "target": "@components/nyc-tron/ui/components/gestures/measured-drop-owner.ts"
+    }
+  ],
+  "meta": {
+    "tier": 2,
+    "docs": "generated",
+    "platforms": [],
+    "a11yStatus": "unverified",
+    "package": "@nyc-tron/ui",
+    "subpath": "@nyc-tron/ui/components/gestures/measured-drop-owner",
+    "exports": [
+      "DropToken",
+      "createMeasuredDropOwner"
+    ]
+  },
+  "categories": [
+    "primitive"
+  ],
+  "type": "registry:lib"
+}

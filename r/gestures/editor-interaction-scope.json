@@ -1,0 +1,33 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "gestures/editor-interaction-scope",
+  "title": "Editor Interaction Scope",
+  "description": "Editor Interaction Scope, a gesture component.",
+  "files": [
+    {
+      "path": "packages/ui/src/components/gestures/editor-interaction-scope.ts",
+      "content": "import {createContext,useRef} from 'react';\n/** Invalidate ephemeral gestures without remounting focused controls or product state. */\nexport const EditorInteractionScope=createContext<string|null>(null);\nlet nextInstance=0;\n/** Compare cached document signatures by identity without reserializing a whole\n * timeline on every playback tick or nesting its data in child scope strings. */\nexport function useEditorBoundary(parts:readonly unknown[]):string{\n const ref=useRef<{id:number;version:number;parts:readonly unknown[]}|null>(null);\n ref.current??={id:++nextInstance,version:0,parts:[]};\n const current=ref.current;\n if(parts.length!==current.parts.length||parts.some((part,index)=>!Object.is(part,current.parts[index]))){current.parts=[...parts];current.version++;}\n return current.id+':'+current.version;\n}\n",
+      "type": "registry:lib",
+      "target": "@components/nyc-tron/ui/components/gestures/editor-interaction-scope.ts"
+    }
+  ],
+  "meta": {
+    "tier": 2,
+    "docs": "generated",
+    "platforms": [],
+    "a11yStatus": "unverified",
+    "package": "@nyc-tron/ui",
+    "subpath": "@nyc-tron/ui/components/gestures/editor-interaction-scope",
+    "exports": [
+      "EditorInteractionScope",
+      "useEditorBoundary"
+    ],
+    "peers": {
+      "react": ">=19.0.0"
+    }
+  },
+  "categories": [
+    "primitive"
+  ],
+  "type": "registry:lib"
+}

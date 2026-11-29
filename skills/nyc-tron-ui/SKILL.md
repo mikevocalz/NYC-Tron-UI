@@ -11,7 +11,7 @@ Read this file first. Read one component page second, never the whole corpus.
 
 ## 1. Find an item
 
-568 documentation pages exist: 64 hand-reviewed (tier 1) and 504 generated from type declarations (tier 2). Each page has the same eight sections: Purpose, Install, Props, Variants, States, A11y, Example, Do/Don't.
+147 documentation pages exist: 61 hand-reviewed (tier 1) and 86 generated from type declarations (tier 2). Each page has the same eight sections: Purpose, Install, Props, Variants, States, A11y, Example, Do/Don't.
 
 | Goal | Command or file |
 |---|---|
@@ -21,7 +21,7 @@ Read this file first. Read one component page second, never the whole corpus.
 | Index of everything (small) | `llms.txt` at the repo root |
 | Everything in one file (about 500k tokens, do not read it whole) | `llms-full.txt` |
 
-`<id>` is the path under `components/`, slashes kept: `Button`, `shell/UnitInput`, `forge/audio/LevelMeter`. The same string is the registry item name. The root barrel is `root`. Four support modules from `@nyc-tron/core` are `core/folds`, `core/overlays`, `core/window-chrome`, `core/window-lifecycle`.
+`<id>` is the path under `components/`, slashes kept: `Button`, `shell/UnitInput`, `shell/PrecisionScrubber`. The same string is the registry item name. The root barrel is `root`. Six support modules from `@nyc-tron/core` are `core/folds`, `core/overlays`, `core/presets/tron`, `core/theme`, `core/window-chrome` and `core/window-lifecycle`.
 
 Read the page front matter before the body:
 
@@ -61,6 +61,8 @@ The import path depends on how the item was installed. Import with the subpath, 
 ```tsx
 import { Button } from "@/components/nyc-tron/ui/components/Button"; // registry install
 import { Button } from "@nyc-tron/ui/components/Button"; // tarball install
+import { TextField } from "@nyc-tron/ui/components/TextField"; // tarball install
+import { Dialog } from "@nyc-tron/ui/components/overlays/Dialog"; // tarball install
 ```
 
 Every page lists both under "Registry install" and "Tarball install", and every Example block uses the registry form. A registry install does not create the `@nyc-tron/ui` package, so an Example copied into a registry-installed app works as written. In a tarball-installed app, replace the prefix `@/components/nyc-tron/ui` with `@nyc-tron/ui` (and `@/lib/nyc-tron/core` with `@nyc-tron/core`).
@@ -74,7 +76,7 @@ Every page lists both under "Registry install" and "Tarball install", and every 
 |---|---|
 | `--color-primary`, `--color-on-primary`, `--color-surface-raised`, `--color-surface-sunken`, `--color-border`, `--color-text`, `--color-text-muted`, `--color-focus` | `--color-danger`, `--color-on-danger`, `--color-accent`, `--color-info`, `--color-success` |
 
-Plus `--radius-control` and `--radius-card`. That is 13 colours and 2 radii. Define the optional five for any screen that shows errors, banners or Forge controls.
+Plus `--radius-control` and `--radius-card`. That is 13 colours and 2 radii. Define the optional five for any screen that shows errors or banners.
 
 No component throws for a missing provider. `theme/NightScope` scopes a named scheme to a subtree. `shell/FocusAndA11yLayer` supplies reduce-motion, screen-reader and high-contrast state to the shell items that read it.
 
@@ -110,7 +112,7 @@ Each item page lists its real states in the `States` section. Use those names, n
 ## 7. Accessibility facts to carry into your code
 
 - Statuses are source reads. Nothing was rendered and no screen reader was run. Do not tell a user a component is accessible because its page says `reviewed-pass`.
-- 21 of 64 hand-reviewed items are `reviewed-fail`. The common ones: a field border at 1.42/1.75:1 on its surface (finding F03) and a selected tint at 1.15/1.2:1 (F04). Both are under the 3:1 that WCAG 1.4.11 asks for. Read the page `A11y` section before shipping an item with `reviewed-fail`.
+- 20 of 61 hand-reviewed items are `reviewed-fail`. The common ones: a field border at 1.42/1.75:1 on its surface (finding F03) and a selected tint at 1.15/1.2:1 (F04). Both are under the 3:1 that WCAG 1.4.11 asks for. Read the page `A11y` section before shipping an item with `reviewed-fail`.
 - Touch targets use 44 as the minimum. 44pt meets Apple. It is 4dp under Android's 48dp guideline (finding F08, 41 items). WCAG 2.1 AA has no target-size criterion, so this is a guideline finding.
 - Icons: 47 glyphs are drawn and 42 of 1,463 catalog ids resolve to one. An unresolved icon name renders nothing. Check the glyph exists before using a name.
 

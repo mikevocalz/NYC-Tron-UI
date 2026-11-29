@@ -1,0 +1,34 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "gestures/local-pointer",
+  "title": "local pointer",
+  "description": "local pointer, a gesture helper module. Exports localPointerConfig.",
+  "files": [
+    {
+      "path": "packages/ui/src/components/gestures/local-pointer.ts",
+      "content": "import type {GestureResponderEvent,PanResponderCallbacks} from \"react-native\";\n\n/** A point in the responder view's own coordinates (0,0 is its top-left corner). */\nexport interface LocalPoint {\n  readonly x:number;\n  readonly y:number;\n  /**\n   * Touch or stylus force 0..1 when the platform reports one (iOS touches and\n   * Apple Pencil, Android styluses). Absent for mice and for touch screens\n   * that report no force.\n   */\n  readonly pressure?:number;\n}\n/**\n * Callbacks for {@linkcode localPointerConfig}. Unlike `DragTransport`, which reports\n * page coordinates, these report points inside the view, for controls that map a\n * position to a value (a color disc, a seek bar, a clip edge).\n */\nexport interface LocalPointerHandlers {\n  readonly disabled?:boolean;\n  onBegin(point:LocalPoint):void;\n  onMove(point:LocalPoint):void;\n  onRelease(point:LocalPoint):void;\n  /** OS termination, or a second pointer when {@linkcode LocalPointerHandlers.onPinch} is absent. */\n  onCancel():void;\n  /**\n   * Two-pointer pinch. `scale` is the current pointer distance over the distance when\n   * the second pointer landed; `center` is their midpoint. Once a pinch starts, the\n   * gesture ends with {@linkcode LocalPointerHandlers.onPinchEnd} instead of a release.\n   */\n  onPinch?(scale:number,center:LocalPoint):void;\n  onPinchEnd?():void;\n}\n\ntype Latest={readonly current:LocalPointerHandlers};\n\nconst withForce=(point:{x:number;y:number},force:number|undefined):LocalPoint=>\n  typeof force===\"number\"&&Number.isFinite(force)&&force>0?{...point,pressure:Math.min(1,force)}:point;\ntype Touch={readonly pageX:number;readonly pageY:number};\n\n/**\n * PanResponder callbacks that report view-local points. The grant point is\n * `locationX/Y`, which is relative to the touched view, so every child of the\n * responder view must set `pointerEvents=\"none\"`. Later points add the page-space\n * travel to the grant point; `locationX` on a move would be measured from whatever\n * view the pointer is over.\n */\nexport function localPointerConfig(latest:Latest):PanResponderCallbacks{\n  let origin={x:0,y:0,pageX:0,pageY:0};\n  let pinch:{distance:number}|undefined;\n  let live=false;\n  const local=(pageX:number,pageY:number,force?:number):LocalPoint=>withForce({x:origin.x+pageX-origin.pageX,y:origin.y+pageY-origin.pageY},force);\n  const touchesOf=(event:GestureResponderEvent):readonly Touch[]=>event.nativeEvent.touches??[];\n  const end=()=>{live=false;pinch=undefined;};\n  return {\n    onStartShouldSetPanResponder:()=>!latest.current.disabled,\n    onMoveShouldSetPanResponder:()=>!latest.current.disabled,\n    onPanResponderGrant:event=>{\n      const n=event.nativeEvent;\n      origin={x:n.locationX,y:n.locationY,pageX:n.pageX,pageY:n.pageY};\n      pinch=undefined;\n      live=true;\n      latest.current.onBegin(withForce({x:n.locationX,y:n.locationY},n.force));\n    },\n    onPanResponderMove:event=>{\n      if(!live)return;\n      const touches=touchesOf(event);\n      if(touches.length>=2){\n        const handlers=latest.current;\n        if(!handlers.onPinch){end();handlers.onCancel();return;}\n        const [a,b]=touches as [Touch,Touch];\n        const distance=Math.hypot(b.pageX-a.pageX,b.pageY-a.pageY);\n        if(!pinch){\n          // The one-pointer gesture that started this is abandoned, not committed.\n          handlers.onCancel();\n          pinch={distance:Math.max(distance,1)};\n        }\n        handlers.onPinch(distance/pinch.distance,local((a.pageX+b.pageX)/2,(a.pageY+b.pageY)/2));\n        return;\n      }\n      if(pinch)return;\n      latest.current.onMove(local(event.nativeEvent.pageX,event.nativeEvent.pageY,event.nativeEvent.force));\n    },\n    onPanResponderRelease:event=>{\n      if(!live)return;\n      const pinched=pinch!==undefined;\n      end();\n      if(pinched)latest.current.onPinchEnd?.();\n      else latest.current.onRelease(local(event.nativeEvent.pageX,event.nativeEvent.pageY));\n    },\n    // A parent ScrollView must not take a granted drag; the OS still can.\n    onPanResponderTerminationRequest:()=>false,\n    onPanResponderTerminate:()=>{\n      if(!live)return;\n      const pinched=pinch!==undefined;\n      end();\n      if(pinched)latest.current.onPinchEnd?.();\n      else latest.current.onCancel();\n    },\n    onShouldBlockNativeResponder:()=>true,\n  };\n}\n",
+      "type": "registry:lib",
+      "target": "@components/nyc-tron/ui/components/gestures/local-pointer.ts"
+    }
+  ],
+  "meta": {
+    "tier": 2,
+    "docs": "generated",
+    "platforms": [],
+    "a11yStatus": "unverified",
+    "package": "@nyc-tron/ui",
+    "subpath": "@nyc-tron/ui/components/gestures/local-pointer",
+    "exports": [
+      "LocalPoint",
+      "LocalPointerHandlers",
+      "localPointerConfig"
+    ],
+    "peers": {
+      "react-native": ">=0.88.0"
+    }
+  },
+  "categories": [
+    "primitive"
+  ],
+  "type": "registry:lib"
+}

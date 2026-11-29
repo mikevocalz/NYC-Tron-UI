@@ -1,0 +1,34 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "forms/toggle-a11y",
+  "title": "toggle a 11y",
+  "description": "toggle a 11y, a form helper module. Exports webToggleProps.",
+  "files": [
+    {
+      "path": "packages/ui/src/components/forms/toggle-a11y.ts",
+      "content": "import { Platform } from \"react-native\";\n\n/**\n * Web semantics for a toggle button. React Native's `togglebutton` role is\n * right on iOS and Android, but React Native Web passes it through as an\n * unknown ARIA role, so browsers and screen readers see no button. On web\n * this returns `role=\"button\"` plus `aria-pressed`, which React Native Web\n * reads ahead of `accessibilityRole`. Native gets nothing, because `role`\n * would override `togglebutton` there too.\n */\nexport function webToggleProps(pressed: boolean): Record<string, unknown> {\n  return Platform.OS === \"web\" ? { role: \"button\", \"aria-pressed\": pressed } : {};\n}\n",
+      "type": "registry:lib",
+      "target": "@components/nyc-tron/ui/components/forms/toggle-a11y.ts"
+    }
+  ],
+  "meta": {
+    "tier": 2,
+    "docs": "generated",
+    "platforms": [
+      "web"
+    ],
+    "a11yStatus": "unverified",
+    "package": "@nyc-tron/ui",
+    "subpath": "@nyc-tron/ui/components/forms/toggle-a11y",
+    "exports": [
+      "webToggleProps"
+    ],
+    "peers": {
+      "react-native": ">=0.88.0"
+    }
+  },
+  "categories": [
+    "primitive"
+  ],
+  "type": "registry:lib"
+}

@@ -39,6 +39,10 @@ const barrelSources = new Set([...barrel.matchAll(/from\s+"\.\/components\/([^"]
 const sig = JSON.parse(fs.readFileSync("docs/api-signatures.json", "utf8"));
 const ui = sig.packages["@nyc-tron/ui"];
 const items = [];
+// A rule match becomes tier 1 only once it has a hand review: a copy.json entry, written with its
+// handoff and accessibility review. A match without one stays tier 2 and is listed in pendingReview.
+const reviewed = new Set(JSON.parse(fs.readFileSync("docs/agent-native/copy.json", "utf8")).items.map((i) => i.id));
+const pendingReview = [];
 let candidates = 0;
 for (const sp of Object.keys(ui)) {
   if (!sp.startsWith("./components/")) continue;
@@ -57,6 +61,7 @@ for (const sp of Object.keys(ui)) {
   if (dir === "shell") why.push("R3 shell core");
   if (c.all >= R4_MIN) why.push(`R4 imported by ${c.all} files`);
   if (!why.length) continue;
+  if (!reviewed.has(rel)) { pendingReview.push({subpath: sp, why}); continue; }
   const symbols = Object.keys(ui[sp][0].symbols);
   items.push({
     name: rel.split("/").pop(),
@@ -77,7 +82,7 @@ const out = {
   schema: 1,
   scope: "@nyc-tron/ui subpaths (decision 11). Other packages are not tiered here.",
   rule: {
-    summary: "Tier 1 = R1 root barrel OR R2 core families OR R3 shell core OR R4 imported by >= 10 distinct files. Item = a ui subpath whose source exports a PascalCase function or const. Everything else is tier 2.",
+    summary: "Tier 1 = R1 root barrel OR R2 core families OR R3 shell core OR R4 imported by >= 10 distinct files. Item = a ui subpath whose source exports a PascalCase function or const. Everything else is tier 2. A match with no hand review yet (no copy.json entry) stays tier 2 and is listed in pendingReview.",
     R1: "exported from packages/ui/src/index.ts",
     R2: "source directly in components/ or in content, data, feedback, layout, navigation, overlays, theme, window",
     R3: "source in components/shell",
@@ -86,7 +91,8 @@ const out = {
     command: "node docs/agent-native/tier1.mjs",
     layoutPrimitivesNote: "Stack, Row, Spacer, Divider and Text (02-design-system section 5) have source under components/layout/, an R2 directory, so the same rule makes them tier 1. No hand-added entries exist; this script regenerates the whole list.",
   },
-  counts: {uiSubpaths, componentSubpaths: candidates, tier1: items.length, tier2: uiSubpaths - items.length},
+  counts: {uiSubpaths, componentSubpaths: candidates, tier1: items.length, tier2: uiSubpaths - items.length, pendingReview: pendingReview.length},
+  pendingReview: pendingReview.sort((a, b) => a.subpath.localeCompare(b.subpath)),
   items,
 };
 fs.writeFileSync("docs/agent-native/tier1.json", JSON.stringify(out, null, 1) + "\n");

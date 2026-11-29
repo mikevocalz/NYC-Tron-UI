@@ -4,7 +4,7 @@ namespace: "@nyc-tron"
 subpath: "@nyc-tron/ui/components/TextField"
 tier: 1
 docs: "handwritten"
-platforms: []
+platforms: ["web"]
 category: "input"
 tokens: ["color.border", "color.danger", "color.surfaceSunken", "color.text", "color.textMuted", "radius.control"]
 registryDependencies: []

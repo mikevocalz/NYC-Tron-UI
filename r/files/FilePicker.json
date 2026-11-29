@@ -6,6 +6,9 @@
   "dependencies": [
     "zustand@^5.0.0"
   ],
+  "registryDependencies": [
+    "@nyc-tron/styles"
+  ],
   "files": [
     {
       "path": "packages/ui/src/components/files/FilePicker.native.tsx",
@@ -24,12 +27,6 @@
       "content": "import { Pressable, Text } from \"react-native\";\nimport { joinClasses } from \"@/components/nyc-tron/ui/components/styles\";\nimport { filePickerRecipe, type FilePickerProps } from \"@/components/nyc-tron/ui/components/files/FilePicker.types\";\n\nexport type { FilePickerProps } from \"@/components/nyc-tron/ui/components/files/FilePicker.types\";\n\n/**\n * Opens the browser's file chooser from a real button. The `<input type=file>`\n * is created on press and never rendered, so the control is the kit's\n * Pressable (keyboard, focus ring, 44pt target) rather than raw HTML UI.\n */\nexport function FilePicker({\n  label,accept,multiple=false,disabled=false,onFiles,accessibilityHint,testID,\n  className,labelClassName,unstyled=false,\n}:FilePickerProps) {\n  const open=()=>{\n    if(disabled||typeof document===\"undefined\")return;\n    const input=document.createElement(\"input\");\n    input.type=\"file\";\n    if(accept)input.accept=accept;\n    input.multiple=multiple;\n    // Attached while open: Safari ignores click() on a detached file input.\n    input.style.display=\"none\";\n    // Safari before 16.4 fires no `cancel`, so the window regaining focus\n    // after the chooser closes also removes the input. `change` can land\n    // just after that focus, hence the delay.\n    const done=()=>{input.remove();window.removeEventListener(\"focus\",onFocus);};\n    const onFocus=()=>setTimeout(()=>{if(!input.files?.length)done();},1000);\n    input.addEventListener(\"change\",()=>{\n      const files=Array.from(input.files??[]);\n      done();\n      if(files.length)onFiles?.(files);\n    },{once:true});\n    input.addEventListener(\"cancel\",done,{once:true});\n    window.addEventListener(\"focus\",onFocus,{once:true});\n    document.body.appendChild(input);\n    input.click();\n  };\n  // No receiver for the files: no button, rather than one that picks into nothing.\n  if(!onFiles)return null;\n  const styled=!unstyled;\n  return (\n    <Pressable onPress={open} disabled={disabled} testID={testID}\n      accessibilityRole=\"button\" accessibilityLabel={label} accessibilityHint={accessibilityHint}\n      accessibilityState={{disabled}}\n      {...{className:joinClasses(styled&&filePickerRecipe.root,disabled&&\"opacity-50\",className)}}>\n      <Text {...{className:joinClasses(styled&&filePickerRecipe.label,labelClassName)}}>{label}</Text>\n    </Pressable>\n  );\n}\n",
       "type": "registry:ui",
       "target": "@components/nyc-tron/ui/components/files/FilePicker.web.tsx"
-    },
-    {
-      "path": "packages/ui/src/components/styles.ts",
-      "content": "/**\n * Tailwind classes are merged at the APP boundary. Joining without\n * tailwind-merge avoids deleting custom typography/color utilities that\n * depend on each consumer's own @theme configuration.\n */\nexport function joinClasses(...items: Array<string|false|null|undefined>):string {\n  return items.filter(Boolean).join(\" \");\n}\n",
-      "type": "registry:lib",
-      "target": "@components/nyc-tron/ui/components/styles.ts"
     }
   ],
   "meta": {

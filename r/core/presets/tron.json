@@ -1,0 +1,32 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "core/presets/tron",
+  "title": "Core presets/tron",
+  "description": "Pure TypeScript module from @nyc-tron/core, no React. Exports tronDarkTheme, tronLightTheme, tronThemeStylesheet.",
+  "registryDependencies": [
+    "@nyc-tron/core/theme"
+  ],
+  "files": [
+    {
+      "path": "packages/core/src/presets/tron.ts",
+      "content": "import { themeCssVariables, validateTheme, type TronTheme } from \"@/lib/nyc-tron/core/theme\";\n\n/**\n * NYC-Tron's optional default theme: neutral light and dark values that\n * define every required and optional color, for apps that want a working\n * palette before (or instead of) their own. Components never read these\n * values directly; they keep reading the semantic CSS variables, so an app\n * can override single tokens with `createTronTheme` or replace the theme.\n *\n * WCAG 2.1 AA, checked by packages/core/tests/tron-theme.test.mjs: text and\n * textMuted on both surfaces, onPrimary on primary and onDanger on danger\n * are at least 4.5:1; border and focus are at least 3:1 against both\n * surfaces. The colors are the reference values in docs/THEME_TOKENS.md\n * with a darker light border and a lighter dark border, so a bordered input\n * meets WCAG 1.4.11 on its own.\n */\nexport const tronLightTheme:TronTheme=validateTheme({\n  colors:{\n    primary:\"#1f5fd1\",onPrimary:\"#ffffff\",\n    surfaceRaised:\"#ffffff\",surfaceSunken:\"#f1f3f6\",\n    border:\"#7a8799\",text:\"#15181d\",textMuted:\"#5a626e\",\n    danger:\"#b42318\",onDanger:\"#ffffff\",accent:\"#1f7a6d\",\n    info:\"#1d5fa8\",success:\"#1e7a3c\",focus:\"#1f5fd1\",\n  },\n  shape:{controlRadius:8,cardRadius:12,borderWidth:1},\n  density:\"comfortable\",motion:{fastMs:120,standardMs:240},\n});\n\n/** Dark counterpart of {@linkcode tronLightTheme}; same shape, density and motion. */\nexport const tronDarkTheme:TronTheme=validateTheme({\n  colors:{\n    primary:\"#7aa7ff\",onPrimary:\"#0b1730\",\n    surfaceRaised:\"#1b1f26\",surfaceSunken:\"#12151a\",\n    border:\"#6b7584\",text:\"#e8ebf0\",textMuted:\"#a3abb7\",\n    danger:\"#ff8a80\",onDanger:\"#2b0703\",accent:\"#5fd0bf\",\n    info:\"#8ab8ff\",success:\"#6fd08c\",focus:\"#7aa7ff\",\n  },\n  shape:{controlRadius:8,cardRadius:12,borderWidth:1},\n  density:\"comfortable\",motion:{fastMs:120,standardMs:240},\n});\n\nconst block=(indent:string,vars:Readonly<Record<string,string>>)=>\n  Object.entries(vars).map(([name,value])=>`${indent}${name}: ${value};`).join(\"\\n\");\n\n/**\n * The Uniwind stylesheet for a light and a dark theme: radius tokens in\n * `@theme` (from `light`), and every variable of each theme under Uniwind's\n * `light` and `dark` variants. With the defaults this is exactly the text of\n * `@nyc-tron/core/theme.css`. The `light` variant is registered by Uniwind,\n * so a plain Tailwind v4 app uses the CSS in docs/THEME_TOKENS.md instead.\n */\nexport function tronThemeStylesheet(light:TronTheme=tronLightTheme,dark:TronTheme=tronDarkTheme):string {\n  const lightVars=themeCssVariables(light);\n  const radius=Object.fromEntries(Object.entries(lightVars).filter(([name])=>name.startsWith(\"--radius-\")));\n  return [\n    \"/* NYC-Tron default theme (optional). Generated from tronLightTheme and\",\n    \"   tronDarkTheme in @nyc-tron/core/presets/tron; override tokens in your\",\n    \"   own stylesheet after this import, or replace the import entirely. */\",\n    \"@theme {\",\n    block(\"  \",radius),\n    \"}\",\n    \"@layer theme {\",\n    \"  :root {\",\n    \"    @variant light {\",\n    block(\"      \",lightVars),\n    \"    }\",\n    \"    @variant dark {\",\n    block(\"      \",themeCssVariables(dark)),\n    \"    }\",\n    \"  }\",\n    \"}\",\n    \"\",\n  ].join(\"\\n\");\n}\n",
+      "type": "registry:lib",
+      "target": "@lib/nyc-tron/core/presets/tron.ts"
+    }
+  ],
+  "meta": {
+    "support": true,
+    "platforms": [],
+    "package": "@nyc-tron/core",
+    "subpath": "@nyc-tron/core/presets/tron",
+    "exports": [
+      "tronDarkTheme",
+      "tronLightTheme",
+      "tronThemeStylesheet"
+    ]
+  },
+  "categories": [
+    "core"
+  ],
+  "type": "registry:lib"
+}

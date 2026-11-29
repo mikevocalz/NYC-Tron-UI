@@ -28,9 +28,7 @@ Binding decisions: 6, 10 and 13 (tokens keep current values), 11 (two tiers). Co
 | EmptyState | `@nyc-tron/ui/components/feedback/EmptyState` | R2 | 2 | feedback | 1 |
 | ErrorMessage | `@nyc-tron/ui/components/feedback/ErrorMessage` | R2, R4 | 211 | feedback | 1 |
 | FieldGroup | `@nyc-tron/ui/components/FieldGroup` | R2 | 0 | layout | 1 |
-| PrecisionScrubber | `@nyc-tron/ui/components/forge/inputs/PrecisionScrubber` | R4 | 32 | forge | 4 |
-| PropertyInspector | `@nyc-tron/ui/components/forge/inputs/PropertyInspector` | R4 | 48 | forge | 3 |
-| office-controls | `@nyc-tron/ui/components/forge/office/office-controls` | R4 | 12 | forge | 3 |
+| PrecisionScrubber | `@nyc-tron/ui/components/shell/PrecisionScrubber` | R3 | 1 | input | 4 |
 | PanResponderDrag | `@nyc-tron/ui/components/gestures/PanResponderDrag` | R4 | 13 | primitive | 2 |
 | IconButton | `@nyc-tron/ui/components/IconButton` | R2 | 1 | primitive | 1 |
 | AdaptiveColumns | `@nyc-tron/ui/components/layout/AdaptiveColumns` | R2 | 0 | layout | 1 |
@@ -1038,8 +1036,8 @@ UNVERIFIED count: 1
 
 ### PrecisionScrubber
 
-`import {PrecisionScrubber} from "@nyc-tron/ui/components/forge/inputs/PrecisionScrubber"`
-Source: `packages/ui/src/components/forge/inputs/PrecisionScrubber.tsx` (state in `forge/inputs/precision-scrubber-model.ts`, math in `forge/inputs/precision.ts`). Tier-1 reason: R4 imported by 32 files. Import count: 32.
+`import {PrecisionScrubber} from "@nyc-tron/ui/components/shell/PrecisionScrubber"`
+Source: `packages/ui/src/components/shell/PrecisionScrubber.tsx` (state in `shell/precision-scrubber-model.ts`, math in `shell/precision.ts`). Tier-1 reason: R4 imported by 32 files. Import count: 32.
 Exports: `PrecisionScrubber`, `PrecisionScrubberProps`.
 
 #### Props
@@ -1107,7 +1105,7 @@ none in source (no Animated or Reanimated; the drag recogniser is the `PanRespon
 
 #### Example
 ```tsx example=PrecisionScrubber
-import {PrecisionScrubber} from "@nyc-tron/ui/components/forge/inputs/PrecisionScrubber";
+import {PrecisionScrubber} from "@nyc-tron/ui/components/shell/PrecisionScrubber";
 export const Example = () => <PrecisionScrubber label="Opacity" value={50} min={0} max={100} step={1} detents={[0,50,100]} unit="%"
   scope="layer-1.opacity" onPreview={()=>{}} onCommit={async()=>{}}/>;
 ```
@@ -1119,167 +1117,6 @@ export const Example = () => <PrecisionScrubber label="Opacity" value={50} min={
 - UNVERIFIED: that `forcedColors` paints correctly in a Windows High Contrast browser.
 
 UNVERIFIED count: 4
-
-### PropertyInspector
-
-`import {PropertyInspector} from "@nyc-tron/ui/components/forge/inputs/PropertyInspector"`
-Source: `packages/ui/src/components/forge/inputs/PropertyInspector.tsx` (scope helpers in `forge/inputs/useScopedControl.ts`). Tier-1 reason: R4 imported by 48 files. Import count: 48.
-Exports: `PropertyInspector`, `PropertyInspectorProps`, `InspectorProperty`, `PropertyValue`, `validateInspectorFields`.
-
-#### Props
-`PropertyInspectorProps` extends `Omit<ViewProps,"children">` and `ScopedControlProps` (`scope?`, `revision?`, `disabledReason?`). `style` is appended after `{gap:10,minWidth:0}`; `accessibilityLabel` is set to `label` after the spread.
-
-| Name | Type | Default | Required | Notes |
-|---|---|---|---|---|
-| label | `string` | none | yes | Non-blank, at most 1024 characters. Header text and accessible name. |
-| fields | `readonly InspectorProperty[]` | none | yes | Up to 128, unique ids. |
-| onCommit | `(id:string,value:PropertyValue,signal?:AbortSignal)=>unknown` | none | yes | |
-| scope | `string` | `'property-inspector'` | no | Non-blank, at most 512. |
-| revision | `string \| number` | `0` | no | |
-| disabledReason | `string` | none | no | Disables every field and shows the text as an error. |
-| unstyled | `boolean` | `false` | no | |
-
-`PropertyValue`: `number | string | boolean`.
-`InspectorProperty` always has `id`, `label`, `disabledReason?`, plus one of:
-| kind | extra fields |
-|---|---|
-| `'number'` | `value`, `min`, `max`, `step` (required), `unit?`, `integer?` |
-| `'choice'` | `value:string`, `choices:readonly {id;label;disabled?}[]` |
-| `'boolean'` | `value:boolean` |
-| `'text'` | `value:string`, `maxLength:number`, `multiline?:boolean` |
-
-`validateInspectorFields(fields)` throws `RangeError` for more than 128 fields or duplicate ids; blank or over-long ids (256) or labels (1024); a number with non-finite value, min, max or step, `min>=max`, `step<=0`, a value outside the range, or a non-integer when `integer`; a text `maxLength` that is not an integer from 1 to 65536, or a value longer than it; a choice list over 512 entries, duplicate choice ids, or blank or over-long choice ids (512) or labels (1024). The component also rejects a commit value of the wrong type, out of range or not in the enabled choices with `RangeError('Property value is unavailable')`.
-
-#### Variants
-Field `kind` picks the control: `number` renders `UnitInput` (label gets ` (unit)` appended, `min`, `max`, `step` forwarded); `choice` renders `Select` (a missing current value is appended as a disabled "Unavailable: <value>" option); `boolean` renders a secondary `Button` titled "<label>: on|off" with `accessibilityState={{checked}}`; `text` renders a `TextInput` and an "Apply <label>" `Button`.
-
-#### States
-- disabled: a pending commit, `disabledReason`, or a field's own `disabledReason` disables that control. A field `disabledReason` also shows under the field in `text-text-muted`.
-- empty choice list: the `Select` is disabled.
-- text dirty: the Apply button is disabled until the draft differs from `field.value`.
-- error: `ErrorMessage` at the bottom shows the commit error or `disabledReason`.
-- pending: `guard.pending` disables all controls.
-- hover, focus, pressed: no code here (inherited from children).
-
-#### Tokens
-- Colour classes: `color.text` 3, `color.textMuted` 1, `color.border` 1. Radius class: `radius.control` 1.
-- Literals: `gap: 10` to `space.2.5` (1), `gap: 4` to `space.1` (1), `gap: 6` to `space.1.5` (1), `padding: 8` to `space.2` (1), `minHeight: 44` to `size.touch` (1).
-- no token: `minWidth: 0` (1).
-- Tailwind default classes (no token): `border` 3, `rounded-control` 1.
-
-#### Platform notes
-none in source. package.json export conditions: `types`, `react-native`, `default`. No `.native`/`.web` siblings.
-
-#### Motion
-none in source.
-
-#### Dependencies
-- `../../shell/UnitInput.tsx`, `../../Select.tsx`, `../../Button.tsx`, `../../feedback/ErrorMessage.tsx`, `../../gestures/editor-interaction-scope.ts`, `./useScopedControl.ts` (which uses `../../shell/useOwnedAction.ts`).
-- External: `react`, `react-native`, `zustand`, `zustand/vanilla` (optional peer).
-
-#### Example
-```tsx example=PropertyInspector
-import {PropertyInspector,type InspectorProperty} from "@nyc-tron/ui/components/forge/inputs/PropertyInspector";
-const fields:readonly InspectorProperty[]=[
-  {id:"w",label:"Width",kind:"number",value:100,min:0,max:1000,step:1,unit:"px"},
-  {id:"blend",label:"Blend",kind:"choice",value:"normal",choices:[{id:"normal",label:"Normal"},{id:"multiply",label:"Multiply"}]},
-  {id:"vis",label:"Visible",kind:"boolean",value:true},
-  {id:"name",label:"Name",kind:"text",value:"Layer 1",maxLength:64},
-];
-export const Example = () => <PropertyInspector label="Layer properties" scope="layer-1" fields={fields} onCommit={async(_id,_value,_signal)=>{}}/>;
-```
-
-#### UNVERIFIED
-- UNVERIFIED: how `Select` renders its options and disabled option; `Select.tsx` was not read.
-- UNVERIFIED: abort-signal and pending semantics of `useOwnedAction` and `useScopedControl` beyond what the call sites show.
-- UNVERIFIED: that `Button`'s `accessibilityState={{checked}}` is announced as a toggle.
-
-UNVERIFIED count: 3
-
-### office-controls
-
-`import {ToolButton} from "@nyc-tron/ui/components/forge/office/office-controls"`
-Source: `packages/ui/src/components/forge/office/office-controls.tsx`. Tier-1 reason: R4 imported by 12 files. Import count: 12.
-Exports (11): components `ToolButton`, `PlayGlyph`, `PauseGlyph`, `SkipGlyph`, `PlusGlyph`, `ChevronGlyph`, `CloseMark`; constant `OFFICE_TOUCH_TARGET` (44); function `officeKey`; types `ToolButtonProps`, `OfficeKeyEvent`. Each component is documented below.
-
-#### Props
-**ToolButton.** `ToolButtonProps` extends `Omit<PressableProps,"children"|"disabled">`. Rest spread goes to `Pressable`. `accessibilityLabel` reads `rest.accessibilityLabel ?? label`; `accessibilityState` merges `rest.accessibilityState` with `disabled` and, when toggling, `checked`; `style` is appended after the component's own style array.
-
-| Name | Type | Default | Required | Notes |
-|---|---|---|---|---|
-| label | `string` | none | yes | Spoken name; shown unless `children` is given. |
-| children | `ReactNode` | none | no | Visible face; replaces the label text. |
-| checked | `boolean \| "mixed"` | none | no | `undefined` is a plain button. |
-| disabled | `boolean` | `false` | no | |
-| iconOnly | `boolean` | `false` | no | Hides the label text; removes horizontal padding. |
-| quiet | `boolean` | `false` | no | No outline while off. |
-| styled | `boolean` | `true` | no | Class strings off when false. |
-| className | `string` | none | no | |
-
-**Glyphs.** All take `styled:boolean` (required) and an optional `size:number`; all render `pointerEvents="none"` views.
-
-| Component | Extra props | Size default | Notes |
-|---|---|---|---|
-| PlayGlyph | `flip?:boolean` (default `false`) | 14 | Right-pointing triangle; `flip` mirrors it. |
-| PauseGlyph | none | 14 | Two bars. |
-| SkipGlyph | `back?:boolean` (`false`), `double?:boolean` (`false`) | 12 | Bar plus one or two triangles. |
-| PlusGlyph | none | 14 | Two crossed bars. |
-| ChevronGlyph | `open?:boolean` (`false`) | 8 | Rotated 45 degrees when open, -45 otherwise. |
-| CloseMark | none | 14 | Two rotated bars. |
-
-`OFFICE_TOUCH_TARGET` is `44`. `officeKey(e:OfficeKeyEvent)` returns `{key,shift,mod,alt}`, reading `nativeEvent` first and the event itself second; `mod` is true for `metaKey` or `ctrlKey`. `OfficeKeyEvent` is the parameter type of `PressableProps["onKeyDown"]`.
-
-#### Variants
-- `ToolButton` `checked`: `true` gives `border-accent bg-accent/10`; `"mixed"` gives `border-accent` with no fill; with `quiet` and not checked, `border-transparent`; otherwise `border-border`.
-- `ToolButton` role: `accessibilityRole` is `"button"` when `checked` is undefined and `"togglebutton"` otherwise.
-- Glyph shape props listed above (`flip`, `back`, `double`, `open`).
-
-#### States
-- ToolButton on: `checked===true`; mixed: `checked==="mixed"`; both set `accessibilityState.checked`; web also sets `role="button"` and `aria-pressed`.
-- disabled: `disabled` prop sets `Pressable disabled`, `accessibilityState.disabled` and opacity 0.45.
-- focus: `focus-visible:ring-2 focus-visible:ring-focus` (when `styled`).
-- hover and pressed: no code.
-- Glyphs have no states.
-
-#### Tokens
-- Colour classes: `color.text` 5, `color.accent` 3, `color.textMuted` 2, `color.focus` 1, `color.border` 1. Radius class: `radius.control` 1.
-- Literals: `gap: 6` to `space.1.5` (1), `gap: 1` to `space.0.25` (1), `borderRadius: 1` to `radius.1` (7), `borderRightWidth: 1.5` and `borderBottomWidth: 1.5` to `border.1_5` (1 each), `opacity 0.45` to `opacity.0_45` (1).
-- no token: the `OFFICE_TOUCH_TARGET` 44 minimum width and height, `paddingHorizontal: 10`, glyph sizes and bar widths.
-- Tailwind default classes (no token): `rounded-control` 1, `border` 8, `text-sm` 1. The glyphs use `bg-text`, `bg-text-muted` and `border-text-muted` strings.
-
-#### Platform notes
-- `Platform.OS==="web"` with `checked` defined: `ToolButton` adds `role:"button"` and `aria-pressed` (comment: web has no togglebutton role). Native uses the `togglebutton` accessibility role.
-- `PlayGlyph` uses `transformOrigin:"left"` in a style object; support by host is not stated in the file.
-- package.json export conditions: `types`, `react-native`, `default`. No `.native`/`.web` siblings.
-
-#### Motion
-none in source.
-
-#### Dependencies
-- `../../styles.ts` (`joinClasses`). `SkipGlyph` uses `PlayGlyph` from the same file.
-- External: `react` (type `ReactNode`), `react-native` (`Platform`, `Pressable`, `Text`, `View`). No optional peer.
-
-#### Example
-```tsx example=office-controls
-import {View} from "react-native";
-import {ToolButton,PlayGlyph,PauseGlyph,SkipGlyph,PlusGlyph,ChevronGlyph,CloseMark} from "@nyc-tron/ui/components/forge/office/office-controls";
-export const Example = () => <View style={{flexDirection:"row"}}>
-  <ToolButton label="Play" iconOnly checked={false} onPress={()=>{}}><PlayGlyph styled/></ToolButton>
-  <ToolButton label="Pause" iconOnly><PauseGlyph styled/></ToolButton>
-  <ToolButton label="Next" iconOnly quiet><SkipGlyph styled double/></ToolButton>
-  <ToolButton label="Add slide" checked="mixed"><PlusGlyph styled/></ToolButton>
-  <ToolButton label="Expand" iconOnly><ChevronGlyph styled open/></ToolButton>
-  <ToolButton label="Close" iconOnly disabled><CloseMark styled/></ToolButton>
-  <ToolButton label="Notes"/>
-</View>;
-```
-
-#### UNVERIFIED
-- UNVERIFIED: how screen readers announce `togglebutton` with `checked` of true, false and `"mixed"` on each platform.
-- UNVERIFIED: that `transformOrigin` and the half-clipped triangle in `PlayGlyph` draw the same shape on every host.
-- UNVERIFIED: key values `officeKey` receives from native key events; only the two lookup paths are in source.
-
-UNVERIFIED count: 3
 
 ### PanResponderDrag
 `import { ... } from "@nyc-tron/ui/components/gestures/PanResponderDrag"`
@@ -2789,7 +2626,7 @@ none in source.
 
 #### Dependencies
 
-- `../Toolbar` (`Toolbar`, `density="compact"`), `./MenuButton` (`MenuButton`), `../forge/toggle-a11y` (`webToggleProps`), `../styles` (`joinClasses`), `./contextual-toolbar-model`.
+- `../Toolbar` (`Toolbar`, `density="compact"`), `./MenuButton` (`MenuButton`), `../forms/toggle-a11y` (`webToggleProps`), `../styles` (`joinClasses`), `./contextual-toolbar-model`.
 - External: `react`, `react-native`, `zustand` (optional peer).
 
 A hidden, zero-height, `opacity:0` copy of every applicable item is rendered to measure widths (`accessibilityElementsHidden`, `importantForAccessibility="no-hide-descendants"`, `aria-hidden`).
@@ -2815,7 +2652,7 @@ export function Example() {
 
 - UNVERIFIED: `Toolbar` layout and its own a11y role; only the props passed (`density`, `actionsLabel`, `actions`, `unstyled`) were read here.
 - UNVERIFIED: `MenuButton` open and focus-return behaviour for the "More" menu.
-- UNVERIFIED: `webToggleProps` output; the file `forge/toggle-a11y.ts` was not read.
+- UNVERIFIED: `webToggleProps` output; the file `forms/toggle-a11y.ts` was not read.
 - UNVERIFIED: first-render overflow result. Widths come from `onLayout` of the hidden measuring copies, so the first frame uses the 96 fallback width per item.
 
 UNVERIFIED count: 4
@@ -3007,7 +2844,7 @@ none in source.
 
 #### Dependencies
 
-- `../Button` (`Button`), `../feedback/ErrorMessage` (`ErrorMessage`), `../forge/canvas/SettingSwitch` (`SettingSwitch`), `./useOwnedAction`, `./find-replace-model`, `../styles` (`joinClasses`).
+- `../Button` (`Button`), `../feedback/ErrorMessage` (`ErrorMessage`), `../forms/SettingSwitch` (`SettingSwitch`), `./useOwnedAction`, `./find-replace-model`, `../styles` (`joinClasses`).
 - External: `react`, `react-native` (`ScrollView`, `Text`, `TextInput`, `View`), `zustand` (optional peer).
 
 #### Example
@@ -3993,7 +3830,7 @@ UNVERIFIED count: 2
 
 ### RangeSlider
 `import {RangeSlider} from "@nyc-tron/ui/components/shell/RangeSlider"`
-Source: `packages/ui/src/components/shell/RangeSlider.tsx` (math in `slider-model.ts`, `forge/inputs/precision.ts`). Tier-1 reason: R3 shell core. Import count: 0.
+Source: `packages/ui/src/components/shell/RangeSlider.tsx` (math in `slider-model.ts`, `shell/precision.ts`). Tier-1 reason: R3 shell core. Import count: 0.
 
 Also exports types `RangeSliderProps`, `RangeThumb` (`"low" | "high"`), `RangeValue` (`[number, number]`, re-exported from `slider-model.ts`).
 
@@ -4048,7 +3885,7 @@ none.
 none in source.
 
 #### Dependencies
-- Internal: `../forge/inputs/precision.ts`, `../gestures/drag-controller.ts`, `../gestures/drag-transport.ts`, `../gestures/PanResponderDrag.tsx`, `../styles.ts`, `./shell-keys.ts`, `./slider-model.ts`, `./UnitInput.tsx`, `./unit-expression.ts` (type `UnitContext`).
+- Internal: `./precision.ts`, `../gestures/drag-controller.ts`, `../gestures/drag-transport.ts`, `../gestures/PanResponderDrag.tsx`, `../styles.ts`, `./shell-keys.ts`, `./slider-model.ts`, `./UnitInput.tsx`, `./unit-expression.ts` (type `UnitContext`).
 - External: `react`, `react-native`, `zustand`, `zustand/vanilla`.
 - Optional peers: `zustand`.
 
@@ -4217,7 +4054,7 @@ Extends `ViewProps` minus `children`, and `RangeConfig`. `style` is merged after
 none in source. The indicator is rotated by `knobAngle` through a `transform` with no animation.
 
 #### Dependencies
-- Internal: `../forge/inputs/precision.ts`, `../gestures/*`, `../styles.ts`, `./shell-keys.ts`, `./slider-model.ts`, `./UnitInput.tsx`, `./unit-expression.ts`.
+- Internal: `./precision.ts`, `../gestures/*`, `../styles.ts`, `./shell-keys.ts`, `./slider-model.ts`, `./UnitInput.tsx`, `./unit-expression.ts`.
 - External: `react`, `react-native`, `zustand`, `zustand/vanilla`.
 - Optional peers: `zustand`.
 
@@ -4294,7 +4131,7 @@ none.
 none in source.
 
 #### Dependencies
-- Internal: `../forge/inputs/precision.ts`, `../gestures/*`, `../styles.ts`, `./shell-keys.ts`, `./slider-model.ts`, `./UnitInput.tsx`, `./unit-expression.ts`.
+- Internal: `./precision.ts`, `../gestures/*`, `../styles.ts`, `./shell-keys.ts`, `./slider-model.ts`, `./UnitInput.tsx`, `./unit-expression.ts`.
 - External: `react`, `react-native`, `zustand`, `zustand/vanilla`.
 - Optional peers: `zustand`.
 
@@ -4751,7 +4588,7 @@ none as a union prop. `compactBelow` switches layout: when the measured width is
 
 #### Platform notes
 - `appleByDefault()`: true on `ios` and `macos`; on `web` true when `navigator.platform` or `userAgent` matches `/Mac|iPhone|iPad/`. It picks the shortcut hint and `aria-keyshortcuts` prefix (`Meta+` or `Control+`).
-- `Platform.OS==="web"`: title gets `aria-level:1`; a visually hidden polite live region renders; mode switches announce through it. On other platforms `announce()` from `../forge/announce.ts` is used instead.
+- `Platform.OS==="web"`: title gets `aria-level:1`; a visually hidden polite live region renders; mode switches announce through it. On other platforms `announce()` from `../feedback/announce.ts` is used instead.
 - `enableModeShortcuts` keys work through a `View` `onKeyDown`; the doc comment states native hosts must route hardware keys themselves.
 - Imported `announce.ts` branches on `qnx` and `marathon`.
 - package.json export conditions: `types`, `react-native`, `default`. No `.native`/`.web` siblings.
@@ -4760,7 +4597,7 @@ none as a union prop. `compactBelow` switches layout: when the measured width is
 none in source.
 
 #### Dependencies
-- `./AdaptiveDock.tsx`, `./dock-model.ts`, `./shell-keys.ts`, `./workspace-model.ts`, `../forge/announce.ts`, `../overlays/popover-position.ts` (type), `../styles.ts`, type `FoldFeature` from `@nyc-tron/core/folds`.
+- `./AdaptiveDock.tsx`, `./dock-model.ts`, `./shell-keys.ts`, `./workspace-model.ts`, `../feedback/announce.ts`, `../overlays/popover-position.ts` (type), `../styles.ts`, type `FoldFeature` from `@nyc-tron/core/folds`.
 - External: `react`, `react-native` (`ScrollView`, `Pressable`, `Platform`), `zustand`, `zustand/vanilla`. `zustand` and `@nyc-tron/core` are optional peers.
 
 #### Example
@@ -4843,7 +4680,7 @@ Throws `RangeError("Invalid workspace preset scope")` for a bad scope or revisio
 `Modal` fade on non-web platforms. No Animated or Reanimated calls. The chevron is a static 45 degree rotation.
 
 #### Dependencies
-- `./MenuButton.tsx` (also `CommandMenuItem`), `./workspace-preset-model.ts`, `../Button.tsx`, `../TextField.tsx`, `../forge/announce.ts`, `../overlays/popover-position.ts` (`placePopover`, `Rect2D`), `../styles.ts`.
+- `./MenuButton.tsx` (also `CommandMenuItem`), `./workspace-preset-model.ts`, `../Button.tsx`, `../TextField.tsx`, `../feedback/announce.ts`, `../overlays/popover-position.ts` (`placePopover`, `Rect2D`), `../styles.ts`.
 - External: `react`, `react-native` (`Modal`, `ScrollView`, `Pressable`), `zustand`, `zustand/vanilla` (optional peer).
 
 #### Example

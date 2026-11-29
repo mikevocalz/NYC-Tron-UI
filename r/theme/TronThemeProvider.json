@@ -1,0 +1,76 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "theme/TronThemeProvider",
+  "title": "Tron Theme Provider",
+  "description": "Tron Theme Provider, a theme component. Props: theme, colorScheme.",
+  "dependencies": [
+    "uniwind@>=1.12.2 <2"
+  ],
+  "registryDependencies": [
+    "@nyc-tron/core/presets/tron",
+    "@nyc-tron/core/theme"
+  ],
+  "files": [
+    {
+      "path": "packages/ui/src/components/theme/TronThemeProvider.native.tsx",
+      "content": "import type { TronThemeProviderProps } from \"@/components/nyc-tron/ui/components/theme/TronThemeProvider.types\";\nimport { TronThemeProviderBase, useTronTheme } from \"@/components/nyc-tron/ui/components/theme/TronThemeProvider.shared\";\nexport type { TronColorSchemePreference, TronResolvedColorScheme, TronThemeContextValue, TronThemeProviderProps } from \"@/components/nyc-tron/ui/components/theme/TronThemeProvider.types\";\nexport { useTronTheme };\n\n/**\n * Optional theme provider (iOS and Android build). Applies a `TronTheme` to\n * its subtree through Uniwind's `ScopedVariables`: Uniwind resolves `className`\n * utilities below it against the theme's Tron tokens, and tokens the theme\n * leaves out fall through to the app's Uniwind theme. Native @expo/ui\n * controls (SwiftUI, Compose) draw with platform colors and do not read CSS\n * variables. With a Uniwind older than ScopedVariables the theme is only\n * available through `useTronTheme()`.\n *\n * The app's Uniwind stylesheet must declare the tokens (for example by\n * importing `@nyc-tron/core/theme.css`) so the utilities exist.\n */\nexport function TronThemeProvider(props:TronThemeProviderProps) {\n  return <TronThemeProviderBase {...props} platform=\"native\"/>;\n}\n",
+      "type": "registry:ui",
+      "target": "@components/nyc-tron/ui/components/theme/TronThemeProvider.native.tsx"
+    },
+    {
+      "path": "packages/ui/src/components/theme/TronThemeProvider.shared.tsx",
+      "content": "import { createContext, useContext, useMemo, type ReactNode } from \"react\";\nimport { useColorScheme } from \"react-native\";\nimport * as Uniwind from \"uniwind\";\nimport type { TronThemeContextValue, TronThemeProviderProps } from \"@/components/nyc-tron/ui/components/theme/TronThemeProvider.types\";\nimport { resolveTronColorScheme, resolveTronTheme, tronProviderVariables } from \"@/components/nyc-tron/ui/components/theme/theme-provider-model\";\n\nconst TronThemeContext=createContext<TronThemeContextValue|null>(null);\n\n/**\n * The nearest `TronThemeProvider`'s theme, resolved appearance and CSS\n * variables, or `null` when no provider is above. `null` means the app's own\n * CSS variables are in charge, which is the default way to theme NYC-Tron.\n */\nexport function useTronTheme():TronThemeContextValue|null {\n  return useContext(TronThemeContext);\n}\n\n// Uniwind is an optional peer. ScopedVariables is in the 1.13.2 this\n// repository builds with; read it off the namespace so an older Uniwind\n// still loads, with context only.\ntype ScopedVariablesComponent=(props:{variables:Record<string,string>;children?:ReactNode})=>ReactNode;\nconst ScopedVariables=(Uniwind as unknown as {ScopedVariables?:ScopedVariablesComponent}).ScopedVariables;\n\nexport function TronThemeProviderBase({theme,colorScheme=\"system\",children,platform}:TronThemeProviderProps&{platform:\"web\"|\"native\"}) {\n  const system=useColorScheme();\n  const scheme=resolveTronColorScheme(colorScheme,system);\n  const resolved=resolveTronTheme(theme,scheme);\n  const value=useMemo<TronThemeContextValue>(()=>({\n    theme:resolved,colorScheme:scheme,variables:tronProviderVariables(resolved,platform),\n  }),[resolved,scheme,platform]);\n  return (\n    <TronThemeContext.Provider value={value}>\n      {ScopedVariables?<ScopedVariables variables={value.variables as Record<string,string>}>{children}</ScopedVariables>:children}\n    </TronThemeContext.Provider>\n  );\n}\n",
+      "type": "registry:ui",
+      "target": "@components/nyc-tron/ui/components/theme/TronThemeProvider.shared.tsx"
+    },
+    {
+      "path": "packages/ui/src/components/theme/TronThemeProvider.types.ts",
+      "content": "import type { ReactNode } from \"react\";\nimport type { TronTheme } from \"@/lib/nyc-tron/core/theme\";\nimport type { TronColorSchemePreference, TronResolvedColorScheme } from \"@/components/nyc-tron/ui/components/theme/theme-provider-model\";\nexport type { TronColorSchemePreference, TronResolvedColorScheme } from \"@/components/nyc-tron/ui/components/theme/theme-provider-model\";\n\n/** Props for `TronThemeProvider`. */\nexport interface TronThemeProviderProps {\n  /**\n   * The theme for the subtree. Build one with `createTronTheme` from\n   * `@nyc-tron/core/theme`. When set it is used as-is in every appearance;\n   * pick a light or dark theme yourself if you have both.\n   * @default `tronLightTheme`, or `tronDarkTheme` when the resolved scheme is dark\n   */\n  theme?:TronTheme;\n  /**\n   * Which default theme to use when `theme` is unset. `system` follows\n   * React Native's `useColorScheme()`. Also reported as `colorScheme` by\n   * `useTronTheme()`.\n   * @default \"system\"\n   */\n  colorScheme?:TronColorSchemePreference;\n  children?:ReactNode;\n}\n\n/** What `useTronTheme()` returns inside a provider. */\nexport interface TronThemeContextValue {\n  /** The validated theme the provider applies. */\n  readonly theme:TronTheme;\n  /** The resolved appearance: the `colorScheme` prop, or the system's for `system`. */\n  readonly colorScheme:TronResolvedColorScheme;\n  /** The CSS variables the provider sets on its subtree on this platform. */\n  readonly variables:Readonly<Record<string,string>>;\n}\n",
+      "type": "registry:lib",
+      "target": "@components/nyc-tron/ui/components/theme/TronThemeProvider.types.ts"
+    },
+    {
+      "path": "packages/ui/src/components/theme/TronThemeProvider.web.tsx",
+      "content": "import type { TronThemeProviderProps } from \"@/components/nyc-tron/ui/components/theme/TronThemeProvider.types\";\nimport { TronThemeProviderBase, useTronTheme } from \"@/components/nyc-tron/ui/components/theme/TronThemeProvider.shared\";\nexport type { TronColorSchemePreference, TronResolvedColorScheme, TronThemeContextValue, TronThemeProviderProps } from \"@/components/nyc-tron/ui/components/theme/TronThemeProvider.types\";\nexport { useTronTheme };\n\n/**\n * Optional theme provider (web build). Applies a `TronTheme` to its subtree:\n * Uniwind's `ScopedVariables` renders a `display: contents` element whose\n * inline style sets every Tron token and the `--expo-ui-*` variables, so\n * every component below, including @expo/ui's universal Switch, Checkbox and\n * TextInput, resolves the theme's colors through the CSS cascade. Without a\n * `theme` it uses `tronLightTheme` or `tronDarkTheme` for `colorScheme`.\n *\n * The app's stylesheet must still declare the tokens (for example by\n * importing `@nyc-tron/core/theme.css`) so Tailwind generates the utilities\n * the components use. Apps that define their own CSS variables do not need\n * this provider.\n */\nexport function TronThemeProvider(props:TronThemeProviderProps) {\n  return <TronThemeProviderBase {...props} platform=\"web\"/>;\n}\n",
+      "type": "registry:ui",
+      "target": "@components/nyc-tron/ui/components/theme/TronThemeProvider.web.tsx"
+    },
+    {
+      "path": "packages/ui/src/components/theme/theme-provider-model.ts",
+      "content": "import { expoUiCssVariables, themeCssVariables, type TronTheme } from \"@/lib/nyc-tron/core/theme\";\nimport { tronDarkTheme, tronLightTheme } from \"@/lib/nyc-tron/core/presets/tron\";\n\n/** What `TronThemeProvider` follows: a fixed appearance, or the system's. */\nexport type TronColorSchemePreference=\"light\"|\"dark\"|\"system\";\n/** The appearance a provider resolved to. */\nexport type TronResolvedColorScheme=\"light\"|\"dark\";\n\n/**\n * The appearance for a preference. `system` follows React Native's\n * `useColorScheme()` value; an unknown system value (`null`, `\"unspecified\"`)\n * falls back to light, as Uniwind does.\n */\nexport function resolveTronColorScheme(preference:TronColorSchemePreference,system:string|null|undefined):TronResolvedColorScheme {\n  if(preference===\"light\"||preference===\"dark\")return preference;\n  if(preference!==\"system\")throw new RangeError(`Unknown color scheme ${String(preference)}`);\n  return system===\"dark\"?\"dark\":\"light\";\n}\n\n/** An explicit theme always wins; otherwise the default theme for the appearance. */\nexport function resolveTronTheme(theme:TronTheme|undefined,scheme:TronResolvedColorScheme):TronTheme {\n  return theme??(scheme===\"dark\"?tronDarkTheme:tronLightTheme);\n}\n\n/**\n * CSS variables a provider sets on its subtree: every Tron token the theme\n * defines and, on web, the `--expo-ui-*` variables @expo/ui's universal\n * components read. Native @expo/ui controls draw with platform colors and\n * read no CSS variables, so native gets the Tron tokens only.\n */\nexport function tronProviderVariables(theme:TronTheme,platform:\"web\"|\"native\"):Readonly<Record<string,string>> {\n  return Object.freeze(platform===\"web\"\n    ?{...themeCssVariables(theme),...expoUiCssVariables(theme)}\n    :{...themeCssVariables(theme)});\n}\n",
+      "type": "registry:lib",
+      "target": "@components/nyc-tron/ui/components/theme/theme-provider-model.ts"
+    }
+  ],
+  "meta": {
+    "tier": 2,
+    "docs": "generated",
+    "platforms": [
+      "ios",
+      "android",
+      "web"
+    ],
+    "a11yStatus": "unverified",
+    "package": "@nyc-tron/ui",
+    "subpath": "@nyc-tron/ui/components/theme/TronThemeProvider",
+    "exports": [
+      "TronColorSchemePreference",
+      "TronResolvedColorScheme",
+      "TronThemeContextValue",
+      "TronThemeProvider",
+      "TronThemeProviderProps",
+      "useTronTheme"
+    ],
+    "peers": {
+      "react": ">=19.0.0",
+      "react-native": ">=0.88.0"
+    },
+    "optionalPeers": [
+      "uniwind"
+    ]
+  },
+  "categories": [
+    "primitive"
+  ],
+  "type": "registry:ui"
+}

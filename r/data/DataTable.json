@@ -7,6 +7,9 @@
     "@tanstack/react-table@^9.0.0",
     "zustand@^5.0.0"
   ],
+  "registryDependencies": [
+    "@nyc-tron/styles"
+  ],
   "files": [
     {
       "path": "packages/ui/src/components/data/DataTable.tsx",
@@ -19,12 +22,6 @@
       "content": "/** Content layout policy. It uses the MEASURED pane, never the device family. */\nexport type DataTableLayout = \"auto\" | \"table\" | \"cards\";\nexport type ResolvedDataTableLayout = Exclude<DataTableLayout, \"auto\">;\nexport interface DataTableLayoutInput {\n  readonly layout?: DataTableLayout;\n  readonly containerWidth: number | null;\n  /** A content-composition threshold, not a hardware detector. */\n  readonly cardsBelow?: number;\n}\nexport function dataTableLayout({\n  layout = \"auto\", containerWidth, cardsBelow = 620,\n}: DataTableLayoutInput): ResolvedDataTableLayout {\n  if (layout === \"cards\" || layout === \"table\") return layout;\n  if (layout !== \"auto\") throw new RangeError(\"Unknown table layout\");\n  if (!Number.isFinite(cardsBelow) || cardsBelow <= 0) throw new RangeError(\"Invalid table breakpoint\");\n  // Initial / SSR size is unknown; cards preserve every value without a\n  // premature full-width or width-based device-family guess.\n  if (containerWidth === null) return \"cards\";\n  if (!Number.isFinite(containerWidth) || containerWidth < 0) {\n    throw new RangeError(\"Invalid table host width\");\n  }\n  return containerWidth < cardsBelow ? \"cards\" : \"table\";\n}\nexport function tableContentWidth(\n  containerWidth: number | null, columnCount: number, minColumnWidth = 144,\n): number {\n  if (!Number.isSafeInteger(columnCount) || columnCount < 0 ||\n      !Number.isFinite(minColumnWidth) || minColumnWidth <= 0 ||\n      (containerWidth !== null && (!Number.isFinite(containerWidth) || containerWidth < 0))) {\n    throw new RangeError(\"Invalid table column geometry\");\n  }\n  return Math.max(containerWidth ?? 0, columnCount * minColumnWidth);\n}\n",
       "type": "registry:lib",
       "target": "@components/nyc-tron/ui/components/data/table-layout.ts"
-    },
-    {
-      "path": "packages/ui/src/components/styles.ts",
-      "content": "/**\n * Tailwind classes are merged at the APP boundary. Joining without\n * tailwind-merge avoids deleting custom typography/color utilities that\n * depend on each consumer's own @theme configuration.\n */\nexport function joinClasses(...items: Array<string|false|null|undefined>):string {\n  return items.filter(Boolean).join(\" \");\n}\n",
-      "type": "registry:lib",
-      "target": "@components/nyc-tron/ui/components/styles.ts"
     },
     {
       "path": "packages/ui/src/tokens.ts",

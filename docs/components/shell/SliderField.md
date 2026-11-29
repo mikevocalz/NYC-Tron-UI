@@ -39,7 +39,7 @@ Install @nyc-tron/ui from the release tarball (README, "Installing from a releas
 
 ### Dependencies
 
-- Internal: `../forge/inputs/precision.ts`, `../gestures/*`, `../styles.ts`, `./shell-keys.ts`, `./slider-model.ts`, `./UnitInput.tsx`, `./unit-expression.ts`.
+- Internal: `./precision.ts`, `../gestures/*`, `../styles.ts`, `./shell-keys.ts`, `./slider-model.ts`, `./UnitInput.tsx`, `./unit-expression.ts`.
 - External: `react`, `react-native`, `zustand`, `zustand/vanilla`.
 - Optional peers: `zustand`.
 

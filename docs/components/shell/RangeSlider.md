@@ -39,7 +39,7 @@ Install @nyc-tron/ui from the release tarball (README, "Installing from a releas
 
 ### Dependencies
 
-- Internal: `../forge/inputs/precision.ts`, `../gestures/drag-controller.ts`, `../gestures/drag-transport.ts`, `../gestures/PanResponderDrag.tsx`, `../styles.ts`, `./shell-keys.ts`, `./slider-model.ts`, `./UnitInput.tsx`, `./unit-expression.ts` (type `UnitContext`).
+- Internal: `./precision.ts`, `../gestures/drag-controller.ts`, `../gestures/drag-transport.ts`, `../gestures/PanResponderDrag.tsx`, `../styles.ts`, `./shell-keys.ts`, `./slider-model.ts`, `./UnitInput.tsx`, `./unit-expression.ts` (type `UnitContext`).
 - External: `react`, `react-native`, `zustand`, `zustand/vanilla`.
 - Optional peers: `zustand`.
 

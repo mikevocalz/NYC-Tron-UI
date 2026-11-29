@@ -1,0 +1,31 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "gestures/value-gesture",
+  "title": "value gesture",
+  "description": "value gesture, a gesture helper module. Exports createValueGesture.",
+  "files": [
+    {
+      "path": "packages/ui/src/components/gestures/value-gesture.ts",
+      "content": "/** Callbacks for {@linkcode createValueGesture}. */\nexport interface ValueGestureCallbacks<T> {\n  /** Read on every transition, so a control disabled mid-drag cancels. */\n  disabled():boolean;\n  equals(a:T,b:T):boolean;\n  /** Visual preview during a drag, and the restored start value on cancel. */\n  preview(value:T):void;\n  /** Called at most once per gesture, on release, and only when the value changed. */\n  commit(value:T):void;\n}\n/** Handle returned by {@linkcode createValueGesture}. */\nexport interface ValueGesture<T> {\n  readonly active:boolean;\n  begin(start:T):void;\n  /** Previews `next`; ignored when no gesture is active. */\n  update(next:T):void;\n  release():void;\n  /** Restores the start value through `preview`; never commits. */\n  cancel():void;\n}\n/**\n * One value-editing gesture: begin, any number of previews, then a single commit\n * on release or a restore on cancel. Shared by the color tracks and wheels and\n * the timeline edit handles so each engine sees one commit per gesture end.\n */\nexport function createValueGesture<T>(callbacks:ValueGestureCallbacks<T>):ValueGesture<T>{\n  let session:{start:T;current:T}|undefined;\n  const cancel=()=>{\n    if(!session)return;\n    const {start}=session;\n    session=undefined;\n    callbacks.preview(start);\n  };\n  return {\n    get active(){return session!==undefined;},\n    begin(start){\n      cancel();\n      if(callbacks.disabled())return;\n      session={start,current:start};\n    },\n    update(next){\n      if(!session)return;\n      if(callbacks.disabled()){cancel();return;}\n      if(callbacks.equals(next,session.current))return;\n      session.current=next;\n      callbacks.preview(next);\n    },\n    release(){\n      if(!session)return;\n      const {start,current}=session;\n      session=undefined;\n      if(callbacks.disabled()){callbacks.preview(start);return;}\n      if(!callbacks.equals(start,current))callbacks.commit(current);\n    },\n    cancel,\n  };\n}\n",
+      "type": "registry:lib",
+      "target": "@components/nyc-tron/ui/components/gestures/value-gesture.ts"
+    }
+  ],
+  "meta": {
+    "tier": 2,
+    "docs": "generated",
+    "platforms": [],
+    "a11yStatus": "unverified",
+    "package": "@nyc-tron/ui",
+    "subpath": "@nyc-tron/ui/components/gestures/value-gesture",
+    "exports": [
+      "ValueGesture",
+      "ValueGestureCallbacks",
+      "createValueGesture"
+    ]
+  },
+  "categories": [
+    "primitive"
+  ],
+  "type": "registry:lib"
+}

@@ -3,6 +3,9 @@
   "name": "html",
   "title": "Article",
   "description": "Article, a UI component. Props: level. Also exports Aside, Footer.",
+  "registryDependencies": [
+    "@nyc-tron/styles"
+  ],
   "files": [
     {
       "path": "packages/ui/src/components/html/Input.tsx",
@@ -27,12 +30,6 @@
       "content": "import type { ReactNode } from \"react\";\nimport type { GestureResponderEvent, StyleProp, TextInputProps, TextStyle, ViewStyle } from \"react-native\";\n\ntype DataAttributes={[attribute:`data-${string}`]:string|number|boolean|undefined};\n\n/**\n * Props every semantic primitive takes on both platforms. The DOM-shaped\n * names (`id`, `hidden`, `title`, `data-*`) are what Nitro Forge's studio\n * preview passes; on native, `id` becomes `nativeID`, `hidden` removes the\n * subtree from layout and the accessibility tree, and `data-*` / `title` /\n * `dataSet` have no equivalent and are dropped.\n */\nexport type SemanticBaseProps=DataAttributes&{\n  children?:ReactNode;\n  className?:string;\n  id?:string;\n  hidden?:boolean;\n  title?:string;\n  dataSet?:Readonly<Record<string,string|number|boolean>>;\n  testID?:string;\n  dir?:\"ltr\"|\"rtl\"|\"auto\";\n  lang?:string;\n  \"aria-label\"?:string;\n  \"aria-labelledby\"?:string;\n  \"aria-describedby\"?:string;\n  \"aria-hidden\"?:boolean;\n};\nexport type SemanticBlockProps=SemanticBaseProps&{style?:StyleProp<ViewStyle>};\nexport type SemanticTextProps=SemanticBaseProps&{style?:StyleProp<TextStyle>;numberOfLines?:number;selectable?:boolean};\nexport type HeadingLevel=1|2|3|4|5|6;\nexport type HeadingProps=SemanticTextProps&{/** @default 1 */ level?:HeadingLevel};\nexport type LinkProps=SemanticTextProps&{\n  href?:string;\n  /** Web only. */\n  target?:\"_blank\"|\"_self\"|\"_parent\"|\"_top\";\n  /** Web only. `noopener noreferrer` is added for `_blank`. */\n  rel?:string;\n  /**\n   * Runs before navigation. On native it replaces navigation: an app-router\n   * path (`/editor/prism`, `#/apps/quill`) needs it, since only absolute\n   * `http(s):`, `mailto:` and `tel:` hrefs open through `Linking`.\n   */\n  onPress?:(event:GestureResponderEvent)=>void;\n};\nexport type InputType=\"text\"|\"search\"|\"email\"|\"url\"|\"tel\"|\"number\"|\"password\";\nexport type InputProps=Omit<TextInputProps,\"id\">&{\n  id?:string;\n  /** Maps to the platform keyboard and secure entry; never a file input (use FilePicker). @default \"text\" */\n  type?:InputType;\n  className?:string;\n  \"aria-label\"?:string;\n};\n",
       "type": "registry:lib",
       "target": "@components/nyc-tron/ui/components/html/types.ts"
-    },
-    {
-      "path": "packages/ui/src/components/styles.ts",
-      "content": "/**\n * Tailwind classes are merged at the APP boundary. Joining without\n * tailwind-merge avoids deleting custom typography/color utilities that\n * depend on each consumer's own @theme configuration.\n */\nexport function joinClasses(...items: Array<string|false|null|undefined>):string {\n  return items.filter(Boolean).join(\" \");\n}\n",
-      "type": "registry:lib",
-      "target": "@components/nyc-tron/ui/components/styles.ts"
     },
     {
       "path": "packages/ui/src/tokens.ts",
