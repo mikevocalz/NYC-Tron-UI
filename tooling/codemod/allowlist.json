@@ -10,6 +10,14 @@
     "hex"
    ]
   },
+  "packages/core/src/presets/tron.ts": {
+   "reason": "Theme preset data: shape.borderWidth and the Tron palette are the values a consumer theme supplies, not component style (docs/THEME_TOKENS.md).",
+   "max": 28,
+   "kinds": [
+    "borderWidth",
+    "hex"
+   ]
+  },
   "packages/expo-controls/src/components/NativeActionMenu.native.tsx": {
    "reason": "Package has no dependency on @nyc-tron/core. Importing @nyc-tron/core/tokens needs a new dependency edge, which is a packaging decision for the owner (AGENTS.md rule 6). Tokenize after that decision.",
    "max": 4,
@@ -68,12 +76,11 @@
     "colorFn"
    ]
   },
-  "packages/ui/src/components/forge/photo/photo-export.ts": {
-   "reason": "Default watermark settings in a data model (fontSize 24, opacity 0.7). Not a style object, so the codemod leaves it.",
+  "packages/ui/src/components/feedback/Toast.shared.tsx": {
+   "reason": "The 0 is the fallback when a host passes no safe-area insets (insets?.start ?? 0), not a spacing value; the 16 px gutter is space[4].",
    "max": 2,
    "kinds": [
-    "fontSize",
-    "opacity"
+    "spacing"
    ]
   },
   "packages/ui/src/components/shell/ContextualToolbar.tsx": {

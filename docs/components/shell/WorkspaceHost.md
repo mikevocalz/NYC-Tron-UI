@@ -39,7 +39,7 @@ Install @nyc-tron/ui from the release tarball (README, "Installing from a releas
 
 ### Dependencies
 
-- `./AdaptiveDock.tsx`, `./dock-model.ts`, `./shell-keys.ts`, `./workspace-model.ts`, `../forge/announce.ts`, `../overlays/popover-position.ts` (type), `../styles.ts`, type `FoldFeature` from `@nyc-tron/core/folds`.
+- `./AdaptiveDock.tsx`, `./dock-model.ts`, `./shell-keys.ts`, `./workspace-model.ts`, `../feedback/announce.ts`, `../overlays/popover-position.ts` (type), `../styles.ts`, type `FoldFeature` from `@nyc-tron/core/folds`.
 - External: `react`, `react-native` (`ScrollView`, `Pressable`, `Platform`), `zustand`, `zustand/vanilla`. `zustand` and `@nyc-tron/core` are optional peers.
 
 ## Props
@@ -120,7 +120,7 @@ none in source.
 ### Platform notes
 
 - `appleByDefault()`: true on `ios` and `macos`; on `web` true when `navigator.platform` or `userAgent` matches `/Mac|iPhone|iPad/`. It picks the shortcut hint and `aria-keyshortcuts` prefix (`Meta+` or `Control+`).
-- `Platform.OS==="web"`: title gets `aria-level:1`; a visually hidden polite live region renders; mode switches announce through it. On other platforms `announce()` from `../forge/announce.ts` is used instead.
+- `Platform.OS==="web"`: title gets `aria-level:1`; a visually hidden polite live region renders; mode switches announce through it. On other platforms `announce()` from `../feedback/announce.ts` is used instead.
 - `enableModeShortcuts` keys work through a `View` `onKeyDown`; the doc comment states native hosts must route hardware keys themselves.
 - Imported `announce.ts` branches on `qnx` and `marathon`.
 - package.json export conditions: `types`, `react-native`, `default`. No `.native`/`.web` siblings.

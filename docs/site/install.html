@@ -12,7 +12,7 @@
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="hd"><div class="hd-in">
-<a class="brand" href="index.html">NYC-Tron UI</a><span class="ver">1.0.0-rc.2</span><span class="sp"></span>
+<a class="brand" href="index.html">NYC-Tron UI</a><span class="ver">1.0.0-rc.3</span><span class="sp"></span>
 <button class="btn" type="button" data-cycle="theme" aria-label="Theme: Reference. Press to change.">Reference</button><button class="btn" type="button" data-cycle="scheme" aria-label="Mode: Auto. Press to change.">Auto</button>
 <form action="search.html" method="get" role="search"><label class="vh" for="hq">Search components</label><input class="field" id="hq" name="q" type="search" placeholder="Search components" autocomplete="off"><button class="btn primary" type="submit">Search</button></form>
 </div></header>
@@ -51,7 +51,7 @@
   }
 }</code></pre></div>
 <p>Install only the packages you import. Sibling packages are peer dependencies, because a tarball cannot fetch <code>@nyc-tron/*</code> from a registry: <code>@nyc-tron/panes</code> needs <code>@nyc-tron/core</code> from the same release listed next to it. Workspace package exports point at compiled <code>dist/*.js</code> and <code>dist/*.d.ts</code>. The isolated Windows Fabric adapter also ships its typed native codegen source, which RNW needs when building its host; it belongs in an RNW 0.85 app, separate from Expo 58.</p>
-<p>Peers: <code>react</code> and <code>react-native</code> are required by <code>ui</code>, <code>panes</code> and <code>native-controls</code>. <code>panes</code> also needs <code>zustand</code>. <code>native-controls</code> needs <code>expo</code> and <code>@expo/ui</code> (it is an Expo module with SwiftUI and Compose views). <code>expo-controls</code> needs <code>expo</code>, <code>@expo/ui</code> and <code>zustand</code>. In <code>ui</code>, every peer except <code>react</code> and <code>react-native</code> is optional and only needed by the subpaths that import it; importing <code>Button</code> pulls none of them. <a href="../../docs/SUPPORT.md">Support policy</a> lists the subpaths that need <code>react-native-skia</code>, and [packages/ui/README.md](packages/ui/README.md) covers the others.</p>
+<p>Peers: <code>react</code> and <code>react-native</code> are required by <code>ui</code>, <code>panes</code> and <code>native-controls</code>. <code>panes</code> also needs <code>zustand</code>. <code>native-controls</code> needs <code>expo</code> and <code>@expo/ui</code> (it is an Expo module with SwiftUI and Compose views). <code>expo-controls</code> needs <code>expo</code>, <code>@expo/ui</code> and <code>zustand</code>. In <code>ui</code>, every peer except <code>react</code> and <code>react-native</code> is optional and only needed by the subpaths that import it; importing <code>Button</code> pulls none of them. [packages/ui/README.md](packages/ui/README.md) lists which subpaths need which optional peer.</p>
 <p>To check the tarballs before pinning them, download them with the release's <code>SHA256SUMS</code> and verify:</p>
 <div class="cb"><button type="button" class="btn" data-copy-target="code-tb-2">Copy</button><pre><code id="code-tb-2" data-lang="sh">gh release download v1.0.0 --repo mikevocalz/NYC-Tron-UI \
   -p SHA256SUMS -p 'nyc-tron-core-*.tgz' -p 'nyc-tron-ui-*.tgz'
@@ -77,7 +77,7 @@ export default function App() {
 <p>The override applies only to <code>@nyc-tron/ui</code>'s <code>react-native</code> peer and points it at the app's own <code>react-native</code> dependency. Do not use <code>--legacy-peer-deps</code>, which drops every peer check in the tree.</p>
 <p><code>@nyc-tron/ui</code> needs no config plugin. Native projects come from <code>npx expo prebuild</code> (or <code>npx expo run:ios</code> / <code>run:android</code>, which prebuild first); no native file is edited by hand. The [install-paths workflow](.github/workflows/install-paths.yml) runs both paths on clean runners for web, the iOS simulator and the Android emulator, and the desktop install in the Spark and React Native Windows lanes, where the native app renders <code>Button</code>.</p>
 <h2 id="peers">Peers and theme</h2>
-<p>Required peers: <code>react</code>, <code>react-native</code>. Optional peers, needed only by the subpaths that import them: <code>@expo/ui</code>, <code>@tanstack/react-table</code>, <code>expo-drag-drop-content-view</code>, <code>expo-linear-gradient</code>, <code>react-native-gesture-handler</code>, <code>uniwind</code>, <code>zustand</code>, <code>react-native-skia</code>. Each component page lists the ones it uses on its <code>Peers:</code> line.</p>
+<p>Required peers: <code>react</code>, <code>react-native</code>. Optional peers, needed only by the subpaths that import them: <code>@expo/ui</code>, <code>@tanstack/react-table</code>, <code>expo-drag-drop-content-view</code>, <code>react-native-gesture-handler</code>, <code>uniwind</code>, <code>zustand</code>. Each component page lists the ones it uses on its <code>Peers:</code> line.</p>
 <p>The app defines 13 colour variables and 2 radii. <a href="tokens.html">See the tokens page</a>. A missing variable does not fail the build.</p>
 <h2 id="agents">For agents</h2>
 <p>Paste this into an agent that has a terminal and a URL fetcher:</p>
@@ -86,7 +86,7 @@ export default function App() {
 </main>
 </div>
 <footer class="ft"><p><a href="tokens.html">Theme tokens</a>, <a href="install.html">install</a>, <a href="https://github.com/mikevocalz/NYC-Tron-UI">source repository</a>, ref <a href="https://github.com/mikevocalz/NYC-Tron-UI/tree/main">main</a>.</p>
-<p>64 pages are hand-reviewed. 504 are generated from type declarations and source, and say so in their front matter. Accessibility statuses come from reading source, not from rendering.</p></footer>
+<p>61 pages are hand-reviewed. 86 are generated from type declarations and source, and say so in their front matter. Accessibility statuses come from reading source, not from rendering.</p></footer>
 <div class="vh" id="live" aria-live="polite" role="status"></div>
 <script src="assets/site.js"></script>
 </body>

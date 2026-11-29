@@ -7,7 +7,7 @@ docs: "handwritten"
 platforms: []
 category: "input"
 tokens: ["color.border", "color.focus", "color.surfaceSunken", "color.text", "color.textMuted", "radius.control"]
-registryDependencies: ["@nyc-tron/Button", "@nyc-tron/feedback/ErrorMessage"]
+registryDependencies: ["@nyc-tron/Button", "@nyc-tron/feedback/ErrorMessage", "@nyc-tron/forms/SettingSwitch"]
 a11yStatus: "reviewed-fail"
 ---
 
@@ -21,7 +21,7 @@ Find and replace form with match navigation, replace one or all, and async searc
 
 - Package: @nyc-tron/ui
 - Peers: react, react-native, zustand
-- Requires: @nyc-tron/Button, @nyc-tron/feedback/ErrorMessage
+- Requires: @nyc-tron/Button, @nyc-tron/feedback/ErrorMessage, @nyc-tron/forms/SettingSwitch
 
 ### Registry install
 
@@ -39,7 +39,7 @@ Install @nyc-tron/ui from the release tarball (README, "Installing from a releas
 
 ### Dependencies
 
-- `../Button` (`Button`), `../feedback/ErrorMessage` (`ErrorMessage`), `../forge/canvas/SettingSwitch` (`SettingSwitch`), `./useOwnedAction`, `./find-replace-model`, `../styles` (`joinClasses`).
+- `../Button` (`Button`), `../feedback/ErrorMessage` (`ErrorMessage`), `../forms/SettingSwitch` (`SettingSwitch`), `./useOwnedAction`, `./find-replace-model`, `../styles` (`joinClasses`).
 - External: `react`, `react-native` (`ScrollView`, `Text`, `TextInput`, `View`), `zustand` (optional peer).
 
 ## Props

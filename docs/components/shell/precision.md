@@ -16,7 +16,7 @@ a11yStatus: "unverified"
 ## Purpose
 
 <!-- generated:begin purpose source=packages/ui/src/components/shell/precision.ts -->
-Alias of forge/inputs/precision, kept for the `@nyc-tron/ui/components/shell/precision` subpath.
+Pure input math.
 <!-- generated:end purpose -->
 
 ## Install

@@ -13,7 +13,8 @@
     "@nyc-tron/files/file-transfer-model",
     "@nyc-tron/overlays/focus-restore",
     "@nyc-tron/overlays/popover-position",
-    "@nyc-tron/shell/shell-keys"
+    "@nyc-tron/shell/shell-keys",
+    "@nyc-tron/styles"
   ],
   "files": [
     {
@@ -39,12 +40,6 @@
       "content": "/** A file a native picker returned: a URI, not a `File`. */\nexport interface NativeDocument {\n  readonly uri:string;\n  readonly name:string;\n  readonly size?:number;\n  readonly mimeType?:string;\n  /** Reopens an open-in-place pick in a later launch. */\n  readonly bookmark?:string;\n}\n\n/** Opens the OS document picker. `accept` uses the same syntax as the web prop. */\nexport interface NativeDocumentSource {\n  pick(options:{accept?:string;multiple?:boolean}):Promise<readonly NativeDocument[]>;\n}\n\n/** Props for FilePicker. Drop-in for the `FilePicker` Nitro Forge's studio preview imports. */\nexport interface FilePickerProps {\n  /** Visible text and accessible name, e.g. \"Open\". */\n  label:string;\n  /** HTML input syntax, e.g. \".docx,.nfd\". */\n  accept?:string;\n  multiple?:boolean;\n  disabled?:boolean;\n  /** Web: called once per pick with at least one file; cancelling calls nothing. Without it web renders nothing. */\n  onFiles?:(files:File[])=>void;\n  /**\n   * iOS and Android: the OS document picker, e.g.\n   * `documentPickerSource(createPlatformDocuments())` from\n   * `@nyc-tron/platform-services/documents`. Native renders the button only\n   * when this and `onDocuments` are both set. Web ignores it.\n   */\n  documentSource?:NativeDocumentSource;\n  /** iOS and Android: called once per pick with at least one document; cancelling calls nothing. */\n  onDocuments?:(documents:readonly NativeDocument[])=>void;\n  /** iOS and Android: the picker failed (not a cancel). Without it the error is rethrown. */\n  onError?:(error:Error)=>void;\n  accessibilityHint?:string;\n  testID?:string;\n  className?:string;\n  labelClassName?:string;\n  unstyled?:boolean;\n}\n\nexport const filePickerRecipe={\n  root:\"min-h-11 flex-row items-center justify-center gap-2 rounded-control border border-border bg-surface-raised px-4 \"+\n    \"hover:bg-surface-sunken active:opacity-80 focus-visible:ring-2 focus-visible:ring-focus\",\n  label:\"text-sm font-semibold text-text\",\n} as const;\n",
       "type": "registry:lib",
       "target": "@components/nyc-tron/ui/components/files/FilePicker.types.ts"
-    },
-    {
-      "path": "packages/ui/src/components/styles.ts",
-      "content": "/**\n * Tailwind classes are merged at the APP boundary. Joining without\n * tailwind-merge avoids deleting custom typography/color utilities that\n * depend on each consumer's own @theme configuration.\n */\nexport function joinClasses(...items: Array<string|false|null|undefined>):string {\n  return items.filter(Boolean).join(\" \");\n}\n",
-      "type": "registry:lib",
-      "target": "@components/nyc-tron/ui/components/styles.ts"
     },
     {
       "path": "packages/ui/src/tokens.ts",

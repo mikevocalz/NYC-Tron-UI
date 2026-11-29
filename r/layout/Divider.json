@@ -4,7 +4,8 @@
   "title": "Divider",
   "description": "Decorative horizontal or vertical line, one border-width step thick, border colour role, no accessibility role, for React Native.",
   "registryDependencies": [
-    "@nyc-tron/layout/Stack"
+    "@nyc-tron/layout/Stack",
+    "@nyc-tron/styles"
   ],
   "files": [
     {
@@ -12,12 +13,6 @@
       "content": "import { View, type ViewProps, type ViewStyle } from \"react-native\";\nimport { border, space } from \"@/components/nyc-tron/ui/tokens\";\nimport { joinClasses } from \"@/components/nyc-tron/ui/components/styles\";\nimport type { StackSpace } from \"@/components/nyc-tron/ui/components/layout/Stack\";\n\nexport interface DividerProps extends Omit<ViewProps, \"children\"> {\n  orientation?: \"horizontal\" | \"vertical\";\n  /** Margin at both ends of the line: horizontal margin for `horizontal`, vertical margin for `vertical`. */\n  inset?: StackSpace;\n  className?: string;\n}\n\n/**\n * Decorative line, `border[1]` thick, coloured by the `border` theme role (`bg-border`).\n * It sets no `accessibilityRole` and no label, so assistive technology skips it.\n * Explicit `style` stays last.\n */\nexport function Divider({ orientation = \"horizontal\", inset, className, style, ...rest }: DividerProps) {\n  const vertical = orientation === \"vertical\";\n  const line: ViewStyle = vertical\n    ? { alignSelf: \"stretch\", width: border[1], marginVertical: inset === undefined ? undefined : space[inset] }\n    : { alignSelf: \"stretch\", height: border[1], marginHorizontal: inset === undefined ? undefined : space[inset] };\n  return <View {...rest} {...{ className: joinClasses(\"bg-border\", className) }} style={[line, style]} />;\n}\n",
       "type": "registry:ui",
       "target": "@components/nyc-tron/ui/components/layout/Divider.tsx"
-    },
-    {
-      "path": "packages/ui/src/components/styles.ts",
-      "content": "/**\n * Tailwind classes are merged at the APP boundary. Joining without\n * tailwind-merge avoids deleting custom typography/color utilities that\n * depend on each consumer's own @theme configuration.\n */\nexport function joinClasses(...items: Array<string|false|null|undefined>):string {\n  return items.filter(Boolean).join(\" \");\n}\n",
-      "type": "registry:lib",
-      "target": "@components/nyc-tron/ui/components/styles.ts"
     },
     {
       "path": "packages/ui/src/tokens.ts",

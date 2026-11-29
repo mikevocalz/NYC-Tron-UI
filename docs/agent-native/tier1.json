@@ -2,7 +2,7 @@
  "schema": 1,
  "scope": "@nyc-tron/ui subpaths (decision 11). Other packages are not tiered here.",
  "rule": {
-  "summary": "Tier 1 = R1 root barrel OR R2 core families OR R3 shell core OR R4 imported by >= 10 distinct files. Item = a ui subpath whose source exports a PascalCase function or const. Everything else is tier 2.",
+  "summary": "Tier 1 = R1 root barrel OR R2 core families OR R3 shell core OR R4 imported by >= 10 distinct files. Item = a ui subpath whose source exports a PascalCase function or const. Everything else is tier 2. A match with no hand review yet (no copy.json entry) stays tier 2 and is listed in pendingReview.",
   "R1": "exported from packages/ui/src/index.ts",
   "R2": "source directly in components/ or in content, data, feedback, layout, navigation, overlays, theme, window",
   "R3": "source in components/shell",
@@ -12,11 +12,62 @@
   "layoutPrimitivesNote": "Stack, Row, Spacer, Divider and Text (02-design-system section 5) have source under components/layout/, an R2 directory, so the same rule makes them tier 1. No hand-added entries exist; this script regenerates the whole list."
  },
  "counts": {
-  "uiSubpaths": 564,
-  "componentSubpaths": 391,
-  "tier1": 64,
-  "tier2": 500
+  "uiSubpaths": 141,
+  "componentSubpaths": 80,
+  "tier1": 61,
+  "tier2": 80,
+  "pendingReview": 8
  },
+ "pendingReview": [
+  {
+   "subpath": "./components/feedback/ProgressBar",
+   "why": [
+    "R2 core family (feedback)"
+   ]
+  },
+  {
+   "subpath": "./components/feedback/Spinner",
+   "why": [
+    "R2 core family (feedback)"
+   ]
+  },
+  {
+   "subpath": "./components/feedback/Toast",
+   "why": [
+    "R2 core family (feedback)"
+   ]
+  },
+  {
+   "subpath": "./components/overlays/AlertDialog",
+   "why": [
+    "R2 core family (overlays)"
+   ]
+  },
+  {
+   "subpath": "./components/overlays/Dialog",
+   "why": [
+    "R2 core family (overlays)"
+   ]
+  },
+  {
+   "subpath": "./components/overlays/Portal",
+   "why": [
+    "R2 core family (overlays)"
+   ]
+  },
+  {
+   "subpath": "./components/overlays/Sheet",
+   "why": [
+    "R2 core family (overlays)"
+   ]
+  },
+  {
+   "subpath": "./components/theme/TronThemeProvider",
+   "why": [
+    "R2 core family (theme)"
+   ]
+  }
+ ],
  "items": [
   {
    "name": "Button",
@@ -36,9 +87,9 @@
    "why": [
     "R1 root barrel export",
     "R2 core family (components/)",
-    "R4 imported by 169 files"
+    "R4 imported by 10 files"
    ],
-   "importCount": 169,
+   "importCount": 10,
    "importCountOtherPackages": 0
   },
   {
@@ -139,7 +190,7 @@
    "why": [
     "R2 core family (components/)"
    ],
-   "importCount": 3,
+   "importCount": 1,
    "importCountOtherPackages": 0
   },
   {
@@ -200,7 +251,7 @@
    "why": [
     "R2 core family (feedback)"
    ],
-   "importCount": 2,
+   "importCount": 0,
    "importCountOtherPackages": 0
   },
   {
@@ -217,10 +268,9 @@
    ],
    "tier": 1,
    "why": [
-    "R2 core family (feedback)",
-    "R4 imported by 211 files"
+    "R2 core family (feedback)"
    ],
-   "importCount": 211,
+   "importCount": 5,
    "importCountOtherPackages": 0
   },
   {
@@ -245,93 +295,6 @@
    "importCountOtherPackages": 0
   },
   {
-   "name": "PrecisionScrubber",
-   "package": "@nyc-tron/ui",
-   "subpath": "./components/forge/inputs/PrecisionScrubber",
-   "importSpecifier": "@nyc-tron/ui/components/forge/inputs/PrecisionScrubber",
-   "source": [
-    "packages/ui/src/components/forge/inputs/PrecisionScrubber.tsx"
-   ],
-   "symbols": [
-    "PrecisionScrubber",
-    "PrecisionScrubberProps"
-   ],
-   "tier": 1,
-   "why": [
-    "R4 imported by 33 files"
-   ],
-   "importCount": 33,
-   "importCountOtherPackages": 0
-  },
-  {
-   "name": "PropertyInspector",
-   "package": "@nyc-tron/ui",
-   "subpath": "./components/forge/inputs/PropertyInspector",
-   "importSpecifier": "@nyc-tron/ui/components/forge/inputs/PropertyInspector",
-   "source": [
-    "packages/ui/src/components/forge/inputs/PropertyInspector.tsx"
-   ],
-   "symbols": [
-    "InspectorProperty",
-    "PropertyInspector",
-    "PropertyInspectorProps",
-    "PropertyValue",
-    "validateInspectorFields"
-   ],
-   "tier": 1,
-   "why": [
-    "R4 imported by 48 files"
-   ],
-   "importCount": 48,
-   "importCountOtherPackages": 0
-  },
-  {
-   "name": "office-controls",
-   "package": "@nyc-tron/ui",
-   "subpath": "./components/forge/office/office-controls",
-   "importSpecifier": "@nyc-tron/ui/components/forge/office/office-controls",
-   "source": [
-    "packages/ui/src/components/forge/office/office-controls.tsx"
-   ],
-   "symbols": [
-    "ChevronGlyph",
-    "CloseMark",
-    "OFFICE_TOUCH_TARGET",
-    "OfficeKeyEvent",
-    "PauseGlyph",
-    "PlayGlyph",
-    "PlusGlyph",
-    "SkipGlyph",
-    "ToolButton",
-    "ToolButtonProps",
-    "officeKey"
-   ],
-   "tier": 1,
-   "why": [
-    "R4 imported by 12 files"
-   ],
-   "importCount": 12,
-   "importCountOtherPackages": 0
-  },
-  {
-   "name": "PanResponderDrag",
-   "package": "@nyc-tron/ui",
-   "subpath": "./components/gestures/PanResponderDrag",
-   "importSpecifier": "@nyc-tron/ui/components/gestures/PanResponderDrag",
-   "source": [
-    "packages/ui/src/components/gestures/PanResponderDrag.tsx"
-   ],
-   "symbols": [
-    "PanResponderDrag"
-   ],
-   "tier": 1,
-   "why": [
-    "R4 imported by 13 files"
-   ],
-   "importCount": 13,
-   "importCountOtherPackages": 0
-  },
-  {
    "name": "IconButton",
    "package": "@nyc-tron/ui",
    "subpath": "./components/IconButton",
@@ -348,7 +311,7 @@
    "why": [
     "R2 core family (components/)"
    ],
-   "importCount": 1,
+   "importCount": 0,
    "importCountOtherPackages": 0
   },
   {
@@ -575,7 +538,7 @@
    "why": [
     "R2 core family (overlays)"
    ],
-   "importCount": 4,
+   "importCount": 2,
    "importCountOtherPackages": 1
   },
   {
@@ -633,10 +596,9 @@
    ],
    "tier": 1,
    "why": [
-    "R2 core family (components/)",
-    "R4 imported by 28 files"
+    "R2 core family (components/)"
    ],
-   "importCount": 28,
+   "importCount": 0,
    "importCountOtherPackages": 0
   },
   {
@@ -659,10 +621,9 @@
    ],
    "tier": 1,
    "why": [
-    "R2 core family (components/)",
-    "R4 imported by 58 files"
+    "R2 core family (components/)"
    ],
-   "importCount": 58,
+   "importCount": 5,
    "importCountOtherPackages": 4
   },
   {
@@ -968,10 +929,9 @@
    ],
    "tier": 1,
    "why": [
-    "R3 shell core",
-    "R4 imported by 13 files"
+    "R3 shell core"
    ],
-   "importCount": 13,
+   "importCount": 7,
    "importCountOtherPackages": 0
   },
   {
@@ -986,6 +946,25 @@
     "PaneSplitter",
     "PaneSplitterProps",
     "SplitAxis"
+   ],
+   "tier": 1,
+   "why": [
+    "R3 shell core"
+   ],
+   "importCount": 1,
+   "importCountOtherPackages": 0
+  },
+  {
+   "name": "PrecisionScrubber",
+   "package": "@nyc-tron/ui",
+   "subpath": "./components/shell/PrecisionScrubber",
+   "importSpecifier": "@nyc-tron/ui/components/shell/PrecisionScrubber",
+   "source": [
+    "packages/ui/src/components/shell/PrecisionScrubber.tsx"
+   ],
+   "symbols": [
+    "PrecisionScrubber",
+    "PrecisionScrubberProps"
    ],
    "tier": 1,
    "why": [
@@ -1033,7 +1012,7 @@
    "why": [
     "R3 shell core"
    ],
-   "importCount": 1,
+   "importCount": 0,
    "importCountOtherPackages": 0
   },
   {
@@ -1119,7 +1098,7 @@
    "why": [
     "R3 shell core"
    ],
-   "importCount": 2,
+   "importCount": 1,
    "importCountOtherPackages": 1
   },
   {
@@ -1227,10 +1206,9 @@
    ],
    "tier": 1,
    "why": [
-    "R3 shell core",
-    "R4 imported by 35 files"
+    "R3 shell core"
    ],
-   "importCount": 35,
+   "importCount": 4,
    "importCountOtherPackages": 1
   },
   {
@@ -1315,7 +1293,7 @@
     "R1 root barrel export",
     "R2 core family (components/)"
    ],
-   "importCount": 9,
+   "importCount": 4,
    "importCountOtherPackages": 0
   },
   {

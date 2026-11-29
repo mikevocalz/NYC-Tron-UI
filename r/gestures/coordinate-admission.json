@@ -1,0 +1,32 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "gestures/coordinate-admission",
+  "title": "coordinate admission",
+  "description": "coordinate admission, a gesture helper module.",
+  "files": [
+    {
+      "path": "packages/ui/src/components/gestures/coordinate-admission.ts",
+      "content": "/** Coordinate changes consume active gestures without replacing native views. */\nexport function createCoordinateAdmission(){\n let boundary:string|undefined,active:string|undefined;\n return {\n  admit(next:string){boundary=next;active=undefined;},\n  invalidate(expected:string){if(boundary===expected){boundary=undefined;active=undefined;}},\n  ready(expected:string){return boundary===expected;},\n  begin(expected:string){if(boundary!==expected)return false;active=expected;return true;},\n  current(expected:string){return boundary===expected&&active===expected;},\n  finish(expected:string){const valid=boundary===expected&&active===expected;if(valid)active=undefined;return valid;},\n  cancel(){active=undefined;},\n };\n}\n/** Restoring an old transient preview bypasses replacement-source write admission. */\nexport function createCoordinatePreviewOwner<T>(){\n let active:{boundary:string;notify:(value:T|null)=>void}|undefined,epoch=0;\n const clear=(expected?:string)=>{if(active&&expected!==undefined&&active.boundary!==expected)return;const old=active;active=undefined;epoch++;old?.notify(null);};\n return {clear,publish(boundary:string,notify:(value:T|null)=>void,value:T){\n  if(active&&(active.boundary!==boundary||active.notify!==notify)){const previous=epoch;clear();if(epoch!==previous+1)return;}\n  if(!active){active={boundary,notify};epoch++;}active.notify(value);\n }};\n}\n/** Raw preview callbacks may synchronously replace the source and its local state. */\nexport function finishCoordinateEdit<T>(current:()=>boolean,update:()=>T|undefined,clear:()=>void,commit:(result:T)=>unknown){\n if(!current())return;\n const result=update();\n if(result===undefined||!current())return;\n clear();\n if(!current())return;\n return commit(result);\n}\n\n/** Geometry observation belongs to the mounted source, independently of write availability. */\nexport function createMeasuredCoordinateOwner(){\n let boundary:string|undefined;\n return {\n  admit(next:string){boundary=next;},\n  invalidate(expected:string){if(boundary===expected)boundary=undefined;},\n  measure(expected:string,width:number){return boundary===expected?(Number.isFinite(width)&&width>0?width:0):undefined;},\n };\n}\n",
+      "type": "registry:lib",
+      "target": "@components/nyc-tron/ui/components/gestures/coordinate-admission.ts"
+    }
+  ],
+  "meta": {
+    "tier": 2,
+    "docs": "generated",
+    "platforms": [],
+    "a11yStatus": "unverified",
+    "package": "@nyc-tron/ui",
+    "subpath": "@nyc-tron/ui/components/gestures/coordinate-admission",
+    "exports": [
+      "createCoordinateAdmission",
+      "createCoordinatePreviewOwner",
+      "createMeasuredCoordinateOwner",
+      "finishCoordinateEdit"
+    ]
+  },
+  "categories": [
+    "primitive"
+  ],
+  "type": "registry:lib"
+}

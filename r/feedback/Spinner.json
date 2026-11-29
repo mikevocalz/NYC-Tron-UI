@@ -1,0 +1,61 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "feedback/Spinner",
+  "title": "Spinner",
+  "description": "Spinner, a feedback component. Props: size, color, colorClassName. SpinnerSize sm | md | lg.",
+  "dependencies": [
+    "@expo/ui@^58.0.0"
+  ],
+  "registryDependencies": [
+    "@nyc-tron/styles"
+  ],
+  "files": [
+    {
+      "path": "packages/ui/src/components/feedback/Spinner.native.tsx",
+      "content": "import { Platform, View } from \"react-native\";\nimport { Host } from \"@expo/ui\";\nimport { ProgressView } from \"@expo/ui/swift-ui\";\nimport { accessibilityLabel as swiftUILabel, controlSize, progressViewStyle, tint } from \"@expo/ui/swift-ui/modifiers\";\nimport { CircularProgressIndicator } from \"@expo/ui/jetpack-compose\";\nimport { semantics, size as composeSize } from \"@expo/ui/jetpack-compose/modifiers\";\nimport { joinClasses } from \"@/components/nyc-tron/ui/components/styles\";\nimport { assertSpinnerSize, type SpinnerProps, type SpinnerSize } from \"@/components/nyc-tron/ui/components/feedback/Spinner.types\";\nexport type { SpinnerProps, SpinnerSize } from \"@/components/nyc-tron/ui/components/feedback/Spinner.types\";\n\nconst SWIFTUI_SIZE:Record<SpinnerSize,\"small\"|\"regular\"|\"large\">={sm:\"small\",md:\"regular\",lg:\"large\"};\nconst COMPOSE_DP:Record<SpinnerSize,number>={sm:20,md:32,lg:48};\n\n/**\n * Indeterminate busy mark on the OS indicator: SwiftUI `ProgressView`\n * (circular) on iOS, Material 3 `CircularProgressIndicator` on Android, both\n * from `@expo/ui`. The label goes into the native control (SwiftUI\n * `accessibilityLabel`, Compose `contentDescription`), so VoiceOver and\n * TalkBack name it; the RN wrapper is not an accessibility element, so the\n * name is read once.\n */\nexport function Spinner({\n  ref,size=\"md\",label=\"Loading\",color,colorClassName:_colorClassName,colorScheme,className,unstyled:_unstyled,style,\n  accessibilityLabel,...rest\n}:SpinnerProps) {\n  assertSpinnerSize(size);\n  const name=accessibilityLabel??label;\n  const indicator=Platform.OS===\"android\"\n    ? <CircularProgressIndicator {...(color===undefined?{}:{color})}\n        modifiers={[composeSize(COMPOSE_DP[size],COMPOSE_DP[size]),semantics({contentDescription:name})]}/>\n    : <ProgressView modifiers={[progressViewStyle(\"circular\"),controlSize(SWIFTUI_SIZE[size]),swiftUILabel(name),\n        ...(color===undefined?[]:[tint(color)])]}/>;\n  return (\n    <View {...rest} ref={ref} style={[{alignSelf:\"flex-start\"},style]} {...{className:joinClasses(className)}}>\n      <Host matchContents {...(colorScheme===undefined?{}:{colorScheme})}>{indicator}</Host>\n    </View>\n  );\n}\n",
+      "type": "registry:ui",
+      "target": "@components/nyc-tron/ui/components/feedback/Spinner.native.tsx"
+    },
+    {
+      "path": "packages/ui/src/components/feedback/Spinner.types.ts",
+      "content": "import type { ComponentRef, Ref } from \"react\";\nimport type { View, ViewProps } from \"react-native\";\n\nexport type SpinnerSize=\"sm\"|\"md\"|\"lg\";\n\n/**\n * Props for `Spinner`. Fork support is noted per prop: \"web\" is the React\n * Native kit build (`Spinner.web`, also used on any host without Expo UI),\n * \"native\" is the Expo UI build (SwiftUI `ProgressView` on iOS, Compose\n * `CircularProgressIndicator` on Android).\n */\nexport interface SpinnerProps extends Omit<ViewProps,\"children\"|\"role\"|\"accessibilityRole\"> {\n  /** web: the `ActivityIndicator` host. native: the RN wrapper around the Expo UI host. */\n  ref?:Ref<ComponentRef<typeof View>>;\n  /**\n   * web: sm is the small indicator drawn at 80%, md the platform small one,\n   * lg the platform large one. native: SwiftUI control size small/regular/large;\n   * Compose 20/32/48dp. @default \"md\"\n   */\n  size?:SpinnerSize;\n  /** What is loading, read by screen readers (both forks). Overridden by `accessibilityLabel`. @default \"Loading\" */\n  label?:string;\n  /**\n   * Indicator color (both forks). React Native's `ActivityIndicator`, its web\n   * build and the Expo UI indicators draw with a color value, not with CSS\n   * text color, so a `text-*` class does not tint them. Leave unset to use the\n   * platform default (SwiftUI and Compose follow the system or Host theme).\n   */\n  color?:string;\n  /** web only: forwarded to Uniwind's ActivityIndicator color mapping (e.g. an `accent-*` class); plain React Native ignores it. */\n  colorClassName?:string;\n  /** native only: appearance for the Expo UI subtree. Omit to follow the system. */\n  colorScheme?:\"light\"|\"dark\";\n  /** web: on the indicator. native: on the RN wrapper. */\n  className?:string;\n  /** The spinner ships no visual classes of its own in either fork; kept for API symmetry. */\n  unstyled?:boolean;\n}\n\nexport const SPINNER_SIZES:readonly SpinnerSize[]=[\"sm\",\"md\",\"lg\"];\n\n/** Throws a RangeError for a size outside {@linkcode SPINNER_SIZES}. */\nexport function assertSpinnerSize(size:string):asserts size is SpinnerSize{\n  if(!(SPINNER_SIZES as readonly string[]).includes(size))throw new RangeError(`Unknown spinner size ${size}`);\n}\n",
+      "type": "registry:lib",
+      "target": "@components/nyc-tron/ui/components/feedback/Spinner.types.ts"
+    },
+    {
+      "path": "packages/ui/src/components/feedback/Spinner.web.tsx",
+      "content": "import { ActivityIndicator } from \"react-native\";\nimport { joinClasses } from \"@/components/nyc-tron/ui/components/styles\";\nimport { assertSpinnerSize, type SpinnerProps, type SpinnerSize } from \"@/components/nyc-tron/ui/components/feedback/Spinner.types\";\nexport type { SpinnerProps, SpinnerSize } from \"@/components/nyc-tron/ui/components/feedback/Spinner.types\";\n\nconst SIZES:Record<SpinnerSize,{native:\"small\"|\"large\";scale:number}>={\n  sm:{native:\"small\",scale:0.8},\n  md:{native:\"small\",scale:1},\n  lg:{native:\"large\",scale:1},\n};\n\n/**\n * Indeterminate busy mark over React Native's `ActivityIndicator` (the web\n * and kit build). Exposes `progressbar` with a busy state and a label in\n * words. Use ProgressBar when the amount of work done is known.\n */\nexport function Spinner({\n  ref,size=\"md\",label=\"Loading\",color,colorClassName,colorScheme:_colorScheme,className,unstyled:_unstyled,style,\n  accessibilityLabel,accessibilityState,...rest\n}:SpinnerProps) {\n  assertSpinnerSize(size);\n  const preset=SIZES[size];\n  return (\n    <ActivityIndicator\n      {...rest}\n      ref={ref}\n      size={preset.native}\n      {...(color===undefined?{}:{color})}\n      {...(colorClassName===undefined?{}:{colorClassName})}\n      style={[preset.scale===1?undefined:{transform:[{scale:preset.scale}]},style]}\n      {...{className:joinClasses(className)}}\n      accessibilityRole=\"progressbar\"\n      accessibilityLabel={accessibilityLabel??label}\n      accessibilityState={{...accessibilityState,busy:true}}\n    />\n  );\n}\n",
+      "type": "registry:ui",
+      "target": "@components/nyc-tron/ui/components/feedback/Spinner.web.tsx"
+    }
+  ],
+  "meta": {
+    "tier": 2,
+    "docs": "generated",
+    "platforms": [
+      "ios",
+      "android",
+      "web"
+    ],
+    "a11yStatus": "unverified",
+    "package": "@nyc-tron/ui",
+    "subpath": "@nyc-tron/ui/components/feedback/Spinner",
+    "exports": [
+      "Spinner",
+      "SpinnerProps",
+      "SpinnerSize"
+    ],
+    "peers": {
+      "react": ">=19.0.0",
+      "react-native": ">=0.88.0"
+    },
+    "optionalPeers": [
+      "@expo/ui"
+    ],
+    "requiresNativeRebuild": true
+  },
+  "categories": [
+    "feedback"
+  ],
+  "type": "registry:ui"
+}

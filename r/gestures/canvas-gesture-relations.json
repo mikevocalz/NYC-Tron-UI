@@ -1,0 +1,39 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "gestures/canvas-gesture-relations",
+  "title": "Canvas Gesture Relations",
+  "description": "Canvas Gesture Relations, a gesture component.",
+  "dependencies": [
+    "react-native-gesture-handler@>=3.3.0 <4"
+  ],
+  "files": [
+    {
+      "path": "packages/ui/src/components/gestures/canvas-gesture-relations.ts",
+      "content": "import {createContext} from 'react';\nimport type {PanGesture,PinchGesture} from 'react-native-gesture-handler';\n/** Native gesture handles stay in React context, outside serialized document state. */\nexport const CanvasGestureRelations=createContext<{gestures:Array<PanGesture|PinchGesture>;onePointerPan:boolean}>({gestures:[],onePointerPan:false});\n",
+      "type": "registry:lib",
+      "target": "@components/nyc-tron/ui/components/gestures/canvas-gesture-relations.ts"
+    }
+  ],
+  "meta": {
+    "tier": 2,
+    "docs": "generated",
+    "platforms": [],
+    "a11yStatus": "unverified",
+    "package": "@nyc-tron/ui",
+    "subpath": "@nyc-tron/ui/components/gestures/canvas-gesture-relations",
+    "exports": [
+      "CanvasGestureRelations"
+    ],
+    "peers": {
+      "react": ">=19.0.0"
+    },
+    "optionalPeers": [
+      "react-native-gesture-handler"
+    ],
+    "requiresNativeRebuild": true
+  },
+  "categories": [
+    "primitive"
+  ],
+  "type": "registry:lib"
+}

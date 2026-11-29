@@ -7,7 +7,7 @@ docs: "generated"
 platforms: []
 category: "shell"
 tokens: []
-registryDependencies: ["@nyc-tron/forge/inputs/PrecisionScrubber"]
+registryDependencies: ["@nyc-tron/shell/PrecisionScrubber"]
 a11yStatus: "unverified"
 ---
 
@@ -24,7 +24,7 @@ Canonical shell name for the shared precision scrubber.
 <!-- generated:begin install source=docs/api-signatures.json,packages/ui/package.json,packages/ui/src/components/shell/NumericScrubField.tsx -->
 - Package: @nyc-tron/ui
 - Peers: react, react-native
-- Requires: @nyc-tron/forge/inputs/PrecisionScrubber
+- Requires: @nyc-tron/shell/PrecisionScrubber
 
 ### Registry install
 

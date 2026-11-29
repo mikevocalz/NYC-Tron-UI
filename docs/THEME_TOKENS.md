@@ -2,7 +2,8 @@
 
 NYC-Tron components ship no colors. Their default (non-`unstyled`) recipes use
 the Tailwind v4 utilities below, and the consuming app's theme CSS must define
-the matching variables for both light and dark appearance. A missing variable
+the matching variables for both light and dark appearance, either its own or
+the optional default in "Default theme and TronThemeProvider". A missing variable
 does not fail the build; the utility silently produces no style, so text can
 end up in the platform-default black on a dark surface.
 
@@ -13,8 +14,8 @@ the caller passes one; otherwise the token applies.
 
 | `TronTheme` key | Variable | Utilities | Used by |
 | --- | --- | --- | --- |
-| `primary` | `--color-primary` | `bg-primary`, `bg-primary/10`, `border-primary`, `text-primary` | Button (primary), NavigationRail selected item, SegmentedControl/TabBar active item, Select chosen option, ListItem and IconButton selected tint, SpreadsheetGrid selected range and fill handle, TreeGrid selected rows; reference tones 1 and 5, sparkline marks, spreadsheet panel checkboxes and selected chips; InkToolbar selected tool and pressure switch; mute on, selected/dragged MIDI note and velocity bar, accented step, chosen beat unit, tap tempo while tapping, downbeat dot |
-| `onPrimary` | `--color-on-primary` | `text-on-primary`, `bg-on-primary` | Text on `primary`; InkToolbar selected tool label; MIDI note end grip and accent dot on `primary` |
+| `primary` | `--color-primary` | `bg-primary`, `bg-primary/10`, `border-primary`, `text-primary` | Button (primary), Switch track (on), Checkbox and Radio checked fill, ProgressBar fill, NavigationRail selected item, SegmentedControl/TabBar active item, Select chosen option, ListItem and IconButton selected tint, SpreadsheetGrid selected range and fill handle, TreeGrid selected rows; reference tones 1 and 5, sparkline marks, spreadsheet panel checkboxes and selected chips; InkToolbar selected tool and pressure switch; mute on, selected/dragged MIDI note and velocity bar, accented step, chosen beat unit, tap tempo while tapping, downbeat dot |
+| `onPrimary` | `--color-on-primary` | `text-on-primary`, `bg-on-primary`, `border-on-primary` | Text on `primary`; kit Checkbox check and dash marks (`border-on-primary`) and kit Switch thumb ring when on, used only where the kit fallback draws (on web @expo/ui draws the Switch thumb and the Checkbox check itself); the web Checkbox's indeterminate dash; InkToolbar selected tool label; MIDI note end grip and accent dot on `primary` |
 | `surfaceRaised` | `--color-surface-raised` | `bg-surface-raised` | Card, Button (secondary), rail, tables, Forge controls, PrecisionScrubber buttons and active scale; HsvPicker thumb inner ring; LevelFader card; InkToolbar; Office cluster: toolbars, read-aloud transport, comment cards, empty slides |
 | `surfaceSunken` | `--color-surface-sunken` | `bg-surface-sunken` | Card (sunken), Select trigger, SegmentedControl well, table and tree headers, sort chips, inputs, waveform lane, XY pad, graph canvas and node title bars; HsvPicker steppers; LevelFader rail, thumb and step buttons; LevelMeter track, DevicePairingDialog device rows; InkToolbar size and opacity steppers; Office cluster: text fields, filmstrip background, list preview |
 | `border` | `--color-border` | `border-border` | Every bordered surface; InkToolbar dividers and swatch rings |
@@ -112,6 +113,189 @@ appearances, which is fine for dividers but below the 3:1 WCAG 1.4.11 asks
 for when a border is the only visible edge of an input; raise it in your
 palette if you rely on borders alone to show a text field.
 
+## Expo UI universal components on web
+
+On web, `Switch`, `Checkbox`, `Textarea` and `Sheet` render @expo/ui's
+universal components, which do not read the `--color-*` tokens. They read
+`--expo-ui-*` variables that their `Host` declares in its own stylesheet, with
+fixed light and dark values. These are the variables the four components use,
+and the Tron token each one takes:
+
+| `--expo-ui-*` variable | Read by | Tron token |
+| --- | --- | --- |
+| `--expo-ui-primary-500` | Switch track (on), Checkbox box (checked), TextInput focus border | `--color-primary` (`primary`) |
+| `--expo-ui-gray-300` | Switch track (off), Checkbox border (unchecked) | `--color-text-muted` (`textMuted`) |
+| `--expo-ui-gray-200` | TextInput border | `--color-border` (`border`) |
+| `--expo-ui-gray-500` | TextInput placeholder | `--color-text-muted` (`textMuted`) |
+| `--expo-ui-gray-900` | TextInput text | `--color-text` (`text`) |
+| `--expo-ui-background` | TextInput fill, Checkbox box (unchecked) | `--color-surface-sunken` (`surfaceSunken`) |
+| `--expo-ui-foreground` | Switch and Checkbox built-in label text | `--color-text` (`text`) |
+
+NYC-Tron's components set these on their own `Host` element, so they follow
+the app's tokens with no extra CSS (`expoUiWebHostStyle` in
+`packages/ui/src/components/expo-ui-web-model.ts`). When an app passes an
+explicit `color` to `Switch` or `Checkbox`, that color becomes the Host's
+`seedColor` and replaces `--color-primary` for that control.
+
+An app that renders @expo/ui's universal components itself can map them in
+its global stylesheet. Each value is a Tron variable, so the one block follows
+the app's light and dark tokens. `!important` is needed because the Host's
+stylesheet loads after the app's and writes the primary scale inline; the `*`
+rule also overrides any `seedColor` the app sets.
+
+```css
+:root,
+[data-theme] {
+  --expo-ui-background: var(--color-surface-sunken) !important;
+  --expo-ui-foreground: var(--color-text) !important;
+  --expo-ui-gray-200: var(--color-border) !important;
+  --expo-ui-gray-300: var(--color-text-muted) !important;
+  --expo-ui-gray-500: var(--color-text-muted) !important;
+  --expo-ui-gray-900: var(--color-text) !important;
+}
+
+* {
+  --expo-ui-primary-500: var(--color-primary) !important;
+}
+```
+
+`expoUiCssVariables(theme)` in `@nyc-tron/core/theme` returns the same map
+with a validated theme's literal colors, for a host element that cannot use
+the CSS variables.
+
+The universal `BottomSheet` reads none of these variables. Its web panel is
+white, or black in dark mode, and its grabber is drawn for a light panel.
+`Sheet` passes `containerColor="var(--color-surface-raised)"` so the panel
+takes the app's surface; the grabber color does not follow it and can be
+faint on a dark surface. On iOS and Android the sheet chrome is the
+platform's, and Tron's content inside it is token styled.
+
+The web Checkbox's indeterminate state is drawn by NYC-Tron over the
+universal box: the box takes `--expo-ui-primary-500` (so it follows the same
+primary or explicit `color`) and the dash takes `--color-on-primary`.
+
+Known limit: the Switch thumb and the Checkbox check mark are white. With a
+light `primary` (the reference dark value is `#7aa7ff`) they are low
+contrast; pass a darker `color` or a darker dark-mode `primary` if that
+matters for your palette.
+
+## Default theme and TronThemeProvider
+
+Theming through the app's own CSS variables, as above, stays the default and
+needs nothing below. For apps that want a working palette without writing
+one, NYC-Tron ships an optional neutral default theme and a provider.
+Components are unchanged: they still read only the semantic tokens, so an
+app can override single tokens or replace the default entirely.
+
+| Export | Import path |
+| --- | --- |
+| `tronLightTheme`, `tronDarkTheme`, `tronThemeStylesheet()` | `@nyc-tron/core/presets/tron` |
+| `createTronTheme(base, overrides)`, `TronThemeOverrides` | `@nyc-tron/core/theme` |
+| Default stylesheet (CSS `@import` only) | `@nyc-tron/core/theme.css` |
+| `TronThemeProvider`, `useTronTheme()` | `@nyc-tron/ui/components/theme/TronThemeProvider` |
+
+### Stylesheet
+
+```css
+@import "tailwindcss";
+@import "uniwind";
+@import "@nyc-tron/core/theme.css";
+@source "../node_modules/@nyc-tron/ui/dist/components";
+```
+
+The file puts the radius tokens in `@theme` and every token under Uniwind's
+`light` and `dark` variants, with the values in the table below. To change a
+token, redefine it in your own stylesheet after the import. Import it from
+CSS: a JavaScript import of `@nyc-tron/core/theme.css` resolves to the
+presets module, not the stylesheet. `light` is a Uniwind variant, so a
+Tailwind app without Uniwind uses the CSS under "Reference light and dark
+values" instead.
+
+### Provider
+
+```tsx
+import { createTronTheme } from "@nyc-tron/core/theme";
+import { tronLightTheme } from "@nyc-tron/core/presets/tron";
+import { TronThemeProvider, useTronTheme } from "@nyc-tron/ui/components/theme/TronThemeProvider";
+
+// Default theme, light or dark from the system appearance.
+<TronThemeProvider>{app}</TronThemeProvider>
+
+// Fixed appearance.
+<TronThemeProvider colorScheme="dark">{app}</TronThemeProvider>
+
+// One token changed; the rest validated from the base.
+const brand = createTronTheme(tronLightTheme, { colors: { primary: "#6d28d9" } });
+<TronThemeProvider theme={brand}>{app}</TronThemeProvider>
+```
+
+| Prop | Default | Meaning |
+| --- | --- | --- |
+| `theme` | `tronLightTheme`, or `tronDarkTheme` when the scheme is dark | Used as-is in every appearance when set |
+| `colorScheme` | `"system"` | `"light"`, `"dark"`, or `"system"` (React Native `useColorScheme()`, light when unknown) |
+| `children` | | |
+
+`useTronTheme()` returns `{ theme, colorScheme, variables }` from the nearest
+provider, or `null` when there is none.
+
+The provider passes the theme to Uniwind's `ScopedVariables` (Uniwind is an
+optional peer; this subpath needs it):
+
+- **Web:** a `display: contents` element whose inline style sets every Tron
+  token and the `--expo-ui-*` variables listed above, so components and
+  @expo/ui's universal Switch, Checkbox and TextInput below it take the
+  theme's colors through the cascade.
+- **iOS and Android:** Uniwind resolves `className` utilities below the
+  provider against the theme's tokens; tokens the theme leaves out fall
+  through to the app's Uniwind theme. Native @expo/ui controls (SwiftUI,
+  Compose) draw with platform colors and read no CSS variables.
+- The app's stylesheet must still declare the tokens, for example with the
+  import above, or Tailwind does not generate the utilities the components
+  use. With a Uniwind release that has no `ScopedVariables`, the theme is
+  available through `useTronTheme()` only.
+
+Checked here: unit and source tests, type checking and the package build.
+The provider has not been run on an iOS or Android device or simulator, or
+in a browser test, in this change.
+
+### Default values
+
+| Token | Light | Dark |
+| --- | --- | --- |
+| `primary` | `#1f5fd1` | `#7aa7ff` |
+| `onPrimary` | `#ffffff` | `#0b1730` |
+| `surfaceRaised` | `#ffffff` | `#1b1f26` |
+| `surfaceSunken` | `#f1f3f6` | `#12151a` |
+| `border` | `#7a8799` | `#6b7584` |
+| `text` | `#15181d` | `#e8ebf0` |
+| `textMuted` | `#5a626e` | `#a3abb7` |
+| `danger` | `#b42318` | `#ff8a80` |
+| `onDanger` | `#ffffff` | `#2b0703` |
+| `accent` | `#1f7a6d` | `#5fd0bf` |
+| `info` | `#1d5fa8` | `#8ab8ff` |
+| `success` | `#1e7a3c` | `#6fd08c` |
+| `focus` | `#1f5fd1` | `#7aa7ff` |
+| `controlRadius` / `cardRadius` | 8 / 12 | 8 / 12 |
+
+`shape.borderWidth` is 1, `density` is `comfortable` and motion is 120 / 240
+ms in both. They are the reference values above with a darker light `border`
+and a lighter dark `border`, so a bordered input meets WCAG 1.4.11 on its own.
+Measured WCAG 2.1 contrast, light / dark:
+
+| Pair | Light | Dark |
+| --- | --- | --- |
+| `text` on `surfaceRaised` / `surfaceSunken` | 17.79 / 16.01 | 13.83 / 15.31 |
+| `textMuted` on `surfaceRaised` / `surfaceSunken` | 6.16 / 5.54 | 7.14 / 7.90 |
+| `onPrimary` on `primary` | 5.81 | 7.46 |
+| `onDanger` on `danger` | 6.57 | 8.11 |
+| `border` against `surfaceRaised` / `surfaceSunken` | 3.65 / 3.28 | 3.54 / 3.92 |
+| `focus` against `surfaceRaised` / `surfaceSunken` | 5.81 / 5.22 | 6.93 / 7.67 |
+
+`packages/core/tests/tron-theme.test.mjs` fails if a text pair drops below
+4.5:1, `border`, `focus` or a status color drops below 3:1 against either
+surface, or `theme.css` stops matching the TypeScript values. The web Switch
+thumb limit above still applies to the dark `primary`.
+
 ## Decision records
 
 **2026-11-04: align `TronTheme` keys with the class tokens (BUILD).**
@@ -141,3 +325,21 @@ uncolored. Reference values are 6.45:1 (info) and 5.38:1 (success) on
 text colors, though the components only use them for borders and marks.
 
 Recovery phase 5 consumers: WorkspaceHost, WorkspacePresetSwitcher, ContextualToolbar, FileImportExportSheet, ColorPickerDialog and presenter ink chrome use the existing surface/text/primary/accent/border/danger/focus tokens. Presenter stroke colors are document/session values supplied by the app; they are not theme defaults. No new global tokens were added.
+
+**2026-11-27: map @expo/ui's web variables onto the Tron tokens (BUILD).**
+Switch, Checkbox, Textarea and the new Sheet render @expo/ui's universal
+components on web, as NYC-MON does, instead of NYC-Tron's own web forks.
+Those components color themselves from `--expo-ui-*` variables with fixed
+values, so a Tron theme would not reach them. Each component writes the
+mapping in "Expo UI universal components on web" onto its own Host, the same
+mapping is published as CSS for apps that use @expo/ui directly and as
+`EXPO_UI_TOKEN_MAP` / `expoUiCssVariables` in core, and
+`packages/core/tests/expo-ui-theme.test.mjs` fails if the CSS block and the
+map disagree. No new Tron tokens were added.
+
+**2026-11-28: optional default theme and `TronThemeProvider` (BUILD).**
+The owner asked for provider theming like React Native Paper or NativeBase:
+wrap the app, get a working light and dark theme, override tokens. The
+provider and presets are additive. Components still read only the semantic
+tokens and hardcode no colors, the app-owned CSS variable path is unchanged,
+and the presets stay off the core barrel. No new tokens were added.

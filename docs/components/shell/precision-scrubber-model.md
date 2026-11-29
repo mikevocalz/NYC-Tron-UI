@@ -16,7 +16,7 @@ a11yStatus: "unverified"
 ## Purpose
 
 <!-- generated:begin purpose source=packages/ui/src/components/shell/precision-scrubber-model.ts -->
-Alias of forge/inputs/precision-scrubber-model, kept for the `@nyc-tron/ui/components/shell/precision-scrubber-model` subpath.
+_Not documented._
 <!-- generated:end purpose -->
 
 ## Install

@@ -39,7 +39,7 @@ Install @nyc-tron/ui from the release tarball (README, "Installing from a releas
 
 ### Dependencies
 
-- `../Toolbar` (`Toolbar`, `density="compact"`), `./MenuButton` (`MenuButton`), `../forge/toggle-a11y` (`webToggleProps`), `../styles` (`joinClasses`), `./contextual-toolbar-model`.
+- `../Toolbar` (`Toolbar`, `density="compact"`), `./MenuButton` (`MenuButton`), `../forms/toggle-a11y` (`webToggleProps`), `../styles` (`joinClasses`), `./contextual-toolbar-model`.
 - External: `react`, `react-native`, `zustand` (optional peer).
 
 A hidden, zero-height, `opacity:0` copy of every applicable item is rendered to measure widths (`accessibilityElementsHidden`, `importantForAccessibility="no-hide-descendants"`, `aria-hidden`).
@@ -99,7 +99,7 @@ Tailwind default classes (no token): `px-3` 1, `gap-2` 1, `opacity-50` 1, `text-
 
 - UNVERIFIED: `Toolbar` layout and its own a11y role; only the props passed (`density`, `actionsLabel`, `actions`, `unstyled`) were read here.
 - UNVERIFIED: `MenuButton` open and focus-return behaviour for the "More" menu.
-- UNVERIFIED: `webToggleProps` output; the file `forge/toggle-a11y.ts` was not read.
+- UNVERIFIED: `webToggleProps` output; the file `forms/toggle-a11y.ts` was not read.
 - UNVERIFIED: first-render overflow result. Widths come from `onLayout` of the hidden measuring copies, so the first frame uses the 96 fallback width per item.
 
 ## Variants

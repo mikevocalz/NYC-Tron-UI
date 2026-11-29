@@ -1,0 +1,42 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "gestures/useEditorPan",
+  "title": "use Editor Pan",
+  "description": "use Editor Pan, a gesture hook. Exports useEditorPan.",
+  "dependencies": [
+    "react-native-gesture-handler@>=3.3.0 <4"
+  ],
+  "registryDependencies": [
+    "@nyc-tron/gestures/canvas-gesture-relations"
+  ],
+  "files": [
+    {
+      "path": "packages/ui/src/components/gestures/useEditorPan.ts",
+      "content": "import {useContext,useLayoutEffect,useRef} from 'react';\nimport {usePanGesture} from 'react-native-gesture-handler';\nimport {CanvasGestureRelations} from '@/components/nyc-tron/ui/components/gestures/canvas-gesture-relations';\n\n/** RNGH 3 single-contact editing, composed with the containing canvas navigator. */\nexport function useEditorPan({disabled=false,boundary=0,onBegin,onMove,onRelease,onCancel}: {\n disabled?:boolean;boundary?:string|number;onBegin:()=>void;onMove:(dx:number,dy:number)=>void;onRelease:()=>void;onCancel:()=>void;\n}){\n const relations=useContext(CanvasGestureRelations);\n const latest=useRef({onBegin,onMove,onRelease,onCancel});\n const session=useRef<{x:number;y:number;active:boolean}|null>(null);\n const rejected=useRef(false);\n useLayoutEffect(()=>{latest.current={onBegin,onMove,onRelease,onCancel};});\n const cancel=()=>{const s=session.current;session.current=null;if(s?.active)latest.current.onCancel();};\n useLayoutEffect(()=>{cancel();},[disabled,boundary]);\n useLayoutEffect(()=>()=>{cancel();},[]);\n return usePanGesture({enabled:!disabled,runOnJS:true,minDistance:0,maxPointers:1,simultaneousWith:relations.gestures,\n  onBegin:event=>{rejected.current=event.numberOfPointers!==1;session.current={x:event.absoluteX,y:event.absoluteY,active:false};},\n  onTouchesDown:event=>{if(event.numberOfTouches!==1){rejected.current=true;cancel();}},\n  onActivate:()=>{const s=session.current;if(!s||rejected.current)return;s.active=true;latest.current.onBegin();},\n  onUpdate:event=>{const s=session.current;if(s?.active&&!rejected.current)latest.current.onMove(event.absoluteX-s.x,event.absoluteY-s.y);},\n  onTouchesUp:event=>{const s=session.current,touch=event.changedTouches[0];if(!s?.active||!touch||rejected.current)return;session.current=null;latest.current.onMove(touch.absoluteX-s.x,touch.absoluteY-s.y);latest.current.onRelease();},\n  onTouchesCancel:()=>{rejected.current=true;cancel();},\n  onDeactivate:event=>{const s=session.current;if(!s)return;if(event.canceled||rejected.current)cancel();else if(s.active){session.current=null;latest.current.onMove(event.absoluteX-s.x,event.absoluteY-s.y);latest.current.onRelease();}},\n  onFinalize:()=>{cancel();},\n });\n}\n",
+      "type": "registry:lib",
+      "target": "@components/nyc-tron/ui/components/gestures/useEditorPan.ts"
+    }
+  ],
+  "meta": {
+    "tier": 2,
+    "docs": "generated",
+    "platforms": [],
+    "a11yStatus": "unverified",
+    "package": "@nyc-tron/ui",
+    "subpath": "@nyc-tron/ui/components/gestures/useEditorPan",
+    "exports": [
+      "useEditorPan"
+    ],
+    "peers": {
+      "react": ">=19.0.0"
+    },
+    "optionalPeers": [
+      "react-native-gesture-handler"
+    ],
+    "requiresNativeRebuild": true
+  },
+  "categories": [
+    "primitive"
+  ],
+  "type": "registry:lib"
+}

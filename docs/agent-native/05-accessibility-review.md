@@ -245,7 +245,7 @@ Source: `packages/ui/src/components/FieldGroup.tsx`
 
 ### PrecisionScrubber
 
-Source: `packages/ui/src/components/forge/inputs/PrecisionScrubber.tsx`
+Source: `packages/ui/src/components/shell/PrecisionScrubber.tsx`
 
 - (a) Contrast: Label text-text and unit text-text-muted 17.79/13.83:1 / 6.16/7.14:1; error text-danger 6.57/7.24:1. Ticks and rail take scaleColor and accentColor from the caller, or bg-border 1.58/1.58:1 (:181-185); ticks use opacity 0.55 for minor marks. Forced-colors branch uses CanvasText and Highlight.
 - (b) Focus and keyboard: Focus tracked in store (:163-164); keyboard handler onKeyDown with focusable={!blocked} (:116, :157). Step buttons are Pressables. Windows, macOS, QNX: no Platform.OS branch in the file, focus visuals are the host's (GU1).

@@ -2,7 +2,7 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "gestures/PanResponderDrag",
   "title": "Pan Responder Drag",
-  "description": "Single-touch drag transport on React Native PanResponder, no gesture-handler dependency, for React Native and web.",
+  "description": "Pan Responder Drag, a gesture component.",
   "registryDependencies": [
     "@nyc-tron/gestures/drag-transport"
   ],
@@ -21,10 +21,10 @@
     }
   ],
   "meta": {
-    "tier": 1,
-    "docs": "handwritten",
+    "tier": 2,
+    "docs": "generated",
     "platforms": [],
-    "a11yStatus": "reviewed-pass",
+    "a11yStatus": "unverified",
     "package": "@nyc-tron/ui",
     "subpath": "@nyc-tron/ui/components/gestures/PanResponderDrag",
     "exports": [

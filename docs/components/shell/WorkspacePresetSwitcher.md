@@ -39,7 +39,7 @@ Install @nyc-tron/ui from the release tarball (README, "Installing from a releas
 
 ### Dependencies
 
-- `./MenuButton.tsx` (also `CommandMenuItem`), `./workspace-preset-model.ts`, `../Button.tsx`, `../TextField.tsx`, `../forge/announce.ts`, `../overlays/popover-position.ts` (`placePopover`, `Rect2D`), `../styles.ts`.
+- `./MenuButton.tsx` (also `CommandMenuItem`), `./workspace-preset-model.ts`, `../Button.tsx`, `../TextField.tsx`, `../feedback/announce.ts`, `../overlays/popover-position.ts` (`placePopover`, `Rect2D`), `../styles.ts`.
 - External: `react`, `react-native` (`Modal`, `ScrollView`, `Pressable`), `zustand`, `zustand/vanilla` (optional peer).
 
 ## Props

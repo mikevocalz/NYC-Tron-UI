@@ -71,28 +71,10 @@
    "description": "Form layout wrapper with titled sections and footer text, exposed as FieldGroup.Section, for React Native."
   },
   {
-   "id": "forge/inputs/PrecisionScrubber",
+   "id": "shell/PrecisionScrubber",
    "name": "PrecisionScrubber",
    "title": "Precision Scrubber",
    "description": "Drag-to-scrub number control with fine, normal and coarse modes, detents, preview and commit callbacks, for React Native; web forced-colors."
-  },
-  {
-   "id": "forge/inputs/PropertyInspector",
-   "name": "PropertyInspector",
-   "title": "Property Inspector",
-   "description": "Form built from a field list of number, choice, boolean and text properties, committing one change at a time, for React Native."
-  },
-  {
-   "id": "forge/office/office-controls",
-   "name": "office-controls",
-   "title": "Office Controls",
-   "description": "ToolButton with checked and mixed toggle state, plus play, pause, skip, plus and chevron glyphs, for React Native; web aria-pressed."
-  },
-  {
-   "id": "gestures/PanResponderDrag",
-   "name": "PanResponderDrag",
-   "title": "Pan Responder Drag",
-   "description": "Single-touch drag transport on React Native PanResponder, no gesture-handler dependency, for React Native and web."
   },
   {
    "id": "IconButton",

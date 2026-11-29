@@ -4,7 +4,7 @@ Status: phase 1 step 4. Binds decisions 11 (two tiers), 28 (registry hosting) an
 
 Files:
 
-- `copy.json`: the 64 tier 1 titles and descriptions (`items`) and the CLI message copy (`messages`).
+- `copy.json`: the 61 tier 1 titles and descriptions (`items`) and the CLI message copy (`messages`).
 - `tier2-describe.mjs`: the deterministic tier 2 generator. `node docs/agent-native/tier2-describe.mjs` writes `tier2-copy.json` (497 items).
 - `retrieval-queries.json`, `retrieval-eval.mjs`: the query set and the BM25 scorer. `node docs/agent-native/retrieval-eval.mjs [--copy copy.v1.json] [--verbose] [--json]`.
 - `copy.v1.json`: the first draft, kept so the "before" numbers reproduce.
@@ -13,7 +13,7 @@ Files:
 
 The reader is an agent that runs `shadcn search @nyc-tron <query>` and sees `title` and `description` per hit. It cannot open the doc page until it picks an item, so the description has to carry the decision.
 
-Rules applied to all 64:
+Rules applied to all 61:
 
 1. One sentence, at most 140 characters (the longest is 140). A check in section 6 enforces it.
 2. Open with the plain noun an agent would search for (`Segmented control`, `Data table`, `Context menu`), then the two or three facts that tell this item from its neighbours: a variant set, a data shape, a distinguishing behaviour.
@@ -143,7 +143,7 @@ BM25 is a proxy. `shadcn search` does its own matching, and an agent that uses e
 | First draft (`copy.v1.json`) | 97.0% | 97.0% | q29 |
 | Final (`copy.json`) | 100.0% | 100.0% | none |
 
-Scored against the full corpus as it stood then (59 tier 1 items plus 497 generated tier 2 descriptions; tier 1 has 64 now and the queries were not rerun), tier 1 recall@3 and recall@5 are the same, 97.0% before and 100.0% after, so the generated tier 2 text does not crowd tier 1 out on these queries. Tier 2 queries (4) against the full corpus: recall@3 87.5%, recall@5 100.0% (before and after, since tier 2 text did not change for this). The one miss at 3 is q37 `color wheel picker`: `ColorWheel` ranks 2nd and `ColorDiscPicker` 5th behind `ColorGradingWheels`.
+Scored against the full corpus as it stood then (59 tier 1 items plus 497 generated tier 2 descriptions; tier 1 has 61 now and the queries were not rerun), tier 1 recall@3 and recall@5 are the same, 97.0% before and 100.0% after, so the generated tier 2 text does not crowd tier 1 out on these queries. Tier 2 queries (4) against the full corpus: recall@3 87.5%, recall@5 100.0% (before and after, since tier 2 text did not change for this). The one miss at 3 is q37 `color wheel picker`: `ColorWheel` ranks 2nd and `ColorDiscPicker` 5th behind `ColorGradingWheels`.
 
 **What changed between before and after, and how much to trust it.** The single miss on the frozen set was q29, `dockable panels that adapt to foldable screens`, with `shell/AdaptiveDock` at rank 7. The first draft said "Dock of tabbed and floating panels ... respects fold features". The final says "Dockable panel layout ... avoids foldable hinges". Both added words are accurate (the handoff documents `FoldFeature` hinge handling in `AdaptiveDock` and `PaneSplitter`), but "dockable" and "foldable" are the query's words. Read the 100.0% as one edit that adds two correct words the query also used.
 
@@ -215,5 +215,5 @@ Notes:
 node docs/agent-native/tier2-describe.mjs        # 497 tier 2 items, 0 over 140 chars
 node docs/agent-native/retrieval-eval.mjs        # final numbers
 node docs/agent-native/retrieval-eval.mjs --copy copy.v1.json   # first-draft numbers
-node -e 'const c=require("./docs/agent-native/copy.json");console.log(c.items.length,Math.max(...c.items.map(i=>i.description.length)))'   # 64 140
+node -e 'const c=require("./docs/agent-native/copy.json");console.log(c.items.length,Math.max(...c.items.map(i=>i.description.length)))'   # 61 140
 ```
