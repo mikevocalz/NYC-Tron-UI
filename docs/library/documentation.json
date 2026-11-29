@@ -3,10 +3,10 @@
   "verification": {
     "path": "website/generated/verification.json"
   },
-  "manifestSha256": "0f4f47d173c64a32458404538718a0079e9a770eb10aabf03a9352cc12b30a80",
+  "manifestSha256": "dde2d61aae5038505a6f39f2a2ef0252d43eed488e9b13168f08afcb613477c6",
   "ownerConfirmation": "pending",
   "source": "website/src/App.tsx",
-  "componentCount": 164,
+  "componentCount": 169,
   "components": [
     {
       "id": "@nyc-tron/expo-controls#NativeDropdown",
@@ -3175,6 +3175,146 @@
       "dataSha256": "ebf862df42a242844bcf9436a577e06295e53c7381fa4fc30dd70e1170fc0e4a",
       "pageSourceSha256": "f426de3b54562803e84cb318e438a2315819845acc27ff2bd014ad07394bc8b8",
       "exampleSha256": "8f83f116f1c686d5aacd993fa9d43bbeb5c8e319a060018a48d90da81325803b",
+      "exampleStatus": "platform example; runtime verification pending",
+      "unresolvedExampleProps": []
+    },
+    {
+      "id": "@nyc-tron/ui/components/layout/Divider#Divider",
+      "importPath": "@nyc-tron/ui/components/layout/Divider",
+      "symbol": "Divider",
+      "route": "/components/ui-divider-b75af60623/",
+      "page": "website/dist/components/ui-divider-b75af60623/index.html",
+      "pageSource": "website/src/App.tsx",
+      "data": "website/dist/data/components/ui-divider-b75af60623.json",
+      "propsSources": [
+        {
+          "snapshot": "docs/api-signatures.json",
+          "declaration": "@nyc-tron/ui/dist/components/layout/Divider.d.ts#Divider"
+        }
+      ],
+      "accessibilityNotes": [
+        "Provide a meaningful accessible name for interactive content. Preserve focus order, text scaling and reduced-motion preferences.",
+        "The platform table records measured support, not screen-reader speech or physical input acceptance."
+      ],
+      "stability": null,
+      "proposedStability": "preview",
+      "example": "website/generated/examples/ui-divider-b75af60623.tsx",
+      "pageSha256": "256e2dcfe35524fa968af294c4872c1d5dae8de18e0ef6b356654b39dda2cfc4",
+      "dataSha256": "7800f1b9bcb2cf306cd8291845308267f2c0b98790cb8073bfb81e82597591af",
+      "pageSourceSha256": "f426de3b54562803e84cb318e438a2315819845acc27ff2bd014ad07394bc8b8",
+      "exampleSha256": "ae720adf98830d4707c2049f92696b323da69a3baa27bd659cacadee219a15c4",
+      "exampleStatus": "platform example; runtime verification pending",
+      "unresolvedExampleProps": []
+    },
+    {
+      "id": "@nyc-tron/ui/components/layout/Row#Row",
+      "importPath": "@nyc-tron/ui/components/layout/Row",
+      "symbol": "Row",
+      "route": "/components/ui-row-88c869de09/",
+      "page": "website/dist/components/ui-row-88c869de09/index.html",
+      "pageSource": "website/src/App.tsx",
+      "data": "website/dist/data/components/ui-row-88c869de09.json",
+      "propsSources": [
+        {
+          "snapshot": "docs/api-signatures.json",
+          "declaration": "@nyc-tron/ui/dist/components/layout/Row.d.ts#Row"
+        }
+      ],
+      "accessibilityNotes": [
+        "Provide a meaningful accessible name for interactive content. Preserve focus order, text scaling and reduced-motion preferences.",
+        "The platform table records measured support, not screen-reader speech or physical input acceptance."
+      ],
+      "stability": null,
+      "proposedStability": "preview",
+      "example": "website/generated/examples/ui-row-88c869de09.tsx",
+      "pageSha256": "9fb485233ce8f4b76df1af279a04f2d52f36464254a01b6cc64ef8cd0699336e",
+      "dataSha256": "5489695fc5280f078c7b17bbc3e8d980a7a6423a10e73b6bdfd3c159f3f7a960",
+      "pageSourceSha256": "f426de3b54562803e84cb318e438a2315819845acc27ff2bd014ad07394bc8b8",
+      "exampleSha256": "ea7b7a2b0316bbd64fb9edc51264b5b7110ce620a96cc442968206369fb3ca9a",
+      "exampleStatus": "platform example; runtime verification pending",
+      "unresolvedExampleProps": []
+    },
+    {
+      "id": "@nyc-tron/ui/components/layout/Spacer#Spacer",
+      "importPath": "@nyc-tron/ui/components/layout/Spacer",
+      "symbol": "Spacer",
+      "route": "/components/ui-spacer-25f7043cc8/",
+      "page": "website/dist/components/ui-spacer-25f7043cc8/index.html",
+      "pageSource": "website/src/App.tsx",
+      "data": "website/dist/data/components/ui-spacer-25f7043cc8.json",
+      "propsSources": [
+        {
+          "snapshot": "docs/api-signatures.json",
+          "declaration": "@nyc-tron/ui/dist/components/layout/Spacer.d.ts#Spacer"
+        }
+      ],
+      "accessibilityNotes": [
+        "Provide a meaningful accessible name for interactive content. Preserve focus order, text scaling and reduced-motion preferences.",
+        "The platform table records measured support, not screen-reader speech or physical input acceptance."
+      ],
+      "stability": null,
+      "proposedStability": "preview",
+      "example": "website/generated/examples/ui-spacer-25f7043cc8.tsx",
+      "pageSha256": "b60a114a54e454c04e3def79bb99e97cc4afa493fb973578d9957711ed3304da",
+      "dataSha256": "42680e9f54cb07dc737441ae44dcdd232f3b79210fbe1bf92bb2b5064e1befd7",
+      "pageSourceSha256": "f426de3b54562803e84cb318e438a2315819845acc27ff2bd014ad07394bc8b8",
+      "exampleSha256": "6efbe76f27430c0c84df637b14c81f1b5a83e13a3b664b423ced07a2fc73b2a3",
+      "exampleStatus": "platform example; runtime verification pending",
+      "unresolvedExampleProps": []
+    },
+    {
+      "id": "@nyc-tron/ui/components/layout/Stack#Stack",
+      "importPath": "@nyc-tron/ui/components/layout/Stack",
+      "symbol": "Stack",
+      "route": "/components/ui-stack-e897cbc167/",
+      "page": "website/dist/components/ui-stack-e897cbc167/index.html",
+      "pageSource": "website/src/App.tsx",
+      "data": "website/dist/data/components/ui-stack-e897cbc167.json",
+      "propsSources": [
+        {
+          "snapshot": "docs/api-signatures.json",
+          "declaration": "@nyc-tron/ui/dist/components/layout/Stack.d.ts#Stack"
+        }
+      ],
+      "accessibilityNotes": [
+        "Provide a meaningful accessible name for interactive content. Preserve focus order, text scaling and reduced-motion preferences.",
+        "The platform table records measured support, not screen-reader speech or physical input acceptance."
+      ],
+      "stability": null,
+      "proposedStability": "preview",
+      "example": "website/generated/examples/ui-stack-e897cbc167.tsx",
+      "pageSha256": "482a527c5ff971fc57f7193a8e338300191ea66fd22ebe47f0f63365a26d4ad9",
+      "dataSha256": "1538cf0addea1f454f2ca73fa5b6b8502d8f792330b9bde671e86f032b47c5ae",
+      "pageSourceSha256": "f426de3b54562803e84cb318e438a2315819845acc27ff2bd014ad07394bc8b8",
+      "exampleSha256": "714fcd39b04544be1e7779caa1e7ab8f276ce522954ee21a624a88578f986821",
+      "exampleStatus": "platform example; runtime verification pending",
+      "unresolvedExampleProps": []
+    },
+    {
+      "id": "@nyc-tron/ui/components/layout/Text#Text",
+      "importPath": "@nyc-tron/ui/components/layout/Text",
+      "symbol": "Text",
+      "route": "/components/ui-text-2266b267de/",
+      "page": "website/dist/components/ui-text-2266b267de/index.html",
+      "pageSource": "website/src/App.tsx",
+      "data": "website/dist/data/components/ui-text-2266b267de.json",
+      "propsSources": [
+        {
+          "snapshot": "docs/api-signatures.json",
+          "declaration": "@nyc-tron/ui/dist/components/layout/Text.d.ts#Text"
+        }
+      ],
+      "accessibilityNotes": [
+        "Provide a meaningful accessible name for interactive content. Preserve focus order, text scaling and reduced-motion preferences.",
+        "The platform table records measured support, not screen-reader speech or physical input acceptance."
+      ],
+      "stability": null,
+      "proposedStability": "preview",
+      "example": "website/generated/examples/ui-text-2266b267de.tsx",
+      "pageSha256": "36779082e74b2a16ccb3abcc87ccd9100a44936bca877851e2a1e3c2c1a53050",
+      "dataSha256": "4bf780db695651c25beb7497d2d279ccc524178baad638c29cee1b20d68edcd4",
+      "pageSourceSha256": "f426de3b54562803e84cb318e438a2315819845acc27ff2bd014ad07394bc8b8",
+      "exampleSha256": "cd688fb88f67e070c5ba30c6386a1f9fb4b3e2b1231e93b5e2595152cfc62401",
       "exampleStatus": "platform example; runtime verification pending",
       "unresolvedExampleProps": []
     },
