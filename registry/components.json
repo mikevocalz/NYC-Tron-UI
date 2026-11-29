@@ -13773,7 +13773,7 @@
       ],
       "example": {
         "status": "platform example; runtime verification pending",
-        "code": "import * as React from \"react\";\nimport { Text } from \"react-native\";\nimport { Spacer as Component } from \"@nyc-tron/ui/components/layout/Spacer\";\n\n// Minimal controlled data. Connect callbacks to your app's Zustand store.\nconst props = {\n\n} satisfies React.ComponentProps<typeof Component>;\n\nexport default function Example() {\n  return <Component {...props} />;\n}\n",
+        "code": "import * as React from \"react\";\nimport { Text } from \"react-native\";\nimport { Spacer as Component } from \"@nyc-tron/ui/components/layout/Spacer\";\n\n// Minimal controlled data. Connect callbacks to your app's Zustand store.\nconst props = {\n    \"size\": 4,\n} satisfies React.ComponentProps<typeof Component>;\n\nexport default function Example() {\n  return <Component {...props} />;\n}\n",
         "limitations": []
       },
       "accessibility": [

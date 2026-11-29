@@ -224,7 +224,7 @@ import { Spacer as Component } from "@nyc-tron/ui/components/layout/Spacer";
 
 // Minimal controlled data. Connect callbacks to your app's Zustand store.
 const props = {
-
+    "size": 4,
 } satisfies React.ComponentProps<typeof Component>;
 
 export default function Example() {
