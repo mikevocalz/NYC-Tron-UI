@@ -1,0 +1,6 @@
+# Native calendar controls — draft / preview
+Expo SDK 58's @expo/ui community DateTimePicker renders SwiftUI on iOS and Material 3 on Android. The new leaf CalendarDatePicker is a controlled civil-date selector, not the appointment scheduler. Use the existing Moyo schedule's lanes, time geometry, snap policy and event drag as the source of truth for the scheduler; extract them rather than add another calendar library. Preserve application theme and calendar IANA time zone at the adapter boundary.
+- [Expo SDK 58 DateTimePicker](https://docs.expo.dev/versions/latest/sdk/ui/drop-in-replacements/datetimepicker/)
+- [SwiftUI](https://docs.expo.dev/versions/latest/sdk/ui/swift-ui/datepicker/)
+- [Compose](https://docs.expo.dev/versions/latest/sdk/ui/jetpack-compose/datetimepicker/)
+Before declaring stable: regenerate lockfile (Expo UI patch alignment), run package typecheck/build and civil-day tests in multiple TZs; prove native selected day (including Android UTC conversion), width, VoiceOver/TalkBack, theme and external value changes on iOS/Android and browser; add catalog stories and verify package export classification. QNX/Marathon and other native targets are not qualified by this draft. No publish or release classification change.
