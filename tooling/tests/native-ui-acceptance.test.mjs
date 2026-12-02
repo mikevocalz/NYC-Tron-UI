@@ -93,6 +93,12 @@ test("the native driver is an immutable official tool and its flows contain no i
   assert.doesNotMatch(runner, /stages\.length\s*\?/);
 });
 
+test("the workspace pilot reveals its tab with bounded touches inside the family strip", () => {
+  const baseline = readFileSync(new URL("../native/ui-flows/workspace-baseline.yaml", import.meta.url), "utf8");
+  assert.match(baseline, /- repeat:\s+times: 3\s+while:\s+notVisible: "workspace"\s+commands:\s+- swipe:\s+from:\s+id: "library-family-scroll"\s+point: "90%, 50%"\s+direction: LEFT\s+- assertVisible: "workspace"\s+- tapOn: "workspace"/);
+  assert.match(baseline, /- assertVisible: "Canvas edits 0"[\s\S]+- tapOn: "Edit canvas state"[\s\S]+- assertVisible: "Canvas edits 1"/);
+});
+
 test("both installed native jobs require the real UI runner and retain semantic and image artifacts", () => {
   const workflow = readFileSync(new URL("../../.github/workflows/native-controls-port.yml", import.meta.url), "utf8");
   for (const platform of ["ios", "android"]) {

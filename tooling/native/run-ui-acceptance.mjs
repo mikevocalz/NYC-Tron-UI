@@ -252,7 +252,14 @@ try {
   // acceptance. No recovery rule is extended to the new workspace flows.
   const observations = [];
   const observeWorkspace = (name, labels, screenshots) => {
-    const tree = flow(name, labels, screenshots);
+    let tree;
+    try {
+      tree = flow(name, labels, screenshots);
+    } catch (cause) {
+      const logPath = join(output, name + "-maestro.log");
+      const detail = existsSync(logPath) ? readFileSync(logPath, "utf8").trim().slice(-4000) : "";
+      throw new Error(name + " failed: " + cause.message + (detail ? "\n" + detail : ""), { cause });
+    }
     const state = workspaceObservation(tree);
     observations.push({ name, hierarchy: name + "-hierarchy.json",
       hierarchySha256: hash(join(output, name + "-hierarchy.json")), state });

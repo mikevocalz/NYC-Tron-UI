@@ -6,6 +6,19 @@ name: Workspace pilot edit baseline
 - extendedWaitUntil:
     visible: "Search assets"
     timeout: 90000
+# The family strip is wider than a phone. Swipe inside the strip, never over
+# the body below it, and keep the tab tap and all state assertions mandatory.
+- repeat:
+    times: 3
+    while:
+      notVisible: "workspace"
+    commands:
+      - swipe:
+          from:
+            id: "library-family-scroll"
+            point: "90%, 50%"
+          direction: LEFT
+- assertVisible: "workspace"
 - tapOn: "workspace"
 - assertVisible: "Harbor"
 - assertVisible: "Canvas edits 0"
