@@ -5,7 +5,7 @@ import type {
   HeadingProps, LinkProps, SemanticBaseProps, SemanticBlockProps, SemanticTextProps,
 } from "./types.ts";
 
-export { Input } from "./Input.tsx";
+export { Input } from "./Input.web.tsx";
 export type {
   HeadingLevel, HeadingProps, InputProps, InputType, LinkProps,
   SemanticBaseProps, SemanticBlockProps, SemanticTextProps,

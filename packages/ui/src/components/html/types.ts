@@ -42,11 +42,14 @@ export type LinkProps=SemanticTextProps&{
    */
   onPress?:(event:GestureResponderEvent)=>void;
 };
-export type InputType="text"|"search"|"email"|"url"|"tel"|"number"|"password";
+export type InputType="text"|"search"|"email"|"url"|"tel"|"number"|"password"|"date"|"time";
 export type InputProps=Omit<TextInputProps,"id">&{
   id?:string;
   /** Maps to the platform keyboard and secure entry; never a file input (use FilePicker). @default "text" */
   type?:InputType;
+  /** Browser constraints for date/time; native adapters enforce the civil range. */
+  min?:string;
+  max?:string;
   className?:string;
   "aria-label"?:string;
 };

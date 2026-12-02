@@ -946,6 +946,8 @@ Props:
 - `aria-label?: string | undefined`: Alias for accessibilityLabel https://reactnative.dev/docs/view#accessibilitylabel https://github.com/facebook/react-native/issues/34424
 - `className?: string | undefined`
 - `id?: string | undefined`
+- `max?: string | undefined`
+- `min?: string | undefined`
 - `type?: InputType | undefined`
 - Inherits 180 React Native props from TextInputProps, ViewProps (react-native@0.88.1, react-native@0.88.1/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#GestureResponderHandlers declarations).
 

@@ -935,6 +935,35 @@
           }
         }
       ],
+      "./CalendarDatePicker": [
+        {
+          "target": "./dist/components/CalendarDatePicker.web.d.ts",
+          "conditions": {
+            "types": "./dist/components/CalendarDatePicker.web.d.ts",
+            "qnx": "./dist/components/CalendarDatePicker.fallback.js",
+            "marathon": "./dist/components/CalendarDatePicker.fallback.js",
+            "windows": "./dist/components/CalendarDatePicker.fallback.js",
+            "macos": "./dist/components/CalendarDatePicker.fallback.js",
+            "browser": "./dist/components/CalendarDatePicker.web.js",
+            "react-native": "./dist/components/CalendarDatePicker.native.js",
+            "default": "./dist/components/CalendarDatePicker.web.js"
+          },
+          "symbols": {
+            "CalendarDatePicker": [
+              "@nyc-tron/expo-controls/dist/components/CalendarDatePicker.web.d.ts#CalendarDatePicker"
+            ],
+            "CalendarDatePickerProps": [
+              "@nyc-tron/expo-controls/dist/components/CalendarDatePicker.types.d.ts#CalendarDatePickerProps"
+            ],
+            "CalendarTimePicker": [
+              "@nyc-tron/expo-controls/dist/components/CalendarDatePicker.web.d.ts#CalendarTimePicker"
+            ],
+            "CalendarTimePickerProps": [
+              "@nyc-tron/expo-controls/dist/components/CalendarDatePicker.types.d.ts#CalendarTimePickerProps"
+            ]
+          }
+        }
+      ],
       "./ContextMenu": [
         {
           "target": "./dist/components/ContextMenu.web.d.ts",
@@ -3381,6 +3410,27 @@
           }
         }
       ],
+      "./components/feedback/LoadingSkeleton": [
+        {
+          "target": "./dist/components/feedback/LoadingSkeleton.d.ts",
+          "conditions": {
+            "types": "./dist/components/feedback/LoadingSkeleton.d.ts",
+            "react-native": "./dist/components/feedback/LoadingSkeleton.js",
+            "default": "./dist/components/feedback/LoadingSkeleton.js"
+          },
+          "symbols": {
+            "LoadingSkeleton": [
+              "@nyc-tron/ui/dist/components/feedback/LoadingSkeleton.d.ts#LoadingSkeleton"
+            ],
+            "LoadingSkeletonProps": [
+              "@nyc-tron/ui/dist/components/feedback/LoadingSkeleton.d.ts#LoadingSkeletonProps"
+            ],
+            "LoadingSkeletonVariant": [
+              "@nyc-tron/ui/dist/components/feedback/LoadingSkeleton.d.ts#LoadingSkeletonVariant"
+            ]
+          }
+        }
+      ],
       "./components/feedback/ProgressBar": [
         {
           "target": "./dist/components/feedback/ProgressBar.web.d.ts",
@@ -4279,7 +4329,7 @@
               "@nyc-tron/ui/dist/components/html/types.d.ts#HeadingProps"
             ],
             "Input": [
-              "@nyc-tron/ui/dist/components/html/Input.d.ts#Input"
+              "@nyc-tron/ui/dist/components/html/Input.web.d.ts#Input"
             ],
             "InputProps": [
               "@nyc-tron/ui/dist/components/html/types.d.ts#InputProps"
@@ -4361,6 +4411,24 @@
             ],
             "ContentFrameProps": [
               "@nyc-tron/ui/dist/components/layout/ContentFrame.d.ts#ContentFrameProps"
+            ]
+          }
+        }
+      ],
+      "./components/layout/Divider": [
+        {
+          "target": "./dist/components/layout/Divider.d.ts",
+          "conditions": {
+            "types": "./dist/components/layout/Divider.d.ts",
+            "react-native": "./dist/components/layout/Divider.js",
+            "default": "./dist/components/layout/Divider.js"
+          },
+          "symbols": {
+            "Divider": [
+              "@nyc-tron/ui/dist/components/layout/Divider.d.ts#Divider"
+            ],
+            "DividerProps": [
+              "@nyc-tron/ui/dist/components/layout/Divider.d.ts#DividerProps"
             ]
           }
         }
@@ -8081,6 +8149,50 @@
         "@nyc-tron/core/dist/window-lifecycle.d.ts#WindowRegistryState"
       ]
     },
+    "@nyc-tron/expo-controls/dist/components/CalendarDatePicker.types.d.ts#CalendarControlProps": {
+      "signatures": [
+        "interface CalendarControlProps {\n    value: string;\n    onChange: (value: string) => void;\n    label: string;\n    disabled?: boolean;\n    testID?: string;\n    className?: string;\n    accentColor?: string;\n    colorScheme?: \"light\" | \"dark\";\n    formatHint?: string;\n}"
+      ],
+      "references": []
+    },
+    "@nyc-tron/expo-controls/dist/components/CalendarDatePicker.types.d.ts#CalendarDatePickerProps": {
+      "signatures": [
+        "export interface CalendarDatePickerProps extends CalendarControlProps {\n    minimumDate?: string;\n    maximumDate?: string;\n    min?: string;\n    max?: string;\n}"
+      ],
+      "references": [
+        "@nyc-tron/expo-controls/dist/components/CalendarDatePicker.types.d.ts#CalendarControlProps"
+      ]
+    },
+    "@nyc-tron/expo-controls/dist/components/CalendarDatePicker.types.d.ts#CalendarTimePickerProps": {
+      "signatures": [
+        "export interface CalendarTimePickerProps extends CalendarControlProps {\n}"
+      ],
+      "references": [
+        "@nyc-tron/expo-controls/dist/components/CalendarDatePicker.types.d.ts#CalendarControlProps"
+      ]
+    },
+    "@nyc-tron/expo-controls/dist/components/CalendarDatePicker.web.d.ts#CalendarDatePicker": {
+      "signatures": [
+        "export declare function CalendarDatePicker(props: CalendarDatePickerProps): import(\"react\").JSX.Element;"
+      ],
+      "references": [
+        "@nyc-tron/expo-controls/dist/components/CalendarDatePicker.types.d.ts#CalendarDatePickerProps",
+        "@types/react@19.3.0/index.d.ts#$module",
+        "@types/react@19.3.0/index.d.ts#React.JSX",
+        "@types/react@19.3.0/index.d.ts#React.JSX.Element"
+      ]
+    },
+    "@nyc-tron/expo-controls/dist/components/CalendarDatePicker.web.d.ts#CalendarTimePicker": {
+      "signatures": [
+        "export declare function CalendarTimePicker(props: CalendarTimePickerProps): import(\"react\").JSX.Element;"
+      ],
+      "references": [
+        "@nyc-tron/expo-controls/dist/components/CalendarDatePicker.types.d.ts#CalendarTimePickerProps",
+        "@types/react@19.3.0/index.d.ts#$module",
+        "@types/react@19.3.0/index.d.ts#React.JSX",
+        "@types/react@19.3.0/index.d.ts#React.JSX.Element"
+      ]
+    },
     "@nyc-tron/expo-controls/dist/components/ContextMenu.types.d.ts#ContextMenuProps": {
       "signatures": [
         "export interface ContextMenuProps {\n    readonly accessibilityLabel: string;\n    readonly actions: readonly TronMenuAction[];\n    readonly onAction: (id: string) => void;\n    readonly children: ReactNode;\n    readonly scope?: string;\n    readonly disabled?: boolean;\n    readonly testID?: string;\n}"
@@ -10686,6 +10798,33 @@
         "typescript@6.0.3/lib/lib.es5.d.ts#Omit"
       ]
     },
+    "@nyc-tron/ui/dist/components/feedback/LoadingSkeleton.d.ts#LoadingSkeleton": {
+      "signatures": [
+        "export declare function LoadingSkeleton({ variant, count, className, style, testID }: LoadingSkeletonProps): import(\"react\").JSX.Element;"
+      ],
+      "references": [
+        "@nyc-tron/ui/dist/components/feedback/LoadingSkeleton.d.ts#LoadingSkeletonProps",
+        "@types/react@19.3.0/index.d.ts#$module",
+        "@types/react@19.3.0/index.d.ts#React.JSX",
+        "@types/react@19.3.0/index.d.ts#React.JSX.Element"
+      ]
+    },
+    "@nyc-tron/ui/dist/components/feedback/LoadingSkeleton.d.ts#LoadingSkeletonProps": {
+      "signatures": [
+        "export interface LoadingSkeletonProps extends Pick<ViewProps, \"style\" | \"testID\"> {\n    variant?: LoadingSkeletonVariant;\n    count?: number;\n    className?: string;\n}"
+      ],
+      "references": [
+        "@nyc-tron/ui/dist/components/feedback/LoadingSkeleton.d.ts#LoadingSkeletonVariant",
+        "react-native@0.88.1/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#ViewProps",
+        "typescript@6.0.3/lib/lib.es5.d.ts#Pick"
+      ]
+    },
+    "@nyc-tron/ui/dist/components/feedback/LoadingSkeleton.d.ts#LoadingSkeletonVariant": {
+      "signatures": [
+        "export type LoadingSkeletonVariant = \"line\" | \"card\" | \"avatar\" | \"custom\";"
+      ],
+      "references": []
+    },
     "@nyc-tron/ui/dist/components/feedback/ProgressBar.types.d.ts#ProgressBarProps": {
       "signatures": [
         "export interface ProgressBarProps extends Omit<ViewProps, \"children\" | \"role\" | \"accessibilityRole\" | \"accessibilityValue\"> {\n    ref?: Ref<ComponentRef<typeof View>>;\n    value?: number;\n    min?: number;\n    max?: number;\n    indeterminate?: boolean;\n    label?: string;\n    showValue?: boolean;\n    valueText?: (value: number, context: ProgressValueContext) => string;\n    busyText?: string;\n    tone?: ProgressBarTone;\n    size?: ProgressBarSize;\n    color?: string;\n    colorScheme?: \"light\" | \"dark\";\n    className?: string;\n    labelClassName?: string;\n    valueClassName?: string;\n    trackClassName?: string;\n    fillClassName?: string;\n    unstyled?: boolean;\n}"
@@ -12054,9 +12193,9 @@
         "@nyc-tron/ui/dist/components/gestures/value-gesture.d.ts#ValueGestureCallbacks"
       ]
     },
-    "@nyc-tron/ui/dist/components/html/Input.d.ts#Input": {
+    "@nyc-tron/ui/dist/components/html/Input.web.d.ts#Input": {
       "signatures": [
-        "export declare function Input({ type, id, className, ...props }: InputProps): import(\"react\").JSX.Element;"
+        "export declare function Input(props: InputProps): import(\"react\").JSX.Element;"
       ],
       "references": [
         "@nyc-tron/ui/dist/components/html/types.d.ts#InputProps",
@@ -12222,7 +12361,7 @@
     },
     "@nyc-tron/ui/dist/components/html/types.d.ts#InputProps": {
       "signatures": [
-        "export type InputProps = Omit<TextInputProps, \"id\"> & {\n    id?: string;\n    type?: InputType;\n    className?: string;\n    \"aria-label\"?: string;\n};"
+        "export type InputProps = Omit<TextInputProps, \"id\"> & {\n    id?: string;\n    type?: InputType;\n    min?: string;\n    max?: string;\n    className?: string;\n    \"aria-label\"?: string;\n};"
       ],
       "references": [
         "@nyc-tron/ui/dist/components/html/types.d.ts#InputType",
@@ -12232,7 +12371,7 @@
     },
     "@nyc-tron/ui/dist/components/html/types.d.ts#InputType": {
       "signatures": [
-        "export type InputType = \"text\" | \"search\" | \"email\" | \"url\" | \"tel\" | \"number\" | \"password\";"
+        "export type InputType = \"text\" | \"search\" | \"email\" | \"url\" | \"tel\" | \"number\" | \"password\" | \"date\" | \"time\";"
       ],
       "references": []
     },
@@ -12342,6 +12481,27 @@
         "react-native@0.88.1/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#ViewProps"
       ]
     },
+    "@nyc-tron/ui/dist/components/layout/Divider.d.ts#Divider": {
+      "signatures": [
+        "export declare function Divider({ orientation, inset, className, style, ...rest }: DividerProps): import(\"react\").JSX.Element;"
+      ],
+      "references": [
+        "@nyc-tron/ui/dist/components/layout/Divider.d.ts#DividerProps",
+        "@types/react@19.3.0/index.d.ts#$module",
+        "@types/react@19.3.0/index.d.ts#React.JSX",
+        "@types/react@19.3.0/index.d.ts#React.JSX.Element"
+      ]
+    },
+    "@nyc-tron/ui/dist/components/layout/Divider.d.ts#DividerProps": {
+      "signatures": [
+        "export interface DividerProps extends Omit<ViewProps, \"children\"> {\n    orientation?: \"horizontal\" | \"vertical\";\n    inset?: StackSpace;\n    className?: string;\n}"
+      ],
+      "references": [
+        "@nyc-tron/ui/dist/components/layout/stack-spacing.d.ts#StackSpace",
+        "react-native@0.88.1/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#ViewProps",
+        "typescript@6.0.3/lib/lib.es5.d.ts#Omit"
+      ]
+    },
     "@nyc-tron/ui/dist/components/layout/SceneFrame.d.ts#SceneFrame": {
       "signatures": [
         "export declare function SceneFrame({ aspectRatio, className, unstyled, style, ...rest }: SceneFrameProps): import(\"react\").JSX.Element;"
@@ -12360,6 +12520,20 @@
       "references": [
         "react-native@0.88.1/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#ViewProps"
       ]
+    },
+    "@nyc-tron/ui/dist/components/layout/stack-spacing.d.ts#StackSpace": {
+      "signatures": [
+        "export type StackSpace = (typeof steps)[number];"
+      ],
+      "references": [
+        "@nyc-tron/ui/dist/components/layout/stack-spacing.d.ts#steps"
+      ]
+    },
+    "@nyc-tron/ui/dist/components/layout/stack-spacing.d.ts#steps": {
+      "signatures": [
+        "declare const steps: readonly [\n    0,\n    0.25,\n    0.5,\n    0.75,\n    1,\n    1.5,\n    2,\n    2.5,\n    3,\n    3.5,\n    4\n];"
+      ],
+      "references": []
     },
     "@nyc-tron/ui/dist/components/local-store.d.ts#LocalStore": {
       "signatures": [

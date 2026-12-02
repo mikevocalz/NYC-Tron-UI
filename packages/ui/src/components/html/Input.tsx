@@ -4,10 +4,10 @@ import type { InputProps, InputType } from "./types.ts";
 
 const KEYBOARD:Record<InputType,KeyboardTypeOptions>={
   text:"default",search:"web-search",email:"email-address",url:"url",
-  tel:"phone-pad",number:"decimal-pad",password:"default",
+  tel:"phone-pad",number:"decimal-pad",password:"default",date:"default",time:"default",
 };
 const INPUT_MODE:Record<InputType,TextInputProps["inputMode"]>={
-  text:"text",search:"search",email:"email",url:"url",tel:"tel",number:"decimal",password:"text",
+  text:"text",search:"search",email:"email",url:"url",tel:"tel",number:"decimal",password:"text",date:"text",time:"text",
 };
 
 /**
@@ -16,7 +16,7 @@ const INPUT_MODE:Record<InputType,TextInputProps["inputMode"]>={
  * field with helper and error text use TextField; this is the bare control
  * Forge's semantic set exposes. At least 44pt tall.
  */
-export function Input({type="text",id,className,...props}:InputProps) {
+export function Input({type="text",id,className,min:_min,max:_max,...props}:InputProps) {
   return (
     <TextInput
       {...props}

@@ -395,6 +395,16 @@
       "react-native": "./dist/components/feedback/StatusDot.js",
       "default": "./dist/components/feedback/StatusDot.js"
     },
+    "./components/feedback/LoadingSkeleton": {
+      "types": "./dist/components/feedback/LoadingSkeleton.d.ts",
+      "react-native": "./dist/components/feedback/LoadingSkeleton.js",
+      "default": "./dist/components/feedback/LoadingSkeleton.js"
+    },
+    "./components/layout/Divider": {
+      "types": "./dist/components/layout/Divider.d.ts",
+      "react-native": "./dist/components/layout/Divider.js",
+      "default": "./dist/components/layout/Divider.js"
+    },
     "./components/layout/SceneFrame": {
       "types": "./dist/components/layout/SceneFrame.d.ts",
       "react-native": "./dist/components/layout/SceneFrame.js",

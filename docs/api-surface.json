@@ -20,6 +20,7 @@
   ],
   "@nyc-tron/expo-controls": [
     ".",
+    "./CalendarDatePicker",
     "./ContextMenu",
     "./FindReplacePopover",
     "./NativeActionMenu",
@@ -113,6 +114,7 @@
     "./components/feedback/Banner",
     "./components/feedback/EmptyState",
     "./components/feedback/ErrorMessage",
+    "./components/feedback/LoadingSkeleton",
     "./components/feedback/ProgressBar",
     "./components/feedback/Spinner",
     "./components/feedback/StatusDot",
@@ -150,6 +152,7 @@
     "./components/html",
     "./components/layout/AdaptiveColumns",
     "./components/layout/ContentFrame",
+    "./components/layout/Divider",
     "./components/layout/SceneFrame",
     "./components/local-store",
     "./components/navigation/CollapsibleDrawer",

@@ -262,5 +262,7 @@ except where named above.
 OptionPicker, StatusDot, SceneFrame, StatCard and Lightbox adapt component
 contracts from Universal Spatial Starter (`mikevocalz/universal-spatial-starter`),
 PRs #118, #120 and #122. DaySchedule adapts the read-only admin schedule
-and layout from PR #94. Copyright (c) 2026 Michael Allen; Copyright (c) 2025 Gursel Cakar.
+and layout from PR #94. CalendarDatePicker, CalendarTimePicker and
+LoadingSkeleton adapt the Starter control contracts at
+33ede201399ac3d54e78a3f4e39d8cca9489dc69. Copyright (c) 2026 Michael Allen; Copyright (c) 2025 Gursel Cakar.
 License: `licenses/UNIVERSAL-SPATIAL-STARTER-MIT.txt`.

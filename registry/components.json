@@ -14,7 +14,7 @@
   "inputs": [
     {
       "path": "docs/library/components.json",
-      "sha256": "eedae992763ed46f2a917b4828c434001e3bbceb81b9e158fab0ff168bfbce1d"
+      "sha256": "6c1cc625a632d9a98adc9dd93856196364bb3bceb6ba53836c0f8d4491eaa3e5"
     }
   ],
   "ownerConfirmation": "pending",
@@ -63,11 +63,11 @@
     }
   },
   "summary": {
-    "componentCount": 170,
-    "preferredImportCount": 158,
+    "componentCount": 174,
+    "preferredImportCount": 162,
     "groupCount": 22,
     "proposedStable": 10,
-    "proposedPreview": 160
+    "proposedPreview": 164
   },
   "guides": [
     {
@@ -447,13 +447,14 @@
         "general components"
       ],
       "docs": "llms/ui-feedback.txt",
-      "count": 10,
-      "preferredCount": 10,
+      "count": 11,
+      "preferredCount": 11,
       "symbols": [
         "Badge",
         "Banner",
         "EmptyState",
         "ErrorMessage",
+        "LoadingSkeleton",
         "ProgressBar",
         "Spinner",
         "StatusDot",
@@ -527,12 +528,13 @@
         "general components"
       ],
       "docs": "llms/ui-layout.txt",
-      "count": 4,
-      "preferredCount": 4,
+      "count": 5,
+      "preferredCount": 5,
       "symbols": [
         "AdaptiveColumn",
         "AdaptiveColumns",
         "ContentFrame",
+        "Divider",
         "SceneFrame"
       ]
     },
@@ -655,9 +657,11 @@
         "general components"
       ],
       "docs": "llms/expo-controls.txt",
-      "count": 10,
-      "preferredCount": 9,
+      "count": 12,
+      "preferredCount": 11,
       "symbols": [
+        "CalendarDatePicker",
+        "CalendarTimePicker",
         "ContextMenu",
         "FindReplacePopover",
         "NativeActionMenu",
@@ -928,6 +932,232 @@
       ],
       "declarationIdentities": [
         "@nyc-tron/expo-controls/dist/components/NativeDropdown.d.ts#NativeDropdown"
+      ]
+    },
+    {
+      "name": "expo-controls-calendardatepicker-37fd69b686",
+      "id": "@nyc-tron/expo-controls/CalendarDatePicker#CalendarDatePicker",
+      "title": "CalendarDatePicker",
+      "symbol": "CalendarDatePicker",
+      "description": "CalendarDatePicker is a general component exported by @nyc-tron/expo-controls. Its public contract is shown below; the consuming app owns its appearance and state.",
+      "package": "@nyc-tron/expo-controls",
+      "importPath": "@nyc-tron/expo-controls/CalendarDatePicker",
+      "import": "import { CalendarDatePicker } from \"@nyc-tron/expo-controls/CalendarDatePicker\";",
+      "preferred": true,
+      "preferredId": null,
+      "aliases": [],
+      "category": "general components",
+      "group": "expo-controls",
+      "docs": "llms/expo-controls.txt",
+      "stability": {
+        "label": null,
+        "proposed": "preview",
+        "ownerConfirmation": "pending",
+        "reason": "Shipped public component proposed as preview until its individual library evidence packet and owner-confirmed semver promise are complete."
+      },
+      "platforms": {
+        "ios": "not verified",
+        "android": "not verified",
+        "web": "not verified",
+        "macos": "not verified",
+        "windows": "not verified",
+        "visionos": "not verified",
+        "quest": "not verified",
+        "pico": "not verified"
+      },
+      "platformEvidence": [],
+      "props": [
+        {
+          "name": "accentColor",
+          "type": "string | undefined",
+          "required": false
+        },
+        {
+          "name": "className",
+          "type": "string | undefined",
+          "required": false
+        },
+        {
+          "name": "colorScheme",
+          "type": "\"light\" | \"dark\" | undefined",
+          "required": false
+        },
+        {
+          "name": "disabled",
+          "type": "boolean | undefined",
+          "required": false
+        },
+        {
+          "name": "formatHint",
+          "type": "string | undefined",
+          "required": false
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "max",
+          "type": "string | undefined",
+          "required": false
+        },
+        {
+          "name": "maximumDate",
+          "type": "string | undefined",
+          "required": false
+        },
+        {
+          "name": "min",
+          "type": "string | undefined",
+          "required": false
+        },
+        {
+          "name": "minimumDate",
+          "type": "string | undefined",
+          "required": false
+        },
+        {
+          "name": "onChange",
+          "type": "(value: string) => void",
+          "required": true
+        },
+        {
+          "name": "testID",
+          "type": "string | undefined",
+          "required": false
+        },
+        {
+          "name": "value",
+          "type": "string",
+          "required": true
+        }
+      ],
+      "propsFrom": "./dist/components/CalendarDatePicker.web.d.ts",
+      "inheritedProps": {
+        "count": 0,
+        "from": [],
+        "sources": []
+      },
+      "otherContracts": [],
+      "signatures": [
+        "export declare function CalendarDatePicker(props: CalendarDatePickerProps): import(\"react\").JSX.Element;"
+      ],
+      "example": {
+        "status": "platform example; runtime verification pending",
+        "code": "import * as React from \"react\";\nimport { Text } from \"react-native\";\nimport { CalendarDatePicker as Component } from \"@nyc-tron/expo-controls/CalendarDatePicker\";\n\n// Minimal controlled data. Connect callbacks to your app's Zustand store.\nconst props = {\n    \"label\": \"Example\",\n    \"onChange\": () => {},\n    \"value\": \"2026-12-08\",\n} satisfies React.ComponentProps<typeof Component>;\n\nexport default function Example() {\n  return <Component {...props} />;\n}\n",
+        "limitations": []
+      },
+      "accessibility": [
+        "Provide a meaningful accessible name for interactive content. Preserve focus order, text scaling and reduced-motion preferences.",
+        "The platform table records measured support, not screen-reader speech or physical input acceptance.",
+        "Keep the visible label associated with the control. Announce value and validation changes; offer a keyboard or non-drag alternative."
+      ],
+      "declarationIdentities": [
+        "@nyc-tron/expo-controls/dist/components/CalendarDatePicker.web.d.ts#CalendarDatePicker"
+      ]
+    },
+    {
+      "name": "expo-controls-calendartimepicker-d5495caacb",
+      "id": "@nyc-tron/expo-controls/CalendarDatePicker#CalendarTimePicker",
+      "title": "CalendarTimePicker",
+      "symbol": "CalendarTimePicker",
+      "description": "CalendarTimePicker is a general component exported by @nyc-tron/expo-controls. Its public contract is shown below; the consuming app owns its appearance and state.",
+      "package": "@nyc-tron/expo-controls",
+      "importPath": "@nyc-tron/expo-controls/CalendarDatePicker",
+      "import": "import { CalendarTimePicker } from \"@nyc-tron/expo-controls/CalendarDatePicker\";",
+      "preferred": true,
+      "preferredId": null,
+      "aliases": [],
+      "category": "general components",
+      "group": "expo-controls",
+      "docs": "llms/expo-controls.txt",
+      "stability": {
+        "label": null,
+        "proposed": "preview",
+        "ownerConfirmation": "pending",
+        "reason": "Shipped public component proposed as preview until its individual library evidence packet and owner-confirmed semver promise are complete."
+      },
+      "platforms": {
+        "ios": "not verified",
+        "android": "not verified",
+        "web": "not verified",
+        "macos": "not verified",
+        "windows": "not verified",
+        "visionos": "not verified",
+        "quest": "not verified",
+        "pico": "not verified"
+      },
+      "platformEvidence": [],
+      "props": [
+        {
+          "name": "accentColor",
+          "type": "string | undefined",
+          "required": false
+        },
+        {
+          "name": "className",
+          "type": "string | undefined",
+          "required": false
+        },
+        {
+          "name": "colorScheme",
+          "type": "\"light\" | \"dark\" | undefined",
+          "required": false
+        },
+        {
+          "name": "disabled",
+          "type": "boolean | undefined",
+          "required": false
+        },
+        {
+          "name": "formatHint",
+          "type": "string | undefined",
+          "required": false
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "onChange",
+          "type": "(value: string) => void",
+          "required": true
+        },
+        {
+          "name": "testID",
+          "type": "string | undefined",
+          "required": false
+        },
+        {
+          "name": "value",
+          "type": "string",
+          "required": true
+        }
+      ],
+      "propsFrom": "./dist/components/CalendarDatePicker.web.d.ts",
+      "inheritedProps": {
+        "count": 0,
+        "from": [],
+        "sources": []
+      },
+      "otherContracts": [],
+      "signatures": [
+        "export declare function CalendarTimePicker(props: CalendarTimePickerProps): import(\"react\").JSX.Element;"
+      ],
+      "example": {
+        "status": "platform example; runtime verification pending",
+        "code": "import * as React from \"react\";\nimport { Text } from \"react-native\";\nimport { CalendarTimePicker as Component } from \"@nyc-tron/expo-controls/CalendarDatePicker\";\n\n// Minimal controlled data. Connect callbacks to your app's Zustand store.\nconst props = {\n    \"label\": \"Example\",\n    \"onChange\": () => {},\n    \"value\": \"09:30\",\n} satisfies React.ComponentProps<typeof Component>;\n\nexport default function Example() {\n  return <Component {...props} />;\n}\n",
+        "limitations": []
+      },
+      "accessibility": [
+        "Provide a meaningful accessible name for interactive content. Preserve focus order, text scaling and reduced-motion preferences.",
+        "The platform table records measured support, not screen-reader speech or physical input acceptance.",
+        "Keep the visible label associated with the control. Announce value and validation changes; offer a keyboard or non-drag alternative."
+      ],
+      "declarationIdentities": [
+        "@nyc-tron/expo-controls/dist/components/CalendarDatePicker.web.d.ts#CalendarTimePicker"
       ]
     },
     {
@@ -9266,6 +9496,82 @@
       ]
     },
     {
+      "name": "ui-loadingskeleton-a86736ba28",
+      "id": "@nyc-tron/ui/components/feedback/LoadingSkeleton#LoadingSkeleton",
+      "title": "LoadingSkeleton",
+      "symbol": "LoadingSkeleton",
+      "description": "LoadingSkeleton is a general component exported by @nyc-tron/ui. Its public contract is shown below; the consuming app owns its appearance and state.",
+      "package": "@nyc-tron/ui",
+      "importPath": "@nyc-tron/ui/components/feedback/LoadingSkeleton",
+      "import": "import { LoadingSkeleton } from \"@nyc-tron/ui/components/feedback/LoadingSkeleton\";",
+      "preferred": true,
+      "preferredId": null,
+      "aliases": [],
+      "category": "general components",
+      "group": "ui-feedback",
+      "docs": "llms/ui-feedback.txt",
+      "stability": {
+        "label": null,
+        "proposed": "preview",
+        "ownerConfirmation": "pending",
+        "reason": "Shipped public component proposed as preview until its individual library evidence packet and owner-confirmed semver promise are complete."
+      },
+      "platforms": {
+        "ios": "not verified",
+        "android": "not verified",
+        "web": "not verified",
+        "macos": "not verified",
+        "windows": "not verified",
+        "visionos": "not verified",
+        "quest": "not verified",
+        "pico": "not verified"
+      },
+      "platformEvidence": [],
+      "props": [
+        {
+          "name": "className",
+          "type": "string | undefined",
+          "required": false
+        },
+        {
+          "name": "count",
+          "type": "number | undefined",
+          "required": false
+        },
+        {
+          "name": "variant",
+          "type": "LoadingSkeletonVariant | undefined",
+          "required": false
+        }
+      ],
+      "propsFrom": "./dist/components/feedback/LoadingSkeleton.d.ts",
+      "inheritedProps": {
+        "count": 2,
+        "from": [
+          "ViewProps"
+        ],
+        "sources": [
+          "react-native@0.88.1 declarations"
+        ]
+      },
+      "otherContracts": [],
+      "signatures": [
+        "export declare function LoadingSkeleton({ variant, count, className, style, testID }: LoadingSkeletonProps): import(\"react\").JSX.Element;"
+      ],
+      "example": {
+        "status": "platform example; runtime verification pending",
+        "code": "import * as React from \"react\";\nimport { Text } from \"react-native\";\nimport { LoadingSkeleton as Component } from \"@nyc-tron/ui/components/feedback/LoadingSkeleton\";\n\n// Minimal controlled data. Connect callbacks to your app's Zustand store.\nconst props = {\n    ...({  }),\n} satisfies React.ComponentProps<typeof Component>;\n\nexport default function Example() {\n  return <Component {...props} />;\n}\n",
+        "limitations": []
+      },
+      "accessibility": [
+        "Provide a meaningful accessible name for interactive content. Preserve focus order, text scaling and reduced-motion preferences.",
+        "The platform table records measured support, not screen-reader speech or physical input acceptance."
+      ],
+      "declarationIdentities": [
+        "@nyc-tron/ui/dist/components/feedback/LoadingSkeleton.d.ts#LoadingSkeleton"
+      ]
+    },
+    {
       "name": "ui-progressbar-f5c9553339",
       "id": "@nyc-tron/ui/components/feedback/ProgressBar#ProgressBar",
       "title": "ProgressBar",
@@ -12700,6 +13006,16 @@
           "required": false
         },
         {
+          "name": "max",
+          "type": "string | undefined",
+          "required": false
+        },
+        {
+          "name": "min",
+          "type": "string | undefined",
+          "required": false
+        },
+        {
           "name": "type",
           "type": "InputType | undefined",
           "required": false
@@ -12719,7 +13035,7 @@
       },
       "otherContracts": [],
       "signatures": [
-        "export declare function Input({ type, id, className, ...props }: InputProps): import(\"react\").JSX.Element;"
+        "export declare function Input(props: InputProps): import(\"react\").JSX.Element;"
       ],
       "example": {
         "status": "platform example; runtime verification pending",
@@ -12732,7 +13048,7 @@
         "Keep the visible label associated with the control. Announce value and validation changes; offer a keyboard or non-drag alternative."
       ],
       "declarationIdentities": [
-        "@nyc-tron/ui/dist/components/html/Input.d.ts#Input"
+        "@nyc-tron/ui/dist/components/html/Input.web.d.ts#Input"
       ]
     },
     {
@@ -13925,6 +14241,83 @@
       ],
       "declarationIdentities": [
         "@nyc-tron/ui/dist/components/layout/ContentFrame.d.ts#ContentFrame"
+      ]
+    },
+    {
+      "name": "ui-divider-b75af60623",
+      "id": "@nyc-tron/ui/components/layout/Divider#Divider",
+      "title": "Divider",
+      "symbol": "Divider",
+      "description": "Divider is a general component exported by @nyc-tron/ui. Its public contract is shown below; the consuming app owns its appearance and state.",
+      "package": "@nyc-tron/ui",
+      "importPath": "@nyc-tron/ui/components/layout/Divider",
+      "import": "import { Divider } from \"@nyc-tron/ui/components/layout/Divider\";",
+      "preferred": true,
+      "preferredId": null,
+      "aliases": [],
+      "category": "general components",
+      "group": "ui-layout",
+      "docs": "llms/ui-layout.txt",
+      "stability": {
+        "label": null,
+        "proposed": "preview",
+        "ownerConfirmation": "pending",
+        "reason": "Shipped public component proposed as preview until its individual library evidence packet and owner-confirmed semver promise are complete."
+      },
+      "platforms": {
+        "ios": "not verified",
+        "android": "not verified",
+        "web": "not verified",
+        "macos": "not verified",
+        "windows": "not verified",
+        "visionos": "not verified",
+        "quest": "not verified",
+        "pico": "not verified"
+      },
+      "platformEvidence": [],
+      "props": [
+        {
+          "name": "className",
+          "type": "string | undefined",
+          "required": false
+        },
+        {
+          "name": "inset",
+          "type": "0 | 1 | 2 | 3 | 4 | 0.25 | 0.5 | 0.75 | 1.5 | 2.5 | 3.5 | undefined",
+          "required": false
+        },
+        {
+          "name": "orientation",
+          "type": "\"vertical\" | \"horizontal\" | undefined",
+          "required": false
+        }
+      ],
+      "propsFrom": "./dist/components/layout/Divider.d.ts",
+      "inheritedProps": {
+        "count": 113,
+        "from": [
+          "ViewProps"
+        ],
+        "sources": [
+          "react-native@0.88.1 declarations",
+          "react-native@0.88.1/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#GestureResponderHandlers"
+        ]
+      },
+      "otherContracts": [],
+      "signatures": [
+        "export declare function Divider({ orientation, inset, className, style, ...rest }: DividerProps): import(\"react\").JSX.Element;"
+      ],
+      "example": {
+        "status": "platform example; runtime verification pending",
+        "code": "import * as React from \"react\";\nimport { Text } from \"react-native\";\nimport { Divider as Component } from \"@nyc-tron/ui/components/layout/Divider\";\n\n// Minimal controlled data. Connect callbacks to your app's Zustand store.\nconst props = {\n    ...({  }),\n} satisfies React.ComponentProps<typeof Component>;\n\nexport default function Example() {\n  return <Component {...props} />;\n}\n",
+        "limitations": []
+      },
+      "accessibility": [
+        "Provide a meaningful accessible name for interactive content. Preserve focus order, text scaling and reduced-motion preferences.",
+        "The platform table records measured support, not screen-reader speech or physical input acceptance."
+      ],
+      "declarationIdentities": [
+        "@nyc-tron/ui/dist/components/layout/Divider.d.ts#Divider"
       ]
     },
     {

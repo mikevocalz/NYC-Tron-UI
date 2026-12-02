@@ -14,10 +14,12 @@ const css=execFileSync(resolve(here,"node_modules/.bin/tailwindcss"),["-i",resol
 const fixtures=[["",resolve(here,"fixture.tsx")],["primitives",resolve(here,"primitives.tsx")],
   ...readdirSync(resolve(here,"fixtures")).filter(f=>f.endsWith(".tsx")).map(f=>[f.slice(0,-4),resolve(here,"fixtures",f)])];
 const uiRequire=createRequire(resolve(here,"../../package.json"));
+const expoControlsRequire=createRequire(resolve(here,"../../../expo-controls/package.json"));
 const bundleOf=entry=>build({
   plugins:[{name:"public-ui-exports",setup(builder){
     builder.onResolve({filter:/^react-native\/(?:asset-registry|Libraries\/Image\/AssetRegistry)$/},args=>({path:args.path,external:true}));
     builder.onResolve({filter:/^@nyc-tron\/ui(?:\/|$)/},args=>({path:uiRequire.resolve(args.path)}));
+    builder.onResolve({filter:/^@nyc-tron\/expo-controls(?:\/|$)/},args=>({path:expoControlsRequire.resolve(args.path)}));
   }}],entryPoints:[entry],bundle:true,write:false,
   format:"iife",jsx:"automatic",platform:"browser",
   // Match web-aware consumers when a package ships platform file siblings.

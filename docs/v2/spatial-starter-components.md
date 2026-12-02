@@ -8,7 +8,7 @@
 | [#120 StatCard](https://github.com/mikevocalz/universal-spatial-starter/pull/120) | `@nyc-tron/ui/components/data/StatCard` | Metric, unit and a trend that reads without color. An app can supply a chart without pulling a graphics runtime into the card. |
 | [#122 Lightbox](https://github.com/mikevocalz/universal-spatial-starter/pull/122) | `@nyc-tron/ui/components/overlays/Lightbox` | Accessible bounded image navigation, contained media, and the existing platform Dialog for focus, back and close. |
 
-The port adds subpaths without expanding the root barrel. It does not import Starter, rename existing exports, or copy Atelier art, gradients, routes, store state or checkout UI. A plain divider is tracked in the existing agent-registry lane (#80). The existing EmptyState illustration slot covers arbitrary app-owned artwork.
+The port adds subpaths without expanding the root barrel. It does not import Starter, rename existing exports, or copy Atelier art, gradients, routes, store state or checkout UI. The decorative Divider matches the canonical orientation and inset contract from the agent-registry lane (#80). The existing EmptyState illustration slot covers arbitrary app-owned artwork.
 
 The branch preview proposals come from the generated declaration inventory. Browser cases live in `packages/ui/tests/browser/starter-components.spec.mjs` and `starter-stat-lightbox.spec.mjs`; a source import, fixture definition or typecheck is not evidence of a native run. Published version, device acceptance and NitroUI host migration are separate.
 

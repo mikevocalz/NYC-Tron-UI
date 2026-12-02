@@ -50,7 +50,7 @@
   "inputs": [
     {
       "path": "docs/api-signatures.json",
-      "sha256": "98551c00e53cab106a21eaac31a85a799fcf87d175279072408fcfbe8e569ddd"
+      "sha256": "4fe87023d06881fcc12484a9d425f897e9c0ac149c4047e3a8ac1713fc545165"
     },
     {
       "path": "docs/api-signatures-windows.json",
@@ -62,7 +62,7 @@
     },
     {
       "path": "docs/api-surface.json",
-      "sha256": "1eac61bdb4900d146d94754b217cafd07e9c530950a344d6046eacf93946fc57"
+      "sha256": "121a72fab61f348de3978a76dac3ceb7aa8c56b74a05188e1173b3931d8f9313"
     },
     {
       "path": "docs/desktop-support.json",
@@ -71,11 +71,11 @@
   ],
   "summary": {
     "packageCount": 16,
-    "publicSymbolExportCount": 1542,
-    "componentCount": 170,
-    "declarationIdentityCount": 149,
+    "publicSymbolExportCount": 1551,
+    "componentCount": 174,
+    "declarationIdentityCount": 153,
     "proposedStable": 10,
-    "proposedPreview": 160,
+    "proposedPreview": 164,
     "proposedStableIdentityCount": 5
   },
   "packages": [
@@ -93,8 +93,8 @@
     },
     {
       "package": "@nyc-tron/expo-controls",
-      "exportCount": 11,
-      "componentExposureCount": 10,
+      "exportCount": 12,
+      "componentExposureCount": 12,
       "snapshot": "docs/api-signatures.json"
     },
     {
@@ -159,8 +159,8 @@
     },
     {
       "package": "@nyc-tron/ui",
-      "exportCount": 142,
-      "componentExposureCount": 116,
+      "exportCount": 144,
+      "componentExposureCount": 118,
       "snapshot": "docs/api-signatures.json"
     },
     {
@@ -231,6 +231,118 @@
         {
           "path": "docs/api-signatures.json",
           "declaration": "@nyc-tron/expo-controls/dist/components/NativeDropdown.d.ts#NativeDropdown",
+          "kind": "public declaration snapshot; not runtime acceptance"
+        }
+      ]
+    },
+    {
+      "id": "@nyc-tron/expo-controls/CalendarDatePicker#CalendarDatePicker",
+      "package": "@nyc-tron/expo-controls",
+      "importPath": "@nyc-tron/expo-controls/CalendarDatePicker",
+      "subpath": "./CalendarDatePicker",
+      "symbol": "CalendarDatePicker",
+      "category": "general components",
+      "stability": null,
+      "proposedStability": "preview",
+      "ownerConfirmation": "pending",
+      "stabilityReason": "Shipped public component proposed as preview until its individual library evidence packet and owner-confirmed semver promise are complete.",
+      "declarationIdentities": [
+        "@nyc-tron/expo-controls/dist/components/CalendarDatePicker.web.d.ts#CalendarDatePicker"
+      ],
+      "variants": [
+        {
+          "target": "./dist/components/CalendarDatePicker.web.d.ts",
+          "snapshot": "docs/api-signatures.json",
+          "declarationIdentity": "@nyc-tron/expo-controls/dist/components/CalendarDatePicker.web.d.ts#CalendarDatePicker"
+        }
+      ],
+      "aliases": [],
+      "platforms": {
+        "ios": {
+          "status": "not verified"
+        },
+        "android": {
+          "status": "not verified"
+        },
+        "web": {
+          "status": "not verified"
+        },
+        "macos": {
+          "status": "not verified"
+        },
+        "windows": {
+          "status": "not verified"
+        },
+        "visionos": {
+          "status": "not verified"
+        },
+        "quest": {
+          "status": "not verified"
+        },
+        "pico": {
+          "status": "not verified"
+        }
+      },
+      "evidence": [
+        {
+          "path": "docs/api-signatures.json",
+          "declaration": "@nyc-tron/expo-controls/dist/components/CalendarDatePicker.web.d.ts#CalendarDatePicker",
+          "kind": "public declaration snapshot; not runtime acceptance"
+        }
+      ]
+    },
+    {
+      "id": "@nyc-tron/expo-controls/CalendarDatePicker#CalendarTimePicker",
+      "package": "@nyc-tron/expo-controls",
+      "importPath": "@nyc-tron/expo-controls/CalendarDatePicker",
+      "subpath": "./CalendarDatePicker",
+      "symbol": "CalendarTimePicker",
+      "category": "general components",
+      "stability": null,
+      "proposedStability": "preview",
+      "ownerConfirmation": "pending",
+      "stabilityReason": "Shipped public component proposed as preview until its individual library evidence packet and owner-confirmed semver promise are complete.",
+      "declarationIdentities": [
+        "@nyc-tron/expo-controls/dist/components/CalendarDatePicker.web.d.ts#CalendarTimePicker"
+      ],
+      "variants": [
+        {
+          "target": "./dist/components/CalendarDatePicker.web.d.ts",
+          "snapshot": "docs/api-signatures.json",
+          "declarationIdentity": "@nyc-tron/expo-controls/dist/components/CalendarDatePicker.web.d.ts#CalendarTimePicker"
+        }
+      ],
+      "aliases": [],
+      "platforms": {
+        "ios": {
+          "status": "not verified"
+        },
+        "android": {
+          "status": "not verified"
+        },
+        "web": {
+          "status": "not verified"
+        },
+        "macos": {
+          "status": "not verified"
+        },
+        "windows": {
+          "status": "not verified"
+        },
+        "visionos": {
+          "status": "not verified"
+        },
+        "quest": {
+          "status": "not verified"
+        },
+        "pico": {
+          "status": "not verified"
+        }
+      },
+      "evidence": [
+        {
+          "path": "docs/api-signatures.json",
+          "declaration": "@nyc-tron/expo-controls/dist/components/CalendarDatePicker.web.d.ts#CalendarTimePicker",
           "kind": "public declaration snapshot; not runtime acceptance"
         }
       ]
@@ -4910,6 +5022,62 @@
       ]
     },
     {
+      "id": "@nyc-tron/ui/components/feedback/LoadingSkeleton#LoadingSkeleton",
+      "package": "@nyc-tron/ui",
+      "importPath": "@nyc-tron/ui/components/feedback/LoadingSkeleton",
+      "subpath": "./components/feedback/LoadingSkeleton",
+      "symbol": "LoadingSkeleton",
+      "category": "general components",
+      "stability": null,
+      "proposedStability": "preview",
+      "ownerConfirmation": "pending",
+      "stabilityReason": "Shipped public component proposed as preview until its individual library evidence packet and owner-confirmed semver promise are complete.",
+      "declarationIdentities": [
+        "@nyc-tron/ui/dist/components/feedback/LoadingSkeleton.d.ts#LoadingSkeleton"
+      ],
+      "variants": [
+        {
+          "target": "./dist/components/feedback/LoadingSkeleton.d.ts",
+          "snapshot": "docs/api-signatures.json",
+          "declarationIdentity": "@nyc-tron/ui/dist/components/feedback/LoadingSkeleton.d.ts#LoadingSkeleton"
+        }
+      ],
+      "aliases": [],
+      "platforms": {
+        "ios": {
+          "status": "not verified"
+        },
+        "android": {
+          "status": "not verified"
+        },
+        "web": {
+          "status": "not verified"
+        },
+        "macos": {
+          "status": "not verified"
+        },
+        "windows": {
+          "status": "not verified"
+        },
+        "visionos": {
+          "status": "not verified"
+        },
+        "quest": {
+          "status": "not verified"
+        },
+        "pico": {
+          "status": "not verified"
+        }
+      },
+      "evidence": [
+        {
+          "path": "docs/api-signatures.json",
+          "declaration": "@nyc-tron/ui/dist/components/feedback/LoadingSkeleton.d.ts#LoadingSkeleton",
+          "kind": "public declaration snapshot; not runtime acceptance"
+        }
+      ]
+    },
+    {
       "id": "@nyc-tron/ui/components/feedback/ProgressBar#ProgressBar",
       "package": "@nyc-tron/ui",
       "importPath": "@nyc-tron/ui/components/feedback/ProgressBar",
@@ -6767,13 +6935,13 @@
       "ownerConfirmation": "pending",
       "stabilityReason": "Shipped public component proposed as preview until its individual library evidence packet and owner-confirmed semver promise are complete.",
       "declarationIdentities": [
-        "@nyc-tron/ui/dist/components/html/Input.d.ts#Input"
+        "@nyc-tron/ui/dist/components/html/Input.web.d.ts#Input"
       ],
       "variants": [
         {
           "target": "./dist/components/html/semantic.web.d.ts",
           "snapshot": "docs/api-signatures.json",
-          "declarationIdentity": "@nyc-tron/ui/dist/components/html/Input.d.ts#Input"
+          "declarationIdentity": "@nyc-tron/ui/dist/components/html/Input.web.d.ts#Input"
         }
       ],
       "aliases": [],
@@ -6824,7 +6992,7 @@
       "evidence": [
         {
           "path": "docs/api-signatures.json",
-          "declaration": "@nyc-tron/ui/dist/components/html/Input.d.ts#Input",
+          "declaration": "@nyc-tron/ui/dist/components/html/Input.web.d.ts#Input",
           "kind": "public declaration snapshot; not runtime acceptance"
         }
       ]
@@ -7565,6 +7733,62 @@
         {
           "path": "docs/api-signatures.json",
           "declaration": "@nyc-tron/ui/dist/components/layout/ContentFrame.d.ts#ContentFrame",
+          "kind": "public declaration snapshot; not runtime acceptance"
+        }
+      ]
+    },
+    {
+      "id": "@nyc-tron/ui/components/layout/Divider#Divider",
+      "package": "@nyc-tron/ui",
+      "importPath": "@nyc-tron/ui/components/layout/Divider",
+      "subpath": "./components/layout/Divider",
+      "symbol": "Divider",
+      "category": "general components",
+      "stability": null,
+      "proposedStability": "preview",
+      "ownerConfirmation": "pending",
+      "stabilityReason": "Shipped public component proposed as preview until its individual library evidence packet and owner-confirmed semver promise are complete.",
+      "declarationIdentities": [
+        "@nyc-tron/ui/dist/components/layout/Divider.d.ts#Divider"
+      ],
+      "variants": [
+        {
+          "target": "./dist/components/layout/Divider.d.ts",
+          "snapshot": "docs/api-signatures.json",
+          "declarationIdentity": "@nyc-tron/ui/dist/components/layout/Divider.d.ts#Divider"
+        }
+      ],
+      "aliases": [],
+      "platforms": {
+        "ios": {
+          "status": "not verified"
+        },
+        "android": {
+          "status": "not verified"
+        },
+        "web": {
+          "status": "not verified"
+        },
+        "macos": {
+          "status": "not verified"
+        },
+        "windows": {
+          "status": "not verified"
+        },
+        "visionos": {
+          "status": "not verified"
+        },
+        "quest": {
+          "status": "not verified"
+        },
+        "pico": {
+          "status": "not verified"
+        }
+      },
+      "evidence": [
+        {
+          "path": "docs/api-signatures.json",
+          "declaration": "@nyc-tron/ui/dist/components/layout/Divider.d.ts#Divider",
           "kind": "public declaration snapshot; not runtime acceptance"
         }
       ]
@@ -12825,6 +13049,20 @@
       ]
     },
     {
+      "declarationIdentity": "@nyc-tron/expo-controls/dist/components/CalendarDatePicker.types.d.ts#CalendarDatePickerProps",
+      "reason": "type-only declaration",
+      "exports": [
+        "@nyc-tron/expo-controls/CalendarDatePicker#CalendarDatePickerProps"
+      ]
+    },
+    {
+      "declarationIdentity": "@nyc-tron/expo-controls/dist/components/CalendarDatePicker.types.d.ts#CalendarTimePickerProps",
+      "reason": "type-only declaration",
+      "exports": [
+        "@nyc-tron/expo-controls/CalendarDatePicker#CalendarTimePickerProps"
+      ]
+    },
+    {
       "declarationIdentity": "@nyc-tron/expo-controls/dist/components/ContextMenu.types.d.ts#ContextMenuProps",
       "reason": "type-only declaration",
       "exports": [
@@ -14956,6 +15194,20 @@
       ]
     },
     {
+      "declarationIdentity": "@nyc-tron/ui/dist/components/feedback/LoadingSkeleton.d.ts#LoadingSkeletonProps",
+      "reason": "type-only declaration",
+      "exports": [
+        "@nyc-tron/ui/components/feedback/LoadingSkeleton#LoadingSkeletonProps"
+      ]
+    },
+    {
+      "declarationIdentity": "@nyc-tron/ui/dist/components/feedback/LoadingSkeleton.d.ts#LoadingSkeletonVariant",
+      "reason": "type-only declaration",
+      "exports": [
+        "@nyc-tron/ui/components/feedback/LoadingSkeleton#LoadingSkeletonVariant"
+      ]
+    },
+    {
       "declarationIdentity": "@nyc-tron/ui/dist/components/feedback/ProgressBar.types.d.ts#ProgressBarProps",
       "reason": "type-only declaration",
       "exports": [
@@ -15892,6 +16144,13 @@
       "reason": "type-only declaration",
       "exports": [
         "@nyc-tron/ui/components/layout/ContentFrame#ContentFrameProps"
+      ]
+    },
+    {
+      "declarationIdentity": "@nyc-tron/ui/dist/components/layout/Divider.d.ts#DividerProps",
+      "reason": "type-only declaration",
+      "exports": [
+        "@nyc-tron/ui/components/layout/Divider#DividerProps"
       ]
     },
     {
