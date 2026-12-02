@@ -112,7 +112,7 @@ function Add-LiveDragPointerRecord($record, [string]$path, [string]$stage, $requ
   Save-DragInputRecord $record $path
 }
 
-function Invoke-NativeDrag($main, $secondary, [bool]$cancel = $false) {
+function Invoke-NativeDrag($main, $secondary, [bool]$cancel = $false, [switch]$RequireAllowedTarget) {
   $script:nativeDragAttempt++
   $path = Join-Path $OutDir ("drag-input-{0:d2}.json" -f $script:nativeDragAttempt)
   $record = [ordered]@{ schemaVersion = 1; sourceRevision = $env:GITHUB_SHA; attempt = $script:nativeDragAttempt; cancelRequested = $cancel
@@ -143,6 +143,13 @@ function Invoke-NativeDrag($main, $secondary, [bool]$cancel = $false) {
       throw "Native drag pointer did not reach the source inside the owned foreground window"
     }
     if ($before.leftButtonDown) { throw "Left mouse button was already held before the native drag gesture" }
+    if ($RequireAllowedTarget) {
+      if ($cancel) { throw "Allowed-target synchronization cannot be used with Escape" }
+      $trace = Resolve-NativeDragTracePath $AppUserModelId $ownedProcessId
+      $snapshot = @(Read-DragWitnessRecords $trace $ownedProcessId)
+      if (-not $snapshot.Count) { throw "No native drag trace watermark before button-down" }
+      $watermark = [long]$snapshot[-1].sequence
+    }
     $buttonPressed = $true
     [NativeWindow]::Mouse(0x0002)
     Add-LiveDragPointerRecord $record $path "after-down" $requested $main $secondary
@@ -159,6 +166,32 @@ function Invoke-NativeDrag($main, $secondary, [bool]$cancel = $false) {
       Start-Sleep -Milliseconds 20
     }
     Add-LiveDragPointerRecord $record $path "over-target" $requested $main $secondary
+    if ($RequireAllowedTarget) {
+      $targetHwnd = [long]$endpoints.secondary.windowHandle
+      $deadline = [Diagnostics.Stopwatch]::StartNew()
+      $i = 0
+      do {
+        [uint32]$targetPid = 0; [uint32]$hitPid = 0
+        $point = [NativeWindow]::CursorPosition()
+        $hit = [NativeWindow]::WindowFromPoint($point)
+        [NativeWindow]::GetWindowThreadProcessId([IntPtr]$targetHwnd, [ref]$targetPid) | Out-Null
+        [NativeWindow]::GetWindowThreadProcessId($hit, [ref]$hitPid) | Out-Null
+        if ($process.HasExited -or $targetPid -ne $ownedProcessId -or $hitPid -ne $ownedProcessId -or
+            [NativeWindow]::GetAncestor($hit, 2).ToInt64() -ne $targetHwnd -or [Math]::Abs($point.X - $tx) -gt 1 -or $point.Y -ne $ty -or
+            ([NativeWindow]::GetAsyncKeyState(1) -band 0x8000) -eq 0) {
+          throw "Owned target or held native pointer changed while waiting for allowed drag input"
+        }
+        $records = @(Read-DragWitnessRecords $trace $ownedProcessId)
+        $witness = Find-AllowedDragWitness $records $watermark $endpoints.main.windowHandle $targetHwnd
+        if ($null -ne $witness) { $record.allowedTargetWitness = $witness; break }
+        # A newly registered target may need real pointer motion to receive
+        # DragOver. No second button-down and no retry of the drag.
+        $i++
+        Move-NativePointer ($tx + ($i % 2)) $ty | Out-Null
+        Start-Sleep -Milliseconds 60
+      } while ($deadline.ElapsedMilliseconds -lt 2500)
+      if ($null -eq $witness) { throw "No fresh allowed DragEnter/Over reached the owned target before release" }
+    }
     if ($cancel) { [System.Windows.Forms.SendKeys]::SendWait("{ESC}") }
   } catch {
     $primaryFailure = $_

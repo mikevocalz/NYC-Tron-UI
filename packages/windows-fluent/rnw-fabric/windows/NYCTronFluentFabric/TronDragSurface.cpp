@@ -7,6 +7,7 @@
 #include "codegen/react/components/NYCTronFluentFabric/TronDragSurface.g.h"
 #include <winrt/Microsoft.ReactNative.Composition.h>
 #include <winrt/Microsoft.UI.Input.DragDrop.h>
+#include <winrt/Microsoft.UI.interop.h>
 #include <winrt/Windows.Foundation.h>
 #include <winrt/Windows.Foundation.Numerics.h>
 #include <winrt/Microsoft.UI.Xaml.Automation.h>
@@ -16,6 +17,7 @@
 #include <winrt/Windows.ApplicationModel.DataTransfer.h>
 #include <winrt/Windows.UI.h>
 #include <chrono>
+#include <cstdint>
 #include <functional>
 #include <memory>
 #include <stdexcept>
@@ -259,6 +261,19 @@ struct TronDragSurfaceComponentView
     auto pending = std::move(m_errors); m_errors.clear(); for (auto const& message : pending) Error(message);
   }
  private:
+  // Diagnostic-only correlation with the top-level HWND the driver owns.
+  // Do not record application IDs, tokens, or payloads.
+  void RecordTraceWindow(Json::JsonObject const& record) const noexcept {
+    try {
+      record.SetNamedValue(L"surface", Json::JsonValue::CreateNumberValue(static_cast<double>(m_diagnosticSurface)));
+      const auto site = m_connection.Site();
+      if (!site || site.IsClosed()) return;
+      const auto parent = site.Parent();
+      if (!parent || parent.IsClosed()) return;
+      const auto hwnd = winrt::Microsoft::UI::GetWindowFromWindowId(parent.Environment().AppWindowId());
+      if (hwnd) record.SetNamedValue(L"windowHwnd", Json::JsonValue::CreateNumberValue(static_cast<double>(reinterpret_cast<std::uintptr_t>(hwnd))));
+    } catch (...) {}
+  }
   void Trace(char const* stage, DragDataObservation const* data = nullptr, std::string const* nonce = nullptr, Xaml::DragEventArgs const& args = nullptr) const noexcept {
     if (!nyctron::desktop::NativeDragTrace::Enabled(m_owner)) return;
     try {
@@ -267,7 +282,7 @@ struct TronDragSurfaceComponentView
       auto number = [&](wchar_t const* key, double value) { if (std::isfinite(value)) record.SetNamedValue(key, Json::JsonValue::CreateNumberValue(value)); };
       record.SetNamedValue(L"stage", Json::JsonValue::CreateStringValue(winrt::to_hstring(stage)));
       record.SetNamedValue(L"role", Json::JsonValue::CreateStringValue(m_role == "source" ? L"source" : m_role == "target" ? L"target" : L"unknown"));
-      number(L"surface", static_cast<double>(m_diagnosticSurface));
+      RecordTraceWindow(record);
       boolean(L"disposed", m_disposed); boolean(L"mounted", m_mounted); boolean(L"loadedEvent", m_loaded);
       boolean(L"inputReady", InputReady());
       boolean(L"escapeSeen", EscapeWatch::seen); number(L"escapeCount", EscapeWatch::count); boolean(L"escapeHook", EscapeWatch::hook != nullptr);
@@ -363,6 +378,7 @@ struct TronDragSurfaceComponentView
     try {
       Json::JsonObject record;
       record.SetNamedValue(L"stage", Json::JsonValue::CreateStringValue(winrt::to_hstring(stage)));
+      RecordTraceWindow(record);
       record.SetNamedValue(L"inside", Json::JsonValue::CreateBooleanValue(inside));
       record.SetNamedValue(L"allowed", Json::JsonValue::CreateBooleanValue(allowed));
       record.SetNamedValue(L"escapeSeen", Json::JsonValue::CreateBooleanValue(EscapeWatch::seen));
