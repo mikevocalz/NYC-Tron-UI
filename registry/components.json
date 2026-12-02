@@ -14,7 +14,7 @@
   "inputs": [
     {
       "path": "docs/library/components.json",
-      "sha256": "0f4f47d173c64a32458404538718a0079e9a770eb10aabf03a9352cc12b30a80"
+      "sha256": "6644dde0029511898b53188da581bc7201ffce84fc7df469d6b2b778e3d44a95"
     }
   ],
   "ownerConfirmation": "pending",
@@ -63,11 +63,11 @@
     }
   },
   "summary": {
-    "componentCount": 164,
-    "preferredImportCount": 152,
+    "componentCount": 167,
+    "preferredImportCount": 155,
     "groupCount": 22,
     "proposedStable": 10,
-    "proposedPreview": 154
+    "proposedPreview": 157
   },
   "guides": [
     {
@@ -445,8 +445,8 @@
         "general components"
       ],
       "docs": "llms/ui-feedback.txt",
-      "count": 9,
-      "preferredCount": 9,
+      "count": 10,
+      "preferredCount": 10,
       "symbols": [
         "Badge",
         "Banner",
@@ -454,6 +454,7 @@
         "ErrorMessage",
         "ProgressBar",
         "Spinner",
+        "StatusDot",
         "Toast",
         "ToastProvider",
         "ToastViewport"
@@ -483,13 +484,14 @@
         "general components"
       ],
       "docs": "llms/ui-forms.txt",
-      "count": 10,
-      "preferredCount": 10,
+      "count": 11,
+      "preferredCount": 11,
       "symbols": [
         "Checkbox",
         "Field",
         "HelperText",
         "Label",
+        "OptionPicker",
         "Radio",
         "RadioGroup",
         "RadioGroupItem",
@@ -523,12 +525,13 @@
         "general components"
       ],
       "docs": "llms/ui-layout.txt",
-      "count": 3,
-      "preferredCount": 3,
+      "count": 4,
+      "preferredCount": 4,
       "symbols": [
         "AdaptiveColumn",
         "AdaptiveColumns",
-        "ContentFrame"
+        "ContentFrame",
+        "SceneFrame"
       ]
     },
     {
@@ -9265,6 +9268,87 @@
       ]
     },
     {
+      "name": "ui-statusdot-95c594d3fd",
+      "id": "@nyc-tron/ui/components/feedback/StatusDot#StatusDot",
+      "title": "StatusDot",
+      "symbol": "StatusDot",
+      "description": "StatusDot is a general component exported by @nyc-tron/ui. Its public contract is shown below; the consuming app owns its appearance and state.",
+      "package": "@nyc-tron/ui",
+      "importPath": "@nyc-tron/ui/components/feedback/StatusDot",
+      "import": "import { StatusDot } from \"@nyc-tron/ui/components/feedback/StatusDot\";",
+      "preferred": true,
+      "preferredId": null,
+      "aliases": [],
+      "category": "general components",
+      "group": "ui-feedback",
+      "docs": "llms/ui-feedback.txt",
+      "stability": {
+        "label": null,
+        "proposed": "preview",
+        "ownerConfirmation": "pending",
+        "reason": "Shipped public component proposed as preview until its individual library evidence packet and owner-confirmed semver promise are complete."
+      },
+      "platforms": {
+        "ios": "not verified",
+        "android": "not verified",
+        "web": "not verified",
+        "macos": "not verified",
+        "windows": "not verified",
+        "visionos": "not verified",
+        "quest": "not verified",
+        "pico": "not verified"
+      },
+      "platformEvidence": [],
+      "props": [
+        {
+          "name": "className",
+          "type": "string | undefined",
+          "required": false
+        },
+        {
+          "name": "label",
+          "type": "string | undefined",
+          "required": false
+        },
+        {
+          "name": "size",
+          "type": "StatusDotSize | undefined",
+          "required": false
+        },
+        {
+          "name": "tone",
+          "type": "StatusDotTone | undefined",
+          "required": false
+        }
+      ],
+      "propsFrom": "./dist/components/feedback/StatusDot.d.ts",
+      "inheritedProps": {
+        "count": 2,
+        "from": [
+          "ViewProps"
+        ],
+        "sources": [
+          "react-native@0.88.1 declarations"
+        ]
+      },
+      "otherContracts": [],
+      "signatures": [
+        "export declare function StatusDot({ label, tone, size, className, style, testID }: StatusDotProps): import(\"react\").JSX.Element;"
+      ],
+      "example": {
+        "status": "platform example; runtime verification pending",
+        "code": "import * as React from \"react\";\nimport { Text } from \"react-native\";\nimport { StatusDot as Component } from \"@nyc-tron/ui/components/feedback/StatusDot\";\n\n// Minimal controlled data. Connect callbacks to your app's Zustand store.\nconst props = {\n    ...({  }),\n} satisfies React.ComponentProps<typeof Component>;\n\nexport default function Example() {\n  return <Component {...props} />;\n}\n",
+        "limitations": []
+      },
+      "accessibility": [
+        "Provide a meaningful accessible name for interactive content. Preserve focus order, text scaling and reduced-motion preferences.",
+        "The platform table records measured support, not screen-reader speech or physical input acceptance."
+      ],
+      "declarationIdentities": [
+        "@nyc-tron/ui/dist/components/feedback/StatusDot.d.ts#StatusDot"
+      ]
+    },
+    {
       "name": "ui-toast-f8c2258767",
       "id": "@nyc-tron/ui/components/feedback/Toast#Toast",
       "title": "Toast",
@@ -10515,6 +10599,68 @@
       ],
       "declarationIdentities": [
         "@nyc-tron/ui/dist/components/forms/Field.d.ts#Label"
+      ]
+    },
+    {
+      "name": "ui-optionpicker-4b1a5cae4e",
+      "id": "@nyc-tron/ui/components/forms/OptionPicker#OptionPicker",
+      "title": "OptionPicker",
+      "symbol": "OptionPicker",
+      "description": "OptionPicker is a general component exported by @nyc-tron/ui. Its public contract is shown below; the consuming app owns its appearance and state.",
+      "package": "@nyc-tron/ui",
+      "importPath": "@nyc-tron/ui/components/forms/OptionPicker",
+      "import": "import { OptionPicker } from \"@nyc-tron/ui/components/forms/OptionPicker\";",
+      "preferred": true,
+      "preferredId": null,
+      "aliases": [],
+      "category": "general components",
+      "group": "ui-forms",
+      "docs": "llms/ui-forms.txt",
+      "stability": {
+        "label": null,
+        "proposed": "preview",
+        "ownerConfirmation": "pending",
+        "reason": "Shipped public component proposed as preview until its individual library evidence packet and owner-confirmed semver promise are complete."
+      },
+      "platforms": {
+        "ios": "not verified",
+        "android": "not verified",
+        "web": "not verified",
+        "macos": "not verified",
+        "windows": "not verified",
+        "visionos": "not verified",
+        "quest": "not verified",
+        "pico": "not verified"
+      },
+      "platformEvidence": [],
+      "props": [],
+      "propsFrom": "./dist/components/forms/OptionPicker.web.d.ts",
+      "inheritedProps": {
+        "count": 0,
+        "from": [],
+        "sources": []
+      },
+      "otherContracts": [
+        {
+          "type": "import(\"./OptionPicker.shared.tsx\").OptionPickerProps",
+          "reason": "conditional/indexed contract retained verbatim"
+        }
+      ],
+      "signatures": [
+        "export declare const OptionPicker: ({ label, options, value, onValueChange, layout, hint, error, disabled, className, }: import(\"./OptionPicker.shared.tsx\").OptionPickerProps) => import(\"react\").JSX.Element;"
+      ],
+      "example": {
+        "status": "platform example; runtime verification pending",
+        "code": "import * as React from \"react\";\nimport { Text } from \"react-native\";\nimport { OptionPicker as Component } from \"@nyc-tron/ui/components/forms/OptionPicker\";\n\n// Minimal controlled data. Connect callbacks to your app's Zustand store.\nconst props = {\n    ...({ \"label\": \"Example\", \"options\": [], \"onValueChange\": () => {} }),\n} satisfies React.ComponentProps<typeof Component>;\n\nexport default function Example() {\n  return <Component {...props} />;\n}\n",
+        "limitations": []
+      },
+      "accessibility": [
+        "Provide a meaningful accessible name for interactive content. Preserve focus order, text scaling and reduced-motion preferences.",
+        "The platform table records measured support, not screen-reader speech or physical input acceptance.",
+        "Keep the visible label associated with the control. Announce value and validation changes; offer a keyboard or non-drag alternative."
+      ],
+      "declarationIdentities": [
+        "@nyc-tron/ui/dist/components/forms/OptionPicker.web.d.ts#OptionPicker"
       ]
     },
     {
@@ -13521,6 +13667,83 @@
       ],
       "declarationIdentities": [
         "@nyc-tron/ui/dist/components/layout/ContentFrame.d.ts#ContentFrame"
+      ]
+    },
+    {
+      "name": "ui-sceneframe-7fb813c4be",
+      "id": "@nyc-tron/ui/components/layout/SceneFrame#SceneFrame",
+      "title": "SceneFrame",
+      "symbol": "SceneFrame",
+      "description": "SceneFrame is a general component exported by @nyc-tron/ui. Its public contract is shown below; the consuming app owns its appearance and state.",
+      "package": "@nyc-tron/ui",
+      "importPath": "@nyc-tron/ui/components/layout/SceneFrame",
+      "import": "import { SceneFrame } from \"@nyc-tron/ui/components/layout/SceneFrame\";",
+      "preferred": true,
+      "preferredId": null,
+      "aliases": [],
+      "category": "general components",
+      "group": "ui-layout",
+      "docs": "llms/ui-layout.txt",
+      "stability": {
+        "label": null,
+        "proposed": "preview",
+        "ownerConfirmation": "pending",
+        "reason": "Shipped public component proposed as preview until its individual library evidence packet and owner-confirmed semver promise are complete."
+      },
+      "platforms": {
+        "ios": "not verified",
+        "android": "not verified",
+        "web": "not verified",
+        "macos": "not verified",
+        "windows": "not verified",
+        "visionos": "not verified",
+        "quest": "not verified",
+        "pico": "not verified"
+      },
+      "platformEvidence": [],
+      "props": [
+        {
+          "name": "aspectRatio",
+          "type": "number | undefined",
+          "required": false
+        },
+        {
+          "name": "className",
+          "type": "string | undefined",
+          "required": false
+        },
+        {
+          "name": "unstyled",
+          "type": "boolean | undefined",
+          "required": false
+        }
+      ],
+      "propsFrom": "./dist/components/layout/SceneFrame.d.ts",
+      "inheritedProps": {
+        "count": 114,
+        "from": [
+          "ViewProps"
+        ],
+        "sources": [
+          "react-native@0.88.1 declarations",
+          "react-native@0.88.1/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#GestureResponderHandlers"
+        ]
+      },
+      "otherContracts": [],
+      "signatures": [
+        "export declare function SceneFrame({ aspectRatio, className, unstyled, style, ...rest }: SceneFrameProps): import(\"react\").JSX.Element;"
+      ],
+      "example": {
+        "status": "platform example; runtime verification pending",
+        "code": "import * as React from \"react\";\nimport { Text } from \"react-native\";\nimport { SceneFrame as Component } from \"@nyc-tron/ui/components/layout/SceneFrame\";\n\n// Minimal controlled data. Connect callbacks to your app's Zustand store.\nconst props = {\n    ...({  }),\n} satisfies React.ComponentProps<typeof Component>;\n\nexport default function Example() {\n  return <Component {...props} />;\n}\n",
+        "limitations": []
+      },
+      "accessibility": [
+        "Provide a meaningful accessible name for interactive content. Preserve focus order, text scaling and reduced-motion preferences.",
+        "The platform table records measured support, not screen-reader speech or physical input acceptance."
+      ],
+      "declarationIdentities": [
+        "@nyc-tron/ui/dist/components/layout/SceneFrame.d.ts#SceneFrame"
       ]
     },
     {

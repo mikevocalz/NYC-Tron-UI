@@ -256,3 +256,10 @@ shipped.
 
 No external fonts, icons, branding, binary SDKs or artwork are redistributed
 except where named above.
+
+## Universal Spatial Starter
+
+OptionPicker, StatusDot and SceneFrame adapt the component contracts from
+Universal Spatial Starter (`mikevocalz/universal-spatial-starter`), PR #118 and
+PR #120. Copyright (c) 2026 Michael Allen; Copyright (c) 2025 Gursel Cakar.
+License: `licenses/UNIVERSAL-SPATIAL-STARTER-MIT.txt`.

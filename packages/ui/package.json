@@ -374,6 +374,22 @@
       "react-native": "./dist/components/forms/Checkbox.native.js",
       "default": "./dist/components/forms/Checkbox.js"
     },
+    "./components/forms/OptionPicker": {
+      "types": "./dist/components/forms/OptionPicker.web.d.ts",
+      "browser": "./dist/components/forms/OptionPicker.web.js",
+      "react-native": "./dist/components/forms/OptionPicker.native.js",
+      "default": "./dist/components/forms/OptionPicker.web.js"
+    },
+    "./components/feedback/StatusDot": {
+      "types": "./dist/components/feedback/StatusDot.d.ts",
+      "react-native": "./dist/components/feedback/StatusDot.js",
+      "default": "./dist/components/feedback/StatusDot.js"
+    },
+    "./components/layout/SceneFrame": {
+      "types": "./dist/components/layout/SceneFrame.d.ts",
+      "react-native": "./dist/components/layout/SceneFrame.js",
+      "default": "./dist/components/layout/SceneFrame.js"
+    },
     "./components/forms/Radio": {
       "types": "./dist/components/forms/Radio.web.d.ts",
       "browser": "./dist/components/forms/Radio.web.js",

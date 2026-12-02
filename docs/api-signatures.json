@@ -3386,6 +3386,30 @@
           }
         }
       ],
+      "./components/feedback/StatusDot": [
+        {
+          "target": "./dist/components/feedback/StatusDot.d.ts",
+          "conditions": {
+            "types": "./dist/components/feedback/StatusDot.d.ts",
+            "react-native": "./dist/components/feedback/StatusDot.js",
+            "default": "./dist/components/feedback/StatusDot.js"
+          },
+          "symbols": {
+            "StatusDot": [
+              "@nyc-tron/ui/dist/components/feedback/StatusDot.d.ts#StatusDot"
+            ],
+            "StatusDotProps": [
+              "@nyc-tron/ui/dist/components/feedback/StatusDot.d.ts#StatusDotProps"
+            ],
+            "StatusDotSize": [
+              "@nyc-tron/ui/dist/components/feedback/StatusDot.d.ts#StatusDotSize"
+            ],
+            "StatusDotTone": [
+              "@nyc-tron/ui/dist/components/feedback/StatusDot.d.ts#StatusDotTone"
+            ]
+          }
+        }
+      ],
       "./components/feedback/Toast": [
         {
           "target": "./dist/components/feedback/Toast.web.d.ts",
@@ -3725,6 +3749,28 @@
             ],
             "useFieldIds": [
               "@nyc-tron/ui/dist/components/forms/Field.d.ts#useFieldIds"
+            ]
+          }
+        }
+      ],
+      "./components/forms/OptionPicker": [
+        {
+          "target": "./dist/components/forms/OptionPicker.web.d.ts",
+          "conditions": {
+            "types": "./dist/components/forms/OptionPicker.web.d.ts",
+            "browser": "./dist/components/forms/OptionPicker.web.js",
+            "react-native": "./dist/components/forms/OptionPicker.native.js",
+            "default": "./dist/components/forms/OptionPicker.web.js"
+          },
+          "symbols": {
+            "OptionPicker": [
+              "@nyc-tron/ui/dist/components/forms/OptionPicker.web.d.ts#OptionPicker"
+            ],
+            "OptionPickerProps": [
+              "@nyc-tron/ui/dist/components/forms/OptionPicker.shared.d.ts#OptionPickerProps"
+            ],
+            "PickerOption": [
+              "@nyc-tron/ui/dist/components/forms/OptionPicker.shared.d.ts#PickerOption"
             ]
           }
         }
@@ -4270,6 +4316,24 @@
             ],
             "ContentFrameProps": [
               "@nyc-tron/ui/dist/components/layout/ContentFrame.d.ts#ContentFrameProps"
+            ]
+          }
+        }
+      ],
+      "./components/layout/SceneFrame": [
+        {
+          "target": "./dist/components/layout/SceneFrame.d.ts",
+          "conditions": {
+            "types": "./dist/components/layout/SceneFrame.d.ts",
+            "react-native": "./dist/components/layout/SceneFrame.js",
+            "default": "./dist/components/layout/SceneFrame.js"
+          },
+          "symbols": {
+            "SceneFrame": [
+              "@nyc-tron/ui/dist/components/layout/SceneFrame.d.ts#SceneFrame"
+            ],
+            "SceneFrameProps": [
+              "@nyc-tron/ui/dist/components/layout/SceneFrame.d.ts#SceneFrameProps"
             ]
           }
         }
@@ -10557,6 +10621,40 @@
         "@types/react@19.3.0/index.d.ts#React.JSX.Element"
       ]
     },
+    "@nyc-tron/ui/dist/components/feedback/StatusDot.d.ts#StatusDot": {
+      "signatures": [
+        "export declare function StatusDot({ label, tone, size, className, style, testID }: StatusDotProps): import(\"react\").JSX.Element;"
+      ],
+      "references": [
+        "@nyc-tron/ui/dist/components/feedback/StatusDot.d.ts#StatusDotProps",
+        "@types/react@19.3.0/index.d.ts#$module",
+        "@types/react@19.3.0/index.d.ts#React.JSX",
+        "@types/react@19.3.0/index.d.ts#React.JSX.Element"
+      ]
+    },
+    "@nyc-tron/ui/dist/components/feedback/StatusDot.d.ts#StatusDotProps": {
+      "signatures": [
+        "export interface StatusDotProps extends Pick<ViewProps, \"style\" | \"testID\"> {\n    label?: string;\n    tone?: StatusDotTone;\n    size?: StatusDotSize;\n    className?: string;\n}"
+      ],
+      "references": [
+        "@nyc-tron/ui/dist/components/feedback/StatusDot.d.ts#StatusDotSize",
+        "@nyc-tron/ui/dist/components/feedback/StatusDot.d.ts#StatusDotTone",
+        "react-native@0.88.1/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#ViewProps",
+        "typescript@6.0.3/lib/lib.es5.d.ts#Pick"
+      ]
+    },
+    "@nyc-tron/ui/dist/components/feedback/StatusDot.d.ts#StatusDotSize": {
+      "signatures": [
+        "export type StatusDotSize = \"sm\" | \"md\" | \"lg\";"
+      ],
+      "references": []
+    },
+    "@nyc-tron/ui/dist/components/feedback/StatusDot.d.ts#StatusDotTone": {
+      "signatures": [
+        "export type StatusDotTone = \"neutral\" | \"info\" | \"success\" | \"danger\" | \"accent\" | \"ink\";"
+      ],
+      "references": []
+    },
     "@nyc-tron/ui/dist/components/feedback/Toast.shared.d.ts#Toast": {
       "signatures": [
         "export declare function Toast({ ref, tone, title, description, action, onDismiss, dismissLabel, live, icon, className, titleClassName, descriptionClassName, actionClassName, unstyled, ...rest }: ToastProps): import(\"react\").JSX.Element;"
@@ -11261,6 +11359,55 @@
       ],
       "references": [
         "@nyc-tron/ui/dist/components/forms/field-model.d.ts#FieldIds"
+      ]
+    },
+    "@nyc-tron/ui/dist/components/forms/OptionPicker.shared.d.ts#OptionPickerProps": {
+      "signatures": [
+        "export interface OptionPickerProps {\n    label: string;\n    options: readonly PickerOption[];\n    value?: string;\n    onValueChange: (value: string) => void;\n    layout?: \"list\" | \"cards\";\n    hint?: string;\n    error?: string;\n    disabled?: boolean;\n    className?: string;\n}"
+      ],
+      "references": [
+        "@nyc-tron/ui/dist/components/forms/OptionPicker.shared.d.ts#PickerOption"
+      ]
+    },
+    "@nyc-tron/ui/dist/components/forms/OptionPicker.shared.d.ts#PickerOption": {
+      "signatures": [
+        "export interface PickerOption {\n    value: string;\n    label: string;\n    description?: string;\n    detail?: string;\n    disabled?: boolean;\n}"
+      ],
+      "references": []
+    },
+    "@nyc-tron/ui/dist/components/forms/OptionPicker.shared.d.ts#RadioComponents": {
+      "signatures": [
+        "interface RadioComponents {\n    Group: ComponentType<RadioGroupProps>;\n    Item: ComponentType<RadioGroupItemProps>;\n}"
+      ],
+      "references": [
+        "@nyc-tron/ui/dist/components/forms/Radio.types.d.ts#RadioGroupItemProps",
+        "@nyc-tron/ui/dist/components/forms/Radio.types.d.ts#RadioGroupProps",
+        "@types/react@19.3.0/index.d.ts#React.ComponentType"
+      ]
+    },
+    "@nyc-tron/ui/dist/components/forms/OptionPicker.shared.d.ts#createOptionPicker": {
+      "signatures": [
+        "export declare function createOptionPicker({ Group, Item }: RadioComponents): ({ label, options, value, onValueChange, layout, hint, error, disabled, className, }: OptionPickerProps) => import(\"react\").JSX.Element;"
+      ],
+      "references": [
+        "@nyc-tron/ui/dist/components/forms/OptionPicker.shared.d.ts#OptionPickerProps",
+        "@nyc-tron/ui/dist/components/forms/OptionPicker.shared.d.ts#RadioComponents",
+        "@types/react@19.3.0/index.d.ts#$module",
+        "@types/react@19.3.0/index.d.ts#React.JSX",
+        "@types/react@19.3.0/index.d.ts#React.JSX.Element"
+      ]
+    },
+    "@nyc-tron/ui/dist/components/forms/OptionPicker.web.d.ts#OptionPicker": {
+      "signatures": [
+        "export declare const OptionPicker: ({ label, options, value, onValueChange, layout, hint, error, disabled, className, }: import(\"./OptionPicker.shared.tsx\").OptionPickerProps) => import(\"react\").JSX.Element;"
+      ],
+      "references": [
+        "@nyc-tron/ui/dist/components/forms/OptionPicker.shared.d.ts#OptionPickerProps",
+        "@nyc-tron/ui/dist/components/forms/OptionPicker.shared.d.ts#PickerOption",
+        "@nyc-tron/ui/dist/components/forms/OptionPicker.shared.d.ts#createOptionPicker",
+        "@types/react@19.3.0/index.d.ts#$module",
+        "@types/react@19.3.0/index.d.ts#React.JSX",
+        "@types/react@19.3.0/index.d.ts#React.JSX.Element"
       ]
     },
     "@nyc-tron/ui/dist/components/forms/Radio.types.d.ts#RadioGroupItemProps": {
@@ -12057,6 +12204,25 @@
     "@nyc-tron/ui/dist/components/layout/ContentFrame.d.ts#ContentFrameProps": {
       "signatures": [
         "export interface ContentFrameProps extends ViewProps {\n    maxWidth: number;\n    align?: \"start\" | \"center\" | \"end\";\n    className?: string;\n}"
+      ],
+      "references": [
+        "react-native@0.88.1/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#ViewProps"
+      ]
+    },
+    "@nyc-tron/ui/dist/components/layout/SceneFrame.d.ts#SceneFrame": {
+      "signatures": [
+        "export declare function SceneFrame({ aspectRatio, className, unstyled, style, ...rest }: SceneFrameProps): import(\"react\").JSX.Element;"
+      ],
+      "references": [
+        "@nyc-tron/ui/dist/components/layout/SceneFrame.d.ts#SceneFrameProps",
+        "@types/react@19.3.0/index.d.ts#$module",
+        "@types/react@19.3.0/index.d.ts#React.JSX",
+        "@types/react@19.3.0/index.d.ts#React.JSX.Element"
+      ]
+    },
+    "@nyc-tron/ui/dist/components/layout/SceneFrame.d.ts#SceneFrameProps": {
+      "signatures": [
+        "export interface SceneFrameProps extends ViewProps {\n    aspectRatio?: number;\n    className?: string;\n    unstyled?: boolean;\n}"
       ],
       "references": [
         "react-native@0.88.1/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#ViewProps"
