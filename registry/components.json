@@ -14,7 +14,7 @@
   "inputs": [
     {
       "path": "docs/library/components.json",
-      "sha256": "170339bfac66512b445a78effc64a9471e126a99d77342a89bab67cddb1e18c0"
+      "sha256": "eedae992763ed46f2a917b4828c434001e3bbceb81b9e158fab0ff168bfbce1d"
     }
   ],
   "ownerConfirmation": "pending",
@@ -63,11 +63,11 @@
     }
   },
   "summary": {
-    "componentCount": 169,
-    "preferredImportCount": 157,
+    "componentCount": 170,
+    "preferredImportCount": 158,
     "groupCount": 22,
     "proposedStable": 10,
-    "proposedPreview": 159
+    "proposedPreview": 160
   },
   "guides": [
     {
@@ -430,10 +430,11 @@
         "general components"
       ],
       "docs": "llms/ui-data.txt",
-      "count": 3,
-      "preferredCount": 3,
+      "count": 4,
+      "preferredCount": 4,
       "symbols": [
         "DataTable",
+        "DaySchedule",
         "StatCard",
         "TreeGrid"
       ]
@@ -8418,6 +8419,134 @@
       ],
       "declarationIdentities": [
         "@nyc-tron/ui/dist/components/data/DataTable.d.ts#DataTable"
+      ]
+    },
+    {
+      "name": "ui-dayschedule-feab11d185",
+      "id": "@nyc-tron/ui/components/data/DaySchedule#DaySchedule",
+      "title": "DaySchedule",
+      "symbol": "DaySchedule",
+      "description": "DaySchedule is a general component exported by @nyc-tron/ui. Its public contract is shown below; the consuming app owns its appearance and state.",
+      "package": "@nyc-tron/ui",
+      "importPath": "@nyc-tron/ui/components/data/DaySchedule",
+      "import": "import { DaySchedule } from \"@nyc-tron/ui/components/data/DaySchedule\";",
+      "preferred": true,
+      "preferredId": null,
+      "aliases": [],
+      "category": "general components",
+      "group": "ui-data",
+      "docs": "llms/ui-data.txt",
+      "stability": {
+        "label": null,
+        "proposed": "preview",
+        "ownerConfirmation": "pending",
+        "reason": "Shipped public component proposed as preview until its individual library evidence packet and owner-confirmed semver promise are complete."
+      },
+      "platforms": {
+        "ios": "not verified",
+        "android": "not verified",
+        "web": "not verified",
+        "macos": "not verified",
+        "windows": "not verified",
+        "visionos": "not verified",
+        "quest": "not verified",
+        "pico": "not verified"
+      },
+      "platformEvidence": [],
+      "props": [
+        {
+          "name": "className",
+          "type": "string | undefined",
+          "required": false
+        },
+        {
+          "name": "controls",
+          "type": "React.ReactNode",
+          "required": false
+        },
+        {
+          "name": "description",
+          "type": "string | undefined",
+          "required": false
+        },
+        {
+          "name": "entries",
+          "type": "readonly DayScheduleEntry[]",
+          "required": true
+        },
+        {
+          "name": "error",
+          "type": "string | undefined",
+          "required": false
+        },
+        {
+          "name": "formatTime",
+          "type": "((localMinute: number) => string) | undefined",
+          "required": false
+        },
+        {
+          "name": "labels",
+          "type": "DayScheduleLabels | undefined",
+          "required": false
+        },
+        {
+          "name": "loading",
+          "type": "boolean | undefined",
+          "required": false
+        },
+        {
+          "name": "onRefresh",
+          "type": "(() => void) | undefined",
+          "required": false
+        },
+        {
+          "name": "presentation",
+          "type": "\"agenda\" | \"timeline\" | undefined",
+          "required": false
+        },
+        {
+          "name": "renderEntryAction",
+          "type": "((entry: DayScheduleEntry) => ReactNode) | undefined",
+          "required": false
+        },
+        {
+          "name": "title",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "truncated",
+          "type": "boolean | undefined",
+          "required": false
+        }
+      ],
+      "propsFrom": "./dist/components/data/DaySchedule.d.ts",
+      "inheritedProps": {
+        "count": 112,
+        "from": [
+          "ViewProps"
+        ],
+        "sources": [
+          "react-native@0.88.1 declarations",
+          "react-native@0.88.1/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#GestureResponderHandlers"
+        ]
+      },
+      "otherContracts": [],
+      "signatures": [
+        "export declare function DaySchedule({ title, description, entries, controls, presentation, renderEntryAction, onRefresh, loading, error, truncated, labels, formatTime, className, ...rest }: DayScheduleProps): import(\"react\").JSX.Element;"
+      ],
+      "example": {
+        "status": "platform example; runtime verification pending",
+        "code": "import * as React from \"react\";\nimport { Text } from \"react-native\";\nimport { DaySchedule as Component } from \"@nyc-tron/ui/components/data/DaySchedule\";\n\n// Minimal controlled data. Connect callbacks to your app's Zustand store.\nconst props = {\n    \"entries\": [],\n    \"title\": \"Example\",\n} satisfies React.ComponentProps<typeof Component>;\n\nexport default function Example() {\n  return <Component {...props} />;\n}\n",
+        "limitations": []
+      },
+      "accessibility": [
+        "Provide a meaningful accessible name for interactive content. Preserve focus order, text scaling and reduced-motion preferences.",
+        "The platform table records measured support, not screen-reader speech or physical input acceptance.",
+        "Source-declared roles: heading, list, listitem, region, status. Verify the active role, name and value in the mounted host; source inspection is not assistive-technology output."
+      ],
+      "declarationIdentities": [
+        "@nyc-tron/ui/dist/components/data/DaySchedule.d.ts#DaySchedule"
       ]
     },
     {

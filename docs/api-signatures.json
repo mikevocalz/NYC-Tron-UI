@@ -3159,6 +3159,30 @@
           }
         }
       ],
+      "./components/data/DaySchedule": [
+        {
+          "target": "./dist/components/data/DaySchedule.d.ts",
+          "conditions": {
+            "types": "./dist/components/data/DaySchedule.d.ts",
+            "react-native": "./dist/components/data/DaySchedule.js",
+            "default": "./dist/components/data/DaySchedule.js"
+          },
+          "symbols": {
+            "DaySchedule": [
+              "@nyc-tron/ui/dist/components/data/DaySchedule.d.ts#DaySchedule"
+            ],
+            "DayScheduleEntry": [
+              "@nyc-tron/ui/dist/components/data/day-schedule-model.d.ts#DayScheduleEntry"
+            ],
+            "DayScheduleLabels": [
+              "@nyc-tron/ui/dist/components/data/DaySchedule.d.ts#DayScheduleLabels"
+            ],
+            "DayScheduleProps": [
+              "@nyc-tron/ui/dist/components/data/DaySchedule.d.ts#DayScheduleProps"
+            ]
+          }
+        }
+      ],
       "./components/data/StatCard": [
         {
           "target": "./dist/components/data/StatCard.d.ts",
@@ -10329,6 +10353,35 @@
         "@tanstack/table-core@9.3.1/dist/types/TableFeatures.d.ts#TableFeature"
       ]
     },
+    "@nyc-tron/ui/dist/components/data/DaySchedule.d.ts#DaySchedule": {
+      "signatures": [
+        "export declare function DaySchedule({ title, description, entries, controls, presentation, renderEntryAction, onRefresh, loading, error, truncated, labels, formatTime, className, ...rest }: DayScheduleProps): import(\"react\").JSX.Element;"
+      ],
+      "references": [
+        "@nyc-tron/ui/dist/components/data/DaySchedule.d.ts#DayScheduleProps",
+        "@types/react@19.3.0/index.d.ts#$module",
+        "@types/react@19.3.0/index.d.ts#React.JSX",
+        "@types/react@19.3.0/index.d.ts#React.JSX.Element"
+      ]
+    },
+    "@nyc-tron/ui/dist/components/data/DaySchedule.d.ts#DayScheduleLabels": {
+      "signatures": [
+        "export interface DayScheduleLabels {\n    refresh?: string;\n    loading?: string;\n    empty?: string;\n    incomplete?: string;\n    timeline?: string;\n}"
+      ],
+      "references": []
+    },
+    "@nyc-tron/ui/dist/components/data/DaySchedule.d.ts#DayScheduleProps": {
+      "signatures": [
+        "export interface DayScheduleProps extends Omit<ViewProps, \"children\" | \"role\"> {\n    title: string;\n    description?: string;\n    entries: readonly DayScheduleEntry[];\n    controls?: ReactNode;\n    presentation?: \"agenda\" | \"timeline\";\n    renderEntryAction?: (entry: DayScheduleEntry) => ReactNode;\n    onRefresh?: () => void;\n    loading?: boolean;\n    error?: string;\n    truncated?: boolean;\n    labels?: DayScheduleLabels;\n    formatTime?: (localMinute: number) => string;\n    className?: string;\n}"
+      ],
+      "references": [
+        "@nyc-tron/ui/dist/components/data/DaySchedule.d.ts#DayScheduleLabels",
+        "@nyc-tron/ui/dist/components/data/day-schedule-model.d.ts#DayScheduleEntry",
+        "@types/react@19.3.0/index.d.ts#React.ReactNode",
+        "react-native@0.88.1/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#ViewProps",
+        "typescript@6.0.3/lib/lib.es5.d.ts#Omit"
+      ]
+    },
     "@nyc-tron/ui/dist/components/data/StatCard.d.ts#StatCard": {
       "signatures": [
         "export declare function StatCard({ label, value, unit, trend, change, changeLabel, trendLabel, icon, sparkline, unstyled, className, ...card }: StatCardProps): import(\"react\").JSX.Element;"
@@ -10385,6 +10438,12 @@
         "react-native@0.88.1/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#ViewProps",
         "typescript@6.0.3/lib/lib.es5.d.ts#Omit"
       ]
+    },
+    "@nyc-tron/ui/dist/components/data/day-schedule-model.d.ts#DayScheduleEntry": {
+      "signatures": [
+        "export interface DayScheduleEntry {\n    id: string;\n    resourceId: string;\n    resourceLabel: string;\n    title: string;\n    startMinute: number;\n    endMinute: number;\n    status?: string;\n    timeZone?: string;\n}"
+      ],
+      "references": []
     },
     "@nyc-tron/ui/dist/components/data/table-layout.d.ts#DataTableLayout": {
       "signatures": [

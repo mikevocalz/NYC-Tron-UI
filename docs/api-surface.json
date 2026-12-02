@@ -104,6 +104,7 @@
     "./components/Toolbar",
     "./components/content/KeyValueList",
     "./components/data/DataTable",
+    "./components/data/DaySchedule",
     "./components/data/StatCard",
     "./components/data/TreeGrid",
     "./components/data/tree-grid",

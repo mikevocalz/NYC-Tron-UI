@@ -270,6 +270,11 @@
       "react-native": "./dist/components/data/StatCard.js",
       "default": "./dist/components/data/StatCard.js"
     },
+    "./components/data/DaySchedule": {
+      "types": "./dist/components/data/DaySchedule.d.ts",
+      "react-native": "./dist/components/data/DaySchedule.js",
+      "default": "./dist/components/data/DaySchedule.js"
+    },
     "./components/data/DataTable": {
       "types": "./dist/components/data/DataTable.d.ts",
       "react-native": "./dist/components/data/DataTable.js",
