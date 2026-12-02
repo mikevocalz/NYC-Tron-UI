@@ -756,6 +756,46 @@
       "types": "./dist/components/window/WindowTitleBar.d.ts",
       "react-native": "./dist/components/window/WindowTitleBar.js",
       "default": "./dist/components/window/WindowTitleBar.js"
+    },
+    "./components/content/Avatar": {
+      "types": "./dist/components/content/Avatar.d.ts",
+      "react-native": "./dist/components/content/Avatar.js",
+      "default": "./dist/components/content/Avatar.js"
+    },
+    "./components/forms/CurrencyInput": {
+      "types": "./dist/components/forms/CurrencyInput.d.ts",
+      "react-native": "./dist/components/forms/CurrencyInput.js",
+      "default": "./dist/components/forms/CurrencyInput.js"
+    },
+    "./components/forms/OTPInput": {
+      "types": "./dist/components/forms/OTPInput.d.ts",
+      "react-native": "./dist/components/forms/OTPInput.js",
+      "default": "./dist/components/forms/OTPInput.js"
+    },
+    "./components/forms/SearchBar": {
+      "types": "./dist/components/forms/SearchBar.d.ts",
+      "react-native": "./dist/components/forms/SearchBar.js",
+      "default": "./dist/components/forms/SearchBar.js"
+    },
+    "./components/forms/TimezonePicker": {
+      "types": "./dist/components/forms/TimezonePicker.d.ts",
+      "react-native": "./dist/components/forms/TimezonePicker.js",
+      "default": "./dist/components/forms/TimezonePicker.js"
+    },
+    "./components/data/RelationshipPicker": {
+      "types": "./dist/components/data/RelationshipPicker.d.ts",
+      "react-native": "./dist/components/data/RelationshipPicker.js",
+      "default": "./dist/components/data/RelationshipPicker.js"
+    },
+    "./components/data/SortableList": {
+      "types": "./dist/components/data/SortableList.d.ts",
+      "react-native": "./dist/components/data/SortableList.js",
+      "default": "./dist/components/data/SortableList.js"
+    },
+    "./components/files/UploadManager": {
+      "types": "./dist/components/files/UploadManager.d.ts",
+      "react-native": "./dist/components/files/UploadManager.js",
+      "default": "./dist/components/files/UploadManager.js"
     }
   },
   "scripts": {

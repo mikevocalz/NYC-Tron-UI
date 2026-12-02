@@ -64,13 +64,14 @@ export function LightboxBody({Dialog,images,open,onClose,title,initialIndex=0,la
   const current=images[index]!;
   const sized=typeof current==="string"?undefined:current;
   const alt=sized?.alt?.trim();
+  const web=Platform.OS==="web";
   const closeLabel=labels?.close??"Close image";
   const position=labels?.position?.(index+1,count)??`Image ${index+1} of ${count}`;
   const availableWidth=columnWidth>0?columnWidth:Math.max(1,window.width-96);
   const frame=fitLightboxImage({width:availableWidth,height:window.height*0.54},sized);
   const move=(delta:number)=>{store.set(value=>clampLightboxIndex(value+delta,count));};
   const onKeyDown=(event:KeyEvent)=>{
-    if(Platform.OS!=="web"||!open||count<2)return;
+    if(!web||!open||count<2)return;
     const {key,altKey,ctrlKey,metaKey,shiftKey}=(event.nativeEvent??event) as unknown as
       {key:string;altKey?:boolean;ctrlKey?:boolean;metaKey?:boolean;shiftKey?:boolean};
     if(altKey||ctrlKey||metaKey||shiftKey)return;
@@ -92,7 +93,7 @@ export function LightboxBody({Dialog,images,open,onClose,title,initialIndex=0,la
             <Image source={imageSource(sized?.src??(current as string))} resizeMode="contain"
               // RN Web uses its image node's alt text. A wrapping image role would
               // expose the same description twice.
-              accessibilityRole={alt&&Platform.OS!=="web"?"image":undefined} accessible={!!alt} accessibilityLabel={alt}
+              accessibilityRole={alt&&!web?"image":undefined} accessible={!!alt} accessibilityLabel={alt}
               aria-hidden={!alt||undefined} importantForAccessibility={alt?"auto":"no"} style={{width:"100%",height:"100%"}}/>
           </View>
         </View>

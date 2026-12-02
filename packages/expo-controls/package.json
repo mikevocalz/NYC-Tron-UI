@@ -112,6 +112,16 @@
       "react-native": "./dist/components/FindReplacePopover.native.js",
       "browser": "./dist/components/FindReplacePopover.web.js",
       "default": "./dist/components/FindReplacePopover.web.js"
+    },
+    "./CalendarDateRangePicker": {
+      "types": "./dist/components/CalendarDateRangePicker.web.d.ts",
+      "qnx": "./dist/components/CalendarDateRangePicker.fallback.js",
+      "marathon": "./dist/components/CalendarDateRangePicker.fallback.js",
+      "windows": "./dist/components/CalendarDateRangePicker.fallback.js",
+      "macos": "./dist/components/CalendarDateRangePicker.fallback.js",
+      "browser": "./dist/components/CalendarDateRangePicker.web.js",
+      "react-native": "./dist/components/CalendarDateRangePicker.native.js",
+      "default": "./dist/components/CalendarDateRangePicker.web.js"
     }
   },
   "main": "./dist/index.shared.js",

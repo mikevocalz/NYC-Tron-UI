@@ -14,7 +14,7 @@
   "inputs": [
     {
       "path": "docs/library/components.json",
-      "sha256": "6c1cc625a632d9a98adc9dd93856196364bb3bceb6ba53836c0f8d4491eaa3e5"
+      "sha256": "7ac05b7ea64afc51e92e4e28e39d9c3650543cd6e0ac1c56059392636caacf9c"
     }
   ],
   "ownerConfirmation": "pending",
@@ -63,11 +63,11 @@
     }
   },
   "summary": {
-    "componentCount": 174,
-    "preferredImportCount": 162,
+    "componentCount": 183,
+    "preferredImportCount": 171,
     "groupCount": 22,
     "proposedStable": 10,
-    "proposedPreview": 164
+    "proposedPreview": 173
   },
   "guides": [
     {
@@ -416,9 +416,10 @@
         "general components"
       ],
       "docs": "llms/ui-content.txt",
-      "count": 1,
-      "preferredCount": 1,
+      "count": 2,
+      "preferredCount": 2,
       "symbols": [
+        "Avatar",
         "KeyValueList"
       ]
     },
@@ -430,11 +431,13 @@
         "general components"
       ],
       "docs": "llms/ui-data.txt",
-      "count": 4,
-      "preferredCount": 4,
+      "count": 6,
+      "preferredCount": 6,
       "symbols": [
         "DataTable",
         "DaySchedule",
+        "RelationshipPicker",
+        "SortableList",
         "StatCard",
         "TreeGrid"
       ]
@@ -471,12 +474,13 @@
         "general components"
       ],
       "docs": "llms/ui-files.txt",
-      "count": 3,
-      "preferredCount": 3,
+      "count": 4,
+      "preferredCount": 4,
       "symbols": [
         "DropZone",
         "FileImportExportSheet",
-        "FilePicker"
+        "FilePicker",
+        "UploadManager"
       ]
     },
     {
@@ -487,20 +491,24 @@
         "general components"
       ],
       "docs": "llms/ui-forms.txt",
-      "count": 11,
-      "preferredCount": 11,
+      "count": 15,
+      "preferredCount": 15,
       "symbols": [
         "Checkbox",
+        "CurrencyInput",
         "Field",
         "HelperText",
         "Label",
+        "OTPInput",
         "OptionPicker",
         "Radio",
         "RadioGroup",
         "RadioGroupItem",
+        "SearchBar",
         "SettingSwitch",
         "Switch",
-        "Textarea"
+        "Textarea",
+        "TimezonePicker"
       ]
     },
     {
@@ -657,10 +665,11 @@
         "general components"
       ],
       "docs": "llms/expo-controls.txt",
-      "count": 12,
-      "preferredCount": 11,
+      "count": 13,
+      "preferredCount": 12,
       "symbols": [
         "CalendarDatePicker",
+        "CalendarDateRangePicker",
         "CalendarTimePicker",
         "ContextMenu",
         "FindReplacePopover",
@@ -1158,6 +1167,68 @@
       ],
       "declarationIdentities": [
         "@nyc-tron/expo-controls/dist/components/CalendarDatePicker.web.d.ts#CalendarTimePicker"
+      ]
+    },
+    {
+      "name": "expo-controls-calendardaterangepicker-8388436abc",
+      "id": "@nyc-tron/expo-controls/CalendarDateRangePicker#CalendarDateRangePicker",
+      "title": "CalendarDateRangePicker",
+      "symbol": "CalendarDateRangePicker",
+      "description": "CalendarDateRangePicker is a general component exported by @nyc-tron/expo-controls. Its public contract is shown below; the consuming app owns its appearance and state.",
+      "package": "@nyc-tron/expo-controls",
+      "importPath": "@nyc-tron/expo-controls/CalendarDateRangePicker",
+      "import": "import { CalendarDateRangePicker } from \"@nyc-tron/expo-controls/CalendarDateRangePicker\";",
+      "preferred": true,
+      "preferredId": null,
+      "aliases": [],
+      "category": "general components",
+      "group": "expo-controls",
+      "docs": "llms/expo-controls.txt",
+      "stability": {
+        "label": null,
+        "proposed": "preview",
+        "ownerConfirmation": "pending",
+        "reason": "Shipped public component proposed as preview until its individual library evidence packet and owner-confirmed semver promise are complete."
+      },
+      "platforms": {
+        "ios": "not verified",
+        "android": "not verified",
+        "web": "not verified",
+        "macos": "not verified",
+        "windows": "not verified",
+        "visionos": "not verified",
+        "quest": "not verified",
+        "pico": "not verified"
+      },
+      "platformEvidence": [],
+      "props": [],
+      "propsFrom": "./dist/components/CalendarDateRangePicker.web.d.ts",
+      "inheritedProps": {
+        "count": 0,
+        "from": [],
+        "sources": []
+      },
+      "otherContracts": [
+        {
+          "type": "import(\"./CalendarDateRangePicker.shared.tsx\").CalendarDateRangePickerProps",
+          "reason": "conditional/indexed contract retained verbatim"
+        }
+      ],
+      "signatures": [
+        "export declare const CalendarDateRangePicker: ({ label, value, onChange, minimumDate, maximumDate, presets, startLabel, endLabel, presetsLabel, clearLabel, disabled, className, testID, }: import(\"./CalendarDateRangePicker.shared.tsx\").CalendarDateRangePickerProps) => import(\"react\").JSX.Element;"
+      ],
+      "example": {
+        "status": "platform example; runtime verification pending",
+        "code": "import * as React from \"react\";\nimport { Text } from \"react-native\";\nimport { CalendarDateRangePicker as Component } from \"@nyc-tron/expo-controls/CalendarDateRangePicker\";\n\n// Minimal controlled data. Connect callbacks to your app's Zustand store.\nconst props = {\n    ...({ \"label\": \"Example\", \"value\": null, \"onChange\": () => {} }),\n} satisfies React.ComponentProps<typeof Component>;\n\nexport default function Example() {\n  return <Component {...props} />;\n}\n",
+        "limitations": []
+      },
+      "accessibility": [
+        "Provide a meaningful accessible name for interactive content. Preserve focus order, text scaling and reduced-motion preferences.",
+        "The platform table records measured support, not screen-reader speech or physical input acceptance.",
+        "Keep the visible label associated with the control. Announce value and validation changes; offer a keyboard or non-drag alternative."
+      ],
+      "declarationIdentities": [
+        "@nyc-tron/expo-controls/dist/components/CalendarDateRangePicker.web.d.ts#CalendarDateRangePicker"
       ]
     },
     {
@@ -8376,6 +8447,103 @@
       ]
     },
     {
+      "name": "ui-avatar-d8470197e9",
+      "id": "@nyc-tron/ui/components/content/Avatar#Avatar",
+      "title": "Avatar",
+      "symbol": "Avatar",
+      "description": "Avatar is a general component exported by @nyc-tron/ui. Its public contract is shown below; the consuming app owns its appearance and state.",
+      "package": "@nyc-tron/ui",
+      "importPath": "@nyc-tron/ui/components/content/Avatar",
+      "import": "import { Avatar } from \"@nyc-tron/ui/components/content/Avatar\";",
+      "preferred": true,
+      "preferredId": null,
+      "aliases": [],
+      "category": "general components",
+      "group": "ui-content",
+      "docs": "llms/ui-content.txt",
+      "stability": {
+        "label": null,
+        "proposed": "preview",
+        "ownerConfirmation": "pending",
+        "reason": "Shipped public component proposed as preview until its individual library evidence packet and owner-confirmed semver promise are complete."
+      },
+      "platforms": {
+        "ios": "not verified",
+        "android": "not verified",
+        "web": "not verified",
+        "macos": "not verified",
+        "windows": "not verified",
+        "visionos": "not verified",
+        "quest": "not verified",
+        "pico": "not verified"
+      },
+      "platformEvidence": [],
+      "props": [
+        {
+          "name": "className",
+          "type": "string | undefined",
+          "required": false
+        },
+        {
+          "name": "decorative",
+          "type": "boolean | undefined",
+          "required": false
+        },
+        {
+          "name": "imageUri",
+          "type": "string | undefined",
+          "required": false
+        },
+        {
+          "name": "initials",
+          "type": "string | undefined",
+          "required": false
+        },
+        {
+          "name": "name",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "rounded",
+          "type": "boolean | undefined",
+          "required": false
+        },
+        {
+          "name": "size",
+          "type": "\"sm\" | \"md\" | \"lg\" | \"xl\" | undefined",
+          "required": false
+        },
+        {
+          "name": "testID",
+          "type": "string | undefined",
+          "required": false
+        }
+      ],
+      "propsFrom": "./dist/components/content/Avatar.d.ts",
+      "inheritedProps": {
+        "count": 0,
+        "from": [],
+        "sources": []
+      },
+      "otherContracts": [],
+      "signatures": [
+        "export declare function Avatar({ name, imageUri, size, initials, decorative, rounded, className, testID }: AvatarProps): import(\"react\").JSX.Element;"
+      ],
+      "example": {
+        "status": "platform example; runtime verification pending",
+        "code": "import * as React from \"react\";\nimport { Text } from \"react-native\";\nimport { Avatar as Component } from \"@nyc-tron/ui/components/content/Avatar\";\n\n// Minimal controlled data. Connect callbacks to your app's Zustand store.\nconst props = {\n    \"name\": \"Example\",\n} satisfies React.ComponentProps<typeof Component>;\n\nexport default function Example() {\n  return <Component {...props} />;\n}\n",
+        "limitations": []
+      },
+      "accessibility": [
+        "Provide a meaningful accessible name for interactive content. Preserve focus order, text scaling and reduced-motion preferences.",
+        "The platform table records measured support, not screen-reader speech or physical input acceptance."
+      ],
+      "declarationIdentities": [
+        "@nyc-tron/ui/dist/components/content/Avatar.d.ts#Avatar"
+      ]
+    },
+    {
       "name": "ui-keyvaluelist-48fe921937",
       "id": "@nyc-tron/ui/components/content/KeyValueList#KeyValueList",
       "title": "KeyValueList",
@@ -8777,6 +8945,234 @@
       ],
       "declarationIdentities": [
         "@nyc-tron/ui/dist/components/data/DaySchedule.d.ts#DaySchedule"
+      ]
+    },
+    {
+      "name": "ui-relationshippicker-d78255d1b7",
+      "id": "@nyc-tron/ui/components/data/RelationshipPicker#RelationshipPicker",
+      "title": "RelationshipPicker",
+      "symbol": "RelationshipPicker",
+      "description": "RelationshipPicker is a general component exported by @nyc-tron/ui. Its public contract is shown below; the consuming app owns its appearance and state.",
+      "package": "@nyc-tron/ui",
+      "importPath": "@nyc-tron/ui/components/data/RelationshipPicker",
+      "import": "import { RelationshipPicker } from \"@nyc-tron/ui/components/data/RelationshipPicker\";",
+      "preferred": true,
+      "preferredId": null,
+      "aliases": [],
+      "category": "general components",
+      "group": "ui-data",
+      "docs": "llms/ui-data.txt",
+      "stability": {
+        "label": null,
+        "proposed": "preview",
+        "ownerConfirmation": "pending",
+        "reason": "Shipped public component proposed as preview until its individual library evidence packet and owner-confirmed semver promise are complete."
+      },
+      "platforms": {
+        "ios": "not verified",
+        "android": "not verified",
+        "web": "not verified",
+        "macos": "not verified",
+        "windows": "not verified",
+        "visionos": "not verified",
+        "quest": "not verified",
+        "pico": "not verified"
+      },
+      "platformEvidence": [],
+      "props": [
+        {
+          "name": "disabled",
+          "type": "boolean | undefined",
+          "required": false
+        },
+        {
+          "name": "emptyLabel",
+          "type": "string | undefined",
+          "required": false
+        },
+        {
+          "name": "error",
+          "type": "string | undefined",
+          "required": false
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "maxSelections",
+          "type": "number | undefined",
+          "required": false
+        },
+        {
+          "name": "onQueryChange",
+          "type": "(query: string) => void",
+          "required": true
+        },
+        {
+          "name": "onSelectionChange",
+          "type": "(ids: readonly string[]) => void",
+          "required": true
+        },
+        {
+          "name": "options",
+          "type": "readonly RelationshipOption[]",
+          "required": true
+        },
+        {
+          "name": "pending",
+          "type": "boolean | undefined",
+          "required": false
+        },
+        {
+          "name": "pendingLabel",
+          "type": "string | undefined",
+          "required": false
+        },
+        {
+          "name": "query",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "searchLabel",
+          "type": "string | undefined",
+          "required": false
+        },
+        {
+          "name": "selectLabel",
+          "type": "((option: RelationshipOption, selected: boolean) => string) | undefined",
+          "required": false
+        },
+        {
+          "name": "selectedIds",
+          "type": "readonly string[]",
+          "required": true
+        }
+      ],
+      "propsFrom": "./dist/components/data/RelationshipPicker.d.ts",
+      "inheritedProps": {
+        "count": 0,
+        "from": [],
+        "sources": []
+      },
+      "otherContracts": [],
+      "signatures": [
+        "export declare function RelationshipPicker({ label, options, selectedIds, onSelectionChange, query, onQueryChange, maxSelections, pending, error, disabled, emptyLabel, pendingLabel, searchLabel, selectLabel, }: RelationshipPickerProps): import(\"react\").JSX.Element;"
+      ],
+      "example": {
+        "status": "platform example; runtime verification pending",
+        "code": "import * as React from \"react\";\nimport { Text } from \"react-native\";\nimport { RelationshipPicker as Component } from \"@nyc-tron/ui/components/data/RelationshipPicker\";\n\n// Minimal controlled data. Connect callbacks to your app's Zustand store.\nconst props = {\n    \"label\": \"Example\",\n    \"onQueryChange\": () => {},\n    \"onSelectionChange\": () => {},\n    \"options\": [],\n    \"query\": \"sample\",\n    \"selectedIds\": [],\n} satisfies React.ComponentProps<typeof Component>;\n\nexport default function Example() {\n  return <Component {...props} />;\n}\n",
+        "limitations": []
+      },
+      "accessibility": [
+        "Provide a meaningful accessible name for interactive content. Preserve focus order, text scaling and reduced-motion preferences.",
+        "The platform table records measured support, not screen-reader speech or physical input acceptance.",
+        "Source-declared roles: alert, list, listitem, status. Verify the active role, name and value in the mounted host; source inspection is not assistive-technology output.",
+        "Keep the visible label associated with the control. Announce value and validation changes; offer a keyboard or non-drag alternative."
+      ],
+      "declarationIdentities": [
+        "@nyc-tron/ui/dist/components/data/RelationshipPicker.d.ts#RelationshipPicker"
+      ]
+    },
+    {
+      "name": "ui-sortablelist-696bb55d5b",
+      "id": "@nyc-tron/ui/components/data/SortableList#SortableList",
+      "title": "SortableList",
+      "symbol": "SortableList",
+      "description": "SortableList is a general component exported by @nyc-tron/ui. Its public contract is shown below; the consuming app owns its appearance and state.",
+      "package": "@nyc-tron/ui",
+      "importPath": "@nyc-tron/ui/components/data/SortableList",
+      "import": "import { SortableList } from \"@nyc-tron/ui/components/data/SortableList\";",
+      "preferred": true,
+      "preferredId": null,
+      "aliases": [],
+      "category": "general components",
+      "group": "ui-data",
+      "docs": "llms/ui-data.txt",
+      "stability": {
+        "label": null,
+        "proposed": "preview",
+        "ownerConfirmation": "pending",
+        "reason": "Shipped public component proposed as preview until its individual library evidence packet and owner-confirmed semver promise are complete."
+      },
+      "platforms": {
+        "ios": "not verified",
+        "android": "not verified",
+        "web": "not verified",
+        "macos": "not verified",
+        "windows": "not verified",
+        "visionos": "not verified",
+        "quest": "not verified",
+        "pico": "not verified"
+      },
+      "platformEvidence": [],
+      "props": [
+        {
+          "name": "className",
+          "type": "string | undefined",
+          "required": false
+        },
+        {
+          "name": "disabled",
+          "type": "boolean | undefined",
+          "required": false
+        },
+        {
+          "name": "items",
+          "type": "readonly SortableItem[]",
+          "required": true
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "moveAnnouncement",
+          "type": "((item: SortableItem, position: number, total: number) => string) | undefined",
+          "required": false
+        },
+        {
+          "name": "moveDownLabel",
+          "type": "string | undefined",
+          "required": false
+        },
+        {
+          "name": "moveUpLabel",
+          "type": "string | undefined",
+          "required": false
+        },
+        {
+          "name": "onChange",
+          "type": "(items: readonly SortableItem[]) => void",
+          "required": true
+        }
+      ],
+      "propsFrom": "./dist/components/data/SortableList.d.ts",
+      "inheritedProps": {
+        "count": 0,
+        "from": [],
+        "sources": []
+      },
+      "otherContracts": [],
+      "signatures": [
+        "export declare function SortableList({ label, items, onChange, disabled, className, moveUpLabel, moveDownLabel, moveAnnouncement, }: SortableListProps): import(\"react\").JSX.Element;"
+      ],
+      "example": {
+        "status": "platform example; runtime verification pending",
+        "code": "import * as React from \"react\";\nimport { Text } from \"react-native\";\nimport { SortableList as Component } from \"@nyc-tron/ui/components/data/SortableList\";\n\n// Minimal controlled data. Connect callbacks to your app's Zustand store.\nconst props = {\n    \"items\": [],\n    \"label\": \"Example\",\n    \"onChange\": () => {},\n} satisfies React.ComponentProps<typeof Component>;\n\nexport default function Example() {\n  return <Component {...props} />;\n}\n",
+        "limitations": []
+      },
+      "accessibility": [
+        "Provide a meaningful accessible name for interactive content. Preserve focus order, text scaling and reduced-motion preferences.",
+        "The platform table records measured support, not screen-reader speech or physical input acceptance.",
+        "Source-declared roles: list, listitem, status. Verify the active role, name and value in the mounted host; source inspection is not assistive-technology output.",
+        "Exercise keyboard focus, activation, disabled state and Escape/dismissal in the consuming app."
+      ],
+      "declarationIdentities": [
+        "@nyc-tron/ui/dist/components/data/SortableList.d.ts#SortableList"
       ]
     },
     {
@@ -10665,6 +11061,109 @@
       ]
     },
     {
+      "name": "ui-uploadmanager-cc50ea03f9",
+      "id": "@nyc-tron/ui/components/files/UploadManager#UploadManager",
+      "title": "UploadManager",
+      "symbol": "UploadManager",
+      "description": "UploadManager is a general component exported by @nyc-tron/ui. Its public contract is shown below; the consuming app owns its appearance and state.",
+      "package": "@nyc-tron/ui",
+      "importPath": "@nyc-tron/ui/components/files/UploadManager",
+      "import": "import { UploadManager } from \"@nyc-tron/ui/components/files/UploadManager\";",
+      "preferred": true,
+      "preferredId": null,
+      "aliases": [],
+      "category": "general components",
+      "group": "ui-files",
+      "docs": "llms/ui-files.txt",
+      "stability": {
+        "label": null,
+        "proposed": "preview",
+        "ownerConfirmation": "pending",
+        "reason": "Shipped public component proposed as preview until its individual library evidence packet and owner-confirmed semver promise are complete."
+      },
+      "platforms": {
+        "ios": "not verified",
+        "android": "not verified",
+        "web": "not verified",
+        "macos": "not verified",
+        "windows": "not verified",
+        "visionos": "not verified",
+        "quest": "not verified",
+        "pico": "not verified"
+      },
+      "platformEvidence": [],
+      "props": [
+        {
+          "name": "disabled",
+          "type": "boolean | undefined",
+          "required": false
+        },
+        {
+          "name": "emptyLabel",
+          "type": "string | undefined",
+          "required": false
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "onCancel",
+          "type": "((id: string) => void) | undefined",
+          "required": false
+        },
+        {
+          "name": "onRemove",
+          "type": "((id: string) => void) | undefined",
+          "required": false
+        },
+        {
+          "name": "onRetry",
+          "type": "((id: string) => void) | undefined",
+          "required": false
+        },
+        {
+          "name": "pickControl",
+          "type": "React.ReactNode",
+          "required": false
+        },
+        {
+          "name": "rows",
+          "type": "readonly UploadRow[]",
+          "required": true
+        },
+        {
+          "name": "statusLabels",
+          "type": "Readonly<Partial<Record<UploadStatus, string>>> | undefined",
+          "required": false
+        }
+      ],
+      "propsFrom": "./dist/components/files/UploadManager.d.ts",
+      "inheritedProps": {
+        "count": 0,
+        "from": [],
+        "sources": []
+      },
+      "otherContracts": [],
+      "signatures": [
+        "export declare function UploadManager({ label, rows, pickControl, onRetry, onCancel, onRemove, disabled, emptyLabel, statusLabels, }: UploadManagerProps): import(\"react\").JSX.Element;"
+      ],
+      "example": {
+        "status": "platform example; runtime verification pending",
+        "code": "import * as React from \"react\";\nimport { Text } from \"react-native\";\nimport { UploadManager as Component } from \"@nyc-tron/ui/components/files/UploadManager\";\n\n// Minimal controlled data. Connect callbacks to your app's Zustand store.\nconst props = {\n    \"label\": \"Example\",\n    \"rows\": [],\n} satisfies React.ComponentProps<typeof Component>;\n\nexport default function Example() {\n  return <Component {...props} />;\n}\n",
+        "limitations": []
+      },
+      "accessibility": [
+        "Provide a meaningful accessible name for interactive content. Preserve focus order, text scaling and reduced-motion preferences.",
+        "The platform table records measured support, not screen-reader speech or physical input acceptance.",
+        "Source-declared roles: list, listitem. Verify the active role, name and value in the mounted host; source inspection is not assistive-technology output."
+      ],
+      "declarationIdentities": [
+        "@nyc-tron/ui/dist/components/files/UploadManager.d.ts#UploadManager"
+      ]
+    },
+    {
       "name": "ui-checkbox-7ef663cf13",
       "id": "@nyc-tron/ui/components/forms/Checkbox#Checkbox",
       "title": "Checkbox",
@@ -10815,6 +11314,146 @@
       ],
       "declarationIdentities": [
         "@nyc-tron/ui/dist/components/forms/Checkbox.d.ts#Checkbox"
+      ]
+    },
+    {
+      "name": "ui-currencyinput-099da50a38",
+      "id": "@nyc-tron/ui/components/forms/CurrencyInput#CurrencyInput",
+      "title": "CurrencyInput",
+      "symbol": "CurrencyInput",
+      "description": "CurrencyInput is a general component exported by @nyc-tron/ui. Its public contract is shown below; the consuming app owns its appearance and state.",
+      "package": "@nyc-tron/ui",
+      "importPath": "@nyc-tron/ui/components/forms/CurrencyInput",
+      "import": "import { CurrencyInput } from \"@nyc-tron/ui/components/forms/CurrencyInput\";",
+      "preferred": true,
+      "preferredId": null,
+      "aliases": [],
+      "category": "general components",
+      "group": "ui-forms",
+      "docs": "llms/ui-forms.txt",
+      "stability": {
+        "label": null,
+        "proposed": "preview",
+        "ownerConfirmation": "pending",
+        "reason": "Shipped public component proposed as preview until its individual library evidence packet and owner-confirmed semver promise are complete."
+      },
+      "platforms": {
+        "ios": "not verified",
+        "android": "not verified",
+        "web": "not verified",
+        "macos": "not verified",
+        "windows": "not verified",
+        "visionos": "not verified",
+        "quest": "not verified",
+        "pico": "not verified"
+      },
+      "platformEvidence": [],
+      "props": [
+        {
+          "name": "className",
+          "type": "string | undefined",
+          "required": false
+        },
+        {
+          "name": "codec",
+          "type": "CurrencyInputCodec",
+          "required": true
+        },
+        {
+          "name": "errorText",
+          "type": "string | undefined",
+          "required": false
+        },
+        {
+          "name": "helperText",
+          "type": "string | undefined",
+          "required": false
+        },
+        {
+          "name": "id",
+          "type": "string",
+          "required": true,
+          "description": "Used to locate this view from native classes. Has precedence over `nativeID` prop. > This disables the 'layout-only view removal' optimization for this view! See https://reactnative.dev/docs/view#id"
+        },
+        {
+          "name": "inputClassName",
+          "type": "string | undefined",
+          "required": false
+        },
+        {
+          "name": "invalidAmountText",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "labelClassName",
+          "type": "string | undefined",
+          "required": false
+        },
+        {
+          "name": "onDraftValidityChange",
+          "type": "((valid: boolean) => void) | undefined",
+          "required": false
+        },
+        {
+          "name": "onValueChange",
+          "type": "(value: CurrencyMinorUnits | null) => void",
+          "required": true
+        },
+        {
+          "name": "ref",
+          "type": "React.Ref<any> | undefined",
+          "required": false
+        },
+        {
+          "name": "startAdornment",
+          "type": "React.ReactNode",
+          "required": false
+        },
+        {
+          "name": "unstyled",
+          "type": "boolean | undefined",
+          "required": false
+        },
+        {
+          "name": "value",
+          "type": "string | null",
+          "required": true
+        }
+      ],
+      "propsFrom": "./dist/components/forms/CurrencyInput.d.ts",
+      "inheritedProps": {
+        "count": 175,
+        "from": [
+          "TextInputProps",
+          "ViewProps"
+        ],
+        "sources": [
+          "react-native@0.88.1 declarations",
+          "react-native@0.88.1/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#GestureResponderHandlers"
+        ]
+      },
+      "otherContracts": [],
+      "signatures": [
+        "export declare function CurrencyInput({ value, onValueChange, codec, invalidAmountText, onDraftValidityChange, errorText, onBlur, ...props }: CurrencyInputProps): import(\"react\").JSX.Element;"
+      ],
+      "example": {
+        "status": "platform example; runtime verification pending",
+        "code": "import * as React from \"react\";\nimport { Text } from \"react-native\";\nimport { CurrencyInput as Component } from \"@nyc-tron/ui/components/forms/CurrencyInput\";\n\n// Minimal controlled data. Connect callbacks to your app's Zustand store.\nconst props = {\n    \"codec\": { \"format\": () => \"sample\", \"parse\": () => null },\n    \"id\": \"example\",\n    \"invalidAmountText\": \"example\",\n    \"label\": \"Example\",\n    \"onValueChange\": () => {},\n    \"value\": null,\n} satisfies React.ComponentProps<typeof Component>;\n\nexport default function Example() {\n  return <Component {...props} />;\n}\n",
+        "limitations": []
+      },
+      "accessibility": [
+        "Provide a meaningful accessible name for interactive content. Preserve focus order, text scaling and reduced-motion preferences.",
+        "The platform table records measured support, not screen-reader speech or physical input acceptance.",
+        "Keep the visible label associated with the control. Announce value and validation changes; offer a keyboard or non-drag alternative."
+      ],
+      "declarationIdentities": [
+        "@nyc-tron/ui/dist/components/forms/CurrencyInput.d.ts#CurrencyInput"
       ]
     },
     {
@@ -11163,6 +11802,136 @@
       ],
       "declarationIdentities": [
         "@nyc-tron/ui/dist/components/forms/Field.d.ts#Label"
+      ]
+    },
+    {
+      "name": "ui-otpinput-fc577965ac",
+      "id": "@nyc-tron/ui/components/forms/OTPInput#OTPInput",
+      "title": "OTPInput",
+      "symbol": "OTPInput",
+      "description": "OTPInput is a general component exported by @nyc-tron/ui. Its public contract is shown below; the consuming app owns its appearance and state.",
+      "package": "@nyc-tron/ui",
+      "importPath": "@nyc-tron/ui/components/forms/OTPInput",
+      "import": "import { OTPInput } from \"@nyc-tron/ui/components/forms/OTPInput\";",
+      "preferred": true,
+      "preferredId": null,
+      "aliases": [],
+      "category": "general components",
+      "group": "ui-forms",
+      "docs": "llms/ui-forms.txt",
+      "stability": {
+        "label": null,
+        "proposed": "preview",
+        "ownerConfirmation": "pending",
+        "reason": "Shipped public component proposed as preview until its individual library evidence packet and owner-confirmed semver promise are complete."
+      },
+      "platforms": {
+        "ios": "not verified",
+        "android": "not verified",
+        "web": "not verified",
+        "macos": "not verified",
+        "windows": "not verified",
+        "visionos": "not verified",
+        "quest": "not verified",
+        "pico": "not verified"
+      },
+      "platformEvidence": [],
+      "props": [
+        {
+          "name": "className",
+          "type": "string | undefined",
+          "required": false
+        },
+        {
+          "name": "errorText",
+          "type": "string | undefined",
+          "required": false
+        },
+        {
+          "name": "helperText",
+          "type": "string | undefined",
+          "required": false
+        },
+        {
+          "name": "id",
+          "type": "string",
+          "required": true,
+          "description": "Used to locate this view from native classes. Has precedence over `nativeID` prop. > This disables the 'layout-only view removal' optimization for this view! See https://reactnative.dev/docs/view#id"
+        },
+        {
+          "name": "inputClassName",
+          "type": "string | undefined",
+          "required": false
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "labelClassName",
+          "type": "string | undefined",
+          "required": false
+        },
+        {
+          "name": "length",
+          "type": "number | undefined",
+          "required": false
+        },
+        {
+          "name": "onValueChange",
+          "type": "(value: string) => void",
+          "required": true
+        },
+        {
+          "name": "ref",
+          "type": "React.Ref<any> | undefined",
+          "required": false
+        },
+        {
+          "name": "startAdornment",
+          "type": "React.ReactNode",
+          "required": false
+        },
+        {
+          "name": "unstyled",
+          "type": "boolean | undefined",
+          "required": false
+        },
+        {
+          "name": "value",
+          "type": "string",
+          "required": true
+        }
+      ],
+      "propsFrom": "./dist/components/forms/OTPInput.d.ts",
+      "inheritedProps": {
+        "count": 170,
+        "from": [
+          "TextInputProps",
+          "ViewProps"
+        ],
+        "sources": [
+          "react-native@0.88.1 declarations",
+          "react-native@0.88.1/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#GestureResponderHandlers"
+        ]
+      },
+      "otherContracts": [],
+      "signatures": [
+        "export declare function OTPInput({ value, onValueChange, length, inputClassName, ...props }: OTPInputProps): import(\"react\").JSX.Element;"
+      ],
+      "example": {
+        "status": "platform example; runtime verification pending",
+        "code": "import * as React from \"react\";\nimport { Text } from \"react-native\";\nimport { OTPInput as Component } from \"@nyc-tron/ui/components/forms/OTPInput\";\n\n// Minimal controlled data. Connect callbacks to your app's Zustand store.\nconst props = {\n    \"id\": \"example\",\n    \"label\": \"Example\",\n    \"onValueChange\": () => {},\n    \"value\": \"sample\",\n} satisfies React.ComponentProps<typeof Component>;\n\nexport default function Example() {\n  return <Component {...props} />;\n}\n",
+        "limitations": []
+      },
+      "accessibility": [
+        "Provide a meaningful accessible name for interactive content. Preserve focus order, text scaling and reduced-motion preferences.",
+        "The platform table records measured support, not screen-reader speech or physical input acceptance.",
+        "Keep the visible label associated with the control. Announce value and validation changes; offer a keyboard or non-drag alternative."
+      ],
+      "declarationIdentities": [
+        "@nyc-tron/ui/dist/components/forms/OTPInput.d.ts#OTPInput"
       ]
     },
     {
@@ -11599,6 +12368,129 @@
       ]
     },
     {
+      "name": "ui-searchbar-d55428950e",
+      "id": "@nyc-tron/ui/components/forms/SearchBar#SearchBar",
+      "title": "SearchBar",
+      "symbol": "SearchBar",
+      "description": "SearchBar is a general component exported by @nyc-tron/ui. Its public contract is shown below; the consuming app owns its appearance and state.",
+      "package": "@nyc-tron/ui",
+      "importPath": "@nyc-tron/ui/components/forms/SearchBar",
+      "import": "import { SearchBar } from \"@nyc-tron/ui/components/forms/SearchBar\";",
+      "preferred": true,
+      "preferredId": null,
+      "aliases": [],
+      "category": "general components",
+      "group": "ui-forms",
+      "docs": "llms/ui-forms.txt",
+      "stability": {
+        "label": null,
+        "proposed": "preview",
+        "ownerConfirmation": "pending",
+        "reason": "Shipped public component proposed as preview until its individual library evidence packet and owner-confirmed semver promise are complete."
+      },
+      "platforms": {
+        "ios": "not verified",
+        "android": "not verified",
+        "web": "not verified",
+        "macos": "not verified",
+        "windows": "not verified",
+        "visionos": "not verified",
+        "quest": "not verified",
+        "pico": "not verified"
+      },
+      "platformEvidence": [],
+      "props": [
+        {
+          "name": "className",
+          "type": "string | undefined",
+          "required": false
+        },
+        {
+          "name": "clearLabel",
+          "type": "string | undefined",
+          "required": false
+        },
+        {
+          "name": "debounceMs",
+          "type": "number | undefined",
+          "required": false
+        },
+        {
+          "name": "disabled",
+          "type": "boolean | undefined",
+          "required": false
+        },
+        {
+          "name": "id",
+          "type": "string | undefined",
+          "required": false
+        },
+        {
+          "name": "label",
+          "type": "string | undefined",
+          "required": false
+        },
+        {
+          "name": "onBlur",
+          "type": "(() => void) | undefined",
+          "required": false
+        },
+        {
+          "name": "onChangeText",
+          "type": "(query: string) => void",
+          "required": true
+        },
+        {
+          "name": "onFocus",
+          "type": "(() => void) | undefined",
+          "required": false
+        },
+        {
+          "name": "onSearch",
+          "type": "((query: string) => void) | undefined",
+          "required": false
+        },
+        {
+          "name": "onSubmit",
+          "type": "((query: string) => void) | undefined",
+          "required": false
+        },
+        {
+          "name": "placeholder",
+          "type": "string | undefined",
+          "required": false
+        },
+        {
+          "name": "value",
+          "type": "string",
+          "required": true
+        }
+      ],
+      "propsFrom": "./dist/components/forms/SearchBar.d.ts",
+      "inheritedProps": {
+        "count": 0,
+        "from": [],
+        "sources": []
+      },
+      "otherContracts": [],
+      "signatures": [
+        "export declare function SearchBar({ id, label, value, onChangeText, onSearch, debounceMs, onSubmit, onFocus, onBlur, placeholder, clearLabel, disabled, className, }: SearchBarProps): import(\"react\").JSX.Element;"
+      ],
+      "example": {
+        "status": "platform example; runtime verification pending",
+        "code": "import * as React from \"react\";\nimport { Text } from \"react-native\";\nimport { SearchBar as Component } from \"@nyc-tron/ui/components/forms/SearchBar\";\n\n// Minimal controlled data. Connect callbacks to your app's Zustand store.\nconst props = {\n    \"onChangeText\": () => {},\n    \"value\": \"sample\",\n} satisfies React.ComponentProps<typeof Component>;\n\nexport default function Example() {\n  return <Component {...props} />;\n}\n",
+        "limitations": []
+      },
+      "accessibility": [
+        "Provide a meaningful accessible name for interactive content. Preserve focus order, text scaling and reduced-motion preferences.",
+        "The platform table records measured support, not screen-reader speech or physical input acceptance.",
+        "Source-declared roles: searchbox. Verify the active role, name and value in the mounted host; source inspection is not assistive-technology output."
+      ],
+      "declarationIdentities": [
+        "@nyc-tron/ui/dist/components/forms/SearchBar.d.ts#SearchBar"
+      ]
+    },
+    {
       "name": "ui-settingswitch-95611e2621",
       "id": "@nyc-tron/ui/components/forms/SettingSwitch#SettingSwitch",
       "title": "SettingSwitch",
@@ -11983,6 +12875,125 @@
       ],
       "declarationIdentities": [
         "@nyc-tron/ui/dist/components/forms/Textarea.d.ts#Textarea"
+      ]
+    },
+    {
+      "name": "ui-timezonepicker-25832d77a6",
+      "id": "@nyc-tron/ui/components/forms/TimezonePicker#TimezonePicker",
+      "title": "TimezonePicker",
+      "symbol": "TimezonePicker",
+      "description": "TimezonePicker is a general component exported by @nyc-tron/ui. Its public contract is shown below; the consuming app owns its appearance and state.",
+      "package": "@nyc-tron/ui",
+      "importPath": "@nyc-tron/ui/components/forms/TimezonePicker",
+      "import": "import { TimezonePicker } from \"@nyc-tron/ui/components/forms/TimezonePicker\";",
+      "preferred": true,
+      "preferredId": null,
+      "aliases": [],
+      "category": "general components",
+      "group": "ui-forms",
+      "docs": "llms/ui-forms.txt",
+      "stability": {
+        "label": null,
+        "proposed": "preview",
+        "ownerConfirmation": "pending",
+        "reason": "Shipped public component proposed as preview until its individual library evidence packet and owner-confirmed semver promise are complete."
+      },
+      "platforms": {
+        "ios": "not verified",
+        "android": "not verified",
+        "web": "not verified",
+        "macos": "not verified",
+        "windows": "not verified",
+        "visionos": "not verified",
+        "quest": "not verified",
+        "pico": "not verified"
+      },
+      "platformEvidence": [],
+      "props": [
+        {
+          "name": "className",
+          "type": "string | undefined",
+          "required": false
+        },
+        {
+          "name": "clearSearchLabel",
+          "type": "string | undefined",
+          "required": false
+        },
+        {
+          "name": "disabled",
+          "type": "boolean | undefined",
+          "required": false
+        },
+        {
+          "name": "formatZoneLabel",
+          "type": "((zone: string, locale?: string) => string) | undefined",
+          "required": false
+        },
+        {
+          "name": "label",
+          "type": "string | undefined",
+          "required": false
+        },
+        {
+          "name": "locale",
+          "type": "string | undefined",
+          "required": false
+        },
+        {
+          "name": "noMatchesLabel",
+          "type": "string | undefined",
+          "required": false
+        },
+        {
+          "name": "onChange",
+          "type": "(zone: string) => void",
+          "required": true
+        },
+        {
+          "name": "placeholder",
+          "type": "string | undefined",
+          "required": false
+        },
+        {
+          "name": "searchLabel",
+          "type": "string | undefined",
+          "required": false
+        },
+        {
+          "name": "value",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "zones",
+          "type": "readonly string[] | undefined",
+          "required": false
+        }
+      ],
+      "propsFrom": "./dist/components/forms/TimezonePicker.d.ts",
+      "inheritedProps": {
+        "count": 0,
+        "from": [],
+        "sources": []
+      },
+      "otherContracts": [],
+      "signatures": [
+        "export declare function TimezonePicker({ value, onChange, zones, locale, formatZoneLabel, label, searchLabel, clearSearchLabel, placeholder, noMatchesLabel, disabled, className, }: TimezonePickerProps): import(\"react\").JSX.Element;"
+      ],
+      "example": {
+        "status": "platform example; runtime verification pending",
+        "code": "import * as React from \"react\";\nimport { Text } from \"react-native\";\nimport { TimezonePicker as Component } from \"@nyc-tron/ui/components/forms/TimezonePicker\";\n\n// Minimal controlled data. Connect callbacks to your app's Zustand store.\nconst props = {\n    \"onChange\": () => {},\n    \"value\": \"sample\",\n} satisfies React.ComponentProps<typeof Component>;\n\nexport default function Example() {\n  return <Component {...props} />;\n}\n",
+        "limitations": []
+      },
+      "accessibility": [
+        "Provide a meaningful accessible name for interactive content. Preserve focus order, text scaling and reduced-motion preferences.",
+        "The platform table records measured support, not screen-reader speech or physical input acceptance.",
+        "Source-declared roles: status. Verify the active role, name and value in the mounted host; source inspection is not assistive-technology output.",
+        "Keep the visible label associated with the control. Announce value and validation changes; offer a keyboard or non-drag alternative."
+      ],
+      "declarationIdentities": [
+        "@nyc-tron/ui/dist/components/forms/TimezonePicker.d.ts#TimezonePicker"
       ]
     },
     {

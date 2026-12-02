@@ -265,4 +265,7 @@ PRs #118, #120 and #122. DaySchedule adapts the read-only admin schedule
 and layout from PR #94. CalendarDatePicker, CalendarTimePicker and
 LoadingSkeleton adapt the Starter control contracts at
 33ede201399ac3d54e78a3f4e39d8cca9489dc69. Copyright (c) 2026 Michael Allen; Copyright (c) 2025 Gursel Cakar.
+SearchBar and TimezonePicker adapt `packages/ui/SearchBar.tsx` and
+`packages/ui/admin/content.web.tsx` at the same Starter revision, using the
+NYC-Tron text field, button and select.
 License: `licenses/UNIVERSAL-SPATIAL-STARTER-MIT.txt`.

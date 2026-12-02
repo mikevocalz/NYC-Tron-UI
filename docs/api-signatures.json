@@ -964,6 +964,38 @@
           }
         }
       ],
+      "./CalendarDateRangePicker": [
+        {
+          "target": "./dist/components/CalendarDateRangePicker.web.d.ts",
+          "conditions": {
+            "types": "./dist/components/CalendarDateRangePicker.web.d.ts",
+            "qnx": "./dist/components/CalendarDateRangePicker.fallback.js",
+            "marathon": "./dist/components/CalendarDateRangePicker.fallback.js",
+            "windows": "./dist/components/CalendarDateRangePicker.fallback.js",
+            "macos": "./dist/components/CalendarDateRangePicker.fallback.js",
+            "browser": "./dist/components/CalendarDateRangePicker.web.js",
+            "react-native": "./dist/components/CalendarDateRangePicker.native.js",
+            "default": "./dist/components/CalendarDateRangePicker.web.js"
+          },
+          "symbols": {
+            "CalendarDateRangePicker": [
+              "@nyc-tron/expo-controls/dist/components/CalendarDateRangePicker.web.d.ts#CalendarDateRangePicker"
+            ],
+            "CalendarDateRangePickerProps": [
+              "@nyc-tron/expo-controls/dist/components/CalendarDateRangePicker.shared.d.ts#CalendarDateRangePickerProps"
+            ],
+            "CivilDateRange": [
+              "@nyc-tron/expo-controls/dist/components/date-range-model.d.ts#CivilDateRange"
+            ],
+            "DateRangePreset": [
+              "@nyc-tron/expo-controls/dist/components/date-range-model.d.ts#DateRangePreset"
+            ],
+            "DateRangeValue": [
+              "@nyc-tron/expo-controls/dist/components/date-range-model.d.ts#DateRangeValue"
+            ]
+          }
+        }
+      ],
       "./ContextMenu": [
         {
           "target": "./dist/components/ContextMenu.web.d.ts",
@@ -3146,6 +3178,24 @@
           }
         }
       ],
+      "./components/content/Avatar": [
+        {
+          "target": "./dist/components/content/Avatar.d.ts",
+          "conditions": {
+            "types": "./dist/components/content/Avatar.d.ts",
+            "react-native": "./dist/components/content/Avatar.js",
+            "default": "./dist/components/content/Avatar.js"
+          },
+          "symbols": {
+            "Avatar": [
+              "@nyc-tron/ui/dist/components/content/Avatar.d.ts#Avatar"
+            ],
+            "AvatarProps": [
+              "@nyc-tron/ui/dist/components/content/Avatar.d.ts#AvatarProps"
+            ]
+          }
+        }
+      ],
       "./components/content/KeyValueList": [
         {
           "target": "./dist/components/content/KeyValueList.d.ts",
@@ -3208,6 +3258,48 @@
             ],
             "DayScheduleProps": [
               "@nyc-tron/ui/dist/components/data/DaySchedule.d.ts#DayScheduleProps"
+            ]
+          }
+        }
+      ],
+      "./components/data/RelationshipPicker": [
+        {
+          "target": "./dist/components/data/RelationshipPicker.d.ts",
+          "conditions": {
+            "types": "./dist/components/data/RelationshipPicker.d.ts",
+            "react-native": "./dist/components/data/RelationshipPicker.js",
+            "default": "./dist/components/data/RelationshipPicker.js"
+          },
+          "symbols": {
+            "RelationshipOption": [
+              "@nyc-tron/ui/dist/components/data/RelationshipPicker.d.ts#RelationshipOption"
+            ],
+            "RelationshipPicker": [
+              "@nyc-tron/ui/dist/components/data/RelationshipPicker.d.ts#RelationshipPicker"
+            ],
+            "RelationshipPickerProps": [
+              "@nyc-tron/ui/dist/components/data/RelationshipPicker.d.ts#RelationshipPickerProps"
+            ]
+          }
+        }
+      ],
+      "./components/data/SortableList": [
+        {
+          "target": "./dist/components/data/SortableList.d.ts",
+          "conditions": {
+            "types": "./dist/components/data/SortableList.d.ts",
+            "react-native": "./dist/components/data/SortableList.js",
+            "default": "./dist/components/data/SortableList.js"
+          },
+          "symbols": {
+            "SortableItem": [
+              "@nyc-tron/ui/dist/components/data/SortableList.d.ts#SortableItem"
+            ],
+            "SortableList": [
+              "@nyc-tron/ui/dist/components/data/SortableList.d.ts#SortableList"
+            ],
+            "SortableListProps": [
+              "@nyc-tron/ui/dist/components/data/SortableList.d.ts#SortableListProps"
             ]
           }
         }
@@ -3656,6 +3748,30 @@
           }
         }
       ],
+      "./components/files/UploadManager": [
+        {
+          "target": "./dist/components/files/UploadManager.d.ts",
+          "conditions": {
+            "types": "./dist/components/files/UploadManager.d.ts",
+            "react-native": "./dist/components/files/UploadManager.js",
+            "default": "./dist/components/files/UploadManager.js"
+          },
+          "symbols": {
+            "UploadManager": [
+              "@nyc-tron/ui/dist/components/files/UploadManager.d.ts#UploadManager"
+            ],
+            "UploadManagerProps": [
+              "@nyc-tron/ui/dist/components/files/UploadManager.d.ts#UploadManagerProps"
+            ],
+            "UploadRow": [
+              "@nyc-tron/ui/dist/components/files/UploadManager.d.ts#UploadRow"
+            ],
+            "UploadStatus": [
+              "@nyc-tron/ui/dist/components/files/UploadManager.d.ts#UploadStatus"
+            ]
+          }
+        }
+      ],
       "./components/files/drop-model": [
         {
           "target": "./dist/components/files/drop-model.d.ts",
@@ -3800,6 +3916,36 @@
           }
         }
       ],
+      "./components/forms/CurrencyInput": [
+        {
+          "target": "./dist/components/forms/CurrencyInput.d.ts",
+          "conditions": {
+            "types": "./dist/components/forms/CurrencyInput.d.ts",
+            "react-native": "./dist/components/forms/CurrencyInput.js",
+            "default": "./dist/components/forms/CurrencyInput.js"
+          },
+          "symbols": {
+            "CurrencyInput": [
+              "@nyc-tron/ui/dist/components/forms/CurrencyInput.d.ts#CurrencyInput"
+            ],
+            "CurrencyInputCodec": [
+              "@nyc-tron/ui/dist/components/forms/currency-input-model.d.ts#CurrencyInputCodec"
+            ],
+            "CurrencyInputProps": [
+              "@nyc-tron/ui/dist/components/forms/CurrencyInput.d.ts#CurrencyInputProps"
+            ],
+            "CurrencyMinorUnits": [
+              "@nyc-tron/ui/dist/components/forms/currency-input-model.d.ts#CurrencyMinorUnits"
+            ],
+            "DecimalCurrencyCodecOptions": [
+              "@nyc-tron/ui/dist/components/forms/currency-input-model.d.ts#DecimalCurrencyCodecOptions"
+            ],
+            "decimalCurrencyCodec": [
+              "@nyc-tron/ui/dist/components/forms/currency-input-model.d.ts#decimalCurrencyCodec"
+            ]
+          }
+        }
+      ],
       "./components/forms/Field": [
         {
           "target": "./dist/components/forms/Field.d.ts",
@@ -3844,6 +3990,24 @@
             ],
             "useFieldIds": [
               "@nyc-tron/ui/dist/components/forms/Field.d.ts#useFieldIds"
+            ]
+          }
+        }
+      ],
+      "./components/forms/OTPInput": [
+        {
+          "target": "./dist/components/forms/OTPInput.d.ts",
+          "conditions": {
+            "types": "./dist/components/forms/OTPInput.d.ts",
+            "react-native": "./dist/components/forms/OTPInput.js",
+            "default": "./dist/components/forms/OTPInput.js"
+          },
+          "symbols": {
+            "OTPInput": [
+              "@nyc-tron/ui/dist/components/forms/OTPInput.d.ts#OTPInput"
+            ],
+            "OTPInputProps": [
+              "@nyc-tron/ui/dist/components/forms/OTPInput.d.ts#OTPInputProps"
             ]
           }
         }
@@ -3897,6 +4061,24 @@
             ],
             "RadioProps": [
               "@nyc-tron/ui/dist/components/forms/Radio.types.d.ts#RadioProps"
+            ]
+          }
+        }
+      ],
+      "./components/forms/SearchBar": [
+        {
+          "target": "./dist/components/forms/SearchBar.d.ts",
+          "conditions": {
+            "types": "./dist/components/forms/SearchBar.d.ts",
+            "react-native": "./dist/components/forms/SearchBar.js",
+            "default": "./dist/components/forms/SearchBar.js"
+          },
+          "symbols": {
+            "SearchBar": [
+              "@nyc-tron/ui/dist/components/forms/SearchBar.d.ts#SearchBar"
+            ],
+            "SearchBarProps": [
+              "@nyc-tron/ui/dist/components/forms/SearchBar.d.ts#SearchBarProps"
             ]
           }
         }
@@ -3960,6 +4142,24 @@
             ],
             "TextareaProps": [
               "@nyc-tron/ui/dist/components/forms/Textarea.types.d.ts#TextareaProps"
+            ]
+          }
+        }
+      ],
+      "./components/forms/TimezonePicker": [
+        {
+          "target": "./dist/components/forms/TimezonePicker.d.ts",
+          "conditions": {
+            "types": "./dist/components/forms/TimezonePicker.d.ts",
+            "react-native": "./dist/components/forms/TimezonePicker.js",
+            "default": "./dist/components/forms/TimezonePicker.js"
+          },
+          "symbols": {
+            "TimezonePicker": [
+              "@nyc-tron/ui/dist/components/forms/TimezonePicker.d.ts#TimezonePicker"
+            ],
+            "TimezonePickerProps": [
+              "@nyc-tron/ui/dist/components/forms/TimezonePicker.d.ts#TimezonePickerProps"
             ]
           }
         }
@@ -8193,6 +8393,43 @@
         "@types/react@19.3.0/index.d.ts#React.JSX.Element"
       ]
     },
+    "@nyc-tron/expo-controls/dist/components/CalendarDateRangePicker.shared.d.ts#CalendarDateRangePickerProps": {
+      "signatures": [
+        "export interface CalendarDateRangePickerProps {\n    label: string;\n    value: DateRangeValue;\n    onChange: (value: DateRangeValue) => void;\n    minimumDate?: string;\n    maximumDate?: string;\n    presets?: readonly DateRangePreset[];\n    startLabel?: string;\n    endLabel?: string;\n    presetsLabel?: string;\n    clearLabel?: string;\n    disabled?: boolean;\n    className?: string;\n    testID?: string;\n}"
+      ],
+      "references": [
+        "@nyc-tron/expo-controls/dist/components/date-range-model.d.ts#DateRangePreset",
+        "@nyc-tron/expo-controls/dist/components/date-range-model.d.ts#DateRangeValue"
+      ]
+    },
+    "@nyc-tron/expo-controls/dist/components/CalendarDateRangePicker.shared.d.ts#createCalendarDateRangePicker": {
+      "signatures": [
+        "export declare function createCalendarDateRangePicker(CalendarDatePicker: ComponentType<CalendarDatePickerProps>): ({ label, value, onChange, minimumDate, maximumDate, presets, startLabel, endLabel, presetsLabel, clearLabel, disabled, className, testID, }: CalendarDateRangePickerProps) => import(\"react\").JSX.Element;"
+      ],
+      "references": [
+        "@nyc-tron/expo-controls/dist/components/CalendarDatePicker.types.d.ts#CalendarDatePickerProps",
+        "@nyc-tron/expo-controls/dist/components/CalendarDateRangePicker.shared.d.ts#CalendarDateRangePickerProps",
+        "@types/react@19.3.0/index.d.ts#$module",
+        "@types/react@19.3.0/index.d.ts#React.ComponentType",
+        "@types/react@19.3.0/index.d.ts#React.JSX",
+        "@types/react@19.3.0/index.d.ts#React.JSX.Element"
+      ]
+    },
+    "@nyc-tron/expo-controls/dist/components/CalendarDateRangePicker.web.d.ts#CalendarDateRangePicker": {
+      "signatures": [
+        "export declare const CalendarDateRangePicker: ({ label, value, onChange, minimumDate, maximumDate, presets, startLabel, endLabel, presetsLabel, clearLabel, disabled, className, testID, }: import(\"./CalendarDateRangePicker.shared.tsx\").CalendarDateRangePickerProps) => import(\"react\").JSX.Element;"
+      ],
+      "references": [
+        "@nyc-tron/expo-controls/dist/components/CalendarDateRangePicker.shared.d.ts#CalendarDateRangePickerProps",
+        "@nyc-tron/expo-controls/dist/components/CalendarDateRangePicker.shared.d.ts#createCalendarDateRangePicker",
+        "@nyc-tron/expo-controls/dist/components/date-range-model.d.ts#CivilDateRange",
+        "@nyc-tron/expo-controls/dist/components/date-range-model.d.ts#DateRangePreset",
+        "@nyc-tron/expo-controls/dist/components/date-range-model.d.ts#DateRangeValue",
+        "@types/react@19.3.0/index.d.ts#$module",
+        "@types/react@19.3.0/index.d.ts#React.JSX",
+        "@types/react@19.3.0/index.d.ts#React.JSX.Element"
+      ]
+    },
     "@nyc-tron/expo-controls/dist/components/ContextMenu.types.d.ts#ContextMenuProps": {
       "signatures": [
         "export interface ContextMenuProps {\n    readonly accessibilityLabel: string;\n    readonly actions: readonly TronMenuAction[];\n    readonly onAction: (id: string) => void;\n    readonly children: ReactNode;\n    readonly scope?: string;\n    readonly disabled?: boolean;\n    readonly testID?: string;\n}"
@@ -8418,6 +8655,28 @@
         "@types/react@19.3.0/index.d.ts#$module",
         "@types/react@19.3.0/index.d.ts#React.JSX",
         "@types/react@19.3.0/index.d.ts#React.JSX.Element"
+      ]
+    },
+    "@nyc-tron/expo-controls/dist/components/date-range-model.d.ts#CivilDateRange": {
+      "signatures": [
+        "export interface CivilDateRange {\n    start: string;\n    end: string | null;\n}"
+      ],
+      "references": []
+    },
+    "@nyc-tron/expo-controls/dist/components/date-range-model.d.ts#DateRangePreset": {
+      "signatures": [
+        "export interface DateRangePreset {\n    id: string;\n    label: string;\n    value: CivilDateRange & {\n        end: string;\n    };\n}"
+      ],
+      "references": [
+        "@nyc-tron/expo-controls/dist/components/date-range-model.d.ts#CivilDateRange"
+      ]
+    },
+    "@nyc-tron/expo-controls/dist/components/date-range-model.d.ts#DateRangeValue": {
+      "signatures": [
+        "export type DateRangeValue = CivilDateRange | null;"
+      ],
+      "references": [
+        "@nyc-tron/expo-controls/dist/components/date-range-model.d.ts#CivilDateRange"
       ]
     },
     "@nyc-tron/expo-controls/dist/components/menu-model.d.ts#NativeMenuItem": {
@@ -10387,6 +10646,31 @@
         "typescript@6.0.3/lib/lib.es5.d.ts#Omit"
       ]
     },
+    "@nyc-tron/ui/dist/components/content/Avatar.d.ts#Avatar": {
+      "signatures": [
+        "export declare function Avatar({ name, imageUri, size, initials, decorative, rounded, className, testID }: AvatarProps): import(\"react\").JSX.Element;"
+      ],
+      "references": [
+        "@nyc-tron/ui/dist/components/content/Avatar.d.ts#AvatarProps",
+        "@types/react@19.3.0/index.d.ts#$module",
+        "@types/react@19.3.0/index.d.ts#React.JSX",
+        "@types/react@19.3.0/index.d.ts#React.JSX.Element"
+      ]
+    },
+    "@nyc-tron/ui/dist/components/content/Avatar.d.ts#AvatarProps": {
+      "signatures": [
+        "export interface AvatarProps {\n    name: string;\n    imageUri?: string;\n    size?: keyof typeof sizes;\n    initials?: string;\n    decorative?: boolean;\n    rounded?: boolean;\n    className?: string;\n    testID?: string;\n}"
+      ],
+      "references": [
+        "@nyc-tron/ui/dist/components/content/Avatar.d.ts#sizes"
+      ]
+    },
+    "@nyc-tron/ui/dist/components/content/Avatar.d.ts#sizes": {
+      "signatures": [
+        "declare const sizes: {\n    sm: {\n        box: string;\n        initials: string;\n    };\n    md: {\n        box: string;\n        initials: string;\n    };\n    lg: {\n        box: string;\n        initials: string;\n    };\n    xl: {\n        box: string;\n        initials: string;\n    };\n};"
+      ],
+      "references": []
+    },
     "@nyc-tron/ui/dist/components/content/KeyValueList.d.ts#KeyValueItem": {
       "signatures": [
         "export interface KeyValueItem {\n    key: string;\n    label: string;\n    value: ReactNode;\n    action?: ReactNode;\n}"
@@ -10492,6 +10776,58 @@
         "@types/react@19.3.0/index.d.ts#React.ReactNode",
         "react-native@0.88.1/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#ViewProps",
         "typescript@6.0.3/lib/lib.es5.d.ts#Omit"
+      ]
+    },
+    "@nyc-tron/ui/dist/components/data/RelationshipPicker.d.ts#RelationshipOption": {
+      "signatures": [
+        "export interface RelationshipOption {\n    readonly id: string;\n    readonly label: string;\n    readonly description?: string;\n    readonly disabled?: boolean;\n}"
+      ],
+      "references": []
+    },
+    "@nyc-tron/ui/dist/components/data/RelationshipPicker.d.ts#RelationshipPicker": {
+      "signatures": [
+        "export declare function RelationshipPicker({ label, options, selectedIds, onSelectionChange, query, onQueryChange, maxSelections, pending, error, disabled, emptyLabel, pendingLabel, searchLabel, selectLabel, }: RelationshipPickerProps): import(\"react\").JSX.Element;"
+      ],
+      "references": [
+        "@nyc-tron/ui/dist/components/data/RelationshipPicker.d.ts#RelationshipPickerProps",
+        "@types/react@19.3.0/index.d.ts#$module",
+        "@types/react@19.3.0/index.d.ts#React.JSX",
+        "@types/react@19.3.0/index.d.ts#React.JSX.Element"
+      ]
+    },
+    "@nyc-tron/ui/dist/components/data/RelationshipPicker.d.ts#RelationshipPickerProps": {
+      "signatures": [
+        "export interface RelationshipPickerProps {\n    label: string;\n    options: readonly RelationshipOption[];\n    selectedIds: readonly string[];\n    onSelectionChange: (ids: readonly string[]) => void;\n    query: string;\n    onQueryChange: (query: string) => void;\n    maxSelections?: number;\n    pending?: boolean;\n    error?: string;\n    disabled?: boolean;\n    emptyLabel?: string;\n    pendingLabel?: string;\n    searchLabel?: string;\n    selectLabel?: (option: RelationshipOption, selected: boolean) => string;\n}"
+      ],
+      "references": [
+        "@nyc-tron/ui/dist/components/data/RelationshipPicker.d.ts#RelationshipOption"
+      ]
+    },
+    "@nyc-tron/ui/dist/components/data/SortableList.d.ts#SortableItem": {
+      "signatures": [
+        "export interface SortableItem {\n    readonly id: string;\n    readonly label: string;\n    readonly content?: ReactNode;\n}"
+      ],
+      "references": [
+        "@types/react@19.3.0/index.d.ts#React.ReactNode"
+      ]
+    },
+    "@nyc-tron/ui/dist/components/data/SortableList.d.ts#SortableList": {
+      "signatures": [
+        "export declare function SortableList({ label, items, onChange, disabled, className, moveUpLabel, moveDownLabel, moveAnnouncement, }: SortableListProps): import(\"react\").JSX.Element;"
+      ],
+      "references": [
+        "@nyc-tron/ui/dist/components/data/SortableList.d.ts#SortableListProps",
+        "@types/react@19.3.0/index.d.ts#$module",
+        "@types/react@19.3.0/index.d.ts#React.JSX",
+        "@types/react@19.3.0/index.d.ts#React.JSX.Element"
+      ]
+    },
+    "@nyc-tron/ui/dist/components/data/SortableList.d.ts#SortableListProps": {
+      "signatures": [
+        "export interface SortableListProps {\n    label: string;\n    items: readonly SortableItem[];\n    onChange: (items: readonly SortableItem[]) => void;\n    disabled?: boolean;\n    className?: string;\n    moveUpLabel?: string;\n    moveDownLabel?: string;\n    moveAnnouncement?: (item: SortableItem, position: number, total: number) => string;\n}"
+      ],
+      "references": [
+        "@nyc-tron/ui/dist/components/data/SortableList.d.ts#SortableItem"
       ]
     },
     "@nyc-tron/ui/dist/components/data/StatCard.d.ts#StatCard": {
@@ -11254,6 +11590,44 @@
         "@types/react@19.3.0/index.d.ts#React.JSX.Element"
       ]
     },
+    "@nyc-tron/ui/dist/components/files/UploadManager.d.ts#UploadManager": {
+      "signatures": [
+        "export declare function UploadManager({ label, rows, pickControl, onRetry, onCancel, onRemove, disabled, emptyLabel, statusLabels, }: UploadManagerProps): import(\"react\").JSX.Element;"
+      ],
+      "references": [
+        "@nyc-tron/ui/dist/components/files/UploadManager.d.ts#UploadManagerProps",
+        "@types/react@19.3.0/index.d.ts#$module",
+        "@types/react@19.3.0/index.d.ts#React.JSX",
+        "@types/react@19.3.0/index.d.ts#React.JSX.Element"
+      ]
+    },
+    "@nyc-tron/ui/dist/components/files/UploadManager.d.ts#UploadManagerProps": {
+      "signatures": [
+        "export interface UploadManagerProps {\n    label: string;\n    rows: readonly UploadRow[];\n    pickControl?: ReactNode;\n    onRetry?: (id: string) => void;\n    onCancel?: (id: string) => void;\n    onRemove?: (id: string) => void;\n    disabled?: boolean;\n    emptyLabel?: string;\n    statusLabels?: Readonly<Partial<Record<UploadStatus, string>>>;\n}"
+      ],
+      "references": [
+        "@nyc-tron/ui/dist/components/files/UploadManager.d.ts#UploadRow",
+        "@nyc-tron/ui/dist/components/files/UploadManager.d.ts#UploadStatus",
+        "@types/react@19.3.0/index.d.ts#React.ReactNode",
+        "typescript@6.0.3/lib/lib.es5.d.ts#Partial",
+        "typescript@6.0.3/lib/lib.es5.d.ts#Readonly",
+        "typescript@6.0.3/lib/lib.es5.d.ts#Record"
+      ]
+    },
+    "@nyc-tron/ui/dist/components/files/UploadManager.d.ts#UploadRow": {
+      "signatures": [
+        "export interface UploadRow {\n    readonly id: string;\n    readonly name: string;\n    readonly status: UploadStatus;\n    readonly progress?: number;\n    readonly detail?: string;\n}"
+      ],
+      "references": [
+        "@nyc-tron/ui/dist/components/files/UploadManager.d.ts#UploadStatus"
+      ]
+    },
+    "@nyc-tron/ui/dist/components/files/UploadManager.d.ts#UploadStatus": {
+      "signatures": [
+        "export type UploadStatus = \"queued\" | \"uploading\" | \"uploaded\" | \"failed\" | \"canceled\";"
+      ],
+      "references": []
+    },
     "@nyc-tron/ui/dist/components/files/drop-model.d.ts#AcceptRule": {
       "signatures": [
         "export type AcceptRule = {\n    readonly kind: \"extension\";\n    readonly value: string;\n} | {\n    readonly kind: \"mime\";\n    readonly value: string;\n} | {\n    readonly kind: \"mimeGroup\";\n    readonly value: string;\n};"
@@ -11538,6 +11912,28 @@
         "typescript@6.0.3/lib/lib.es5.d.ts#Omit"
       ]
     },
+    "@nyc-tron/ui/dist/components/forms/CurrencyInput.d.ts#CurrencyInput": {
+      "signatures": [
+        "export declare function CurrencyInput({ value, onValueChange, codec, invalidAmountText, onDraftValidityChange, errorText, onBlur, ...props }: CurrencyInputProps): import(\"react\").JSX.Element;"
+      ],
+      "references": [
+        "@nyc-tron/ui/dist/components/forms/CurrencyInput.d.ts#CurrencyInputProps",
+        "@types/react@19.3.0/index.d.ts#$module",
+        "@types/react@19.3.0/index.d.ts#React.JSX",
+        "@types/react@19.3.0/index.d.ts#React.JSX.Element"
+      ]
+    },
+    "@nyc-tron/ui/dist/components/forms/CurrencyInput.d.ts#CurrencyInputProps": {
+      "signatures": [
+        "export interface CurrencyInputProps extends Omit<TextFieldProps, \"value\" | \"defaultValue\" | \"onChangeText\" | \"onChange\" | \"keyboardType\" | \"inputMode\"> {\n    value: CurrencyMinorUnits | null;\n    onValueChange: (value: CurrencyMinorUnits | null) => void;\n    codec: CurrencyInputCodec;\n    invalidAmountText: string;\n    onDraftValidityChange?: (valid: boolean) => void;\n}"
+      ],
+      "references": [
+        "@nyc-tron/ui/dist/components/TextField.d.ts#TextFieldProps",
+        "@nyc-tron/ui/dist/components/forms/currency-input-model.d.ts#CurrencyInputCodec",
+        "@nyc-tron/ui/dist/components/forms/currency-input-model.d.ts#CurrencyMinorUnits",
+        "typescript@6.0.3/lib/lib.es5.d.ts#Omit"
+      ]
+    },
     "@nyc-tron/ui/dist/components/forms/Field.d.ts#Field": {
       "signatures": [
         "export declare function Field({ label, children, description, error, required, disabled, invalid, id, requiredText, errorPrefix, className, labelClassName, descriptionClassName, errorClassName, unstyled, ...rest }: FieldProps): import(\"react\").JSX.Element;"
@@ -11631,6 +12027,26 @@
       ],
       "references": [
         "@nyc-tron/ui/dist/components/forms/field-model.d.ts#FieldIds"
+      ]
+    },
+    "@nyc-tron/ui/dist/components/forms/OTPInput.d.ts#OTPInput": {
+      "signatures": [
+        "export declare function OTPInput({ value, onValueChange, length, inputClassName, ...props }: OTPInputProps): import(\"react\").JSX.Element;"
+      ],
+      "references": [
+        "@nyc-tron/ui/dist/components/forms/OTPInput.d.ts#OTPInputProps",
+        "@types/react@19.3.0/index.d.ts#$module",
+        "@types/react@19.3.0/index.d.ts#React.JSX",
+        "@types/react@19.3.0/index.d.ts#React.JSX.Element"
+      ]
+    },
+    "@nyc-tron/ui/dist/components/forms/OTPInput.d.ts#OTPInputProps": {
+      "signatures": [
+        "export interface OTPInputProps extends Omit<TextFieldProps, \"value\" | \"defaultValue\" | \"onChangeText\" | \"onChange\" | \"autoComplete\" | \"textContentType\" | \"keyboardType\" | \"inputMode\" | \"maxLength\" | \"multiline\" | \"secureTextEntry\"> {\n    value: string;\n    onValueChange: (value: string) => void;\n    length?: number;\n}"
+      ],
+      "references": [
+        "@nyc-tron/ui/dist/components/TextField.d.ts#TextFieldProps",
+        "typescript@6.0.3/lib/lib.es5.d.ts#Omit"
       ]
     },
     "@nyc-tron/ui/dist/components/forms/OptionPicker.shared.d.ts#OptionPickerProps": {
@@ -11747,6 +12163,23 @@
         "@types/react@19.3.0/index.d.ts#React.JSX.Element"
       ]
     },
+    "@nyc-tron/ui/dist/components/forms/SearchBar.d.ts#SearchBar": {
+      "signatures": [
+        "export declare function SearchBar({ id, label, value, onChangeText, onSearch, debounceMs, onSubmit, onFocus, onBlur, placeholder, clearLabel, disabled, className, }: SearchBarProps): import(\"react\").JSX.Element;"
+      ],
+      "references": [
+        "@nyc-tron/ui/dist/components/forms/SearchBar.d.ts#SearchBarProps",
+        "@types/react@19.3.0/index.d.ts#$module",
+        "@types/react@19.3.0/index.d.ts#React.JSX",
+        "@types/react@19.3.0/index.d.ts#React.JSX.Element"
+      ]
+    },
+    "@nyc-tron/ui/dist/components/forms/SearchBar.d.ts#SearchBarProps": {
+      "signatures": [
+        "export interface SearchBarProps {\n    id?: string;\n    label?: string;\n    value: string;\n    onChangeText: (query: string) => void;\n    onSearch?: (query: string) => void;\n    debounceMs?: number;\n    onSubmit?: (query: string) => void;\n    onFocus?: () => void;\n    onBlur?: () => void;\n    placeholder?: string;\n    clearLabel?: string;\n    disabled?: boolean;\n    className?: string;\n}"
+      ],
+      "references": []
+    },
     "@nyc-tron/ui/dist/components/forms/SettingSwitch.d.ts#SettingSwitch": {
       "signatures": [
         "export declare function SettingSwitch({ label, on, onChange, disabled, styled, hint }: {\n    label: string;\n    on: boolean;\n    onChange: (on: boolean) => void;\n    disabled: boolean;\n    styled: boolean;\n    hint?: string | undefined;\n}): import(\"react\").JSX.Element;"
@@ -11812,6 +12245,23 @@
         "typescript@6.0.3/lib/lib.es5.d.ts#Parameters"
       ]
     },
+    "@nyc-tron/ui/dist/components/forms/TimezonePicker.d.ts#TimezonePicker": {
+      "signatures": [
+        "export declare function TimezonePicker({ value, onChange, zones, locale, formatZoneLabel, label, searchLabel, clearSearchLabel, placeholder, noMatchesLabel, disabled, className, }: TimezonePickerProps): import(\"react\").JSX.Element;"
+      ],
+      "references": [
+        "@nyc-tron/ui/dist/components/forms/TimezonePicker.d.ts#TimezonePickerProps",
+        "@types/react@19.3.0/index.d.ts#$module",
+        "@types/react@19.3.0/index.d.ts#React.JSX",
+        "@types/react@19.3.0/index.d.ts#React.JSX.Element"
+      ]
+    },
+    "@nyc-tron/ui/dist/components/forms/TimezonePicker.d.ts#TimezonePickerProps": {
+      "signatures": [
+        "export interface TimezonePickerProps {\n    value: string;\n    onChange: (zone: string) => void;\n    zones?: readonly string[];\n    locale?: string;\n    formatZoneLabel?: (zone: string, locale?: string) => string;\n    label?: string;\n    searchLabel?: string;\n    clearSearchLabel?: string;\n    placeholder?: string;\n    noMatchesLabel?: string;\n    disabled?: boolean;\n    className?: string;\n}"
+      ],
+      "references": []
+    },
     "@nyc-tron/ui/dist/components/forms/choice-keys.d.ts#ChoiceAxis": {
       "signatures": [
         "export type ChoiceAxis = \"horizontal\" | \"vertical\" | \"both\";"
@@ -11872,6 +12322,35 @@
       ],
       "references": [
         "@nyc-tron/ui/dist/components/forms/choice-keys.d.ts#WebKey"
+      ]
+    },
+    "@nyc-tron/ui/dist/components/forms/currency-input-model.d.ts#CurrencyInputCodec": {
+      "signatures": [
+        "export interface CurrencyInputCodec {\n    format: (value: CurrencyMinorUnits | null) => string;\n    parse: (draft: string) => CurrencyMinorUnits | null | undefined;\n}"
+      ],
+      "references": [
+        "@nyc-tron/ui/dist/components/forms/currency-input-model.d.ts#CurrencyMinorUnits"
+      ]
+    },
+    "@nyc-tron/ui/dist/components/forms/currency-input-model.d.ts#CurrencyMinorUnits": {
+      "signatures": [
+        "export type CurrencyMinorUnits = string;"
+      ],
+      "references": []
+    },
+    "@nyc-tron/ui/dist/components/forms/currency-input-model.d.ts#DecimalCurrencyCodecOptions": {
+      "signatures": [
+        "export interface DecimalCurrencyCodecOptions {\n    fractionDigits: number;\n    decimalSeparator?: string;\n}"
+      ],
+      "references": []
+    },
+    "@nyc-tron/ui/dist/components/forms/currency-input-model.d.ts#decimalCurrencyCodec": {
+      "signatures": [
+        "export declare function decimalCurrencyCodec({ fractionDigits, decimalSeparator, }: DecimalCurrencyCodecOptions): CurrencyInputCodec;"
+      ],
+      "references": [
+        "@nyc-tron/ui/dist/components/forms/currency-input-model.d.ts#CurrencyInputCodec",
+        "@nyc-tron/ui/dist/components/forms/currency-input-model.d.ts#DecimalCurrencyCodecOptions"
       ]
     },
     "@nyc-tron/ui/dist/components/forms/field-model.d.ts#CounterState": {

@@ -50,7 +50,7 @@
   "inputs": [
     {
       "path": "docs/api-signatures.json",
-      "sha256": "4fe87023d06881fcc12484a9d425f897e9c0ac149c4047e3a8ac1713fc545165"
+      "sha256": "d9882b4b3d59d4b75f19a05793a332aa781a8861c14dace0861d80f6538090a9"
     },
     {
       "path": "docs/api-signatures-windows.json",
@@ -62,7 +62,7 @@
     },
     {
       "path": "docs/api-surface.json",
-      "sha256": "121a72fab61f348de3978a76dac3ceb7aa8c56b74a05188e1173b3931d8f9313"
+      "sha256": "b374b084292401f8dbf478c133ccc7ed8421dcc82a41917493eed2e92f371324"
     },
     {
       "path": "docs/desktop-support.json",
@@ -71,11 +71,11 @@
   ],
   "summary": {
     "packageCount": 16,
-    "publicSymbolExportCount": 1551,
-    "componentCount": 174,
-    "declarationIdentityCount": 153,
+    "publicSymbolExportCount": 1580,
+    "componentCount": 183,
+    "declarationIdentityCount": 162,
     "proposedStable": 10,
-    "proposedPreview": 164,
+    "proposedPreview": 173,
     "proposedStableIdentityCount": 5
   },
   "packages": [
@@ -93,8 +93,8 @@
     },
     {
       "package": "@nyc-tron/expo-controls",
-      "exportCount": 12,
-      "componentExposureCount": 12,
+      "exportCount": 13,
+      "componentExposureCount": 13,
       "snapshot": "docs/api-signatures.json"
     },
     {
@@ -159,8 +159,8 @@
     },
     {
       "package": "@nyc-tron/ui",
-      "exportCount": 144,
-      "componentExposureCount": 118,
+      "exportCount": 152,
+      "componentExposureCount": 126,
       "snapshot": "docs/api-signatures.json"
     },
     {
@@ -343,6 +343,62 @@
         {
           "path": "docs/api-signatures.json",
           "declaration": "@nyc-tron/expo-controls/dist/components/CalendarDatePicker.web.d.ts#CalendarTimePicker",
+          "kind": "public declaration snapshot; not runtime acceptance"
+        }
+      ]
+    },
+    {
+      "id": "@nyc-tron/expo-controls/CalendarDateRangePicker#CalendarDateRangePicker",
+      "package": "@nyc-tron/expo-controls",
+      "importPath": "@nyc-tron/expo-controls/CalendarDateRangePicker",
+      "subpath": "./CalendarDateRangePicker",
+      "symbol": "CalendarDateRangePicker",
+      "category": "general components",
+      "stability": null,
+      "proposedStability": "preview",
+      "ownerConfirmation": "pending",
+      "stabilityReason": "Shipped public component proposed as preview until its individual library evidence packet and owner-confirmed semver promise are complete.",
+      "declarationIdentities": [
+        "@nyc-tron/expo-controls/dist/components/CalendarDateRangePicker.web.d.ts#CalendarDateRangePicker"
+      ],
+      "variants": [
+        {
+          "target": "./dist/components/CalendarDateRangePicker.web.d.ts",
+          "snapshot": "docs/api-signatures.json",
+          "declarationIdentity": "@nyc-tron/expo-controls/dist/components/CalendarDateRangePicker.web.d.ts#CalendarDateRangePicker"
+        }
+      ],
+      "aliases": [],
+      "platforms": {
+        "ios": {
+          "status": "not verified"
+        },
+        "android": {
+          "status": "not verified"
+        },
+        "web": {
+          "status": "not verified"
+        },
+        "macos": {
+          "status": "not verified"
+        },
+        "windows": {
+          "status": "not verified"
+        },
+        "visionos": {
+          "status": "not verified"
+        },
+        "quest": {
+          "status": "not verified"
+        },
+        "pico": {
+          "status": "not verified"
+        }
+      },
+      "evidence": [
+        {
+          "path": "docs/api-signatures.json",
+          "declaration": "@nyc-tron/expo-controls/dist/components/CalendarDateRangePicker.web.d.ts#CalendarDateRangePicker",
           "kind": "public declaration snapshot; not runtime acceptance"
         }
       ]
@@ -4376,6 +4432,62 @@
       ]
     },
     {
+      "id": "@nyc-tron/ui/components/content/Avatar#Avatar",
+      "package": "@nyc-tron/ui",
+      "importPath": "@nyc-tron/ui/components/content/Avatar",
+      "subpath": "./components/content/Avatar",
+      "symbol": "Avatar",
+      "category": "general components",
+      "stability": null,
+      "proposedStability": "preview",
+      "ownerConfirmation": "pending",
+      "stabilityReason": "Shipped public component proposed as preview until its individual library evidence packet and owner-confirmed semver promise are complete.",
+      "declarationIdentities": [
+        "@nyc-tron/ui/dist/components/content/Avatar.d.ts#Avatar"
+      ],
+      "variants": [
+        {
+          "target": "./dist/components/content/Avatar.d.ts",
+          "snapshot": "docs/api-signatures.json",
+          "declarationIdentity": "@nyc-tron/ui/dist/components/content/Avatar.d.ts#Avatar"
+        }
+      ],
+      "aliases": [],
+      "platforms": {
+        "ios": {
+          "status": "not verified"
+        },
+        "android": {
+          "status": "not verified"
+        },
+        "web": {
+          "status": "not verified"
+        },
+        "macos": {
+          "status": "not verified"
+        },
+        "windows": {
+          "status": "not verified"
+        },
+        "visionos": {
+          "status": "not verified"
+        },
+        "quest": {
+          "status": "not verified"
+        },
+        "pico": {
+          "status": "not verified"
+        }
+      },
+      "evidence": [
+        {
+          "path": "docs/api-signatures.json",
+          "declaration": "@nyc-tron/ui/dist/components/content/Avatar.d.ts#Avatar",
+          "kind": "public declaration snapshot; not runtime acceptance"
+        }
+      ]
+    },
+    {
       "id": "@nyc-tron/ui/components/content/KeyValueList#KeyValueList",
       "package": "@nyc-tron/ui",
       "importPath": "@nyc-tron/ui/components/content/KeyValueList",
@@ -4591,6 +4703,118 @@
         {
           "path": "docs/api-signatures.json",
           "declaration": "@nyc-tron/ui/dist/components/data/DaySchedule.d.ts#DaySchedule",
+          "kind": "public declaration snapshot; not runtime acceptance"
+        }
+      ]
+    },
+    {
+      "id": "@nyc-tron/ui/components/data/RelationshipPicker#RelationshipPicker",
+      "package": "@nyc-tron/ui",
+      "importPath": "@nyc-tron/ui/components/data/RelationshipPicker",
+      "subpath": "./components/data/RelationshipPicker",
+      "symbol": "RelationshipPicker",
+      "category": "general components",
+      "stability": null,
+      "proposedStability": "preview",
+      "ownerConfirmation": "pending",
+      "stabilityReason": "Shipped public component proposed as preview until its individual library evidence packet and owner-confirmed semver promise are complete.",
+      "declarationIdentities": [
+        "@nyc-tron/ui/dist/components/data/RelationshipPicker.d.ts#RelationshipPicker"
+      ],
+      "variants": [
+        {
+          "target": "./dist/components/data/RelationshipPicker.d.ts",
+          "snapshot": "docs/api-signatures.json",
+          "declarationIdentity": "@nyc-tron/ui/dist/components/data/RelationshipPicker.d.ts#RelationshipPicker"
+        }
+      ],
+      "aliases": [],
+      "platforms": {
+        "ios": {
+          "status": "not verified"
+        },
+        "android": {
+          "status": "not verified"
+        },
+        "web": {
+          "status": "not verified"
+        },
+        "macos": {
+          "status": "not verified"
+        },
+        "windows": {
+          "status": "not verified"
+        },
+        "visionos": {
+          "status": "not verified"
+        },
+        "quest": {
+          "status": "not verified"
+        },
+        "pico": {
+          "status": "not verified"
+        }
+      },
+      "evidence": [
+        {
+          "path": "docs/api-signatures.json",
+          "declaration": "@nyc-tron/ui/dist/components/data/RelationshipPicker.d.ts#RelationshipPicker",
+          "kind": "public declaration snapshot; not runtime acceptance"
+        }
+      ]
+    },
+    {
+      "id": "@nyc-tron/ui/components/data/SortableList#SortableList",
+      "package": "@nyc-tron/ui",
+      "importPath": "@nyc-tron/ui/components/data/SortableList",
+      "subpath": "./components/data/SortableList",
+      "symbol": "SortableList",
+      "category": "general components",
+      "stability": null,
+      "proposedStability": "preview",
+      "ownerConfirmation": "pending",
+      "stabilityReason": "Shipped public component proposed as preview until its individual library evidence packet and owner-confirmed semver promise are complete.",
+      "declarationIdentities": [
+        "@nyc-tron/ui/dist/components/data/SortableList.d.ts#SortableList"
+      ],
+      "variants": [
+        {
+          "target": "./dist/components/data/SortableList.d.ts",
+          "snapshot": "docs/api-signatures.json",
+          "declarationIdentity": "@nyc-tron/ui/dist/components/data/SortableList.d.ts#SortableList"
+        }
+      ],
+      "aliases": [],
+      "platforms": {
+        "ios": {
+          "status": "not verified"
+        },
+        "android": {
+          "status": "not verified"
+        },
+        "web": {
+          "status": "not verified"
+        },
+        "macos": {
+          "status": "not verified"
+        },
+        "windows": {
+          "status": "not verified"
+        },
+        "visionos": {
+          "status": "not verified"
+        },
+        "quest": {
+          "status": "not verified"
+        },
+        "pico": {
+          "status": "not verified"
+        }
+      },
+      "evidence": [
+        {
+          "path": "docs/api-signatures.json",
+          "declaration": "@nyc-tron/ui/dist/components/data/SortableList.d.ts#SortableList",
           "kind": "public declaration snapshot; not runtime acceptance"
         }
       ]
@@ -5652,6 +5876,62 @@
       ]
     },
     {
+      "id": "@nyc-tron/ui/components/files/UploadManager#UploadManager",
+      "package": "@nyc-tron/ui",
+      "importPath": "@nyc-tron/ui/components/files/UploadManager",
+      "subpath": "./components/files/UploadManager",
+      "symbol": "UploadManager",
+      "category": "general components",
+      "stability": null,
+      "proposedStability": "preview",
+      "ownerConfirmation": "pending",
+      "stabilityReason": "Shipped public component proposed as preview until its individual library evidence packet and owner-confirmed semver promise are complete.",
+      "declarationIdentities": [
+        "@nyc-tron/ui/dist/components/files/UploadManager.d.ts#UploadManager"
+      ],
+      "variants": [
+        {
+          "target": "./dist/components/files/UploadManager.d.ts",
+          "snapshot": "docs/api-signatures.json",
+          "declarationIdentity": "@nyc-tron/ui/dist/components/files/UploadManager.d.ts#UploadManager"
+        }
+      ],
+      "aliases": [],
+      "platforms": {
+        "ios": {
+          "status": "not verified"
+        },
+        "android": {
+          "status": "not verified"
+        },
+        "web": {
+          "status": "not verified"
+        },
+        "macos": {
+          "status": "not verified"
+        },
+        "windows": {
+          "status": "not verified"
+        },
+        "visionos": {
+          "status": "not verified"
+        },
+        "quest": {
+          "status": "not verified"
+        },
+        "pico": {
+          "status": "not verified"
+        }
+      },
+      "evidence": [
+        {
+          "path": "docs/api-signatures.json",
+          "declaration": "@nyc-tron/ui/dist/components/files/UploadManager.d.ts#UploadManager",
+          "kind": "public declaration snapshot; not runtime acceptance"
+        }
+      ]
+    },
+    {
       "id": "@nyc-tron/ui/components/forms/Checkbox#Checkbox",
       "package": "@nyc-tron/ui",
       "importPath": "@nyc-tron/ui/components/forms/Checkbox",
@@ -5703,6 +5983,62 @@
         {
           "path": "docs/api-signatures.json",
           "declaration": "@nyc-tron/ui/dist/components/forms/Checkbox.d.ts#Checkbox",
+          "kind": "public declaration snapshot; not runtime acceptance"
+        }
+      ]
+    },
+    {
+      "id": "@nyc-tron/ui/components/forms/CurrencyInput#CurrencyInput",
+      "package": "@nyc-tron/ui",
+      "importPath": "@nyc-tron/ui/components/forms/CurrencyInput",
+      "subpath": "./components/forms/CurrencyInput",
+      "symbol": "CurrencyInput",
+      "category": "general components",
+      "stability": null,
+      "proposedStability": "preview",
+      "ownerConfirmation": "pending",
+      "stabilityReason": "Shipped public component proposed as preview until its individual library evidence packet and owner-confirmed semver promise are complete.",
+      "declarationIdentities": [
+        "@nyc-tron/ui/dist/components/forms/CurrencyInput.d.ts#CurrencyInput"
+      ],
+      "variants": [
+        {
+          "target": "./dist/components/forms/CurrencyInput.d.ts",
+          "snapshot": "docs/api-signatures.json",
+          "declarationIdentity": "@nyc-tron/ui/dist/components/forms/CurrencyInput.d.ts#CurrencyInput"
+        }
+      ],
+      "aliases": [],
+      "platforms": {
+        "ios": {
+          "status": "not verified"
+        },
+        "android": {
+          "status": "not verified"
+        },
+        "web": {
+          "status": "not verified"
+        },
+        "macos": {
+          "status": "not verified"
+        },
+        "windows": {
+          "status": "not verified"
+        },
+        "visionos": {
+          "status": "not verified"
+        },
+        "quest": {
+          "status": "not verified"
+        },
+        "pico": {
+          "status": "not verified"
+        }
+      },
+      "evidence": [
+        {
+          "path": "docs/api-signatures.json",
+          "declaration": "@nyc-tron/ui/dist/components/forms/CurrencyInput.d.ts#CurrencyInput",
           "kind": "public declaration snapshot; not runtime acceptance"
         }
       ]
@@ -5871,6 +6207,62 @@
         {
           "path": "docs/api-signatures.json",
           "declaration": "@nyc-tron/ui/dist/components/forms/Field.d.ts#Label",
+          "kind": "public declaration snapshot; not runtime acceptance"
+        }
+      ]
+    },
+    {
+      "id": "@nyc-tron/ui/components/forms/OTPInput#OTPInput",
+      "package": "@nyc-tron/ui",
+      "importPath": "@nyc-tron/ui/components/forms/OTPInput",
+      "subpath": "./components/forms/OTPInput",
+      "symbol": "OTPInput",
+      "category": "general components",
+      "stability": null,
+      "proposedStability": "preview",
+      "ownerConfirmation": "pending",
+      "stabilityReason": "Shipped public component proposed as preview until its individual library evidence packet and owner-confirmed semver promise are complete.",
+      "declarationIdentities": [
+        "@nyc-tron/ui/dist/components/forms/OTPInput.d.ts#OTPInput"
+      ],
+      "variants": [
+        {
+          "target": "./dist/components/forms/OTPInput.d.ts",
+          "snapshot": "docs/api-signatures.json",
+          "declarationIdentity": "@nyc-tron/ui/dist/components/forms/OTPInput.d.ts#OTPInput"
+        }
+      ],
+      "aliases": [],
+      "platforms": {
+        "ios": {
+          "status": "not verified"
+        },
+        "android": {
+          "status": "not verified"
+        },
+        "web": {
+          "status": "not verified"
+        },
+        "macos": {
+          "status": "not verified"
+        },
+        "windows": {
+          "status": "not verified"
+        },
+        "visionos": {
+          "status": "not verified"
+        },
+        "quest": {
+          "status": "not verified"
+        },
+        "pico": {
+          "status": "not verified"
+        }
+      },
+      "evidence": [
+        {
+          "path": "docs/api-signatures.json",
+          "declaration": "@nyc-tron/ui/dist/components/forms/OTPInput.d.ts#OTPInput",
           "kind": "public declaration snapshot; not runtime acceptance"
         }
       ]
@@ -6100,6 +6492,62 @@
       ]
     },
     {
+      "id": "@nyc-tron/ui/components/forms/SearchBar#SearchBar",
+      "package": "@nyc-tron/ui",
+      "importPath": "@nyc-tron/ui/components/forms/SearchBar",
+      "subpath": "./components/forms/SearchBar",
+      "symbol": "SearchBar",
+      "category": "general components",
+      "stability": null,
+      "proposedStability": "preview",
+      "ownerConfirmation": "pending",
+      "stabilityReason": "Shipped public component proposed as preview until its individual library evidence packet and owner-confirmed semver promise are complete.",
+      "declarationIdentities": [
+        "@nyc-tron/ui/dist/components/forms/SearchBar.d.ts#SearchBar"
+      ],
+      "variants": [
+        {
+          "target": "./dist/components/forms/SearchBar.d.ts",
+          "snapshot": "docs/api-signatures.json",
+          "declarationIdentity": "@nyc-tron/ui/dist/components/forms/SearchBar.d.ts#SearchBar"
+        }
+      ],
+      "aliases": [],
+      "platforms": {
+        "ios": {
+          "status": "not verified"
+        },
+        "android": {
+          "status": "not verified"
+        },
+        "web": {
+          "status": "not verified"
+        },
+        "macos": {
+          "status": "not verified"
+        },
+        "windows": {
+          "status": "not verified"
+        },
+        "visionos": {
+          "status": "not verified"
+        },
+        "quest": {
+          "status": "not verified"
+        },
+        "pico": {
+          "status": "not verified"
+        }
+      },
+      "evidence": [
+        {
+          "path": "docs/api-signatures.json",
+          "declaration": "@nyc-tron/ui/dist/components/forms/SearchBar.d.ts#SearchBar",
+          "kind": "public declaration snapshot; not runtime acceptance"
+        }
+      ]
+    },
+    {
       "id": "@nyc-tron/ui/components/forms/SettingSwitch#SettingSwitch",
       "package": "@nyc-tron/ui",
       "importPath": "@nyc-tron/ui/components/forms/SettingSwitch",
@@ -6263,6 +6711,62 @@
         {
           "path": "docs/api-signatures.json",
           "declaration": "@nyc-tron/ui/dist/components/forms/Textarea.d.ts#Textarea",
+          "kind": "public declaration snapshot; not runtime acceptance"
+        }
+      ]
+    },
+    {
+      "id": "@nyc-tron/ui/components/forms/TimezonePicker#TimezonePicker",
+      "package": "@nyc-tron/ui",
+      "importPath": "@nyc-tron/ui/components/forms/TimezonePicker",
+      "subpath": "./components/forms/TimezonePicker",
+      "symbol": "TimezonePicker",
+      "category": "general components",
+      "stability": null,
+      "proposedStability": "preview",
+      "ownerConfirmation": "pending",
+      "stabilityReason": "Shipped public component proposed as preview until its individual library evidence packet and owner-confirmed semver promise are complete.",
+      "declarationIdentities": [
+        "@nyc-tron/ui/dist/components/forms/TimezonePicker.d.ts#TimezonePicker"
+      ],
+      "variants": [
+        {
+          "target": "./dist/components/forms/TimezonePicker.d.ts",
+          "snapshot": "docs/api-signatures.json",
+          "declarationIdentity": "@nyc-tron/ui/dist/components/forms/TimezonePicker.d.ts#TimezonePicker"
+        }
+      ],
+      "aliases": [],
+      "platforms": {
+        "ios": {
+          "status": "not verified"
+        },
+        "android": {
+          "status": "not verified"
+        },
+        "web": {
+          "status": "not verified"
+        },
+        "macos": {
+          "status": "not verified"
+        },
+        "windows": {
+          "status": "not verified"
+        },
+        "visionos": {
+          "status": "not verified"
+        },
+        "quest": {
+          "status": "not verified"
+        },
+        "pico": {
+          "status": "not verified"
+        }
+      },
+      "evidence": [
+        {
+          "path": "docs/api-signatures.json",
+          "declaration": "@nyc-tron/ui/dist/components/forms/TimezonePicker.d.ts#TimezonePicker",
           "kind": "public declaration snapshot; not runtime acceptance"
         }
       ]
@@ -13063,6 +13567,13 @@
       ]
     },
     {
+      "declarationIdentity": "@nyc-tron/expo-controls/dist/components/CalendarDateRangePicker.shared.d.ts#CalendarDateRangePickerProps",
+      "reason": "type-only declaration",
+      "exports": [
+        "@nyc-tron/expo-controls/CalendarDateRangePicker#CalendarDateRangePickerProps"
+      ]
+    },
+    {
       "declarationIdentity": "@nyc-tron/expo-controls/dist/components/ContextMenu.types.d.ts#ContextMenuProps",
       "reason": "type-only declaration",
       "exports": [
@@ -13190,6 +13701,27 @@
       "exports": [
         "@nyc-tron/expo-controls#TooltipProps",
         "@nyc-tron/expo-controls/Tooltip#TooltipProps"
+      ]
+    },
+    {
+      "declarationIdentity": "@nyc-tron/expo-controls/dist/components/date-range-model.d.ts#CivilDateRange",
+      "reason": "type-only declaration",
+      "exports": [
+        "@nyc-tron/expo-controls/CalendarDateRangePicker#CivilDateRange"
+      ]
+    },
+    {
+      "declarationIdentity": "@nyc-tron/expo-controls/dist/components/date-range-model.d.ts#DateRangePreset",
+      "reason": "type-only declaration",
+      "exports": [
+        "@nyc-tron/expo-controls/CalendarDateRangePicker#DateRangePreset"
+      ]
+    },
+    {
+      "declarationIdentity": "@nyc-tron/expo-controls/dist/components/date-range-model.d.ts#DateRangeValue",
+      "reason": "type-only declaration",
+      "exports": [
+        "@nyc-tron/expo-controls/CalendarDateRangePicker#DateRangeValue"
       ]
     },
     {
@@ -14949,6 +15481,13 @@
       ]
     },
     {
+      "declarationIdentity": "@nyc-tron/ui/dist/components/content/Avatar.d.ts#AvatarProps",
+      "reason": "type-only declaration",
+      "exports": [
+        "@nyc-tron/ui/components/content/Avatar#AvatarProps"
+      ]
+    },
+    {
       "declarationIdentity": "@nyc-tron/ui/dist/components/content/KeyValueList.d.ts#KeyValueItem",
       "reason": "type-only declaration",
       "exports": [
@@ -14988,6 +15527,34 @@
       "reason": "type-only declaration",
       "exports": [
         "@nyc-tron/ui/components/data/DaySchedule#DayScheduleProps"
+      ]
+    },
+    {
+      "declarationIdentity": "@nyc-tron/ui/dist/components/data/RelationshipPicker.d.ts#RelationshipOption",
+      "reason": "type-only declaration",
+      "exports": [
+        "@nyc-tron/ui/components/data/RelationshipPicker#RelationshipOption"
+      ]
+    },
+    {
+      "declarationIdentity": "@nyc-tron/ui/dist/components/data/RelationshipPicker.d.ts#RelationshipPickerProps",
+      "reason": "type-only declaration",
+      "exports": [
+        "@nyc-tron/ui/components/data/RelationshipPicker#RelationshipPickerProps"
+      ]
+    },
+    {
+      "declarationIdentity": "@nyc-tron/ui/dist/components/data/SortableList.d.ts#SortableItem",
+      "reason": "type-only declaration",
+      "exports": [
+        "@nyc-tron/ui/components/data/SortableList#SortableItem"
+      ]
+    },
+    {
+      "declarationIdentity": "@nyc-tron/ui/dist/components/data/SortableList.d.ts#SortableListProps",
+      "reason": "type-only declaration",
+      "exports": [
+        "@nyc-tron/ui/components/data/SortableList#SortableListProps"
       ]
     },
     {
@@ -15432,6 +15999,27 @@
       ]
     },
     {
+      "declarationIdentity": "@nyc-tron/ui/dist/components/files/UploadManager.d.ts#UploadManagerProps",
+      "reason": "type-only declaration",
+      "exports": [
+        "@nyc-tron/ui/components/files/UploadManager#UploadManagerProps"
+      ]
+    },
+    {
+      "declarationIdentity": "@nyc-tron/ui/dist/components/files/UploadManager.d.ts#UploadRow",
+      "reason": "type-only declaration",
+      "exports": [
+        "@nyc-tron/ui/components/files/UploadManager#UploadRow"
+      ]
+    },
+    {
+      "declarationIdentity": "@nyc-tron/ui/dist/components/files/UploadManager.d.ts#UploadStatus",
+      "reason": "type-only declaration",
+      "exports": [
+        "@nyc-tron/ui/components/files/UploadManager#UploadStatus"
+      ]
+    },
+    {
       "declarationIdentity": "@nyc-tron/ui/dist/components/files/drop-model.d.ts#AcceptRule",
       "reason": "type-only declaration",
       "exports": [
@@ -15663,6 +16251,13 @@
       ]
     },
     {
+      "declarationIdentity": "@nyc-tron/ui/dist/components/forms/CurrencyInput.d.ts#CurrencyInputProps",
+      "reason": "type-only declaration",
+      "exports": [
+        "@nyc-tron/ui/components/forms/CurrencyInput#CurrencyInputProps"
+      ]
+    },
+    {
       "declarationIdentity": "@nyc-tron/ui/dist/components/forms/Field.d.ts#FieldProps",
       "reason": "type-only declaration",
       "exports": [
@@ -15705,6 +16300,13 @@
       ]
     },
     {
+      "declarationIdentity": "@nyc-tron/ui/dist/components/forms/OTPInput.d.ts#OTPInputProps",
+      "reason": "type-only declaration",
+      "exports": [
+        "@nyc-tron/ui/components/forms/OTPInput#OTPInputProps"
+      ]
+    },
+    {
       "declarationIdentity": "@nyc-tron/ui/dist/components/forms/OptionPicker.shared.d.ts#OptionPickerProps",
       "reason": "type-only declaration",
       "exports": [
@@ -15740,6 +16342,13 @@
       ]
     },
     {
+      "declarationIdentity": "@nyc-tron/ui/dist/components/forms/SearchBar.d.ts#SearchBarProps",
+      "reason": "type-only declaration",
+      "exports": [
+        "@nyc-tron/ui/components/forms/SearchBar#SearchBarProps"
+      ]
+    },
+    {
       "declarationIdentity": "@nyc-tron/ui/dist/components/forms/Switch.types.d.ts#SwitchProps",
       "reason": "type-only declaration",
       "exports": [
@@ -15751,6 +16360,13 @@
       "reason": "type-only declaration",
       "exports": [
         "@nyc-tron/ui/components/forms/Textarea#TextareaProps"
+      ]
+    },
+    {
+      "declarationIdentity": "@nyc-tron/ui/dist/components/forms/TimezonePicker.d.ts#TimezonePickerProps",
+      "reason": "type-only declaration",
+      "exports": [
+        "@nyc-tron/ui/components/forms/TimezonePicker#TimezonePickerProps"
       ]
     },
     {
@@ -15814,6 +16430,34 @@
       "reason": "callable model/helper with a non-React return type",
       "exports": [
         "@nyc-tron/ui/components/forms/choice-keys#webKey"
+      ]
+    },
+    {
+      "declarationIdentity": "@nyc-tron/ui/dist/components/forms/currency-input-model.d.ts#CurrencyInputCodec",
+      "reason": "type-only declaration",
+      "exports": [
+        "@nyc-tron/ui/components/forms/CurrencyInput#CurrencyInputCodec"
+      ]
+    },
+    {
+      "declarationIdentity": "@nyc-tron/ui/dist/components/forms/currency-input-model.d.ts#CurrencyMinorUnits",
+      "reason": "type-only declaration",
+      "exports": [
+        "@nyc-tron/ui/components/forms/CurrencyInput#CurrencyMinorUnits"
+      ]
+    },
+    {
+      "declarationIdentity": "@nyc-tron/ui/dist/components/forms/currency-input-model.d.ts#DecimalCurrencyCodecOptions",
+      "reason": "type-only declaration",
+      "exports": [
+        "@nyc-tron/ui/components/forms/CurrencyInput#DecimalCurrencyCodecOptions"
+      ]
+    },
+    {
+      "declarationIdentity": "@nyc-tron/ui/dist/components/forms/currency-input-model.d.ts#decimalCurrencyCodec",
+      "reason": "callable model/helper with a non-React return type",
+      "exports": [
+        "@nyc-tron/ui/components/forms/CurrencyInput#decimalCurrencyCodec"
       ]
     },
     {
