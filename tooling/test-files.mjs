@@ -31,5 +31,6 @@ export function discoverTests() {
   }
   walk(join(packagesRoot, "windows-fluent", "rnw-fabric", "tests"), found);
   walk(join(root, "tooling", "tests"), found);
+  walk(join(root, "tooling", "v2", "tests"), found);
   return found.map((f) => f.slice(root.length + 1).split("\\").join("/")).sort();
 }
