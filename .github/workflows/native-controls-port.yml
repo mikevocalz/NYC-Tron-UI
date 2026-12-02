@@ -343,6 +343,8 @@ jobs:
           EXPO_NO_TELEMETRY: "1"
           CI: "1"
       - name: Resolve native pods and SwiftUI bridge
+        env:
+          RCT_REACT_NATIVE_MAVEN_MIRROR_ENABLED: "false"
         working-directory: ${{ runner.temp }}/nyc-tron-native-consumer/app/ios
         run: |
           pod install
