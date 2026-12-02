@@ -90,7 +90,7 @@ jobs:
       # tooling install (website/package-lock.json); no website build runs.
       - name: Install the documentation tooling read by the docs catalog
         run: npm --prefix website ci --ignore-scripts
-      - name: Verify llms.txt, llms-full.txt and the agent registry against the inventory
+      - name: Verify the llms/ export index and the agent registry against the inventory
         run: node tooling/llms.mjs --check
       # A changed public API stops the step above. Keep the candidate snapshot
       # so a reviewer can diff it and commit it with an explicit --write.

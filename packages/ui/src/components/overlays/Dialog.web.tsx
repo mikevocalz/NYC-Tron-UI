@@ -13,6 +13,7 @@ import {TABBABLE_SELECTOR,canDismiss,dialogAnimation,dialogFramePadding,dialogMa
   type DialogDismissReason} from "./dialog-model.ts";
 import type {DialogProps} from "./Dialog.types.ts";
 import {joinClasses} from "../styles.ts";
+import {tokens} from "./Dialog.tokens.ts";
 export type {DialogProps,DialogDismissReason,DialogInsets,DialogSize} from "./Dialog.types.ts";
 
 type KeyEvent=Parameters<NonNullable<ViewProps["onKeyDown"]>>[0];
@@ -182,7 +183,7 @@ export function Dialog({
           accessible={backdropCloses}
           importantForAccessibility={backdropCloses?"auto":"no-hide-descendants"}
           aria-hidden={!backdropCloses||undefined}
-          style={{position:"absolute",top:0,right:0,bottom:0,left:0,opacity:0.8}}
+          style={{position:"absolute",top:0,right:0,bottom:0,left:0,opacity:tokens.opacity0_8}}
           {...{className:joinClasses(styled&&"bg-surface-sunken",overlayClassName)}}/>
       </View>
     </Modal>

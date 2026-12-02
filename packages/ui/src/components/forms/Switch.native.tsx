@@ -13,6 +13,7 @@ import { defaultMinSize, semantics } from "@expo/ui/jetpack-compose/modifiers";
 import { joinClasses } from "../styles.ts";
 import { requireName, switchGeometry, validateDuration } from "./toggle-model.ts";
 import type { SwitchProps } from "./Switch.types.ts";
+import { size as sizeToken } from "../../tokens.ts";
 
 export type { SwitchProps, SwitchSize } from "./Switch.types.ts";
 
@@ -46,13 +47,13 @@ export function Switch({
   const toggle=()=>{if(!disabled)onValueChange(!value);};
   const modifiers=Platform.OS==="android"
     ? [defaultMinSize({minWidth:48,minHeight:48}),semantics({contentDescription:name})]
-    : [frame({minHeight:44}),labelsHidden(),swiftUIAccessibilityLabel(name)];
+    : [frame({minHeight:sizeToken.touch}),labelsHidden(),swiftUIAccessibilityLabel(name)];
   return (
-    <View ref={ref} style={[{minHeight:44,minWidth:44,flexDirection:"row",alignItems:"center"},style]}
+    <View ref={ref} style={[{minHeight:sizeToken.touch,minWidth:sizeToken.touch,flexDirection:"row",alignItems:"center"},style]}
       {...{className:joinClasses("flex-row items-center",styled&&"gap-3",className)}}>
       {label ? (
         <Pressable accessible={false} importantForAccessibility="no-hide-descendants" accessibilityElementsHidden
-          disabled={disabled} onPress={toggle} style={{flexShrink:1,minHeight:44,justifyContent:"center"}}
+          disabled={disabled} onPress={toggle} style={{flexShrink:1,minHeight:sizeToken.touch,justifyContent:"center"}}
           {...{className:"min-w-0 flex-1"}}>
           <Text {...{className:joinClasses(styled&&"text-base leading-6 text-text",disabled&&"opacity-50",labelClassName)}}>
             {label}

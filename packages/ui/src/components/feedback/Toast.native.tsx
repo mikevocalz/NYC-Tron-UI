@@ -5,6 +5,7 @@ import { SnackbarHost, type SnackbarHostRef } from "@expo/ui/jetpack-compose";
 import { KitToastViewport, ToastProviderBase, toastAnnouncement, useToastSnapshot, useToastStore } from "./Toast.shared.tsx";
 import { snackbarDuration } from "./toast-model.ts";
 import type { ToastProviderProps, ToastViewportProps } from "./Toast.types.ts";
+import { space } from "../../tokens.ts";
 export { Toast, useToast } from "./Toast.shared.tsx";
 export { createToastStore } from "./toast-model.ts";
 export type {
@@ -55,7 +56,7 @@ function SnackbarViewport({placement="bottom",insets,colorScheme,label:_label,cl
   const edge=placement==="top"?insets?.top??0:insets?.bottom??0;
   return (
     <View {...rest} style={[{position:"absolute",left:0,right:0,[placement]:edge,pointerEvents:"box-none",
-      paddingStart:insets?.start??0,paddingEnd:insets?.end??0},style]}>
+      paddingStart:insets?.start??space[0],paddingEnd:insets?.end??space[0]},style]}>
       <Host matchContents={{vertical:true}} style={{width:"100%"}} {...(colorScheme===undefined?{}:{colorScheme})}>
         <SnackbarHost ref={host}/>
       </Host>

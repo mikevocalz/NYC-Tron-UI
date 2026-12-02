@@ -20,6 +20,7 @@ import { joinClasses } from "../styles.ts";
 import { Checkbox as KitCheckbox } from "./Checkbox.kit.tsx";
 import { checkboxDescription, keepsFocusAfterSwap, nextCheckedState, requireName, toggleableState } from "./toggle-model.ts";
 import type { CheckboxProps } from "./Checkbox.types.ts";
+import { size } from "../../tokens.ts";
 
 export type { CheckboxProps, CheckedState } from "./Checkbox.types.ts";
 
@@ -94,7 +95,7 @@ function NativeCheckbox({
   if(android){
     // Every state on one TriStateCheckbox: the universal Checkbox has no mixed state.
     return (
-      <View ref={ref} style={[{minHeight:44,minWidth:44},style]} {...{className:joinClasses(styled&&"gap-1",className)}}>
+      <View ref={ref} style={[{minHeight:size.touch,minWidth:size.touch},style]} {...{className:joinClasses(styled&&"gap-1",className)}}>
         <Host colorScheme={colorScheme} seedColor={color} layoutDirection={direction}
           matchContents={label||description?{vertical:true}:true} style={label||description?{width:"100%"}:undefined}>
           <Row verticalAlignment="center" horizontalArrangement={{spacedBy:12}}
@@ -120,13 +121,13 @@ function NativeCheckbox({
   }
 
   // iOS (Android returned the tri-state row above).
-  const modifiers=[frame({minHeight:44}),labelsHidden(),swiftUIAccessibilityLabel(name),
+  const modifiers=[frame({minHeight:size.touch}),labelsHidden(),swiftUIAccessibilityLabel(name),
     ...(hint?[swiftUIAccessibilityHint(hint)]:[])];
   return (
     <View ref={ref} style={style} {...{className:joinClasses(styled&&"gap-1",className)}}>
       <View style={{flexDirection:"row",alignItems:"flex-start"}}
         {...{className:joinClasses("flex-row items-start",styled&&"gap-3",rowClassName)}}>
-        <View style={{minHeight:44,minWidth:44,justifyContent:"center",alignItems:"center",flexShrink:0}}>
+        <View style={{minHeight:size.touch,minWidth:size.touch,justifyContent:"center",alignItems:"center",flexShrink:0}}>
           <Host matchContents colorScheme={colorScheme} seedColor={color} layoutDirection={direction}>
             <UniversalCheckbox value={checked===true} disabled={disabled} testID={testID} modifiers={modifiers}
               onValueChange={next=>{if(!disabled&&next!==(checked===true))onCheckedChange(next);}}/>
@@ -134,7 +135,7 @@ function NativeCheckbox({
         </View>
         {label||description ? (
           <Pressable accessible={false} importantForAccessibility="no-hide-descendants" accessibilityElementsHidden
-            disabled={disabled} onPress={toggle} style={{flexShrink:1,minHeight:44,justifyContent:"center"}}
+            disabled={disabled} onPress={toggle} style={{flexShrink:1,minHeight:size.touch,justifyContent:"center"}}
             {...{className:joinClasses("min-w-0 flex-1",styled&&"gap-0.5 py-2.5",disabled&&"opacity-50")}}>
             {label ? <Text {...{className:joinClasses(styled&&"text-base leading-6 text-text",labelClassName)}}>{label}</Text> : null}
             {description ? <Text

@@ -9,6 +9,7 @@ import { fillMaxWidth, semantics } from "@expo/ui/jetpack-compose/modifiers";
 import { joinClasses } from "../styles.ts";
 import { KitProgressBar, ProgressLabelRow, useReducedMotion } from "./ProgressBar.shared.tsx";
 import { resolveProgressBar, type ProgressBarProps } from "./ProgressBar.types.ts";
+import { space } from "../../tokens.ts";
 export type { ProgressBarProps, ProgressBarSize, ProgressBarTone, ProgressValueContext } from "./ProgressBar.types.ts";
 
 /**
@@ -43,7 +44,7 @@ export function ProgressBar(props:ProgressBarProps) {
     : <ProgressView value={progress}
         modifiers={[progressViewStyle("linear"),swiftUILabel(name),swiftUIValue(text),...(color===undefined?[]:[tint(color)])]}/>;
   return (
-    <View {...rest} ref={ref} style={[{gap:6},style]} {...{className:joinClasses("w-full",className)}}>
+    <View {...rest} ref={ref} style={[{gap:space[1.5]},style]} {...{className:joinClasses("w-full",className)}}>
       <ProgressLabelRow label={label} value={showValue&&!a11y.busy?text:undefined}
         unstyled={unstyled} labelClassName={labelClassName} valueClassName={valueClassName}/>
       <Host matchContents={{vertical:true}} style={{width:"100%"}} {...(colorScheme===undefined?{}:{colorScheme})}>

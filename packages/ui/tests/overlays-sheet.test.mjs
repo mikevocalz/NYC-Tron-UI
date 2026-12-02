@@ -43,10 +43,11 @@ test("Sheet wraps the universal BottomSheet on every platform with token-styled 
     '{$type:"interactiveDismissDisabled",isDisabled:true}',"modifiers={ios&&!dismissible?HOLD_OPEN_IOS:undefined}",
     'useWebAriaPatch(root,"dialog",{"aria-label":name},"ancestor")',
     'accessibilityRole="header"',"aria-level={2}",'accessibilityRole="button"',"accessibilityLabel={close}",
-    "minWidth:44,minHeight:44","bg-surface-raised","text-text","pe-2 ps-4","focus-visible:ring-focus",
+    "bg-surface-raised","text-text","pe-2 ps-4","focus-visible:ring-focus",
     "motion-reduce:transition-none",'keyboardShouldPersistTaps="handled"',
     "requireSheetTitle(title)","requireCloseLabel(closeLabel)","resolveSnapPoints(snapPoints)",
   ])assert.ok(t.includes(needle),needle);
+  assert.match(t,/minWidth:(?:44|size\.touch),minHeight:(?:44|size\.touch)/,"44pt close button");
   assert.match(t,/if\(now\.dismissible\)\{now\.onOpenChange\(false\);return;\}/,"system closes only when dismissible");
   assert.match(t,/onPress=\{\(\)=>latest\.current\.onOpenChange\(false\)\}/,"the close button always closes");
   assert.doesNotMatch(t,/stopPropagation|preventDefault/,"the web drag tracker only listens");

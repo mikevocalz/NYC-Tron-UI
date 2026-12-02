@@ -50,7 +50,7 @@
   "inputs": [
     {
       "path": "docs/api-signatures.json",
-      "sha256": "7a880e468ebb63fa01e9cd2f92d18e5feb288f070b9fcbadf171677b45db7289"
+      "sha256": "77bc99beabdbe72e8b7d91f3aad16d22cc58f2a67f0ffc4ea76d81c46b354db9"
     },
     {
       "path": "docs/api-signatures-windows.json",
@@ -62,7 +62,7 @@
     },
     {
       "path": "docs/api-surface.json",
-      "sha256": "de70b5a4c9c8e6b343a119e0e465f8818960642ebc214485e7a36b17b3814ee6"
+      "sha256": "c639e302ecb84b0271933454c6506321b1fa054fa717b3999ba779eada876fe3"
     },
     {
       "path": "docs/desktop-support.json",
@@ -71,11 +71,11 @@
   ],
   "summary": {
     "packageCount": 16,
-    "publicSymbolExportCount": 1522,
-    "componentCount": 164,
-    "declarationIdentityCount": 143,
+    "publicSymbolExportCount": 1548,
+    "componentCount": 169,
+    "declarationIdentityCount": 148,
     "proposedStable": 10,
-    "proposedPreview": 154,
+    "proposedPreview": 159,
     "proposedStableIdentityCount": 5
   },
   "packages": [
@@ -87,7 +87,7 @@
     },
     {
       "package": "@nyc-tron/core",
-      "exportCount": 14,
+      "exportCount": 15,
       "componentExposureCount": 0,
       "snapshot": "docs/api-signatures.json"
     },
@@ -159,8 +159,8 @@
     },
     {
       "package": "@nyc-tron/ui",
-      "exportCount": 136,
-      "componentExposureCount": 110,
+      "exportCount": 141,
+      "componentExposureCount": 115,
       "snapshot": "docs/api-signatures.json"
     },
     {
@@ -7346,6 +7346,286 @@
       ]
     },
     {
+      "id": "@nyc-tron/ui/components/layout/Divider#Divider",
+      "package": "@nyc-tron/ui",
+      "importPath": "@nyc-tron/ui/components/layout/Divider",
+      "subpath": "./components/layout/Divider",
+      "symbol": "Divider",
+      "category": "general components",
+      "stability": null,
+      "proposedStability": "preview",
+      "ownerConfirmation": "pending",
+      "stabilityReason": "Shipped public component proposed as preview until its individual library evidence packet and owner-confirmed semver promise are complete.",
+      "declarationIdentities": [
+        "@nyc-tron/ui/dist/components/layout/Divider.d.ts#Divider"
+      ],
+      "variants": [
+        {
+          "target": "./dist/components/layout/Divider.d.ts",
+          "snapshot": "docs/api-signatures.json",
+          "declarationIdentity": "@nyc-tron/ui/dist/components/layout/Divider.d.ts#Divider"
+        }
+      ],
+      "aliases": [],
+      "platforms": {
+        "ios": {
+          "status": "not verified"
+        },
+        "android": {
+          "status": "not verified"
+        },
+        "web": {
+          "status": "not verified"
+        },
+        "macos": {
+          "status": "not verified"
+        },
+        "windows": {
+          "status": "not verified"
+        },
+        "visionos": {
+          "status": "not verified"
+        },
+        "quest": {
+          "status": "not verified"
+        },
+        "pico": {
+          "status": "not verified"
+        }
+      },
+      "evidence": [
+        {
+          "path": "docs/api-signatures.json",
+          "declaration": "@nyc-tron/ui/dist/components/layout/Divider.d.ts#Divider",
+          "kind": "public declaration snapshot; not runtime acceptance"
+        }
+      ]
+    },
+    {
+      "id": "@nyc-tron/ui/components/layout/Row#Row",
+      "package": "@nyc-tron/ui",
+      "importPath": "@nyc-tron/ui/components/layout/Row",
+      "subpath": "./components/layout/Row",
+      "symbol": "Row",
+      "category": "general components",
+      "stability": null,
+      "proposedStability": "preview",
+      "ownerConfirmation": "pending",
+      "stabilityReason": "Shipped public component proposed as preview until its individual library evidence packet and owner-confirmed semver promise are complete.",
+      "declarationIdentities": [
+        "@nyc-tron/ui/dist/components/layout/Row.d.ts#Row"
+      ],
+      "variants": [
+        {
+          "target": "./dist/components/layout/Row.d.ts",
+          "snapshot": "docs/api-signatures.json",
+          "declarationIdentity": "@nyc-tron/ui/dist/components/layout/Row.d.ts#Row"
+        }
+      ],
+      "aliases": [],
+      "platforms": {
+        "ios": {
+          "status": "not verified"
+        },
+        "android": {
+          "status": "not verified"
+        },
+        "web": {
+          "status": "not verified"
+        },
+        "macos": {
+          "status": "not verified"
+        },
+        "windows": {
+          "status": "not verified"
+        },
+        "visionos": {
+          "status": "not verified"
+        },
+        "quest": {
+          "status": "not verified"
+        },
+        "pico": {
+          "status": "not verified"
+        }
+      },
+      "evidence": [
+        {
+          "path": "docs/api-signatures.json",
+          "declaration": "@nyc-tron/ui/dist/components/layout/Row.d.ts#Row",
+          "kind": "public declaration snapshot; not runtime acceptance"
+        }
+      ]
+    },
+    {
+      "id": "@nyc-tron/ui/components/layout/Spacer#Spacer",
+      "package": "@nyc-tron/ui",
+      "importPath": "@nyc-tron/ui/components/layout/Spacer",
+      "subpath": "./components/layout/Spacer",
+      "symbol": "Spacer",
+      "category": "general components",
+      "stability": null,
+      "proposedStability": "preview",
+      "ownerConfirmation": "pending",
+      "stabilityReason": "Shipped public component proposed as preview until its individual library evidence packet and owner-confirmed semver promise are complete.",
+      "declarationIdentities": [
+        "@nyc-tron/ui/dist/components/layout/Spacer.d.ts#Spacer"
+      ],
+      "variants": [
+        {
+          "target": "./dist/components/layout/Spacer.d.ts",
+          "snapshot": "docs/api-signatures.json",
+          "declarationIdentity": "@nyc-tron/ui/dist/components/layout/Spacer.d.ts#Spacer"
+        }
+      ],
+      "aliases": [],
+      "platforms": {
+        "ios": {
+          "status": "not verified"
+        },
+        "android": {
+          "status": "not verified"
+        },
+        "web": {
+          "status": "not verified"
+        },
+        "macos": {
+          "status": "not verified"
+        },
+        "windows": {
+          "status": "not verified"
+        },
+        "visionos": {
+          "status": "not verified"
+        },
+        "quest": {
+          "status": "not verified"
+        },
+        "pico": {
+          "status": "not verified"
+        }
+      },
+      "evidence": [
+        {
+          "path": "docs/api-signatures.json",
+          "declaration": "@nyc-tron/ui/dist/components/layout/Spacer.d.ts#Spacer",
+          "kind": "public declaration snapshot; not runtime acceptance"
+        }
+      ]
+    },
+    {
+      "id": "@nyc-tron/ui/components/layout/Stack#Stack",
+      "package": "@nyc-tron/ui",
+      "importPath": "@nyc-tron/ui/components/layout/Stack",
+      "subpath": "./components/layout/Stack",
+      "symbol": "Stack",
+      "category": "general components",
+      "stability": null,
+      "proposedStability": "preview",
+      "ownerConfirmation": "pending",
+      "stabilityReason": "Shipped public component proposed as preview until its individual library evidence packet and owner-confirmed semver promise are complete.",
+      "declarationIdentities": [
+        "@nyc-tron/ui/dist/components/layout/Stack.d.ts#Stack"
+      ],
+      "variants": [
+        {
+          "target": "./dist/components/layout/Stack.d.ts",
+          "snapshot": "docs/api-signatures.json",
+          "declarationIdentity": "@nyc-tron/ui/dist/components/layout/Stack.d.ts#Stack"
+        }
+      ],
+      "aliases": [],
+      "platforms": {
+        "ios": {
+          "status": "not verified"
+        },
+        "android": {
+          "status": "not verified"
+        },
+        "web": {
+          "status": "not verified"
+        },
+        "macos": {
+          "status": "not verified"
+        },
+        "windows": {
+          "status": "not verified"
+        },
+        "visionos": {
+          "status": "not verified"
+        },
+        "quest": {
+          "status": "not verified"
+        },
+        "pico": {
+          "status": "not verified"
+        }
+      },
+      "evidence": [
+        {
+          "path": "docs/api-signatures.json",
+          "declaration": "@nyc-tron/ui/dist/components/layout/Stack.d.ts#Stack",
+          "kind": "public declaration snapshot; not runtime acceptance"
+        }
+      ]
+    },
+    {
+      "id": "@nyc-tron/ui/components/layout/Text#Text",
+      "package": "@nyc-tron/ui",
+      "importPath": "@nyc-tron/ui/components/layout/Text",
+      "subpath": "./components/layout/Text",
+      "symbol": "Text",
+      "category": "general components",
+      "stability": null,
+      "proposedStability": "preview",
+      "ownerConfirmation": "pending",
+      "stabilityReason": "Shipped public component proposed as preview until its individual library evidence packet and owner-confirmed semver promise are complete.",
+      "declarationIdentities": [
+        "@nyc-tron/ui/dist/components/layout/Text.d.ts#Text"
+      ],
+      "variants": [
+        {
+          "target": "./dist/components/layout/Text.d.ts",
+          "snapshot": "docs/api-signatures.json",
+          "declarationIdentity": "@nyc-tron/ui/dist/components/layout/Text.d.ts#Text"
+        }
+      ],
+      "aliases": [],
+      "platforms": {
+        "ios": {
+          "status": "not verified"
+        },
+        "android": {
+          "status": "not verified"
+        },
+        "web": {
+          "status": "not verified"
+        },
+        "macos": {
+          "status": "not verified"
+        },
+        "windows": {
+          "status": "not verified"
+        },
+        "visionos": {
+          "status": "not verified"
+        },
+        "quest": {
+          "status": "not verified"
+        },
+        "pico": {
+          "status": "not verified"
+        }
+      },
+      "evidence": [
+        {
+          "path": "docs/api-signatures.json",
+          "declaration": "@nyc-tron/ui/dist/components/layout/Text.d.ts#Text",
+          "kind": "public declaration snapshot; not runtime acceptance"
+        }
+      ]
+    },
+    {
       "id": "@nyc-tron/ui/components/navigation/CollapsibleDrawer#CollapsibleDrawer",
       "package": "@nyc-tron/ui",
       "importPath": "@nyc-tron/ui/components/navigation/CollapsibleDrawer",
@@ -12085,6 +12365,76 @@
       ]
     },
     {
+      "declarationIdentity": "@nyc-tron/core/dist/tokens.d.ts#SPACE_UNIT",
+      "reason": "non-callable exported value",
+      "exports": [
+        "@nyc-tron/core/tokens#SPACE_UNIT"
+      ]
+    },
+    {
+      "declarationIdentity": "@nyc-tron/core/dist/tokens.d.ts#border",
+      "reason": "non-callable exported value",
+      "exports": [
+        "@nyc-tron/core/tokens#border"
+      ]
+    },
+    {
+      "declarationIdentity": "@nyc-tron/core/dist/tokens.d.ts#elevation",
+      "reason": "non-callable exported value",
+      "exports": [
+        "@nyc-tron/core/tokens#elevation"
+      ]
+    },
+    {
+      "declarationIdentity": "@nyc-tron/core/dist/tokens.d.ts#font",
+      "reason": "non-callable exported value",
+      "exports": [
+        "@nyc-tron/core/tokens#font"
+      ]
+    },
+    {
+      "declarationIdentity": "@nyc-tron/core/dist/tokens.d.ts#leading",
+      "reason": "non-callable exported value",
+      "exports": [
+        "@nyc-tron/core/tokens#leading"
+      ]
+    },
+    {
+      "declarationIdentity": "@nyc-tron/core/dist/tokens.d.ts#opacity",
+      "reason": "non-callable exported value",
+      "exports": [
+        "@nyc-tron/core/tokens#opacity"
+      ]
+    },
+    {
+      "declarationIdentity": "@nyc-tron/core/dist/tokens.d.ts#radius",
+      "reason": "non-callable exported value",
+      "exports": [
+        "@nyc-tron/core/tokens#radius"
+      ]
+    },
+    {
+      "declarationIdentity": "@nyc-tron/core/dist/tokens.d.ts#scrim",
+      "reason": "non-callable exported value",
+      "exports": [
+        "@nyc-tron/core/tokens#scrim"
+      ]
+    },
+    {
+      "declarationIdentity": "@nyc-tron/core/dist/tokens.d.ts#size",
+      "reason": "non-callable exported value",
+      "exports": [
+        "@nyc-tron/core/tokens#size"
+      ]
+    },
+    {
+      "declarationIdentity": "@nyc-tron/core/dist/tokens.d.ts#space",
+      "reason": "non-callable exported value",
+      "exports": [
+        "@nyc-tron/core/tokens#space"
+      ]
+    },
+    {
       "declarationIdentity": "@nyc-tron/core/dist/window-chrome.d.ts#DEFAULT_WINDOW_CONTROL_LABELS",
       "reason": "non-callable exported value",
       "exports": [
@@ -15486,6 +15836,83 @@
       "reason": "type-only declaration",
       "exports": [
         "@nyc-tron/ui/components/layout/ContentFrame#ContentFrameProps"
+      ]
+    },
+    {
+      "declarationIdentity": "@nyc-tron/ui/dist/components/layout/Divider.d.ts#DividerProps",
+      "reason": "type-only declaration",
+      "exports": [
+        "@nyc-tron/ui/components/layout/Divider#DividerProps"
+      ]
+    },
+    {
+      "declarationIdentity": "@nyc-tron/ui/dist/components/layout/Row.d.ts#RowProps",
+      "reason": "type-only declaration",
+      "exports": [
+        "@nyc-tron/ui/components/layout/Row#RowProps"
+      ]
+    },
+    {
+      "declarationIdentity": "@nyc-tron/ui/dist/components/layout/Spacer.d.ts#SpacerProps",
+      "reason": "type-only declaration",
+      "exports": [
+        "@nyc-tron/ui/components/layout/Spacer#SpacerProps"
+      ]
+    },
+    {
+      "declarationIdentity": "@nyc-tron/ui/dist/components/layout/Stack.d.ts#StackAlign",
+      "reason": "type-only declaration",
+      "exports": [
+        "@nyc-tron/ui/components/layout/Stack#StackAlign"
+      ]
+    },
+    {
+      "declarationIdentity": "@nyc-tron/ui/dist/components/layout/Stack.d.ts#StackJustify",
+      "reason": "type-only declaration",
+      "exports": [
+        "@nyc-tron/ui/components/layout/Stack#StackJustify"
+      ]
+    },
+    {
+      "declarationIdentity": "@nyc-tron/ui/dist/components/layout/Stack.d.ts#StackProps",
+      "reason": "type-only declaration",
+      "exports": [
+        "@nyc-tron/ui/components/layout/Stack#StackProps"
+      ]
+    },
+    {
+      "declarationIdentity": "@nyc-tron/ui/dist/components/layout/Stack.d.ts#StackSpace",
+      "reason": "type-only declaration",
+      "exports": [
+        "@nyc-tron/ui/components/layout/Stack#StackSpace"
+      ]
+    },
+    {
+      "declarationIdentity": "@nyc-tron/ui/dist/components/layout/Text.d.ts#TextProps",
+      "reason": "type-only declaration",
+      "exports": [
+        "@nyc-tron/ui/components/layout/Text#TextProps"
+      ]
+    },
+    {
+      "declarationIdentity": "@nyc-tron/ui/dist/components/layout/Text.d.ts#TextSize",
+      "reason": "type-only declaration",
+      "exports": [
+        "@nyc-tron/ui/components/layout/Text#TextSize"
+      ]
+    },
+    {
+      "declarationIdentity": "@nyc-tron/ui/dist/components/layout/Text.d.ts#TextTone",
+      "reason": "type-only declaration",
+      "exports": [
+        "@nyc-tron/ui/components/layout/Text#TextTone"
+      ]
+    },
+    {
+      "declarationIdentity": "@nyc-tron/ui/dist/components/layout/Text.d.ts#TextVariant",
+      "reason": "type-only declaration",
+      "exports": [
+        "@nyc-tron/ui/components/layout/Text#TextVariant"
       ]
     },
     {

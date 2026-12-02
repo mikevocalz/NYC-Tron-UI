@@ -15,6 +15,7 @@ import { useField } from "./Field.tsx";
 import { autoGrowHeight, controlledTextPush, fieldControlProps } from "./field-model.ts";
 import { TextareaCounter, useTextareaCounter } from "./Textarea.shared.tsx";
 import { resolveTextareaConfig, type TextareaProps } from "./Textarea.types.ts";
+import { font, opacity } from "../../tokens.ts";
 
 export type { CounterState, TextareaProps } from "./Textarea.types.ts";
 
@@ -107,12 +108,12 @@ export function Textarea({
             selectionColor={selectionColor} cursorColor={cursorColor} testID={testID}
             onFocus={()=>onFocus?.()} onBlur={()=>onBlur?.()}
             onContentSizeChange={bounds.autoGrow?size=>setContent(size.height):undefined}
-            textStyle={{fontSize:16,lineHeight}}
+            textStyle={{fontSize:font[16],lineHeight}}
             style={{
               width:"100%",
               ...(grow?{height:grow.height}:{}),
               ...(bad?{borderColor:"var(--color-danger)"}:{}),
-              ...(off?{opacity:0.5}:{}),
+              ...(off?{opacity:opacity[50]}:{}),
             }}/>
         </Host>
       </View>

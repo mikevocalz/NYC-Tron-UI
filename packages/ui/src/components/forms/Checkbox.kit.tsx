@@ -14,6 +14,7 @@ import {
   a11yChecked, isKeyboardPress, keyRepeat, nextCheckedState, requireName, toggleKeyAction,
 } from "./toggle-model.ts";
 import type { CheckboxProps } from "./Checkbox.types.ts";
+import { space, border, size } from "../../tokens.ts";
 
 export type { CheckboxProps, CheckedState } from "./Checkbox.types.ts";
 
@@ -64,23 +65,23 @@ export function Checkbox({
         disabled={disabled}
         // RN Web also presses on the Space/Enter keyup; onKeyDown owns the keyboard.
         onPress={event=>{if(Platform.OS==="web"&&isKeyboardPress(event))return;toggle();}}
-        style={{minHeight:44,minWidth:44,flexDirection:"row",alignItems:"flex-start"}}
+        style={{minHeight:size.touch,minWidth:size.touch,flexDirection:"row",alignItems:"flex-start"}}
         {...{className:joinClasses("flex-row items-start",
           styled&&"gap-3 py-2.5 rounded-control focus-visible:ring-2 focus-visible:ring-focus",
           disabled&&"opacity-50",rowClassName)}}>
         <View aria-hidden importantForAccessibility="no-hide-descendants"
           // 20pt box centered on the label's 24pt first line.
-          style={{width:BOX,height:BOX,marginTop:2,borderWidth:2,alignItems:"center",justifyContent:"center",flexShrink:0}}
+          style={{width:BOX,height:BOX,marginTop:space[0.5],borderWidth:border[2],alignItems:"center",justifyContent:"center",flexShrink:0}}
           {...{className:joinClasses(styled&&"rounded",
             styled&&(on?"bg-primary":"bg-surface-raised"),
             styled&&(error?"border-danger":on?"border-primary":"border-text-muted"),
             boxClassName)}}>
           {checked===true ? (
             // Two borders of a rotated box make the check; forced colors keeps borders.
-            <View style={{width:10,height:6,marginTop:-2,borderLeftWidth:2,borderBottomWidth:2,transform:[{rotate:"-45deg"}]}}
+            <View style={{width:10,height:6,marginTop:-space[0.5],borderLeftWidth:border[2],borderBottomWidth:border[2],transform:[{rotate:"-45deg"}]}}
               {...{className:mark}}/>
           ) : checked==="indeterminate" ? (
-            <View style={{width:10,height:0,borderTopWidth:2}} {...{className:mark}}/>
+            <View style={{width:10,height:0,borderTopWidth:border[2]}} {...{className:mark}}/>
           ) : null}
         </View>
         {label||description ? (

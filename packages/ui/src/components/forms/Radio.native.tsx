@@ -15,6 +15,7 @@ import {
 import { joinClasses } from "../styles.ts";
 import { radioSymbol, requireName } from "./toggle-model.ts";
 import type { RadioGroupItemProps, RadioGroupProps } from "./Radio.types.ts";
+import { size } from "../../tokens.ts";
 
 export type { RadioGroupItemProps, RadioGroupProps, RadioProps } from "./Radio.types.ts";
 
@@ -89,7 +90,7 @@ export function RadioGroupItem({
         ) : null}
       </Row>
     : <SwiftUIButton onPress={select} testID={testID}
-        modifiers={[buttonStyle("plain"),frame({minHeight:44,maxWidth:wide?Infinity:undefined,alignment:"leading"}),
+        modifiers={[buttonStyle("plain"),frame({minHeight:size.touch,maxWidth:wide?Infinity:undefined,alignment:"leading"}),
           contentShape(shapes.rectangle()),swiftUIAccessibilityLabel(name),
           ...(checked?[accessibilityAddTraits(["isSelected"])]:[]),
           ...(hint?[swiftUIAccessibilityHint(hint)]:[]),
@@ -105,7 +106,7 @@ export function RadioGroupItem({
         </HStack>
       </SwiftUIButton>;
   return (
-    <View ref={ref} style={[{minHeight:44,minWidth:44,justifyContent:"center"},style]} {...{className:joinClasses(className)}}>
+    <View ref={ref} style={[{minHeight:size.touch,minWidth:size.touch,justifyContent:"center"},style]} {...{className:joinClasses(className)}}>
       <Host colorScheme={group.colorScheme} layoutDirection={I18nManager.isRTL?"rightToLeft":"leftToRight"}
         matchContents={wide?{vertical:true}:true} style={wide?{width:"100%"}:undefined}>
         {control}

@@ -1,0 +1,402 @@
+[
+ {
+  "id": ".",
+  "title": "NYC-Tron UI root",
+  "description": "Root barrel of @nyc-tron/ui, re-exports Button, ButtonProps, ButtonSize, ButtonVariant, Card, CardProps, NavigationItem, NavigationRail."
+ },
+ {
+  "id": "data/tree-grid",
+  "title": "tree grid",
+  "description": "tree grid, a data table helper module. Exports moveColumn, orderTreeColumns, toggleTreeSelection."
+ },
+ {
+  "id": "data/tree-row-heights",
+  "title": "tree row heights",
+  "description": "tree row heights, a data table helper module. Exports createRowHeightIndex."
+ },
+ {
+  "id": "feedback/ProgressBar",
+  "title": "Progress Bar",
+  "description": "Progress Bar, a feedback component. Props: value, min, max. ProgressBarSize sm | md | lg."
+ },
+ {
+  "id": "feedback/Spinner",
+  "title": "Spinner",
+  "description": "Spinner, a feedback component. Props: size, color, colorClassName. SpinnerSize sm | md | lg."
+ },
+ {
+  "id": "feedback/Toast",
+  "title": "Toast",
+  "description": "Toast, a feedback component. Props: tone, title, description, onDismiss. ToastTone info | success | danger | neutral."
+ },
+ {
+  "id": "feedback/announce",
+  "title": "announce",
+  "description": "announce, a feedback hook. Exports announce, useStatusAnnouncement."
+ },
+ {
+  "id": "files/DropZone",
+  "title": "Drop Zone",
+  "description": "Drop Zone, a file transfer component. Props: multiple, accept, allowedMimeTypes, onDrop."
+ },
+ {
+  "id": "files/FileImportExportSheet",
+  "title": "File Import Export Sheet",
+  "description": "File Import Export Sheet, a file transfer component. Props: usableRegions, visible, mode, onSettingsChange."
+ },
+ {
+  "id": "files/FilePicker",
+  "title": "File Picker",
+  "description": "File Picker, a file transfer component. Props: accept, multiple, documentSource, onFiles."
+ },
+ {
+  "id": "files/drop-model",
+  "title": "drop model",
+  "description": "drop model, a file transfer state model. Exports acceptsFile, dragDepth, matchesAccept."
+ },
+ {
+  "id": "files/file-transfer-model",
+  "title": "file transfer model",
+  "description": "file transfer model, a file transfer state model. Exports applyFormat, buildExportRequest, defaultExportSettings."
+ },
+ {
+  "id": "forms/Checkbox",
+  "title": "Checkbox",
+  "description": "Checkbox, a form component. Props: checked, description, error, onCheckedChange."
+ },
+ {
+  "id": "forms/Field",
+  "title": "Field",
+  "description": "Field, a form component. Props: description, error, required. Also exports HelperText, Label."
+ },
+ {
+  "id": "forms/Radio",
+  "title": "Radio",
+  "description": "Radio, a form component. Also exports RadioGroup, RadioGroupItem."
+ },
+ {
+  "id": "forms/SettingSwitch",
+  "title": "Setting Switch",
+  "description": "Setting Switch, a form component."
+ },
+ {
+  "id": "forms/Switch",
+  "title": "Switch",
+  "description": "Switch, a form component. Props: value, size, animationMs, onValueChange. SwitchSize sm | md."
+ },
+ {
+  "id": "forms/Textarea",
+  "title": "Textarea",
+  "description": "Textarea, a form component. Props: rows, minRows, maxRows, onFocus."
+ },
+ {
+  "id": "forms/choice-keys",
+  "title": "choice keys",
+  "description": "choice keys, a form helper module. Exports arrowStep, domIsRTL, isModified."
+ },
+ {
+  "id": "forms/option-groups",
+  "title": "option groups",
+  "description": "option groups, a form helper module. Exports flattenOptionGroups, validateOptionGroups."
+ },
+ {
+  "id": "forms/toggle-a11y",
+  "title": "toggle a 11y",
+  "description": "toggle a 11y, a form helper module. Exports webToggleProps."
+ },
+ {
+  "id": "gestures/GestureHandlerDrag",
+  "title": "Gesture Handler Drag",
+  "description": "Gesture Handler Drag, a gesture component."
+ },
+ {
+  "id": "gestures/PanResponderDrag",
+  "title": "Pan Responder Drag",
+  "description": "Pan Responder Drag, a gesture component."
+ },
+ {
+  "id": "gestures/adjust-keys",
+  "title": "adjust keys",
+  "description": "adjust keys, a gesture helper module. Exports adjustKey."
+ },
+ {
+  "id": "gestures/canvas-gesture-relations",
+  "title": "Canvas Gesture Relations",
+  "description": "Canvas Gesture Relations, a gesture component."
+ },
+ {
+  "id": "gestures/canvas-responder",
+  "title": "canvas responder",
+  "description": "canvas responder, a gesture helper module. Exports createCanvasResponder."
+ },
+ {
+  "id": "gestures/coordinate-admission",
+  "title": "coordinate admission",
+  "description": "coordinate admission, a gesture helper module."
+ },
+ {
+  "id": "gestures/drag-controller",
+  "title": "drag controller",
+  "description": "drag controller, a gesture helper module. Exports createDragController."
+ },
+ {
+  "id": "gestures/drag-transport",
+  "title": "drag transport",
+  "description": "drag transport, a gesture helper module. Exports keyboardKey."
+ },
+ {
+  "id": "gestures/editor-interaction-scope",
+  "title": "Editor Interaction Scope",
+  "description": "Editor Interaction Scope, a gesture component."
+ },
+ {
+  "id": "gestures/local-pointer",
+  "title": "local pointer",
+  "description": "local pointer, a gesture helper module. Exports localPointerConfig."
+ },
+ {
+  "id": "gestures/measured-drop-owner",
+  "title": "measured drop owner",
+  "description": "measured drop owner, a gesture helper module. Exports createMeasuredDropOwner."
+ },
+ {
+  "id": "gestures/useEditorPan",
+  "title": "use Editor Pan",
+  "description": "use Editor Pan, a gesture hook. Exports useEditorPan."
+ },
+ {
+  "id": "gestures/useLocalPointer",
+  "title": "use Local Pointer",
+  "description": "use Local Pointer, a gesture hook. Exports useLocalPointer."
+ },
+ {
+  "id": "gestures/value-gesture",
+  "title": "value gesture",
+  "description": "value gesture, a gesture helper module. Exports createValueGesture."
+ },
+ {
+  "id": "html",
+  "title": "Article",
+  "description": "Article, a UI component. Props: level. Also exports Aside, Footer."
+ },
+ {
+  "id": "local-store",
+  "title": "local store",
+  "description": "local store, a UI helper module. Exports createLocalStore."
+ },
+ {
+  "id": "navigation/drawer-model",
+  "title": "drawer model",
+  "description": "drawer model, a navigation state model. Exports drawerGeometry."
+ },
+ {
+  "id": "overlays/AlertDialog",
+  "title": "Alert Dialog",
+  "description": "Alert Dialog, an overlay component. Props: open, title, description, onOpenChange. AlertDialogTone default | danger."
+ },
+ {
+  "id": "overlays/Dialog",
+  "title": "Dialog",
+  "description": "Dialog, an overlay component. Props: open, title, description, onOpenChange. DialogSize sm | md | lg."
+ },
+ {
+  "id": "overlays/Portal",
+  "title": "Portal",
+  "description": "Portal, an overlay component. Props: host. Also exports PortalHost, PortalProvider."
+ },
+ {
+  "id": "overlays/Sheet",
+  "title": "Sheet",
+  "description": "Sheet, an overlay component. Props: open, title, snapPoints, onOpenChange."
+ },
+ {
+  "id": "overlays/anchored-popover-types",
+  "title": "anchored popover types",
+  "description": "anchored popover types, an overlay helper module. Exports isTriggerPopover, popoverTriggerState, renderPopoverTrigger."
+ },
+ {
+  "id": "overlays/command-filter",
+  "title": "command filter",
+  "description": "command filter, an overlay helper module. Exports filterCommands, nextActiveCommand, normalizeSearchText."
+ },
+ {
+  "id": "overlays/focus-cycle",
+  "title": "focus cycle",
+  "description": "focus cycle, an overlay helper module. Exports cycleFocusIndex, cycleFocusTarget."
+ },
+ {
+  "id": "overlays/focus-restore",
+  "title": "focus restore",
+  "description": "focus restore, an overlay hook. Exports useRestoreFocus."
+ },
+ {
+  "id": "overlays/measure-anchor",
+  "title": "measure anchor",
+  "description": "measure anchor, an overlay helper module. Exports measureAnchor, windowRegions."
+ },
+ {
+  "id": "overlays/popover-position",
+  "title": "popover position",
+  "description": "popover position, an overlay helper module. Exports hasUsableRegion, placePopover, placementSide."
+ },
+ {
+  "id": "overlays/useTriggerAnchor",
+  "title": "use Trigger Anchor",
+  "description": "use Trigger Anchor, an overlay hook. Exports useTriggerAnchor."
+ },
+ {
+  "id": "shell/NumericScrubField",
+  "title": "Numeric Scrub Field",
+  "description": "Numeric Scrub Field, an app shell component. Props: labels, value, unit, onPreview."
+ },
+ {
+  "id": "shell/a11y-audit",
+  "title": "a 11y audit",
+  "description": "a 11y audit, an app shell helper module. Exports auditAccessibility."
+ },
+ {
+  "id": "shell/a11y-model",
+  "title": "a 11y model",
+  "description": "a 11y model, an app shell state model. Exports initialA11yState, modalityAfterKey, motionDuration."
+ },
+ {
+  "id": "shell/asset-browser-model",
+  "title": "asset browser model",
+  "description": "asset browser model, an app shell state model. Exports assetDisplayName, filterAssets, formatAssetBytes."
+ },
+ {
+  "id": "shell/contextual-toolbar-model",
+  "title": "contextual toolbar model",
+  "description": "contextual toolbar model, an app shell state model. Exports itemsForSelection, overflowDescription, splitOverflow."
+ },
+ {
+  "id": "shell/dock-model",
+  "title": "dock model",
+  "description": "dock model, an app shell state model. Exports activatePanel, clampFloatingRect, closePanel."
+ },
+ {
+  "id": "shell/document-tabs-model",
+  "title": "document tabs model",
+  "description": "document tabs model, an app shell state model. Exports activeAfterClose, documentTabLabel, moveDocument."
+ },
+ {
+  "id": "shell/find-replace-model",
+  "title": "find replace model",
+  "description": "find replace model, an app shell state model. Exports findLiteralText, literalSearchToken, replaceLiteralText."
+ },
+ {
+  "id": "shell/history-model",
+  "title": "history model",
+  "description": "history model, an app shell state model. Exports validateHistory."
+ },
+ {
+  "id": "shell/inspector-context",
+  "title": "Inspector Panel Context",
+  "description": "Inspector Panel Context, an app shell component. Also exports InspectorSectionContext."
+ },
+ {
+  "id": "shell/inspector-model",
+  "title": "inspector model",
+  "description": "inspector model, an app shell state model. Exports matchSummary, matchesQuery, matchingRowCount."
+ },
+ {
+  "id": "shell/keyboard-map",
+  "title": "keyboard map",
+  "description": "keyboard map, an app shell helper module. Exports createKeyboardMap, isTextEditingBinding, reservedBindingReason."
+ },
+ {
+  "id": "shell/precision",
+  "title": "precision",
+  "description": "precision, an app shell helper module. Exports advancePrecisionGesture, assertRange, beginPrecisionGesture."
+ },
+ {
+  "id": "shell/precision-scrubber-model",
+  "title": "precision scrubber model",
+  "description": "precision scrubber model, an app shell state model. Exports createScrubberModel, initialScrubberState."
+ },
+ {
+  "id": "shell/preset-model",
+  "title": "preset model",
+  "description": "preset model, an app shell state model. Exports filterPresets, galleryColumns, gridFocusTarget."
+ },
+ {
+  "id": "shell/progress-model",
+  "title": "progress model",
+  "description": "progress model, an app shell state model. Exports jobActionLabel, validateFeedback."
+ },
+ {
+  "id": "shell/ribbon-model",
+  "title": "ribbon model",
+  "description": "ribbon model, an app shell state model. Exports inlineGalleryItems, ribbonTabLabel, validateRibbon."
+ },
+ {
+  "id": "shell/screen-reader-focus",
+  "title": "screen reader focus",
+  "description": "screen reader focus, an app shell helper module. Exports focusForScreenReader."
+ },
+ {
+  "id": "shell/shell-keys",
+  "title": "shell keys",
+  "description": "shell keys, an app shell helper module. Exports arrowStep, nodeIsRTL, rovingTarget."
+ },
+ {
+  "id": "shell/shortcut-model",
+  "title": "shortcut model",
+  "description": "shortcut model, an app shell state model. Exports bindingFromChord, bindingKeycaps, bindingSpoken."
+ },
+ {
+  "id": "shell/slider-model",
+  "title": "slider model",
+  "description": "slider model, an app shell state model. Exports angleAround, applySliderKey, fractionOf."
+ },
+ {
+  "id": "shell/splitter-model",
+  "title": "splitter model",
+  "description": "splitter model, an app shell state model. Exports hingeBands, mirrorBands, resolveSplit."
+ },
+ {
+  "id": "shell/status-model",
+  "title": "status model",
+  "description": "status model, an app shell state model. Exports activityAnnouncement, formatElapsed, formatZoom."
+ },
+ {
+  "id": "shell/tool-rail-model",
+  "title": "tool rail model",
+  "description": "tool rail model, an app shell state model. Exports shownVariantId, toolIsActive, validateRailTools."
+ },
+ {
+  "id": "shell/unit-expression",
+  "title": "unit expression",
+  "description": "unit expression, an app shell helper module. Exports convertFromBase, formatUnitValue, parseUnitExpression."
+ },
+ {
+  "id": "shell/useOwnedAction",
+  "title": "use Owned Action",
+  "description": "use Owned Action, an app shell hook. Exports useOwnedAction."
+ },
+ {
+  "id": "shell/workspace-model",
+  "title": "workspace model",
+  "description": "workspace model, an app shell state model. Exports documentLabel, layoutForMode, modeAnnouncement."
+ },
+ {
+  "id": "shell/workspace-preset-model",
+  "title": "workspace preset model",
+  "description": "workspace preset model, an app shell state model. Exports copyName, layoutsEqual, presetActions."
+ },
+ {
+  "id": "styles",
+  "title": "styles",
+  "description": "styles, a UI helper module. Exports joinClasses."
+ },
+ {
+  "id": "theme/TronThemeProvider",
+  "title": "Tron Theme Provider",
+  "description": "Tron Theme Provider, a theme component. Props: theme, colorScheme."
+ },
+ {
+  "id": "useLocalStore",
+  "title": "use Local Store",
+  "description": "use Local Store, a UI hook. Exports useLocalStore."
+ }
+]

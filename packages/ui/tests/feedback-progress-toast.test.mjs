@@ -371,13 +371,13 @@ test("toast semantics: live regions, 44pt dismiss, external store, safe logical 
   assert.ok(shared.includes('role="alert" accessibilityLiveRegion="assertive"'));
   assert.ok(shared.includes('role="status" accessibilityLiveRegion="polite"'));
   assert.ok(shared.includes("min-h-11 min-w-11"));
-  assert.ok(shared.includes("minWidth:44,minHeight:44"));
+  assert.match(shared,/minWidth:(?:44|size\.touch|sizeToken\.touch),minHeight:(?:44|size\.touch|sizeToken\.touch)/);
   assert.ok(shared.includes("accessibilityLabel={dismissLabel??`Dismiss ${title}`}"));
   assert.ok(shared.includes("useSyncExternalStore")&&shared.includes("createContext"));
   assert.ok(!/useState\b/.test(shared),"the queue is not React state");
   assert.ok(shared.includes('store.pause("hover")')&&shared.includes('store.pause("focus")'));
   assert.ok(shared.includes('store.pause("screen-reader")'));
-  assert.ok(shared.includes("paddingStart:16+")&&shared.includes("paddingEnd:16+"));
+  assert.match(shared,/paddingStart:(?:16|space\[4\])\+/);assert.match(shared,/paddingEnd:(?:16|space\[4\])\+/);
   assert.ok(shared.includes("announceForAccessibilityWithOptions"));
   assert.ok(shared.includes('data.key==="Escape"'));
   assert.ok(shared.includes("if(reduced){shown.setValue(1);return;}"),"no entrance motion with reduce motion on");

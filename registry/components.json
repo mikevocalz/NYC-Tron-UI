@@ -14,7 +14,7 @@
   "inputs": [
     {
       "path": "docs/library/components.json",
-      "sha256": "0f4f47d173c64a32458404538718a0079e9a770eb10aabf03a9352cc12b30a80"
+      "sha256": "dde2d61aae5038505a6f39f2a2ef0252d43eed488e9b13168f08afcb613477c6"
     }
   ],
   "ownerConfirmation": "pending",
@@ -63,11 +63,11 @@
     }
   },
   "summary": {
-    "componentCount": 164,
-    "preferredImportCount": 152,
+    "componentCount": 169,
+    "preferredImportCount": 157,
     "groupCount": 22,
     "proposedStable": 10,
-    "proposedPreview": 154
+    "proposedPreview": 159
   },
   "guides": [
     {
@@ -523,12 +523,17 @@
         "general components"
       ],
       "docs": "llms/ui-layout.txt",
-      "count": 3,
-      "preferredCount": 3,
+      "count": 8,
+      "preferredCount": 8,
       "symbols": [
         "AdaptiveColumn",
         "AdaptiveColumns",
-        "ContentFrame"
+        "ContentFrame",
+        "Divider",
+        "Row",
+        "Spacer",
+        "Stack",
+        "Text"
       ]
     },
     {
@@ -13521,6 +13526,456 @@
       ],
       "declarationIdentities": [
         "@nyc-tron/ui/dist/components/layout/ContentFrame.d.ts#ContentFrame"
+      ]
+    },
+    {
+      "name": "ui-divider-b75af60623",
+      "id": "@nyc-tron/ui/components/layout/Divider#Divider",
+      "title": "Divider",
+      "symbol": "Divider",
+      "description": "Divider is a general component exported by @nyc-tron/ui. Its public contract is shown below; the consuming app owns its appearance and state.",
+      "package": "@nyc-tron/ui",
+      "importPath": "@nyc-tron/ui/components/layout/Divider",
+      "import": "import { Divider } from \"@nyc-tron/ui/components/layout/Divider\";",
+      "preferred": true,
+      "preferredId": null,
+      "aliases": [],
+      "category": "general components",
+      "group": "ui-layout",
+      "docs": "llms/ui-layout.txt",
+      "stability": {
+        "label": null,
+        "proposed": "preview",
+        "ownerConfirmation": "pending",
+        "reason": "Shipped public component proposed as preview until its individual library evidence packet and owner-confirmed semver promise are complete."
+      },
+      "platforms": {
+        "ios": "not verified",
+        "android": "not verified",
+        "web": "not verified",
+        "macos": "not verified",
+        "windows": "not verified",
+        "visionos": "not verified",
+        "quest": "not verified",
+        "pico": "not verified"
+      },
+      "platformEvidence": [],
+      "props": [
+        {
+          "name": "className",
+          "type": "string | undefined",
+          "required": false
+        },
+        {
+          "name": "inset",
+          "type": "0 | 1 | 2 | 3 | 4 | 0.25 | 0.5 | 0.75 | 1.5 | 2.5 | 3.5 | undefined",
+          "required": false
+        },
+        {
+          "name": "orientation",
+          "type": "\"vertical\" | \"horizontal\" | undefined",
+          "required": false
+        }
+      ],
+      "propsFrom": "./dist/components/layout/Divider.d.ts",
+      "inheritedProps": {
+        "count": 113,
+        "from": [
+          "ViewProps"
+        ],
+        "sources": [
+          "react-native@0.88.1 declarations",
+          "react-native@0.88.1/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#GestureResponderHandlers"
+        ]
+      },
+      "otherContracts": [],
+      "signatures": [
+        "export declare function Divider({ orientation, inset, className, style, ...rest }: DividerProps): import(\"react\").JSX.Element;"
+      ],
+      "example": {
+        "status": "platform example; runtime verification pending",
+        "code": "import * as React from \"react\";\nimport { Text } from \"react-native\";\nimport { Divider as Component } from \"@nyc-tron/ui/components/layout/Divider\";\n\n// Minimal controlled data. Connect callbacks to your app's Zustand store.\nconst props = {\n    ...({  }),\n} satisfies React.ComponentProps<typeof Component>;\n\nexport default function Example() {\n  return <Component {...props} />;\n}\n",
+        "limitations": []
+      },
+      "accessibility": [
+        "Provide a meaningful accessible name for interactive content. Preserve focus order, text scaling and reduced-motion preferences.",
+        "The platform table records measured support, not screen-reader speech or physical input acceptance."
+      ],
+      "declarationIdentities": [
+        "@nyc-tron/ui/dist/components/layout/Divider.d.ts#Divider"
+      ]
+    },
+    {
+      "name": "ui-row-88c869de09",
+      "id": "@nyc-tron/ui/components/layout/Row#Row",
+      "title": "Row",
+      "symbol": "Row",
+      "description": "Row is a general component exported by @nyc-tron/ui. Its public contract is shown below; the consuming app owns its appearance and state.",
+      "package": "@nyc-tron/ui",
+      "importPath": "@nyc-tron/ui/components/layout/Row",
+      "import": "import { Row } from \"@nyc-tron/ui/components/layout/Row\";",
+      "preferred": true,
+      "preferredId": null,
+      "aliases": [],
+      "category": "general components",
+      "group": "ui-layout",
+      "docs": "llms/ui-layout.txt",
+      "stability": {
+        "label": null,
+        "proposed": "preview",
+        "ownerConfirmation": "pending",
+        "reason": "Shipped public component proposed as preview until its individual library evidence packet and owner-confirmed semver promise are complete."
+      },
+      "platforms": {
+        "ios": "not verified",
+        "android": "not verified",
+        "web": "not verified",
+        "macos": "not verified",
+        "windows": "not verified",
+        "visionos": "not verified",
+        "quest": "not verified",
+        "pico": "not verified"
+      },
+      "platformEvidence": [],
+      "props": [
+        {
+          "name": "align",
+          "type": "StackAlign | undefined",
+          "required": false
+        },
+        {
+          "name": "children",
+          "type": "React.ReactNode",
+          "required": false
+        },
+        {
+          "name": "className",
+          "type": "string | undefined",
+          "required": false
+        },
+        {
+          "name": "gap",
+          "type": "0 | 1 | 2 | 3 | 4 | 0.25 | 0.5 | 0.75 | 1.5 | 2.5 | 3.5 | undefined",
+          "required": false
+        },
+        {
+          "name": "justify",
+          "type": "StackJustify | undefined",
+          "required": false
+        },
+        {
+          "name": "padding",
+          "type": "0 | 1 | 2 | 3 | 4 | 0.25 | 0.5 | 0.75 | 1.5 | 2.5 | 3.5 | undefined",
+          "required": false
+        },
+        {
+          "name": "paddingX",
+          "type": "0 | 1 | 2 | 3 | 4 | 0.25 | 0.5 | 0.75 | 1.5 | 2.5 | 3.5 | undefined",
+          "required": false
+        },
+        {
+          "name": "paddingY",
+          "type": "0 | 1 | 2 | 3 | 4 | 0.25 | 0.5 | 0.75 | 1.5 | 2.5 | 3.5 | undefined",
+          "required": false
+        },
+        {
+          "name": "wrap",
+          "type": "boolean | undefined",
+          "required": false
+        }
+      ],
+      "propsFrom": "./dist/components/layout/Row.d.ts",
+      "inheritedProps": {
+        "count": 113,
+        "from": [
+          "ViewProps"
+        ],
+        "sources": [
+          "react-native@0.88.1 declarations",
+          "react-native@0.88.1/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#GestureResponderHandlers"
+        ]
+      },
+      "otherContracts": [],
+      "signatures": [
+        "export declare function Row({ children, gap, padding, paddingX, paddingY, align, justify, wrap, className, style, ...rest }: RowProps): import(\"react\").JSX.Element;"
+      ],
+      "example": {
+        "status": "platform example; runtime verification pending",
+        "code": "import * as React from \"react\";\nimport { Text } from \"react-native\";\nimport { Row as Component } from \"@nyc-tron/ui/components/layout/Row\";\n\n// Minimal controlled data. Connect callbacks to your app's Zustand store.\nconst props = {\n    ...({  }),\n} satisfies React.ComponentProps<typeof Component>;\n\nexport default function Example() {\n  return <Component {...props} />;\n}\n",
+        "limitations": []
+      },
+      "accessibility": [
+        "Provide a meaningful accessible name for interactive content. Preserve focus order, text scaling and reduced-motion preferences.",
+        "The platform table records measured support, not screen-reader speech or physical input acceptance."
+      ],
+      "declarationIdentities": [
+        "@nyc-tron/ui/dist/components/layout/Row.d.ts#Row"
+      ]
+    },
+    {
+      "name": "ui-spacer-25f7043cc8",
+      "id": "@nyc-tron/ui/components/layout/Spacer#Spacer",
+      "title": "Spacer",
+      "symbol": "Spacer",
+      "description": "Spacer is a general component exported by @nyc-tron/ui. Its public contract is shown below; the consuming app owns its appearance and state.",
+      "package": "@nyc-tron/ui",
+      "importPath": "@nyc-tron/ui/components/layout/Spacer",
+      "import": "import { Spacer } from \"@nyc-tron/ui/components/layout/Spacer\";",
+      "preferred": true,
+      "preferredId": null,
+      "aliases": [],
+      "category": "general components",
+      "group": "ui-layout",
+      "docs": "llms/ui-layout.txt",
+      "stability": {
+        "label": null,
+        "proposed": "preview",
+        "ownerConfirmation": "pending",
+        "reason": "Shipped public component proposed as preview until its individual library evidence packet and owner-confirmed semver promise are complete."
+      },
+      "platforms": {
+        "ios": "not verified",
+        "android": "not verified",
+        "web": "not verified",
+        "macos": "not verified",
+        "windows": "not verified",
+        "visionos": "not verified",
+        "quest": "not verified",
+        "pico": "not verified"
+      },
+      "platformEvidence": [],
+      "props": [
+        {
+          "name": "flex",
+          "type": "true | undefined",
+          "required": false
+        },
+        {
+          "name": "size",
+          "type": "0 | 1 | 2 | 3 | 4 | 0.25 | 0.5 | 0.75 | 1.5 | 2.5 | 3.5 | undefined",
+          "required": false
+        }
+      ],
+      "propsFrom": "./dist/components/layout/Spacer.d.ts",
+      "inheritedProps": {
+        "count": 113,
+        "from": [
+          "ViewProps"
+        ],
+        "sources": [
+          "react-native@0.88.1 declarations",
+          "react-native@0.88.1/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#GestureResponderHandlers"
+        ]
+      },
+      "otherContracts": [],
+      "signatures": [
+        "export declare function Spacer({ size, flex, style, ...rest }: SpacerProps): import(\"react\").JSX.Element;"
+      ],
+      "example": {
+        "status": "platform example; runtime verification pending",
+        "code": "import * as React from \"react\";\nimport { Text } from \"react-native\";\nimport { Spacer as Component } from \"@nyc-tron/ui/components/layout/Spacer\";\n\n// Minimal controlled data. Connect callbacks to your app's Zustand store.\nconst props = {\n    \"size\": 4,\n} satisfies React.ComponentProps<typeof Component>;\n\nexport default function Example() {\n  return <Component {...props} />;\n}\n",
+        "limitations": []
+      },
+      "accessibility": [
+        "Provide a meaningful accessible name for interactive content. Preserve focus order, text scaling and reduced-motion preferences.",
+        "The platform table records measured support, not screen-reader speech or physical input acceptance."
+      ],
+      "declarationIdentities": [
+        "@nyc-tron/ui/dist/components/layout/Spacer.d.ts#Spacer"
+      ]
+    },
+    {
+      "name": "ui-stack-e897cbc167",
+      "id": "@nyc-tron/ui/components/layout/Stack#Stack",
+      "title": "Stack",
+      "symbol": "Stack",
+      "description": "Stack is a general component exported by @nyc-tron/ui. Its public contract is shown below; the consuming app owns its appearance and state.",
+      "package": "@nyc-tron/ui",
+      "importPath": "@nyc-tron/ui/components/layout/Stack",
+      "import": "import { Stack } from \"@nyc-tron/ui/components/layout/Stack\";",
+      "preferred": true,
+      "preferredId": null,
+      "aliases": [],
+      "category": "general components",
+      "group": "ui-layout",
+      "docs": "llms/ui-layout.txt",
+      "stability": {
+        "label": null,
+        "proposed": "preview",
+        "ownerConfirmation": "pending",
+        "reason": "Shipped public component proposed as preview until its individual library evidence packet and owner-confirmed semver promise are complete."
+      },
+      "platforms": {
+        "ios": "not verified",
+        "android": "not verified",
+        "web": "not verified",
+        "macos": "not verified",
+        "windows": "not verified",
+        "visionos": "not verified",
+        "quest": "not verified",
+        "pico": "not verified"
+      },
+      "platformEvidence": [],
+      "props": [
+        {
+          "name": "align",
+          "type": "StackAlign | undefined",
+          "required": false
+        },
+        {
+          "name": "children",
+          "type": "React.ReactNode",
+          "required": false
+        },
+        {
+          "name": "className",
+          "type": "string | undefined",
+          "required": false
+        },
+        {
+          "name": "gap",
+          "type": "0 | 1 | 2 | 3 | 4 | 0.25 | 0.5 | 0.75 | 1.5 | 2.5 | 3.5 | undefined",
+          "required": false
+        },
+        {
+          "name": "justify",
+          "type": "StackJustify | undefined",
+          "required": false
+        },
+        {
+          "name": "padding",
+          "type": "0 | 1 | 2 | 3 | 4 | 0.25 | 0.5 | 0.75 | 1.5 | 2.5 | 3.5 | undefined",
+          "required": false
+        },
+        {
+          "name": "paddingX",
+          "type": "0 | 1 | 2 | 3 | 4 | 0.25 | 0.5 | 0.75 | 1.5 | 2.5 | 3.5 | undefined",
+          "required": false
+        },
+        {
+          "name": "paddingY",
+          "type": "0 | 1 | 2 | 3 | 4 | 0.25 | 0.5 | 0.75 | 1.5 | 2.5 | 3.5 | undefined",
+          "required": false
+        },
+        {
+          "name": "wrap",
+          "type": "boolean | undefined",
+          "required": false
+        }
+      ],
+      "propsFrom": "./dist/components/layout/Stack.d.ts",
+      "inheritedProps": {
+        "count": 113,
+        "from": [
+          "ViewProps"
+        ],
+        "sources": [
+          "react-native@0.88.1 declarations",
+          "react-native@0.88.1/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#GestureResponderHandlers"
+        ]
+      },
+      "otherContracts": [],
+      "signatures": [
+        "export declare function Stack({ children, gap, padding, paddingX, paddingY, align, justify, wrap, className, style, ...rest }: StackProps): import(\"react\").JSX.Element;"
+      ],
+      "example": {
+        "status": "platform example; runtime verification pending",
+        "code": "import * as React from \"react\";\nimport { Text } from \"react-native\";\nimport { Stack as Component } from \"@nyc-tron/ui/components/layout/Stack\";\n\n// Minimal controlled data. Connect callbacks to your app's Zustand store.\nconst props = {\n    ...({  }),\n} satisfies React.ComponentProps<typeof Component>;\n\nexport default function Example() {\n  return <Component {...props} />;\n}\n",
+        "limitations": []
+      },
+      "accessibility": [
+        "Provide a meaningful accessible name for interactive content. Preserve focus order, text scaling and reduced-motion preferences.",
+        "The platform table records measured support, not screen-reader speech or physical input acceptance."
+      ],
+      "declarationIdentities": [
+        "@nyc-tron/ui/dist/components/layout/Stack.d.ts#Stack"
+      ]
+    },
+    {
+      "name": "ui-text-2266b267de",
+      "id": "@nyc-tron/ui/components/layout/Text#Text",
+      "title": "Text",
+      "symbol": "Text",
+      "description": "Text is a general component exported by @nyc-tron/ui. Its public contract is shown below; the consuming app owns its appearance and state.",
+      "package": "@nyc-tron/ui",
+      "importPath": "@nyc-tron/ui/components/layout/Text",
+      "import": "import { Text } from \"@nyc-tron/ui/components/layout/Text\";",
+      "preferred": true,
+      "preferredId": null,
+      "aliases": [],
+      "category": "general components",
+      "group": "ui-layout",
+      "docs": "llms/ui-layout.txt",
+      "stability": {
+        "label": null,
+        "proposed": "preview",
+        "ownerConfirmation": "pending",
+        "reason": "Shipped public component proposed as preview until its individual library evidence packet and owner-confirmed semver promise are complete."
+      },
+      "platforms": {
+        "ios": "not verified",
+        "android": "not verified",
+        "web": "not verified",
+        "macos": "not verified",
+        "windows": "not verified",
+        "visionos": "not verified",
+        "quest": "not verified",
+        "pico": "not verified"
+      },
+      "platformEvidence": [],
+      "props": [
+        {
+          "name": "children",
+          "type": "React.ReactNode",
+          "required": false
+        },
+        {
+          "name": "className",
+          "type": "string | undefined",
+          "required": false
+        },
+        {
+          "name": "size",
+          "type": "10 | 11 | 12 | 13 | 14 | 15 | 16 | 17 | undefined",
+          "required": false
+        },
+        {
+          "name": "tone",
+          "type": "TextTone | undefined",
+          "required": false
+        },
+        {
+          "name": "variant",
+          "type": "TextVariant | undefined",
+          "required": false
+        }
+      ],
+      "propsFrom": "./dist/components/layout/Text.d.ts",
+      "inheritedProps": {
+        "count": 0,
+        "from": [],
+        "sources": []
+      },
+      "otherContracts": [
+        {
+          "type": "NativeTextProps",
+          "reason": "external or generic contract retained verbatim"
+        }
+      ],
+      "signatures": [
+        "export declare function Text({ children, variant, size, tone, className, style, ...rest }: TextProps): import(\"react\").JSX.Element;"
+      ],
+      "example": {
+        "status": "platform example; runtime verification pending",
+        "code": "import * as React from \"react\";\nimport { Text } from \"react-native\";\nimport { Text as Component } from \"@nyc-tron/ui/components/layout/Text\";\n\n// Minimal controlled data. Connect callbacks to your app's Zustand store.\nconst props = {\n    ...({  }),\n} satisfies React.ComponentProps<typeof Component>;\n\nexport default function Example() {\n  return <Component {...props} />;\n}\n",
+        "limitations": []
+      },
+      "accessibility": [
+        "Provide a meaningful accessible name for interactive content. Preserve focus order, text scaling and reduced-motion preferences.",
+        "The platform table records measured support, not screen-reader speech or physical input acceptance."
+      ],
+      "declarationIdentities": [
+        "@nyc-tron/ui/dist/components/layout/Text.d.ts#Text"
       ]
     },
     {

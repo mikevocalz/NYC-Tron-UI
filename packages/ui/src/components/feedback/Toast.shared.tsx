@@ -14,6 +14,7 @@ import { CloseGlyph, StatusGlyph } from "./glyphs.tsx";
 import { createSystemFlag, type SystemFlag } from "./progress-model.ts";
 import { createToastStore, type ToastItem, type ToastStore, type ToastTone } from "./toast-model.ts";
 import type { ToastApi, ToastPlacement, ToastProps, ToastProviderProps, ToastViewportProps } from "./Toast.types.ts";
+import { space, size } from "../../tokens.ts";
 
 type KeyEvent=Parameters<NonNullable<ViewProps["onKeyDown"]>>[0];
 
@@ -91,7 +92,7 @@ export function Toast({
       {onDismiss ? (
         <Pressable onPress={onDismiss} accessibilityRole="button" accessibilityLabel={dismissLabel??`Dismiss ${title}`}
           // Negative margins keep the 44pt target from growing the card.
-          style={{marginVertical:-10,minWidth:44,minHeight:44}}
+          style={{marginVertical:-space[2.5],minWidth:size.touch,minHeight:size.touch}}
           {...{className:joinClasses("min-h-11 min-w-11 items-center justify-center",
             styled&&"rounded-control hover:bg-surface-sunken active:opacity-70 focus-visible:ring-2 focus-visible:ring-focus")}}>
           <CloseGlyph/>
@@ -167,13 +168,13 @@ export function KitToastViewport({
     onPointerEnter:()=>store.pause("hover"),onPointerLeave:()=>store.resume("hover"),
     onFocus:()=>store.pause("focus"),onBlur:()=>store.resume("focus"),
   }:{};
-  const region={pointerEvents:"box-none" as const,width:"100%" as const,maxWidth:480,gap:8};
+  const region={pointerEvents:"box-none" as const,width:"100%" as const,maxWidth:480,gap:space[2]};
   return (
     <View {...rest} {...pause} role="region" aria-label={label}
       style={[{
-        position:"absolute",left:0,right:0,[placement]:0,alignItems:"center",gap:8,pointerEvents:"box-none",
-        paddingTop:placement==="top"?edge:0,paddingBottom:placement==="bottom"?edge:0,
-        paddingStart:16+(insets?.start??0),paddingEnd:16+(insets?.end??0),
+        position:"absolute",left:0,right:0,[placement]:0,alignItems:"center",gap:space[2],pointerEvents:"box-none",
+        paddingTop:placement==="top"?edge:space[0],paddingBottom:placement==="bottom"?edge:space[0],
+        paddingStart:space[4]+(insets?.start??0),paddingEnd:space[4]+(insets?.end??0),
       },style]}
       {...{className:joinClasses(className)}}>
       <View role="alert" accessibilityLiveRegion="assertive" style={region}>

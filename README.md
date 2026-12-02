@@ -30,19 +30,23 @@ stability labels remain proposals awaiting owner confirmation.
 ## For AI agents
 
 Coding agents should start at [llms.txt](llms.txt), a short index in the
-[llms.txt](https://llmstxt.org/) format that links one text file per component
-group under [llms/](llms/). [llms-full.txt](llms-full.txt) holds every component
-and guide in one file. [registry/components.json](registry/components.json) is
-the machine-readable index (schema: [registry/schema.json](registry/schema.json)):
-one item per public component export with its import statement, props summary,
-minimal example, accessibility notes, proposed stability and recorded platform
-status. The registry indexes package imports; it is not a copy-in source
-registry. The agent rules are in
-[skills/nyc-tron-ui/SKILL.md](skills/nyc-tron-ui/SKILL.md).
+[llms.txt](https://llmstxt.org/) format that links one documentation page per
+registry item under `docs/components/`, and at [SKILL.md](SKILL.md).
+[llms-full.txt](llms-full.txt) holds every page in one file. Both come from
+`node tooling/docs/build-llms.mjs`.
 
-All of these files are generated from `docs/library/components.json` and the
-documentation catalog. After an inventory change, install the docs tooling and
-regenerate them:
+For an export-level lookup, [llms/index.txt](llms/index.txt) links one text file
+per import group under [llms/](llms/), and
+[registry/components.json](registry/components.json) is the machine-readable
+index (schema: [registry/schema.json](registry/schema.json)): one item per
+public component export with its import statement, props summary, minimal
+example, accessibility notes, proposed stability and recorded platform status.
+It indexes package imports; it is not a copy-in source registry. The agent
+rules are in [skills/nyc-tron-ui/SKILL.md](skills/nyc-tron-ui/SKILL.md).
+
+`llms/` and `registry/` are generated from `docs/library/components.json` and
+the documentation catalog. After an inventory change, install the docs tooling
+and regenerate them:
 
 ```sh
 npm --prefix website ci --ignore-scripts
@@ -157,7 +161,7 @@ See [Architecture](docs/ARCHITECTURE.md), [Component ownership](docs/COMPONENT_O
 | `@nyc-tron/geometry` | Supported | Corner-cut path geometry and standalone overlay placement; pure functions |
 | `@nyc-tron/icons` | Supported | Original 24px outline/filled icon catalog with native and web renderers |
 | `@nyc-tron/panes` | Supported | Master/Detail/Inspector host over `@nyc-tron/core/pane-plan` |
-| `@nyc-tron/ui` | Supported | React Native components and independent per-component subpaths; inventory in `docs/api-surface.json` |
+| `@nyc-tron/ui` | Supported | React Native components and independent per-component subpaths; inventory in `docs/api-surface.json` (141 export keys at this commit) |
 | `@nyc-tron/expo-controls` | Supported | Expo 58 SwiftUI/Compose picker, action menus, popovers and tooltips |
 | `@nyc-tron/native-controls` | Supported | SwiftUI and Jetpack Compose instruments (ArcKnob, XYPad, Display P3 disc, video player) |
 | `@nyc-tron/native-navigation` | Supported | Expo SDK 58 navigation rail: Material3 NavigationRail on Android, SwiftUI on iOS |

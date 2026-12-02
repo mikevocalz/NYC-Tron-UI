@@ -1,9 +1,10 @@
-// Agent-facing index of the library: llms.txt, llms-full.txt, one text file per
-// component group under llms/, and a machine-readable registry with its JSON
+// Agent-facing export index of the library: llms/index.txt, llms/full.txt, one
+// text file per component group under llms/, and a machine-readable registry with its JSON
 // schema under registry/. Everything is derived from the generated inventory
 // (docs/library/components.json) and the documentation catalog built by
 // tooling/library-docs.mjs generateDocs(); nothing here is hand-written per
-// component. Output is deterministic: sorted, LF line endings, no timestamps.
+// component. The root llms.txt and llms-full.txt are the per-page index from
+// tooling/docs/build-llms.mjs, which links llms/index.txt. Output is deterministic: sorted, LF line endings, no timestamps.
 //
 //   node tooling/llms.mjs            check the committed files (same as --check)
 //   node tooling/llms.mjs --write    regenerate them
@@ -23,6 +24,8 @@ export const INVENTORY_PATH = 'docs/library/components.json';
 export const REGISTRY_PATH = 'registry/components.json';
 export const SCHEMA_PATH = 'registry/schema.json';
 export const GROUP_DIR = 'llms';
+export const INDEX_PATH = GROUP_DIR + '/index.txt';
+export const FULL_PATH = GROUP_DIR + '/full.txt';
 const PLATFORM_ORDER = ['ios', 'android', 'web', 'macos', 'windows', 'visionos', 'quest', 'pico'];
 const compare = (a, b) => a < b ? -1 : a > b ? 1 : 0;
 const fail = message => { throw new Error('llms: ' + message); };
@@ -247,7 +250,7 @@ function groupText(registry, group) {
 function guideHref(href) {
   const internal = /^\/guides\/([^/]+)\/$/.exec(href);
   if (internal) return 'the "' + internal[1] + '" guide in ' + GROUP_DIR + '/guides.txt';
-  if (href === '/components/') return 'the component index in llms.txt';
+  if (href === '/components/') return 'the component index in ' + INDEX_PATH;
   return href;
 }
 
@@ -306,7 +309,7 @@ function indexText(registry, fullSize) {
     '- [Component registry](' + raw(REGISTRY_PATH) + '): machine-readable index; one item per export with import, props, example, accessibility notes, stability and platforms',
     '- [Registry schema](' + raw(SCHEMA_PATH) + '): JSON Schema for the registry',
     '- [Guides](' + raw(GROUP_DIR + '/guides.txt') + '): ' + registry.guides.map(g => g.title.toLowerCase()).join(', '),
-    '- [Full reference](' + raw('llms-full.txt') + '): every component and guide in one file (about ' + Math.round(fullSize / 1024) + ' KB); prefer one group file below',
+    '- [Full reference](' + raw(FULL_PATH) + '): every component and guide in one file (about ' + Math.round(fullSize / 1024) + ' KB); prefer one group file below',
     '', '## General components', '', ...general.map(group),
     ...(professional.length ? ['', '## Other components', '', ...professional.map(group)] : []),
     '', '## Optional', '',
@@ -323,8 +326,8 @@ export function filesFromRegistry(registry) {
   const files = {};
   for (const g of registry.groups) files[GROUP_DIR + '/' + g.id + '.txt'] = groupText(registry, g);
   files[GROUP_DIR + '/guides.txt'] = guidesText(registry);
-  files['llms-full.txt'] = fullText(registry, files);
-  files['llms.txt'] = indexText(registry, Buffer.byteLength(files['llms-full.txt']));
+  files[FULL_PATH] = fullText(registry, files);
+  files[INDEX_PATH] = indexText(registry, Buffer.byteLength(files[FULL_PATH]));
   files[REGISTRY_PATH] = JSON.stringify(registry, null, 2) + '\n';
   files[SCHEMA_PATH] = JSON.stringify(REGISTRY_SCHEMA, null, 2) + '\n';
   return Object.fromEntries(Object.entries(files).sort(([a], [b]) => compare(a, b)));

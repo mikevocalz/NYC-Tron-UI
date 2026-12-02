@@ -15,6 +15,7 @@ import {
   isKeyboardPress, keyRepeat, requireName, switchGeometry, toggleKeyAction, validateDuration,
 } from "./toggle-model.ts";
 import type { SwitchProps } from "./Switch.types.ts";
+import { border, size as sizeToken } from "../../tokens.ts";
 
 export type { SwitchProps, SwitchSize } from "./Switch.types.ts";
 
@@ -78,7 +79,7 @@ export function Switch({
       disabled={disabled}
       // RN Web also presses on the Enter/Space keyup; onKeyDown already toggled.
       onPress={event=>{if(Platform.OS==="web"&&isKeyboardPress(event))return;toggle();}}
-      style={[{minHeight:44,minWidth:44},style]}
+      style={[{minHeight:sizeToken.touch,minWidth:sizeToken.touch},style]}
       {...{className:joinClasses("flex-row items-center",
         styled&&"gap-3 rounded-control focus-visible:ring-2 focus-visible:ring-focus",
         disabled&&"opacity-50",className)}}>
@@ -93,7 +94,7 @@ export function Switch({
           styled&&(value?"bg-primary border-primary forced-colors:border-[Highlight]":"bg-surface-sunken border-border"),
           trackClassName)}}>
         <Animated.View style={{marginStart:anim.interpolate({inputRange:[0,1],outputRange:[g.offStart,g.onStart]})}}>
-          <View style={{width:g.thumb,height:g.thumb,borderWidth:1}}
+          <View style={{width:g.thumb,height:g.thumb,borderWidth:border[1]}}
             {...{className:joinClasses(styled&&"rounded-full",
               styled&&(value?"bg-on-primary border-on-primary":"bg-surface-raised border-text-muted"),
               thumbClassName)}}/>

@@ -13,6 +13,7 @@ import {joinClasses} from "../styles.ts";
 import {useWebAriaPatch} from "../useWebAriaPatch.ts";
 import {requireCloseLabel,requireSheetTitle,resolveSnapPoints} from "./sheet-model.ts";
 import type {SheetProps} from "./Sheet.types.ts";
+import {radius,size} from "../../tokens.ts";
 
 export type {SheetProps,SheetSnapPoint} from "./Sheet.types.ts";
 
@@ -92,13 +93,13 @@ export function Sheet({
   const surface=(
     <View ref={setRoot} testID={testID} style={snaps?{flex:1}:undefined}
       {...{className:joinClasses("w-full min-w-0",snaps&&"flex-1",styled&&"bg-surface-raised",className)}}>
-      <View style={{minHeight:44}}
+      <View style={{minHeight:size.touch}}
         {...{className:joinClasses("flex-row items-center gap-3",styled&&"pe-2 ps-4 pt-2",headerClassName)}}>
         <Text accessibilityRole="header" role="heading" aria-level={2}
           {...{className:joinClasses("min-w-0 flex-1",styled&&"text-lg font-semibold leading-6 text-text",titleClassName)}}>{name}</Text>
         <Pressable onPress={()=>latest.current.onOpenChange(false)} accessibilityRole="button"
           accessibilityLabel={close} aria-label={close} testID={testID?testID+"-close":undefined}
-          style={{minWidth:44,minHeight:44}}
+          style={{minWidth:size.touch,minHeight:size.touch}}
           {...{className:joinClasses("h-11 w-11 shrink-0 items-center justify-center",
             styled&&"rounded-control focus-visible:ring-2 focus-visible:ring-focus hover:bg-surface-sunken active:opacity-80 motion-reduce:transition-none",
             closeClassName)}}>
@@ -132,9 +133,9 @@ export function Sheet({
 function CloseGlyph(){
   return (
     <View style={{width:16,height:16,alignItems:"center",justifyContent:"center"}}>
-      <View style={{position:"absolute",width:16,height:2,borderRadius:1,transform:[{rotate:"45deg"}]}}
+      <View style={{position:"absolute",width:16,height:2,borderRadius:radius[1],transform:[{rotate:"45deg"}]}}
         {...{className:"bg-text"}}/>
-      <View style={{position:"absolute",width:16,height:2,borderRadius:1,transform:[{rotate:"-45deg"}]}}
+      <View style={{position:"absolute",width:16,height:2,borderRadius:radius[1],transform:[{rotate:"-45deg"}]}}
         {...{className:"bg-text"}}/>
     </View>
   );

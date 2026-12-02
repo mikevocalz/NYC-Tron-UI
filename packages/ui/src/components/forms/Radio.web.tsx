@@ -7,6 +7,7 @@ import {
   type RadioEntry,
 } from "./toggle-model.ts";
 import type { RadioGroupItemProps, RadioGroupProps } from "./Radio.types.ts";
+import { space, border, size } from "../../tokens.ts";
 
 export type { RadioGroupItemProps, RadioGroupProps, RadioProps } from "./Radio.types.ts";
 
@@ -130,13 +131,13 @@ export function RadioGroupItem({
       disabled={off}
       // RN Web also presses on the Space/Enter keyup; onKeyDown owns the keyboard.
       onPress={event=>{if(Platform.OS==="web"&&isKeyboardPress(event))return;select();}}
-      style={[{minHeight:44,minWidth:44,flexDirection:"row",alignItems:"flex-start"},style]}
+      style={[{minHeight:size.touch,minWidth:size.touch,flexDirection:"row",alignItems:"flex-start"},style]}
       {...{className:joinClasses("flex-row items-start",
         styled&&"gap-3 py-2.5 rounded-control focus-visible:ring-2 focus-visible:ring-focus",
         off&&"opacity-50",className)}}>
       <View aria-hidden importantForAccessibility="no-hide-descendants"
         // 20pt ring centered on the label's 24pt first line.
-        style={{width:RING,height:RING,marginTop:2,borderWidth:2,alignItems:"center",justifyContent:"center",flexShrink:0}}
+        style={{width:RING,height:RING,marginTop:space[0.5],borderWidth:border[2],alignItems:"center",justifyContent:"center",flexShrink:0}}
         {...{className:joinClasses(styled&&"rounded-full bg-surface-raised",
           styled&&(checked?"border-primary":"border-text-muted"),indicatorClassName)}}>
         {checked ? (

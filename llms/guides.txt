@@ -13,7 +13,7 @@ NYC-Tron is an independent UI library for React Native and Expo. It ships genera
 The current release is v1.0.0-rc.2. The new stable/preview list is a proposal awaiting owner confirmation. A passing install or source check does not certify every component on every platform.
 
 - Installation: the "installation" guide in llms/guides.txt
-- Browse components: the component index in llms.txt
+- Browse components: the component index in llms/index.txt
 
 ### Choose a contract
 

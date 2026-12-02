@@ -1,0 +1,1754 @@
+[
+ {
+  "id": "root",
+  "name": "UiRoot",
+  "title": "NYC-Tron UI root",
+  "description": "Root barrel of @nyc-tron/ui, re-exports Button, ButtonProps, ButtonSize, ButtonVariant, Card, CardProps, NavigationItem, NavigationRail.",
+  "category": "primitive",
+  "tier": 2,
+  "a11yStatus": "unverified",
+  "platforms": [],
+  "markdown": "docs/components/root.md"
+ },
+ {
+  "id": "Button",
+  "name": "Button",
+  "title": "Button",
+  "description": "Pressable text button with primary, secondary, ghost and danger variants, loading spinner and icon slot, for React Native.",
+  "category": "primitive",
+  "tier": 1,
+  "a11yStatus": "unverified",
+  "platforms": [],
+  "markdown": "docs/components/Button.md"
+ },
+ {
+  "id": "Card",
+  "name": "Card",
+  "title": "Card",
+  "description": "Static container View with raised, sunken or transparent surface and optional padding, for React Native.",
+  "category": "layout",
+  "tier": 1,
+  "a11yStatus": "reviewed-pass",
+  "platforms": [],
+  "markdown": "docs/components/Card.md"
+ },
+ {
+  "id": "DragGrabHandle",
+  "name": "DragGrabHandle",
+  "title": "Drag Grab Handle",
+  "description": "Three-bar drag handle, 44 by 44 minimum, reporting start, move, commit and cancel through a pluggable transport, for React Native.",
+  "category": "primitive",
+  "tier": 1,
+  "a11yStatus": "unverified",
+  "platforms": [
+   "web"
+  ],
+  "markdown": "docs/components/DragGrabHandle.md"
+ },
+ {
+  "id": "FieldGroup",
+  "name": "FieldGroup",
+  "title": "Field Group",
+  "description": "Form layout wrapper with titled sections and footer text, exposed as FieldGroup.Section, for React Native.",
+  "category": "layout",
+  "tier": 1,
+  "a11yStatus": "reviewed-pass",
+  "platforms": [
+   "web"
+  ],
+  "markdown": "docs/components/FieldGroup.md"
+ },
+ {
+  "id": "IconButton",
+  "name": "IconButton",
+  "title": "Icon Button",
+  "description": "Icon-only pressable button with five variants and an optional selected toggle state, for React Native; web aria-pressed.",
+  "category": "primitive",
+  "tier": 1,
+  "a11yStatus": "reviewed-fail",
+  "platforms": [
+   "web"
+  ],
+  "markdown": "docs/components/IconButton.md"
+ },
+ {
+  "id": "List",
+  "name": "List",
+  "title": "List",
+  "description": "Vertical list of rows with title, supporting text, leading and trailing slots; rows with onPress become buttons, for React Native.",
+  "category": "display",
+  "tier": 1,
+  "a11yStatus": "reviewed-fail",
+  "platforms": [
+   "web"
+  ],
+  "markdown": "docs/components/List.md"
+ },
+ {
+  "id": "NavigationRail",
+  "name": "NavigationRail",
+  "title": "Navigation Rail",
+  "description": "Vertical rail of icon and label destinations with selected state and a collapsed icon-only mode, for React Native.",
+  "category": "navigation",
+  "tier": 1,
+  "a11yStatus": "unverified",
+  "platforms": [],
+  "markdown": "docs/components/NavigationRail.md"
+ },
+ {
+  "id": "SegmentedControl",
+  "name": "SegmentedControl",
+  "title": "Segmented Control",
+  "description": "Single-choice segmented control exposed as a radio group, for React Native; arrow-key navigation on web only.",
+  "category": "input",
+  "tier": 1,
+  "a11yStatus": "unverified",
+  "platforms": [
+   "web"
+  ],
+  "markdown": "docs/components/SegmentedControl.md"
+ },
+ {
+  "id": "Select",
+  "name": "Select",
+  "title": "Select",
+  "description": "Single-select dropdown with flat or grouped options, hint and error text, for React Native; web combobox ARIA; QNX keyboard.",
+  "category": "input",
+  "tier": 1,
+  "a11yStatus": "reviewed-fail",
+  "platforms": [
+   "web"
+  ],
+  "markdown": "docs/components/Select.md"
+ },
+ {
+  "id": "TabBar",
+  "name": "TabBar",
+  "title": "Tab Bar",
+  "description": "Tab strip with tablist or link-navigation semantics, icons and compact density, for React Native; web roving focus.",
+  "category": "navigation",
+  "tier": 1,
+  "a11yStatus": "unverified",
+  "platforms": [
+   "web"
+  ],
+  "markdown": "docs/components/TabBar.md"
+ },
+ {
+  "id": "TextField",
+  "name": "TextField",
+  "title": "Text Field",
+  "description": "Labeled TextInput with helper text, error text, start adornment and error border state, for React Native.",
+  "category": "input",
+  "tier": 1,
+  "a11yStatus": "reviewed-fail",
+  "platforms": [
+   "web"
+  ],
+  "markdown": "docs/components/TextField.md"
+ },
+ {
+  "id": "Toolbar",
+  "name": "Toolbar",
+  "title": "Toolbar",
+  "description": "Header bar with title, leading slot and actions group in default or compact density; arrow-key focus on web, for React Native.",
+  "category": "navigation",
+  "tier": 1,
+  "a11yStatus": "reviewed-pass",
+  "platforms": [
+   "web"
+  ],
+  "markdown": "docs/components/Toolbar.md"
+ },
+ {
+  "id": "content/KeyValueList",
+  "name": "KeyValueList",
+  "title": "Key Value List",
+  "description": "Label and value list that goes from one to two columns at a measured width, with empty-value text, for React Native.",
+  "category": "display",
+  "tier": 1,
+  "a11yStatus": "reviewed-pass",
+  "platforms": [],
+  "markdown": "docs/components/content/KeyValueList.md"
+ },
+ {
+  "id": "data/DataTable",
+  "name": "DataTable",
+  "title": "Data Table",
+  "description": "Sortable data table on TanStack Table that renders cards below a width threshold, with optional row press, for React Native.",
+  "category": "data",
+  "tier": 1,
+  "a11yStatus": "reviewed-fail",
+  "platforms": [],
+  "markdown": "docs/components/data/DataTable.md"
+ },
+ {
+  "id": "data/TreeGrid",
+  "name": "TreeGrid",
+  "title": "Tree Grid",
+  "description": "Tree table with expandable rows, row selection, column reorder and pinned columns, plus a compact layout, for React Native.",
+  "category": "data",
+  "tier": 1,
+  "a11yStatus": "reviewed-fail",
+  "platforms": [],
+  "markdown": "docs/components/data/TreeGrid.md"
+ },
+ {
+  "id": "data/tree-grid",
+  "name": "TreeGridModule",
+  "title": "tree grid",
+  "description": "tree grid, a data table helper module. Exports moveColumn, orderTreeColumns, toggleTreeSelection.",
+  "category": "data",
+  "tier": 2,
+  "a11yStatus": "unverified",
+  "platforms": [],
+  "markdown": "docs/components/data/tree-grid.md"
+ },
+ {
+  "id": "data/tree-row-heights",
+  "name": "TreeRowHeightsModule",
+  "title": "tree row heights",
+  "description": "tree row heights, a data table helper module. Exports createRowHeightIndex.",
+  "category": "data",
+  "tier": 2,
+  "a11yStatus": "unverified",
+  "platforms": [],
+  "markdown": "docs/components/data/tree-row-heights.md"
+ },
+ {
+  "id": "feedback/Badge",
+  "name": "Badge",
+  "title": "Badge",
+  "description": "Small status badge with neutral, info, success, danger or accent tone, a status dot and size steps, for React Native.",
+  "category": "feedback",
+  "tier": 1,
+  "a11yStatus": "reviewed-pass",
+  "platforms": [],
+  "markdown": "docs/components/feedback/Badge.md"
+ },
+ {
+  "id": "feedback/Banner",
+  "name": "Banner",
+  "title": "Banner",
+  "description": "Inline status banner with info, success, danger or neutral tone, title, description, action slot and dismiss button, for React Native.",
+  "category": "feedback",
+  "tier": 1,
+  "a11yStatus": "reviewed-pass",
+  "platforms": [],
+  "markdown": "docs/components/feedback/Banner.md"
+ },
+ {
+  "id": "feedback/EmptyState",
+  "name": "EmptyState",
+  "title": "Empty State",
+  "description": "Empty-list placeholder with heading title, description, icon or illustration, and an action or secondary exit button, for React Native.",
+  "category": "feedback",
+  "tier": 1,
+  "a11yStatus": "reviewed-pass",
+  "platforms": [],
+  "markdown": "docs/components/feedback/EmptyState.md"
+ },
+ {
+  "id": "feedback/ErrorMessage",
+  "name": "ErrorMessage",
+  "title": "Error Message",
+  "description": "Inline error text with a danger glyph, announced as an alert; renders nothing when the message is empty, for React Native.",
+  "category": "feedback",
+  "tier": 1,
+  "a11yStatus": "reviewed-pass",
+  "platforms": [],
+  "markdown": "docs/components/feedback/ErrorMessage.md"
+ },
+ {
+  "id": "feedback/ProgressBar",
+  "name": "ProgressBar",
+  "title": "Progress Bar",
+  "description": "Progress Bar, a feedback component. Props: value, min, max. ProgressBarSize sm | md | lg.",
+  "category": "feedback",
+  "tier": 2,
+  "a11yStatus": "unverified",
+  "platforms": [
+   "ios",
+   "android",
+   "web"
+  ],
+  "markdown": "docs/components/feedback/ProgressBar.md"
+ },
+ {
+  "id": "feedback/Spinner",
+  "name": "Spinner",
+  "title": "Spinner",
+  "description": "Spinner, a feedback component. Props: size, color, colorClassName. SpinnerSize sm | md | lg.",
+  "category": "feedback",
+  "tier": 2,
+  "a11yStatus": "unverified",
+  "platforms": [
+   "ios",
+   "android",
+   "web"
+  ],
+  "markdown": "docs/components/feedback/Spinner.md"
+ },
+ {
+  "id": "feedback/Toast",
+  "name": "Toast",
+  "title": "Toast",
+  "description": "Toast, a feedback component. Props: tone, title, description, onDismiss. ToastTone info | success | danger | neutral.",
+  "category": "feedback",
+  "tier": 2,
+  "a11yStatus": "unverified",
+  "platforms": [
+   "ios",
+   "android",
+   "web"
+  ],
+  "markdown": "docs/components/feedback/Toast.md"
+ },
+ {
+  "id": "feedback/announce",
+  "name": "AnnounceModule",
+  "title": "announce",
+  "description": "announce, a feedback hook. Exports announce, useStatusAnnouncement.",
+  "category": "feedback",
+  "tier": 2,
+  "a11yStatus": "unverified",
+  "platforms": [
+   "ios"
+  ],
+  "markdown": "docs/components/feedback/announce.md"
+ },
+ {
+  "id": "files/DropZone",
+  "name": "DropZone",
+  "title": "Drop Zone",
+  "description": "Drop Zone, a file transfer component. Props: multiple, accept, allowedMimeTypes, onDrop.",
+  "category": "primitive",
+  "tier": 2,
+  "a11yStatus": "unverified",
+  "platforms": [
+   "ios",
+   "android",
+   "web"
+  ],
+  "markdown": "docs/components/files/DropZone.md"
+ },
+ {
+  "id": "files/FileImportExportSheet",
+  "name": "FileImportExportSheet",
+  "title": "File Import Export Sheet",
+  "description": "File Import Export Sheet, a file transfer component. Props: usableRegions, visible, mode, onSettingsChange.",
+  "category": "primitive",
+  "tier": 2,
+  "a11yStatus": "unverified",
+  "platforms": [
+   "ios",
+   "android",
+   "web"
+  ],
+  "markdown": "docs/components/files/FileImportExportSheet.md"
+ },
+ {
+  "id": "files/FilePicker",
+  "name": "FilePicker",
+  "title": "File Picker",
+  "description": "File Picker, a file transfer component. Props: accept, multiple, documentSource, onFiles.",
+  "category": "primitive",
+  "tier": 2,
+  "a11yStatus": "unverified",
+  "platforms": [
+   "ios",
+   "android",
+   "web"
+  ],
+  "markdown": "docs/components/files/FilePicker.md"
+ },
+ {
+  "id": "files/drop-model",
+  "name": "DropModelModule",
+  "title": "drop model",
+  "description": "drop model, a file transfer state model. Exports acceptsFile, dragDepth, matchesAccept.",
+  "category": "primitive",
+  "tier": 2,
+  "a11yStatus": "unverified",
+  "platforms": [],
+  "markdown": "docs/components/files/drop-model.md"
+ },
+ {
+  "id": "files/file-transfer-model",
+  "name": "FileTransferModelModule",
+  "title": "file transfer model",
+  "description": "file transfer model, a file transfer state model. Exports applyFormat, buildExportRequest, defaultExportSettings.",
+  "category": "primitive",
+  "tier": 2,
+  "a11yStatus": "unverified",
+  "platforms": [],
+  "markdown": "docs/components/files/file-transfer-model.md"
+ },
+ {
+  "id": "forms/Checkbox",
+  "name": "Checkbox",
+  "title": "Checkbox",
+  "description": "Checkbox, a form component. Props: checked, description, error, onCheckedChange.",
+  "category": "primitive",
+  "tier": 2,
+  "a11yStatus": "unverified",
+  "platforms": [
+   "ios",
+   "android",
+   "web",
+   "qnx"
+  ],
+  "markdown": "docs/components/forms/Checkbox.md"
+ },
+ {
+  "id": "forms/Field",
+  "name": "Field",
+  "title": "Field",
+  "description": "Field, a form component. Props: description, error, required. Also exports HelperText, Label.",
+  "category": "primitive",
+  "tier": 2,
+  "a11yStatus": "unverified",
+  "platforms": [
+   "web"
+  ],
+  "markdown": "docs/components/forms/Field.md"
+ },
+ {
+  "id": "forms/Radio",
+  "name": "Radio",
+  "title": "Radio",
+  "description": "Radio, a form component. Also exports RadioGroup, RadioGroupItem.",
+  "category": "primitive",
+  "tier": 2,
+  "a11yStatus": "unverified",
+  "platforms": [
+   "ios",
+   "android",
+   "web"
+  ],
+  "markdown": "docs/components/forms/Radio.md"
+ },
+ {
+  "id": "forms/SettingSwitch",
+  "name": "SettingSwitch",
+  "title": "Setting Switch",
+  "description": "Setting Switch, a form component.",
+  "category": "primitive",
+  "tier": 2,
+  "a11yStatus": "unverified",
+  "platforms": [],
+  "markdown": "docs/components/forms/SettingSwitch.md"
+ },
+ {
+  "id": "forms/Switch",
+  "name": "Switch",
+  "title": "Switch",
+  "description": "Switch, a form component. Props: value, size, animationMs, onValueChange. SwitchSize sm | md.",
+  "category": "primitive",
+  "tier": 2,
+  "a11yStatus": "unverified",
+  "platforms": [
+   "ios",
+   "android",
+   "web",
+   "qnx"
+  ],
+  "markdown": "docs/components/forms/Switch.md"
+ },
+ {
+  "id": "forms/Textarea",
+  "name": "Textarea",
+  "title": "Textarea",
+  "description": "Textarea, a form component. Props: rows, minRows, maxRows, onFocus.",
+  "category": "primitive",
+  "tier": 2,
+  "a11yStatus": "unverified",
+  "platforms": [
+   "ios",
+   "android",
+   "web",
+   "qnx"
+  ],
+  "markdown": "docs/components/forms/Textarea.md"
+ },
+ {
+  "id": "forms/choice-keys",
+  "name": "ChoiceKeysModule",
+  "title": "choice keys",
+  "description": "choice keys, a form helper module. Exports arrowStep, domIsRTL, isModified.",
+  "category": "primitive",
+  "tier": 2,
+  "a11yStatus": "unverified",
+  "platforms": [],
+  "markdown": "docs/components/forms/choice-keys.md"
+ },
+ {
+  "id": "forms/option-groups",
+  "name": "OptionGroupsModule",
+  "title": "option groups",
+  "description": "option groups, a form helper module. Exports flattenOptionGroups, validateOptionGroups.",
+  "category": "primitive",
+  "tier": 2,
+  "a11yStatus": "unverified",
+  "platforms": [],
+  "markdown": "docs/components/forms/option-groups.md"
+ },
+ {
+  "id": "forms/toggle-a11y",
+  "name": "ToggleA11yModule",
+  "title": "toggle a 11y",
+  "description": "toggle a 11y, a form helper module. Exports webToggleProps.",
+  "category": "primitive",
+  "tier": 2,
+  "a11yStatus": "unverified",
+  "platforms": [
+   "web"
+  ],
+  "markdown": "docs/components/forms/toggle-a11y.md"
+ },
+ {
+  "id": "gestures/GestureHandlerDrag",
+  "name": "GestureHandlerDrag",
+  "title": "Gesture Handler Drag",
+  "description": "Gesture Handler Drag, a gesture component.",
+  "category": "primitive",
+  "tier": 2,
+  "a11yStatus": "unverified",
+  "platforms": [],
+  "markdown": "docs/components/gestures/GestureHandlerDrag.md"
+ },
+ {
+  "id": "gestures/PanResponderDrag",
+  "name": "PanResponderDrag",
+  "title": "Pan Responder Drag",
+  "description": "Pan Responder Drag, a gesture component.",
+  "category": "primitive",
+  "tier": 2,
+  "a11yStatus": "unverified",
+  "platforms": [],
+  "markdown": "docs/components/gestures/PanResponderDrag.md"
+ },
+ {
+  "id": "gestures/adjust-keys",
+  "name": "AdjustKeysModule",
+  "title": "adjust keys",
+  "description": "adjust keys, a gesture helper module. Exports adjustKey.",
+  "category": "primitive",
+  "tier": 2,
+  "a11yStatus": "unverified",
+  "platforms": [],
+  "markdown": "docs/components/gestures/adjust-keys.md"
+ },
+ {
+  "id": "gestures/canvas-gesture-relations",
+  "name": "CanvasGestureRelationsModule",
+  "title": "Canvas Gesture Relations",
+  "description": "Canvas Gesture Relations, a gesture component.",
+  "category": "primitive",
+  "tier": 2,
+  "a11yStatus": "unverified",
+  "platforms": [],
+  "markdown": "docs/components/gestures/canvas-gesture-relations.md"
+ },
+ {
+  "id": "gestures/canvas-responder",
+  "name": "CanvasResponderModule",
+  "title": "canvas responder",
+  "description": "canvas responder, a gesture helper module. Exports createCanvasResponder.",
+  "category": "primitive",
+  "tier": 2,
+  "a11yStatus": "unverified",
+  "platforms": [
+   "web"
+  ],
+  "markdown": "docs/components/gestures/canvas-responder.md"
+ },
+ {
+  "id": "gestures/coordinate-admission",
+  "name": "CoordinateAdmissionModule",
+  "title": "coordinate admission",
+  "description": "coordinate admission, a gesture helper module.",
+  "category": "primitive",
+  "tier": 2,
+  "a11yStatus": "unverified",
+  "platforms": [],
+  "markdown": "docs/components/gestures/coordinate-admission.md"
+ },
+ {
+  "id": "gestures/drag-controller",
+  "name": "DragControllerModule",
+  "title": "drag controller",
+  "description": "drag controller, a gesture helper module. Exports createDragController.",
+  "category": "primitive",
+  "tier": 2,
+  "a11yStatus": "unverified",
+  "platforms": [],
+  "markdown": "docs/components/gestures/drag-controller.md"
+ },
+ {
+  "id": "gestures/drag-transport",
+  "name": "DragTransportModule",
+  "title": "drag transport",
+  "description": "drag transport, a gesture helper module. Exports keyboardKey.",
+  "category": "primitive",
+  "tier": 2,
+  "a11yStatus": "unverified",
+  "platforms": [],
+  "markdown": "docs/components/gestures/drag-transport.md"
+ },
+ {
+  "id": "gestures/editor-interaction-scope",
+  "name": "EditorInteractionScopeModule",
+  "title": "Editor Interaction Scope",
+  "description": "Editor Interaction Scope, a gesture component.",
+  "category": "primitive",
+  "tier": 2,
+  "a11yStatus": "unverified",
+  "platforms": [],
+  "markdown": "docs/components/gestures/editor-interaction-scope.md"
+ },
+ {
+  "id": "gestures/local-pointer",
+  "name": "LocalPointerModule",
+  "title": "local pointer",
+  "description": "local pointer, a gesture helper module. Exports localPointerConfig.",
+  "category": "primitive",
+  "tier": 2,
+  "a11yStatus": "unverified",
+  "platforms": [],
+  "markdown": "docs/components/gestures/local-pointer.md"
+ },
+ {
+  "id": "gestures/measured-drop-owner",
+  "name": "MeasuredDropOwnerModule",
+  "title": "measured drop owner",
+  "description": "measured drop owner, a gesture helper module. Exports createMeasuredDropOwner.",
+  "category": "primitive",
+  "tier": 2,
+  "a11yStatus": "unverified",
+  "platforms": [],
+  "markdown": "docs/components/gestures/measured-drop-owner.md"
+ },
+ {
+  "id": "gestures/useEditorPan",
+  "name": "UseEditorPanModule",
+  "title": "use Editor Pan",
+  "description": "use Editor Pan, a gesture hook. Exports useEditorPan.",
+  "category": "primitive",
+  "tier": 2,
+  "a11yStatus": "unverified",
+  "platforms": [],
+  "markdown": "docs/components/gestures/useEditorPan.md"
+ },
+ {
+  "id": "gestures/useLocalPointer",
+  "name": "UseLocalPointerModule",
+  "title": "use Local Pointer",
+  "description": "use Local Pointer, a gesture hook. Exports useLocalPointer.",
+  "category": "primitive",
+  "tier": 2,
+  "a11yStatus": "unverified",
+  "platforms": [],
+  "markdown": "docs/components/gestures/useLocalPointer.md"
+ },
+ {
+  "id": "gestures/value-gesture",
+  "name": "ValueGestureModule",
+  "title": "value gesture",
+  "description": "value gesture, a gesture helper module. Exports createValueGesture.",
+  "category": "primitive",
+  "tier": 2,
+  "a11yStatus": "unverified",
+  "platforms": [],
+  "markdown": "docs/components/gestures/value-gesture.md"
+ },
+ {
+  "id": "html",
+  "name": "HtmlModule",
+  "title": "Article",
+  "description": "Article, a UI component. Props: level. Also exports Aside, Footer.",
+  "category": "primitive",
+  "tier": 2,
+  "a11yStatus": "unverified",
+  "platforms": [
+   "ios",
+   "android",
+   "web"
+  ],
+  "markdown": "docs/components/html.md"
+ },
+ {
+  "id": "layout/AdaptiveColumns",
+  "name": "AdaptiveColumns",
+  "title": "Adaptive Columns",
+  "description": "Wrapping column row; each AdaptiveColumns.Item sets a minimum width and grow factor, for React Native layout.",
+  "category": "layout",
+  "tier": 1,
+  "a11yStatus": "reviewed-pass",
+  "platforms": [],
+  "markdown": "docs/components/layout/AdaptiveColumns.md"
+ },
+ {
+  "id": "layout/ContentFrame",
+  "name": "ContentFrame",
+  "title": "Content Frame",
+  "description": "Width-capped container that aligns its content to the start, center or end of the parent, for React Native layout.",
+  "category": "layout",
+  "tier": 1,
+  "a11yStatus": "reviewed-pass",
+  "platforms": [],
+  "markdown": "docs/components/layout/ContentFrame.md"
+ },
+ {
+  "id": "layout/Divider",
+  "name": "Divider",
+  "title": "Divider",
+  "description": "Decorative horizontal or vertical line, one border-width step thick, border colour role, no accessibility role, for React Native.",
+  "category": "layout",
+  "tier": 1,
+  "a11yStatus": "reviewed-pass",
+  "platforms": [],
+  "markdown": "docs/components/layout/Divider.md"
+ },
+ {
+  "id": "layout/Row",
+  "name": "Row",
+  "title": "Row",
+  "description": "Horizontal flex View with the same token-keyed gap, padding, align, justify and wrap as Stack, for React Native.",
+  "category": "layout",
+  "tier": 1,
+  "a11yStatus": "reviewed-pass",
+  "platforms": [],
+  "markdown": "docs/components/layout/Row.md"
+ },
+ {
+  "id": "layout/Spacer",
+  "name": "Spacer",
+  "title": "Spacer",
+  "description": "Empty View with a fixed length from the space scale, or flex to fill free space on the main axis, for React Native.",
+  "category": "layout",
+  "tier": 1,
+  "a11yStatus": "reviewed-pass",
+  "platforms": [],
+  "markdown": "docs/components/layout/Spacer.md"
+ },
+ {
+  "id": "layout/Stack",
+  "name": "Stack",
+  "title": "Stack",
+  "description": "Vertical flex View with token-keyed gap, padding, align, justify and wrap, no role and no colour, for React Native.",
+  "category": "layout",
+  "tier": 1,
+  "a11yStatus": "reviewed-pass",
+  "platforms": [],
+  "markdown": "docs/components/layout/Stack.md"
+ },
+ {
+  "id": "layout/Text",
+  "name": "Text",
+  "title": "Text",
+  "description": "Text with body or caption size from the token scale, a font-size override and a theme colour tone, no weight, for React Native.",
+  "category": "layout",
+  "tier": 1,
+  "a11yStatus": "unverified",
+  "platforms": [],
+  "markdown": "docs/components/layout/Text.md"
+ },
+ {
+  "id": "local-store",
+  "name": "LocalStoreModule",
+  "title": "local store",
+  "description": "local store, a UI helper module. Exports createLocalStore.",
+  "category": "primitive",
+  "tier": 2,
+  "a11yStatus": "unverified",
+  "platforms": [],
+  "markdown": "docs/components/local-store.md"
+ },
+ {
+  "id": "navigation/CollapsibleDrawer",
+  "name": "CollapsibleDrawer",
+  "title": "Collapsible Drawer",
+  "description": "Side navigation drawer menu in expanded, compact or minimal mode, with overlay and scrim when open, for React Native; Android back.",
+  "category": "navigation",
+  "tier": 1,
+  "a11yStatus": "unverified",
+  "platforms": [],
+  "markdown": "docs/components/navigation/CollapsibleDrawer.md"
+ },
+ {
+  "id": "navigation/drawer-model",
+  "name": "DrawerModelModule",
+  "title": "drawer model",
+  "description": "drawer model, a navigation state model. Exports drawerGeometry.",
+  "category": "navigation",
+  "tier": 2,
+  "a11yStatus": "unverified",
+  "platforms": [],
+  "markdown": "docs/components/navigation/drawer-model.md"
+ },
+ {
+  "id": "overlays/AlertDialog",
+  "name": "AlertDialog",
+  "title": "Alert Dialog",
+  "description": "Alert Dialog, an overlay component. Props: open, title, description, onOpenChange. AlertDialogTone default | danger.",
+  "category": "overlay",
+  "tier": 2,
+  "a11yStatus": "unverified",
+  "platforms": [
+   "ios",
+   "android",
+   "web"
+  ],
+  "markdown": "docs/components/overlays/AlertDialog.md"
+ },
+ {
+  "id": "overlays/AnchoredPopover",
+  "name": "AnchoredPopover",
+  "title": "Anchored Popover",
+  "description": "Modal popover placed against an anchor rectangle or trigger element and clamped to usable regions, for React Native; web Tab cycling.",
+  "category": "overlay",
+  "tier": 1,
+  "a11yStatus": "reviewed-pass",
+  "platforms": [
+   "web"
+  ],
+  "markdown": "docs/components/overlays/AnchoredPopover.md"
+ },
+ {
+  "id": "overlays/CommandPalette",
+  "name": "CommandPalette",
+  "title": "Command Palette",
+  "description": "Searchable command list in a modal, with keyboard selection and an empty-results message, for React Native.",
+  "category": "overlay",
+  "tier": 1,
+  "a11yStatus": "reviewed-fail",
+  "platforms": [
+   "web"
+  ],
+  "markdown": "docs/components/overlays/CommandPalette.md"
+ },
+ {
+  "id": "overlays/CommandPopover",
+  "name": "CommandPopover",
+  "title": "Command Popover",
+  "description": "Anchored popover menu of command items, with disabled and danger items, for React Native, web and QNX.",
+  "category": "overlay",
+  "tier": 1,
+  "a11yStatus": "unverified",
+  "platforms": [
+   "web"
+  ],
+  "markdown": "docs/components/overlays/CommandPopover.md"
+ },
+ {
+  "id": "overlays/Dialog",
+  "name": "Dialog",
+  "title": "Dialog",
+  "description": "Dialog, an overlay component. Props: open, title, description, onOpenChange. DialogSize sm | md | lg.",
+  "category": "overlay",
+  "tier": 2,
+  "a11yStatus": "unverified",
+  "platforms": [
+   "ios",
+   "android",
+   "web"
+  ],
+  "markdown": "docs/components/overlays/Dialog.md"
+ },
+ {
+  "id": "overlays/Portal",
+  "name": "Portal",
+  "title": "Portal",
+  "description": "Portal, an overlay component. Props: host. Also exports PortalHost, PortalProvider.",
+  "category": "overlay",
+  "tier": 2,
+  "a11yStatus": "unverified",
+  "platforms": [],
+  "markdown": "docs/components/overlays/Portal.md"
+ },
+ {
+  "id": "overlays/Sheet",
+  "name": "Sheet",
+  "title": "Sheet",
+  "description": "Sheet, an overlay component. Props: open, title, snapPoints, onOpenChange.",
+  "category": "overlay",
+  "tier": 2,
+  "a11yStatus": "unverified",
+  "platforms": [
+   "ios",
+   "web"
+  ],
+  "markdown": "docs/components/overlays/Sheet.md"
+ },
+ {
+  "id": "overlays/anchored-popover-types",
+  "name": "AnchoredPopoverTypesModule",
+  "title": "anchored popover types",
+  "description": "anchored popover types, an overlay helper module. Exports isTriggerPopover, popoverTriggerState, renderPopoverTrigger.",
+  "category": "overlay",
+  "tier": 2,
+  "a11yStatus": "unverified",
+  "platforms": [],
+  "markdown": "docs/components/overlays/anchored-popover-types.md"
+ },
+ {
+  "id": "overlays/command-filter",
+  "name": "CommandFilterModule",
+  "title": "command filter",
+  "description": "command filter, an overlay helper module. Exports filterCommands, nextActiveCommand, normalizeSearchText.",
+  "category": "overlay",
+  "tier": 2,
+  "a11yStatus": "unverified",
+  "platforms": [],
+  "markdown": "docs/components/overlays/command-filter.md"
+ },
+ {
+  "id": "overlays/focus-cycle",
+  "name": "FocusCycleModule",
+  "title": "focus cycle",
+  "description": "focus cycle, an overlay helper module. Exports cycleFocusIndex, cycleFocusTarget.",
+  "category": "overlay",
+  "tier": 2,
+  "a11yStatus": "unverified",
+  "platforms": [],
+  "markdown": "docs/components/overlays/focus-cycle.md"
+ },
+ {
+  "id": "overlays/focus-restore",
+  "name": "FocusRestoreModule",
+  "title": "focus restore",
+  "description": "focus restore, an overlay hook. Exports useRestoreFocus.",
+  "category": "overlay",
+  "tier": 2,
+  "a11yStatus": "unverified",
+  "platforms": [
+   "web"
+  ],
+  "markdown": "docs/components/overlays/focus-restore.md"
+ },
+ {
+  "id": "overlays/measure-anchor",
+  "name": "MeasureAnchorModule",
+  "title": "measure anchor",
+  "description": "measure anchor, an overlay helper module. Exports measureAnchor, windowRegions.",
+  "category": "overlay",
+  "tier": 2,
+  "a11yStatus": "unverified",
+  "platforms": [],
+  "markdown": "docs/components/overlays/measure-anchor.md"
+ },
+ {
+  "id": "overlays/popover-position",
+  "name": "PopoverPositionModule",
+  "title": "popover position",
+  "description": "popover position, an overlay helper module. Exports hasUsableRegion, placePopover, placementSide.",
+  "category": "overlay",
+  "tier": 2,
+  "a11yStatus": "unverified",
+  "platforms": [],
+  "markdown": "docs/components/overlays/popover-position.md"
+ },
+ {
+  "id": "overlays/useTriggerAnchor",
+  "name": "UseTriggerAnchorModule",
+  "title": "use Trigger Anchor",
+  "description": "use Trigger Anchor, an overlay hook. Exports useTriggerAnchor.",
+  "category": "overlay",
+  "tier": 2,
+  "a11yStatus": "unverified",
+  "platforms": [],
+  "markdown": "docs/components/overlays/useTriggerAnchor.md"
+ },
+ {
+  "id": "shell/AdaptiveDock",
+  "name": "AdaptiveDock",
+  "title": "Adaptive Dock",
+  "description": "Dockable panel layout of tabbed and floating panels; merges into one stack below a width and avoids foldable hinges, for React Native.",
+  "category": "shell",
+  "tier": 1,
+  "a11yStatus": "unverified",
+  "platforms": [],
+  "markdown": "docs/components/shell/AdaptiveDock.md"
+ },
+ {
+  "id": "shell/AssetBrowser",
+  "name": "AssetBrowser",
+  "title": "Asset Browser",
+  "description": "Asset list with breadcrumb path, search, sort, single or multiple selection and async open, for React Native.",
+  "category": "data",
+  "tier": 1,
+  "a11yStatus": "reviewed-fail",
+  "platforms": [
+   "web"
+  ],
+  "markdown": "docs/components/shell/AssetBrowser.md"
+ },
+ {
+  "id": "shell/ContextMenu",
+  "name": "ContextMenu",
+  "title": "Context Menu",
+  "description": "Wraps a target to open a command menu on right-click, long-press, keyboard or screen-reader action, for React Native; QNX focus return.",
+  "category": "overlay",
+  "tier": 1,
+  "a11yStatus": "unverified",
+  "platforms": [],
+  "markdown": "docs/components/shell/ContextMenu.md"
+ },
+ {
+  "id": "shell/ContextualToolbar",
+  "name": "ContextualToolbar",
+  "title": "Contextual Toolbar",
+  "description": "Toolbar whose items filter by selection kind and overflow into a More menu by priority, for React Native.",
+  "category": "navigation",
+  "tier": 1,
+  "a11yStatus": "unverified",
+  "platforms": [],
+  "markdown": "docs/components/shell/ContextualToolbar.md"
+ },
+ {
+  "id": "shell/DocumentTabBar",
+  "name": "DocumentTabBar",
+  "title": "Document Tab Bar",
+  "description": "Tab strip for open documents with activate, close and reorder; keyboard shortcuts on web, for React Native.",
+  "category": "navigation",
+  "tier": 1,
+  "a11yStatus": "unverified",
+  "platforms": [
+   "web"
+  ],
+  "markdown": "docs/components/shell/DocumentTabBar.md"
+ },
+ {
+  "id": "shell/FindReplaceContent",
+  "name": "FindReplaceContent",
+  "title": "Find Replace Content",
+  "description": "Find and replace form with match navigation, replace one or all, and async search with abort, for React Native.",
+  "category": "input",
+  "tier": 1,
+  "a11yStatus": "reviewed-fail",
+  "platforms": [],
+  "markdown": "docs/components/shell/FindReplaceContent.md"
+ },
+ {
+  "id": "shell/FindReplacePopover",
+  "name": "FindReplacePopover",
+  "title": "Find Replace Popover",
+  "description": "FindReplaceContent inside an AnchoredPopover, placed by anchor rectangle or trigger, for React Native.",
+  "category": "overlay",
+  "tier": 1,
+  "a11yStatus": "reviewed-fail",
+  "platforms": [],
+  "markdown": "docs/components/shell/FindReplacePopover.md"
+ },
+ {
+  "id": "shell/FocusAndA11yLayer",
+  "name": "FocusAndA11yLayer",
+  "title": "Focus and A11y Layer",
+  "description": "Provider exposing reduce-motion, screen-reader, high-contrast and input-modality state plus announcements, on iOS, Android, web and QNX.",
+  "category": "shell",
+  "tier": 1,
+  "a11yStatus": "reviewed-pass",
+  "platforms": [
+   "ios",
+   "android",
+   "web"
+  ],
+  "markdown": "docs/components/shell/FocusAndA11yLayer.md"
+ },
+ {
+  "id": "shell/HistoryPanel",
+  "name": "HistoryPanel",
+  "title": "History Panel",
+  "description": "Undo and redo list with a cursor and jump to any entry; async jump with cancel, for React Native.",
+  "category": "data",
+  "tier": 1,
+  "a11yStatus": "reviewed-pass",
+  "platforms": [],
+  "markdown": "docs/components/shell/HistoryPanel.md"
+ },
+ {
+  "id": "shell/InspectorPanel",
+  "name": "InspectorPanel",
+  "title": "Inspector Panel",
+  "description": "Inspector panel for the current selection: header, search filter and InspectorSection and PropertyRow children, for React Native.",
+  "category": "shell",
+  "tier": 1,
+  "a11yStatus": "reviewed-fail",
+  "platforms": [],
+  "markdown": "docs/components/shell/InspectorPanel.md"
+ },
+ {
+  "id": "shell/InspectorSearch",
+  "name": "InspectorSearch",
+  "title": "Inspector Search",
+  "description": "Search field with clear button and live-region match summary for inspector panels, for React Native.",
+  "category": "input",
+  "tier": 1,
+  "a11yStatus": "reviewed-fail",
+  "platforms": [],
+  "markdown": "docs/components/shell/InspectorSearch.md"
+ },
+ {
+  "id": "shell/InspectorSection",
+  "name": "InspectorSection",
+  "title": "Inspector Section",
+  "description": "Collapsible inspector group with optional enable switch and reset button, indented by nesting depth, for React Native; web switch colors.",
+  "category": "shell",
+  "tier": 1,
+  "a11yStatus": "reviewed-pass",
+  "platforms": [
+   "web"
+  ],
+  "markdown": "docs/components/shell/InspectorSection.md"
+ },
+ {
+  "id": "shell/KeyboardShortcutHUD",
+  "name": "KeyboardShortcutHUD",
+  "title": "Keyboard Shortcut HUD",
+  "description": "Searchable keyboard shortcut list grouped by category, with rebinding and Apple keycaps, for React Native; iOS and Android need a recorder.",
+  "category": "overlay",
+  "tier": 1,
+  "a11yStatus": "reviewed-fail",
+  "platforms": [
+   "ios",
+   "web"
+  ],
+  "markdown": "docs/components/shell/KeyboardShortcutHUD.md"
+ },
+ {
+  "id": "shell/MenuButton",
+  "name": "MenuButton",
+  "title": "Menu Button",
+  "description": "Button that opens a command popover menu; ArrowDown opens it on web, for React Native; QNX focus return.",
+  "category": "overlay",
+  "tier": 1,
+  "a11yStatus": "unverified",
+  "platforms": [],
+  "markdown": "docs/components/shell/MenuButton.md"
+ },
+ {
+  "id": "shell/NumericScrubField",
+  "name": "NumericScrubFieldModule",
+  "title": "Numeric Scrub Field",
+  "description": "Numeric Scrub Field, an app shell component. Props: labels, value, unit, onPreview.",
+  "category": "shell",
+  "tier": 2,
+  "a11yStatus": "unverified",
+  "platforms": [],
+  "markdown": "docs/components/shell/NumericScrubField.md"
+ },
+ {
+  "id": "shell/PaneSplitter",
+  "name": "PaneSplitter",
+  "title": "Pane Splitter",
+  "description": "Two-pane splitter, horizontal or vertical, resizable by drag, keys or accessibility actions, fold-aware, for React Native and web.",
+  "category": "layout",
+  "tier": 1,
+  "a11yStatus": "reviewed-fail",
+  "platforms": [
+   "web"
+  ],
+  "markdown": "docs/components/shell/PaneSplitter.md"
+ },
+ {
+  "id": "shell/PrecisionScrubber",
+  "name": "PrecisionScrubber",
+  "title": "Precision Scrubber",
+  "description": "Drag-to-scrub number control with fine, normal and coarse modes, detents, preview and commit callbacks, for React Native; web forced-colors.",
+  "category": "input",
+  "tier": 1,
+  "a11yStatus": "unverified",
+  "platforms": [
+   "web"
+  ],
+  "markdown": "docs/components/shell/PrecisionScrubber.md"
+ },
+ {
+  "id": "shell/PresetGallery",
+  "name": "PresetGallery",
+  "title": "Preset Gallery",
+  "description": "Grid of selectable preset tiles with hover preview, favorites toggle and All or Favorites filter, for React Native.",
+  "category": "input",
+  "tier": 1,
+  "a11yStatus": "unverified",
+  "platforms": [
+   "web"
+  ],
+  "markdown": "docs/components/shell/PresetGallery.md"
+ },
+ {
+  "id": "shell/PropertyRow",
+  "name": "PropertyRow",
+  "title": "Property Row",
+  "description": "Row for one inspector property: label and editor, with mixed-value badge, override dot and revert button, for React Native.",
+  "category": "input",
+  "tier": 1,
+  "a11yStatus": "reviewed-pass",
+  "platforms": [],
+  "markdown": "docs/components/shell/PropertyRow.md"
+ },
+ {
+  "id": "shell/RangeSlider",
+  "name": "RangeSlider",
+  "title": "Range Slider",
+  "description": "Two-thumb slider that selects a min and max value, with step, detents, minimum gap, units and typed endpoints, for React Native.",
+  "category": "input",
+  "tier": 1,
+  "a11yStatus": "reviewed-fail",
+  "platforms": [
+   "web"
+  ],
+  "markdown": "docs/components/shell/RangeSlider.md"
+ },
+ {
+  "id": "shell/RibbonTabs",
+  "name": "RibbonTabs",
+  "title": "Ribbon Tabs",
+  "description": "Office-style ribbon of tabs and a command panel of buttons, split buttons and galleries; collapsible, for React Native.",
+  "category": "navigation",
+  "tier": 1,
+  "a11yStatus": "unverified",
+  "platforms": [
+   "web"
+  ],
+  "markdown": "docs/components/shell/RibbonTabs.md"
+ },
+ {
+  "id": "shell/RotaryKnob",
+  "name": "RotaryKnob",
+  "title": "Rotary Knob",
+  "description": "Dial control with relative or circular drag, fine adjustment, detents and reset to default, for React Native.",
+  "category": "input",
+  "tier": 1,
+  "a11yStatus": "reviewed-fail",
+  "platforms": [
+   "web"
+  ],
+  "markdown": "docs/components/shell/RotaryKnob.md"
+ },
+ {
+  "id": "shell/SliderField",
+  "name": "SliderField",
+  "title": "Slider Field",
+  "description": "Single-thumb slider with number field, step, detents, units and reset to default, for React Native.",
+  "category": "input",
+  "tier": 1,
+  "a11yStatus": "reviewed-fail",
+  "platforms": [
+   "web"
+  ],
+  "markdown": "docs/components/shell/SliderField.md"
+ },
+ {
+  "id": "shell/SplitButton",
+  "name": "SplitButton",
+  "title": "Split Button",
+  "description": "Primary action button joined to a dropdown menu of command items, for React Native.",
+  "category": "input",
+  "tier": 1,
+  "a11yStatus": "unverified",
+  "platforms": [],
+  "markdown": "docs/components/shell/SplitButton.md"
+ },
+ {
+  "id": "shell/StatusBar",
+  "name": "StatusBar",
+  "title": "Status Bar",
+  "description": "Application status bar with zoom steps and menu, units menu, selection summary and activity text, for React Native.",
+  "category": "shell",
+  "tier": 1,
+  "a11yStatus": "unverified",
+  "platforms": [],
+  "markdown": "docs/components/shell/StatusBar.md"
+ },
+ {
+  "id": "shell/ToastAndProgress",
+  "name": "ToastAndProgress",
+  "title": "Toast and Progress",
+  "description": "List of toast notifications and progress jobs with dismiss and action buttons; shows three toasts until expanded, for React Native.",
+  "category": "feedback",
+  "tier": 1,
+  "a11yStatus": "reviewed-pass",
+  "platforms": [],
+  "markdown": "docs/components/shell/ToastAndProgress.md"
+ },
+ {
+  "id": "shell/ToolRail",
+  "name": "ToolRail",
+  "title": "Tool Rail",
+  "description": "Toolbar rail of tool buttons, vertical on the left or right edge or a row at the bottom, with group flyouts, for React Native.",
+  "category": "shell",
+  "tier": 1,
+  "a11yStatus": "unverified",
+  "platforms": [
+   "web"
+  ],
+  "markdown": "docs/components/shell/ToolRail.md"
+ },
+ {
+  "id": "shell/UnitInput",
+  "name": "UnitInput",
+  "title": "Unit Input",
+  "description": "Number field that parses and formats typed units from a UnitContext, with unit menu, min, max and arrow stepping, for React Native.",
+  "category": "input",
+  "tier": 1,
+  "a11yStatus": "reviewed-fail",
+  "platforms": [
+   "web"
+  ],
+  "markdown": "docs/components/shell/UnitInput.md"
+ },
+ {
+  "id": "shell/WorkspaceHost",
+  "name": "WorkspaceHost",
+  "title": "Workspace Host",
+  "description": "Workspace shell with mode tabs, per-mode dock layouts and Ctrl or Cmd+1..9 shortcuts, for React Native; web shortcuts.",
+  "category": "shell",
+  "tier": 1,
+  "a11yStatus": "unverified",
+  "platforms": [
+   "ios",
+   "web",
+   "macos"
+  ],
+  "markdown": "docs/components/shell/WorkspaceHost.md"
+ },
+ {
+  "id": "shell/WorkspacePresetSwitcher",
+  "name": "WorkspacePresetSwitcher",
+  "title": "Workspace Preset Switcher",
+  "description": "Menu to switch, save, rename, duplicate, reset and delete workspace layout presets, with undo delete, for React Native.",
+  "category": "shell",
+  "tier": 1,
+  "a11yStatus": "reviewed-fail",
+  "platforms": [
+   "web"
+  ],
+  "markdown": "docs/components/shell/WorkspacePresetSwitcher.md"
+ },
+ {
+  "id": "shell/a11y-audit",
+  "name": "A11yAuditModule",
+  "title": "a 11y audit",
+  "description": "a 11y audit, an app shell helper module. Exports auditAccessibility.",
+  "category": "shell",
+  "tier": 2,
+  "a11yStatus": "unverified",
+  "platforms": [],
+  "markdown": "docs/components/shell/a11y-audit.md"
+ },
+ {
+  "id": "shell/a11y-model",
+  "name": "A11yModelModule",
+  "title": "a 11y model",
+  "description": "a 11y model, an app shell state model. Exports initialA11yState, modalityAfterKey, motionDuration.",
+  "category": "shell",
+  "tier": 2,
+  "a11yStatus": "unverified",
+  "platforms": [],
+  "markdown": "docs/components/shell/a11y-model.md"
+ },
+ {
+  "id": "shell/asset-browser-model",
+  "name": "AssetBrowserModelModule",
+  "title": "asset browser model",
+  "description": "asset browser model, an app shell state model. Exports assetDisplayName, filterAssets, formatAssetBytes.",
+  "category": "shell",
+  "tier": 2,
+  "a11yStatus": "unverified",
+  "platforms": [],
+  "markdown": "docs/components/shell/asset-browser-model.md"
+ },
+ {
+  "id": "shell/contextual-toolbar-model",
+  "name": "ContextualToolbarModelModule",
+  "title": "contextual toolbar model",
+  "description": "contextual toolbar model, an app shell state model. Exports itemsForSelection, overflowDescription, splitOverflow.",
+  "category": "shell",
+  "tier": 2,
+  "a11yStatus": "unverified",
+  "platforms": [],
+  "markdown": "docs/components/shell/contextual-toolbar-model.md"
+ },
+ {
+  "id": "shell/dock-model",
+  "name": "DockModelModule",
+  "title": "dock model",
+  "description": "dock model, an app shell state model. Exports activatePanel, clampFloatingRect, closePanel.",
+  "category": "shell",
+  "tier": 2,
+  "a11yStatus": "unverified",
+  "platforms": [],
+  "markdown": "docs/components/shell/dock-model.md"
+ },
+ {
+  "id": "shell/document-tabs-model",
+  "name": "DocumentTabsModelModule",
+  "title": "document tabs model",
+  "description": "document tabs model, an app shell state model. Exports activeAfterClose, documentTabLabel, moveDocument.",
+  "category": "shell",
+  "tier": 2,
+  "a11yStatus": "unverified",
+  "platforms": [],
+  "markdown": "docs/components/shell/document-tabs-model.md"
+ },
+ {
+  "id": "shell/find-replace-model",
+  "name": "FindReplaceModelModule",
+  "title": "find replace model",
+  "description": "find replace model, an app shell state model. Exports findLiteralText, literalSearchToken, replaceLiteralText.",
+  "category": "shell",
+  "tier": 2,
+  "a11yStatus": "unverified",
+  "platforms": [],
+  "markdown": "docs/components/shell/find-replace-model.md"
+ },
+ {
+  "id": "shell/history-model",
+  "name": "HistoryModelModule",
+  "title": "history model",
+  "description": "history model, an app shell state model. Exports validateHistory.",
+  "category": "shell",
+  "tier": 2,
+  "a11yStatus": "unverified",
+  "platforms": [],
+  "markdown": "docs/components/shell/history-model.md"
+ },
+ {
+  "id": "shell/inspector-context",
+  "name": "InspectorContextModule",
+  "title": "Inspector Panel Context",
+  "description": "Inspector Panel Context, an app shell component. Also exports InspectorSectionContext.",
+  "category": "shell",
+  "tier": 2,
+  "a11yStatus": "unverified",
+  "platforms": [],
+  "markdown": "docs/components/shell/inspector-context.md"
+ },
+ {
+  "id": "shell/inspector-model",
+  "name": "InspectorModelModule",
+  "title": "inspector model",
+  "description": "inspector model, an app shell state model. Exports matchSummary, matchesQuery, matchingRowCount.",
+  "category": "shell",
+  "tier": 2,
+  "a11yStatus": "unverified",
+  "platforms": [],
+  "markdown": "docs/components/shell/inspector-model.md"
+ },
+ {
+  "id": "shell/keyboard-map",
+  "name": "KeyboardMapModule",
+  "title": "keyboard map",
+  "description": "keyboard map, an app shell helper module. Exports createKeyboardMap, isTextEditingBinding, reservedBindingReason.",
+  "category": "shell",
+  "tier": 2,
+  "a11yStatus": "unverified",
+  "platforms": [],
+  "markdown": "docs/components/shell/keyboard-map.md"
+ },
+ {
+  "id": "shell/precision",
+  "name": "PrecisionModule",
+  "title": "precision",
+  "description": "precision, an app shell helper module. Exports advancePrecisionGesture, assertRange, beginPrecisionGesture.",
+  "category": "shell",
+  "tier": 2,
+  "a11yStatus": "unverified",
+  "platforms": [],
+  "markdown": "docs/components/shell/precision.md"
+ },
+ {
+  "id": "shell/precision-scrubber-model",
+  "name": "PrecisionScrubberModelModule",
+  "title": "precision scrubber model",
+  "description": "precision scrubber model, an app shell state model. Exports createScrubberModel, initialScrubberState.",
+  "category": "shell",
+  "tier": 2,
+  "a11yStatus": "unverified",
+  "platforms": [],
+  "markdown": "docs/components/shell/precision-scrubber-model.md"
+ },
+ {
+  "id": "shell/preset-model",
+  "name": "PresetModelModule",
+  "title": "preset model",
+  "description": "preset model, an app shell state model. Exports filterPresets, galleryColumns, gridFocusTarget.",
+  "category": "shell",
+  "tier": 2,
+  "a11yStatus": "unverified",
+  "platforms": [],
+  "markdown": "docs/components/shell/preset-model.md"
+ },
+ {
+  "id": "shell/progress-model",
+  "name": "ProgressModelModule",
+  "title": "progress model",
+  "description": "progress model, an app shell state model. Exports jobActionLabel, validateFeedback.",
+  "category": "shell",
+  "tier": 2,
+  "a11yStatus": "unverified",
+  "platforms": [],
+  "markdown": "docs/components/shell/progress-model.md"
+ },
+ {
+  "id": "shell/ribbon-model",
+  "name": "RibbonModelModule",
+  "title": "ribbon model",
+  "description": "ribbon model, an app shell state model. Exports inlineGalleryItems, ribbonTabLabel, validateRibbon.",
+  "category": "shell",
+  "tier": 2,
+  "a11yStatus": "unverified",
+  "platforms": [],
+  "markdown": "docs/components/shell/ribbon-model.md"
+ },
+ {
+  "id": "shell/screen-reader-focus",
+  "name": "ScreenReaderFocusModule",
+  "title": "screen reader focus",
+  "description": "screen reader focus, an app shell helper module. Exports focusForScreenReader.",
+  "category": "shell",
+  "tier": 2,
+  "a11yStatus": "unverified",
+  "platforms": [
+   "web"
+  ],
+  "markdown": "docs/components/shell/screen-reader-focus.md"
+ },
+ {
+  "id": "shell/shell-keys",
+  "name": "ShellKeysModule",
+  "title": "shell keys",
+  "description": "shell keys, an app shell helper module. Exports arrowStep, nodeIsRTL, rovingTarget.",
+  "category": "shell",
+  "tier": 2,
+  "a11yStatus": "unverified",
+  "platforms": [],
+  "markdown": "docs/components/shell/shell-keys.md"
+ },
+ {
+  "id": "shell/shortcut-model",
+  "name": "ShortcutModelModule",
+  "title": "shortcut model",
+  "description": "shortcut model, an app shell state model. Exports bindingFromChord, bindingKeycaps, bindingSpoken.",
+  "category": "shell",
+  "tier": 2,
+  "a11yStatus": "unverified",
+  "platforms": [],
+  "markdown": "docs/components/shell/shortcut-model.md"
+ },
+ {
+  "id": "shell/slider-model",
+  "name": "SliderModelModule",
+  "title": "slider model",
+  "description": "slider model, an app shell state model. Exports angleAround, applySliderKey, fractionOf.",
+  "category": "shell",
+  "tier": 2,
+  "a11yStatus": "unverified",
+  "platforms": [],
+  "markdown": "docs/components/shell/slider-model.md"
+ },
+ {
+  "id": "shell/splitter-model",
+  "name": "SplitterModelModule",
+  "title": "splitter model",
+  "description": "splitter model, an app shell state model. Exports hingeBands, mirrorBands, resolveSplit.",
+  "category": "shell",
+  "tier": 2,
+  "a11yStatus": "unverified",
+  "platforms": [],
+  "markdown": "docs/components/shell/splitter-model.md"
+ },
+ {
+  "id": "shell/status-model",
+  "name": "StatusModelModule",
+  "title": "status model",
+  "description": "status model, an app shell state model. Exports activityAnnouncement, formatElapsed, formatZoom.",
+  "category": "shell",
+  "tier": 2,
+  "a11yStatus": "unverified",
+  "platforms": [],
+  "markdown": "docs/components/shell/status-model.md"
+ },
+ {
+  "id": "shell/tool-rail-model",
+  "name": "ToolRailModelModule",
+  "title": "tool rail model",
+  "description": "tool rail model, an app shell state model. Exports shownVariantId, toolIsActive, validateRailTools.",
+  "category": "shell",
+  "tier": 2,
+  "a11yStatus": "unverified",
+  "platforms": [],
+  "markdown": "docs/components/shell/tool-rail-model.md"
+ },
+ {
+  "id": "shell/unit-expression",
+  "name": "UnitExpressionModule",
+  "title": "unit expression",
+  "description": "unit expression, an app shell helper module. Exports convertFromBase, formatUnitValue, parseUnitExpression.",
+  "category": "shell",
+  "tier": 2,
+  "a11yStatus": "unverified",
+  "platforms": [],
+  "markdown": "docs/components/shell/unit-expression.md"
+ },
+ {
+  "id": "shell/useOwnedAction",
+  "name": "UseOwnedActionModule",
+  "title": "use Owned Action",
+  "description": "use Owned Action, an app shell hook. Exports useOwnedAction.",
+  "category": "shell",
+  "tier": 2,
+  "a11yStatus": "unverified",
+  "platforms": [],
+  "markdown": "docs/components/shell/useOwnedAction.md"
+ },
+ {
+  "id": "shell/workspace-model",
+  "name": "WorkspaceModelModule",
+  "title": "workspace model",
+  "description": "workspace model, an app shell state model. Exports documentLabel, layoutForMode, modeAnnouncement.",
+  "category": "shell",
+  "tier": 2,
+  "a11yStatus": "unverified",
+  "platforms": [],
+  "markdown": "docs/components/shell/workspace-model.md"
+ },
+ {
+  "id": "shell/workspace-preset-model",
+  "name": "WorkspacePresetModelModule",
+  "title": "workspace preset model",
+  "description": "workspace preset model, an app shell state model. Exports copyName, layoutsEqual, presetActions.",
+  "category": "shell",
+  "tier": 2,
+  "a11yStatus": "unverified",
+  "platforms": [],
+  "markdown": "docs/components/shell/workspace-preset-model.md"
+ },
+ {
+  "id": "styles",
+  "name": "StylesModule",
+  "title": "styles",
+  "description": "styles, a UI helper module. Exports joinClasses.",
+  "category": "primitive",
+  "tier": 2,
+  "a11yStatus": "unverified",
+  "platforms": [],
+  "markdown": "docs/components/styles.md"
+ },
+ {
+  "id": "theme/NightScope",
+  "name": "NightScope",
+  "title": "Night Scope",
+  "description": "Wrapper that applies a named Uniwind theme scheme to its subtree, for React Native and web.",
+  "category": "primitive",
+  "tier": 1,
+  "a11yStatus": "reviewed-pass",
+  "platforms": [],
+  "markdown": "docs/components/theme/NightScope.md"
+ },
+ {
+  "id": "theme/TronThemeProvider",
+  "name": "TronThemeProvider",
+  "title": "Tron Theme Provider",
+  "description": "Tron Theme Provider, a theme component. Props: theme, colorScheme.",
+  "category": "primitive",
+  "tier": 2,
+  "a11yStatus": "unverified",
+  "platforms": [
+   "ios",
+   "android",
+   "web"
+  ],
+  "markdown": "docs/components/theme/TronThemeProvider.md"
+ },
+ {
+  "id": "useLocalStore",
+  "name": "UseLocalStoreModule",
+  "title": "use Local Store",
+  "description": "use Local Store, a UI hook. Exports useLocalStore.",
+  "category": "primitive",
+  "tier": 2,
+  "a11yStatus": "unverified",
+  "platforms": [],
+  "markdown": "docs/components/useLocalStore.md"
+ },
+ {
+  "id": "window/WindowTitleBar",
+  "name": "WindowTitleBar",
+  "title": "Window Title Bar",
+  "description": "Custom window title bar with macOS or Windows close, minimize and zoom controls and an edited marker, for React Native.",
+  "category": "shell",
+  "tier": 1,
+  "a11yStatus": "reviewed-fail",
+  "platforms": [],
+  "markdown": "docs/components/window/WindowTitleBar.md"
+ },
+ {
+  "id": "core/folds",
+  "name": "FoldsModule",
+  "title": "FoldsModule",
+  "description": "",
+  "category": "primitive",
+  "tier": 2,
+  "a11yStatus": "unverified",
+  "platforms": [],
+  "markdown": "docs/components/core/folds.md"
+ },
+ {
+  "id": "core/overlays",
+  "name": "OverlaysModule",
+  "title": "OverlaysModule",
+  "description": "",
+  "category": "primitive",
+  "tier": 2,
+  "a11yStatus": "unverified",
+  "platforms": [],
+  "markdown": "docs/components/core/overlays.md"
+ },
+ {
+  "id": "core/presets/tron",
+  "name": "TronModule",
+  "title": "TronModule",
+  "description": "",
+  "category": "primitive",
+  "tier": 2,
+  "a11yStatus": "unverified",
+  "platforms": [],
+  "markdown": "docs/components/core/presets/tron.md"
+ },
+ {
+  "id": "core/theme",
+  "name": "ThemeModule",
+  "title": "ThemeModule",
+  "description": "",
+  "category": "primitive",
+  "tier": 2,
+  "a11yStatus": "unverified",
+  "platforms": [],
+  "markdown": "docs/components/core/theme.md"
+ },
+ {
+  "id": "core/window-chrome",
+  "name": "WindowChromeModule",
+  "title": "WindowChromeModule",
+  "description": "",
+  "category": "primitive",
+  "tier": 2,
+  "a11yStatus": "unverified",
+  "platforms": [],
+  "markdown": "docs/components/core/window-chrome.md"
+ },
+ {
+  "id": "core/window-lifecycle",
+  "name": "WindowLifecycleModule",
+  "title": "WindowLifecycleModule",
+  "description": "",
+  "category": "primitive",
+  "tier": 2,
+  "a11yStatus": "unverified",
+  "platforms": [],
+  "markdown": "docs/components/core/window-lifecycle.md"
+ }
+]

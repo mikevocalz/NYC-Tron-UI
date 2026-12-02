@@ -1,0 +1,30 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "gestures/adjust-keys",
+  "title": "adjust keys",
+  "description": "adjust keys, a gesture helper module. Exports adjustKey.",
+  "files": [
+    {
+      "path": "packages/ui/src/components/gestures/adjust-keys.ts",
+      "content": "/** What a key press asks an adjustable control to do; see {@linkcode adjustKey}. */\nexport type AdjustIntent=\n  |{readonly kind:\"step\";readonly direction:-1|1}\n  |{readonly kind:\"page\";readonly direction:-1|1}\n  |{readonly kind:\"min\"}\n  |{readonly kind:\"max\"}\n  |{readonly kind:\"cancel\"};\n\n/**\n * Maps a key name to an adjustable-control intent, following the ARIA slider\n * pattern: arrows step, Page Up/Down take a large step, Home/End jump to the ends,\n * Escape cancels a drag. With `rtl`, Left increases and Right decreases, so the\n * arrow keys follow a track drawn right to left. Up/Down never flip.\n */\nexport function adjustKey(key:string|undefined,rtl=false):AdjustIntent|undefined{\n  switch(key){\n    case \"ArrowRight\":return {kind:\"step\",direction:rtl?-1:1};\n    case \"ArrowLeft\":return {kind:\"step\",direction:rtl?1:-1};\n    case \"ArrowUp\":return {kind:\"step\",direction:1};\n    case \"ArrowDown\":return {kind:\"step\",direction:-1};\n    case \"PageUp\":return {kind:\"page\",direction:1};\n    case \"PageDown\":return {kind:\"page\",direction:-1};\n    case \"Home\":return {kind:\"min\"};\n    case \"End\":return {kind:\"max\"};\n    case \"Escape\":return {kind:\"cancel\"};\n    default:return undefined;\n  }\n}\n",
+      "type": "registry:lib",
+      "target": "@components/nyc-tron/ui/components/gestures/adjust-keys.ts"
+    }
+  ],
+  "meta": {
+    "tier": 2,
+    "docs": "generated",
+    "platforms": [],
+    "a11yStatus": "unverified",
+    "package": "@nyc-tron/ui",
+    "subpath": "@nyc-tron/ui/components/gestures/adjust-keys",
+    "exports": [
+      "AdjustIntent",
+      "adjustKey"
+    ]
+  },
+  "categories": [
+    "primitive"
+  ],
+  "type": "registry:lib"
+}

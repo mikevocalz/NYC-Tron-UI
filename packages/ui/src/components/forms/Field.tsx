@@ -13,6 +13,8 @@ import {
   fieldControlProps, fieldIds, fieldLabelText,
   type FieldControlProps, type FieldIds, type FieldState,
 } from "./field-model.ts";
+import { space, border } from "../../tokens.ts";
+import { tokens } from "./Field.tokens.ts";
 
 export type { FieldControlProps, FieldIds, FieldState } from "./field-model.ts";
 
@@ -29,7 +31,7 @@ export function useFieldIds():FieldIds|null {
 }
 
 // Web only: keeps words in the accessible name without drawing them.
-const visuallyHidden={position:"absolute",width:1,height:1,margin:-1,padding:0,overflow:"hidden",borderWidth:0} as const;
+const visuallyHidden={position:"absolute",width:1,height:1,margin:tokens.spaceN0_25,padding:space[0],overflow:"hidden",borderWidth:border[0]} as const;
 
 /** Props for {@linkcode Label}. */
 export interface LabelProps extends Omit<TextProps,"children"> {

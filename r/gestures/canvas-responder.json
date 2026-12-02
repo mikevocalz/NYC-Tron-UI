@@ -1,0 +1,34 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "gestures/canvas-responder",
+  "title": "canvas responder",
+  "description": "canvas responder, a gesture helper module. Exports createCanvasResponder.",
+  "files": [
+    {
+      "path": "packages/ui/src/components/gestures/canvas-responder.ts",
+      "content": "import {PanResponder,Platform,type GestureResponderEvent,type PanResponderCallbacks,type PanResponderGestureState} from \"react-native\";\n\ntype Pointer = {\n  pointerId:number;button:number;isPrimary?:boolean;clientX:number;clientY:number;pageX:number;pageY:number;\n  altKey?:boolean;shiftKey?:boolean;ctrlKey?:boolean;metaKey?:boolean;\n};\ntype Surface = {\n  focus?(options?:{preventScroll?:boolean}):void;\n  getBoundingClientRect():{left:number;top:number};\n  setPointerCapture(id:number):void;\n  releasePointerCapture(id:number):void;\n  hasPointerCapture(id:number):boolean;\n};\ntype PointerEvent = {\n  nativeEvent:Pointer;currentTarget:Surface;\n  preventDefault():void;\n};\n\n/**\n * Canvas gesture transport. Native keeps PanResponder. Web uses actual pointer\n * capture because RN Web deliberately excludes Alt/Ctrl mouse presses from its\n * responder system, while canvas tools need those modifiers for editing.\n * Pointer positions are normalized to the same local/page coordinate contract.\n */\nexport function createCanvasResponder(config:PanResponderCallbacks):ReturnType<typeof PanResponder.create>{\n  if(Platform.OS!==\"web\")return PanResponder.create(config);\n  let active:{id:number;surface:Surface;x:number;y:number;pageX:number;pageY:number}|undefined;\n  const normalize=(event:PointerEvent):[GestureResponderEvent,PanResponderGestureState]=>{\n    const n=event.nativeEvent,rect=event.currentTarget.getBoundingClientRect();\n    const start=active??{x:n.clientX,y:n.clientY,pageX:n.pageX,pageY:n.pageY};\n    const nativeEvent={...n,locationX:n.clientX-rect.left,locationY:n.clientY-rect.top,\n      altKey:n.altKey,shiftKey:n.shiftKey,ctrlKey:n.ctrlKey,metaKey:n.metaKey,\n      pageX:n.pageX,pageY:n.pageY,touches:[{pageX:n.pageX,pageY:n.pageY}]};\n    const gesture={stateID:n.pointerId,moveX:n.pageX,moveY:n.pageY,x0:start.pageX,y0:start.pageY,\n      dx:n.clientX-start.x,dy:n.clientY-start.y,vx:0,vy:0,numberActiveTouches:1};\n    // These are event/coordinate adapters only; no native resource is fabricated.\n    return [{nativeEvent,preventDefault:()=>event.preventDefault()} as unknown as GestureResponderEvent,gesture as PanResponderGestureState];\n  };\n  const release=()=>{\n    const owner=active;active=undefined;\n    if(owner?.surface.hasPointerCapture(owner.id))owner.surface.releasePointerCapture(owner.id);\n  };\n  const handlers={\n    onPointerDown(event:PointerEvent){\n      const n=event.nativeEvent;\n      if(active){const args=normalize(event);args[1].numberActiveTouches=2;try{config.onPanResponderTerminate?.(...args);}finally{release();}return;}\n      if(n.button!==0||n.isPrimary===false)return;\n      const args=normalize(event);\n      if(config.onStartShouldSetPanResponder?.(...args)===false)return;\n      event.preventDefault();\n      event.currentTarget.focus?.({preventScroll:true});\n      active={id:n.pointerId,surface:event.currentTarget,x:n.clientX,y:n.clientY,pageX:n.pageX,pageY:n.pageY};\n      event.currentTarget.setPointerCapture(n.pointerId);\n      config.onPanResponderGrant?.(...normalize(event));\n    },\n    onPointerMove(event:PointerEvent){if(active?.id===event.nativeEvent.pointerId)config.onPanResponderMove?.(...normalize(event));},\n    onPointerUp(event:PointerEvent){\n      if(active?.id!==event.nativeEvent.pointerId)return;\n      try{config.onPanResponderRelease?.(...normalize(event));}finally{release();}\n    },\n    onPointerCancel(event:PointerEvent){\n      if(active?.id!==event.nativeEvent.pointerId)return;\n      try{config.onPanResponderTerminate?.(...normalize(event));}finally{release();}\n    },\n    onLostPointerCapture(event:PointerEvent){\n      if(active?.id!==event.nativeEvent.pointerId)return;\n      try{config.onPanResponderTerminate?.(...normalize(event));}finally{release();}\n    },\n  };\n  return {panHandlers:handlers as unknown as ReturnType<typeof PanResponder.create>[\"panHandlers\"],getInteractionHandle:()=>undefined};\n}\n",
+      "type": "registry:lib",
+      "target": "@components/nyc-tron/ui/components/gestures/canvas-responder.ts"
+    }
+  ],
+  "meta": {
+    "tier": 2,
+    "docs": "generated",
+    "platforms": [
+      "web"
+    ],
+    "a11yStatus": "unverified",
+    "package": "@nyc-tron/ui",
+    "subpath": "@nyc-tron/ui/components/gestures/canvas-responder",
+    "exports": [
+      "createCanvasResponder"
+    ],
+    "peers": {
+      "react-native": ">=0.88.0"
+    }
+  },
+  "categories": [
+    "primitive"
+  ],
+  "type": "registry:lib"
+}

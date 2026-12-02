@@ -11,6 +11,7 @@ import { AccessibilityInfo, Animated, Easing, Text, View } from "react-native";
 import { joinClasses } from "../styles.ts";
 import { createSystemFlag } from "./progress-model.ts";
 import { resolveProgressBar, type ProgressBarProps, type ProgressBarTone } from "./ProgressBar.types.ts";
+import { space } from "../../tokens.ts";
 
 const FILL:Record<ProgressBarTone,string>={default:"bg-primary",success:"bg-success",danger:"bg-danger"};
 /** Width of the moving segment, and of the static segment under reduced motion. */
@@ -58,7 +59,7 @@ export function KitProgressBar(props:ProgressBarProps) {
 
   const fill=joinClasses("h-full",styled&&"rounded-full",styled&&FILL[tone],fillClassName);
   return (
-    <View {...rest} ref={ref} style={[{gap:6},style]} accessible
+    <View {...rest} ref={ref} style={[{gap:space[1.5]},style]} accessible
       accessibilityRole="progressbar"
       accessibilityLabel={a11y.accessibilityLabel}
       accessibilityState={{...accessibilityState,busy:a11y.busy}}
