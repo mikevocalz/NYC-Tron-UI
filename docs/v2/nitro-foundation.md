@@ -17,3 +17,14 @@ Run the inventory with `node tooling/v2/host-import-inventory.mjs`. It reports l
 ## Required review
 
 Read [AGENTS](../../AGENTS.md), [NYC-Tron skill](../../skills/nyc-tron-ui/SKILL.md), [native feel](../EXACT_NATIVE_FEEL.md) and [no-ai-slop](https://github.com/mikevocalz/nyc-mon/blob/5ed8cf8322c685c86dbe03f4ac7b801255d1b907/skills/no-ai-slop/SKILL.md) before editing or documenting. Use [impeccable](https://github.com/mikevocalz/nyc-mon/blob/5ed8cf8322c685c86dbe03f4ac7b801255d1b907/skills/impeccable/SKILL.md) for visual and interaction review, [expo-design-system](https://github.com/expo/skills/blob/a857fb5364531d58c6e702b3398acfbf40bbaf4b/plugins/expo/skills/expo-design-system/SKILL.md) (including its native-slop reference) for design drift, and [api-design](https://github.com/mikevocalz/nyc-mon/blob/5ed8cf8322c685c86dbe03f4ac7b801255d1b907/skills/margelo/api-design/SKILL.md) for contract review. Use principal/distinguished native engineers and an independent accessibility and runtime reviewer as workstream roles. Record loaded skill revision and relevant findings with the patch. No claim of a delegated agent, compiled binary, simulator run, or device pass without evidence. No v1 release or npm publication from this branch. Keep the existing public component subpaths, behavior, app-owned tokens, state and third-party notices. General UI belongs to Tron; editor controls belong to Nitro Forge (D10).
+
+## Single-host package check
+
+NitroUI 0.3.0 uses Nitro v1 nightly `.137` ([upstream manifest](https://github.com/margelo/nitro-ui/blob/478d23ed8352e181aec72e0acc9b09f22d149205/package.json)); the Universal Spatial Starter currently pins Nitro v1 nightly `.138`. These are separate from the npm stable `0.37.x` line. An npm resolution of `nitro-ui-renderer@0.3.0` and `nitro-ui-runtime@0.3.0` in one fixture with a direct `nitro-core@1.0.0-alpha.nightly.138.g43e09c161101` produced root `.138` and nested `.137` copies. Do not use this mix as a single native runtime or force an override on this evidence. Independent hosts can keep independent pins.
+
+```sh
+node --test tooling/v2/nitro/tests/nitro-runtime-lock.test.mjs
+node tooling/v2/nitro/nitro-runtime-lock.mjs /path/to/host/package-lock.json
+```
+
+The diagnostic checks resolved versions in one npm v2/v3 lockfile. It does not inspect pnpm lockfiles, guarantee a single linked native runtime, prove ABI compatibility, or change any production dependencies. Native acceptance still requires generated bindings, autolinking/link checks, and real standalone and Fabric host builds.
