@@ -50,7 +50,7 @@
   "inputs": [
     {
       "path": "docs/api-signatures.json",
-      "sha256": "d9882b4b3d59d4b75f19a05793a332aa781a8861c14dace0861d80f6538090a9"
+      "sha256": "c60a41c49a70fa7f72f0bec48d7439f38d61f1f3a68bc840ce9c1626b2478c17"
     },
     {
       "path": "docs/api-signatures-windows.json",
@@ -71,7 +71,7 @@
   ],
   "summary": {
     "packageCount": 16,
-    "publicSymbolExportCount": 1580,
+    "publicSymbolExportCount": 1583,
     "componentCount": 183,
     "declarationIdentityCount": 162,
     "proposedStable": 10,
@@ -15506,6 +15506,27 @@
       "reason": "type-only declaration",
       "exports": [
         "@nyc-tron/ui/components/data/DataTable#DataTableProps"
+      ]
+    },
+    {
+      "declarationIdentity": "@nyc-tron/ui/dist/components/data/DataTable.d.ts#DataTableSelection",
+      "reason": "type-only declaration",
+      "exports": [
+        "@nyc-tron/ui/components/data/DataTable#DataTableSelection"
+      ]
+    },
+    {
+      "declarationIdentity": "@nyc-tron/ui/dist/components/data/DataTable.d.ts#DataTableServerPagination",
+      "reason": "type-only declaration",
+      "exports": [
+        "@nyc-tron/ui/components/data/DataTable#DataTableServerPagination"
+      ]
+    },
+    {
+      "declarationIdentity": "@nyc-tron/ui/dist/components/data/DataTable.d.ts#DataTableServerSorting",
+      "reason": "type-only declaration",
+      "exports": [
+        "@nyc-tron/ui/components/data/DataTable#DataTableServerSorting"
       ]
     },
     {

@@ -3232,6 +3232,15 @@
             "DataTableProps": [
               "@nyc-tron/ui/dist/components/data/DataTable.d.ts#DataTableProps"
             ],
+            "DataTableSelection": [
+              "@nyc-tron/ui/dist/components/data/DataTable.d.ts#DataTableSelection"
+            ],
+            "DataTableServerPagination": [
+              "@nyc-tron/ui/dist/components/data/DataTable.d.ts#DataTableServerPagination"
+            ],
+            "DataTableServerSorting": [
+              "@nyc-tron/ui/dist/components/data/DataTable.d.ts#DataTableServerSorting"
+            ],
             "TronColumnDef": [
               "@nyc-tron/ui/dist/components/data/DataTable.d.ts#TronColumnDef"
             ]
@@ -10702,7 +10711,7 @@
     },
     "@nyc-tron/ui/dist/components/data/DataTable.d.ts#DataTable": {
       "signatures": [
-        "export declare function DataTable<T extends RowData>({ data, columns, getRowId, onRowPress, width, layout, cardsBelow, minColumnWidth, getColumnLabel, renderCard, rowHeight, headerHeight, maxHeight, emptyLabel, sortable, className, headerClassName, rowClassName, cellClassName, unstyled, onLayout, style, ...rest }: DataTableProps<T>): import(\"react\").JSX.Element;"
+        "export declare function DataTable<T extends RowData>({ data, columns, getRowId, onRowPress, width, layout, cardsBelow, minColumnWidth, getColumnLabel, renderCard, serverPagination, serverSorting, selection, searchSlot, filterSlot, renderBulkActions, rowHeight, headerHeight, maxHeight, emptyLabel, sortable, className, headerClassName, rowClassName, cellClassName, unstyled, onLayout, style, ...rest }: DataTableProps<T>): import(\"react\").JSX.Element;"
       ],
       "references": [
         "@nyc-tron/ui/dist/components/data/DataTable.d.ts#DataTableProps",
@@ -10714,11 +10723,14 @@
     },
     "@nyc-tron/ui/dist/components/data/DataTable.d.ts#DataTableProps": {
       "signatures": [
-        "export interface DataTableProps<T extends RowData> extends Omit<ViewProps, \"children\"> {\n    readonly data: readonly T[];\n    readonly columns: TronColumnDef<T>[];\n    readonly getRowId?: (row: T) => string;\n    readonly onRowPress?: (row: T) => void;\n    readonly width?: number;\n    readonly layout?: DataTableLayout;\n    readonly cardsBelow?: number;\n    readonly minColumnWidth?: number;\n    readonly getColumnLabel?: (columnId: string) => string;\n    readonly renderCard?: (row: Row<typeof features, T>) => ReactNode;\n    readonly rowHeight?: number;\n    readonly headerHeight?: number;\n    readonly maxHeight?: number;\n    readonly emptyLabel?: string;\n    readonly sortable?: boolean;\n    readonly className?: string;\n    readonly headerClassName?: string;\n    readonly rowClassName?: string;\n    readonly cellClassName?: string;\n    readonly unstyled?: boolean;\n}"
+        "export interface DataTableProps<T extends RowData> extends Omit<ViewProps, \"children\"> {\n    readonly data: readonly T[];\n    readonly columns: TronColumnDef<T>[];\n    readonly getRowId?: (row: T) => string;\n    readonly onRowPress?: (row: T) => void;\n    readonly width?: number;\n    readonly layout?: DataTableLayout;\n    readonly cardsBelow?: number;\n    readonly minColumnWidth?: number;\n    readonly getColumnLabel?: (columnId: string) => string;\n    readonly renderCard?: (row: Row<typeof sortFeatures, T>) => ReactNode;\n    readonly serverPagination?: DataTableServerPagination;\n    readonly serverSorting?: DataTableServerSorting;\n    readonly selection?: DataTableSelection<T>;\n    readonly searchSlot?: ReactNode;\n    readonly filterSlot?: ReactNode;\n    readonly renderBulkActions?: (ids: readonly string[]) => ReactNode;\n    readonly rowHeight?: number;\n    readonly headerHeight?: number;\n    readonly maxHeight?: number;\n    readonly emptyLabel?: string;\n    readonly sortable?: boolean;\n    readonly className?: string;\n    readonly headerClassName?: string;\n    readonly rowClassName?: string;\n    readonly cellClassName?: string;\n    readonly unstyled?: boolean;\n}"
       ],
       "references": [
+        "@nyc-tron/ui/dist/components/data/DataTable.d.ts#DataTableSelection",
+        "@nyc-tron/ui/dist/components/data/DataTable.d.ts#DataTableServerPagination",
+        "@nyc-tron/ui/dist/components/data/DataTable.d.ts#DataTableServerSorting",
         "@nyc-tron/ui/dist/components/data/DataTable.d.ts#TronColumnDef",
-        "@nyc-tron/ui/dist/components/data/DataTable.d.ts#features",
+        "@nyc-tron/ui/dist/components/data/DataTable.d.ts#sortFeatures",
         "@nyc-tron/ui/dist/components/data/table-layout.d.ts#DataTableLayout",
         "@tanstack/table-core@9.3.1/dist/types/Row.d.ts#Row",
         "@tanstack/table-core@9.3.1/dist/types/type-utils.d.ts#RowData",
@@ -10727,19 +10739,47 @@
         "typescript@6.0.3/lib/lib.es5.d.ts#Omit"
       ]
     },
-    "@nyc-tron/ui/dist/components/data/DataTable.d.ts#TronColumnDef": {
+    "@nyc-tron/ui/dist/components/data/DataTable.d.ts#DataTableSelection": {
       "signatures": [
-        "export type TronColumnDef<T extends RowData> = ColumnDef<typeof features, T, unknown>;"
+        "export interface DataTableSelection<T extends RowData> {\n    readonly value: RowSelectionState;\n    readonly onChange: OnChangeFn<RowSelectionState>;\n    readonly canSelect?: (row: T) => boolean;\n    readonly getRowLabel?: (row: T) => string;\n}"
       ],
       "references": [
-        "@nyc-tron/ui/dist/components/data/DataTable.d.ts#features",
+        "@tanstack/table-core@9.3.1/dist/features/row-selection/rowSelectionFeature.types.d.ts#RowSelectionState",
+        "@tanstack/table-core@9.3.1/dist/types/type-utils.d.ts#OnChangeFn",
+        "@tanstack/table-core@9.3.1/dist/types/type-utils.d.ts#RowData"
+      ]
+    },
+    "@nyc-tron/ui/dist/components/data/DataTable.d.ts#DataTableServerPagination": {
+      "signatures": [
+        "export interface DataTableServerPagination {\n    readonly value: PaginationState;\n    readonly rowCount: number;\n    readonly onChange: OnChangeFn<PaginationState>;\n}"
+      ],
+      "references": [
+        "@tanstack/table-core@9.3.1/dist/features/row-pagination/rowPaginationFeature.types.d.ts#PaginationState",
+        "@tanstack/table-core@9.3.1/dist/types/type-utils.d.ts#OnChangeFn"
+      ]
+    },
+    "@nyc-tron/ui/dist/components/data/DataTable.d.ts#DataTableServerSorting": {
+      "signatures": [
+        "export interface DataTableServerSorting {\n    readonly value: SortingState;\n    readonly onChange: OnChangeFn<SortingState>;\n}"
+      ],
+      "references": [
+        "@tanstack/table-core@9.3.1/dist/features/row-sorting/rowSortingFeature.types.d.ts#SortingState",
+        "@tanstack/table-core@9.3.1/dist/types/type-utils.d.ts#OnChangeFn"
+      ]
+    },
+    "@nyc-tron/ui/dist/components/data/DataTable.d.ts#TronColumnDef": {
+      "signatures": [
+        "export type TronColumnDef<T extends RowData> = ColumnDef<typeof sortFeatures, T, unknown>;"
+      ],
+      "references": [
+        "@nyc-tron/ui/dist/components/data/DataTable.d.ts#sortFeatures",
         "@tanstack/table-core@9.3.1/dist/types/ColumnDef.d.ts#ColumnDef",
         "@tanstack/table-core@9.3.1/dist/types/type-utils.d.ts#RowData"
       ]
     },
-    "@nyc-tron/ui/dist/components/data/DataTable.d.ts#features": {
+    "@nyc-tron/ui/dist/components/data/DataTable.d.ts#sortFeatures": {
       "signatures": [
-        "declare const features: {\n    rowSortingFeature: import(\"@tanstack/react-table\").TableFeature;\n    sortedRowModel: (table: import(\"@tanstack/react-table\").Table<any, any>) => () => import(\"@tanstack/react-table\").RowModel<any, any>;\n    sortFns: {\n        alphanumeric: import(\"@tanstack/react-table\").CreatedSortFn<any, any>;\n        alphanumericCaseSensitive: import(\"@tanstack/react-table\").CreatedSortFn<any, any>;\n        basic: import(\"@tanstack/react-table\").CreatedSortFn<any, any>;\n        datetime: import(\"@tanstack/react-table\").CreatedSortFn<any, any>;\n        text: import(\"@tanstack/react-table\").CreatedSortFn<any, any>;\n        textCaseSensitive: import(\"@tanstack/react-table\").CreatedSortFn<any, any>;\n    };\n};"
+        "declare const sortFeatures: {\n    rowSortingFeature: import(\"@tanstack/react-table\").TableFeature;\n    sortedRowModel: (table: import(\"@tanstack/react-table\").Table<any, any>) => () => import(\"@tanstack/react-table\").RowModel<any, any>;\n    sortFns: {\n        alphanumeric: import(\"@tanstack/react-table\").CreatedSortFn<any, any>;\n        alphanumericCaseSensitive: import(\"@tanstack/react-table\").CreatedSortFn<any, any>;\n        basic: import(\"@tanstack/react-table\").CreatedSortFn<any, any>;\n        datetime: import(\"@tanstack/react-table\").CreatedSortFn<any, any>;\n        text: import(\"@tanstack/react-table\").CreatedSortFn<any, any>;\n        textCaseSensitive: import(\"@tanstack/react-table\").CreatedSortFn<any, any>;\n    };\n};"
       ],
       "references": [
         "@tanstack/react-table@9.3.1/dist/index.d.ts#$module",
@@ -16368,6 +16408,24 @@
         "export interface RowModel<in out TFeatures extends TableFeatures, in out TData extends RowData> {\n    rows: Array<Row<TFeatures, TData>>;\n    flatRows: Array<Row<TFeatures, TData>>;\n    rowsById: Record<string, Row<TFeatures, TData>>;\n}"
       ]
     },
+    "@tanstack/table-core@9.3.1/dist/features/row-pagination/rowPaginationFeature.types.d.ts#PaginationState": {
+      "package": "@tanstack/table-core",
+      "version": "9.3.1",
+      "file": "dist/features/row-pagination/rowPaginationFeature.types.d.ts",
+      "symbol": "PaginationState",
+      "signatures": [
+        "export interface PaginationState {\n    pageIndex: number;\n    pageSize: number;\n}"
+      ]
+    },
+    "@tanstack/table-core@9.3.1/dist/features/row-selection/rowSelectionFeature.types.d.ts#RowSelectionState": {
+      "package": "@tanstack/table-core",
+      "version": "9.3.1",
+      "file": "dist/features/row-selection/rowSelectionFeature.types.d.ts",
+      "symbol": "RowSelectionState",
+      "signatures": [
+        "export type RowSelectionState = Record<string, true>;"
+      ]
+    },
     "@tanstack/table-core@9.3.1/dist/features/row-sorting/rowSortingFeature.types.d.ts#CreatedSortFn": {
       "package": "@tanstack/table-core",
       "version": "9.3.1",
@@ -16375,6 +16433,15 @@
       "symbol": "CreatedSortFn",
       "signatures": [
         "export interface CreatedSortFn<in out TFeatures extends TableFeatures, in out TData extends RowData> extends SortFnDef<TFeatures, TData> {\n    <TRowFeatures extends TableFeatures, TRowData extends RowData>(rowA: Row<TRowFeatures, TRowData>, rowB: Row<TRowFeatures, TRowData>, columnId: string): number;\n}"
+      ]
+    },
+    "@tanstack/table-core@9.3.1/dist/features/row-sorting/rowSortingFeature.types.d.ts#SortingState": {
+      "package": "@tanstack/table-core",
+      "version": "9.3.1",
+      "file": "dist/features/row-sorting/rowSortingFeature.types.d.ts",
+      "symbol": "SortingState",
+      "signatures": [
+        "export type SortingState = Array<ColumnSort>;"
       ]
     },
     "@tanstack/table-core@9.3.1/dist/types/ColumnDef.d.ts#ColumnDef": {
@@ -16411,6 +16478,15 @@
       "symbol": "TableFeature",
       "signatures": [
         "export interface TableFeature {\n    assignCellPrototype?: <TFeatures extends TableFeatures, TData extends RowData>(prototype: Record<string, any>, table: Table<TFeatures, TData>) => void;\n    assignColumnPrototype?: <TFeatures extends TableFeatures, TData extends RowData>(prototype: Record<string, any>, table: Table<TFeatures, TData>) => void;\n    assignHeaderPrototype?: <TFeatures extends TableFeatures, TData extends RowData>(prototype: Record<string, any>, table: Table<TFeatures, TData>) => void;\n    assignRowPrototype?: <TFeatures extends TableFeatures, TData extends RowData>(prototype: Record<string, any>, table: Table<TFeatures, TData>) => void;\n    constructTableAPIs?: <TFeatures extends TableFeatures, TData extends RowData>(table: Table<TFeatures, TData>) => void;\n    getDefaultColumnDef?: <TFeatures extends TableFeatures, TData extends RowData, TValue extends CellData = CellData>() => ColumnDefBase_All<TFeatures, TData, TValue>;\n    getDefaultTableOptions?: <TFeatures extends TableFeatures, TData extends RowData>(table: Table<TFeatures, TData>) => Partial<TableOptions_All<TFeatures, TData>>;\n    getInitialState?: (initialState: Partial<TableState_All>) => TableState_All;\n    initTableInstanceData?: <TFeatures extends TableFeatures, TData extends RowData>(table: Table<TFeatures, TData>) => void;\n    initCellInstanceData?: <TFeatures extends TableFeatures, TData extends RowData, TValue extends CellData = CellData>(cell: Cell<TFeatures, TData, TValue>) => void;\n    initColumnInstanceData?: <TFeatures extends TableFeatures, TData extends RowData, TValue extends CellData = CellData>(column: Column<TFeatures, TData, TValue>) => void;\n    initHeaderGroupInstanceData?: <TFeatures extends TableFeatures, TData extends RowData>(headerGroup: HeaderGroup<TFeatures, TData>) => void;\n    initHeaderInstanceData?: <TFeatures extends TableFeatures, TData extends RowData, TValue extends CellData = CellData>(header: Header<TFeatures, TData, TValue>) => void;\n    initRowInstanceData?: <TFeatures extends TableFeatures, TData extends RowData>(row: Row<TFeatures, TData>) => void;\n    resetTableInstanceData?: <TFeatures extends TableFeatures, TData extends RowData>(table: Table<TFeatures, TData>) => void;\n}"
+      ]
+    },
+    "@tanstack/table-core@9.3.1/dist/types/type-utils.d.ts#OnChangeFn": {
+      "package": "@tanstack/table-core",
+      "version": "9.3.1",
+      "file": "dist/types/type-utils.d.ts",
+      "symbol": "OnChangeFn",
+      "signatures": [
+        "export type OnChangeFn<T> = (updaterOrValue: Updater<T>) => void;"
       ]
     },
     "@tanstack/table-core@9.3.1/dist/types/type-utils.d.ts#RowData": {

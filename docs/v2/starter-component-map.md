@@ -19,7 +19,7 @@ This integration adds the following preview subpaths on top of that successor. T
 | `@nyc-tron/ui/components/files/UploadManager` | Renders caller-owned transfers; retry/cancel/remove are caller callbacks. No upload or storage authority. |
 | `@nyc-tron/expo-controls/CalendarDateRangePicker` | Ordered civil dates, caller-owned presets, cleared/incomplete state, and platform dispatch through the existing date picker. No appointment timezone conversion. |
 
-DataTable server pagination, semantic table parity, complete shared form bindings, portable month grid and the remaining components below are still separate work. This integration does not rewire Starter dashboards or certify native hardware behavior.
+The next DataTable change keeps the same public TanStack component. It adds controlled server page/sort state with authoritative row count, app-owned search/filter slots, stable-ID selection across pages, and an app-owned bulk-action slot. It does not ship native HTML table semantics, inline client pagination, Starter's responsive priority/detail and row-link behavior, server queries, or a CMS migration. Semantic table parity, complete shared form bindings, portable month grid and the remaining entries below are still separate work. This integration does not rewire Starter dashboards or certify native hardware behavior.
 
 ## Controls, content and feedback
 

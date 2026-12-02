@@ -22,6 +22,7 @@ Props:
 - `columns: ColumnDef<{ rowSortingFeature: TableFeature; sortedRowModel: (table: Table<any, any>) => () => RowModel<any, any>; sortFns: { alphanumeric: CreatedSortFn<any, any>; alphanumericCaseSensitive: CreatedSortFn<any, any>; basic: CreatedSortFn<any, any>; datetime: CreatedSortFn<any, any>; text: CreatedSortFn<any, any>; textCaseSensitive: CreatedSortFn<any, any>; }; }, T, unknown>[]` (required)
 - `data: readonly T[]` (required)
 - `emptyLabel?: string | undefined`
+- `filterSlot?: React.ReactNode`
 - `getColumnLabel?: ((columnId: string) => string) | undefined`
 - `getRowId?: ((row: T) => string) | undefined`
 - `headerClassName?: string | undefined`
@@ -30,9 +31,14 @@ Props:
 - `maxHeight?: number | undefined`
 - `minColumnWidth?: number | undefined`
 - `onRowPress?: ((row: T) => void) | undefined`
-- `renderCard?: ((row: Row<typeof features, T>) => ReactNode) | undefined`
+- `renderBulkActions?: ((ids: readonly string[]) => ReactNode) | undefined`
+- `renderCard?: ((row: Row<typeof sortFeatures, T>) => ReactNode) | undefined`
 - `rowClassName?: string | undefined`
 - `rowHeight?: number | undefined`
+- `searchSlot?: React.ReactNode`
+- `selection?: DataTableSelection<T> | undefined`
+- `serverPagination?: DataTableServerPagination | undefined`
+- `serverSorting?: DataTableServerSorting | undefined`
 - `sortable?: boolean | undefined`
 - `unstyled?: boolean | undefined`
 - `width?: number | undefined`

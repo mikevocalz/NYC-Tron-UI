@@ -14,7 +14,7 @@
   "inputs": [
     {
       "path": "docs/library/components.json",
-      "sha256": "7ac05b7ea64afc51e92e4e28e39d9c3650543cd6e0ac1c56059392636caacf9c"
+      "sha256": "2162e0f861fa59e576733e38cab4d34c548df7f19c314f771960078d39940ca7"
     }
   ],
   "ownerConfirmation": "pending",
@@ -8719,6 +8719,11 @@
           "required": false
         },
         {
+          "name": "filterSlot",
+          "type": "React.ReactNode",
+          "required": false
+        },
+        {
           "name": "getColumnLabel",
           "type": "((columnId: string) => string) | undefined",
           "required": false
@@ -8759,8 +8764,13 @@
           "required": false
         },
         {
+          "name": "renderBulkActions",
+          "type": "((ids: readonly string[]) => ReactNode) | undefined",
+          "required": false
+        },
+        {
           "name": "renderCard",
-          "type": "((row: Row<typeof features, T>) => ReactNode) | undefined",
+          "type": "((row: Row<typeof sortFeatures, T>) => ReactNode) | undefined",
           "required": false
         },
         {
@@ -8771,6 +8781,26 @@
         {
           "name": "rowHeight",
           "type": "number | undefined",
+          "required": false
+        },
+        {
+          "name": "searchSlot",
+          "type": "React.ReactNode",
+          "required": false
+        },
+        {
+          "name": "selection",
+          "type": "DataTableSelection<T> | undefined",
+          "required": false
+        },
+        {
+          "name": "serverPagination",
+          "type": "DataTableServerPagination | undefined",
+          "required": false
+        },
+        {
+          "name": "serverSorting",
+          "type": "DataTableServerSorting | undefined",
           "required": false
         },
         {
@@ -8802,7 +8832,7 @@
       },
       "otherContracts": [],
       "signatures": [
-        "export declare function DataTable<T extends RowData>({ data, columns, getRowId, onRowPress, width, layout, cardsBelow, minColumnWidth, getColumnLabel, renderCard, rowHeight, headerHeight, maxHeight, emptyLabel, sortable, className, headerClassName, rowClassName, cellClassName, unstyled, onLayout, style, ...rest }: DataTableProps<T>): import(\"react\").JSX.Element;"
+        "export declare function DataTable<T extends RowData>({ data, columns, getRowId, onRowPress, width, layout, cardsBelow, minColumnWidth, getColumnLabel, renderCard, serverPagination, serverSorting, selection, searchSlot, filterSlot, renderBulkActions, rowHeight, headerHeight, maxHeight, emptyLabel, sortable, className, headerClassName, rowClassName, cellClassName, unstyled, onLayout, style, ...rest }: DataTableProps<T>): import(\"react\").JSX.Element;"
       ],
       "example": {
         "status": "platform example; runtime verification pending",

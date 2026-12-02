@@ -28,12 +28,12 @@ when a guide's example or name differs.
 
 | Priority | Reuse | Missing behavior or component |
 | --- | --- | --- |
-| 1 | DaySchedule, the existing Starter calendar controls | CalendarDatePicker and CalendarTimePicker are now in the v2 preview slice with civil values, labels, date bounds and disabled behavior. Range/presets and a month grid remain separate. The caller owns clearing, timezone and appointment conversion. |
-| 1 | The existing TanStack DataTable | Controlled server paging/sorting/filtering/search, stable-ID selection and bulk actions. Preserve backend permissions and app-owned requests. Do not add another table engine. |
+| 1 | DaySchedule, the existing Starter calendar controls | CalendarDatePicker and CalendarTimePicker are now in the v2 preview slice with civil values, labels, date bounds and disabled behavior. The separate CalendarDateRangePicker handles civil bounds and app-defined presets; an inline month grid remains separate. The caller owns clearing, timezone and appointment conversion. |
+| 1 | The existing TanStack DataTable | The existing DataTable now accepts controlled server paging/sorting, search/filter slots, stable-ID selection and a bulk-actions slot. Preserve backend permissions and app-owned requests. Semantic table rendering, priority columns/details, row links and native testing remain separate. |
 | 1 | Starter LoadingSkeleton, Tron Badge/StatusDot | LoadingSkeleton is now in the v2 preview slice. Warning status mapping remains an existing Badge/StatusDot extension; no branded or animated placeholder dependency. |
-| 2 | Field, FieldGroup, Select, OptionPicker and semantic primitives | Debounced search, IANA timezone selection, and, where needed, multi-select pill behavior. Keep the Payload and Medusa form providers in the dashboard adapters. |
-| 2 | Dialog, Sheet, AlertDialog, menus, DropZone and FilePicker | Composable drawer/focus layouts, keyboard reorder, upload progress/retry/remove and an async searchable relation-picker surface. A generic file picker is not a queue, relation editor, or storage integration. |
-| 2 | Starter Avatar, reusable status and form controls | Shared Avatar where no equivalent is exported; currency input with locale/precision rules and OTP input with paste/autofill. Check real use before adding any vendor-only variations. |
+| 2 | Field, FieldGroup, Select, OptionPicker and semantic primitives | SearchBar and TimezonePicker provide debounced search and IANA selection. Shared form bindings and, where needed, multi-select pill behavior remain separate. Keep the Payload and Medusa form providers in the dashboard adapters. |
+| 2 | Dialog, Sheet, AlertDialog, menus, DropZone and FilePicker | SortableList, UploadManager and RelationshipPicker supply controlled reorder, transfer and relationship surfaces. Preserve caller-owned requests and IDs. Composable drawer/focus layouts remain separate. A generic file picker is not a queue, relation editor, or storage integration. |
+| 2 | Starter Avatar, reusable status and form controls | Avatar, CurrencyInput and OTPInput are preview exports with browser coverage. Check real use before adding any vendor-only variations. |
 | 3 | Tabs, Accordion/Collapsible behavior, toolbar and keyboard primitives where applicable | Step/progress navigation and bulk selection command affordances, without duplicating tabs or introducing a vendor command palette. |
 
 The [Payload component catalog](https://payloadcms.com/docs/ui-components/overview)
