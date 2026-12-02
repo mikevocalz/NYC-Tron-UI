@@ -14,7 +14,7 @@
   "inputs": [
     {
       "path": "docs/library/components.json",
-      "sha256": "6644dde0029511898b53188da581bc7201ffce84fc7df469d6b2b778e3d44a95"
+      "sha256": "170339bfac66512b445a78effc64a9471e126a99d77342a89bab67cddb1e18c0"
     }
   ],
   "ownerConfirmation": "pending",
@@ -63,11 +63,11 @@
     }
   },
   "summary": {
-    "componentCount": 167,
-    "preferredImportCount": 155,
+    "componentCount": 169,
+    "preferredImportCount": 157,
     "groupCount": 22,
     "proposedStable": 10,
-    "proposedPreview": 157
+    "proposedPreview": 159
   },
   "guides": [
     {
@@ -430,10 +430,11 @@
         "general components"
       ],
       "docs": "llms/ui-data.txt",
-      "count": 2,
-      "preferredCount": 2,
+      "count": 3,
+      "preferredCount": 3,
       "symbols": [
         "DataTable",
+        "StatCard",
         "TreeGrid"
       ]
     },
@@ -556,14 +557,15 @@
         "general components"
       ],
       "docs": "llms/ui-overlays.txt",
-      "count": 9,
-      "preferredCount": 9,
+      "count": 10,
+      "preferredCount": 10,
       "symbols": [
         "AlertDialog",
         "AnchoredPopover",
         "CommandPalette",
         "CommandPopover",
         "Dialog",
+        "Lightbox",
         "Portal",
         "PortalHost",
         "PortalProvider",
@@ -8419,6 +8421,133 @@
       ]
     },
     {
+      "name": "ui-statcard-f74ab74e74",
+      "id": "@nyc-tron/ui/components/data/StatCard#StatCard",
+      "title": "StatCard",
+      "symbol": "StatCard",
+      "description": "StatCard is a general component exported by @nyc-tron/ui. Its public contract is shown below; the consuming app owns its appearance and state.",
+      "package": "@nyc-tron/ui",
+      "importPath": "@nyc-tron/ui/components/data/StatCard",
+      "import": "import { StatCard } from \"@nyc-tron/ui/components/data/StatCard\";",
+      "preferred": true,
+      "preferredId": null,
+      "aliases": [],
+      "category": "general components",
+      "group": "ui-data",
+      "docs": "llms/ui-data.txt",
+      "stability": {
+        "label": null,
+        "proposed": "preview",
+        "ownerConfirmation": "pending",
+        "reason": "Shipped public component proposed as preview until its individual library evidence packet and owner-confirmed semver promise are complete."
+      },
+      "platforms": {
+        "ios": "not verified",
+        "android": "not verified",
+        "web": "not verified",
+        "macos": "not verified",
+        "windows": "not verified",
+        "visionos": "not verified",
+        "quest": "not verified",
+        "pico": "not verified"
+      },
+      "platformEvidence": [],
+      "props": [
+        {
+          "name": "change",
+          "type": "string | undefined",
+          "required": false
+        },
+        {
+          "name": "changeLabel",
+          "type": "string | undefined",
+          "required": false
+        },
+        {
+          "name": "className",
+          "type": "string | undefined",
+          "required": false
+        },
+        {
+          "name": "icon",
+          "type": "React.ReactNode",
+          "required": false
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "padded",
+          "type": "boolean | undefined",
+          "required": false
+        },
+        {
+          "name": "sparkline",
+          "type": "React.ReactNode",
+          "required": false
+        },
+        {
+          "name": "surface",
+          "type": "CardSurface | undefined",
+          "required": false
+        },
+        {
+          "name": "trend",
+          "type": "StatTrend | undefined",
+          "required": false
+        },
+        {
+          "name": "trendLabel",
+          "type": "string | undefined",
+          "required": false
+        },
+        {
+          "name": "unit",
+          "type": "string | undefined",
+          "required": false
+        },
+        {
+          "name": "unstyled",
+          "type": "boolean | undefined",
+          "required": false
+        },
+        {
+          "name": "value",
+          "type": "string | number",
+          "required": true
+        }
+      ],
+      "propsFrom": "./dist/components/data/StatCard.d.ts",
+      "inheritedProps": {
+        "count": 113,
+        "from": [
+          "ViewProps"
+        ],
+        "sources": [
+          "react-native@0.88.1 declarations",
+          "react-native@0.88.1/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#GestureResponderHandlers"
+        ]
+      },
+      "otherContracts": [],
+      "signatures": [
+        "export declare function StatCard({ label, value, unit, trend, change, changeLabel, trendLabel, icon, sparkline, unstyled, className, ...card }: StatCardProps): import(\"react\").JSX.Element;"
+      ],
+      "example": {
+        "status": "platform example; runtime verification pending",
+        "code": "import * as React from \"react\";\nimport { Text } from \"react-native\";\nimport { StatCard as Component } from \"@nyc-tron/ui/components/data/StatCard\";\n\n// Minimal controlled data. Connect callbacks to your app's Zustand store.\nconst props = {\n    \"label\": \"Example\",\n    \"value\": \"sample\",\n} satisfies React.ComponentProps<typeof Component>;\n\nexport default function Example() {\n  return <Component {...props} />;\n}\n",
+        "limitations": []
+      },
+      "accessibility": [
+        "Provide a meaningful accessible name for interactive content. Preserve focus order, text scaling and reduced-motion preferences.",
+        "The platform table records measured support, not screen-reader speech or physical input acceptance."
+      ],
+      "declarationIdentities": [
+        "@nyc-tron/ui/dist/components/data/StatCard.d.ts#StatCard"
+      ]
+    },
+    {
       "name": "ui-treegrid-a5ae01c5b7",
       "id": "@nyc-tron/ui/components/data/TreeGrid#TreeGrid",
       "title": "TreeGrid",
@@ -14680,6 +14809,123 @@
       ],
       "declarationIdentities": [
         "@nyc-tron/ui/dist/components/overlays/Dialog.web.d.ts#Dialog"
+      ]
+    },
+    {
+      "name": "ui-lightbox-128f7b9393",
+      "id": "@nyc-tron/ui/components/overlays/Lightbox#Lightbox",
+      "title": "Lightbox",
+      "symbol": "Lightbox",
+      "description": "Lightbox is a general component exported by @nyc-tron/ui. Its public contract is shown below; the consuming app owns its appearance and state.",
+      "package": "@nyc-tron/ui",
+      "importPath": "@nyc-tron/ui/components/overlays/Lightbox",
+      "import": "import { Lightbox } from \"@nyc-tron/ui/components/overlays/Lightbox\";",
+      "preferred": true,
+      "preferredId": null,
+      "aliases": [],
+      "category": "general components",
+      "group": "ui-overlays",
+      "docs": "llms/ui-overlays.txt",
+      "stability": {
+        "label": null,
+        "proposed": "preview",
+        "ownerConfirmation": "pending",
+        "reason": "Shipped public component proposed as preview until its individual library evidence packet and owner-confirmed semver promise are complete."
+      },
+      "platforms": {
+        "ios": "not verified",
+        "android": "not verified",
+        "web": "not verified",
+        "macos": "not verified",
+        "windows": "not verified",
+        "visionos": "not verified",
+        "quest": "not verified",
+        "pico": "not verified"
+      },
+      "platformEvidence": [],
+      "props": [
+        {
+          "name": "colorScheme",
+          "type": "\"light\" | \"dark\" | undefined",
+          "required": false
+        },
+        {
+          "name": "contentClassName",
+          "type": "string | undefined",
+          "required": false
+        },
+        {
+          "name": "images",
+          "type": "readonly (string | LightboxImage)[]",
+          "required": true
+        },
+        {
+          "name": "initialIndex",
+          "type": "number | undefined",
+          "required": false
+        },
+        {
+          "name": "labels",
+          "type": "LightboxLabels | undefined",
+          "required": false
+        },
+        {
+          "name": "onClose",
+          "type": "() => void",
+          "required": true
+        },
+        {
+          "name": "open",
+          "type": "boolean",
+          "required": true
+        },
+        {
+          "name": "reduceMotion",
+          "type": "boolean | undefined",
+          "required": false
+        },
+        {
+          "name": "safeAreaInsets",
+          "type": "DialogInsets | undefined",
+          "required": false
+        },
+        {
+          "name": "size",
+          "type": "DialogSize | undefined",
+          "required": false
+        },
+        {
+          "name": "testID",
+          "type": "string | undefined",
+          "required": false
+        },
+        {
+          "name": "title",
+          "type": "string",
+          "required": true
+        }
+      ],
+      "propsFrom": "./dist/components/overlays/Lightbox.web.d.ts",
+      "inheritedProps": {
+        "count": 0,
+        "from": [],
+        "sources": []
+      },
+      "otherContracts": [],
+      "signatures": [
+        "export declare function Lightbox(props: LightboxProps): import(\"react\").JSX.Element;"
+      ],
+      "example": {
+        "status": "platform example; runtime verification pending",
+        "code": "import * as React from \"react\";\nimport { Text } from \"react-native\";\nimport { Lightbox as Component } from \"@nyc-tron/ui/components/overlays/Lightbox\";\n\n// Minimal controlled data. Connect callbacks to your app's Zustand store.\nconst props = {\n    \"images\": [],\n    \"onClose\": () => {},\n    \"open\": false,\n    \"title\": \"Example\",\n} satisfies React.ComponentProps<typeof Component>;\n\nexport default function Example() {\n  return <Component {...props} />;\n}\n",
+        "limitations": []
+      },
+      "accessibility": [
+        "Provide a meaningful accessible name for interactive content. Preserve focus order, text scaling and reduced-motion preferences.",
+        "The platform table records measured support, not screen-reader speech or physical input acceptance."
+      ],
+      "declarationIdentities": [
+        "@nyc-tron/ui/dist/components/overlays/Lightbox.web.d.ts#Lightbox"
       ]
     },
     {

@@ -265,6 +265,11 @@
       "react-native": "./dist/components/useLocalStore.js",
       "default": "./dist/components/useLocalStore.js"
     },
+    "./components/data/StatCard": {
+      "types": "./dist/components/data/StatCard.d.ts",
+      "react-native": "./dist/components/data/StatCard.js",
+      "default": "./dist/components/data/StatCard.js"
+    },
     "./components/data/DataTable": {
       "types": "./dist/components/data/DataTable.d.ts",
       "react-native": "./dist/components/data/DataTable.js",
@@ -403,6 +408,12 @@
       "browser": "./dist/components/forms/Textarea.js",
       "react-native": "./dist/components/forms/Textarea.native.js",
       "default": "./dist/components/forms/Textarea.js"
+    },
+    "./components/overlays/Lightbox": {
+      "types": "./dist/components/overlays/Lightbox.web.d.ts",
+      "browser": "./dist/components/overlays/Lightbox.web.js",
+      "react-native": "./dist/components/overlays/Lightbox.native.js",
+      "default": "./dist/components/overlays/Lightbox.web.js"
     },
     "./components/overlays/Dialog": {
       "types": "./dist/components/overlays/Dialog.web.d.ts",

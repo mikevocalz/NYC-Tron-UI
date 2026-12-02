@@ -3159,6 +3159,27 @@
           }
         }
       ],
+      "./components/data/StatCard": [
+        {
+          "target": "./dist/components/data/StatCard.d.ts",
+          "conditions": {
+            "types": "./dist/components/data/StatCard.d.ts",
+            "react-native": "./dist/components/data/StatCard.js",
+            "default": "./dist/components/data/StatCard.js"
+          },
+          "symbols": {
+            "StatCard": [
+              "@nyc-tron/ui/dist/components/data/StatCard.d.ts#StatCard"
+            ],
+            "StatCardProps": [
+              "@nyc-tron/ui/dist/components/data/StatCard.d.ts#StatCardProps"
+            ],
+            "StatTrend": [
+              "@nyc-tron/ui/dist/components/data/StatCard.d.ts#StatTrend"
+            ]
+          }
+        }
+      ],
       "./components/data/TreeGrid": [
         {
           "target": "./dist/components/data/TreeGrid.d.ts",
@@ -4516,6 +4537,31 @@
             ],
             "DialogSize": [
               "@nyc-tron/ui/dist/components/overlays/dialog-model.d.ts#DialogSize"
+            ]
+          }
+        }
+      ],
+      "./components/overlays/Lightbox": [
+        {
+          "target": "./dist/components/overlays/Lightbox.web.d.ts",
+          "conditions": {
+            "types": "./dist/components/overlays/Lightbox.web.d.ts",
+            "browser": "./dist/components/overlays/Lightbox.web.js",
+            "react-native": "./dist/components/overlays/Lightbox.native.js",
+            "default": "./dist/components/overlays/Lightbox.web.js"
+          },
+          "symbols": {
+            "Lightbox": [
+              "@nyc-tron/ui/dist/components/overlays/Lightbox.web.d.ts#Lightbox"
+            ],
+            "LightboxImage": [
+              "@nyc-tron/ui/dist/components/overlays/Lightbox.shared.d.ts#LightboxImage"
+            ],
+            "LightboxLabels": [
+              "@nyc-tron/ui/dist/components/overlays/Lightbox.shared.d.ts#LightboxLabels"
+            ],
+            "LightboxProps": [
+              "@nyc-tron/ui/dist/components/overlays/Lightbox.shared.d.ts#LightboxProps"
             ]
           }
         }
@@ -10283,6 +10329,34 @@
         "@tanstack/table-core@9.3.1/dist/types/TableFeatures.d.ts#TableFeature"
       ]
     },
+    "@nyc-tron/ui/dist/components/data/StatCard.d.ts#StatCard": {
+      "signatures": [
+        "export declare function StatCard({ label, value, unit, trend, change, changeLabel, trendLabel, icon, sparkline, unstyled, className, ...card }: StatCardProps): import(\"react\").JSX.Element;"
+      ],
+      "references": [
+        "@nyc-tron/ui/dist/components/data/StatCard.d.ts#StatCardProps",
+        "@types/react@19.3.0/index.d.ts#$module",
+        "@types/react@19.3.0/index.d.ts#React.JSX",
+        "@types/react@19.3.0/index.d.ts#React.JSX.Element"
+      ]
+    },
+    "@nyc-tron/ui/dist/components/data/StatCard.d.ts#StatCardProps": {
+      "signatures": [
+        "export interface StatCardProps extends Omit<CardProps, \"children\"> {\n    label: string;\n    value: string | number;\n    unit?: string;\n    trend?: StatTrend;\n    change?: string;\n    changeLabel?: string;\n    trendLabel?: string;\n    icon?: ReactNode;\n    sparkline?: ReactNode;\n}"
+      ],
+      "references": [
+        "@nyc-tron/ui/dist/components/Card.d.ts#CardProps",
+        "@nyc-tron/ui/dist/components/data/StatCard.d.ts#StatTrend",
+        "@types/react@19.3.0/index.d.ts#React.ReactNode",
+        "typescript@6.0.3/lib/lib.es5.d.ts#Omit"
+      ]
+    },
+    "@nyc-tron/ui/dist/components/data/StatCard.d.ts#StatTrend": {
+      "signatures": [
+        "export type StatTrend = \"up\" | \"down\" | \"neutral\";"
+      ],
+      "references": []
+    },
     "@nyc-tron/ui/dist/components/data/TreeGrid.d.ts#TreeGrid": {
       "signatures": [
         "export declare function TreeGrid({ nodes, columns, expandedIds, defaultExpandedIds, onExpandedChange, selectedIds, defaultSelectedIds, onSelectionChange, columnOrder, onColumnOrderChange, pinnedColumnIds, renderCell, compactBelow, rowHeight, maxHeight, emptyLabel, className, unstyled, onLayout, ...rest }: TreeGridProps): import(\"react\").JSX.Element;"
@@ -12398,6 +12472,42 @@
       ],
       "references": [
         "@nyc-tron/ui/dist/components/overlays/Dialog.types.d.ts#DialogProps",
+        "@types/react@19.3.0/index.d.ts#$module",
+        "@types/react@19.3.0/index.d.ts#React.JSX",
+        "@types/react@19.3.0/index.d.ts#React.JSX.Element"
+      ]
+    },
+    "@nyc-tron/ui/dist/components/overlays/Lightbox.shared.d.ts#LightboxImage": {
+      "signatures": [
+        "export interface LightboxImage {\n    src: string | ImageSourcePropType | {\n        readonly src: string;\n    };\n    width: number;\n    height: number;\n    alt?: string;\n}"
+      ],
+      "references": [
+        "react-native@0.88.1/types_generated/Libraries/Image/ImageProps.d.ts#ImageSourcePropType"
+      ]
+    },
+    "@nyc-tron/ui/dist/components/overlays/Lightbox.shared.d.ts#LightboxLabels": {
+      "signatures": [
+        "export interface LightboxLabels {\n    close?: string;\n    previous?: string;\n    next?: string;\n    position?: (index: number, total: number) => string;\n}"
+      ],
+      "references": []
+    },
+    "@nyc-tron/ui/dist/components/overlays/Lightbox.shared.d.ts#LightboxProps": {
+      "signatures": [
+        "export interface LightboxProps extends Pick<DialogProps, \"title\" | \"safeAreaInsets\" | \"colorScheme\" | \"reduceMotion\" | \"size\" | \"testID\" | \"contentClassName\"> {\n    images: readonly (string | LightboxImage)[];\n    initialIndex?: number;\n    open: boolean;\n    onClose: () => void;\n    labels?: LightboxLabels;\n}"
+      ],
+      "references": [
+        "@nyc-tron/ui/dist/components/overlays/Dialog.types.d.ts#DialogProps",
+        "@nyc-tron/ui/dist/components/overlays/Lightbox.shared.d.ts#LightboxImage",
+        "@nyc-tron/ui/dist/components/overlays/Lightbox.shared.d.ts#LightboxLabels",
+        "typescript@6.0.3/lib/lib.es5.d.ts#Pick"
+      ]
+    },
+    "@nyc-tron/ui/dist/components/overlays/Lightbox.web.d.ts#Lightbox": {
+      "signatures": [
+        "export declare function Lightbox(props: LightboxProps): import(\"react\").JSX.Element;"
+      ],
+      "references": [
+        "@nyc-tron/ui/dist/components/overlays/Lightbox.shared.d.ts#LightboxProps",
         "@types/react@19.3.0/index.d.ts#$module",
         "@types/react@19.3.0/index.d.ts#React.JSX",
         "@types/react@19.3.0/index.d.ts#React.JSX.Element"
@@ -15839,6 +15949,15 @@
       "symbol": "style",
       "signatures": [
         "style?: ViewStyleProp | undefined;"
+      ]
+    },
+    "react-native@0.88.1/types_generated/Libraries/Image/ImageProps.d.ts#ImageSourcePropType": {
+      "package": "react-native",
+      "version": "0.88.1",
+      "file": "types_generated/Libraries/Image/ImageProps.d.ts",
+      "symbol": "ImageSourcePropType",
+      "signatures": [
+        "export type ImageSourcePropType = ImageSource;"
       ]
     },
     "react-native@0.88.1/types_generated/Libraries/Interaction/PanResponder.d.ts#$$PanResponder": {
