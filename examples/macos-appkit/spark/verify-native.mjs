@@ -1395,9 +1395,25 @@ try {
     await waitFor(async () => { const state = await chromeState(); return state.status === 'open' && state.zoomed === (await chromeNative()).zoomed; }, 'registry agrees with isZoomed in full screen');
     chromeStep('system-zoom-button', { nativeFullScreen: true, fullScreenPrimary: entered.fullScreenPrimary, nativeZoomed: (await chromeNative()).zoomed, frame: entered.frame, registry: await chromeState() });
     await driver.request('tron.window', { window: 'document-1', action: 'click-zoom' });
-    await waitFor(async () => { const value = await chromeNative(); return value.fullScreenExited > entered.fullScreenExited && !value.fullScreen && !value.zoomed; }, 'system zoom button exits full screen');
-    await waitFor(async () => (await chromeState()).zoomed === false && (await chromeState()).status === 'open', 'registry unzoomed after leaving full screen');
-    chromeStep('system-zoom-button-exit', { nativeFullScreen: false, nativeZoomed: false, frame: (await chromeNative()).frame, registry: await chromeState() });
+    // Leaving Spaces full screen does not guarantee the restored AppKit window
+    // is unzoomed. Prove the native transition and registry agreement first.
+    const afterExit = await waitFor(async () => {
+      const native = await chromeNative();
+      if (!(native.fullScreenExited > entered.fullScreenExited) || native.fullScreen !== false || typeof native.zoomed !== 'boolean') return undefined;
+      const registry = await chromeState();
+      return registry.status === 'open' && registry.zoomed === native.zoomed ? { native, registry } : undefined;
+    }, 'system zoom button exits full screen and registry agrees with isZoomed');
+    chromeStep('system-zoom-button-exit', { nativeFullScreen: false, nativeZoomed: afterExit.native.zoomed, frame: afterExit.native.frame, registry: afterExit.registry });
+    if (afterExit.native.zoomed) {
+      const result = await pressChrome('zoom', 'document-1');
+      assert.equal(result.value, 'done');
+      const restored = await waitFor(async () => {
+        const native = await chromeNative();
+        const registry = await chromeState();
+        return native.fullScreen === false && native.zoomed === false && registry.status === 'open' && registry.zoomed === false ? { native, registry } : undefined;
+      }, 'controller restores an unzoomed window after leaving system full screen');
+      chromeStep('controller-unzoom-after-system-full-screen', { result: result.value, nativeZoomed: false, frame: restored.native.frame, registry: restored.registry });
+    }
 
     await control('title-document-1', 'text', { value: 'Draft shared across native windows' }, 'document-1');
     await status('Unsaved document changes');
