@@ -107,3 +107,20 @@ supersede the pinned graph or authorize unrelated navigation/config changes.
 Testing-strategy/debugging and GitHub Actions guidance keep source/lock checks
 separate from installed consumer, native and visual evidence. No local heavy
 install/build or broad dependency update is part of this slice.
+
+## December 2 update on current main
+
+PR #79's November 14 source check failed after TypeScript compilation. The
+GitHub Actions candidate snapshot matches the checked-in snapshot after
+replacing only the three Skia external type identities and their references
+from 3.10.0 to 3.10.1. The actual declaration signatures are identical.
+Current main no longer exports the Forge bindings that referred to those
+types, so this update keeps current main's declaration snapshots unchanged.
+
+Current main also added a kitchen-sink fixture pinned to Expo 58.0.24. That
+fixture stays on its existing pin; the ten intended Expo pins, two Skia
+pins, and two isolated browser pins retain the original scope. Regenerated
+the conflicting workspace lock with pnpm 12.18.0, then verified a frozen
+install. The tooling lock document is unchanged. The regenerated runtime
+graph adds Expo 58.0.25 and Skia 3.10.1, removes Skia 3.10.0, and deduplicates
+the old indirect React Native Web 0.21.2 snapshot onto the existing 0.21.4.
