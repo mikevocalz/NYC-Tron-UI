@@ -33,6 +33,22 @@ Use the actual Spatial SDK 6.2.8 API references. In particular, evaluate Expanda
 - Shared/Full Space and Stage transitions must use real observed lifecycle and state rather than BuildConfig. Use verified OpenXR extensions and controller profiles on the existing OS 5 path. Keep PPS entitlement, account and publishing separate from UI.
 - Spatial audio/video and optional SpatialML integrations belong to provider/consumer packages; use only when a real component requires them. Avoid importing unrelated SDKs into general UI.
 
+### Resize compatibility with Expo
+
+SDK 6.2.8 exposes `SpatialContainerUtils.resizeCurrentWindowContainer(Context,
+widthPx, heightPx): Boolean`. A Java call compiled against PICO's published
+platform AAR and Android API 36. This is compile-time evidence for the
+signature only. A successful request is not an observed resize.
+
+The utility lives in `com.pico.spatial.ui:platform:6.2.8`, which brings PICO's
+Compose UI fork. The published PICO `ui-android:2.1.2` and AndroidX
+`ui-android:1.10.4` AARs have 1,673 identical class paths in their
+`classes.jar` files, including `ComposeView` and `AndroidViewHolder`. Do not
+add both implementations to the same APK. Keep the existing core/foundation
+bridge unchanged until the PICO-specific consuming build can prove a
+consistent Compose dependency graph and a visible resize without changing
+the mobile or PICO 4 Ultra/OpenXR path.
+
 ## Web
 
 Reuse NYC-Tron's existing RN Web/semantic HTML components and the existing Viro WebXR path. Add optional WebSpatial enhancement only in a PICO OS 6 Web App Runtime that actually reports it. PICO Browser and WebView support WebXR but are not the same as the WebSpatial-capable Web App Runtime. Every component must remain functional on ordinary browsers with keyboard/pointer and accessible inline/2D fallback. No WebView native renderer or duplicate web catalog.
