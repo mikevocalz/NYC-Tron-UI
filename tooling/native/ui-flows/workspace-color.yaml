@@ -5,7 +5,7 @@ name: Workspace pilot Color retains the document edit
     stopApp: false
 - assertVisible: "Canvas edits 1"
 - tapOn: "Color"
-- assertVisible: "Harbor"
+- assertVisible: "^Harbor(, unsaved changes)?$"
 - assertVisible: "Canvas edits 1"
 - assertVisible:
     id: "workspace-continuity-state"

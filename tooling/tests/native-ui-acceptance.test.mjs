@@ -99,6 +99,23 @@ test("the workspace pilot reveals its tab with bounded touches inside the family
   assert.match(baseline, /- assertVisible: "Canvas edits 0"[\s\S]+- tapOn: "Edit canvas state"[\s\S]+- assertVisible: "Canvas edits 1"/);
 });
 
+test("edited workspace flow titles match the native dirty-document accessibility label", () => {
+  const baseline = readFileSync(new URL("../native/ui-flows/workspace-baseline.yaml", import.meta.url), "utf8");
+  assert.match(baseline, /- assertVisible: "Harbor"/);
+  for (const [name, expectedCount] of [["workspace-color", 1], ["workspace-return", 2]]) {
+    const flow = readFileSync(new URL("../native/ui-flows/" + name + ".yaml", import.meta.url), "utf8");
+    const selectors = [...flow.matchAll(/^- assertVisible: "(\^Harbor[^"]+)"$/gm)];
+    assert.equal(selectors.length, expectedCount);
+    for (const [, selector] of selectors) {
+      const title = new RegExp(selector);
+      assert.match("Harbor", title);
+      assert.match("Harbor, unsaved changes", title);
+      assert.doesNotMatch("Old Harbor", title);
+      assert.doesNotMatch("Harbor Studio", title);
+    }
+  }
+});
+
 test("both installed native jobs require the real UI runner and retain semantic and image artifacts", () => {
   const workflow = readFileSync(new URL("../../.github/workflows/native-controls-port.yml", import.meta.url), "utf8");
   for (const platform of ["ios", "android"]) {
