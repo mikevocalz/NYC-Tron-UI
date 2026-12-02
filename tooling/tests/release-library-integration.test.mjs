@@ -65,3 +65,15 @@ test('prereleases and stable releases both require the nonoptional library gate 
   assert.ok(publish.text.includes('gh release create'));
   assert.ok(step('Retain the candidate archives and checksums for distribution review').start < gate.start);
 });
+
+test('the pull-request documentation artifact keeps checksum-bound example sources', () => {
+  const workflow = read('.github/workflows/library-docs.yml');
+  const artifact = workflow.slice(workflow.indexOf('name: library-documentation'));
+  const { components } = JSON.parse(read('docs/library/documentation.json'));
+  assert.ok(components.length > 0);
+  for (const component of components) {
+    assert.match(component.example, /^website\/generated\/examples\/[^/]+\.tsx$/);
+  }
+  assert.match(artifact, /^\s+website\/generated\/examples\/\*\.tsx$/m,
+    'Without these files the downloaded artifact cannot verify the example hashes in the docs index');
+});

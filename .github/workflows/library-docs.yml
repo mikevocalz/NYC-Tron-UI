@@ -40,5 +40,6 @@ jobs:
             website/dist
             website/generated/*.json
             website/generated/*.log
+            website/generated/examples/*.tsx
             website/test-results
             ${{ runner.temp }}/tron-docs-consumer/docs-consumer-proof.json
