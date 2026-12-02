@@ -202,7 +202,7 @@ export function WorkspacePresetSwitcher({
                 :{helperText:`Up to ${PRESET_NAME_MAX} characters.`})}/>
             <View style={{flexDirection:"row",justifyContent:"flex-end",gap:8,flexWrap:"wrap"}}>
               <Button title="Cancel" variant="secondary" onPress={close}/>
-              <Button title={named.kind==="save"?"Save preset":"Rename"} onPress={submitName}/>
+              <Button testID={named.kind==="save"?"workspace-preset-save":undefined} title={named.kind==="save"?"Save preset":"Rename"} onPress={submitName}/>
             </View>
           </>:null}
         </View>
