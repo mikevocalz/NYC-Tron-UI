@@ -67,8 +67,10 @@ jobs:
         working-directory: tron
         run: |
           set -euo pipefail
-          npx -y pnpm@12.18.0 install --frozen-lockfile
-          npx -y pnpm@12.18.0 build
+          # pack-release.mjs runs `pnpm pack`, so the pinned pnpm must be on PATH.
+          npm install --global pnpm@12.18.0
+          pnpm install --frozen-lockfile
+          pnpm build
           node tooling/pack-release.mjs "$RUNNER_TEMP/tron-packs"
           ls -l "$RUNNER_TEMP/tron-packs"
       - name: Install the react-native-qnx host workspace
