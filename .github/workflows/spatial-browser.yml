@@ -1,0 +1,40 @@
+name: NYC-Tron spatial entry in Chromium
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_call:
+
+permissions:
+  contents: read
+
+jobs:
+  chromium:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: packages/spatial/tests/browser
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24.19.0"
+      - name: Install workspace packages the fixture bundles from source
+        working-directory: .
+        run: corepack enable && corepack pnpm install --frozen-lockfile --ignore-scripts
+      - name: Install isolated browser test dependencies
+        run: npm ci --ignore-scripts --no-audit --no-fund
+      - name: Install Chromium
+        run: npx --no-install playwright install --with-deps chromium
+      - name: SpatialEntry and the WebXR provider without a headset and with Meta's IWER Quest 3 emulation
+        run: npm test
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: spatial-browser-captures
+          path: |
+            packages/spatial/tests/browser/shots/
+            packages/spatial/tests/browser/test-results/
+          retention-days: 7
