@@ -1,0 +1,69 @@
+{
+  "name": "@nyc-tron/spatial",
+  "version": "1.0.0-rc.3",
+  "private": true,
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/mikevocalz/NYC-Tron-UI.git",
+    "directory": "packages/spatial"
+  },
+  "homepage": "https://github.com/mikevocalz/NYC-Tron-UI/tree/main/packages/spatial#readme",
+  "bugs": {
+    "url": "https://github.com/mikevocalz/NYC-Tron-UI/issues"
+  },
+  "type": "module",
+  "sideEffects": false,
+  "description": "Spatial session entry for NYC-Tron UI: WebXR and ViroReact providers and an inline-first SpatialEntry control over the @nyc-tron/core/spatial-provider contract",
+  "exports": {
+    "./webxr": {
+      "types": "./dist/webxr.d.ts",
+      "react-native": "./dist/webxr.js",
+      "default": "./dist/webxr.js"
+    },
+    "./viro": {
+      "types": "./dist/viro.d.ts",
+      "react-native": "./dist/viro.js",
+      "default": "./dist/viro.js"
+    },
+    "./SpatialEntry": {
+      "types": "./dist/SpatialEntry.d.ts",
+      "react-native": "./dist/SpatialEntry.js",
+      "default": "./dist/SpatialEntry.js"
+    }
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit -p tsconfig.json",
+    "build": "tsc -p tsconfig.build.json",
+    "prepack": "pnpm build",
+    "test": "node --experimental-strip-types --test tests/*.test.mjs"
+  },
+  "peerDependencies": {
+    "@nyc-tron/core": "workspace:^",
+    "@nyc-tron/ui": "workspace:^",
+    "react": ">=19.0.0",
+    "react-native": ">=0.88.0",
+    "zustand": "^5.0.0"
+  },
+  "peerDependenciesMeta": {
+    "@nyc-tron/ui": { "optional": true },
+    "react": { "optional": true },
+    "react-native": { "optional": true },
+    "zustand": { "optional": true }
+  },
+  "devDependencies": {
+    "@nyc-tron/core": "workspace:*",
+    "@nyc-tron/ui": "workspace:*",
+    "@types/react": "~19.3.0",
+    "@typescript/typescript6": "6.0.2",
+    "react": "19.3.0",
+    "react-native": "0.88.1",
+    "typescript": "7.0.2",
+    "zustand": "5.1.0"
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ]
+}
