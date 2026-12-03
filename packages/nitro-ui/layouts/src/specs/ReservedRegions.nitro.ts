@@ -18,8 +18,9 @@ export declare class ReservedRegions extends HybridObject {
   query(): Promise<ReservedRegionRecord[]>
   /**
    * Observes region changes. Android reports every WindowLayoutInfo change.
-   * UIKit publishes no change notification, so iOS never calls the listener;
-   * re-query when the window size changes, which every fold and unfold does.
+   * UIKit publishes no change notification, so iOS re-reads the regions after
+   * each layout and safe-area pass of the key window and reports a changed
+   * list; a read made during a fold's resize can still be the previous panel's.
    */
   addOnChangedListener(listener: (regions: ReservedRegionRecord[]) => void): ListenerSubscription
   /** iPadOS 26 window controls; zeros elsewhere. */

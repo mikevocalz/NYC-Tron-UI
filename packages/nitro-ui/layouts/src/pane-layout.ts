@@ -53,7 +53,10 @@ export function describePaneLayout(plan: PanePlan, options: DescribePaneLayoutOp
   const masterVisible = plan.master.placement !== "hidden";
   const inspectorVisible = options.hasInspector && plan.inspector.placement !== "closed";
   const masterOverlay = plan.master.placement === "overlay";
-  const inspectorSheet = inspectorVisible && plan.inspector.placement === "contained-sheet";
+  // An overlay as wide as the detail pane hides it as fully as a sheet does,
+  // so screen readers treat both the same way.
+  const inspectorSheet = inspectorVisible && (plan.inspector.placement === "contained-sheet" ||
+    plan.inspector.rect.width >= plan.detail.rect.width);
   const inspectorModal = inspectorVisible && (inspectorSheet || masterOverlay);
   const detailCovered = masterOverlay || inspectorSheet;
   const dismissTarget = inspectorVisible && options.canDismissInspector ? "inspector"

@@ -68,6 +68,25 @@ test("narrow detail opens the inspector as a contained sheet covering detail", (
   assert.equal(layout.inspector.modal, true);
 });
 
+test("an inspector overlay as wide as the detail pane covers it like a sheet", () => {
+  const plan = resolvePanePlan({ ...base, container: { x: 0, y: 0, width: 600, height: 800 },
+    master: { ...base.master, present: false }, inspector: { ...base.inspector, open: true, minWidth: 260, preferredWidth: 800 } });
+  assert.equal(plan.inspector.placement, "overlay");
+  assert.equal(plan.inspector.rect.width, plan.detail.rect.width);
+  const layout = describePaneLayout(plan, opts);
+  assert.equal(layout.detail.covered, true);
+  assert.equal(layout.inspector.modal, true);
+});
+
+test("a narrower inspector overlay leaves the detail pane reachable", () => {
+  const plan = resolvePanePlan({ ...base, container: { x: 0, y: 0, width: 1200, height: 800 },
+    inspector: { ...base.inspector, open: true } });
+  const layout = describePaneLayout(plan, opts);
+  assert.equal(plan.inspector.placement, "overlay");
+  assert.equal(layout.detail.covered, false);
+  assert.equal(layout.inspector.modal, false);
+});
+
 test("without an inspector child the inspector never shows", () => {
   const plan = resolvePanePlan({ ...base, container: { x: 0, y: 0, width: 1024, height: 768 },
     inspector: { ...base.inspector, open: true } });

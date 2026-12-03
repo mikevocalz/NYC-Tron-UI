@@ -54,6 +54,7 @@ export function NavigationShell(props: NavigationShellProps) {
   const pad = layout.navigationPadding;
   const vertical = layout.axis === "column";
   const compactLabels = shell.kind === "windows-drawer" && drawerExpanded === false;
+  const rail = shell.kind === "physical-right-rail";
   return (
     <View layout={{ flex: 1 }} style={{ background: theme.colors.surfaceSunken }}>
       <View layout={{
@@ -90,10 +91,10 @@ export function NavigationShell(props: NavigationShellProps) {
                 layout={{
                   flex: vertical ? undefined : 1,
                   minHeight: 48, minWidth: 48,
-                  marginHorizontal: vertical ? 8 : 0,
-                  paddingHorizontal: 8,
+                  marginHorizontal: rail ? 4 : vertical ? 8 : 0,
+                  paddingHorizontal: rail ? 2 : 8,
                   justifyContent: "center",
-                  alignItems: vertical && shell.kind !== "physical-right-rail" ? "flex-start" : "center",
+                  alignItems: "stretch",
                 }}
                 style={{
                   cornerRadius: theme.shape.controlRadius,
@@ -103,8 +104,11 @@ export function NavigationShell(props: NavigationShellProps) {
                 <Text
                   color={selected ? theme.colors.primary : theme.colors.textMuted}
                   fontWeight={selected ? "semibold" : "regular"}
-                  fontSize={compactLabels ? 11 : 13}
+                  fontSize={compactLabels || rail ? 12 : 13}
                   numberOfLines={1}
+                  // The label spans its item, so the item width, not a
+                  // measured text width, decides when it truncates.
+                  textAlign={vertical && !rail ? "start" : "center"}
                 >
                   {compactLabels ? item.label.slice(0, 1) : item.label}
                 </Text>

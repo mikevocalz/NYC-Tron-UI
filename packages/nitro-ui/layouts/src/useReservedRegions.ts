@@ -9,8 +9,9 @@ import { useWindowGeometry } from "./useWindowGeometry.ts";
  * window, window-relative. Empty on hardware without a fold and on iOS
  * before 27.1. Pass the result to AdaptivePaneHost's `regions`.
  *
- * iOS has no change notification, so this re-queries on every root resize;
- * Android also subscribes to WindowManager layout changes.
+ * Both platforms push changes: Android from WindowManager layout changes,
+ * iOS from layout passes after a fold settles. The hook also re-queries on
+ * every root resize.
  */
 export function useReservedRegions(): readonly ReservedRegion[] {
   const native = useMemo(() => new ReservedRegions(), []);

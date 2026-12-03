@@ -24,7 +24,16 @@ tarball() { ls "$packs"/nyc-tron-$1-*.tgz | head -n 1; }
 # components. This app imports only its keyboard-map subpath, which has no
 # React Native import, so peers are not auto-installed here.
 printf '[install]\npeer = false\n' > bunfig.toml
-bun add "@nyc-tron/core@$(tarball core)" "@nyc-tron/ui@$(tarball ui)" \
-  "@nyc-tron/nitro-layouts@$(tarball nitro-layouts)"
+# Tarballs go in as file: dependencies. @nyc-tron/ui and the layouts package
+# declare @nyc-tron/core as a peer, which is not on npm, so overrides point
+# every request for it at the same tarball.
+node -e '
+const fs = require("fs"), [core, ui, layouts] = process.argv.slice(1);
+const p = JSON.parse(fs.readFileSync("package.json", "utf8"));
+Object.assign(p.dependencies, { "@nyc-tron/core": "file:" + core, "@nyc-tron/ui": "file:" + ui, "@nyc-tron/nitro-layouts": "file:" + layouts });
+p.overrides = { "@nyc-tron/core": "file:" + core, "@nyc-tron/ui": "file:" + ui };
+fs.writeFileSync("package.json", JSON.stringify(p, null, 2) + "\n");
+' "$(tarball core)" "$(tarball ui)" "$(tarball nitro-layouts)"
+bun install
 bun run typecheck
 echo "$app"

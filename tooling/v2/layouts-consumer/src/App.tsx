@@ -2,6 +2,7 @@ import { useMemo, useRef } from "react";
 import { Platform } from "nitro-ui-core";
 import { TapGestureRecognizer, Text, View } from "nitro-ui-renderer";
 import { resolveNavigationShell, type DeviceFamily } from "@nyc-tron/core/navigation";
+import { foldPostureFromRegions } from "@nyc-tron/core/folds";
 import { createKeyboardMap } from "@nyc-tron/ui/components/shell/keyboard-map";
 import {
   AccessibleView, AdaptivePaneHost, NavigationShell, useHardwareKeyboard,
@@ -59,7 +60,7 @@ function Master() {
   );
 }
 
-function Detail(props: { posture: string; regions: number; shell: string }) {
+function Detail(props: { posture: string; regions: string; shell: string }) {
   const s = useAppState();
   const theme = useTronNitroTheme();
   const { width, height } = useWindowGeometry();
@@ -112,7 +113,7 @@ export function App() {
     runtime: "native", platform: apple ? "ios" : "android", family,
     lastKnownFamily: lastKnownFoldable ? "foldable" : undefined,
   });
-  const posture = regions.find(r => r.state === "halfOpened") ? "half-opened" : "flat";
+  const posture = foldPostureFromRegions(regions);
   const map = useMemo(() => createKeyboardMap([
     { id: "notes", label: "Notes", binding: "Mod+1" },
     { id: "tasks", label: "Tasks", binding: "Mod+2" },
@@ -138,10 +139,11 @@ export function App() {
       {s.section === "notes" ? (
         <AdaptivePaneHost
           master={<Master />}
-          detail={<Detail posture={posture} regions={regions.length} shell={shell.kind} />}
+          detail={<Detail posture={posture} shell={shell.kind}
+            regions={regions.map(r => `${r.kind}${r.active ? "" : " (inactive)"} ${Math.round(r.x)},${Math.round(r.y)} ${Math.round(r.width)}x${Math.round(r.height)}`).join("; ") || "none"} />}
           inspector={<Inspector />}
           masterConfig={{ present: true, minWidth: 260, preferredWidth: 300 }}
-          detailConfig={{ minWidth: 300 }}
+          detailConfig={{ minWidth: 280 }}
           inspectorConfig={{ minWidth: 260, preferredWidth: 300 }}
           masterOpenOnCompact={s.masterOpen}
           inspectorOpen={s.inspectorOpen}

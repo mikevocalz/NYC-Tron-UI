@@ -80,5 +80,6 @@ function Root() {
   `onAndroidBackPress`.
 - `accessibilityViewIsModal` and the escape gesture are iOS behaviors. On
   Android, covered panes are hidden from TalkBack instead.
-- iOS posts no reserved-region change notification; the hook re-queries on
-  every root resize, which every fold and unfold causes.
+- iOS posts no reserved-region change notification, and a read during a
+  fold's resize returns the previous panel's regions. A hidden observer view in
+  the key window re-reads them after each layout and safe-area pass instead.
