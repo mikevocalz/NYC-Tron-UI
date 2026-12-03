@@ -18,6 +18,20 @@ export function verifyKitchenIosReady(selected, run) {
   return { ...selected, state: 'Booted', verification: { method: 'required bootstatus; actual identity required from each Maestro JUnit flow' } };
 }
 
+/**
+ * Installs the app, retrying once when `simctl install` times out. Hosted
+ * runners have hung on install with no output (two of four runs on
+ * 2026-12-03); any other failure, or a second timeout, still fails. Both
+ * attempts keep their own log.
+ */
+export function installKitchenIosApp(selected, app, run) {
+  try { return run(['simctl', 'install', selected.udid, app], 'install', 120000); }
+  catch (error) {
+    if (!/: ETIMEDOUT$/.test(String(error?.message))) throw error;
+    return run(['simctl', 'install', selected.udid, app], 'install-retry', 120000);
+  }
+}
+
 // This is exclusively for the disposable hosted CI runner. Local simulator
 // control remains Argent-owned. Selection is still verified from each JUnit flow.
 export function prepareKitchenIos({ app } = {}) {
@@ -39,7 +53,7 @@ export function prepareKitchenIos({ app } = {}) {
     if (selected.state !== 'Booted') run(['simctl', 'boot', selected.udid], 'boot', 90000);
     const verified = verifyKitchenIosReady(selected, run);
     writeFileSync(join(output, 'selection.json'), JSON.stringify({ ...verified, runtime: KITCHEN_IOS_RUNTIME }, null, 2) + '\n');
-    if (app) run(['simctl', 'install', selected.udid, app], 'install', 120000);
+    if (app) installKitchenIosApp(selected, app, run);
     else appendFileSync(process.env.GITHUB_ENV, 'NYC_TRON_IOS_UDID=' + selected.udid + '\n');
     console.log('Prepared explicit ' + KITCHEN_IOS_DEVICE + ' / iOS 27.2 (' + selected.udid + '), built with the separately pinned Xcode 27.1 SDK; actual target identity is required from each Maestro JUnit flow.');
     return verified;

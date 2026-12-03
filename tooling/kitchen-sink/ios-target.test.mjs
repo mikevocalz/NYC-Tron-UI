@@ -48,3 +48,13 @@ test('preparation requires bootstatus only and defers identity to actual executi
 test('bootstatus failure remains fatal', () => {
   assert.throws(()=>verifyKitchenIosReady(device('iPhone Duo','selected'),()=>{throw new Error('boot failed');}),/boot failed/);
 });
+
+test('a timed-out simulator install is retried once; other failures are not', async () => {
+  const { installKitchenIosApp } = await import('./prepare-ios.mjs');
+  const selected = { udid: 'U' };
+  const attempt = outcomes => { const calls = []; return { calls, run: (args, label) => { calls.push(label); const next = outcomes.shift(); if (next) throw new Error('Pinned iOS setup failed at ' + label + ': ' + next); return 'ok'; } }; };
+  let a = attempt(['ETIMEDOUT', null]); assert.equal(installKitchenIosApp(selected, '/x.app', a.run), 'ok'); assert.deepEqual(a.calls, ['install', 'install-retry']);
+  a = attempt(['ETIMEDOUT', 'ETIMEDOUT']); assert.throws(() => installKitchenIosApp(selected, '/x.app', a.run), /install-retry: ETIMEDOUT/); assert.equal(a.calls.length, 2);
+  a = attempt(['1']); assert.throws(() => installKitchenIosApp(selected, '/x.app', a.run), /install: 1/); assert.deepEqual(a.calls, ['install']);
+  a = attempt([null]); installKitchenIosApp(selected, '/x.app', a.run); assert.deepEqual(a.calls, ['install']);
+});
