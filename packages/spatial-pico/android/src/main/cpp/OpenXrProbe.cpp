@@ -11,6 +11,15 @@
 namespace nyctron::spatialpico {
 namespace {
 
+// Zero-initializes an OpenXR struct and sets its type tag. Brace-init with
+// only the type trips -Wmissing-field-initializers.
+template <typename T>
+T xrStruct(XrStructureType type) {
+  T value{};
+  value.type = type;
+  return value;
+}
+
 std::string resultName(XrResult result) {
   switch (result) {
 #define NYCTRON_XR_RESULT_CASE(name, value) \
@@ -54,7 +63,7 @@ XrResult initializeLoader(JavaVM* vm, JNIEnv* env, jobject applicationContext) {
       loaderInitResult = XR_FAILED(lookup) ? lookup : XR_ERROR_FUNCTION_UNSUPPORTED;
       return;
     }
-    XrLoaderInitInfoAndroidKHR info{XR_TYPE_LOADER_INIT_INFO_ANDROID_KHR};
+    auto info = xrStruct<XrLoaderInitInfoAndroidKHR>(XR_TYPE_LOADER_INIT_INFO_ANDROID_KHR);
     info.applicationVM = vm;
     info.applicationContext = env->NewGlobalRef(applicationContext);
     loaderInitResult = initializeLoaderFn(reinterpret_cast<const XrLoaderInitInfoBaseHeaderKHR*>(&info));
@@ -70,14 +79,14 @@ bool hasExtension(const std::vector<OpenXrExtension>& extensions, const char* na
 }
 
 void readSystem(XrInstance instance, OpenXrProbeResult& out) {
-  XrSystemGetInfo systemInfo{XR_TYPE_SYSTEM_GET_INFO};
+  auto systemInfo = xrStruct<XrSystemGetInfo>(XR_TYPE_SYSTEM_GET_INFO);
   systemInfo.formFactor = XR_FORM_FACTOR_HEAD_MOUNTED_DISPLAY;
   XrSystemId systemId = XR_NULL_SYSTEM_ID;
   XrResult getSystem = xrGetSystem(instance, &systemInfo, &systemId);
   out.getSystemResult = resultName(getSystem);
   if (XR_FAILED(getSystem)) return;
 
-  XrSystemProperties systemProperties{XR_TYPE_SYSTEM_PROPERTIES};
+  auto systemProperties = xrStruct<XrSystemProperties>(XR_TYPE_SYSTEM_PROPERTIES);
   if (XR_SUCCEEDED(xrGetSystemProperties(instance, systemId, &systemProperties))) {
     out.systemName = systemProperties.systemName;
     out.vendorId = systemProperties.vendorId;
@@ -111,7 +120,7 @@ OpenXrProbeResult probeOpenXr(JavaVM* vm, jobject applicationContext, jobject ac
   uint32_t count = 0;
   XrResult enumerate = xrEnumerateInstanceExtensionProperties(nullptr, 0, &count, nullptr);
   if (XR_SUCCEEDED(enumerate)) {
-    std::vector<XrExtensionProperties> properties(count, {XR_TYPE_EXTENSION_PROPERTIES});
+    std::vector<XrExtensionProperties> properties(count, xrStruct<XrExtensionProperties>(XR_TYPE_EXTENSION_PROPERTIES));
     enumerate = xrEnumerateInstanceExtensionProperties(nullptr, count, &count, properties.data());
     if (XR_SUCCEEDED(enumerate)) {
       properties.resize(count);
@@ -128,12 +137,12 @@ OpenXrProbeResult probeOpenXr(JavaVM* vm, jobject applicationContext, jobject ac
     return out;
   }
 
-  XrInstanceCreateInfoAndroidKHR androidInfo{XR_TYPE_INSTANCE_CREATE_INFO_ANDROID_KHR};
+  auto androidInfo = xrStruct<XrInstanceCreateInfoAndroidKHR>(XR_TYPE_INSTANCE_CREATE_INFO_ANDROID_KHR);
   androidInfo.applicationVM = vm;
   androidInfo.applicationActivity = activityOrContext;
 
   const char* enabled[] = {XR_KHR_ANDROID_CREATE_INSTANCE_EXTENSION_NAME};
-  XrInstanceCreateInfo createInfo{XR_TYPE_INSTANCE_CREATE_INFO};
+  auto createInfo = xrStruct<XrInstanceCreateInfo>(XR_TYPE_INSTANCE_CREATE_INFO);
   createInfo.next = &androidInfo;
   std::strncpy(createInfo.applicationInfo.applicationName, "NYCTronSpatialPicoProbe", XR_MAX_APPLICATION_NAME_SIZE - 1);
   std::strncpy(createInfo.applicationInfo.engineName, "NYCTron", XR_MAX_ENGINE_NAME_SIZE - 1);
@@ -146,7 +155,7 @@ OpenXrProbeResult probeOpenXr(JavaVM* vm, jobject applicationContext, jobject ac
   out.createInstanceResult = resultName(create);
   if (XR_FAILED(create)) return out;
 
-  XrInstanceProperties instanceProperties{XR_TYPE_INSTANCE_PROPERTIES};
+  auto instanceProperties = xrStruct<XrInstanceProperties>(XR_TYPE_INSTANCE_PROPERTIES);
   if (XR_SUCCEEDED(xrGetInstanceProperties(instance, &instanceProperties))) {
     out.runtimeName = instanceProperties.runtimeName;
     out.runtimeVersion = versionString(instanceProperties.runtimeVersion);

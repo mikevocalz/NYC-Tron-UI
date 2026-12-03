@@ -3043,6 +3043,27 @@
           }
         }
       ],
+      "./app.plugin.js": [
+        {
+          "target": "./dist/plugin/withSpatialPico.d.ts",
+          "conditions": {
+            "types": "./dist/plugin/withSpatialPico.d.ts",
+            "react-native": "./dist/plugin/withSpatialPico.js",
+            "default": "./dist/plugin/withSpatialPico.js"
+          },
+          "symbols": {
+            "SpatialPicoPluginOptions": [
+              "@nyc-tron/spatial-pico/dist/plugin/withSpatialPico.d.ts#SpatialPicoPluginOptions"
+            ],
+            "default": [
+              "@nyc-tron/spatial-pico/dist/plugin/withSpatialPico.d.ts#withSpatialPico"
+            ],
+            "picoManifestPermissions": [
+              "@nyc-tron/spatial-pico/dist/plugin/withSpatialPico.d.ts#picoManifestPermissions"
+            ]
+          }
+        }
+      ],
       "./mapping": [
         {
           "target": "./dist/mapping.d.ts",

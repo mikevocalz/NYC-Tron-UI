@@ -50,7 +50,7 @@
   "inputs": [
     {
       "path": "docs/api-signatures.json",
-      "sha256": "45782c8eb0185225b0dfef290586cbe92afea3d79d671f7cb135b39b4bdf0999"
+      "sha256": "6663f68dc36d64826eed24c69a4daa69bbd27f49d0154c9b7c5903866e605006"
     },
     {
       "path": "docs/api-signatures-windows.json",
@@ -62,7 +62,7 @@
     },
     {
       "path": "docs/api-surface.json",
-      "sha256": "f1dfc65cb5ad2fce6cd8b7a2b3cb6aa4c90fe3b7e199dc75a5cdd6f8ce4ee9bf"
+      "sha256": "9268400adfd33bf2b177a1d16533c89e2106973a362aab500c5bd774ba1d374f"
     },
     {
       "path": "docs/desktop-support.json",
@@ -71,7 +71,7 @@
   ],
   "summary": {
     "packageCount": 17,
-    "publicSymbolExportCount": 1629,
+    "publicSymbolExportCount": 1632,
     "componentCount": 164,
     "declarationIdentityCount": 143,
     "proposedStable": 10,
@@ -159,7 +159,7 @@
     },
     {
       "package": "@nyc-tron/spatial-pico",
-      "exportCount": 4,
+      "exportCount": 5,
       "componentExposureCount": 0,
       "snapshot": "docs/api-signatures.json"
     },
@@ -14612,6 +14612,7 @@
       "declarationIdentity": "@nyc-tron/spatial-pico/dist/plugin/withSpatialPico.d.ts#SpatialPicoPluginOptions",
       "reason": "type-only declaration",
       "exports": [
+        "@nyc-tron/spatial-pico/app.plugin.js#SpatialPicoPluginOptions",
         "@nyc-tron/spatial-pico/plugin#SpatialPicoPluginOptions"
       ]
     },
@@ -14619,6 +14620,7 @@
       "declarationIdentity": "@nyc-tron/spatial-pico/dist/plugin/withSpatialPico.d.ts#picoManifestPermissions",
       "reason": "callable model/helper with a non-React return type",
       "exports": [
+        "@nyc-tron/spatial-pico/app.plugin.js#picoManifestPermissions",
         "@nyc-tron/spatial-pico/plugin#picoManifestPermissions"
       ]
     },
@@ -14626,6 +14628,7 @@
       "declarationIdentity": "@nyc-tron/spatial-pico/dist/plugin/withSpatialPico.d.ts#withSpatialPico",
       "reason": "non-callable exported value",
       "exports": [
+        "@nyc-tron/spatial-pico/app.plugin.js#default",
         "@nyc-tron/spatial-pico/plugin#default"
       ]
     },

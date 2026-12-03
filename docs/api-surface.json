@@ -91,6 +91,7 @@
   ],
   "@nyc-tron/spatial-pico": [
     ".",
+    "./app.plugin.js",
     "./mapping",
     "./plugin",
     "./plugin/gradle"
