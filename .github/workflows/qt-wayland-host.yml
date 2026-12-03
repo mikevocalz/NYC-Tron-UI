@@ -1,0 +1,127 @@
+name: Qt Quick/Fabric host under Wayland
+
+# Runs the packed NYC-Tron Qt control probe in the react-native-qnx Linux
+# Qt Quick/Fabric host (Hermes) on a headless Weston compositor. This is the
+# Linux/Wayland desktop host check for docs/v2/desktop-embedded.md. It does not
+# cover QNX hardware; that needs the Pi or a QNX target board.
+
+on:
+  pull_request:
+    paths:
+      - ".github/workflows/qt-wayland-host.yml"
+      - "docs/v2/desktop-embedded.md"
+      - "packages/core/**"
+      - "packages/ui/**"
+      - "packages/expo-controls/**"
+      - "tooling/pack-release.mjs"
+      - "tooling/qt-component-consumer.mjs"
+      - "tooling/qt-controls-probe.jsx"
+      - "tooling/qt-probe-theme.js"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: qt-wayland-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+env:
+  # The Qt controls consumer target and its 39-step driver were recorded at this
+  # revision (docs/qt/qt-fabric-host-2026-11-10.md).
+  RNQNX_REVISION: 92e88b9111b29c9090f9bac63b906dad4cf10f74
+
+jobs:
+  wayland:
+    name: Packed Qt controls, Qt 6.11.1 on Weston headless
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: tron
+      - uses: actions/checkout@v4
+        with:
+          repository: mikevocalz/react-native-qnx
+          ref: ${{ env.RNQNX_REVISION }}
+          path: rnqnx
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "26.10.0"
+      - name: Install native build dependencies and Weston
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y clang ninja-build libgl1-mesa-dev libegl1-mesa-dev libxkbcommon-dev libxcb-cursor0 libclang-dev libicu-dev \
+            weston libwayland-client0 libwayland-cursor0 libwayland-egl1
+          python3 -m pip install --user --break-system-packages cmake==3.31.10
+          echo "$HOME/.local/bin" >> "$GITHUB_PATH"
+      - name: Install exact host Qt
+        uses: jurplel/install-qt-action@v4
+        with:
+          version: "6.11.1"
+          host: linux
+          target: desktop
+          arch: linux_gcc_64
+          cache: true
+      - name: Build and pack NYC-Tron
+        working-directory: tron
+        run: |
+          set -euo pipefail
+          npx -y pnpm@12.18.0 install --frozen-lockfile
+          npx -y pnpm@12.18.0 build
+          node tooling/pack-release.mjs "$RUNNER_TEMP/tron-packs"
+          ls -l "$RUNNER_TEMP/tron-packs"
+      - name: Install the react-native-qnx host workspace
+        working-directory: rnqnx
+        run: npx -y pnpm@12.8.1 install --frozen-lockfile
+      - name: Build the Qt controls consumer
+        working-directory: rnqnx
+        run: |
+          set -euo pipefail
+          cmake --preset linux-host-renderer \
+            -DRNQNX_ENABLE_INPUT_LIFECYCLE=ON -DRNQNX_ENABLE_TEXT_INPUT_CONTRACT=ON \
+            -DRNQNX_ENABLE_ACCESSIBILITY_BRIDGE=ON -DRNQNX_ENABLE_DESKTOP_INPUT=ON \
+            -DRNQNX_ENABLE_PLATFORM_SERVICES=ON
+          cmake --build build/linux-host-renderer --target rnqnx_qt_controls_consumer
+          test -x build/linux-host-renderer/bin/rnqnx_qt_controls_consumer
+      - name: Bundle the packed control probe for both Qt targets
+        run: node tron/tooling/qt-component-consumer.mjs "$RUNNER_TEMP/tron-packs" rnqnx "$RUNNER_TEMP/qt-probe" --render-probe
+      - name: Run the probe in the native host on Weston
+        env:
+          QT_QPA_PLATFORM: wayland
+          QT_QUICK_BACKEND: software
+          QSG_RHI_BACKEND: software
+          XDG_RUNTIME_DIR: ${{ runner.temp }}/xdg
+          WAYLAND_DISPLAY: tron-wayland-0
+        run: |
+          set -euo pipefail
+          evidence="$RUNNER_TEMP/qt-wayland-evidence"; mkdir -p "$evidence" "$XDG_RUNTIME_DIR"; chmod 700 "$XDG_RUNTIME_DIR"
+          weston --version | tee "$evidence/weston-version.txt"
+          weston --backend=headless --socket="$WAYLAND_DISPLAY" --width=1280 --height=800 --debug --log="$evidence/weston.log" &
+          weston_pid=$!
+          for _ in $(seq 1 50); do test -S "$XDG_RUNTIME_DIR/$WAYLAND_DISPLAY" && break; sleep 0.2; done
+          test -S "$XDG_RUNTIME_DIR/$WAYLAND_DISPLAY"
+          binary=rnqnx/build/linux-host-renderer/bin/rnqnx_qt_controls_consumer
+          for platform in qnx marathon; do
+            # QT_QPA_PLATFORM=wayland has no fallback: Qt exits if it cannot reach Weston.
+            timeout 120s "$binary" --bundle "$RUNNER_TEMP/qt-probe/$platform.bundle.js" --app RNQnxQtControlsProbe \
+              --expected-platform "$platform" --screenshot "$evidence/$platform-controls.png" 2>&1 | tee "$evidence/$platform.log"
+            grep -E '^QT_CONTROLS_FABRIC_OK steps=39\b' "$evidence/$platform.log"
+            test -s "$evidence/$platform-controls.png"
+          done
+          kill "$weston_pid"; wait "$weston_pid" || true
+          grep -i 'headless' "$evidence/weston.log" | head -5
+          cp "$RUNNER_TEMP/qt-probe/receipt.json" "$evidence/bundle-receipt.json"
+          (cd "$RUNNER_TEMP" && sha256sum tron-packs/*.tgz qt-probe/*.bundle.js) > "$evidence/sha256.txt"
+          sha256sum "$binary" >> "$evidence/sha256.txt"
+          echo "react-native-qnx $RNQNX_REVISION" > "$evidence/revisions.txt"
+          echo "nyc-tron $(git -C tron rev-parse HEAD)" >> "$evidence/revisions.txt"
+          "$QT_ROOT_DIR/bin/qtpaths" --qt-version >> "$evidence/revisions.txt"
+      - name: Retain Wayland run evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: qt-wayland-host-evidence
+          if-no-files-found: warn
+          retention-days: 14
+          path: ${{ runner.temp }}/qt-wayland-evidence/
