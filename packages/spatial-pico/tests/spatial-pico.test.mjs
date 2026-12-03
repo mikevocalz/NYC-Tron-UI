@@ -253,3 +253,11 @@ test("the web entry imports no native code", () => {
   const web = read("src/index.ts") + read("src/shared.ts") + read("src/provider.ts") + read("src/mapping.ts");
   assert.doesNotMatch(web, /from "react-native"|from "expo"|expoV2/);
 });
+
+test("the native entry finds the module where expo-modules-core 58.2 registers it", () => {
+  // On an API 36 emulator with expo-modules-core 58.2.1, globalThis.expoV2 is
+  // undefined and the v2 module sits on globalThis.expo.modules.
+  const native = read("src/index.native.ts");
+  assert.match(native, /requireOptionalNativeModule<PicoNativeModule>\(NATIVE_MODULE_NAME\)/);
+  assert.match(native, /expoV2\?\.modules\?\.\[NATIVE_MODULE_NAME\]/);
+});
