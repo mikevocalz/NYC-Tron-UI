@@ -17,6 +17,8 @@ export const PINS = {
   "@tanstack/react-table": "9.3.1",
   expo: "58.0.24",
   "expo-drag-drop-content-view": "0.9.2",
+  // Exact, so the patch in consumer-fixtures/native/patches keeps applying.
+  "expo-modules-autolinking": "58.1.0",
   "expo-status-bar": "58.0.5",
   "nitro-core": NITRO_V1,
   react: "19.3.0",
@@ -48,7 +50,10 @@ export function consumerManifest(tarballs) {
     main: "index.js",
     // The stock .138 NitroModules.podspec lists no sources (iOS builds through
     // Package.swift), and CocoaPods rejects it as empty. The patch is the
-    // Universal Spatial Starter's CocoaPods build of the same sources.
+    // Universal Spatial Starter's CocoaPods build of the same sources. The
+    // second patch raises expo-modules-autolinking's 5000 ms ExpoModulesMacros
+    // scan timeout (EXPO_MODULES_SCAN_TIMEOUT_MS), which loaded build hosts
+    // exceed; the Starter carries the same patch.
     scripts: { postinstall: "patch-package", typecheck: "tsc --noEmit" },
     dependencies: { ...tron, ...PINS },
     // Every Nitro package resolves to the contract runtime, including any

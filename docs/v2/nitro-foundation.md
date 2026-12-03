@@ -1,30 +1,92 @@
 # NitroUI native foundation
 
-Baseline: NYC-Tron main f3cf985c694392edd51d41556fb926bec0910da8. Target: v2/nitro-ui-port. This draft starts work; no implementation or device acceptance is implied by the plan.
+Baseline: NYC-Tron main f3cf985c694392edd51d41556fb926bec0910da8. Target: `v2/nitro-ui-port`. PR #98 carries this contract; every other v2 workstream (#99-#104) builds against it and re-checks it before finishing.
 
-Port the native rendering foundation to NitroUI, not a second full component catalog. Keep existing web code and pure core/geometry. Pin the NitroUI/Nitrogen/React/Hermes ABI for each host before building. Standalone NitroUI uses bare Nitro v1; RN Fabric/Expo compatibility needs a real embedded native view proof, not a second JS runtime or a bare renderer mounted as if it were Fabric. Keep a reference v1 app for comparisons. Do not remove existing native adapters until replacements pass.
+## Contract
 
-- Inventory reachable host imports using the starter scanner; extend it into a resolved graph before claiming host independence.
-- Create a standalone UIKit/Android Views consumer with Button, TextField, Card, ScrollView and native navigation. Preserve original interactions and slots. Use native controls from existing implementations when possible. Use one shared component behavior/recipe and thin host integration.
-- Keep Expo SDK 58 lane and Spark/RNW peer/ABI constraints explicit. Prove one runtime, autolinking, generated bindings, cleanup, refs, native event dispatch and Fabric mounting separately.
-- Keep Starlight as candidate default with Yoga comparison; preserve fold/pane policies; compare measured results. Preserve Tailwind v4 semantic token and style slot contracts, not a hardcoded visual system. Isolate required CSS/style translation.
-- Require successful clean release builds, installed consumers, touch/keyboard/screen-reader checks and paired screenshots; measure performance against the same workload. No blank or throwing placeholders in shipped exports.
+### Pins
 
-Skills: [nitro-ui-migrate-react-native](https://github.com/margelo/nitro-ui/blob/5255b442eef0fe166f07f45fc238713ba8f2ad42/packages/nitro-ui-cli/skills/nitro-ui-migrate-react-native/SKILL.md), [nitro-ui-native-code](https://github.com/margelo/nitro-ui/blob/5255b442eef0fe166f07f45fc238713ba8f2ad42/packages/nitro-ui-cli/skills/nitro-ui-native-code/SKILL.md), [build-nitro-modules](https://github.com/margelo/nitro-ui/blob/5255b442eef0fe166f07f45fc238713ba8f2ad42/packages/nitro-ui-cli/skills/build-nitro-modules/SKILL.md), [nitro-ui-missing-api](https://github.com/margelo/nitro-ui/blob/5255b442eef0fe166f07f45fc238713ba8f2ad42/packages/nitro-ui-cli/skills/nitro-ui-missing-api/SKILL.md), [nitro-ui-performance](https://github.com/margelo/nitro-ui/blob/5255b442eef0fe166f07f45fc238713ba8f2ad42/packages/nitro-ui-cli/skills/nitro-ui-performance/SKILL.md), [nitro-ui-upgrade](https://github.com/margelo/nitro-ui/blob/5255b442eef0fe166f07f45fc238713ba8f2ad42/packages/nitro-ui-cli/skills/nitro-ui-upgrade/SKILL.md), [nitro-ui-typescript](https://github.com/margelo/nitro-ui/blob/5255b442eef0fe166f07f45fc238713ba8f2ad42/.agents/skills/nitro-ui-typescript/SKILL.md), [nitro-ui-nitrogen](https://github.com/margelo/nitro-ui/blob/5255b442eef0fe166f07f45fc238713ba8f2ad42/.agents/skills/nitro-ui-nitrogen/SKILL.md), [nitro-ui-swift-cxx](https://github.com/margelo/nitro-ui/blob/5255b442eef0fe166f07f45fc238713ba8f2ad42/.agents/skills/nitro-ui-swift-cxx/SKILL.md), [nitro-ui-renderer-ownership](https://github.com/margelo/nitro-ui/blob/5255b442eef0fe166f07f45fc238713ba8f2ad42/.agents/skills/nitro-ui-renderer-ownership/SKILL.md), [build-nitro-modules](https://github.com/mikevocalz/nyc-mon/blob/5ed8cf8322c685c86dbe03f4ac7b801255d1b907/skills/margelo/build-nitro-modules/SKILL.md), [swift](https://github.com/mikevocalz/nyc-mon/blob/5ed8cf8322c685c86dbe03f4ac7b801255d1b907/skills/margelo/swift/SKILL.md), [kotlin](https://github.com/mikevocalz/nyc-mon/blob/5ed8cf8322c685c86dbe03f4ac7b801255d1b907/skills/margelo/kotlin/SKILL.md), [cpp](https://github.com/mikevocalz/nyc-mon/blob/5ed8cf8322c685c86dbe03f4ac7b801255d1b907/skills/margelo/cpp/SKILL.md), [expo-overview](https://github.com/expo/skills/blob/a857fb5364531d58c6e702b3398acfbf40bbaf4b/plugins/expo/skills/expo-overview/SKILL.md), [expo-ui](https://github.com/expo/skills/blob/a857fb5364531d58c6e702b3398acfbf40bbaf4b/plugins/expo/skills/expo-ui/SKILL.md), [expo-native-ui](https://github.com/expo/skills/blob/a857fb5364531d58c6e702b3398acfbf40bbaf4b/plugins/expo/skills/expo-native-ui/SKILL.md), [callstack-react-native-best-practices](https://github.com/mikevocalz/nyc-mon/blob/5ed8cf8322c685c86dbe03f4ac7b801255d1b907/skills/callstack-react-native-best-practices/SKILL.md), [agent-device](https://github.com/mikevocalz/nyc-mon/blob/5ed8cf8322c685c86dbe03f4ac7b801255d1b907/skills/agent-device/SKILL.md). Use the newer Nitro v1 spec where it differs from the older RN skill. Regenerate with the matching generator in each atomic patch; never hand-edit generated output.
+| Package | Version | Source |
+| --- | --- | --- |
+| `nitro-core` | `1.0.0-alpha.nightly.138.g43e09c161101` | npm `alpha-nightly`, published 2026-11-26 |
+| `react-native-nitro-modules` | `1.0.0-alpha.nightly.138.g43e09c161101` | npm `alpha-nightly`; depends on `nitro-core` at the same exact version and peers `react-native >=0.88.0` |
+| `nitrogen` (dev) | `1.0.0-alpha.nightly.138.g43e09c161101` | npm `alpha-nightly` |
+| `expo` | `58.0.24` (repo pin; npm `latest` is 58.1.1) | npm |
+| `expo-modules-autolinking` | `58.1.0` | npm, exact because of the patch below |
+| `react-native` | `0.88.1` | npm `latest` |
+| `react` | `19.3.0` | npm |
+| NitroUI (`create-nitro-ui`, `nitro-ui-cli`, `-core`, `-runtime`, `-renderer`, `-navigation`, `-layout`) | `0.3.0` | npm `latest`; GitHub release v0.3.0, tag commit `0cfda909998f65adf58863c65f0ea1b7af1f000b` (2026-12-02) |
 
-Run the inventory with `node tooling/v2/host-import-inventory.mjs`. It reports lexical host import candidates, not resolved dependency graphs or passing platform coverage. Review dynamic imports, generated code, workspace manifests and re-exports separately.
+Every app resolves one Nitro runtime: `.138`. The owner chose it on 2026-12-03; Viro External (`@viro-external/native-panels`, `react-native-viro-mux`) and the Universal Spatial Starter (`pnpm-workspace.yaml` at `2de06946`) pin the same build. `nitro-core`, `react-native-nitro-modules` and `nitrogen` move together. A mismatch fails at runtime with "Nitro was installed twice".
 
-## Required review
+NitroUI 0.3.0 publishes exact `.137` dependencies (`nitro-ui-core`, `-runtime`, `-renderer`, `-navigation`, `-cli`, and the monorepo catalog at `cff4f408`). The `.137` and `.138` tarballs differ only in version strings: `nitro-core` in `NITRO_VERSION` (`native/cpp/include/NitroModules/NitroDefines.hpp`), `js/src/version.ts` and their built copies; `nitrogen` in `package.json` and `lib/tsconfig.tsbuildinfo`. A NitroUI app therefore takes a package-manager override to `.138`, which the reference build below confirms compiles.
 
-Read [AGENTS](../../AGENTS.md), [NYC-Tron skill](../../skills/nyc-tron-ui/SKILL.md), [native feel](../EXACT_NATIVE_FEEL.md) and [no-ai-slop](https://github.com/mikevocalz/nyc-mon/blob/5ed8cf8322c685c86dbe03f4ac7b801255d1b907/skills/no-ai-slop/SKILL.md) before editing or documenting. Use [impeccable](https://github.com/mikevocalz/nyc-mon/blob/5ed8cf8322c685c86dbe03f4ac7b801255d1b907/skills/impeccable/SKILL.md) for visual and interaction review, [expo-design-system](https://github.com/expo/skills/blob/a857fb5364531d58c6e702b3398acfbf40bbaf4b/plugins/expo/skills/expo-design-system/SKILL.md) (including its native-slop reference) for design drift, and [api-design](https://github.com/mikevocalz/nyc-mon/blob/5ed8cf8322c685c86dbe03f4ac7b801255d1b907/skills/margelo/api-design/SKILL.md) for contract review. Use principal/distinguished native engineers and an independent accessibility and runtime reviewer as workstream roles. Record loaded skill revision and relevant findings with the patch. No claim of a delegated agent, compiled binary, simulator run, or device pass without evidence. No v1 release or npm publication from this branch. Keep the existing public component subpaths, behavior, app-owned tokens, state and third-party notices. General UI belongs to Tron; editor controls belong to Nitro Forge (D10).
-
-## Single-host package check
-
-NitroUI 0.3.0 uses Nitro v1 nightly `.137` ([upstream manifest](https://github.com/margelo/nitro-ui/blob/478d23ed8352e181aec72e0acc9b09f22d149205/package.json)); the Universal Spatial Starter currently pins Nitro v1 nightly `.138`. These are separate from the npm stable `0.37.x` line. An npm resolution of `nitro-ui-renderer@0.3.0` and `nitro-ui-runtime@0.3.0` in one fixture with a direct `nitro-core@1.0.0-alpha.nightly.138.g43e09c161101` produced root `.138` and nested `.137` copies. Do not use this mix as a single native runtime or force an override on this evidence. Independent hosts can keep independent pins.
+### Install line (Expo SDK 58 consumer)
 
 ```sh
-node --test tooling/v2/nitro/tests/nitro-runtime-lock.test.mjs
-node tooling/v2/nitro/nitro-runtime-lock.mjs /path/to/host/package-lock.json
+npm install --save-exact \
+  react-native-nitro-modules@1.0.0-alpha.nightly.138.g43e09c161101 \
+  nitro-core@1.0.0-alpha.nightly.138.g43e09c161101 \
+  expo-modules-autolinking@58.1.0 patch-package@8.0.1
 ```
 
-The diagnostic checks resolved versions in one npm v2/v3 lockfile. It does not inspect pnpm lockfiles, guarantee a single linked native runtime, prove ABI compatibility, or change any production dependencies. Native acceptance still requires generated bindings, autolinking/link checks, and real standalone and Fabric host builds.
+Add `"overrides": { "nitro-core": "1.0.0-alpha.nightly.138.g43e09c161101", "react-native-nitro-modules": "1.0.0-alpha.nightly.138.g43e09c161101" }` and `"postinstall": "patch-package"`, and copy `tooling/consumer-fixtures/native/patches/` and `plugins/withNitroV1Pods.js` (registered in `app.json` `plugins`). `node tooling/v2/nitro/native-consumer.mjs <pack-dir> <out-dir>` writes all of this.
+
+Two patches, both from the Universal Spatial Starter at `2de06946`:
+
+- `react-native-nitro-modules+1.0.0-alpha.nightly.138.g43e09c161101.patch`. The stock `.138` `NitroModules.podspec` is discovery metadata only (iOS sources build through `Package.swift`). Expo prebuild uses CocoaPods, and `pod install` stops with `The NitroModules (1.0.0-alpha.nightly.138.g43e09c161101) spec is empty` (`/Volumes/QNX/work/tron-v2-evidence/foundation/consumer/pod-install-stock.log`). The patch adds a podspec that compiles the same `Package.swift` targets, a `SimdUTF` podspec for `margelo/simdutf-swift` (SwiftPM-only), and a `ReactProp` null-to-undefined fix for optional HybridView props. `withNitroV1Pods.js` adds the `SimdUTF` pod to the Podfile.
+- `expo-modules-autolinking+58.1.0.patch`. Upstream hardcodes a 5000 ms timeout on `ExpoModulesMacros scan-modules`. On a loaded build host the scan times out, every `@ExpoModule` class is dropped and the iOS build fails; the clean reference app failed this way four times in a row at load averages of 43 to 720. The patch raises the default to 30000 ms and reads `EXPO_MODULES_SCAN_TIMEOUT_MS`.
+
+Android needs no patch.
+
+### Host architecture
+
+NitroUI 0.3.0 is a standalone app host. It does not mount inside an Expo/Fabric app, so Tron keeps two hosts:
+
+1. **Expo SDK 58 / Fabric (iOS, Android, web).** Tron's existing Expo Modules adapters (`@nyc-tron/native-controls`, `native-navigation`, `native-charts`, `expo-controls`) and web adapters stay. Nitro v1 inside Expo means `react-native-nitro-modules@.138` on React Native's Hermes runtime. New native seams with a C++ core or synchronous JSI calls are Nitro HybridObjects or HybridViews generated with `environment: "react-native"`.
+2. **NitroUI app (iOS, Android).** A separate app target created with `create-nitro-ui@0.3.0` and overridden to `.138`. It owns its Hermes runtime, its React reconciler and its native window. Tron code reaches it only through host-independent packages (`@nyc-tron/core`, `@nyc-tron/geometry`, tokens and models without React Native imports; see `tooling/v2/host-import-inventory.mjs`).
+
+No app runs a second JavaScript runtime, and no platform loses its existing adapter.
+
+### Why NitroUI cannot mount inside Expo/Fabric
+
+Each item below names the upstream file or the observed result.
+
+| Requirement | Result | Evidence |
+| --- | --- | --- |
+| One JS runtime | Fails. NitroUI creates its own Hermes runtime: `nitro-ui-runtime/Sources/NitroUIRuntimeCxx/JSRuntime.cpp` (`createHermesRuntime()`, then `nitro::install(*_runtime, _dispatcher)`); on Android `NitroActivity`/`NitroSession` own it. React Native already owns a Hermes runtime in an Expo app. | Upstream source, v0.3.0 |
+| Threading | Fails. NitroUI runs JavaScript on the UI thread and its renderer HybridObjects mutate UIKit and Android views synchronously from JS (`NitroUIDispatcher`, skill `nitro-ui-migrate-react-native/references/native-ui.md`). React Native runs JS on its own JS thread. | Upstream source and skill |
+| Generated bindings | Mismatch. `nitro-ui-renderer/nitro.json` sets `"environment": "bare"`, so Nitrogen generates JS that imports `nitro-core` (`nitrogen/lib/config/NitroConfig.js`, `getRuntimePackageName`). React Native modules use `"react-native"`. Both resolve the same `globalThis.NitroModulesProxy`, so the JS loads; the classes are missing (next rows). | Upstream source |
+| Autolinking | Fails. Neither React Native CLI nor Expo autolinking links any `nitro-ui-*` package on iOS or Android: they ship `Package.swift` and `android/` sources for NitroUI's own Gradle project, with no podspec, RN Android library or `expo-module.config.json`. | `/Volumes/QNX/work/tron-v2-evidence/foundation/probe/rn-config-{ios,android}.json`, `expo-modules-{ios,android}.json` |
+| Class registration | Fails. `JSRuntime.cpp` registers the core, networking, renderer and navigation HybridClasses by hand in NitroUI's runtime ("This needs to be automated/code-generated"). Nothing registers them in React Native's runtime. | Upstream source; device result in the probe section below |
+| Fabric mounting, refs, events, cleanup | Not reachable. `renderRoot` (`nitro-ui-renderer/src/renderRoot.ts`) mounts into a NitroUI `ViewController` with its own `react-reconciler@0.34.0` container; there is no Fabric component descriptor or RN view manager to host it. | Upstream source |
+| Metro bundling | Works. Metro bundles `nitro-ui-renderer/hybrids` and `nitro-ui-runtime`, including the `#nitro/*` subpath imports. | `/Volumes/QNX/work/tron-v2-evidence/foundation/probe/metro-export-ios.log` |
+
+Closing the gap upstream would need a NitroUI host view for Fabric that runs the renderer on React Native's runtime and threads. No such API or issue exists in `margelo/nitro-ui` at `cff4f408`.
+
+## Evidence
+
+Logs and screenshots live under `/Volumes/QNX/work/tron-v2-evidence/foundation/`.
+
+- **Expo SDK 58 reference app** (`create-expo-app --template blank-typescript@sdk-58`, no NitroUI, no Nitro): Android release APK built and launched on `ForgeCompletion_API36` (`expo-ref/android-build-2.log`, `expo-ref/android-launch.png`). iOS Release simulator build succeeded after the autolinking timeout patch (`expo-ref/ios-build-patched.log`).
+- **NitroUI reference app** (`create-nitro-ui@0.3.0`, overrides to `.138`): iOS simulator and Android debug builds succeeded (`nitroui-ref/ios-build.log`, `nitroui-ref/android-build.log`). `bun.lock` resolves `nitro-core` and `nitrogen` once each, at `.138` (`nitroui-ref/lock-check.json`). Eight `.137` strings remain in `bun.lock`; all are dependency ranges copied verbatim from the published NitroUI 0.3.0 manifests, not resolved packages. Linked runtimes: one image per app or ABI at `.138`: `NitroUI.debug.dylib` on iOS, `libNitroUIRuntime.so` on `arm64-v8a` and `x86_64` (`nitroui-ref/native-link-{ios,android}.json`).
+- **Packed Tron consumer**: `node tooling/pack-release.mjs` from this branch, then `tooling/v2/nitro/native-consumer.mjs`. `package-lock.json` resolves one `nitro-core` and one `react-native-nitro-modules`, both `.138`, with no `.137` string (`consumer/lock-check.json`).
+
+## Checks
+
+```sh
+node --test tooling/v2/nitro/tests/
+node tooling/v2/nitro/nitro-runtime-lock.mjs <package-lock.json | bun.lock> 1.0.0-alpha.nightly.138.g43e09c161101
+node tooling/v2/nitro/nitro-native-link.mjs <App.app | app.apk> 1.0.0-alpha.nightly.138.g43e09c161101
+node tooling/v2/host-import-inventory.mjs
+```
+
+`nitro-runtime-lock.mjs` checks resolved versions in an npm v2/v3 or bun lockfile. `nitro-native-link.mjs` counts linked runtime images: each runtime copy carries `NITRO_VERSION` once (`HybridNitroModulesProxy.cpp`), and images with a symbol table are also checked for `margelo::nitro::HybridObjectRegistry`; an APK is checked per ABI. `host-import-inventory.mjs` reports lexical host-import candidates, not a resolved graph.
+
+## Skills used
+
+NitroUI skills at `margelo/nitro-ui` `cff4f408201368e60381b47317b1f5a7aec60d9f`: `packages/nitro-ui-cli/skills/nitro-ui-migrate-react-native` (with `references/comparison.md` and `references/native-ui.md`), `nitro-ui-native-code`, `nitro-ui-missing-api`. Margelo `react-native-skills` at `d774c5108c38ecf33dd9ecef5c55ee699ce268d0`: `build-nitro-modules` and `api-design`. Local `build-nitro-modules` Nitro v1 reference (`references/nitro-v1-migration.md`). Docs read at the same NitroUI commit: `installation.mdx`, `native-modules.mdx`, `runtime.mdx`, `builds.mdx`, `migrate-from-react-native.mdx`.
+
+## Rules carried forward
+
+Read [AGENTS](../../AGENTS.md), the [NYC-Tron skill](../../skills/nyc-tron-ui/SKILL.md) and [native feel](../EXACT_NATIVE_FEEL.md) before editing. Keep the existing public component subpaths, behavior, app-owned tokens, state and third-party notices. Do not remove an Expo or web adapter until its replacement passes on the same devices. No v1 release or npm publication from this branch. Editor controls belong to Nitro Forge (D10).
