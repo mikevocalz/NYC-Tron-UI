@@ -98,10 +98,17 @@ for (const theme of ["light", "dark"]) {
   });
 }
 
-for (const route of ["v2-starter-ports"]) for (const theme of ["light", "dark"]) {
+// /forms renders both TabBar modes: a tablist of tabs and a navigation bar of links.
+for (const [route, ready] of [["v2-starter-ports", "grid"], ["forms", "tablist"]]) for (const theme of ["light", "dark"]) {
   test(`axe finds no WCAG 2.1 A/AA violation on /${route} in the ${theme} theme`, async ({ page }) => {
     await page.goto(`/${route}?theme=${theme}`);
-    await expect(page.getByRole("grid")).toBeVisible();
+    await expect(page.getByRole(ready).first()).toBeVisible();
+    if (route === "forms") {
+      const tablist = page.getByRole("tablist").first();
+      const selected = tablist.getByRole("tab", { selected: true });
+      await expect(selected).toHaveCount(1);
+      expect(await tablist.getByRole("tab").count()).toBeGreaterThan(1);
+    }
     const violations = await axe(page);
     writeFileSync(`${OUT}/${route}-axe-${theme}.json`, JSON.stringify(violations, null, 2) + "\n");
     expect(violations).toEqual([]);

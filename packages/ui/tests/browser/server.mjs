@@ -74,7 +74,7 @@ const bundleFor=name=>{
   return bundles.get(name);
 };
 // Only the test document bootstrap is HTML. The rendered UI is React Native components.
-const doc=script=>'<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>UI acceptance</title><link rel="stylesheet" href="/theme.css"></head><body><div id="root" style="min-height:100vh;display:flex"></div><script src="'+script+'"></script></body></html>';
+const doc=script=>'<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>UI acceptance</title><link rel="stylesheet" href="/theme.css"></head><body><div id="root" style="min-height:100vh;display:flex"></div><script src="'+script+'"></script></body></html>';
 createServer(async(req,res)=>{
  try{
   const path=(req.url??"/").split("?")[0];

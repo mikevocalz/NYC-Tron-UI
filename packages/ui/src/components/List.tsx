@@ -62,7 +62,9 @@ export function ListItem({
     {leading?<View {...{className:"shrink-0 items-center justify-center"}}>{leading}</View>:null}
     <View {...{className:"min-w-0 flex-1 gap-0.5"}}>
       {title}
-      {supportingText?<Text {...{className:joinClasses(styled&&"text-sm text-text-muted",supportingClassName)}}>{supportingText}</Text>:null}
+      {/* The selected row's tint lowers muted text's contrast by about a tenth
+          (4.76:1 to 4.29:1 in the InFraX preset), so selected rows use body text. */}
+      {supportingText?<Text {...{className:joinClasses(styled&&"text-sm",styled&&(selected?"text-text":"text-text-muted"),supportingClassName)}}>{supportingText}</Text>:null}
     </View>
     {trailing?<View {...{className:"shrink-0 flex-row items-center gap-1"}}>{trailing}</View>:null}
   </>;
