@@ -14,6 +14,17 @@ const sha256 = bytes => createHash("sha256").update(bytes).digest("hex");
 const fail = message => { throw new Error("Canonical workspace packages: " + message); };
 const archiveFilename = (name, version) => name.slice(1).replace("/", "-") + "-" + version + ".tgz";
 
+// Keep the released v1 identity contract exact. These opt-in v2 provider
+// packages may participate in native acceptance when they exist in the checkout,
+// but a native acceptance run does not authorize a new release inventory.
+export const V1_WORKSPACE_PACKAGE_NAMES = Object.freeze([
+  "app-identity", "core", "expo-controls", "geometry", "hardware-keys", "icons",
+  "native-charts", "native-controls", "native-navigation", "panes", "platform-services",
+  "reserved-regions", "ui", "windows-fluent",
+].map(name => "@nyc-tron/" + name));
+const v1Names = new Set(V1_WORKSPACE_PACKAGE_NAMES);
+const spatialNames = new Set(["@nyc-tron/spatial-android-xr", "@nyc-tron/spatial-pico"]);
+
 export function checkoutRevision(rootDir = root) {
   const revision = execFileSync("git", ["rev-parse", "HEAD"], { cwd: rootDir, encoding: "utf8" }).trim();
   if (!/^[a-f0-9]{40}$/.test(revision) || (process.env.GITHUB_SHA && process.env.GITHUB_SHA !== revision)) {
@@ -28,7 +39,7 @@ function regularFile(directory, filename) {
   return readFileSync(path);
 }
 
-function packageInventory(rootDir, version) {
+function packageInventory(rootDir, version, { release = false } = {}) {
   const packages = join(rootDir, "packages");
   const manifests = readdirSync(packages, { withFileTypes: true })
     .filter(entry => entry.isDirectory() && existsSync(join(packages, entry.name, "package.json")))
@@ -44,8 +55,20 @@ function packageInventory(rootDir, version) {
     if (inventory.has(manifest.name)) fail("duplicate checkout package " + manifest.name);
     inventory.set(manifest.name, { filename: archiveFilename(manifest.name, expectedVersion), version: expectedVersion });
   }
-  if (inventory.size !== 14) fail("the checkout must identify exactly fourteen workspace packages");
+  for (const name of v1Names) {
+    if (!inventory.has(name)) fail("missing required v1 workspace package: " + name);
+  }
+  for (const name of inventory.keys()) {
+    if (!v1Names.has(name) && !spatialNames.has(name)) fail("unexpected workspace package: " + name);
+  }
+  if (release && inventory.size !== v1Names.size) {
+    fail("assembled v1 release cannot include v2 spatial provider archives");
+  }
   return { inventory, version: expectedVersion };
+}
+
+export function workspacePackageNames(rootDir = root) {
+  return [...packageInventory(rootDir).inventory.keys()];
 }
 
 function inspectArchives(directory, inventory, { release = false } = {}) {
@@ -60,8 +83,8 @@ function inspectArchives(directory, inventory, { release = false } = {}) {
   const archives = readdirSync(directory).filter(name => name.endsWith(".tgz"));
   if (hashes.size !== expected.size || archives.length !== expected.size ||
       [...hashes.keys(), ...archives].some(file => !expected.has(file))) {
-    fail(release ? "assembled release must retain the fourteen workspace archives and two desktop archives" :
-      "artifact and SHA256SUMS must identify exactly the fourteen workspace archives");
+    fail(release ? "assembled release must retain the exact workspace archives and two desktop archives" :
+      "artifact and SHA256SUMS must identify exactly the checkout workspace archives");
   }
   const records = [];
   for (const [packageName, { filename, version }] of inventory) {
@@ -100,9 +123,9 @@ export function verifyWorkspacePackages(artifacts, { rootDir = root, revision, v
   const manifestBytes = regularFile(directory, WORKSPACE_PACK_MANIFEST);
   if (sha256(manifestBytes) !== manifestSha256) fail("producer manifest checksum mismatch");
   const manifest = JSON.parse(manifestBytes);
-  const expected = packageInventory(rootDir, version);
+  const expected = packageInventory(rootDir, version, { release });
   if (manifest.schemaVersion !== 1 || manifest.sourceCommit !== revision || manifest.version !== expected.version ||
-      !/^[a-f0-9]{64}$/.test(manifest.checksumsSha256 ?? "") || !Array.isArray(manifest.archives) || manifest.archives.length !== 14) {
+      !/^[a-f0-9]{64}$/.test(manifest.checksumsSha256 ?? "") || !Array.isArray(manifest.archives) || manifest.archives.length !== expected.inventory.size) {
     fail("producer manifest does not identify this source revision and workspace version");
   }
   const { records, checksumBytes } = inspectArchives(directory, expected.inventory, { release });

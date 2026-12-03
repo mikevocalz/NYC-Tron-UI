@@ -149,11 +149,53 @@
             "Runtime": [
               "@nyc-tron/core/dist/navigation.d.ts#Runtime"
             ],
+            "SpatialCapabilities": [
+              "@nyc-tron/core/dist/spatial-provider.d.ts#SpatialCapabilities"
+            ],
+            "SpatialMode": [
+              "@nyc-tron/core/dist/spatial-provider.d.ts#SpatialMode"
+            ],
             "SpatialModelHandoff": [
               "@nyc-tron/core/dist/spatial-interactions.d.ts#SpatialModelHandoff"
             ],
             "SpatialPanelSpec": [
               "@nyc-tron/core/dist/spatial.d.ts#SpatialPanelSpec"
+            ],
+            "SpatialPermission": [
+              "@nyc-tron/core/dist/spatial-provider.d.ts#SpatialPermission"
+            ],
+            "SpatialPermissionState": [
+              "@nyc-tron/core/dist/spatial-provider.d.ts#SpatialPermissionState"
+            ],
+            "SpatialPlatform": [
+              "@nyc-tron/core/dist/spatial-provider.d.ts#SpatialPlatform"
+            ],
+            "SpatialProvider": [
+              "@nyc-tron/core/dist/spatial-provider.d.ts#SpatialProvider"
+            ],
+            "SpatialProviderChoice": [
+              "@nyc-tron/core/dist/spatial-provider.d.ts#SpatialProviderChoice"
+            ],
+            "SpatialSession": [
+              "@nyc-tron/core/dist/spatial-provider.d.ts#SpatialSession"
+            ],
+            "SpatialSessionEvent": [
+              "@nyc-tron/core/dist/spatial-provider.d.ts#SpatialSessionEvent"
+            ],
+            "SpatialSessionSnapshot": [
+              "@nyc-tron/core/dist/spatial-provider.d.ts#SpatialSessionSnapshot"
+            ],
+            "SpatialSessionState": [
+              "@nyc-tron/core/dist/spatial-provider.d.ts#SpatialSessionState"
+            ],
+            "SpatialStartRequest": [
+              "@nyc-tron/core/dist/spatial-provider.d.ts#SpatialStartRequest"
+            ],
+            "SpatialStartResult": [
+              "@nyc-tron/core/dist/spatial-provider.d.ts#SpatialStartResult"
+            ],
+            "SpatialUnavailableReason": [
+              "@nyc-tron/core/dist/spatial-provider.d.ts#SpatialUnavailableReason"
             ],
             "TRON_NATIVE_METRICS": [
               "@nyc-tron/core/dist/theme.d.ts#TRON_NATIVE_METRICS"
@@ -212,6 +254,12 @@
             "advancedNativeCatalog": [
               "@nyc-tron/core/dist/advanced-catalog.d.ts#advancedNativeCatalog"
             ],
+            "chooseSpatialProvider": [
+              "@nyc-tron/core/dist/spatial-provider.d.ts#chooseSpatialProvider"
+            ],
+            "createSpatialSession": [
+              "@nyc-tron/core/dist/spatial-provider.d.ts#createSpatialSession"
+            ],
             "createTronTheme": [
               "@nyc-tron/core/dist/theme.d.ts#createTronTheme"
             ],
@@ -233,8 +281,14 @@
             "foldPostureFromRegions": [
               "@nyc-tron/core/dist/folds.d.ts#foldPostureFromRegions"
             ],
+            "missingSpatialPermissions": [
+              "@nyc-tron/core/dist/spatial-provider.d.ts#missingSpatialPermissions"
+            ],
             "nearestSpatialHit": [
               "@nyc-tron/core/dist/spatial-interactions.d.ts#nearestSpatialHit"
+            ],
+            "nextSpatialSessionState": [
+              "@nyc-tron/core/dist/spatial-provider.d.ts#nextSpatialSessionState"
             ],
             "parseModelHandoffParams": [
               "@nyc-tron/core/dist/spatial-interactions.d.ts#parseModelHandoffParams"
@@ -260,6 +314,9 @@
             "resolveVerticalMultiFoldPanePlan": [
               "@nyc-tron/core/dist/folds.d.ts#resolveVerticalMultiFoldPanePlan"
             ],
+            "spatialModes": [
+              "@nyc-tron/core/dist/spatial-provider.d.ts#spatialModes"
+            ],
             "themeCssVariables": [
               "@nyc-tron/core/dist/theme.d.ts#themeCssVariables"
             ],
@@ -280,6 +337,9 @@
             ],
             "validateSpatialPanelSet": [
               "@nyc-tron/core/dist/spatial.d.ts#validateSpatialPanelSet"
+            ],
+            "validateSpatialStartRequest": [
+              "@nyc-tron/core/dist/spatial-provider.d.ts#validateSpatialStartRequest"
             ],
             "validateTheme": [
               "@nyc-tron/core/dist/theme.d.ts#validateTheme"
@@ -616,6 +676,78 @@
             ],
             "validateModelHandoff": [
               "@nyc-tron/core/dist/spatial-interactions.d.ts#validateModelHandoff"
+            ]
+          }
+        }
+      ],
+      "./spatial-provider": [
+        {
+          "target": "./dist/spatial-provider.d.ts",
+          "conditions": {
+            "types": "./dist/spatial-provider.d.ts",
+            "react-native": "./dist/spatial-provider.js",
+            "default": "./dist/spatial-provider.js"
+          },
+          "symbols": {
+            "SpatialCapabilities": [
+              "@nyc-tron/core/dist/spatial-provider.d.ts#SpatialCapabilities"
+            ],
+            "SpatialMode": [
+              "@nyc-tron/core/dist/spatial-provider.d.ts#SpatialMode"
+            ],
+            "SpatialPermission": [
+              "@nyc-tron/core/dist/spatial-provider.d.ts#SpatialPermission"
+            ],
+            "SpatialPermissionState": [
+              "@nyc-tron/core/dist/spatial-provider.d.ts#SpatialPermissionState"
+            ],
+            "SpatialPlatform": [
+              "@nyc-tron/core/dist/spatial-provider.d.ts#SpatialPlatform"
+            ],
+            "SpatialProvider": [
+              "@nyc-tron/core/dist/spatial-provider.d.ts#SpatialProvider"
+            ],
+            "SpatialProviderChoice": [
+              "@nyc-tron/core/dist/spatial-provider.d.ts#SpatialProviderChoice"
+            ],
+            "SpatialSession": [
+              "@nyc-tron/core/dist/spatial-provider.d.ts#SpatialSession"
+            ],
+            "SpatialSessionEvent": [
+              "@nyc-tron/core/dist/spatial-provider.d.ts#SpatialSessionEvent"
+            ],
+            "SpatialSessionSnapshot": [
+              "@nyc-tron/core/dist/spatial-provider.d.ts#SpatialSessionSnapshot"
+            ],
+            "SpatialSessionState": [
+              "@nyc-tron/core/dist/spatial-provider.d.ts#SpatialSessionState"
+            ],
+            "SpatialStartRequest": [
+              "@nyc-tron/core/dist/spatial-provider.d.ts#SpatialStartRequest"
+            ],
+            "SpatialStartResult": [
+              "@nyc-tron/core/dist/spatial-provider.d.ts#SpatialStartResult"
+            ],
+            "SpatialUnavailableReason": [
+              "@nyc-tron/core/dist/spatial-provider.d.ts#SpatialUnavailableReason"
+            ],
+            "chooseSpatialProvider": [
+              "@nyc-tron/core/dist/spatial-provider.d.ts#chooseSpatialProvider"
+            ],
+            "createSpatialSession": [
+              "@nyc-tron/core/dist/spatial-provider.d.ts#createSpatialSession"
+            ],
+            "missingSpatialPermissions": [
+              "@nyc-tron/core/dist/spatial-provider.d.ts#missingSpatialPermissions"
+            ],
+            "nextSpatialSessionState": [
+              "@nyc-tron/core/dist/spatial-provider.d.ts#nextSpatialSessionState"
+            ],
+            "spatialModes": [
+              "@nyc-tron/core/dist/spatial-provider.d.ts#spatialModes"
+            ],
+            "validateSpatialStartRequest": [
+              "@nyc-tron/core/dist/spatial-provider.d.ts#validateSpatialStartRequest"
             ]
           }
         }
@@ -2781,6 +2913,285 @@
             ],
             "windowControlsEqual": [
               "@nyc-tron/reserved-regions/dist/payload.d.ts#windowControlsEqual"
+            ]
+          }
+        }
+      ]
+    },
+    "@nyc-tron/spatial-pico": {
+      ".": [
+        {
+          "target": "./dist/index.d.ts",
+          "conditions": {
+            "types": "./dist/index.d.ts",
+            "browser": "./dist/index.js",
+            "react-native": "./dist/index.native.js",
+            "default": "./dist/index.js"
+          },
+          "symbols": {
+            "ANDROID_CAMERA_PERMISSION": [
+              "@nyc-tron/spatial-pico/dist/mapping.d.ts#ANDROID_CAMERA_PERMISSION"
+            ],
+            "CreatePicoSpatialProvidersOptions": [
+              "@nyc-tron/spatial-pico/dist/index.d.ts#CreatePicoSpatialProvidersOptions"
+            ],
+            "NATIVE_MODULE_NAME": [
+              "@nyc-tron/spatial-pico/dist/native.d.ts#NATIVE_MODULE_NAME"
+            ],
+            "OPENXR_LOADER_VERSION": [
+              "@nyc-tron/spatial-pico/dist/mapping.d.ts#OPENXR_LOADER_VERSION"
+            ],
+            "PICO_APP_TYPE_META_DATA": [
+              "@nyc-tron/spatial-pico/dist/mapping.d.ts#PICO_APP_TYPE_META_DATA"
+            ],
+            "PICO_EYE_TRACKING_PERMISSION": [
+              "@nyc-tron/spatial-pico/dist/mapping.d.ts#PICO_EYE_TRACKING_PERMISSION"
+            ],
+            "PICO_HAND_TRACKING_PERMISSION": [
+              "@nyc-tron/spatial-pico/dist/mapping.d.ts#PICO_HAND_TRACKING_PERMISSION"
+            ],
+            "PICO_SPATIAL_DATA_PERMISSION": [
+              "@nyc-tron/spatial-pico/dist/mapping.d.ts#PICO_SPATIAL_DATA_PERMISSION"
+            ],
+            "PICO_SPATIAL_SDK_VERSION": [
+              "@nyc-tron/spatial-pico/dist/mapping.d.ts#PICO_SPATIAL_SDK_VERSION"
+            ],
+            "PicoImmersiveHost": [
+              "@nyc-tron/spatial-pico/dist/provider.d.ts#PicoImmersiveHost"
+            ],
+            "PicoNativeDetection": [
+              "@nyc-tron/spatial-pico/dist/native.d.ts#PicoNativeDetection"
+            ],
+            "PicoNativeModule": [
+              "@nyc-tron/spatial-pico/dist/native.d.ts#PicoNativeModule"
+            ],
+            "PicoNativePermissionState": [
+              "@nyc-tron/spatial-pico/dist/native.d.ts#PicoNativePermissionState"
+            ],
+            "PicoNativeSessionEvent": [
+              "@nyc-tron/spatial-pico/dist/native.d.ts#PicoNativeSessionEvent"
+            ],
+            "PicoNativeWindowResult": [
+              "@nyc-tron/spatial-pico/dist/native.d.ts#PicoNativeWindowResult"
+            ],
+            "PicoObservedWindowSize": [
+              "@nyc-tron/spatial-pico/dist/provider.d.ts#PicoObservedWindowSize"
+            ],
+            "PicoOpenXrProbe": [
+              "@nyc-tron/spatial-pico/dist/native.d.ts#PicoOpenXrProbe"
+            ],
+            "PicoOpenXrProviderOptions": [
+              "@nyc-tron/spatial-pico/dist/provider.d.ts#PicoOpenXrProviderOptions"
+            ],
+            "PicoOs6Provider": [
+              "@nyc-tron/spatial-pico/dist/provider.d.ts#PicoOs6Provider"
+            ],
+            "PicoProviderOptions": [
+              "@nyc-tron/spatial-pico/dist/provider.d.ts#PicoProviderOptions"
+            ],
+            "PicoResizeResult": [
+              "@nyc-tron/spatial-pico/dist/provider.d.ts#PicoResizeResult"
+            ],
+            "PicoSdkStatus": [
+              "@nyc-tron/spatial-pico/dist/native.d.ts#PicoSdkStatus"
+            ],
+            "PicoSpatialProviders": [
+              "@nyc-tron/spatial-pico/dist/provider.d.ts#PicoSpatialProviders"
+            ],
+            "androidPermissionsFor": [
+              "@nyc-tron/spatial-pico/dist/mapping.d.ts#androidPermissionsFor"
+            ],
+            "createPicoOpenXrProvider": [
+              "@nyc-tron/spatial-pico/dist/provider.d.ts#createPicoOpenXrProvider"
+            ],
+            "createPicoOs6Provider": [
+              "@nyc-tron/spatial-pico/dist/provider.d.ts#createPicoOs6Provider"
+            ],
+            "createPicoProviders": [
+              "@nyc-tron/spatial-pico/dist/provider.d.ts#createPicoProviders"
+            ],
+            "createPicoSpatialProviders": [
+              "@nyc-tron/spatial-pico/dist/index.d.ts#createPicoSpatialProviders"
+            ],
+            "isPicoNativeModuleLinked": [
+              "@nyc-tron/spatial-pico/dist/index.d.ts#isPicoNativeModuleLinked"
+            ],
+            "isPicoOpenXrRuntime": [
+              "@nyc-tron/spatial-pico/dist/mapping.d.ts#isPicoOpenXrRuntime"
+            ],
+            "mapPicoOpenXrCapabilities": [
+              "@nyc-tron/spatial-pico/dist/mapping.d.ts#mapPicoOpenXrCapabilities"
+            ],
+            "mapPicoOs6Capabilities": [
+              "@nyc-tron/spatial-pico/dist/mapping.d.ts#mapPicoOs6Capabilities"
+            ],
+            "passthroughExtensions": [
+              "@nyc-tron/spatial-pico/dist/mapping.d.ts#passthroughExtensions"
+            ],
+            "permissionStatesFor": [
+              "@nyc-tron/spatial-pico/dist/mapping.d.ts#permissionStatesFor"
+            ],
+            "picoPermissionMap": [
+              "@nyc-tron/spatial-pico/dist/mapping.d.ts#picoPermissionMap"
+            ],
+            "reportedPermissions": [
+              "@nyc-tron/spatial-pico/dist/mapping.d.ts#reportedPermissions"
+            ],
+            "toSpatialPermissionState": [
+              "@nyc-tron/spatial-pico/dist/mapping.d.ts#toSpatialPermissionState"
+            ],
+            "unlinkedCapabilities": [
+              "@nyc-tron/spatial-pico/dist/mapping.d.ts#unlinkedCapabilities"
+            ]
+          }
+        }
+      ],
+      "./app.plugin.js": [
+        {
+          "target": "./dist/plugin/withSpatialPico.d.ts",
+          "conditions": {
+            "types": "./dist/plugin/withSpatialPico.d.ts",
+            "react-native": "./dist/plugin/withSpatialPico.js",
+            "default": "./dist/plugin/withSpatialPico.js"
+          },
+          "symbols": {
+            "SpatialPicoPluginOptions": [
+              "@nyc-tron/spatial-pico/dist/plugin/withSpatialPico.d.ts#SpatialPicoPluginOptions"
+            ],
+            "default": [
+              "@nyc-tron/spatial-pico/dist/plugin/withSpatialPico.d.ts#withSpatialPico"
+            ],
+            "picoManifestPermissions": [
+              "@nyc-tron/spatial-pico/dist/plugin/withSpatialPico.d.ts#picoManifestPermissions"
+            ]
+          }
+        }
+      ],
+      "./mapping": [
+        {
+          "target": "./dist/mapping.d.ts",
+          "conditions": {
+            "types": "./dist/mapping.d.ts",
+            "react-native": "./dist/mapping.js",
+            "default": "./dist/mapping.js"
+          },
+          "symbols": {
+            "ANDROID_CAMERA_PERMISSION": [
+              "@nyc-tron/spatial-pico/dist/mapping.d.ts#ANDROID_CAMERA_PERMISSION"
+            ],
+            "OPENXR_LOADER_VERSION": [
+              "@nyc-tron/spatial-pico/dist/mapping.d.ts#OPENXR_LOADER_VERSION"
+            ],
+            "PICO_APP_TYPE_META_DATA": [
+              "@nyc-tron/spatial-pico/dist/mapping.d.ts#PICO_APP_TYPE_META_DATA"
+            ],
+            "PICO_EYE_TRACKING_PERMISSION": [
+              "@nyc-tron/spatial-pico/dist/mapping.d.ts#PICO_EYE_TRACKING_PERMISSION"
+            ],
+            "PICO_HAND_TRACKING_PERMISSION": [
+              "@nyc-tron/spatial-pico/dist/mapping.d.ts#PICO_HAND_TRACKING_PERMISSION"
+            ],
+            "PICO_SPATIAL_DATA_PERMISSION": [
+              "@nyc-tron/spatial-pico/dist/mapping.d.ts#PICO_SPATIAL_DATA_PERMISSION"
+            ],
+            "PICO_SPATIAL_SDK_VERSION": [
+              "@nyc-tron/spatial-pico/dist/mapping.d.ts#PICO_SPATIAL_SDK_VERSION"
+            ],
+            "androidPermissionsFor": [
+              "@nyc-tron/spatial-pico/dist/mapping.d.ts#androidPermissionsFor"
+            ],
+            "isPicoOpenXrRuntime": [
+              "@nyc-tron/spatial-pico/dist/mapping.d.ts#isPicoOpenXrRuntime"
+            ],
+            "mapPicoOpenXrCapabilities": [
+              "@nyc-tron/spatial-pico/dist/mapping.d.ts#mapPicoOpenXrCapabilities"
+            ],
+            "mapPicoOs6Capabilities": [
+              "@nyc-tron/spatial-pico/dist/mapping.d.ts#mapPicoOs6Capabilities"
+            ],
+            "passthroughExtensions": [
+              "@nyc-tron/spatial-pico/dist/mapping.d.ts#passthroughExtensions"
+            ],
+            "permissionStatesFor": [
+              "@nyc-tron/spatial-pico/dist/mapping.d.ts#permissionStatesFor"
+            ],
+            "picoPermissionMap": [
+              "@nyc-tron/spatial-pico/dist/mapping.d.ts#picoPermissionMap"
+            ],
+            "reportedPermissions": [
+              "@nyc-tron/spatial-pico/dist/mapping.d.ts#reportedPermissions"
+            ],
+            "toSpatialPermissionState": [
+              "@nyc-tron/spatial-pico/dist/mapping.d.ts#toSpatialPermissionState"
+            ],
+            "unlinkedCapabilities": [
+              "@nyc-tron/spatial-pico/dist/mapping.d.ts#unlinkedCapabilities"
+            ]
+          }
+        }
+      ],
+      "./plugin": [
+        {
+          "target": "./dist/plugin/withSpatialPico.d.ts",
+          "conditions": {
+            "types": "./dist/plugin/withSpatialPico.d.ts",
+            "react-native": "./dist/plugin/withSpatialPico.js",
+            "default": "./dist/plugin/withSpatialPico.js"
+          },
+          "symbols": {
+            "SpatialPicoPluginOptions": [
+              "@nyc-tron/spatial-pico/dist/plugin/withSpatialPico.d.ts#SpatialPicoPluginOptions"
+            ],
+            "default": [
+              "@nyc-tron/spatial-pico/dist/plugin/withSpatialPico.d.ts#withSpatialPico"
+            ],
+            "picoManifestPermissions": [
+              "@nyc-tron/spatial-pico/dist/plugin/withSpatialPico.d.ts#picoManifestPermissions"
+            ]
+          }
+        }
+      ],
+      "./plugin/gradle": [
+        {
+          "target": "./dist/plugin/gradle.d.ts",
+          "conditions": {
+            "types": "./dist/plugin/gradle.d.ts",
+            "react-native": "./dist/plugin/gradle.js",
+            "default": "./dist/plugin/gradle.js"
+          },
+          "symbols": {
+            "ANDROIDX_COMPOSE_BASE_VERSION": [
+              "@nyc-tron/spatial-pico/dist/plugin/gradle.d.ts#ANDROIDX_COMPOSE_BASE_VERSION"
+            ],
+            "APP_MARKER": [
+              "@nyc-tron/spatial-pico/dist/plugin/gradle.d.ts#APP_MARKER"
+            ],
+            "PICO_COMPOSE_FORK_VERSION": [
+              "@nyc-tron/spatial-pico/dist/plugin/gradle.d.ts#PICO_COMPOSE_FORK_VERSION"
+            ],
+            "PICO_MAVEN_URL": [
+              "@nyc-tron/spatial-pico/dist/plugin/gradle.d.ts#PICO_MAVEN_URL"
+            ],
+            "PICO_PLATFORM_COORDINATE": [
+              "@nyc-tron/spatial-pico/dist/plugin/gradle.d.ts#PICO_PLATFORM_COORDINATE"
+            ],
+            "ROOT_MARKER": [
+              "@nyc-tron/spatial-pico/dist/plugin/gradle.d.ts#ROOT_MARKER"
+            ],
+            "alignedComposeGroups": [
+              "@nyc-tron/spatial-pico/dist/plugin/gradle.d.ts#alignedComposeGroups"
+            ],
+            "appendOnce": [
+              "@nyc-tron/spatial-pico/dist/plugin/gradle.d.ts#appendOnce"
+            ],
+            "picoAppGradleBlock": [
+              "@nyc-tron/spatial-pico/dist/plugin/gradle.d.ts#picoAppGradleBlock"
+            ],
+            "picoComposeForks": [
+              "@nyc-tron/spatial-pico/dist/plugin/gradle.d.ts#picoComposeForks"
+            ],
+            "picoRootGradleBlock": [
+              "@nyc-tron/spatial-pico/dist/plugin/gradle.d.ts#picoRootGradleBlock"
             ]
           }
         }
@@ -7356,6 +7767,206 @@
         "@nyc-tron/core/dist/spatial-interactions.d.ts#SpatialModelHandoff"
       ]
     },
+    "@nyc-tron/core/dist/spatial-provider.d.ts#SpatialCapabilities": {
+      "signatures": [
+        "export interface SpatialCapabilities {\n    readonly platform: SpatialPlatform;\n    readonly available: boolean;\n    readonly modes: readonly SpatialMode[];\n    readonly reason?: SpatialUnavailableReason;\n    readonly permissions: Readonly<Partial<Record<SpatialPermission, SpatialPermissionState>>>;\n    readonly details: Readonly<Record<string, string | number | boolean>>;\n}"
+      ],
+      "references": [
+        "@nyc-tron/core/dist/spatial-provider.d.ts#SpatialMode",
+        "@nyc-tron/core/dist/spatial-provider.d.ts#SpatialPermission",
+        "@nyc-tron/core/dist/spatial-provider.d.ts#SpatialPermissionState",
+        "@nyc-tron/core/dist/spatial-provider.d.ts#SpatialPlatform",
+        "@nyc-tron/core/dist/spatial-provider.d.ts#SpatialUnavailableReason",
+        "typescript@6.0.3/lib/lib.es5.d.ts#Partial",
+        "typescript@6.0.3/lib/lib.es5.d.ts#Readonly",
+        "typescript@6.0.3/lib/lib.es5.d.ts#Record"
+      ]
+    },
+    "@nyc-tron/core/dist/spatial-provider.d.ts#SpatialMode": {
+      "signatures": [
+        "export type SpatialMode = \"window\" | \"volume\" | \"immersive-vr\" | \"immersive-ar\";"
+      ],
+      "references": []
+    },
+    "@nyc-tron/core/dist/spatial-provider.d.ts#SpatialPermission": {
+      "signatures": [
+        "export type SpatialPermission = \"hand-tracking\" | \"scene-understanding\" | \"eye-tracking\" | \"head-tracking\" | \"spatial-anchors\" | \"camera\";"
+      ],
+      "references": []
+    },
+    "@nyc-tron/core/dist/spatial-provider.d.ts#SpatialPermissionState": {
+      "signatures": [
+        "export type SpatialPermissionState = \"granted\" | \"denied\" | \"prompt\" | \"unsupported\";"
+      ],
+      "references": []
+    },
+    "@nyc-tron/core/dist/spatial-provider.d.ts#SpatialPlatform": {
+      "signatures": [
+        "export type SpatialPlatform = \"android-xr\" | \"visionos\" | \"quest\" | \"pico-os6\" | \"pico-openxr\" | \"viro\" | \"webxr\";"
+      ],
+      "references": []
+    },
+    "@nyc-tron/core/dist/spatial-provider.d.ts#SpatialProvider": {
+      "signatures": [
+        "export interface SpatialProvider {\n    readonly platform: SpatialPlatform;\n    detect(): Promise<SpatialCapabilities>;\n    requestPermissions(permissions: readonly SpatialPermission[]): Promise<Readonly<Partial<Record<SpatialPermission, SpatialPermissionState>>>>;\n    start(request: SpatialStartRequest): Promise<SpatialStartResult>;\n}"
+      ],
+      "references": [
+        "@nyc-tron/core/dist/spatial-provider.d.ts#SpatialCapabilities",
+        "@nyc-tron/core/dist/spatial-provider.d.ts#SpatialPermission",
+        "@nyc-tron/core/dist/spatial-provider.d.ts#SpatialPermissionState",
+        "@nyc-tron/core/dist/spatial-provider.d.ts#SpatialPlatform",
+        "@nyc-tron/core/dist/spatial-provider.d.ts#SpatialStartRequest",
+        "@nyc-tron/core/dist/spatial-provider.d.ts#SpatialStartResult",
+        "typescript@6.0.3/lib/lib.es2015.iterable.d.ts#Promise",
+        "typescript@6.0.3/lib/lib.es2015.promise.d.ts#Promise",
+        "typescript@6.0.3/lib/lib.es2015.symbol.wellknown.d.ts#Promise",
+        "typescript@6.0.3/lib/lib.es2018.promise.d.ts#Promise",
+        "typescript@6.0.3/lib/lib.es5.d.ts#Partial",
+        "typescript@6.0.3/lib/lib.es5.d.ts#Promise",
+        "typescript@6.0.3/lib/lib.es5.d.ts#Readonly",
+        "typescript@6.0.3/lib/lib.es5.d.ts#Record"
+      ]
+    },
+    "@nyc-tron/core/dist/spatial-provider.d.ts#SpatialProviderChoice": {
+      "signatures": [
+        "export interface SpatialProviderChoice {\n    readonly provider: SpatialProvider | null;\n    readonly capabilities: readonly SpatialCapabilities[];\n    readonly fallbackReason?: SpatialUnavailableReason | \"mode-unsupported\";\n}"
+      ],
+      "references": [
+        "@nyc-tron/core/dist/spatial-provider.d.ts#SpatialCapabilities",
+        "@nyc-tron/core/dist/spatial-provider.d.ts#SpatialProvider",
+        "@nyc-tron/core/dist/spatial-provider.d.ts#SpatialUnavailableReason"
+      ]
+    },
+    "@nyc-tron/core/dist/spatial-provider.d.ts#SpatialSession": {
+      "signatures": [
+        "export interface SpatialSession {\n    readonly id: string;\n    readonly platform: SpatialPlatform;\n    readonly mode: SpatialMode;\n    snapshot(): SpatialSessionSnapshot;\n    subscribe(listener: (snapshot: SpatialSessionSnapshot) => void): () => void;\n    end(): Promise<void>;\n}"
+      ],
+      "references": [
+        "@nyc-tron/core/dist/spatial-provider.d.ts#SpatialMode",
+        "@nyc-tron/core/dist/spatial-provider.d.ts#SpatialPlatform",
+        "@nyc-tron/core/dist/spatial-provider.d.ts#SpatialSessionSnapshot",
+        "typescript@6.0.3/lib/lib.es2015.iterable.d.ts#Promise",
+        "typescript@6.0.3/lib/lib.es2015.promise.d.ts#Promise",
+        "typescript@6.0.3/lib/lib.es2015.symbol.wellknown.d.ts#Promise",
+        "typescript@6.0.3/lib/lib.es2018.promise.d.ts#Promise",
+        "typescript@6.0.3/lib/lib.es5.d.ts#Promise"
+      ]
+    },
+    "@nyc-tron/core/dist/spatial-provider.d.ts#SpatialSessionEvent": {
+      "signatures": [
+        "export type SpatialSessionEvent = {\n    readonly type: \"started\";\n} | {\n    readonly type: \"paused\";\n    readonly reason: \"hidden\" | \"app-background\" | \"system\";\n} | {\n    readonly type: \"resumed\";\n} | {\n    readonly type: \"ended\";\n    readonly reason: \"user\" | \"app\";\n} | {\n    readonly type: \"lost\";\n    readonly reason: string;\n};"
+      ],
+      "references": []
+    },
+    "@nyc-tron/core/dist/spatial-provider.d.ts#SpatialSessionSnapshot": {
+      "signatures": [
+        "export interface SpatialSessionSnapshot {\n    readonly id: string;\n    readonly platform: SpatialPlatform;\n    readonly mode: SpatialMode;\n    readonly state: SpatialSessionState;\n    readonly reason?: string;\n}"
+      ],
+      "references": [
+        "@nyc-tron/core/dist/spatial-provider.d.ts#SpatialMode",
+        "@nyc-tron/core/dist/spatial-provider.d.ts#SpatialPlatform",
+        "@nyc-tron/core/dist/spatial-provider.d.ts#SpatialSessionState"
+      ]
+    },
+    "@nyc-tron/core/dist/spatial-provider.d.ts#SpatialSessionState": {
+      "signatures": [
+        "export type SpatialSessionState = \"starting\" | \"active\" | \"paused\" | \"ended\" | \"lost\";"
+      ],
+      "references": []
+    },
+    "@nyc-tron/core/dist/spatial-provider.d.ts#SpatialStartRequest": {
+      "signatures": [
+        "export interface SpatialStartRequest {\n    readonly mode: SpatialMode;\n    readonly panel?: SpatialPanelSpec;\n    readonly requiredPermissions?: readonly SpatialPermission[];\n    readonly optionalPermissions?: readonly SpatialPermission[];\n}"
+      ],
+      "references": [
+        "@nyc-tron/core/dist/spatial-provider.d.ts#SpatialMode",
+        "@nyc-tron/core/dist/spatial-provider.d.ts#SpatialPermission",
+        "@nyc-tron/core/dist/spatial.d.ts#SpatialPanelSpec"
+      ]
+    },
+    "@nyc-tron/core/dist/spatial-provider.d.ts#SpatialStartResult": {
+      "signatures": [
+        "export type SpatialStartResult = {\n    readonly kind: \"started\";\n    readonly session: SpatialSession;\n} | {\n    readonly kind: \"fallback\";\n    readonly reason: SpatialUnavailableReason | \"mode-unsupported\" | \"busy\" | \"start-failed\";\n    readonly message?: string;\n};"
+      ],
+      "references": [
+        "@nyc-tron/core/dist/spatial-provider.d.ts#SpatialSession",
+        "@nyc-tron/core/dist/spatial-provider.d.ts#SpatialUnavailableReason"
+      ]
+    },
+    "@nyc-tron/core/dist/spatial-provider.d.ts#SpatialUnavailableReason": {
+      "signatures": [
+        "export type SpatialUnavailableReason = \"not-this-platform\" | \"runtime-missing\" | \"feature-missing\" | \"insecure-context\" | \"permission-denied\" | \"policy-blocked\" | \"unknown\";"
+      ],
+      "references": []
+    },
+    "@nyc-tron/core/dist/spatial-provider.d.ts#chooseSpatialProvider": {
+      "signatures": [
+        "export declare function chooseSpatialProvider(providers: readonly SpatialProvider[], mode: SpatialMode): Promise<SpatialProviderChoice>;"
+      ],
+      "references": [
+        "@nyc-tron/core/dist/spatial-provider.d.ts#SpatialMode",
+        "@nyc-tron/core/dist/spatial-provider.d.ts#SpatialProvider",
+        "@nyc-tron/core/dist/spatial-provider.d.ts#SpatialProviderChoice",
+        "typescript@6.0.3/lib/lib.es2015.iterable.d.ts#Promise",
+        "typescript@6.0.3/lib/lib.es2015.promise.d.ts#Promise",
+        "typescript@6.0.3/lib/lib.es2015.symbol.wellknown.d.ts#Promise",
+        "typescript@6.0.3/lib/lib.es2018.promise.d.ts#Promise",
+        "typescript@6.0.3/lib/lib.es5.d.ts#Promise"
+      ]
+    },
+    "@nyc-tron/core/dist/spatial-provider.d.ts#createSpatialSession": {
+      "signatures": [
+        "export declare function createSpatialSession(options: {\n    readonly id: string;\n    readonly platform: SpatialPlatform;\n    readonly mode: SpatialMode;\n    readonly endNative: () => Promise<void> | void;\n}): SpatialSession & {\n    emit(event: SpatialSessionEvent): void;\n};"
+      ],
+      "references": [
+        "@nyc-tron/core/dist/spatial-provider.d.ts#SpatialMode",
+        "@nyc-tron/core/dist/spatial-provider.d.ts#SpatialPlatform",
+        "@nyc-tron/core/dist/spatial-provider.d.ts#SpatialSession",
+        "@nyc-tron/core/dist/spatial-provider.d.ts#SpatialSessionEvent",
+        "typescript@6.0.3/lib/lib.es2015.iterable.d.ts#Promise",
+        "typescript@6.0.3/lib/lib.es2015.promise.d.ts#Promise",
+        "typescript@6.0.3/lib/lib.es2015.symbol.wellknown.d.ts#Promise",
+        "typescript@6.0.3/lib/lib.es2018.promise.d.ts#Promise",
+        "typescript@6.0.3/lib/lib.es5.d.ts#Promise"
+      ]
+    },
+    "@nyc-tron/core/dist/spatial-provider.d.ts#missingSpatialPermissions": {
+      "signatures": [
+        "export declare function missingSpatialPermissions(required: readonly SpatialPermission[], states: Readonly<Partial<Record<SpatialPermission, SpatialPermissionState>>>): SpatialPermission[];"
+      ],
+      "references": [
+        "@nyc-tron/core/dist/spatial-provider.d.ts#SpatialPermission",
+        "@nyc-tron/core/dist/spatial-provider.d.ts#SpatialPermissionState",
+        "typescript@6.0.3/lib/lib.es5.d.ts#Partial",
+        "typescript@6.0.3/lib/lib.es5.d.ts#Readonly",
+        "typescript@6.0.3/lib/lib.es5.d.ts#Record"
+      ]
+    },
+    "@nyc-tron/core/dist/spatial-provider.d.ts#nextSpatialSessionState": {
+      "signatures": [
+        "export declare function nextSpatialSessionState(state: SpatialSessionState, event: SpatialSessionEvent): SpatialSessionState;"
+      ],
+      "references": [
+        "@nyc-tron/core/dist/spatial-provider.d.ts#SpatialSessionEvent",
+        "@nyc-tron/core/dist/spatial-provider.d.ts#SpatialSessionState"
+      ]
+    },
+    "@nyc-tron/core/dist/spatial-provider.d.ts#spatialModes": {
+      "signatures": [
+        "export declare const spatialModes: readonly SpatialMode[];"
+      ],
+      "references": [
+        "@nyc-tron/core/dist/spatial-provider.d.ts#SpatialMode"
+      ]
+    },
+    "@nyc-tron/core/dist/spatial-provider.d.ts#validateSpatialStartRequest": {
+      "signatures": [
+        "export declare function validateSpatialStartRequest(request: SpatialStartRequest): SpatialStartRequest;"
+      ],
+      "references": [
+        "@nyc-tron/core/dist/spatial-provider.d.ts#SpatialStartRequest"
+      ]
+    },
     "@nyc-tron/core/dist/spatial.d.ts#SpatialPanelSpec": {
       "signatures": [
         "export interface SpatialPanelSpec {\n    readonly id: string;\n    readonly role: \"stage\" | \"toolbar\" | \"inspector\" | \"secondary\";\n    readonly anchor: \"world\" | \"head\" | \"hand\" | \"app-window\";\n    readonly units: \"meters\";\n    readonly width: number;\n    readonly height: number;\n    readonly distance: number;\n    readonly curveRadius?: number | null;\n}"
@@ -9697,6 +10308,429 @@
       ],
       "references": [
         "@nyc-tron/core/dist/window-chrome.d.ts#TitleBarInsets"
+      ]
+    },
+    "@nyc-tron/spatial-pico/dist/index.d.ts#CreatePicoSpatialProvidersOptions": {
+      "signatures": [
+        "export interface CreatePicoSpatialProvidersOptions {\n    readonly immersiveHost?: PicoImmersiveHost;\n}"
+      ],
+      "references": [
+        "@nyc-tron/spatial-pico/dist/provider.d.ts#PicoImmersiveHost"
+      ]
+    },
+    "@nyc-tron/spatial-pico/dist/index.d.ts#createPicoSpatialProviders": {
+      "signatures": [
+        "export declare function createPicoSpatialProviders(options?: CreatePicoSpatialProvidersOptions): PicoSpatialProviders;"
+      ],
+      "references": [
+        "@nyc-tron/spatial-pico/dist/index.d.ts#CreatePicoSpatialProvidersOptions",
+        "@nyc-tron/spatial-pico/dist/provider.d.ts#PicoSpatialProviders"
+      ]
+    },
+    "@nyc-tron/spatial-pico/dist/index.d.ts#isPicoNativeModuleLinked": {
+      "signatures": [
+        "export declare function isPicoNativeModuleLinked(): boolean;"
+      ],
+      "references": []
+    },
+    "@nyc-tron/spatial-pico/dist/mapping.d.ts#ANDROID_CAMERA_PERMISSION": {
+      "signatures": [
+        "export declare const ANDROID_CAMERA_PERMISSION = \"android.permission.CAMERA\";"
+      ],
+      "references": []
+    },
+    "@nyc-tron/spatial-pico/dist/mapping.d.ts#OPENXR_LOADER_VERSION": {
+      "signatures": [
+        "export declare const OPENXR_LOADER_VERSION = \"1.1.65\";"
+      ],
+      "references": []
+    },
+    "@nyc-tron/spatial-pico/dist/mapping.d.ts#PICO_APP_TYPE_META_DATA": {
+      "signatures": [
+        "export declare const PICO_APP_TYPE_META_DATA = \"pvr.app.type\";"
+      ],
+      "references": []
+    },
+    "@nyc-tron/spatial-pico/dist/mapping.d.ts#PICO_EYE_TRACKING_PERMISSION": {
+      "signatures": [
+        "export declare const PICO_EYE_TRACKING_PERMISSION = \"com.picovr.permission.EYE_TRACKING\";"
+      ],
+      "references": []
+    },
+    "@nyc-tron/spatial-pico/dist/mapping.d.ts#PICO_HAND_TRACKING_PERMISSION": {
+      "signatures": [
+        "export declare const PICO_HAND_TRACKING_PERMISSION = \"com.picovr.permission.HAND_TRACKING\";"
+      ],
+      "references": []
+    },
+    "@nyc-tron/spatial-pico/dist/mapping.d.ts#PICO_SPATIAL_DATA_PERMISSION": {
+      "signatures": [
+        "export declare const PICO_SPATIAL_DATA_PERMISSION = \"com.picovr.permission.SPATIAL_DATA\";"
+      ],
+      "references": []
+    },
+    "@nyc-tron/spatial-pico/dist/mapping.d.ts#PICO_SPATIAL_SDK_VERSION": {
+      "signatures": [
+        "export declare const PICO_SPATIAL_SDK_VERSION = \"6.2.8\";"
+      ],
+      "references": []
+    },
+    "@nyc-tron/spatial-pico/dist/mapping.d.ts#androidPermissionsFor": {
+      "signatures": [
+        "export declare function androidPermissionsFor(permissions: readonly SpatialPermission[]): string[];"
+      ],
+      "references": [
+        "@nyc-tron/core/dist/spatial-provider.d.ts#SpatialPermission"
+      ]
+    },
+    "@nyc-tron/spatial-pico/dist/mapping.d.ts#isPicoOpenXrRuntime": {
+      "signatures": [
+        "export declare function isPicoOpenXrRuntime(probe: PicoOpenXrProbe): boolean;"
+      ],
+      "references": [
+        "@nyc-tron/spatial-pico/dist/native.d.ts#PicoOpenXrProbe"
+      ]
+    },
+    "@nyc-tron/spatial-pico/dist/mapping.d.ts#mapPicoOpenXrCapabilities": {
+      "signatures": [
+        "export declare function mapPicoOpenXrCapabilities(probe: PicoOpenXrProbe, permissions: Partial<Record<SpatialPermission, SpatialPermissionState>>): SpatialCapabilities;"
+      ],
+      "references": [
+        "@nyc-tron/core/dist/spatial-provider.d.ts#SpatialCapabilities",
+        "@nyc-tron/core/dist/spatial-provider.d.ts#SpatialPermission",
+        "@nyc-tron/core/dist/spatial-provider.d.ts#SpatialPermissionState",
+        "@nyc-tron/spatial-pico/dist/native.d.ts#PicoOpenXrProbe",
+        "typescript@6.0.3/lib/lib.es5.d.ts#Partial",
+        "typescript@6.0.3/lib/lib.es5.d.ts#Record"
+      ]
+    },
+    "@nyc-tron/spatial-pico/dist/mapping.d.ts#mapPicoOs6Capabilities": {
+      "signatures": [
+        "export declare function mapPicoOs6Capabilities(detection: PicoNativeDetection, permissions: Partial<Record<SpatialPermission, SpatialPermissionState>>): SpatialCapabilities;"
+      ],
+      "references": [
+        "@nyc-tron/core/dist/spatial-provider.d.ts#SpatialCapabilities",
+        "@nyc-tron/core/dist/spatial-provider.d.ts#SpatialPermission",
+        "@nyc-tron/core/dist/spatial-provider.d.ts#SpatialPermissionState",
+        "@nyc-tron/spatial-pico/dist/native.d.ts#PicoNativeDetection",
+        "typescript@6.0.3/lib/lib.es5.d.ts#Partial",
+        "typescript@6.0.3/lib/lib.es5.d.ts#Record"
+      ]
+    },
+    "@nyc-tron/spatial-pico/dist/mapping.d.ts#passthroughExtensions": {
+      "signatures": [
+        "export declare function passthroughExtensions(probe: PicoOpenXrProbe): string[];"
+      ],
+      "references": [
+        "@nyc-tron/spatial-pico/dist/native.d.ts#PicoOpenXrProbe"
+      ]
+    },
+    "@nyc-tron/spatial-pico/dist/mapping.d.ts#permissionStatesFor": {
+      "signatures": [
+        "export declare function permissionStatesFor(permissions: readonly SpatialPermission[], records: readonly PicoNativePermissionState[]): Partial<Record<SpatialPermission, SpatialPermissionState>>;"
+      ],
+      "references": [
+        "@nyc-tron/core/dist/spatial-provider.d.ts#SpatialPermission",
+        "@nyc-tron/core/dist/spatial-provider.d.ts#SpatialPermissionState",
+        "@nyc-tron/spatial-pico/dist/native.d.ts#PicoNativePermissionState",
+        "typescript@6.0.3/lib/lib.es5.d.ts#Partial",
+        "typescript@6.0.3/lib/lib.es5.d.ts#Record"
+      ]
+    },
+    "@nyc-tron/spatial-pico/dist/mapping.d.ts#picoPermissionMap": {
+      "signatures": [
+        "export declare const picoPermissionMap: Readonly<Partial<Record<SpatialPermission, string>>>;"
+      ],
+      "references": [
+        "@nyc-tron/core/dist/spatial-provider.d.ts#SpatialPermission",
+        "typescript@6.0.3/lib/lib.es5.d.ts#Partial",
+        "typescript@6.0.3/lib/lib.es5.d.ts#Readonly",
+        "typescript@6.0.3/lib/lib.es5.d.ts#Record"
+      ]
+    },
+    "@nyc-tron/spatial-pico/dist/mapping.d.ts#reportedPermissions": {
+      "signatures": [
+        "export declare const reportedPermissions: readonly SpatialPermission[];"
+      ],
+      "references": [
+        "@nyc-tron/core/dist/spatial-provider.d.ts#SpatialPermission"
+      ]
+    },
+    "@nyc-tron/spatial-pico/dist/mapping.d.ts#toSpatialPermissionState": {
+      "signatures": [
+        "export declare function toSpatialPermissionState(state: PicoNativePermissionState[\"state\"] | undefined): SpatialPermissionState;"
+      ],
+      "references": [
+        "@nyc-tron/core/dist/spatial-provider.d.ts#SpatialPermissionState",
+        "@nyc-tron/spatial-pico/dist/native.d.ts#PicoNativePermissionState"
+      ]
+    },
+    "@nyc-tron/spatial-pico/dist/mapping.d.ts#unlinkedCapabilities": {
+      "signatures": [
+        "export declare function unlinkedCapabilities(platform: \"pico-os6\" | \"pico-openxr\", entry: \"web\" | \"native\"): SpatialCapabilities;"
+      ],
+      "references": [
+        "@nyc-tron/core/dist/spatial-provider.d.ts#SpatialCapabilities"
+      ]
+    },
+    "@nyc-tron/spatial-pico/dist/native.d.ts#NATIVE_MODULE_NAME": {
+      "signatures": [
+        "export declare const NATIVE_MODULE_NAME = \"NYCTronSpatialPico\";"
+      ],
+      "references": []
+    },
+    "@nyc-tron/spatial-pico/dist/native.d.ts#PicoNativeDetection": {
+      "signatures": [
+        "export interface PicoNativeDetection {\n    readonly sdkStatus: PicoSdkStatus;\n    readonly sdkError: string;\n    readonly sdkVersion: string;\n    readonly spaceState: string;\n    readonly containerType: string;\n    readonly containerError: string;\n    readonly containerName: string;\n    readonly hasActivity: boolean;\n    readonly openXr: PicoOpenXrProbe;\n}"
+      ],
+      "references": [
+        "@nyc-tron/spatial-pico/dist/native.d.ts#PicoOpenXrProbe",
+        "@nyc-tron/spatial-pico/dist/native.d.ts#PicoSdkStatus"
+      ]
+    },
+    "@nyc-tron/spatial-pico/dist/native.d.ts#PicoNativeModule": {
+      "signatures": [
+        "export interface PicoNativeModule {\n    detect(): Promise<PicoNativeDetection>;\n    permissionStates(permissions: readonly string[]): Promise<readonly PicoNativePermissionState[]>;\n    requestPermissions(permissions: readonly string[]): Promise<readonly PicoNativePermissionState[]>;\n    openWindow(widthMeters: number, heightMeters: number): Promise<PicoNativeWindowResult>;\n    resizeWindow(widthMeters: number, heightMeters: number): Promise<PicoNativeWindowResult>;\n    closeWindow(): Promise<PicoNativeWindowResult>;\n    addListener(eventName: \"session\", listener: (event: PicoNativeSessionEvent) => void): PicoNativeSubscription;\n}"
+      ],
+      "references": [
+        "@nyc-tron/spatial-pico/dist/native.d.ts#PicoNativeDetection",
+        "@nyc-tron/spatial-pico/dist/native.d.ts#PicoNativePermissionState",
+        "@nyc-tron/spatial-pico/dist/native.d.ts#PicoNativeSessionEvent",
+        "@nyc-tron/spatial-pico/dist/native.d.ts#PicoNativeSubscription",
+        "@nyc-tron/spatial-pico/dist/native.d.ts#PicoNativeWindowResult",
+        "typescript@6.0.3/lib/lib.es2015.iterable.d.ts#Promise",
+        "typescript@6.0.3/lib/lib.es2015.promise.d.ts#Promise",
+        "typescript@6.0.3/lib/lib.es2015.symbol.wellknown.d.ts#Promise",
+        "typescript@6.0.3/lib/lib.es2018.promise.d.ts#Promise",
+        "typescript@6.0.3/lib/lib.es5.d.ts#Promise"
+      ]
+    },
+    "@nyc-tron/spatial-pico/dist/native.d.ts#PicoNativePermissionState": {
+      "signatures": [
+        "export interface PicoNativePermissionState {\n    readonly permission: string;\n    readonly state: PicoNativePermissionStateName;\n}"
+      ],
+      "references": [
+        "@nyc-tron/spatial-pico/dist/native.d.ts#PicoNativePermissionStateName"
+      ]
+    },
+    "@nyc-tron/spatial-pico/dist/native.d.ts#PicoNativePermissionStateName": {
+      "signatures": [
+        "export type PicoNativePermissionStateName = \"granted\" | \"denied\" | \"prompt\" | \"undeclared\";"
+      ],
+      "references": []
+    },
+    "@nyc-tron/spatial-pico/dist/native.d.ts#PicoNativeSessionEvent": {
+      "signatures": [
+        "export interface PicoNativeSessionEvent {\n    readonly type: \"paused\" | \"resumed\" | \"lost\" | \"resized\";\n    readonly reason: string;\n    readonly widthPx: number;\n    readonly heightPx: number;\n    readonly widthMeters: number;\n    readonly heightMeters: number;\n}"
+      ],
+      "references": []
+    },
+    "@nyc-tron/spatial-pico/dist/native.d.ts#PicoNativeSubscription": {
+      "signatures": [
+        "export interface PicoNativeSubscription {\n    remove(): void;\n}"
+      ],
+      "references": []
+    },
+    "@nyc-tron/spatial-pico/dist/native.d.ts#PicoNativeWindowResult": {
+      "signatures": [
+        "export interface PicoNativeWindowResult {\n    readonly accepted: boolean;\n    readonly error: string;\n    readonly containerName: string;\n    readonly requestedWidthPx: number;\n    readonly requestedHeightPx: number;\n    readonly currentWidthPx: number;\n    readonly currentHeightPx: number;\n}"
+      ],
+      "references": []
+    },
+    "@nyc-tron/spatial-pico/dist/native.d.ts#PicoOpenXrProbe": {
+      "signatures": [
+        "export interface PicoOpenXrProbe {\n    readonly loaderInit: string;\n    readonly enumerate: string;\n    readonly extensions: readonly string[];\n    readonly createInstance: string;\n    readonly runtimeName: string;\n    readonly runtimeVersion: string;\n    readonly getSystem: string;\n    readonly systemName: string;\n    readonly vendorId: number;\n    readonly blendModes: readonly string[];\n}"
+      ],
+      "references": []
+    },
+    "@nyc-tron/spatial-pico/dist/native.d.ts#PicoSdkStatus": {
+      "signatures": [
+        "export type PicoSdkStatus = \"not-linked\" | \"check-failed\" | \"not-spatial-platform\" | \"spatial-platform\";"
+      ],
+      "references": []
+    },
+    "@nyc-tron/spatial-pico/dist/plugin/gradle.d.ts#ANDROIDX_COMPOSE_BASE_VERSION": {
+      "signatures": [
+        "export declare const ANDROIDX_COMPOSE_BASE_VERSION = \"1.10.4\";"
+      ],
+      "references": []
+    },
+    "@nyc-tron/spatial-pico/dist/plugin/gradle.d.ts#APP_MARKER": {
+      "signatures": [
+        "export declare const APP_MARKER = \"// @nyc-tron/spatial-pico: PICO Spatial SDK runtime\";"
+      ],
+      "references": []
+    },
+    "@nyc-tron/spatial-pico/dist/plugin/gradle.d.ts#PICO_COMPOSE_FORK_VERSION": {
+      "signatures": [
+        "export declare const PICO_COMPOSE_FORK_VERSION = \"2.1.2\";"
+      ],
+      "references": []
+    },
+    "@nyc-tron/spatial-pico/dist/plugin/gradle.d.ts#PICO_MAVEN_URL": {
+      "signatures": [
+        "export declare const PICO_MAVEN_URL = \"https://artifact.bytedance.com/repository/Volcengine/\";"
+      ],
+      "references": []
+    },
+    "@nyc-tron/spatial-pico/dist/plugin/gradle.d.ts#PICO_PLATFORM_COORDINATE": {
+      "signatures": [
+        "export declare const PICO_PLATFORM_COORDINATE = \"com.pico.spatial.ui:platform:6.2.8\";"
+      ],
+      "references": []
+    },
+    "@nyc-tron/spatial-pico/dist/plugin/gradle.d.ts#ROOT_MARKER": {
+      "signatures": [
+        "export declare const ROOT_MARKER = \"// @nyc-tron/spatial-pico: one Compose graph with the PICO fork\";"
+      ],
+      "references": []
+    },
+    "@nyc-tron/spatial-pico/dist/plugin/gradle.d.ts#alignedComposeGroups": {
+      "signatures": [
+        "export declare const alignedComposeGroups: readonly string[];"
+      ],
+      "references": []
+    },
+    "@nyc-tron/spatial-pico/dist/plugin/gradle.d.ts#appendOnce": {
+      "signatures": [
+        "export declare function appendOnce(contents: string, block: string, marker: string): string;"
+      ],
+      "references": []
+    },
+    "@nyc-tron/spatial-pico/dist/plugin/gradle.d.ts#picoAppGradleBlock": {
+      "signatures": [
+        "export declare function picoAppGradleBlock(): string;"
+      ],
+      "references": []
+    },
+    "@nyc-tron/spatial-pico/dist/plugin/gradle.d.ts#picoComposeForks": {
+      "signatures": [
+        "export declare const picoComposeForks: Readonly<Record<string, string>>;"
+      ],
+      "references": [
+        "typescript@6.0.3/lib/lib.es5.d.ts#Readonly",
+        "typescript@6.0.3/lib/lib.es5.d.ts#Record"
+      ]
+    },
+    "@nyc-tron/spatial-pico/dist/plugin/gradle.d.ts#picoRootGradleBlock": {
+      "signatures": [
+        "export declare function picoRootGradleBlock(): string;"
+      ],
+      "references": []
+    },
+    "@nyc-tron/spatial-pico/dist/plugin/withSpatialPico.d.ts#SpatialPicoPluginOptions": {
+      "signatures": [
+        "export interface SpatialPicoPluginOptions {\n    readonly spatialSdk?: boolean;\n    readonly handTracking?: boolean;\n    readonly spatialData?: boolean;\n    readonly eyeTracking?: boolean;\n    readonly openXrApp?: boolean;\n}"
+      ],
+      "references": []
+    },
+    "@nyc-tron/spatial-pico/dist/plugin/withSpatialPico.d.ts#picoManifestPermissions": {
+      "signatures": [
+        "export declare function picoManifestPermissions(options: SpatialPicoPluginOptions): string[];"
+      ],
+      "references": [
+        "@nyc-tron/spatial-pico/dist/plugin/withSpatialPico.d.ts#SpatialPicoPluginOptions"
+      ]
+    },
+    "@nyc-tron/spatial-pico/dist/plugin/withSpatialPico.d.ts#withSpatialPico": {
+      "signatures": [
+        "declare const withSpatialPico: ConfigPlugin<SpatialPicoPluginOptions | void>;"
+      ],
+      "references": [
+        "@expo/config-plugins@58.0.13/build/Plugin.types.d.ts#ConfigPlugin",
+        "@nyc-tron/spatial-pico/dist/plugin/withSpatialPico.d.ts#SpatialPicoPluginOptions"
+      ]
+    },
+    "@nyc-tron/spatial-pico/dist/provider.d.ts#PicoImmersiveHost": {
+      "signatures": [
+        "export interface PicoImmersiveHost {\n    enter(mode: \"immersive-vr\" | \"immersive-ar\"): Promise<void>;\n    exit(): Promise<void>;\n    onLost?(listener: (reason: string) => void): () => void;\n}"
+      ],
+      "references": [
+        "typescript@6.0.3/lib/lib.es2015.iterable.d.ts#Promise",
+        "typescript@6.0.3/lib/lib.es2015.promise.d.ts#Promise",
+        "typescript@6.0.3/lib/lib.es2015.symbol.wellknown.d.ts#Promise",
+        "typescript@6.0.3/lib/lib.es2018.promise.d.ts#Promise",
+        "typescript@6.0.3/lib/lib.es5.d.ts#Promise"
+      ]
+    },
+    "@nyc-tron/spatial-pico/dist/provider.d.ts#PicoObservedWindowSize": {
+      "signatures": [
+        "export interface PicoObservedWindowSize {\n    readonly widthPx: number;\n    readonly heightPx: number;\n    readonly widthMeters: number;\n    readonly heightMeters: number;\n}"
+      ],
+      "references": []
+    },
+    "@nyc-tron/spatial-pico/dist/provider.d.ts#PicoOpenXrProviderOptions": {
+      "signatures": [
+        "export interface PicoOpenXrProviderOptions extends PicoProviderOptions {\n    readonly immersiveHost?: PicoImmersiveHost;\n}"
+      ],
+      "references": [
+        "@nyc-tron/spatial-pico/dist/provider.d.ts#PicoImmersiveHost",
+        "@nyc-tron/spatial-pico/dist/provider.d.ts#PicoProviderOptions"
+      ]
+    },
+    "@nyc-tron/spatial-pico/dist/provider.d.ts#PicoOs6Provider": {
+      "signatures": [
+        "export interface PicoOs6Provider extends SpatialProvider {\n    readonly platform: \"pico-os6\";\n    resizeWindow(size: {\n        readonly width: number;\n        readonly height: number;\n    }): Promise<PicoResizeResult>;\n    onWindowResized(listener: (size: PicoObservedWindowSize) => void): () => void;\n}"
+      ],
+      "references": [
+        "@nyc-tron/core/dist/spatial-provider.d.ts#SpatialProvider",
+        "@nyc-tron/spatial-pico/dist/provider.d.ts#PicoObservedWindowSize",
+        "@nyc-tron/spatial-pico/dist/provider.d.ts#PicoResizeResult",
+        "typescript@6.0.3/lib/lib.es2015.iterable.d.ts#Promise",
+        "typescript@6.0.3/lib/lib.es2015.promise.d.ts#Promise",
+        "typescript@6.0.3/lib/lib.es2015.symbol.wellknown.d.ts#Promise",
+        "typescript@6.0.3/lib/lib.es2018.promise.d.ts#Promise",
+        "typescript@6.0.3/lib/lib.es5.d.ts#Promise"
+      ]
+    },
+    "@nyc-tron/spatial-pico/dist/provider.d.ts#PicoProviderOptions": {
+      "signatures": [
+        "export interface PicoProviderOptions {\n    readonly native: PicoNativeModule | null;\n    readonly entry: \"web\" | \"native\";\n}"
+      ],
+      "references": [
+        "@nyc-tron/spatial-pico/dist/native.d.ts#PicoNativeModule"
+      ]
+    },
+    "@nyc-tron/spatial-pico/dist/provider.d.ts#PicoResizeResult": {
+      "signatures": [
+        "export type PicoResizeResult = {\n    readonly kind: \"requested\";\n    readonly widthPx: number;\n    readonly heightPx: number;\n} | {\n    readonly kind: \"rejected\";\n    readonly reason: string;\n};"
+      ],
+      "references": []
+    },
+    "@nyc-tron/spatial-pico/dist/provider.d.ts#PicoSpatialProviders": {
+      "signatures": [
+        "export interface PicoSpatialProviders {\n    readonly os6: PicoOs6Provider;\n    readonly openXr: SpatialProvider;\n    readonly ordered: readonly SpatialProvider[];\n}"
+      ],
+      "references": [
+        "@nyc-tron/core/dist/spatial-provider.d.ts#SpatialProvider",
+        "@nyc-tron/spatial-pico/dist/provider.d.ts#PicoOs6Provider"
+      ]
+    },
+    "@nyc-tron/spatial-pico/dist/provider.d.ts#createPicoOpenXrProvider": {
+      "signatures": [
+        "export declare function createPicoOpenXrProvider(options: PicoOpenXrProviderOptions): SpatialProvider;"
+      ],
+      "references": [
+        "@nyc-tron/core/dist/spatial-provider.d.ts#SpatialProvider",
+        "@nyc-tron/spatial-pico/dist/provider.d.ts#PicoOpenXrProviderOptions"
+      ]
+    },
+    "@nyc-tron/spatial-pico/dist/provider.d.ts#createPicoOs6Provider": {
+      "signatures": [
+        "export declare function createPicoOs6Provider(options: PicoProviderOptions): PicoOs6Provider;"
+      ],
+      "references": [
+        "@nyc-tron/spatial-pico/dist/provider.d.ts#PicoOs6Provider",
+        "@nyc-tron/spatial-pico/dist/provider.d.ts#PicoProviderOptions"
+      ]
+    },
+    "@nyc-tron/spatial-pico/dist/provider.d.ts#createPicoProviders": {
+      "signatures": [
+        "export declare function createPicoProviders(options: PicoOpenXrProviderOptions): PicoSpatialProviders;"
+      ],
+      "references": [
+        "@nyc-tron/spatial-pico/dist/provider.d.ts#PicoOpenXrProviderOptions",
+        "@nyc-tron/spatial-pico/dist/provider.d.ts#PicoSpatialProviders"
       ]
     },
     "@nyc-tron/ui/dist/components/Button.d.ts#Button": {
@@ -15364,6 +16398,15 @@
     }
   },
   "externalTypes": {
+    "@expo/config-plugins@58.0.13/build/Plugin.types.d.ts#ConfigPlugin": {
+      "package": "@expo/config-plugins",
+      "version": "58.0.13",
+      "file": "build/Plugin.types.d.ts",
+      "symbol": "ConfigPlugin",
+      "signatures": [
+        "export type ConfigPlugin<Props = void> = (config: ExpoConfig, props: Props) => ExpoConfig;"
+      ]
+    },
     "@tanstack/react-table@9.3.1/dist/index.d.ts#$module": {
       "package": "@tanstack/react-table",
       "version": "9.3.1",

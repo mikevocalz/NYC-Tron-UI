@@ -13,6 +13,7 @@
     "./presets/tron",
     "./spatial",
     "./spatial-interactions",
+    "./spatial-provider",
     "./theme",
     "./theme.css",
     "./window-chrome",
@@ -87,6 +88,13 @@
     ".",
     "./ReservedRegionsOverride",
     "./payload"
+  ],
+  "@nyc-tron/spatial-pico": [
+    ".",
+    "./app.plugin.js",
+    "./mapping",
+    "./plugin",
+    "./plugin/gradle"
   ],
   "@nyc-tron/ui": [
     ".",
