@@ -22,7 +22,9 @@ import kotlin.coroutines.resume
  *   revoke from Settings shows up on the next detect).
  * - "prompt": never requested, or requested and the system will still show
  *   the dialog (shouldShowRequestPermissionRationale).
- * - "denied": requested, refused, and the system will not ask again.
+ * - "denied": requested, refused, and the system will not ask again. The
+ *   result of request() also says "denied" for a permission refused in that
+ *   same request.
  */
 class XrPermissionGate(private val context: Context) {
   private val asked = context.getSharedPreferences(PREFERENCES, Context.MODE_PRIVATE)
@@ -57,7 +59,14 @@ class XrPermissionGate(private val context: Context) {
       requestable.forEach { editor.putBoolean(it, true) }
       editor.apply()
     }
-    return permissions.map { PermissionStateRecord(it, state(activity, it)) }
+    // A permission the person just refused is "denied" in this answer even
+    // when the system would show the dialog again; later state() reads say
+    // "prompt" for it until the system stops asking.
+    return permissions.map { permission ->
+      val current = state(activity, permission)
+      val refusedNow = permission in requestable && current == PROMPT
+      PermissionStateRecord(permission, if (refusedNow) DENIED else current)
+    }
   }
 
   private suspend fun awaitResult(host: PermissionAwareActivity, permissions: List<String>) {
