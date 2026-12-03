@@ -261,3 +261,13 @@ test("the native entry finds the module where expo-modules-core 58.2 registers i
   assert.match(native, /requireOptionalNativeModule<PicoNativeModule>\(NATIVE_MODULE_NAME\)/);
   assert.match(native, /expoV2\?\.modules\?\.\[NATIVE_MODULE_NAME\]/);
 });
+
+test("release builds keep the SDK classes the runtime looks up by name", () => {
+  const rules = read("android/consumer-rules.pro");
+  const runtime = read("android/src/main/java/com/nyctron/spatialpico/PicoSpatialSdkRuntime.kt");
+  for (const name of runtime.matchAll(/"(com\.pico\.spatial\.[\w.]+)"/g)) {
+    assert.match(rules, new RegExp(`-keep class ${name[1].replaceAll(".", "\\.")} `), name[1]);
+  }
+  assert.match(read("android/build.gradle"), /consumerProguardFiles 'consumer-rules\.pro'/);
+  assert.match(rules, /OpenXrRuntimeProbe \{ native <methods>; \}/);
+});
