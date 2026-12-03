@@ -17,11 +17,12 @@ const archiveFilename = (name, version) => name.slice(1).replace("/", "-") + "-"
 // Keep the released v1 identity contract exact. These opt-in v2 provider
 // packages may participate in native acceptance when they exist in the checkout,
 // but a native acceptance run does not authorize a new release inventory.
-const v1Names = new Set([
+export const V1_WORKSPACE_PACKAGE_NAMES = Object.freeze([
   "app-identity", "core", "expo-controls", "geometry", "hardware-keys", "icons",
   "native-charts", "native-controls", "native-navigation", "panes", "platform-services",
   "reserved-regions", "ui", "windows-fluent",
 ].map(name => "@nyc-tron/" + name));
+const v1Names = new Set(V1_WORKSPACE_PACKAGE_NAMES);
 const spatialNames = new Set(["@nyc-tron/spatial-android-xr", "@nyc-tron/spatial-pico"]);
 
 export function checkoutRevision(rootDir = root) {
@@ -64,6 +65,10 @@ function packageInventory(rootDir, version, { release = false } = {}) {
     fail("assembled v1 release cannot include v2 spatial provider archives");
   }
   return { inventory, version: expectedVersion };
+}
+
+export function workspacePackageNames(rootDir = root) {
+  return [...packageInventory(rootDir).inventory.keys()];
 }
 
 function inspectArchives(directory, inventory, { release = false } = {}) {
