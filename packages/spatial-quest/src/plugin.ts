@@ -57,6 +57,8 @@ export interface SpatialQuestPluginOptions {
 }
 
 const PANEL_ACTIVITY = "com.nyctron.spatialquest.QuestPanelActivity";
+// Same list as android/src/main/AndroidManifest.xml; a test keeps them equal.
+export const PANEL_CONFIG_CHANGES = "density|fontScale|keyboard|keyboardHidden|layoutDirection|locale|mcc|mnc|navigation|orientation|screenLayout|screenSize|smallestScreenSize|uiMode|colorMode";
 const GRADLE_MARKER = "// @nyc-tron/spatial-quest: one libopenxr_loader.so";
 const DP = /^\d+(?:\.\d+)?dp$/;
 
@@ -126,7 +128,7 @@ export function applyQuestManifest(manifest: AndroidManifest, options: SpatialQu
         "android:exported": "false",
         "android:resizeableActivity": "true",
         "android:theme": "@style/Theme.AppCompat.DayNight.NoActionBar",
-        "android:configChanges": "keyboard|keyboardHidden|orientation|screenLayout|screenSize|smallestScreenSize|uiMode|density",
+        "android:configChanges": PANEL_CONFIG_CHANGES,
         // Replaces the library's declaration, including its <layout>.
         "tools:node": "replace",
       },

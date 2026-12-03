@@ -6,7 +6,9 @@ package com.nyctron.spatialquest
  * releases do not, so each reader may throw NoClassDefFoundError or
  * NoSuchMethodError. Older releases expose the same number under the
  * horizonos.* and vros.* names, the order expo-horizon-core 58.1.0 uses.
+ * The JSDK marks those legacy names deprecated; they are read on purpose.
  */
+@Suppress("DEPRECATION")
 internal object MetaVrOsVersion {
   fun sdkVersion(): Int? {
     val readers: List<() -> Int> = listOf(

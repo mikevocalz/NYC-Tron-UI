@@ -12,7 +12,7 @@ import { permissionState, questPermissionStates, questPermissions, androidPermis
 import { xrResultName } from "../src/openxr.ts";
 import { createQuestSpatialProvider, notThisPlatformQuestProvider, isQuestWindowSession } from "../src/provider.ts";
 import { NATIVE_MODULE_NAME, QUEST_PANEL_COMPONENT } from "../src/native-contract.ts";
-import { applyQuestManifest, applyQuestAppBuildGradle, horizonCoreKeepsHeadtrackingRequired, questManifestPermissions } from "../src/plugin.ts";
+import { applyQuestManifest, applyQuestAppBuildGradle, horizonCoreKeepsHeadtrackingRequired, questManifestPermissions, PANEL_CONFIG_CHANGES } from "../src/plugin.ts";
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const read = path => readFileSync(join(root, path), "utf8");
@@ -406,4 +406,12 @@ test("the panel never drives the shared ReactHost lifecycle", () => {
   assert.match(delegate, /override fun onDestroy\(\) = Unit/);
   assert.match(kotlin("QuestPanelActivity.kt"), /isChangingConfigurations -> Unit/);
   assert.match(kotlin("NYCTronSpatialQuestModule.kt"), /permissionMutex\.withLock/);
+});
+
+test("the plugin's panel declaration keeps the library's configChanges", () => {
+  const library = read("android/src/main/AndroidManifest.xml").match(/android:configChanges="([^"]+)"/)[1];
+  assert.equal(PANEL_CONFIG_CHANGES, library);
+  const manifest = applyQuestManifest(baseManifest(), { panelWindow: { defaultWidth: "800dp", defaultHeight: "500dp" } });
+  const activity = manifest.manifest.application[0].activity.find(a => a.$["android:name"] === "com.nyctron.spatialquest.QuestPanelActivity");
+  assert.equal(activity.$["android:configChanges"], library);
 });

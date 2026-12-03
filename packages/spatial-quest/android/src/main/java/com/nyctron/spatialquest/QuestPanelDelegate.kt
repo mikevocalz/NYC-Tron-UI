@@ -2,7 +2,6 @@ package com.nyctron.spatialquest
 
 import android.os.Bundle
 import com.facebook.react.ReactActivity
-import com.facebook.react.defaults.DefaultNewArchitectureEntryPoint
 import com.facebook.react.defaults.DefaultReactActivityDelegate
 
 /**
@@ -18,7 +17,7 @@ import com.facebook.react.defaults.DefaultReactActivityDelegate
 internal class QuestPanelDelegate(
   private val panel: ReactActivity,
   mainComponentName: String,
-) : DefaultReactActivityDelegate(panel, mainComponentName, DefaultNewArchitectureEntryPoint.fabricEnabled) {
+) : DefaultReactActivityDelegate(panel, mainComponentName) {
 
   override fun getLaunchOptions(): Bundle {
     val intent = panel.intent
