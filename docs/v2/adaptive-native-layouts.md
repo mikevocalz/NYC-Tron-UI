@@ -31,7 +31,7 @@ Consumer: `tooling/v2/layouts-consumer/create.sh <packs> <dir>` scaffolds a Nitr
 | --- | --- | --- |
 | Unit rules (`tests/layout-models.test.mjs`, 22 tests) | Node, CI | Pass |
 | iOS simulator build with the packed module | `nitro-ui ios --build-only`, Xcode 27.1 | BUILD SUCCEEDED |
-| Android build with the packed module | `nitro-ui android --build-only`, arm64-v8a and x86_64 | BUILD SUCCESSFUL |
+| Android build with the packed module | `nitro-ui android --build-only`, debug and `--release`, arm64-v8a (x86_64 for the first scaffold) | BUILD SUCCESSFUL |
 | Cover panel: bottom tabs, two camera occlusions, no division | iPhone Duo simulator, iOS 27.1 | `ios-duo-01` |
 | Unfold: live division region, rail on the right, master and detail tiled, draft counter kept (2) | same | `ios-duo-02`, `ios-duo-03` |
 | Half-open: active division at x 456; master left of it, detail right of it | same | `ios-duo-04` |
@@ -43,12 +43,14 @@ Consumer: `tooling/v2/layouts-consumer/create.sh <packs> <dir>` scaffolds a Nitr
 | Half-open: posture `book`, panes split at the fold | same | `android-pixelfold-02` |
 | Hardware Escape (`KEYCODE_ESCAPE`, unhandled-key listener) closes the inspector | same | `android-pixelfold-03` |
 | Closed: rail kept on the cover display | same | `android-pixelfold-04` |
+| On the `.138` contract: half-open book layout | iPhone Duo simulator, debug build | `ios-duo-08` |
+| On the `.138` contract: release APK (embedded bundle), half-open book layout | Pixel Fold emulator | `android-pixelfold-05` |
 
 The device runs found and fixed three defects: a stale iOS region read during a fold's resize, early label truncation in tabs and the rail, and a full-width inspector overlay that left the covered detail reachable by screen readers.
 
 ## Open items
 
-- The device runs above used `nitro-core` `.137`, NitroUI 0.3.0's own pin. The switch to the `.138` contract is recorded below once the `.138` consumer build has run.
+- Rows `ios-duo-01` to `07` and `android-*-01` to `04` ran on `nitro-core` `.137`, NitroUI 0.3.0's own pin; `ios-duo-08` and `android-pixelfold-05` reran on `.138` with one `nitro-core` copy in the app. On `.138` the NitroUI dev launcher reported "ReferenceError: Property 'console' doesn't exist" before loading the app bundle; the app itself ran. That belongs to the #98 runtime question.
 - TalkBack: argent's Android tree still lists the hidden compact master subtree (marked disabled). The view sets `IMPORTANT_FOR_ACCESSIBILITY_NO_HIDE_DESCENDANTS`; a TalkBack swipe-through on a device is still needed to confirm it is skipped. VoiceOver focus order was read from the accessibility tree, not with VoiceOver running.
 - iOS reports no hinge state, so `foldPostureFromRegions` returns `flat` for UIKit regions and tabletop needs the app's `posture` prop. Android reports `halfOpened` and gives `book`.
 - NitroUI 0.3.0 has no RTL layout direction and no window-level Back API outside its stack navigator; RTL is the `isRTL` prop and Back goes through `onAndroidBackPress`.
