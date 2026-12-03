@@ -6,15 +6,14 @@ import com.facebook.react.defaults.DefaultNewArchitectureEntryPoint
 import com.facebook.react.defaults.DefaultReactActivityDelegate
 
 /**
- * Delegate for [QuestPanelActivity]. The panel shares the app's single
- * ReactHost with the main activity, so it must not tear that host down or
- * pause it on the main activity's behalf:
- * - onPause forwards to the host only while this panel is the host's current
- *   activity; otherwise the main activity still owns the resumed state.
- * - onDestroy does not forward at all. ReactHost.onHostDestroy would notify
- *   every native module while the main activity still runs; the panel
- *   unmounts only its own surface (QuestPanelActivity.onDestroy).
- * Viro's generated VRActivity handles its shared host the same way.
+ * Delegate for [QuestPanelActivity]. The panel renders a second surface on
+ * the app's single ReactHost, and the main activity keeps sole ownership of
+ * that host's lifecycle: this delegate never calls onHostResume, onHostPause
+ * or onHostDestroy. Forwarding them would either pause the host while the
+ * main panel is still resumed (Horizon OS keeps several panels resumed), or
+ * leave the host's current activity pointing at a destroyed panel, which
+ * permission requests and panel launches then use. The panel unmounts only
+ * its own surface (QuestPanelActivity.onDestroy).
  */
 internal class QuestPanelDelegate(
   private val panel: ReactActivity,
@@ -30,11 +29,9 @@ internal class QuestPanelDelegate(
     }
   }
 
-  override fun onPause() {
-    if (currentReactContext?.currentActivity === panel) {
-      super.onPause()
-    }
-  }
+  override fun onResume() = Unit
+
+  override fun onPause() = Unit
 
   override fun onDestroy() = Unit
 }

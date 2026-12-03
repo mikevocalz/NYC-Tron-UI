@@ -63,7 +63,8 @@ export function appEventToSessionEvent(event: AppStateEvent): SpatialSessionEven
 
 export function createQuestSpatialProvider(native: QuestNative | null, options: QuestSpatialProviderOptions = {}): SpatialProvider {
   const host = options.immersiveHost;
-  let active: SpatialSession | null = null;
+  // A start in flight counts as busy, so two quick taps cannot open two sessions.
+  let active: SpatialSession | "starting" | null = null;
 
   async function probe(): Promise<OpenXrProbe | null> {
     try {
@@ -163,6 +164,11 @@ export function createQuestSpatialProvider(native: QuestNative | null, options: 
       session.emit({ type: "lost", reason: "immersive-enter-failed" });
       return { kind: "fallback", reason: "start-failed", message: error instanceof Error ? error.message : String(error) };
     }
+    const state = session.snapshot().state;
+    if (state === "ended" || state === "lost") {
+      // The user left the immersive activity before enter() resolved.
+      return { kind: "fallback", reason: "start-failed", message: "The immersive session ended while it was starting." };
+    }
     session.emit({ type: "started" });
     return { kind: "started", session };
   }
@@ -170,6 +176,18 @@ export function createQuestSpatialProvider(native: QuestNative | null, options: 
   async function start(request: SpatialStartRequest): Promise<SpatialStartResult> {
     validateSpatialStartRequest(request);
     if (active !== null) return { kind: "fallback", reason: "busy" };
+    active = "starting";
+    try {
+      const result = await startChecked(request);
+      if (active === "starting") active = null;
+      return result;
+    } catch (error) {
+      if (active === "starting") active = null;
+      throw error;
+    }
+  }
+
+  async function startChecked(request: SpatialStartRequest): Promise<SpatialStartResult> {
     const capabilities = await detect();
     if (!capabilities.available) return { kind: "fallback", reason: capabilities.reason ?? "unknown" };
     const mode: SpatialMode = request.mode;

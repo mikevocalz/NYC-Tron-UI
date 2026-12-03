@@ -48,10 +48,12 @@ class QuestPanelActivity : ReactActivity() {
   override fun onDestroy() {
     sessionId?.let {
       val closedBy = QuestPanelRegistry.detach(it)
-      if (isFinishing) {
-        QuestPanelRegistry.emit(it, "closed", closedBy)
-      } else {
-        QuestPanelRegistry.emit(it, "destroyed")
+      when {
+        isFinishing -> QuestPanelRegistry.emit(it, "closed", closedBy)
+        // A configuration change the manifest does not list recreates the
+        // panel with the same intent; the session continues in the new one.
+        isChangingConfigurations -> Unit
+        else -> QuestPanelRegistry.emit(it, "destroyed")
       }
     }
     // Unmount this panel's React surface; the shared ReactHost stays with the

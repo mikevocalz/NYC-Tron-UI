@@ -5,25 +5,28 @@ import android.app.Application
 import android.os.Bundle
 
 /**
- * Counts resumed activities of this process and reports the edges: the first
- * resume after none is `foreground`, the last pause is `background`. Taking
- * the headset off or opening Horizon home pauses every activity of the app,
- * whichever one (main panel, second panel, Viro's immersive activity) was in
- * front. Main thread: Application delivers these callbacks there.
+ * Counts started (visible) activities of this process and reports the edges:
+ * the first start after none is `foreground`, the last stop is `background`.
+ * Taking the headset off or opening Horizon home stops every activity of the
+ * app, whichever one (main panel, second panel, Viro's immersive activity)
+ * was in front. Started rather than resumed: when the app moves between its
+ * own activities, Android starts the next one before it stops the previous
+ * one, so the count never passes through zero and no false background edge
+ * is reported. Main thread: Application delivers these callbacks there.
  */
 internal class AppForegroundTracker(
   private val application: Application,
   private val onChange: (AppStateRecord) -> Unit,
 ) : Application.ActivityLifecycleCallbacks {
-  private val resumed = HashSet<Activity>()
+  private val started = HashSet<Activity>()
   private var registered = false
 
   fun start(current: Activity?) {
     if (registered) return
     registered = true
-    resumed.clear()
-    // The activity that called start() is already resumed; count it.
-    current?.let { if (!it.isFinishing) resumed += it }
+    started.clear()
+    // The activity that called start() is already visible; count it.
+    current?.let { if (!it.isFinishing) started += it }
     application.registerActivityLifecycleCallbacks(this)
   }
 
@@ -31,26 +34,26 @@ internal class AppForegroundTracker(
     if (!registered) return
     registered = false
     application.unregisterActivityLifecycleCallbacks(this)
-    resumed.clear()
+    started.clear()
   }
 
-  override fun onActivityResumed(activity: Activity) {
-    val wasEmpty = resumed.isEmpty()
-    resumed += activity
+  override fun onActivityStarted(activity: Activity) {
+    val wasEmpty = started.isEmpty()
+    started += activity
     if (wasEmpty) onChange(AppStateRecord(type = "foreground"))
   }
 
-  override fun onActivityPaused(activity: Activity) {
-    if (!resumed.remove(activity)) return
-    if (resumed.isEmpty()) onChange(AppStateRecord(type = "background"))
+  override fun onActivityStopped(activity: Activity) {
+    if (!started.remove(activity)) return
+    if (started.isEmpty()) onChange(AppStateRecord(type = "background"))
   }
 
   override fun onActivityDestroyed(activity: Activity) {
-    resumed -= activity
+    started -= activity
   }
 
   override fun onActivityCreated(activity: Activity, savedInstanceState: Bundle?) = Unit
-  override fun onActivityStarted(activity: Activity) = Unit
-  override fun onActivityStopped(activity: Activity) = Unit
+  override fun onActivityResumed(activity: Activity) = Unit
+  override fun onActivityPaused(activity: Activity) = Unit
   override fun onActivitySaveInstanceState(activity: Activity, outState: Bundle) = Unit
 }

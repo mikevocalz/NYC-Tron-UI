@@ -21,10 +21,15 @@ JavaVM* gVm = nullptr;
 // Adds one Java string to a java.util.List. Returns false if JNI threw.
 bool addString(JNIEnv* env, jobject list, jmethodID add, const char* value) {
   jstring text = env->NewStringUTF(value);
-  if (text == nullptr) return false;
+  if (text == nullptr) {
+    env->ExceptionClear();
+    return false;
+  }
   env->CallBooleanMethod(list, add, text);
   env->DeleteLocalRef(text);
-  return !env->ExceptionCheck();
+  if (!env->ExceptionCheck()) return true;
+  env->ExceptionClear();
+  return false;
 }
 
 XrResult initializeLoader(jobject context) {
@@ -71,7 +76,10 @@ Java_com_nyctron_spatialquest_OpenXrProbe_nativeEnumerateExtensions(
   jclass listClass = env->GetObjectClass(out);
   jmethodID add = env->GetMethodID(listClass, "add", "(Ljava/lang/Object;)Z");
   env->DeleteLocalRef(listClass);
-  if (add == nullptr) return XR_ERROR_RUNTIME_FAILURE;
+  if (add == nullptr) {
+    env->ExceptionClear();
+    return XR_ERROR_RUNTIME_FAILURE;
+  }
   for (const XrExtensionProperties& property : properties) {
     if (!addString(env, out, add, property.extensionName)) return XR_ERROR_RUNTIME_FAILURE;
   }

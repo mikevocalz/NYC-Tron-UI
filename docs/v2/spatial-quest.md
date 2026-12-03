@@ -90,13 +90,22 @@ Lifecycle of the second panel:
 | `onDestroy`, finishing, after the user closed the panel | `ended` (`user`) |
 | `onDestroy`, finishing, after `session.end()` | `ended` (`app`) |
 | `onDestroy` without finishing | `lost` (`panel-destroyed`) |
-| Every activity of the app paused (headset off, Horizon home) | `paused` (`app-background`) |
-| First activity resumed again | `resumed` |
+| `onDestroy` during a configuration change | Nothing; the recreated panel continues the session |
+| Every activity of the app stopped (headset off, Horizon home) | `paused` (`app-background`) |
+| First activity started again | `resumed` |
 
-The panel shares the ReactHost with the main activity, as Viro's `VRActivity`
-does. Its delegate forwards `onPause` only while it is the host's current
-activity and never forwards `onDestroy`; it unmounts its own surface with
-`ReactDelegate.unloadApp()`.
+The whole-app edges count started activities, not resumed ones: Android
+starts the next activity before it stops the previous one, so moving from the
+panel to Viro's `VRActivity` does not report a false background.
+
+The panel renders a second surface on the ReactHost the main activity owns,
+as Viro's `VRActivity` does. Its delegate never calls `onHostResume`,
+`onHostPause` or `onHostDestroy`: forwarding them would pause the host while
+the main panel is still resumed, or leave the host's current activity
+pointing at a destroyed panel. It unmounts only its own surface with
+`ReactDelegate.unloadApp()`. If Horizon OS pauses the main activity while the
+second panel stays visible, the host is paused and the second panel's JS
+timers stop; step 6 of the headset test checks this.
 
 ## Immersive modes: the app's Viro route
 
@@ -256,7 +265,9 @@ on the host reached with `adb reverse tcp:8081 tcp:8093`.
    800 x 500 dp (the consumer's `panelWindow`) showing "inspector panel", and
    the status reads `Session active`.
 6. Point at the main panel, then back at the second. Pass: no state change
-   on focus (the status stays `Session active`).
+   on focus (the status stays `Session active`). Then minimize the main
+   panel and watch the second panel for 30 s. Record whether its content
+   still updates (a paused ReactHost stops JS timers).
 7. Take the headset off for 10 s and put it back on. Pass: the log shows
    `Session paused (app-background)` then `Session active`.
 8. Close the second panel with its X. Pass: `Session ended (user)`, and the

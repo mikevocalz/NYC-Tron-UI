@@ -30,6 +30,11 @@ internal object QuestPanelRegistry {
     return true
   }
 
+  /** Finishes every open panel; the app closed them. */
+  fun closeAll() {
+    for (sessionId in panels.keys.toList()) close(sessionId)
+  }
+
   /** Called from onDestroy. Returns "app" or "user" for a finishing panel. */
   fun detach(sessionId: String): String {
     panels.remove(sessionId)

@@ -378,3 +378,32 @@ test("the web entry imports no native code", () => {
   assert.doesNotMatch(web, /from "react-native"|from "expo"/);
   assert.match(read("src/index.native.ts"), /globalThis as typeof globalThis & ExpoModulesV2Global\)\.expoV2\?\.modules\?\.\[NATIVE_MODULE_NAME\]/);
 });
+
+test("two quick starts: the second is busy while the first is in flight", async () => {
+  const { native } = fakeNative();
+  const provider = createQuestSpatialProvider(native);
+  const [first, second] = await Promise.all([provider.start({ mode: "window", panel }), provider.start({ mode: "window", panel })]);
+  assert.equal(first.kind, "started");
+  assert.deepEqual(second, { kind: "fallback", reason: "busy" });
+  // A fallback start does not leave the provider busy.
+  const phoneProvider = createQuestSpatialProvider(fakeNative({ signals: phone }).native);
+  await phoneProvider.start({ mode: "window", panel });
+  assert.equal((await phoneProvider.start({ mode: "window", panel })).reason, "not-this-platform");
+});
+
+test("an immersive exit during enter() is a start-failed fallback, not a dead started session", async () => {
+  const host = fakeHost();
+  host.enter = async () => { host.userExit(); };
+  const result = await createQuestSpatialProvider(fakeNative().native, { immersiveHost: host }).start({ mode: "immersive-vr" });
+  assert.equal(result.kind, "fallback");
+  assert.equal(result.reason, "start-failed");
+});
+
+test("the panel never drives the shared ReactHost lifecycle", () => {
+  const delegate = kotlin("QuestPanelDelegate.kt");
+  assert.match(delegate, /override fun onResume\(\) = Unit/);
+  assert.match(delegate, /override fun onPause\(\) = Unit/);
+  assert.match(delegate, /override fun onDestroy\(\) = Unit/);
+  assert.match(kotlin("QuestPanelActivity.kt"), /isChangingConfigurations -> Unit/);
+  assert.match(kotlin("NYCTronSpatialQuestModule.kt"), /permissionMutex\.withLock/);
+});

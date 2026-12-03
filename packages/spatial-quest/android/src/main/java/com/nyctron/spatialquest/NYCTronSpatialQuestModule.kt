@@ -2,6 +2,8 @@ package com.nyctron.spatialquest
 
 import android.app.Application
 import android.content.Intent
+import android.os.Handler
+import android.os.Looper
 import com.facebook.react.modules.core.PermissionAwareActivity
 import io.github.expo.modules.v2.Event
 import io.github.expo.modules.v2.ExpoModule
@@ -14,6 +16,8 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.cancel
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.sync.Mutex
+import kotlinx.coroutines.sync.withLock
 import kotlinx.coroutines.withContext
 
 /**
@@ -35,11 +39,14 @@ import kotlinx.coroutines.withContext
 class NYCTronSpatialQuestModule : Module() {
   private val scope = CoroutineScope(SupervisorJob() + Dispatchers.Main.immediate)
   private var tracker: AppForegroundTracker? = null
+  // React Native's activity keeps one permission listener; a second request
+  // would replace the first and leave it waiting forever.
+  private val permissionMutex = Mutex()
 
   /** Second-panel lifecycle; see [PanelEventRecord]. */
   @Event("panel")
   val onPanel = event<PanelEventRecord>(
-    onStartObserving = { scope.launch { QuestPanelRegistry.sink = { onPanel.emit(it) } } },
+    onStartObserving = { scope.launch { QuestPanelRegistry.sink = ::emitPanel } },
     onStopObserving = { scope.launch { QuestPanelRegistry.sink = null } },
   )
 
@@ -67,7 +74,11 @@ class NYCTronSpatialQuestModule : Module() {
    * Android would deny them without asking.
    */
   @JS
-  suspend fun requestPermissions(names: List<String>): List<PermissionFactRecord> = withContext(Dispatchers.Main.immediate) {
+  suspend fun requestPermissions(names: List<String>): List<PermissionFactRecord> = permissionMutex.withLock {
+    withContext(Dispatchers.Main.immediate) { requestOnMain(names) }
+  }
+
+  private suspend fun requestOnMain(names: List<String>): List<PermissionFactRecord> {
     val context = androidContext
     val activity = currentActivity
     val before = PermissionFacts.read(context, activity, names)
@@ -77,7 +88,7 @@ class NYCTronSpatialQuestModule : Module() {
       PermissionRequestLog(context).markRequested(ask)
       requester.requestAndAwait(ask.toTypedArray())
     }
-    PermissionFacts.read(context, currentActivity, names)
+    return PermissionFacts.read(context, currentActivity, names)
   }
 
   /**
@@ -109,11 +120,23 @@ class NYCTronSpatialQuestModule : Module() {
     QuestPanelRegistry.close(sessionId)
   }
 
+  /**
+   * The React instance is going away (reload or teardown). Panels render on
+   * it, so close them rather than leave orphan tasks behind.
+   */
   override fun onDestroy() {
-    QuestPanelRegistry.sink = null
-    tracker?.stop()
-    tracker = null
+    val tracker = tracker
+    this.tracker = null
     scope.cancel()
+    Handler(Looper.getMainLooper()).post {
+      QuestPanelRegistry.sink = null
+      QuestPanelRegistry.closeAll()
+      tracker?.stop()
+    }
+  }
+
+  private fun emitPanel(record: PanelEventRecord) {
+    onPanel.emit(record)
   }
 
   private fun startTracking() {

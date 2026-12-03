@@ -18,7 +18,7 @@
       android:exported="false"
       android:resizeableActivity="true"
       android:theme="@style/Theme.AppCompat.DayNight.NoActionBar"
-      android:configChanges="keyboard|keyboardHidden|orientation|screenLayout|screenSize|smallestScreenSize|uiMode|density">
+      android:configChanges="density|fontScale|keyboard|keyboardHidden|layoutDirection|locale|mcc|mnc|navigation|orientation|screenLayout|screenSize|smallestScreenSize|uiMode|colorMode">
       <layout
         android:defaultWidth="1024dp"
         android:defaultHeight="640dp" />
