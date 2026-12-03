@@ -208,7 +208,10 @@ puts it on `VRActivity` only.
 
 Expo Modules 2 (`@ExpoModule("NYCTronSpatialQuest")`, `expoModule { v2 true }`),
 as `@nyc-tron/reserved-regions` and `@nyc-tron/hardware-keys` do (AGENTS.md
-rule 3). JS reads it from `globalThis.expoV2.modules`. The provider logic is
+rule 3). JS checks `globalThis.expoV2.modules` first, then
+`requireOptionalNativeModule`: in the packaged Expo 58.0.24 consumer on the
+emulator, `globalThis.expoV2` was undefined and the module was on
+`globalThis.expo.modules`. The provider logic is
 TypeScript over a small native interface, so node tests drive it with a fake.
 
 ## Sources
@@ -232,6 +235,40 @@ Artifacts checked: Maven Central metadata for `com.meta.metavrx.util:util`
 `javap` on the util and JSDK classes; the loader AAR's Prefab metadata and
 headers; `expo-horizon-core@58.1.0` npm tarball; virocore `viroreact/build.gradle`
 and mikevocalz/viro `plugins/withViroAndroid.ts` and `VRLauncherModule.java`.
+
+## Evidence (2026-12-03)
+
+Paths are under `/Volumes/QNX/work/tron-v2-evidence/spatial/quest/`.
+
+- Unit tests: `node --experimental-strip-types --test tests/*.test.mjs` in
+  `packages/spatial-quest`, 37 pass (`unit-tests.log`). The two provider race
+  tests fail on d8a34b85 and pass after the fix.
+- `node tooling/verify-packages.mjs` passes (`verify-packages.log`).
+  `api-surface`, `api-signatures` and `library-components` pass after their
+  `--update`/`--write` step (diffs in `generated-snapshots.diff`, not
+  committed). `llms.mjs` needs the website tooling install and was not run.
+- Packaged consumer outside the repo,
+  `/Volumes/QNX/work/tron-v2-spatial-quest-consumer`: Expo 58.0.24,
+  react-native 0.88.1, react 19.3.0, expo-horizon-core 58.1.0, and the
+  `pack-release.mjs` tarballs of `@nyc-tron/core` and `@nyc-tron/spatial-quest`
+  (`packs-SHA256SUMS`). `expo prebuild` then `./gradlew assembleQuestDebug`
+  (arm64-v8a): BUILD SUCCESSFUL (`gradle-assembleQuestDebug.log`; the first
+  attempt's Kotlin error is in `gradle-assembleQuestDebug-attempt1-failed.log`).
+  The APK holds `lib/arm64-v8a/libnyctronspatialquest.so` and one
+  `libopenxr_loader.so` (`apk-native-libs.txt`); `aapt-dump-badging.txt` shows
+  `uses-feature-not-required` for `android.hardware.vr.headtracking` and
+  `oculus.software.handtracking`; `merged-AndroidManifest-questDebug.xml` has
+  `QuestPanelActivity` with an 800 x 500 dp `<layout>` and no
+  `com.oculus.intent.category.VR` anywhere.
+- Android emulator (AVD ForgeCompletion_API36, API 36, no Horizon features):
+  every button runs; the provider reports `not-this-platform`, the panel and
+  VR buttons stay inline, and the probe returns `XR_ERROR_RUNTIME_UNAVAILABLE`
+  with the loader loaded (`emulator-run.md`, `emulator-1..6-*.png`). This is
+  an emulator, not a headset.
+
+Not verified: anything on Horizon OS, a second panel actually opening, the
+permission dialogs, pause/resume from the headset, the OpenXR probe against
+Meta's runtime, and a build that also links Viro (the pickFirst path).
 
 ## Remaining headset test
 
