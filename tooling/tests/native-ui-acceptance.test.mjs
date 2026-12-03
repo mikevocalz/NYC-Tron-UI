@@ -131,7 +131,7 @@ test("the workspace preset flow taps the named native save control, not the dial
   const flow = readFileSync(new URL("../native/ui-flows/workspace-preset.yaml", import.meta.url), "utf8");
   const switcher = readFileSync(new URL("../../packages/ui/src/components/shell/WorkspacePresetSwitcher.tsx", import.meta.url), "utf8");
   const button = readFileSync(new URL("../../packages/ui/src/components/Button.tsx", import.meta.url), "utf8");
-  assert.match(flow, /- assertVisible: "Preset name"\n- tapOn:\n    id: "workspace-preset-save"\n- assertVisible: "Workspace preset: Custom layout copy"/);
+  assert.match(flow, /- assertVisible: "Preset name"\r?\n- tapOn:\r?\n    id: "workspace-preset-save"\r?\n- assertVisible: "Workspace preset: Custom layout copy"/);
   assert.doesNotMatch(flow, /- tapOn: "Save preset"/);
   assert.match(switcher, /<Button testID=\{named\.kind==="save"\?"workspace-preset-save":undefined\} title=\{named\.kind==="save"\?"Save preset":"Rename"\} onPress=\{submitName\}\/>/);
   assert.match(button, /<Pressable\s+\{\.\.\.rest\}/);
