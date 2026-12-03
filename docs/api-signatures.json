@@ -1772,6 +1772,7 @@
           "target": "./dist/index.d.ts",
           "conditions": {
             "types": "./dist/index.d.ts",
+            "browser": "./dist/index.web.js",
             "react-native": "./dist/index.js",
             "default": "./dist/index.js"
           },
@@ -1780,22 +1781,22 @@
               "@nyc-tron/native-controls/dist/ArcKnob.d.ts#ArcKnob"
             ],
             "ArcKnobProps": [
-              "@nyc-tron/native-controls/dist/ArcKnob.d.ts#ArcKnobProps"
+              "@nyc-tron/native-controls/dist/ArcKnob.types.d.ts#ArcKnobProps"
             ],
             "DisplayP3DiscLayer": [
               "@nyc-tron/native-controls/dist/DisplayP3DiscLayer.d.ts#DisplayP3DiscLayer"
             ],
             "DisplayP3DiscLayerProps": [
-              "@nyc-tron/native-controls/dist/DisplayP3DiscLayer.d.ts#DisplayP3DiscLayerProps"
+              "@nyc-tron/native-controls/dist/DisplayP3DiscLayer.types.d.ts#DisplayP3DiscLayerProps"
             ],
             "XYPad": [
               "@nyc-tron/native-controls/dist/XYPad.d.ts#XYPad"
             ],
             "XYPadProps": [
-              "@nyc-tron/native-controls/dist/XYPad.d.ts#XYPadProps"
+              "@nyc-tron/native-controls/dist/XYPad.types.d.ts#XYPadProps"
             ],
             "XYPoint": [
-              "@nyc-tron/native-controls/dist/XYPad.d.ts#XYPoint"
+              "@nyc-tron/native-controls/dist/XYPad.types.d.ts#XYPoint"
             ]
           }
         }
@@ -1805,6 +1806,7 @@
           "target": "./dist/ArcKnob.d.ts",
           "conditions": {
             "types": "./dist/ArcKnob.d.ts",
+            "browser": "./dist/ArcKnob.web.js",
             "react-native": "./dist/ArcKnob.js",
             "default": "./dist/ArcKnob.js"
           },
@@ -1813,7 +1815,7 @@
               "@nyc-tron/native-controls/dist/ArcKnob.d.ts#ArcKnob"
             ],
             "ArcKnobProps": [
-              "@nyc-tron/native-controls/dist/ArcKnob.d.ts#ArcKnobProps"
+              "@nyc-tron/native-controls/dist/ArcKnob.types.d.ts#ArcKnobProps"
             ]
           }
         }
@@ -1823,6 +1825,7 @@
           "target": "./dist/DisplayP3DiscLayer.d.ts",
           "conditions": {
             "types": "./dist/DisplayP3DiscLayer.d.ts",
+            "browser": "./dist/DisplayP3DiscLayer.web.js",
             "react-native": "./dist/DisplayP3DiscLayer.js",
             "default": "./dist/DisplayP3DiscLayer.js"
           },
@@ -1831,7 +1834,7 @@
               "@nyc-tron/native-controls/dist/DisplayP3DiscLayer.d.ts#DisplayP3DiscLayer"
             ],
             "DisplayP3DiscLayerProps": [
-              "@nyc-tron/native-controls/dist/DisplayP3DiscLayer.d.ts#DisplayP3DiscLayerProps"
+              "@nyc-tron/native-controls/dist/DisplayP3DiscLayer.types.d.ts#DisplayP3DiscLayerProps"
             ]
           }
         }
@@ -1860,6 +1863,7 @@
           "target": "./dist/NativeVideoPlayer.d.ts",
           "conditions": {
             "types": "./dist/NativeVideoPlayer.d.ts",
+            "browser": "./dist/NativeVideoPlayer.web.js",
             "react-native": "./dist/NativeVideoPlayer.js",
             "default": "./dist/NativeVideoPlayer.js"
           },
@@ -1868,10 +1872,10 @@
               "@nyc-tron/native-controls/dist/NativeVideoPlayer.d.ts#NativeVideoPlayer"
             ],
             "NativeVideoPlayerProps": [
-              "@nyc-tron/native-controls/dist/NativeVideoPlayer.d.ts#NativeVideoPlayerProps"
+              "@nyc-tron/native-controls/dist/NativeVideoPlayer.types.d.ts#NativeVideoPlayerProps"
             ],
             "NativeVideoStatus": [
-              "@nyc-tron/native-controls/dist/NativeVideoPlayer.d.ts#NativeVideoStatus"
+              "@nyc-tron/native-controls/dist/NativeVideoPlayer.types.d.ts#NativeVideoStatus"
             ]
           }
         }
@@ -1881,6 +1885,7 @@
           "target": "./dist/XYPad.d.ts",
           "conditions": {
             "types": "./dist/XYPad.d.ts",
+            "browser": "./dist/XYPad.web.js",
             "react-native": "./dist/XYPad.js",
             "default": "./dist/XYPad.js"
           },
@@ -1889,10 +1894,10 @@
               "@nyc-tron/native-controls/dist/XYPad.d.ts#XYPad"
             ],
             "XYPadProps": [
-              "@nyc-tron/native-controls/dist/XYPad.d.ts#XYPadProps"
+              "@nyc-tron/native-controls/dist/XYPad.types.d.ts#XYPadProps"
             ],
             "XYPoint": [
-              "@nyc-tron/native-controls/dist/XYPad.d.ts#XYPoint"
+              "@nyc-tron/native-controls/dist/XYPad.types.d.ts#XYPoint"
             ]
           }
         }
@@ -3010,6 +3015,28 @@
           }
         }
       ],
+      "./components/LinkButton": [
+        {
+          "target": "./dist/components/LinkButton.web.d.ts",
+          "conditions": {
+            "types": "./dist/components/LinkButton.web.d.ts",
+            "browser": "./dist/components/LinkButton.web.js",
+            "react-native": "./dist/components/LinkButton.native.js",
+            "default": "./dist/components/LinkButton.web.js"
+          },
+          "symbols": {
+            "LinkButton": [
+              "@nyc-tron/ui/dist/components/LinkButton.web.d.ts#LinkButton"
+            ],
+            "LinkButtonProps": [
+              "@nyc-tron/ui/dist/components/LinkButton.shared.d.ts#LinkButtonProps"
+            ],
+            "LinkButtonVariant": [
+              "@nyc-tron/ui/dist/components/LinkButton.shared.d.ts#LinkButtonVariant"
+            ]
+          }
+        }
+      ],
       "./components/List": [
         {
           "target": "./dist/components/List.d.ts",
@@ -3217,6 +3244,42 @@
           }
         }
       ],
+      "./components/content/MaskedValue": [
+        {
+          "target": "./dist/components/content/MaskedValue.d.ts",
+          "conditions": {
+            "types": "./dist/components/content/MaskedValue.d.ts",
+            "react-native": "./dist/components/content/MaskedValue.js",
+            "default": "./dist/components/content/MaskedValue.js"
+          },
+          "symbols": {
+            "MaskedValue": [
+              "@nyc-tron/ui/dist/components/content/MaskedValue.d.ts#MaskedValue"
+            ],
+            "MaskedValueProps": [
+              "@nyc-tron/ui/dist/components/content/MaskedValue.d.ts#MaskedValueProps"
+            ]
+          }
+        }
+      ],
+      "./components/content/Timestamp": [
+        {
+          "target": "./dist/components/content/Timestamp.d.ts",
+          "conditions": {
+            "types": "./dist/components/content/Timestamp.d.ts",
+            "react-native": "./dist/components/content/Timestamp.js",
+            "default": "./dist/components/content/Timestamp.js"
+          },
+          "symbols": {
+            "Timestamp": [
+              "@nyc-tron/ui/dist/components/content/Timestamp.d.ts#Timestamp"
+            ],
+            "TimestampProps": [
+              "@nyc-tron/ui/dist/components/content/Timestamp.d.ts#TimestampProps"
+            ]
+          }
+        }
+      ],
       "./components/data/DataTable": [
         {
           "target": "./dist/components/data/DataTable.d.ts",
@@ -3267,6 +3330,54 @@
             ],
             "DayScheduleProps": [
               "@nyc-tron/ui/dist/components/data/DaySchedule.d.ts#DayScheduleProps"
+            ]
+          }
+        }
+      ],
+      "./components/data/FilterBar": [
+        {
+          "target": "./dist/components/data/FilterBar.d.ts",
+          "conditions": {
+            "types": "./dist/components/data/FilterBar.d.ts",
+            "react-native": "./dist/components/data/FilterBar.js",
+            "default": "./dist/components/data/FilterBar.js"
+          },
+          "symbols": {
+            "FilterBar": [
+              "@nyc-tron/ui/dist/components/data/FilterBar.d.ts#FilterBar"
+            ],
+            "FilterBarLabels": [
+              "@nyc-tron/ui/dist/components/data/FilterBar.d.ts#FilterBarLabels"
+            ],
+            "FilterBarProps": [
+              "@nyc-tron/ui/dist/components/data/FilterBar.d.ts#FilterBarProps"
+            ],
+            "FilterChip": [
+              "@nyc-tron/ui/dist/components/data/FilterBar.d.ts#FilterChip"
+            ],
+            "FilterChipProps": [
+              "@nyc-tron/ui/dist/components/data/FilterBar.d.ts#FilterChipProps"
+            ]
+          }
+        }
+      ],
+      "./components/data/Pagination": [
+        {
+          "target": "./dist/components/data/Pagination.d.ts",
+          "conditions": {
+            "types": "./dist/components/data/Pagination.d.ts",
+            "react-native": "./dist/components/data/Pagination.js",
+            "default": "./dist/components/data/Pagination.js"
+          },
+          "symbols": {
+            "Pagination": [
+              "@nyc-tron/ui/dist/components/data/Pagination.d.ts#Pagination"
+            ],
+            "PaginationLabels": [
+              "@nyc-tron/ui/dist/components/data/Pagination.d.ts#PaginationLabels"
+            ],
+            "PaginationProps": [
+              "@nyc-tron/ui/dist/components/data/Pagination.d.ts#PaginationProps"
             ]
           }
         }
@@ -3897,6 +4008,27 @@
             ],
             "validateExportFormats": [
               "@nyc-tron/ui/dist/components/files/file-transfer-model.d.ts#validateExportFormats"
+            ]
+          }
+        }
+      ],
+      "./components/forms/CalendarMonthGrid": [
+        {
+          "target": "./dist/components/forms/CalendarMonthGrid.d.ts",
+          "conditions": {
+            "types": "./dist/components/forms/CalendarMonthGrid.d.ts",
+            "react-native": "./dist/components/forms/CalendarMonthGrid.js",
+            "default": "./dist/components/forms/CalendarMonthGrid.js"
+          },
+          "symbols": {
+            "CalendarMonthGrid": [
+              "@nyc-tron/ui/dist/components/forms/CalendarMonthGrid.d.ts#CalendarMonthGrid"
+            ],
+            "CalendarMonthGridLabels": [
+              "@nyc-tron/ui/dist/components/forms/CalendarMonthGrid.d.ts#CalendarMonthGridLabels"
+            ],
+            "CalendarMonthGridProps": [
+              "@nyc-tron/ui/dist/components/forms/CalendarMonthGrid.d.ts#CalendarMonthGridProps"
             ]
           }
         }
@@ -4573,8 +4705,38 @@
             "SemanticBlockProps": [
               "@nyc-tron/ui/dist/components/html/types.d.ts#SemanticBlockProps"
             ],
+            "SemanticTableCellProps": [
+              "@nyc-tron/ui/dist/components/html/types.d.ts#SemanticTableCellProps"
+            ],
+            "SemanticTableProps": [
+              "@nyc-tron/ui/dist/components/html/types.d.ts#SemanticTableProps"
+            ],
             "SemanticTextProps": [
               "@nyc-tron/ui/dist/components/html/types.d.ts#SemanticTextProps"
+            ],
+            "Table": [
+              "@nyc-tron/ui/dist/components/html/semantic.web.d.ts#Table"
+            ],
+            "TableBody": [
+              "@nyc-tron/ui/dist/components/html/semantic.web.d.ts#TableBody"
+            ],
+            "TableCaption": [
+              "@nyc-tron/ui/dist/components/html/semantic.web.d.ts#TableCaption"
+            ],
+            "TableCell": [
+              "@nyc-tron/ui/dist/components/html/semantic.web.d.ts#TableCell"
+            ],
+            "TableHead": [
+              "@nyc-tron/ui/dist/components/html/semantic.web.d.ts#TableHead"
+            ],
+            "TableHeaderCell": [
+              "@nyc-tron/ui/dist/components/html/semantic.web.d.ts#TableHeaderCell"
+            ],
+            "TableHeaderCellProps": [
+              "@nyc-tron/ui/dist/components/html/types.d.ts#TableHeaderCellProps"
+            ],
+            "TableRow": [
+              "@nyc-tron/ui/dist/components/html/semantic.web.d.ts#TableRow"
             ],
             "Text": [
               "@nyc-tron/ui/dist/components/html/semantic.web.d.ts#Text"
@@ -4602,6 +4764,24 @@
             ],
             "AdaptiveColumnsProps": [
               "@nyc-tron/ui/dist/components/layout/AdaptiveColumns.d.ts#AdaptiveColumnsProps"
+            ]
+          }
+        }
+      ],
+      "./components/layout/Collapsible": [
+        {
+          "target": "./dist/components/layout/Collapsible.d.ts",
+          "conditions": {
+            "types": "./dist/components/layout/Collapsible.d.ts",
+            "react-native": "./dist/components/layout/Collapsible.js",
+            "default": "./dist/components/layout/Collapsible.js"
+          },
+          "symbols": {
+            "Collapsible": [
+              "@nyc-tron/ui/dist/components/layout/Collapsible.d.ts#Collapsible"
+            ],
+            "CollapsibleProps": [
+              "@nyc-tron/ui/dist/components/layout/Collapsible.d.ts#CollapsibleProps"
             ]
           }
         }
@@ -9201,13 +9381,13 @@
         "export declare function ArcKnob({ size, enabled, onPreview, onCommit, onError, ...props }: ArcKnobProps): import(\"react\").JSX.Element;"
       ],
       "references": [
-        "@nyc-tron/native-controls/dist/ArcKnob.d.ts#ArcKnobProps",
+        "@nyc-tron/native-controls/dist/ArcKnob.types.d.ts#ArcKnobProps",
         "@types/react@19.3.0/index.d.ts#$module",
         "@types/react@19.3.0/index.d.ts#React.JSX",
         "@types/react@19.3.0/index.d.ts#React.JSX.Element"
       ]
     },
-    "@nyc-tron/native-controls/dist/ArcKnob.d.ts#ArcKnobProps": {
+    "@nyc-tron/native-controls/dist/ArcKnob.types.d.ts#ArcKnobProps": {
       "signatures": [
         "export interface ArcKnobProps {\n    label: string;\n    value: number;\n    minimum: number;\n    maximum: number;\n    step: number;\n    size?: number;\n    enabled?: boolean;\n    accentColor?: string;\n    textColor?: string;\n    onPreview?: (value: number) => void;\n    onCommit: (value: number) => void | Promise<unknown>;\n    onError?: (error: unknown) => void;\n}"
       ],
@@ -9224,13 +9404,13 @@
         "export declare function DisplayP3DiscLayer({ size, value }: DisplayP3DiscLayerProps): import(\"react\").JSX.Element;"
       ],
       "references": [
-        "@nyc-tron/native-controls/dist/DisplayP3DiscLayer.d.ts#DisplayP3DiscLayerProps",
+        "@nyc-tron/native-controls/dist/DisplayP3DiscLayer.types.d.ts#DisplayP3DiscLayerProps",
         "@types/react@19.3.0/index.d.ts#$module",
         "@types/react@19.3.0/index.d.ts#React.JSX",
         "@types/react@19.3.0/index.d.ts#React.JSX.Element"
       ]
     },
-    "@nyc-tron/native-controls/dist/DisplayP3DiscLayer.d.ts#DisplayP3DiscLayerProps": {
+    "@nyc-tron/native-controls/dist/DisplayP3DiscLayer.types.d.ts#DisplayP3DiscLayerProps": {
       "signatures": [
         "export interface DisplayP3DiscLayerProps {\n    size: number;\n    value: number;\n}"
       ],
@@ -9261,21 +9441,21 @@
         "export declare function NativeVideoPlayer({ width, height, onStatus, ...props }: NativeVideoPlayerProps): import(\"react\").JSX.Element;"
       ],
       "references": [
-        "@nyc-tron/native-controls/dist/NativeVideoPlayer.d.ts#NativeVideoPlayerProps",
+        "@nyc-tron/native-controls/dist/NativeVideoPlayer.types.d.ts#NativeVideoPlayerProps",
         "@types/react@19.3.0/index.d.ts#$module",
         "@types/react@19.3.0/index.d.ts#React.JSX",
         "@types/react@19.3.0/index.d.ts#React.JSX.Element"
       ]
     },
-    "@nyc-tron/native-controls/dist/NativeVideoPlayer.d.ts#NativeVideoPlayerProps": {
+    "@nyc-tron/native-controls/dist/NativeVideoPlayer.types.d.ts#NativeVideoPlayerProps": {
       "signatures": [
         "export interface NativeVideoPlayerProps {\n    sourceId: string;\n    uri: string;\n    paused: boolean;\n    muted?: boolean;\n    volume?: number;\n    rate?: number;\n    seekTimeUs?: number;\n    seekToken?: string;\n    width: number;\n    height: number;\n    label: string;\n    onStatus: (status: NativeVideoStatus) => void;\n}"
       ],
       "references": [
-        "@nyc-tron/native-controls/dist/NativeVideoPlayer.d.ts#NativeVideoStatus"
+        "@nyc-tron/native-controls/dist/NativeVideoPlayer.types.d.ts#NativeVideoStatus"
       ]
     },
-    "@nyc-tron/native-controls/dist/NativeVideoPlayer.d.ts#NativeVideoStatus": {
+    "@nyc-tron/native-controls/dist/NativeVideoPlayer.types.d.ts#NativeVideoStatus": {
       "signatures": [
         "export interface NativeVideoStatus {\n    sourceId: string;\n    status: 'loading' | 'ready' | 'playing' | 'paused' | 'ended' | 'error';\n    positionUs: number;\n    durationUs: number;\n    seekToken: string;\n    error: string;\n}"
       ],
@@ -9286,18 +9466,18 @@
         "export declare function XYPad({ size, enabled, onPreview, onCommit, onError, ...props }: XYPadProps): import(\"react\").JSX.Element;"
       ],
       "references": [
-        "@nyc-tron/native-controls/dist/XYPad.d.ts#XYPadProps",
+        "@nyc-tron/native-controls/dist/XYPad.types.d.ts#XYPadProps",
         "@types/react@19.3.0/index.d.ts#$module",
         "@types/react@19.3.0/index.d.ts#React.JSX",
         "@types/react@19.3.0/index.d.ts#React.JSX.Element"
       ]
     },
-    "@nyc-tron/native-controls/dist/XYPad.d.ts#XYPadProps": {
+    "@nyc-tron/native-controls/dist/XYPad.types.d.ts#XYPadProps": {
       "signatures": [
         "export interface XYPadProps {\n    label: string;\n    x: number;\n    y: number;\n    size?: number;\n    enabled?: boolean;\n    accentColor?: string;\n    backgroundColor?: string;\n    onPreview?: (value: XYPoint) => void;\n    onCommit: (value: XYPoint) => void | Promise<unknown>;\n    onError?: (error: unknown) => void;\n}"
       ],
       "references": [
-        "@nyc-tron/native-controls/dist/XYPad.d.ts#XYPoint",
+        "@nyc-tron/native-controls/dist/XYPad.types.d.ts#XYPoint",
         "typescript@6.0.3/lib/lib.es2015.iterable.d.ts#Promise",
         "typescript@6.0.3/lib/lib.es2015.promise.d.ts#Promise",
         "typescript@6.0.3/lib/lib.es2015.symbol.wellknown.d.ts#Promise",
@@ -9305,7 +9485,7 @@
         "typescript@6.0.3/lib/lib.es5.d.ts#Promise"
       ]
     },
-    "@nyc-tron/native-controls/dist/XYPad.d.ts#XYPoint": {
+    "@nyc-tron/native-controls/dist/XYPad.types.d.ts#XYPoint": {
       "signatures": [
         "export interface XYPoint {\n    readonly x: number;\n    readonly y: number;\n}"
       ],
@@ -10382,6 +10562,35 @@
       ],
       "references": []
     },
+    "@nyc-tron/ui/dist/components/LinkButton.shared.d.ts#LinkButtonProps": {
+      "signatures": [
+        "export interface LinkButtonProps {\n    title: string;\n    href: string;\n    variant?: LinkButtonVariant;\n    size?: ButtonSize;\n    target?: \"_blank\" | \"_self\" | \"_parent\" | \"_top\";\n    rel?: string;\n    onPress?: (event: GestureResponderEvent) => void;\n    \"aria-label\"?: string;\n    className?: string;\n    labelClassName?: string;\n    testID?: string;\n}"
+      ],
+      "references": [
+        "@nyc-tron/ui/dist/components/Button.d.ts#ButtonSize",
+        "@nyc-tron/ui/dist/components/LinkButton.shared.d.ts#LinkButtonVariant",
+        "react-native@0.88.1/types_generated/Libraries/Types/CoreEventTypes.d.ts#GestureResponderEvent"
+      ]
+    },
+    "@nyc-tron/ui/dist/components/LinkButton.shared.d.ts#LinkButtonVariant": {
+      "signatures": [
+        "export type LinkButtonVariant = ButtonVariant | \"inline\";"
+      ],
+      "references": [
+        "@nyc-tron/ui/dist/components/Button.d.ts#ButtonVariant"
+      ]
+    },
+    "@nyc-tron/ui/dist/components/LinkButton.web.d.ts#LinkButton": {
+      "signatures": [
+        "export declare function LinkButton(props: LinkButtonProps): import(\"react\").JSX.Element;"
+      ],
+      "references": [
+        "@nyc-tron/ui/dist/components/LinkButton.shared.d.ts#LinkButtonProps",
+        "@types/react@19.3.0/index.d.ts#$module",
+        "@types/react@19.3.0/index.d.ts#React.JSX",
+        "@types/react@19.3.0/index.d.ts#React.JSX.Element"
+      ]
+    },
     "@nyc-tron/ui/dist/components/List.d.ts#List": {
       "signatures": [
         "export declare function List({ children, className, unstyled, \"aria-label\": ariaLabel, ...rest }: ListProps): import(\"react\").JSX.Element;"
@@ -10709,6 +10918,59 @@
         "typescript@6.0.3/lib/lib.es5.d.ts#Omit"
       ]
     },
+    "@nyc-tron/ui/dist/components/content/MaskedValue.d.ts#MaskedValue": {
+      "signatures": [
+        "export declare function MaskedValue({ label, mask, revealedValue, onRevealRequest, onHide, showLabel, hideLabel, className, testID, }: MaskedValueProps): import(\"react\").JSX.Element;"
+      ],
+      "references": [
+        "@nyc-tron/ui/dist/components/content/MaskedValue.d.ts#MaskedValueProps",
+        "@types/react@19.3.0/index.d.ts#$module",
+        "@types/react@19.3.0/index.d.ts#React.JSX",
+        "@types/react@19.3.0/index.d.ts#React.JSX.Element"
+      ]
+    },
+    "@nyc-tron/ui/dist/components/content/MaskedValue.d.ts#MaskedValueProps": {
+      "signatures": [
+        "export interface MaskedValueProps {\n    label: string;\n    mask: string;\n    revealedValue?: string;\n    onRevealRequest: () => void;\n    onHide: () => void;\n    showLabel?: string;\n    hideLabel?: string;\n    className?: string;\n    testID?: string;\n}"
+      ],
+      "references": []
+    },
+    "@nyc-tron/ui/dist/components/content/Timestamp.d.ts#Timestamp": {
+      "signatures": [
+        "export declare function Timestamp({ at, format, now, timeZone, dateStyle, locale, className, testID }: TimestampProps): import(\"react\").JSX.Element;"
+      ],
+      "references": [
+        "@nyc-tron/ui/dist/components/content/Timestamp.d.ts#TimestampProps",
+        "@types/react@19.3.0/index.d.ts#$module",
+        "@types/react@19.3.0/index.d.ts#React.JSX",
+        "@types/react@19.3.0/index.d.ts#React.JSX.Element"
+      ]
+    },
+    "@nyc-tron/ui/dist/components/content/Timestamp.d.ts#TimestampProps": {
+      "signatures": [
+        "export interface TimestampProps {\n    at: Date | number;\n    format?: TimestampFormat;\n    now?: Date | number;\n    timeZone?: string;\n    dateStyle?: TimestampDateStyle;\n    locale?: string;\n    className?: string;\n    testID?: string;\n}"
+      ],
+      "references": [
+        "@nyc-tron/ui/dist/components/content/timestamp-model.d.ts#TimestampDateStyle",
+        "@nyc-tron/ui/dist/components/content/timestamp-model.d.ts#TimestampFormat",
+        "typescript@6.0.3/lib/lib.es2015.symbol.wellknown.d.ts#Date",
+        "typescript@6.0.3/lib/lib.es2020.date.d.ts#Date",
+        "typescript@6.0.3/lib/lib.es5.d.ts#Date",
+        "typescript@6.0.3/lib/lib.scripthost.d.ts#Date"
+      ]
+    },
+    "@nyc-tron/ui/dist/components/content/timestamp-model.d.ts#TimestampDateStyle": {
+      "signatures": [
+        "export type TimestampDateStyle = \"full\" | \"long\" | \"medium\" | \"short\";"
+      ],
+      "references": []
+    },
+    "@nyc-tron/ui/dist/components/content/timestamp-model.d.ts#TimestampFormat": {
+      "signatures": [
+        "export type TimestampFormat = \"relative\" | \"absolute\" | \"both\";"
+      ],
+      "references": []
+    },
     "@nyc-tron/ui/dist/components/data/DataTable.d.ts#DataTable": {
       "signatures": [
         "export declare function DataTable<T extends RowData>({ data, columns, getRowId, onRowPress, width, layout, cardsBelow, minColumnWidth, getColumnLabel, renderCard, serverPagination, serverSorting, selection, searchSlot, filterSlot, renderBulkActions, rowHeight, headerHeight, maxHeight, emptyLabel, sortable, className, headerClassName, rowClassName, cellClassName, unstyled, onLayout, style, ...rest }: DataTableProps<T>): import(\"react\").JSX.Element;"
@@ -10816,6 +11078,76 @@
         "@types/react@19.3.0/index.d.ts#React.ReactNode",
         "react-native@0.88.1/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#ViewProps",
         "typescript@6.0.3/lib/lib.es5.d.ts#Omit"
+      ]
+    },
+    "@nyc-tron/ui/dist/components/data/FilterBar.d.ts#FilterBar": {
+      "signatures": [
+        "export declare function FilterBar({ children, onAddFilter, onClearAll, count, labels, disabled, className, testID }: FilterBarProps): import(\"react\").JSX.Element;"
+      ],
+      "references": [
+        "@nyc-tron/ui/dist/components/data/FilterBar.d.ts#FilterBarProps",
+        "@types/react@19.3.0/index.d.ts#$module",
+        "@types/react@19.3.0/index.d.ts#React.JSX",
+        "@types/react@19.3.0/index.d.ts#React.JSX.Element"
+      ]
+    },
+    "@nyc-tron/ui/dist/components/data/FilterBar.d.ts#FilterBarLabels": {
+      "signatures": [
+        "export interface FilterBarLabels {\n    group?: string;\n    addFilter?: string;\n    clearAll?: string;\n}"
+      ],
+      "references": []
+    },
+    "@nyc-tron/ui/dist/components/data/FilterBar.d.ts#FilterBarProps": {
+      "signatures": [
+        "export interface FilterBarProps {\n    children?: ReactNode;\n    onAddFilter?: () => void;\n    onClearAll?: () => void;\n    count?: number;\n    labels?: FilterBarLabels;\n    disabled?: boolean;\n    className?: string;\n    testID?: string;\n}"
+      ],
+      "references": [
+        "@nyc-tron/ui/dist/components/data/FilterBar.d.ts#FilterBarLabels",
+        "@types/react@19.3.0/index.d.ts#React.ReactNode"
+      ]
+    },
+    "@nyc-tron/ui/dist/components/data/FilterBar.d.ts#FilterChip": {
+      "signatures": [
+        "export declare function FilterChip({ label, value, onRemove, removeLabel, disabled, className, testID }: FilterChipProps): import(\"react\").JSX.Element;"
+      ],
+      "references": [
+        "@nyc-tron/ui/dist/components/data/FilterBar.d.ts#FilterChipProps",
+        "@types/react@19.3.0/index.d.ts#$module",
+        "@types/react@19.3.0/index.d.ts#React.JSX",
+        "@types/react@19.3.0/index.d.ts#React.JSX.Element"
+      ]
+    },
+    "@nyc-tron/ui/dist/components/data/FilterBar.d.ts#FilterChipProps": {
+      "signatures": [
+        "export interface FilterChipProps {\n    label: string;\n    value: string;\n    onRemove: () => void;\n    removeLabel?: string;\n    disabled?: boolean;\n    className?: string;\n    testID?: string;\n}"
+      ],
+      "references": []
+    },
+    "@nyc-tron/ui/dist/components/data/Pagination.d.ts#Pagination": {
+      "signatures": [
+        "export declare function Pagination({ page, pageSize, totalCount, onPageChange, pageSizeOptions, onPageSizeChange, compact, locale, labels, disabled, className, testID, }: PaginationProps): import(\"react\").JSX.Element;"
+      ],
+      "references": [
+        "@nyc-tron/ui/dist/components/data/Pagination.d.ts#PaginationProps",
+        "@types/react@19.3.0/index.d.ts#$module",
+        "@types/react@19.3.0/index.d.ts#React.JSX",
+        "@types/react@19.3.0/index.d.ts#React.JSX.Element"
+      ]
+    },
+    "@nyc-tron/ui/dist/components/data/Pagination.d.ts#PaginationLabels": {
+      "signatures": [
+        "export interface PaginationLabels {\n    navigation?: string;\n    previous?: string;\n    next?: string;\n    pageSize?: string;\n    range?: (window: PageWindow) => string;\n    page?: (window: PageWindow) => string;\n}"
+      ],
+      "references": [
+        "@nyc-tron/ui/dist/components/data/pagination-model.d.ts#PageWindow"
+      ]
+    },
+    "@nyc-tron/ui/dist/components/data/Pagination.d.ts#PaginationProps": {
+      "signatures": [
+        "export interface PaginationProps {\n    page: number;\n    pageSize: number;\n    totalCount: number;\n    onPageChange: (page: number) => void;\n    pageSizeOptions?: readonly number[];\n    onPageSizeChange?: (size: number) => void;\n    compact?: boolean;\n    locale?: string;\n    labels?: PaginationLabels;\n    disabled?: boolean;\n    className?: string;\n    testID?: string;\n}"
+      ],
+      "references": [
+        "@nyc-tron/ui/dist/components/data/Pagination.d.ts#PaginationLabels"
       ]
     },
     "@nyc-tron/ui/dist/components/data/RelationshipPicker.d.ts#RelationshipOption": {
@@ -10930,6 +11262,12 @@
     "@nyc-tron/ui/dist/components/data/day-schedule-model.d.ts#DayScheduleEntry": {
       "signatures": [
         "export interface DayScheduleEntry {\n    id: string;\n    resourceId: string;\n    resourceLabel: string;\n    title: string;\n    startMinute: number;\n    endMinute: number;\n    status?: string;\n    timeZone?: string;\n}"
+      ],
+      "references": []
+    },
+    "@nyc-tron/ui/dist/components/data/pagination-model.d.ts#PageWindow": {
+      "signatures": [
+        "export interface PageWindow {\n    page: number;\n    pageCount: number;\n    first: number;\n    last: number;\n    totalCount: number;\n    hasPrevious: boolean;\n    hasNext: boolean;\n}"
       ],
       "references": []
     },
@@ -11925,6 +12263,32 @@
         "@nyc-tron/ui/dist/components/files/file-transfer-model.d.ts#ExportFormat"
       ]
     },
+    "@nyc-tron/ui/dist/components/forms/CalendarMonthGrid.d.ts#CalendarMonthGrid": {
+      "signatures": [
+        "export declare function CalendarMonthGrid({ label, value, onValueChange, minimumDate, maximumDate, today, weekStartsOn, locale, labels, disabled, className, testID, }: CalendarMonthGridProps): import(\"react\").JSX.Element;"
+      ],
+      "references": [
+        "@nyc-tron/ui/dist/components/forms/CalendarMonthGrid.d.ts#CalendarMonthGridProps",
+        "@types/react@19.3.0/index.d.ts#$module",
+        "@types/react@19.3.0/index.d.ts#React.JSX",
+        "@types/react@19.3.0/index.d.ts#React.JSX.Element"
+      ]
+    },
+    "@nyc-tron/ui/dist/components/forms/CalendarMonthGrid.d.ts#CalendarMonthGridLabels": {
+      "signatures": [
+        "export interface CalendarMonthGridLabels {\n    previousMonth?: string;\n    nextMonth?: string;\n}"
+      ],
+      "references": []
+    },
+    "@nyc-tron/ui/dist/components/forms/CalendarMonthGrid.d.ts#CalendarMonthGridProps": {
+      "signatures": [
+        "export interface CalendarMonthGridProps {\n    label: string;\n    value?: string;\n    onValueChange: (date: string) => void;\n    minimumDate?: string;\n    maximumDate?: string;\n    today?: string;\n    weekStartsOn?: Weekday;\n    locale?: string;\n    labels?: CalendarMonthGridLabels;\n    disabled?: boolean;\n    className?: string;\n    testID?: string;\n}"
+      ],
+      "references": [
+        "@nyc-tron/ui/dist/components/forms/CalendarMonthGrid.d.ts#CalendarMonthGridLabels",
+        "@nyc-tron/ui/dist/components/forms/calendar-month-model.d.ts#Weekday"
+      ]
+    },
     "@nyc-tron/ui/dist/components/forms/Checkbox.d.ts#Checkbox": {
       "signatures": [
         "export declare function Checkbox({ ref, checked, onCheckedChange, label, description, error, disabled, colorScheme, color, style, className, rowClassName, labelClassName, descriptionClassName, errorClassName, unstyled, testID, accessibilityLabel, }: CheckboxProps): import(\"react\").JSX.Element;"
@@ -12299,6 +12663,12 @@
     "@nyc-tron/ui/dist/components/forms/TimezonePicker.d.ts#TimezonePickerProps": {
       "signatures": [
         "export interface TimezonePickerProps {\n    value: string;\n    onChange: (zone: string) => void;\n    zones?: readonly string[];\n    locale?: string;\n    formatZoneLabel?: (zone: string, locale?: string) => string;\n    label?: string;\n    searchLabel?: string;\n    clearSearchLabel?: string;\n    placeholder?: string;\n    noMatchesLabel?: string;\n    disabled?: boolean;\n    className?: string;\n}"
+      ],
+      "references": []
+    },
+    "@nyc-tron/ui/dist/components/forms/calendar-month-model.d.ts#Weekday": {
+      "signatures": [
+        "export type Weekday = 0 | 1 | 2 | 3 | 4 | 5 | 6;"
       ],
       "references": []
     },
@@ -12846,6 +13216,83 @@
         "@types/react@19.3.0/index.d.ts#React.ReactElement"
       ]
     },
+    "@nyc-tron/ui/dist/components/html/semantic.web.d.ts#Table": {
+      "signatures": [
+        "export declare const Table: (props: SemanticTableProps) => ReactElement<unknown, string | import(\"react\").JSXElementConstructor<any>>;"
+      ],
+      "references": [
+        "@nyc-tron/ui/dist/components/html/types.d.ts#SemanticTableProps",
+        "@types/react@19.3.0/index.d.ts#$module",
+        "@types/react@19.3.0/index.d.ts#React.JSXElementConstructor",
+        "@types/react@19.3.0/index.d.ts#React.ReactElement"
+      ]
+    },
+    "@nyc-tron/ui/dist/components/html/semantic.web.d.ts#TableBody": {
+      "signatures": [
+        "export declare const TableBody: (props: SemanticTableProps) => ReactElement<unknown, string | import(\"react\").JSXElementConstructor<any>>;"
+      ],
+      "references": [
+        "@nyc-tron/ui/dist/components/html/types.d.ts#SemanticTableProps",
+        "@types/react@19.3.0/index.d.ts#$module",
+        "@types/react@19.3.0/index.d.ts#React.JSXElementConstructor",
+        "@types/react@19.3.0/index.d.ts#React.ReactElement"
+      ]
+    },
+    "@nyc-tron/ui/dist/components/html/semantic.web.d.ts#TableCaption": {
+      "signatures": [
+        "export declare const TableCaption: (props: SemanticTableProps) => ReactElement<unknown, string | import(\"react\").JSXElementConstructor<any>>;"
+      ],
+      "references": [
+        "@nyc-tron/ui/dist/components/html/types.d.ts#SemanticTableProps",
+        "@types/react@19.3.0/index.d.ts#$module",
+        "@types/react@19.3.0/index.d.ts#React.JSXElementConstructor",
+        "@types/react@19.3.0/index.d.ts#React.ReactElement"
+      ]
+    },
+    "@nyc-tron/ui/dist/components/html/semantic.web.d.ts#TableCell": {
+      "signatures": [
+        "export declare function TableCell({ colSpan, rowSpan, ...props }: SemanticTableCellProps): ReactElement<unknown, string | import(\"react\").JSXElementConstructor<any>>;"
+      ],
+      "references": [
+        "@nyc-tron/ui/dist/components/html/types.d.ts#SemanticTableCellProps",
+        "@types/react@19.3.0/index.d.ts#$module",
+        "@types/react@19.3.0/index.d.ts#React.JSXElementConstructor",
+        "@types/react@19.3.0/index.d.ts#React.ReactElement"
+      ]
+    },
+    "@nyc-tron/ui/dist/components/html/semantic.web.d.ts#TableHead": {
+      "signatures": [
+        "export declare const TableHead: (props: SemanticTableProps) => ReactElement<unknown, string | import(\"react\").JSXElementConstructor<any>>;"
+      ],
+      "references": [
+        "@nyc-tron/ui/dist/components/html/types.d.ts#SemanticTableProps",
+        "@types/react@19.3.0/index.d.ts#$module",
+        "@types/react@19.3.0/index.d.ts#React.JSXElementConstructor",
+        "@types/react@19.3.0/index.d.ts#React.ReactElement"
+      ]
+    },
+    "@nyc-tron/ui/dist/components/html/semantic.web.d.ts#TableHeaderCell": {
+      "signatures": [
+        "export declare function TableHeaderCell({ scope, colSpan, rowSpan, ...props }: TableHeaderCellProps): ReactElement<unknown, string | import(\"react\").JSXElementConstructor<any>>;"
+      ],
+      "references": [
+        "@nyc-tron/ui/dist/components/html/types.d.ts#TableHeaderCellProps",
+        "@types/react@19.3.0/index.d.ts#$module",
+        "@types/react@19.3.0/index.d.ts#React.JSXElementConstructor",
+        "@types/react@19.3.0/index.d.ts#React.ReactElement"
+      ]
+    },
+    "@nyc-tron/ui/dist/components/html/semantic.web.d.ts#TableRow": {
+      "signatures": [
+        "export declare const TableRow: (props: SemanticTableProps) => ReactElement<unknown, string | import(\"react\").JSXElementConstructor<any>>;"
+      ],
+      "references": [
+        "@nyc-tron/ui/dist/components/html/types.d.ts#SemanticTableProps",
+        "@types/react@19.3.0/index.d.ts#$module",
+        "@types/react@19.3.0/index.d.ts#React.JSXElementConstructor",
+        "@types/react@19.3.0/index.d.ts#React.ReactElement"
+      ]
+    },
     "@nyc-tron/ui/dist/components/html/semantic.web.d.ts#Text": {
       "signatures": [
         "export declare const Text: ({ numberOfLines: _n, selectable: _s, ...props }: SemanticTextProps) => ReactElement<unknown, string | import(\"react\").JSXElementConstructor<any>>;"
@@ -12924,6 +13371,22 @@
         "react-native@0.88.1/types_generated/Libraries/StyleSheet/StyleSheetTypes.d.ts#ViewStyle"
       ]
     },
+    "@nyc-tron/ui/dist/components/html/types.d.ts#SemanticTableCellProps": {
+      "signatures": [
+        "export type SemanticTableCellProps = SemanticBlockProps & {\n    colSpan?: number;\n    rowSpan?: number;\n};"
+      ],
+      "references": [
+        "@nyc-tron/ui/dist/components/html/types.d.ts#SemanticBlockProps"
+      ]
+    },
+    "@nyc-tron/ui/dist/components/html/types.d.ts#SemanticTableProps": {
+      "signatures": [
+        "export type SemanticTableProps = SemanticBlockProps;"
+      ],
+      "references": [
+        "@nyc-tron/ui/dist/components/html/types.d.ts#SemanticBlockProps"
+      ]
+    },
     "@nyc-tron/ui/dist/components/html/types.d.ts#SemanticTextProps": {
       "signatures": [
         "export type SemanticTextProps = SemanticBaseProps & {\n    style?: StyleProp<TextStyle>;\n    numberOfLines?: number;\n    selectable?: boolean;\n};"
@@ -12932,6 +13395,14 @@
         "@nyc-tron/ui/dist/components/html/types.d.ts#SemanticBaseProps",
         "react-native@0.88.1/types_generated/Libraries/StyleSheet/StyleSheetTypes.d.ts#StyleProp",
         "react-native@0.88.1/types_generated/Libraries/StyleSheet/StyleSheetTypes.d.ts#TextStyle"
+      ]
+    },
+    "@nyc-tron/ui/dist/components/html/types.d.ts#TableHeaderCellProps": {
+      "signatures": [
+        "export type TableHeaderCellProps = SemanticTableCellProps & {\n    scope?: \"col\" | \"row\";\n};"
+      ],
+      "references": [
+        "@nyc-tron/ui/dist/components/html/types.d.ts#SemanticTableCellProps"
       ]
     },
     "@nyc-tron/ui/dist/components/layout/AdaptiveColumns.d.ts#AdaptiveColumn": {
@@ -12979,6 +13450,25 @@
         "@types/react@19.3.0/index.d.ts#$module",
         "@types/react@19.3.0/index.d.ts#React.JSX",
         "@types/react@19.3.0/index.d.ts#React.JSX.Element"
+      ]
+    },
+    "@nyc-tron/ui/dist/components/layout/Collapsible.d.ts#Collapsible": {
+      "signatures": [
+        "export declare function Collapsible({ label, open, onOpenChange, children, disabled, className, headerClassName, bodyClassName, testID }: CollapsibleProps): import(\"react\").JSX.Element;"
+      ],
+      "references": [
+        "@nyc-tron/ui/dist/components/layout/Collapsible.d.ts#CollapsibleProps",
+        "@types/react@19.3.0/index.d.ts#$module",
+        "@types/react@19.3.0/index.d.ts#React.JSX",
+        "@types/react@19.3.0/index.d.ts#React.JSX.Element"
+      ]
+    },
+    "@nyc-tron/ui/dist/components/layout/Collapsible.d.ts#CollapsibleProps": {
+      "signatures": [
+        "export interface CollapsibleProps {\n    label: string;\n    open: boolean;\n    onOpenChange: (open: boolean) => void;\n    children?: ReactNode;\n    disabled?: boolean;\n    className?: string;\n    headerClassName?: string;\n    bodyClassName?: string;\n    testID?: string;\n}"
+      ],
+      "references": [
+        "@types/react@19.3.0/index.d.ts#React.ReactNode"
       ]
     },
     "@nyc-tron/ui/dist/components/layout/ContentFrame.d.ts#ContentFrame": {
@@ -16968,6 +17458,15 @@
         "interface Array<T> {\n    readonly [Symbol.unscopables]: {\n        [K in keyof any[]]?: boolean;\n    };\n}"
       ]
     },
+    "typescript@6.0.3/lib/lib.es2015.symbol.wellknown.d.ts#Date": {
+      "package": "typescript",
+      "version": "6.0.3",
+      "file": "lib/lib.es2015.symbol.wellknown.d.ts",
+      "symbol": "Date",
+      "signatures": [
+        "interface Date {\n    [Symbol.toPrimitive](hint: \"default\"): string;\n    [Symbol.toPrimitive](hint: \"string\"): string;\n    [Symbol.toPrimitive](hint: \"number\"): number;\n    [Symbol.toPrimitive](hint: string): string | number;\n}"
+      ]
+    },
     "typescript@6.0.3/lib/lib.es2015.symbol.wellknown.d.ts#Float32Array": {
       "package": "typescript",
       "version": "6.0.3",
@@ -17058,6 +17557,15 @@
         "interface Array<T> {\n    flatMap<U, This = undefined>(callback: (this: This, value: T, index: number, array: T[]) => U | ReadonlyArray<U>, thisArg?: This): U[];\n    flat<A, D extends number = 1>(this: A, depth?: D): FlatArray<A, D>[];\n}"
       ]
     },
+    "typescript@6.0.3/lib/lib.es2020.date.d.ts#Date": {
+      "package": "typescript",
+      "version": "6.0.3",
+      "file": "lib/lib.es2020.date.d.ts",
+      "symbol": "Date",
+      "signatures": [
+        "interface Date {\n    toLocaleString(locales?: Intl.LocalesArgument, options?: Intl.DateTimeFormatOptions): string;\n    toLocaleDateString(locales?: Intl.LocalesArgument, options?: Intl.DateTimeFormatOptions): string;\n    toLocaleTimeString(locales?: Intl.LocalesArgument, options?: Intl.DateTimeFormatOptions): string;\n}"
+      ]
+    },
     "typescript@6.0.3/lib/lib.es2020.symbol.wellknown.d.ts#RegExp": {
       "package": "typescript",
       "version": "6.0.3",
@@ -17120,6 +17628,17 @@
       "signatures": [
         "interface Array<T> {\n    length: number;\n    toString(): string;\n    toLocaleString(): string;\n    pop(): T | undefined;\n    push(...items: T[]): number;\n    concat(...items: ConcatArray<T>[]): T[];\n    concat(...items: (T | ConcatArray<T>)[]): T[];\n    join(separator?: string): string;\n    reverse(): T[];\n    shift(): T | undefined;\n    slice(start?: number, end?: number): T[];\n    sort(compareFn?: (a: T, b: T) => number): this;\n    splice(start: number, deleteCount?: number): T[];\n    splice(start: number, deleteCount: number, ...items: T[]): T[];\n    unshift(...items: T[]): number;\n    indexOf(searchElement: T, fromIndex?: number): number;\n    lastIndexOf(searchElement: T, fromIndex?: number): number;\n    every<S extends T>(predicate: (value: T, index: number, array: T[]) => value is S, thisArg?: any): this is S[];\n    every(predicate: (value: T, index: number, array: T[]) => unknown, thisArg?: any): boolean;\n    some(predicate: (value: T, index: number, array: T[]) => unknown, thisArg?: any): boolean;\n    forEach(callbackfn: (value: T, index: number, array: T[]) => void, thisArg?: any): void;\n    map<U>(callbackfn: (value: T, index: number, array: T[]) => U, thisArg?: any): U[];\n    filter<S extends T>(predicate: (value: T, index: number, array: T[]) => value is S, thisArg?: any): S[];\n    filter(predicate: (value: T, index: number, array: T[]) => unknown, thisArg?: any): T[];\n    reduce(callbackfn: (previousValue: T, currentValue: T, currentIndex: number, array: T[]) => T): T;\n    reduce(callbackfn: (previousValue: T, currentValue: T, currentIndex: number, array: T[]) => T, initialValue: T): T;\n    reduce<U>(callbackfn: (previousValue: U, currentValue: T, currentIndex: number, array: T[]) => U, initialValue: U): U;\n    reduceRight(callbackfn: (previousValue: T, currentValue: T, currentIndex: number, array: T[]) => T): T;\n    reduceRight(callbackfn: (previousValue: T, currentValue: T, currentIndex: number, array: T[]) => T, initialValue: T): T;\n    reduceRight<U>(callbackfn: (previousValue: U, currentValue: T, currentIndex: number, array: T[]) => U, initialValue: U): U;\n    [n: number]: T;\n}",
         "Array: ArrayConstructor"
+      ]
+    },
+    "typescript@6.0.3/lib/lib.es5.d.ts#Date": {
+      "package": "typescript",
+      "version": "6.0.3",
+      "file": "lib/lib.es5.d.ts",
+      "symbol": "Date",
+      "signatures": [
+        "interface Date {\n    toString(): string;\n    toDateString(): string;\n    toTimeString(): string;\n    toLocaleString(): string;\n    toLocaleDateString(): string;\n    toLocaleTimeString(): string;\n    valueOf(): number;\n    getTime(): number;\n    getFullYear(): number;\n    getUTCFullYear(): number;\n    getMonth(): number;\n    getUTCMonth(): number;\n    getDate(): number;\n    getUTCDate(): number;\n    getDay(): number;\n    getUTCDay(): number;\n    getHours(): number;\n    getUTCHours(): number;\n    getMinutes(): number;\n    getUTCMinutes(): number;\n    getSeconds(): number;\n    getUTCSeconds(): number;\n    getMilliseconds(): number;\n    getUTCMilliseconds(): number;\n    getTimezoneOffset(): number;\n    setTime(time: number): number;\n    setMilliseconds(ms: number): number;\n    setUTCMilliseconds(ms: number): number;\n    setSeconds(sec: number, ms?: number): number;\n    setUTCSeconds(sec: number, ms?: number): number;\n    setMinutes(min: number, sec?: number, ms?: number): number;\n    setUTCMinutes(min: number, sec?: number, ms?: number): number;\n    setHours(hours: number, min?: number, sec?: number, ms?: number): number;\n    setUTCHours(hours: number, min?: number, sec?: number, ms?: number): number;\n    setDate(date: number): number;\n    setUTCDate(date: number): number;\n    setMonth(month: number, date?: number): number;\n    setUTCMonth(month: number, date?: number): number;\n    setFullYear(year: number, month?: number, date?: number): number;\n    setUTCFullYear(year: number, month?: number, date?: number): number;\n    toUTCString(): string;\n    toISOString(): string;\n    toJSON(key?: any): string;\n}",
+        "Date: DateConstructor",
+        "interface Date {\n    toLocaleString(locales?: string | string[], options?: Intl.DateTimeFormatOptions): string;\n    toLocaleDateString(locales?: string | string[], options?: Intl.DateTimeFormatOptions): string;\n    toLocaleTimeString(locales?: string | string[], options?: Intl.DateTimeFormatOptions): string;\n}"
       ]
     },
     "typescript@6.0.3/lib/lib.es5.d.ts#Error": {
@@ -17250,6 +17769,15 @@
       "signatures": [
         "interface Uint8Array<TArrayBuffer extends ArrayBufferLike = ArrayBufferLike> {\n    readonly BYTES_PER_ELEMENT: number;\n    readonly buffer: TArrayBuffer;\n    readonly byteLength: number;\n    readonly byteOffset: number;\n    copyWithin(target: number, start: number, end?: number): this;\n    every(predicate: (value: number, index: number, array: this) => unknown, thisArg?: any): boolean;\n    fill(value: number, start?: number, end?: number): this;\n    filter(predicate: (value: number, index: number, array: this) => any, thisArg?: any): Uint8Array<ArrayBuffer>;\n    find(predicate: (value: number, index: number, obj: this) => boolean, thisArg?: any): number | undefined;\n    findIndex(predicate: (value: number, index: number, obj: this) => boolean, thisArg?: any): number;\n    forEach(callbackfn: (value: number, index: number, array: this) => void, thisArg?: any): void;\n    indexOf(searchElement: number, fromIndex?: number): number;\n    join(separator?: string): string;\n    lastIndexOf(searchElement: number, fromIndex?: number): number;\n    readonly length: number;\n    map(callbackfn: (value: number, index: number, array: this) => number, thisArg?: any): Uint8Array<ArrayBuffer>;\n    reduce(callbackfn: (previousValue: number, currentValue: number, currentIndex: number, array: this) => number): number;\n    reduce(callbackfn: (previousValue: number, currentValue: number, currentIndex: number, array: this) => number, initialValue: number): number;\n    reduce<U>(callbackfn: (previousValue: U, currentValue: number, currentIndex: number, array: this) => U, initialValue: U): U;\n    reduceRight(callbackfn: (previousValue: number, currentValue: number, currentIndex: number, array: this) => number): number;\n    reduceRight(callbackfn: (previousValue: number, currentValue: number, currentIndex: number, array: this) => number, initialValue: number): number;\n    reduceRight<U>(callbackfn: (previousValue: U, currentValue: number, currentIndex: number, array: this) => U, initialValue: U): U;\n    reverse(): this;\n    set(array: ArrayLike<number>, offset?: number): void;\n    slice(start?: number, end?: number): Uint8Array<ArrayBuffer>;\n    some(predicate: (value: number, index: number, array: this) => unknown, thisArg?: any): boolean;\n    sort(compareFn?: (a: number, b: number) => number): this;\n    subarray(begin?: number, end?: number): Uint8Array<TArrayBuffer>;\n    toLocaleString(): string;\n    toString(): string;\n    valueOf(): this;\n    [index: number]: number;\n}",
         "Uint8Array: Uint8ArrayConstructor"
+      ]
+    },
+    "typescript@6.0.3/lib/lib.scripthost.d.ts#Date": {
+      "package": "typescript",
+      "version": "6.0.3",
+      "file": "lib/lib.scripthost.d.ts",
+      "symbol": "Date",
+      "signatures": [
+        "interface Date {\n    getVarDate: () => VarDate;\n}"
       ]
     },
     "zustand@5.1.0/esm/vanilla.d.mts#StoreApi": {

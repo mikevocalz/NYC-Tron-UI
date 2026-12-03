@@ -14,7 +14,7 @@
   "inputs": [
     {
       "path": "docs/library/components.json",
-      "sha256": "2162e0f861fa59e576733e38cab4d34c548df7f19c314f771960078d39940ca7"
+      "sha256": "5d4cd5b94cc40def99f1aa25f6357496b3bb9f17db2a666c7ef62894d8722d23"
     }
   ],
   "ownerConfirmation": "pending",
@@ -63,11 +63,11 @@
     }
   },
   "summary": {
-    "componentCount": 183,
-    "preferredImportCount": 171,
+    "componentCount": 198,
+    "preferredImportCount": 186,
     "groupCount": 22,
     "proposedStable": 10,
-    "proposedPreview": 173
+    "proposedPreview": 188
   },
   "guides": [
     {
@@ -375,8 +375,8 @@
         "general components"
       ],
       "docs": "llms/ui-components.txt",
-      "count": 33,
-      "preferredCount": 28,
+      "count": 41,
+      "preferredCount": 36,
       "symbols": [
         "Article",
         "Aside",
@@ -391,6 +391,7 @@
         "IconButton",
         "Input",
         "Link",
+        "LinkButton",
         "List",
         "ListItem",
         "Main",
@@ -403,6 +404,13 @@
         "SegmentedControl",
         "Select",
         "TabBar",
+        "Table",
+        "TableBody",
+        "TableCaption",
+        "TableCell",
+        "TableHead",
+        "TableHeaderCell",
+        "TableRow",
         "Text",
         "TextField",
         "Toolbar"
@@ -416,11 +424,13 @@
         "general components"
       ],
       "docs": "llms/ui-content.txt",
-      "count": 2,
-      "preferredCount": 2,
+      "count": 4,
+      "preferredCount": 4,
       "symbols": [
         "Avatar",
-        "KeyValueList"
+        "KeyValueList",
+        "MaskedValue",
+        "Timestamp"
       ]
     },
     {
@@ -431,11 +441,14 @@
         "general components"
       ],
       "docs": "llms/ui-data.txt",
-      "count": 6,
-      "preferredCount": 6,
+      "count": 9,
+      "preferredCount": 9,
       "symbols": [
         "DataTable",
         "DaySchedule",
+        "FilterBar",
+        "FilterChip",
+        "Pagination",
         "RelationshipPicker",
         "SortableList",
         "StatCard",
@@ -491,9 +504,10 @@
         "general components"
       ],
       "docs": "llms/ui-forms.txt",
-      "count": 15,
-      "preferredCount": 15,
+      "count": 16,
+      "preferredCount": 16,
       "symbols": [
+        "CalendarMonthGrid",
         "Checkbox",
         "CurrencyInput",
         "Field",
@@ -536,11 +550,12 @@
         "general components"
       ],
       "docs": "llms/ui-layout.txt",
-      "count": 5,
-      "preferredCount": 5,
+      "count": 6,
+      "preferredCount": 6,
       "symbols": [
         "AdaptiveColumn",
         "AdaptiveColumns",
+        "Collapsible",
         "ContentFrame",
         "Divider",
         "SceneFrame"
@@ -4934,7 +4949,8 @@
       },
       "accessibility": [
         "Provide a meaningful accessible name for interactive content. Preserve focus order, text scaling and reduced-motion preferences.",
-        "The platform table records measured support, not screen-reader speech or physical input acceptance."
+        "The platform table records measured support, not screen-reader speech or physical input acceptance.",
+        "Source-declared roles: group. Verify the active role, name and value in the mounted host; source inspection is not assistive-technology output."
       ],
       "declarationIdentities": [
         "@nyc-tron/native-controls/dist/XYPad.d.ts#XYPad"
@@ -5206,6 +5222,7 @@
       "accessibility": [
         "Provide a meaningful accessible name for interactive content. Preserve focus order, text scaling and reduced-motion preferences.",
         "The platform table records measured support, not screen-reader speech or physical input acceptance.",
+        "Source-declared roles: application. Verify the active role, name and value in the mounted host; source inspection is not assistive-technology output.",
         "Keep the visible label associated with the control. Announce value and validation changes; offer a keyboard or non-drag alternative."
       ],
       "declarationIdentities": [
@@ -5432,7 +5449,8 @@
       },
       "accessibility": [
         "Provide a meaningful accessible name for interactive content. Preserve focus order, text scaling and reduced-motion preferences.",
-        "The platform table records measured support, not screen-reader speech or physical input acceptance."
+        "The platform table records measured support, not screen-reader speech or physical input acceptance.",
+        "Source-declared roles: group. Verify the active role, name and value in the mounted host; source inspection is not assistive-technology output."
       ],
       "declarationIdentities": [
         "@nyc-tron/native-controls/dist/XYPad.d.ts#XYPad"
@@ -7428,6 +7446,119 @@
       ]
     },
     {
+      "name": "ui-linkbutton-2955b5137d",
+      "id": "@nyc-tron/ui/components/LinkButton#LinkButton",
+      "title": "LinkButton",
+      "symbol": "LinkButton",
+      "description": "LinkButton is a general component exported by @nyc-tron/ui. Its public contract is shown below; the consuming app owns its appearance and state.",
+      "package": "@nyc-tron/ui",
+      "importPath": "@nyc-tron/ui/components/LinkButton",
+      "import": "import { LinkButton } from \"@nyc-tron/ui/components/LinkButton\";",
+      "preferred": true,
+      "preferredId": null,
+      "aliases": [],
+      "category": "general components",
+      "group": "ui-components",
+      "docs": "llms/ui-components.txt",
+      "stability": {
+        "label": null,
+        "proposed": "preview",
+        "ownerConfirmation": "pending",
+        "reason": "Shipped public component proposed as preview until its individual library evidence packet and owner-confirmed semver promise are complete."
+      },
+      "platforms": {
+        "ios": "not verified",
+        "android": "not verified",
+        "web": "not verified",
+        "macos": "not verified",
+        "windows": "not verified",
+        "visionos": "not verified",
+        "quest": "not verified",
+        "pico": "not verified"
+      },
+      "platformEvidence": [],
+      "props": [
+        {
+          "name": "aria-label",
+          "type": "string | undefined",
+          "required": false
+        },
+        {
+          "name": "className",
+          "type": "string | undefined",
+          "required": false
+        },
+        {
+          "name": "href",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "labelClassName",
+          "type": "string | undefined",
+          "required": false
+        },
+        {
+          "name": "onPress",
+          "type": "((event: GestureResponderEvent) => void) | undefined",
+          "required": false
+        },
+        {
+          "name": "rel",
+          "type": "string | undefined",
+          "required": false
+        },
+        {
+          "name": "size",
+          "type": "ButtonSize | undefined",
+          "required": false
+        },
+        {
+          "name": "target",
+          "type": "\"_blank\" | \"_self\" | \"_parent\" | \"_top\" | undefined",
+          "required": false
+        },
+        {
+          "name": "testID",
+          "type": "string | undefined",
+          "required": false
+        },
+        {
+          "name": "title",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "variant",
+          "type": "LinkButtonVariant | undefined",
+          "required": false
+        }
+      ],
+      "propsFrom": "./dist/components/LinkButton.web.d.ts",
+      "inheritedProps": {
+        "count": 0,
+        "from": [],
+        "sources": []
+      },
+      "otherContracts": [],
+      "signatures": [
+        "export declare function LinkButton(props: LinkButtonProps): import(\"react\").JSX.Element;"
+      ],
+      "example": {
+        "status": "platform example; runtime verification pending",
+        "code": "import * as React from \"react\";\nimport { Text } from \"react-native\";\nimport { LinkButton as Component } from \"@nyc-tron/ui/components/LinkButton\";\n\n// Minimal controlled data. Connect callbacks to your app's Zustand store.\nconst props = {\n    \"href\": \"sample\",\n    \"title\": \"Example\",\n} satisfies React.ComponentProps<typeof Component>;\n\nexport default function Example() {\n  return <Component {...props} />;\n}\n",
+        "limitations": []
+      },
+      "accessibility": [
+        "Provide a meaningful accessible name for interactive content. Preserve focus order, text scaling and reduced-motion preferences.",
+        "The platform table records measured support, not screen-reader speech or physical input acceptance.",
+        "Exercise keyboard focus, activation, disabled state and Escape/dismissal in the consuming app."
+      ],
+      "declarationIdentities": [
+        "@nyc-tron/ui/dist/components/LinkButton.web.d.ts#LinkButton"
+      ]
+    },
+    {
       "name": "ui-list-664e83eb3a",
       "id": "@nyc-tron/ui/components/List#List",
       "title": "List",
@@ -8654,6 +8785,205 @@
       ]
     },
     {
+      "name": "ui-maskedvalue-d1b8335e6d",
+      "id": "@nyc-tron/ui/components/content/MaskedValue#MaskedValue",
+      "title": "MaskedValue",
+      "symbol": "MaskedValue",
+      "description": "MaskedValue is a general component exported by @nyc-tron/ui. Its public contract is shown below; the consuming app owns its appearance and state.",
+      "package": "@nyc-tron/ui",
+      "importPath": "@nyc-tron/ui/components/content/MaskedValue",
+      "import": "import { MaskedValue } from \"@nyc-tron/ui/components/content/MaskedValue\";",
+      "preferred": true,
+      "preferredId": null,
+      "aliases": [],
+      "category": "general components",
+      "group": "ui-content",
+      "docs": "llms/ui-content.txt",
+      "stability": {
+        "label": null,
+        "proposed": "preview",
+        "ownerConfirmation": "pending",
+        "reason": "Shipped public component proposed as preview until its individual library evidence packet and owner-confirmed semver promise are complete."
+      },
+      "platforms": {
+        "ios": "not verified",
+        "android": "not verified",
+        "web": "not verified",
+        "macos": "not verified",
+        "windows": "not verified",
+        "visionos": "not verified",
+        "quest": "not verified",
+        "pico": "not verified"
+      },
+      "platformEvidence": [],
+      "props": [
+        {
+          "name": "className",
+          "type": "string | undefined",
+          "required": false
+        },
+        {
+          "name": "hideLabel",
+          "type": "string | undefined",
+          "required": false
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "mask",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "onHide",
+          "type": "() => void",
+          "required": true
+        },
+        {
+          "name": "onRevealRequest",
+          "type": "() => void",
+          "required": true
+        },
+        {
+          "name": "revealedValue",
+          "type": "string | undefined",
+          "required": false
+        },
+        {
+          "name": "showLabel",
+          "type": "string | undefined",
+          "required": false
+        },
+        {
+          "name": "testID",
+          "type": "string | undefined",
+          "required": false
+        }
+      ],
+      "propsFrom": "./dist/components/content/MaskedValue.d.ts",
+      "inheritedProps": {
+        "count": 0,
+        "from": [],
+        "sources": []
+      },
+      "otherContracts": [],
+      "signatures": [
+        "export declare function MaskedValue({ label, mask, revealedValue, onRevealRequest, onHide, showLabel, hideLabel, className, testID, }: MaskedValueProps): import(\"react\").JSX.Element;"
+      ],
+      "example": {
+        "status": "platform example; runtime verification pending",
+        "code": "import * as React from \"react\";\nimport { Text } from \"react-native\";\nimport { MaskedValue as Component } from \"@nyc-tron/ui/components/content/MaskedValue\";\n\n// Minimal controlled data. Connect callbacks to your app's Zustand store.\nconst props = {\n    \"label\": \"Example\",\n    \"mask\": \"sample\",\n    \"onHide\": () => {},\n    \"onRevealRequest\": () => {},\n} satisfies React.ComponentProps<typeof Component>;\n\nexport default function Example() {\n  return <Component {...props} />;\n}\n",
+        "limitations": []
+      },
+      "accessibility": [
+        "Provide a meaningful accessible name for interactive content. Preserve focus order, text scaling and reduced-motion preferences.",
+        "The platform table records measured support, not screen-reader speech or physical input acceptance."
+      ],
+      "declarationIdentities": [
+        "@nyc-tron/ui/dist/components/content/MaskedValue.d.ts#MaskedValue"
+      ]
+    },
+    {
+      "name": "ui-timestamp-65a11ecaa5",
+      "id": "@nyc-tron/ui/components/content/Timestamp#Timestamp",
+      "title": "Timestamp",
+      "symbol": "Timestamp",
+      "description": "Timestamp is a general component exported by @nyc-tron/ui. Its public contract is shown below; the consuming app owns its appearance and state.",
+      "package": "@nyc-tron/ui",
+      "importPath": "@nyc-tron/ui/components/content/Timestamp",
+      "import": "import { Timestamp } from \"@nyc-tron/ui/components/content/Timestamp\";",
+      "preferred": true,
+      "preferredId": null,
+      "aliases": [],
+      "category": "general components",
+      "group": "ui-content",
+      "docs": "llms/ui-content.txt",
+      "stability": {
+        "label": null,
+        "proposed": "preview",
+        "ownerConfirmation": "pending",
+        "reason": "Shipped public component proposed as preview until its individual library evidence packet and owner-confirmed semver promise are complete."
+      },
+      "platforms": {
+        "ios": "not verified",
+        "android": "not verified",
+        "web": "not verified",
+        "macos": "not verified",
+        "windows": "not verified",
+        "visionos": "not verified",
+        "quest": "not verified",
+        "pico": "not verified"
+      },
+      "platformEvidence": [],
+      "props": [
+        {
+          "name": "at",
+          "type": "number | Date",
+          "required": true
+        },
+        {
+          "name": "className",
+          "type": "string | undefined",
+          "required": false
+        },
+        {
+          "name": "dateStyle",
+          "type": "TimestampDateStyle | undefined",
+          "required": false
+        },
+        {
+          "name": "format",
+          "type": "TimestampFormat | undefined",
+          "required": false
+        },
+        {
+          "name": "locale",
+          "type": "string | undefined",
+          "required": false
+        },
+        {
+          "name": "now",
+          "type": "number | Date | undefined",
+          "required": false
+        },
+        {
+          "name": "testID",
+          "type": "string | undefined",
+          "required": false
+        },
+        {
+          "name": "timeZone",
+          "type": "string | undefined",
+          "required": false
+        }
+      ],
+      "propsFrom": "./dist/components/content/Timestamp.d.ts",
+      "inheritedProps": {
+        "count": 0,
+        "from": [],
+        "sources": []
+      },
+      "otherContracts": [],
+      "signatures": [
+        "export declare function Timestamp({ at, format, now, timeZone, dateStyle, locale, className, testID }: TimestampProps): import(\"react\").JSX.Element;"
+      ],
+      "example": {
+        "status": "platform example; runtime verification pending",
+        "code": "import * as React from \"react\";\nimport { Text } from \"react-native\";\nimport { Timestamp as Component } from \"@nyc-tron/ui/components/content/Timestamp\";\n\n// Minimal controlled data. Connect callbacks to your app's Zustand store.\nconst props = {\n    \"at\": 1,\n} satisfies React.ComponentProps<typeof Component>;\n\nexport default function Example() {\n  return <Component {...props} />;\n}\n",
+        "limitations": []
+      },
+      "accessibility": [
+        "Provide a meaningful accessible name for interactive content. Preserve focus order, text scaling and reduced-motion preferences.",
+        "The platform table records measured support, not screen-reader speech or physical input acceptance."
+      ],
+      "declarationIdentities": [
+        "@nyc-tron/ui/dist/components/content/Timestamp.d.ts#Timestamp"
+      ]
+    },
+    {
       "name": "ui-datatable-b4b736c4e3",
       "id": "@nyc-tron/ui/components/data/DataTable#DataTable",
       "title": "DataTable",
@@ -8975,6 +9305,315 @@
       ],
       "declarationIdentities": [
         "@nyc-tron/ui/dist/components/data/DaySchedule.d.ts#DaySchedule"
+      ]
+    },
+    {
+      "name": "ui-filterbar-022110d4d4",
+      "id": "@nyc-tron/ui/components/data/FilterBar#FilterBar",
+      "title": "FilterBar",
+      "symbol": "FilterBar",
+      "description": "FilterBar is a general component exported by @nyc-tron/ui. Its public contract is shown below; the consuming app owns its appearance and state.",
+      "package": "@nyc-tron/ui",
+      "importPath": "@nyc-tron/ui/components/data/FilterBar",
+      "import": "import { FilterBar } from \"@nyc-tron/ui/components/data/FilterBar\";",
+      "preferred": true,
+      "preferredId": null,
+      "aliases": [],
+      "category": "general components",
+      "group": "ui-data",
+      "docs": "llms/ui-data.txt",
+      "stability": {
+        "label": null,
+        "proposed": "preview",
+        "ownerConfirmation": "pending",
+        "reason": "Shipped public component proposed as preview until its individual library evidence packet and owner-confirmed semver promise are complete."
+      },
+      "platforms": {
+        "ios": "not verified",
+        "android": "not verified",
+        "web": "not verified",
+        "macos": "not verified",
+        "windows": "not verified",
+        "visionos": "not verified",
+        "quest": "not verified",
+        "pico": "not verified"
+      },
+      "platformEvidence": [],
+      "props": [
+        {
+          "name": "children",
+          "type": "React.ReactNode",
+          "required": false
+        },
+        {
+          "name": "className",
+          "type": "string | undefined",
+          "required": false
+        },
+        {
+          "name": "count",
+          "type": "number | undefined",
+          "required": false
+        },
+        {
+          "name": "disabled",
+          "type": "boolean | undefined",
+          "required": false
+        },
+        {
+          "name": "labels",
+          "type": "FilterBarLabels | undefined",
+          "required": false
+        },
+        {
+          "name": "onAddFilter",
+          "type": "(() => void) | undefined",
+          "required": false
+        },
+        {
+          "name": "onClearAll",
+          "type": "(() => void) | undefined",
+          "required": false
+        },
+        {
+          "name": "testID",
+          "type": "string | undefined",
+          "required": false
+        }
+      ],
+      "propsFrom": "./dist/components/data/FilterBar.d.ts",
+      "inheritedProps": {
+        "count": 0,
+        "from": [],
+        "sources": []
+      },
+      "otherContracts": [],
+      "signatures": [
+        "export declare function FilterBar({ children, onAddFilter, onClearAll, count, labels, disabled, className, testID }: FilterBarProps): import(\"react\").JSX.Element;"
+      ],
+      "example": {
+        "status": "platform example; runtime verification pending",
+        "code": "import * as React from \"react\";\nimport { Text } from \"react-native\";\nimport { FilterBar as Component } from \"@nyc-tron/ui/components/data/FilterBar\";\n\n// Minimal controlled data. Connect callbacks to your app's Zustand store.\nconst props = {\n    ...({  }),\n} satisfies React.ComponentProps<typeof Component>;\n\nexport default function Example() {\n  return <Component {...props} />;\n}\n",
+        "limitations": []
+      },
+      "accessibility": [
+        "Provide a meaningful accessible name for interactive content. Preserve focus order, text scaling and reduced-motion preferences.",
+        "The platform table records measured support, not screen-reader speech or physical input acceptance.",
+        "Source-declared roles: button, group, list, listitem. Verify the active role, name and value in the mounted host; source inspection is not assistive-technology output."
+      ],
+      "declarationIdentities": [
+        "@nyc-tron/ui/dist/components/data/FilterBar.d.ts#FilterBar"
+      ]
+    },
+    {
+      "name": "ui-filterchip-0334edd677",
+      "id": "@nyc-tron/ui/components/data/FilterBar#FilterChip",
+      "title": "FilterChip",
+      "symbol": "FilterChip",
+      "description": "FilterChip is a general component exported by @nyc-tron/ui. Its public contract is shown below; the consuming app owns its appearance and state.",
+      "package": "@nyc-tron/ui",
+      "importPath": "@nyc-tron/ui/components/data/FilterBar",
+      "import": "import { FilterChip } from \"@nyc-tron/ui/components/data/FilterBar\";",
+      "preferred": true,
+      "preferredId": null,
+      "aliases": [],
+      "category": "general components",
+      "group": "ui-data",
+      "docs": "llms/ui-data.txt",
+      "stability": {
+        "label": null,
+        "proposed": "preview",
+        "ownerConfirmation": "pending",
+        "reason": "Shipped public component proposed as preview until its individual library evidence packet and owner-confirmed semver promise are complete."
+      },
+      "platforms": {
+        "ios": "not verified",
+        "android": "not verified",
+        "web": "not verified",
+        "macos": "not verified",
+        "windows": "not verified",
+        "visionos": "not verified",
+        "quest": "not verified",
+        "pico": "not verified"
+      },
+      "platformEvidence": [],
+      "props": [
+        {
+          "name": "className",
+          "type": "string | undefined",
+          "required": false
+        },
+        {
+          "name": "disabled",
+          "type": "boolean | undefined",
+          "required": false
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "onRemove",
+          "type": "() => void",
+          "required": true
+        },
+        {
+          "name": "removeLabel",
+          "type": "string | undefined",
+          "required": false
+        },
+        {
+          "name": "testID",
+          "type": "string | undefined",
+          "required": false
+        },
+        {
+          "name": "value",
+          "type": "string",
+          "required": true
+        }
+      ],
+      "propsFrom": "./dist/components/data/FilterBar.d.ts",
+      "inheritedProps": {
+        "count": 0,
+        "from": [],
+        "sources": []
+      },
+      "otherContracts": [],
+      "signatures": [
+        "export declare function FilterChip({ label, value, onRemove, removeLabel, disabled, className, testID }: FilterChipProps): import(\"react\").JSX.Element;"
+      ],
+      "example": {
+        "status": "platform example; runtime verification pending",
+        "code": "import * as React from \"react\";\nimport { Text } from \"react-native\";\nimport { FilterChip as Component } from \"@nyc-tron/ui/components/data/FilterBar\";\n\n// Minimal controlled data. Connect callbacks to your app's Zustand store.\nconst props = {\n    \"label\": \"Example\",\n    \"onRemove\": () => {},\n    \"value\": \"sample\",\n} satisfies React.ComponentProps<typeof Component>;\n\nexport default function Example() {\n  return <Component {...props} />;\n}\n",
+        "limitations": []
+      },
+      "accessibility": [
+        "Provide a meaningful accessible name for interactive content. Preserve focus order, text scaling and reduced-motion preferences.",
+        "The platform table records measured support, not screen-reader speech or physical input acceptance.",
+        "Source-declared roles: button, group, list, listitem. Verify the active role, name and value in the mounted host; source inspection is not assistive-technology output."
+      ],
+      "declarationIdentities": [
+        "@nyc-tron/ui/dist/components/data/FilterBar.d.ts#FilterChip"
+      ]
+    },
+    {
+      "name": "ui-pagination-ed241d8e4e",
+      "id": "@nyc-tron/ui/components/data/Pagination#Pagination",
+      "title": "Pagination",
+      "symbol": "Pagination",
+      "description": "Pagination is a general component exported by @nyc-tron/ui. Its public contract is shown below; the consuming app owns its appearance and state.",
+      "package": "@nyc-tron/ui",
+      "importPath": "@nyc-tron/ui/components/data/Pagination",
+      "import": "import { Pagination } from \"@nyc-tron/ui/components/data/Pagination\";",
+      "preferred": true,
+      "preferredId": null,
+      "aliases": [],
+      "category": "general components",
+      "group": "ui-data",
+      "docs": "llms/ui-data.txt",
+      "stability": {
+        "label": null,
+        "proposed": "preview",
+        "ownerConfirmation": "pending",
+        "reason": "Shipped public component proposed as preview until its individual library evidence packet and owner-confirmed semver promise are complete."
+      },
+      "platforms": {
+        "ios": "not verified",
+        "android": "not verified",
+        "web": "not verified",
+        "macos": "not verified",
+        "windows": "not verified",
+        "visionos": "not verified",
+        "quest": "not verified",
+        "pico": "not verified"
+      },
+      "platformEvidence": [],
+      "props": [
+        {
+          "name": "className",
+          "type": "string | undefined",
+          "required": false
+        },
+        {
+          "name": "compact",
+          "type": "boolean | undefined",
+          "required": false
+        },
+        {
+          "name": "disabled",
+          "type": "boolean | undefined",
+          "required": false
+        },
+        {
+          "name": "labels",
+          "type": "PaginationLabels | undefined",
+          "required": false
+        },
+        {
+          "name": "locale",
+          "type": "string | undefined",
+          "required": false
+        },
+        {
+          "name": "onPageChange",
+          "type": "(page: number) => void",
+          "required": true
+        },
+        {
+          "name": "onPageSizeChange",
+          "type": "((size: number) => void) | undefined",
+          "required": false
+        },
+        {
+          "name": "page",
+          "type": "number",
+          "required": true
+        },
+        {
+          "name": "pageSize",
+          "type": "number",
+          "required": true
+        },
+        {
+          "name": "pageSizeOptions",
+          "type": "readonly number[] | undefined",
+          "required": false
+        },
+        {
+          "name": "testID",
+          "type": "string | undefined",
+          "required": false
+        },
+        {
+          "name": "totalCount",
+          "type": "number",
+          "required": true
+        }
+      ],
+      "propsFrom": "./dist/components/data/Pagination.d.ts",
+      "inheritedProps": {
+        "count": 0,
+        "from": [],
+        "sources": []
+      },
+      "otherContracts": [],
+      "signatures": [
+        "export declare function Pagination({ page, pageSize, totalCount, onPageChange, pageSizeOptions, onPageSizeChange, compact, locale, labels, disabled, className, testID, }: PaginationProps): import(\"react\").JSX.Element;"
+      ],
+      "example": {
+        "status": "platform example; runtime verification pending",
+        "code": "import * as React from \"react\";\nimport { Text } from \"react-native\";\nimport { Pagination as Component } from \"@nyc-tron/ui/components/data/Pagination\";\n\n// Minimal controlled data. Connect callbacks to your app's Zustand store.\nconst props = {\n    \"onPageChange\": () => {},\n    \"page\": 1,\n    \"pageSize\": 1,\n    \"totalCount\": 100,\n} satisfies React.ComponentProps<typeof Component>;\n\nexport default function Example() {\n  return <Component {...props} />;\n}\n",
+        "limitations": []
+      },
+      "accessibility": [
+        "Provide a meaningful accessible name for interactive content. Preserve focus order, text scaling and reduced-motion preferences.",
+        "The platform table records measured support, not screen-reader speech or physical input acceptance.",
+        "Source-declared roles: navigation. Verify the active role, name and value in the mounted host; source inspection is not assistive-technology output."
+      ],
+      "declarationIdentities": [
+        "@nyc-tron/ui/dist/components/data/Pagination.d.ts#Pagination"
       ]
     },
     {
@@ -9481,7 +10120,7 @@
       "accessibility": [
         "Provide a meaningful accessible name for interactive content. Preserve focus order, text scaling and reduced-motion preferences.",
         "The platform table records measured support, not screen-reader speech or physical input acceptance.",
-        "Source-declared roles: button, cell, columnheader, row, treegrid. Verify the active role, name and value in the mounted host; source inspection is not assistive-technology output."
+        "Source-declared roles: button, cell, columnheader, row, rowheader, treegrid. Verify the active role, name and value in the mounted host; source inspection is not assistive-technology output."
       ],
       "declarationIdentities": [
         "@nyc-tron/ui/dist/components/data/TreeGrid.d.ts#TreeGrid"
@@ -11191,6 +11830,124 @@
       ],
       "declarationIdentities": [
         "@nyc-tron/ui/dist/components/files/UploadManager.d.ts#UploadManager"
+      ]
+    },
+    {
+      "name": "ui-calendarmonthgrid-00a8a86584",
+      "id": "@nyc-tron/ui/components/forms/CalendarMonthGrid#CalendarMonthGrid",
+      "title": "CalendarMonthGrid",
+      "symbol": "CalendarMonthGrid",
+      "description": "CalendarMonthGrid is a general component exported by @nyc-tron/ui. Its public contract is shown below; the consuming app owns its appearance and state.",
+      "package": "@nyc-tron/ui",
+      "importPath": "@nyc-tron/ui/components/forms/CalendarMonthGrid",
+      "import": "import { CalendarMonthGrid } from \"@nyc-tron/ui/components/forms/CalendarMonthGrid\";",
+      "preferred": true,
+      "preferredId": null,
+      "aliases": [],
+      "category": "general components",
+      "group": "ui-forms",
+      "docs": "llms/ui-forms.txt",
+      "stability": {
+        "label": null,
+        "proposed": "preview",
+        "ownerConfirmation": "pending",
+        "reason": "Shipped public component proposed as preview until its individual library evidence packet and owner-confirmed semver promise are complete."
+      },
+      "platforms": {
+        "ios": "not verified",
+        "android": "not verified",
+        "web": "not verified",
+        "macos": "not verified",
+        "windows": "not verified",
+        "visionos": "not verified",
+        "quest": "not verified",
+        "pico": "not verified"
+      },
+      "platformEvidence": [],
+      "props": [
+        {
+          "name": "className",
+          "type": "string | undefined",
+          "required": false
+        },
+        {
+          "name": "disabled",
+          "type": "boolean | undefined",
+          "required": false
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "labels",
+          "type": "CalendarMonthGridLabels | undefined",
+          "required": false
+        },
+        {
+          "name": "locale",
+          "type": "string | undefined",
+          "required": false
+        },
+        {
+          "name": "maximumDate",
+          "type": "string | undefined",
+          "required": false
+        },
+        {
+          "name": "minimumDate",
+          "type": "string | undefined",
+          "required": false
+        },
+        {
+          "name": "onValueChange",
+          "type": "(date: string) => void",
+          "required": true
+        },
+        {
+          "name": "testID",
+          "type": "string | undefined",
+          "required": false
+        },
+        {
+          "name": "today",
+          "type": "string | undefined",
+          "required": false
+        },
+        {
+          "name": "value",
+          "type": "string | undefined",
+          "required": false
+        },
+        {
+          "name": "weekStartsOn",
+          "type": "Weekday | undefined",
+          "required": false
+        }
+      ],
+      "propsFrom": "./dist/components/forms/CalendarMonthGrid.d.ts",
+      "inheritedProps": {
+        "count": 0,
+        "from": [],
+        "sources": []
+      },
+      "otherContracts": [],
+      "signatures": [
+        "export declare function CalendarMonthGrid({ label, value, onValueChange, minimumDate, maximumDate, today, weekStartsOn, locale, labels, disabled, className, testID, }: CalendarMonthGridProps): import(\"react\").JSX.Element;"
+      ],
+      "example": {
+        "status": "platform example; runtime verification pending",
+        "code": "import * as React from \"react\";\nimport { Text } from \"react-native\";\nimport { CalendarMonthGrid as Component } from \"@nyc-tron/ui/components/forms/CalendarMonthGrid\";\n\n// Minimal controlled data. Connect callbacks to your app's Zustand store.\nconst props = {\n    \"label\": \"Example\",\n    \"onValueChange\": () => {},\n} satisfies React.ComponentProps<typeof Component>;\n\nexport default function Example() {\n  return <Component {...props} />;\n}\n",
+        "limitations": []
+      },
+      "accessibility": [
+        "Provide a meaningful accessible name for interactive content. Preserve focus order, text scaling and reduced-motion preferences.",
+        "The platform table records measured support, not screen-reader speech or physical input acceptance.",
+        "Source-declared roles: button, columnheader, group, row. Verify the active role, name and value in the mounted host; source inspection is not assistive-technology output."
+      ],
+      "declarationIdentities": [
+        "@nyc-tron/ui/dist/components/forms/CalendarMonthGrid.d.ts#CalendarMonthGrid"
       ]
     },
     {
@@ -14913,6 +15670,934 @@
       ]
     },
     {
+      "name": "ui-table-9e7cb3b6e5",
+      "id": "@nyc-tron/ui/components/html#Table",
+      "title": "Table",
+      "symbol": "Table",
+      "description": "Table is a general component exported by @nyc-tron/ui. Its public contract is shown below; the consuming app owns its appearance and state.",
+      "package": "@nyc-tron/ui",
+      "importPath": "@nyc-tron/ui/components/html",
+      "import": "import { Table } from \"@nyc-tron/ui/components/html\";",
+      "preferred": true,
+      "preferredId": null,
+      "aliases": [],
+      "category": "general components",
+      "group": "ui-components",
+      "docs": "llms/ui-components.txt",
+      "stability": {
+        "label": null,
+        "proposed": "preview",
+        "ownerConfirmation": "pending",
+        "reason": "Shipped public component proposed as preview until its individual library evidence packet and owner-confirmed semver promise are complete."
+      },
+      "platforms": {
+        "ios": "not verified",
+        "android": "not verified",
+        "web": "not verified",
+        "macos": "not verified",
+        "windows": "not verified",
+        "visionos": "not verified",
+        "quest": "not verified",
+        "pico": "not verified"
+      },
+      "platformEvidence": [],
+      "props": [
+        {
+          "name": "aria-describedby",
+          "type": "string | undefined",
+          "required": false
+        },
+        {
+          "name": "aria-hidden",
+          "type": "boolean | undefined",
+          "required": false
+        },
+        {
+          "name": "aria-label",
+          "type": "string | undefined",
+          "required": false
+        },
+        {
+          "name": "aria-labelledby",
+          "type": "string | undefined",
+          "required": false
+        },
+        {
+          "name": "children",
+          "type": "React.ReactNode",
+          "required": false
+        },
+        {
+          "name": "className",
+          "type": "string | undefined",
+          "required": false
+        },
+        {
+          "name": "dataSet",
+          "type": "Readonly<Record<string, string | number | boolean>> | undefined",
+          "required": false
+        },
+        {
+          "name": "dir",
+          "type": "\"auto\" | \"ltr\" | \"rtl\" | undefined",
+          "required": false
+        },
+        {
+          "name": "hidden",
+          "type": "boolean | undefined",
+          "required": false
+        },
+        {
+          "name": "id",
+          "type": "string | undefined",
+          "required": false
+        },
+        {
+          "name": "lang",
+          "type": "string | undefined",
+          "required": false
+        },
+        {
+          "name": "style",
+          "type": "StyleProp<ViewStyle> | undefined",
+          "required": false
+        },
+        {
+          "name": "testID",
+          "type": "string | undefined",
+          "required": false
+        },
+        {
+          "name": "title",
+          "type": "string | undefined",
+          "required": false
+        }
+      ],
+      "propsFrom": "./dist/components/html/semantic.web.d.ts",
+      "inheritedProps": {
+        "count": 0,
+        "from": [],
+        "sources": []
+      },
+      "otherContracts": [],
+      "signatures": [
+        "export declare const Table: (props: SemanticTableProps) => ReactElement<unknown, string | import(\"react\").JSXElementConstructor<any>>;"
+      ],
+      "example": {
+        "status": "platform example; runtime verification pending",
+        "code": "import * as React from \"react\";\nimport { Text } from \"react-native\";\nimport { Table as Component } from \"@nyc-tron/ui/components/html\";\n\n// Minimal controlled data. Connect callbacks to your app's Zustand store.\nconst props = {\n    ...({ ...({ ...({  }), ...({  }) }), ...({  }) }),\n} satisfies React.ComponentProps<typeof Component>;\n\nexport default function Example() {\n  return <Component {...props} />;\n}\n",
+        "limitations": []
+      },
+      "accessibility": [
+        "Provide a meaningful accessible name for interactive content. Preserve focus order, text scaling and reduced-motion preferences.",
+        "The platform table records measured support, not screen-reader speech or physical input acceptance.",
+        "Source-declared roles: banner. Verify the active role, name and value in the mounted host; source inspection is not assistive-technology output.",
+        "Exercise keyboard focus, activation, disabled state and Escape/dismissal in the consuming app."
+      ],
+      "declarationIdentities": [
+        "@nyc-tron/ui/dist/components/html/semantic.web.d.ts#Table"
+      ]
+    },
+    {
+      "name": "ui-tablebody-90d87bdb51",
+      "id": "@nyc-tron/ui/components/html#TableBody",
+      "title": "TableBody",
+      "symbol": "TableBody",
+      "description": "TableBody is a general component exported by @nyc-tron/ui. Its public contract is shown below; the consuming app owns its appearance and state.",
+      "package": "@nyc-tron/ui",
+      "importPath": "@nyc-tron/ui/components/html",
+      "import": "import { TableBody } from \"@nyc-tron/ui/components/html\";",
+      "preferred": true,
+      "preferredId": null,
+      "aliases": [],
+      "category": "general components",
+      "group": "ui-components",
+      "docs": "llms/ui-components.txt",
+      "stability": {
+        "label": null,
+        "proposed": "preview",
+        "ownerConfirmation": "pending",
+        "reason": "Shipped public component proposed as preview until its individual library evidence packet and owner-confirmed semver promise are complete."
+      },
+      "platforms": {
+        "ios": "not verified",
+        "android": "not verified",
+        "web": "not verified",
+        "macos": "not verified",
+        "windows": "not verified",
+        "visionos": "not verified",
+        "quest": "not verified",
+        "pico": "not verified"
+      },
+      "platformEvidence": [],
+      "props": [
+        {
+          "name": "aria-describedby",
+          "type": "string | undefined",
+          "required": false
+        },
+        {
+          "name": "aria-hidden",
+          "type": "boolean | undefined",
+          "required": false
+        },
+        {
+          "name": "aria-label",
+          "type": "string | undefined",
+          "required": false
+        },
+        {
+          "name": "aria-labelledby",
+          "type": "string | undefined",
+          "required": false
+        },
+        {
+          "name": "children",
+          "type": "React.ReactNode",
+          "required": false
+        },
+        {
+          "name": "className",
+          "type": "string | undefined",
+          "required": false
+        },
+        {
+          "name": "dataSet",
+          "type": "Readonly<Record<string, string | number | boolean>> | undefined",
+          "required": false
+        },
+        {
+          "name": "dir",
+          "type": "\"auto\" | \"ltr\" | \"rtl\" | undefined",
+          "required": false
+        },
+        {
+          "name": "hidden",
+          "type": "boolean | undefined",
+          "required": false
+        },
+        {
+          "name": "id",
+          "type": "string | undefined",
+          "required": false
+        },
+        {
+          "name": "lang",
+          "type": "string | undefined",
+          "required": false
+        },
+        {
+          "name": "style",
+          "type": "StyleProp<ViewStyle> | undefined",
+          "required": false
+        },
+        {
+          "name": "testID",
+          "type": "string | undefined",
+          "required": false
+        },
+        {
+          "name": "title",
+          "type": "string | undefined",
+          "required": false
+        }
+      ],
+      "propsFrom": "./dist/components/html/semantic.web.d.ts",
+      "inheritedProps": {
+        "count": 0,
+        "from": [],
+        "sources": []
+      },
+      "otherContracts": [],
+      "signatures": [
+        "export declare const TableBody: (props: SemanticTableProps) => ReactElement<unknown, string | import(\"react\").JSXElementConstructor<any>>;"
+      ],
+      "example": {
+        "status": "platform example; runtime verification pending",
+        "code": "import * as React from \"react\";\nimport { Text } from \"react-native\";\nimport { TableBody as Component } from \"@nyc-tron/ui/components/html\";\n\n// Minimal controlled data. Connect callbacks to your app's Zustand store.\nconst props = {\n    ...({ ...({ ...({  }), ...({  }) }), ...({  }) }),\n} satisfies React.ComponentProps<typeof Component>;\n\nexport default function Example() {\n  return <Component {...props} />;\n}\n",
+        "limitations": []
+      },
+      "accessibility": [
+        "Provide a meaningful accessible name for interactive content. Preserve focus order, text scaling and reduced-motion preferences.",
+        "The platform table records measured support, not screen-reader speech or physical input acceptance.",
+        "Source-declared roles: banner. Verify the active role, name and value in the mounted host; source inspection is not assistive-technology output.",
+        "Exercise keyboard focus, activation, disabled state and Escape/dismissal in the consuming app."
+      ],
+      "declarationIdentities": [
+        "@nyc-tron/ui/dist/components/html/semantic.web.d.ts#TableBody"
+      ]
+    },
+    {
+      "name": "ui-tablecaption-0fbb645dd2",
+      "id": "@nyc-tron/ui/components/html#TableCaption",
+      "title": "TableCaption",
+      "symbol": "TableCaption",
+      "description": "TableCaption is a general component exported by @nyc-tron/ui. Its public contract is shown below; the consuming app owns its appearance and state.",
+      "package": "@nyc-tron/ui",
+      "importPath": "@nyc-tron/ui/components/html",
+      "import": "import { TableCaption } from \"@nyc-tron/ui/components/html\";",
+      "preferred": true,
+      "preferredId": null,
+      "aliases": [],
+      "category": "general components",
+      "group": "ui-components",
+      "docs": "llms/ui-components.txt",
+      "stability": {
+        "label": null,
+        "proposed": "preview",
+        "ownerConfirmation": "pending",
+        "reason": "Shipped public component proposed as preview until its individual library evidence packet and owner-confirmed semver promise are complete."
+      },
+      "platforms": {
+        "ios": "not verified",
+        "android": "not verified",
+        "web": "not verified",
+        "macos": "not verified",
+        "windows": "not verified",
+        "visionos": "not verified",
+        "quest": "not verified",
+        "pico": "not verified"
+      },
+      "platformEvidence": [],
+      "props": [
+        {
+          "name": "aria-describedby",
+          "type": "string | undefined",
+          "required": false
+        },
+        {
+          "name": "aria-hidden",
+          "type": "boolean | undefined",
+          "required": false
+        },
+        {
+          "name": "aria-label",
+          "type": "string | undefined",
+          "required": false
+        },
+        {
+          "name": "aria-labelledby",
+          "type": "string | undefined",
+          "required": false
+        },
+        {
+          "name": "children",
+          "type": "React.ReactNode",
+          "required": false
+        },
+        {
+          "name": "className",
+          "type": "string | undefined",
+          "required": false
+        },
+        {
+          "name": "dataSet",
+          "type": "Readonly<Record<string, string | number | boolean>> | undefined",
+          "required": false
+        },
+        {
+          "name": "dir",
+          "type": "\"auto\" | \"ltr\" | \"rtl\" | undefined",
+          "required": false
+        },
+        {
+          "name": "hidden",
+          "type": "boolean | undefined",
+          "required": false
+        },
+        {
+          "name": "id",
+          "type": "string | undefined",
+          "required": false
+        },
+        {
+          "name": "lang",
+          "type": "string | undefined",
+          "required": false
+        },
+        {
+          "name": "style",
+          "type": "StyleProp<ViewStyle> | undefined",
+          "required": false
+        },
+        {
+          "name": "testID",
+          "type": "string | undefined",
+          "required": false
+        },
+        {
+          "name": "title",
+          "type": "string | undefined",
+          "required": false
+        }
+      ],
+      "propsFrom": "./dist/components/html/semantic.web.d.ts",
+      "inheritedProps": {
+        "count": 0,
+        "from": [],
+        "sources": []
+      },
+      "otherContracts": [],
+      "signatures": [
+        "export declare const TableCaption: (props: SemanticTableProps) => ReactElement<unknown, string | import(\"react\").JSXElementConstructor<any>>;"
+      ],
+      "example": {
+        "status": "platform example; runtime verification pending",
+        "code": "import * as React from \"react\";\nimport { Text } from \"react-native\";\nimport { TableCaption as Component } from \"@nyc-tron/ui/components/html\";\n\n// Minimal controlled data. Connect callbacks to your app's Zustand store.\nconst props = {\n    ...({ ...({ ...({  }), ...({  }) }), ...({  }) }),\n} satisfies React.ComponentProps<typeof Component>;\n\nexport default function Example() {\n  return <Component {...props} />;\n}\n",
+        "limitations": []
+      },
+      "accessibility": [
+        "Provide a meaningful accessible name for interactive content. Preserve focus order, text scaling and reduced-motion preferences.",
+        "The platform table records measured support, not screen-reader speech or physical input acceptance.",
+        "Source-declared roles: banner. Verify the active role, name and value in the mounted host; source inspection is not assistive-technology output.",
+        "Exercise keyboard focus, activation, disabled state and Escape/dismissal in the consuming app."
+      ],
+      "declarationIdentities": [
+        "@nyc-tron/ui/dist/components/html/semantic.web.d.ts#TableCaption"
+      ]
+    },
+    {
+      "name": "ui-tablecell-cbc4530b80",
+      "id": "@nyc-tron/ui/components/html#TableCell",
+      "title": "TableCell",
+      "symbol": "TableCell",
+      "description": "TableCell is a general component exported by @nyc-tron/ui. Its public contract is shown below; the consuming app owns its appearance and state.",
+      "package": "@nyc-tron/ui",
+      "importPath": "@nyc-tron/ui/components/html",
+      "import": "import { TableCell } from \"@nyc-tron/ui/components/html\";",
+      "preferred": true,
+      "preferredId": null,
+      "aliases": [],
+      "category": "general components",
+      "group": "ui-components",
+      "docs": "llms/ui-components.txt",
+      "stability": {
+        "label": null,
+        "proposed": "preview",
+        "ownerConfirmation": "pending",
+        "reason": "Shipped public component proposed as preview until its individual library evidence packet and owner-confirmed semver promise are complete."
+      },
+      "platforms": {
+        "ios": "not verified",
+        "android": "not verified",
+        "web": "not verified",
+        "macos": "not verified",
+        "windows": "not verified",
+        "visionos": "not verified",
+        "quest": "not verified",
+        "pico": "not verified"
+      },
+      "platformEvidence": [],
+      "props": [
+        {
+          "name": "aria-describedby",
+          "type": "string | undefined",
+          "required": false
+        },
+        {
+          "name": "aria-hidden",
+          "type": "boolean | undefined",
+          "required": false
+        },
+        {
+          "name": "aria-label",
+          "type": "string | undefined",
+          "required": false
+        },
+        {
+          "name": "aria-labelledby",
+          "type": "string | undefined",
+          "required": false
+        },
+        {
+          "name": "children",
+          "type": "React.ReactNode",
+          "required": false
+        },
+        {
+          "name": "className",
+          "type": "string | undefined",
+          "required": false
+        },
+        {
+          "name": "colSpan",
+          "type": "number | undefined",
+          "required": false
+        },
+        {
+          "name": "dataSet",
+          "type": "Readonly<Record<string, string | number | boolean>> | undefined",
+          "required": false
+        },
+        {
+          "name": "dir",
+          "type": "\"auto\" | \"ltr\" | \"rtl\" | undefined",
+          "required": false
+        },
+        {
+          "name": "hidden",
+          "type": "boolean | undefined",
+          "required": false
+        },
+        {
+          "name": "id",
+          "type": "string | undefined",
+          "required": false
+        },
+        {
+          "name": "lang",
+          "type": "string | undefined",
+          "required": false
+        },
+        {
+          "name": "rowSpan",
+          "type": "number | undefined",
+          "required": false
+        },
+        {
+          "name": "style",
+          "type": "StyleProp<ViewStyle> | undefined",
+          "required": false
+        },
+        {
+          "name": "testID",
+          "type": "string | undefined",
+          "required": false
+        },
+        {
+          "name": "title",
+          "type": "string | undefined",
+          "required": false
+        }
+      ],
+      "propsFrom": "./dist/components/html/semantic.web.d.ts",
+      "inheritedProps": {
+        "count": 0,
+        "from": [],
+        "sources": []
+      },
+      "otherContracts": [],
+      "signatures": [
+        "export declare function TableCell({ colSpan, rowSpan, ...props }: SemanticTableCellProps): ReactElement<unknown, string | import(\"react\").JSXElementConstructor<any>>;"
+      ],
+      "example": {
+        "status": "platform example; runtime verification pending",
+        "code": "import * as React from \"react\";\nimport { Text } from \"react-native\";\nimport { TableCell as Component } from \"@nyc-tron/ui/components/html\";\n\n// Minimal controlled data. Connect callbacks to your app's Zustand store.\nconst props = {\n    ...({ ...({ ...({ ...({  }), ...({  }) }), ...({  }) }), ...({  }) }),\n} satisfies React.ComponentProps<typeof Component>;\n\nexport default function Example() {\n  return <Component {...props} />;\n}\n",
+        "limitations": []
+      },
+      "accessibility": [
+        "Provide a meaningful accessible name for interactive content. Preserve focus order, text scaling and reduced-motion preferences.",
+        "The platform table records measured support, not screen-reader speech or physical input acceptance.",
+        "Source-declared roles: banner. Verify the active role, name and value in the mounted host; source inspection is not assistive-technology output.",
+        "Exercise keyboard focus, activation, disabled state and Escape/dismissal in the consuming app."
+      ],
+      "declarationIdentities": [
+        "@nyc-tron/ui/dist/components/html/semantic.web.d.ts#TableCell"
+      ]
+    },
+    {
+      "name": "ui-tablehead-e71b7bc243",
+      "id": "@nyc-tron/ui/components/html#TableHead",
+      "title": "TableHead",
+      "symbol": "TableHead",
+      "description": "TableHead is a general component exported by @nyc-tron/ui. Its public contract is shown below; the consuming app owns its appearance and state.",
+      "package": "@nyc-tron/ui",
+      "importPath": "@nyc-tron/ui/components/html",
+      "import": "import { TableHead } from \"@nyc-tron/ui/components/html\";",
+      "preferred": true,
+      "preferredId": null,
+      "aliases": [],
+      "category": "general components",
+      "group": "ui-components",
+      "docs": "llms/ui-components.txt",
+      "stability": {
+        "label": null,
+        "proposed": "preview",
+        "ownerConfirmation": "pending",
+        "reason": "Shipped public component proposed as preview until its individual library evidence packet and owner-confirmed semver promise are complete."
+      },
+      "platforms": {
+        "ios": "not verified",
+        "android": "not verified",
+        "web": "not verified",
+        "macos": "not verified",
+        "windows": "not verified",
+        "visionos": "not verified",
+        "quest": "not verified",
+        "pico": "not verified"
+      },
+      "platformEvidence": [],
+      "props": [
+        {
+          "name": "aria-describedby",
+          "type": "string | undefined",
+          "required": false
+        },
+        {
+          "name": "aria-hidden",
+          "type": "boolean | undefined",
+          "required": false
+        },
+        {
+          "name": "aria-label",
+          "type": "string | undefined",
+          "required": false
+        },
+        {
+          "name": "aria-labelledby",
+          "type": "string | undefined",
+          "required": false
+        },
+        {
+          "name": "children",
+          "type": "React.ReactNode",
+          "required": false
+        },
+        {
+          "name": "className",
+          "type": "string | undefined",
+          "required": false
+        },
+        {
+          "name": "dataSet",
+          "type": "Readonly<Record<string, string | number | boolean>> | undefined",
+          "required": false
+        },
+        {
+          "name": "dir",
+          "type": "\"auto\" | \"ltr\" | \"rtl\" | undefined",
+          "required": false
+        },
+        {
+          "name": "hidden",
+          "type": "boolean | undefined",
+          "required": false
+        },
+        {
+          "name": "id",
+          "type": "string | undefined",
+          "required": false
+        },
+        {
+          "name": "lang",
+          "type": "string | undefined",
+          "required": false
+        },
+        {
+          "name": "style",
+          "type": "StyleProp<ViewStyle> | undefined",
+          "required": false
+        },
+        {
+          "name": "testID",
+          "type": "string | undefined",
+          "required": false
+        },
+        {
+          "name": "title",
+          "type": "string | undefined",
+          "required": false
+        }
+      ],
+      "propsFrom": "./dist/components/html/semantic.web.d.ts",
+      "inheritedProps": {
+        "count": 0,
+        "from": [],
+        "sources": []
+      },
+      "otherContracts": [],
+      "signatures": [
+        "export declare const TableHead: (props: SemanticTableProps) => ReactElement<unknown, string | import(\"react\").JSXElementConstructor<any>>;"
+      ],
+      "example": {
+        "status": "platform example; runtime verification pending",
+        "code": "import * as React from \"react\";\nimport { Text } from \"react-native\";\nimport { TableHead as Component } from \"@nyc-tron/ui/components/html\";\n\n// Minimal controlled data. Connect callbacks to your app's Zustand store.\nconst props = {\n    ...({ ...({ ...({  }), ...({  }) }), ...({  }) }),\n} satisfies React.ComponentProps<typeof Component>;\n\nexport default function Example() {\n  return <Component {...props} />;\n}\n",
+        "limitations": []
+      },
+      "accessibility": [
+        "Provide a meaningful accessible name for interactive content. Preserve focus order, text scaling and reduced-motion preferences.",
+        "The platform table records measured support, not screen-reader speech or physical input acceptance.",
+        "Source-declared roles: banner. Verify the active role, name and value in the mounted host; source inspection is not assistive-technology output.",
+        "Exercise keyboard focus, activation, disabled state and Escape/dismissal in the consuming app."
+      ],
+      "declarationIdentities": [
+        "@nyc-tron/ui/dist/components/html/semantic.web.d.ts#TableHead"
+      ]
+    },
+    {
+      "name": "ui-tableheadercell-879ea07187",
+      "id": "@nyc-tron/ui/components/html#TableHeaderCell",
+      "title": "TableHeaderCell",
+      "symbol": "TableHeaderCell",
+      "description": "TableHeaderCell is a general component exported by @nyc-tron/ui. Its public contract is shown below; the consuming app owns its appearance and state.",
+      "package": "@nyc-tron/ui",
+      "importPath": "@nyc-tron/ui/components/html",
+      "import": "import { TableHeaderCell } from \"@nyc-tron/ui/components/html\";",
+      "preferred": true,
+      "preferredId": null,
+      "aliases": [],
+      "category": "general components",
+      "group": "ui-components",
+      "docs": "llms/ui-components.txt",
+      "stability": {
+        "label": null,
+        "proposed": "preview",
+        "ownerConfirmation": "pending",
+        "reason": "Shipped public component proposed as preview until its individual library evidence packet and owner-confirmed semver promise are complete."
+      },
+      "platforms": {
+        "ios": "not verified",
+        "android": "not verified",
+        "web": "not verified",
+        "macos": "not verified",
+        "windows": "not verified",
+        "visionos": "not verified",
+        "quest": "not verified",
+        "pico": "not verified"
+      },
+      "platformEvidence": [],
+      "props": [
+        {
+          "name": "aria-describedby",
+          "type": "string | undefined",
+          "required": false
+        },
+        {
+          "name": "aria-hidden",
+          "type": "boolean | undefined",
+          "required": false
+        },
+        {
+          "name": "aria-label",
+          "type": "string | undefined",
+          "required": false
+        },
+        {
+          "name": "aria-labelledby",
+          "type": "string | undefined",
+          "required": false
+        },
+        {
+          "name": "children",
+          "type": "React.ReactNode",
+          "required": false
+        },
+        {
+          "name": "className",
+          "type": "string | undefined",
+          "required": false
+        },
+        {
+          "name": "colSpan",
+          "type": "number | undefined",
+          "required": false
+        },
+        {
+          "name": "dataSet",
+          "type": "Readonly<Record<string, string | number | boolean>> | undefined",
+          "required": false
+        },
+        {
+          "name": "dir",
+          "type": "\"auto\" | \"ltr\" | \"rtl\" | undefined",
+          "required": false
+        },
+        {
+          "name": "hidden",
+          "type": "boolean | undefined",
+          "required": false
+        },
+        {
+          "name": "id",
+          "type": "string | undefined",
+          "required": false
+        },
+        {
+          "name": "lang",
+          "type": "string | undefined",
+          "required": false
+        },
+        {
+          "name": "rowSpan",
+          "type": "number | undefined",
+          "required": false
+        },
+        {
+          "name": "scope",
+          "type": "\"row\" | \"col\" | undefined",
+          "required": false
+        },
+        {
+          "name": "style",
+          "type": "StyleProp<ViewStyle> | undefined",
+          "required": false
+        },
+        {
+          "name": "testID",
+          "type": "string | undefined",
+          "required": false
+        },
+        {
+          "name": "title",
+          "type": "string | undefined",
+          "required": false
+        }
+      ],
+      "propsFrom": "./dist/components/html/semantic.web.d.ts",
+      "inheritedProps": {
+        "count": 0,
+        "from": [],
+        "sources": []
+      },
+      "otherContracts": [],
+      "signatures": [
+        "export declare function TableHeaderCell({ scope, colSpan, rowSpan, ...props }: TableHeaderCellProps): ReactElement<unknown, string | import(\"react\").JSXElementConstructor<any>>;"
+      ],
+      "example": {
+        "status": "platform example; runtime verification pending",
+        "code": "import * as React from \"react\";\nimport { Text } from \"react-native\";\nimport { TableHeaderCell as Component } from \"@nyc-tron/ui/components/html\";\n\n// Minimal controlled data. Connect callbacks to your app's Zustand store.\nconst props = {\n\n} satisfies React.ComponentProps<typeof Component>;\n\nexport default function Example() {\n  return <Component {...props} />;\n}\n",
+        "limitations": []
+      },
+      "accessibility": [
+        "Provide a meaningful accessible name for interactive content. Preserve focus order, text scaling and reduced-motion preferences.",
+        "The platform table records measured support, not screen-reader speech or physical input acceptance.",
+        "Source-declared roles: banner. Verify the active role, name and value in the mounted host; source inspection is not assistive-technology output.",
+        "Exercise keyboard focus, activation, disabled state and Escape/dismissal in the consuming app."
+      ],
+      "declarationIdentities": [
+        "@nyc-tron/ui/dist/components/html/semantic.web.d.ts#TableHeaderCell"
+      ]
+    },
+    {
+      "name": "ui-tablerow-dbcbf7fc05",
+      "id": "@nyc-tron/ui/components/html#TableRow",
+      "title": "TableRow",
+      "symbol": "TableRow",
+      "description": "TableRow is a general component exported by @nyc-tron/ui. Its public contract is shown below; the consuming app owns its appearance and state.",
+      "package": "@nyc-tron/ui",
+      "importPath": "@nyc-tron/ui/components/html",
+      "import": "import { TableRow } from \"@nyc-tron/ui/components/html\";",
+      "preferred": true,
+      "preferredId": null,
+      "aliases": [],
+      "category": "general components",
+      "group": "ui-components",
+      "docs": "llms/ui-components.txt",
+      "stability": {
+        "label": null,
+        "proposed": "preview",
+        "ownerConfirmation": "pending",
+        "reason": "Shipped public component proposed as preview until its individual library evidence packet and owner-confirmed semver promise are complete."
+      },
+      "platforms": {
+        "ios": "not verified",
+        "android": "not verified",
+        "web": "not verified",
+        "macos": "not verified",
+        "windows": "not verified",
+        "visionos": "not verified",
+        "quest": "not verified",
+        "pico": "not verified"
+      },
+      "platformEvidence": [],
+      "props": [
+        {
+          "name": "aria-describedby",
+          "type": "string | undefined",
+          "required": false
+        },
+        {
+          "name": "aria-hidden",
+          "type": "boolean | undefined",
+          "required": false
+        },
+        {
+          "name": "aria-label",
+          "type": "string | undefined",
+          "required": false
+        },
+        {
+          "name": "aria-labelledby",
+          "type": "string | undefined",
+          "required": false
+        },
+        {
+          "name": "children",
+          "type": "React.ReactNode",
+          "required": false
+        },
+        {
+          "name": "className",
+          "type": "string | undefined",
+          "required": false
+        },
+        {
+          "name": "dataSet",
+          "type": "Readonly<Record<string, string | number | boolean>> | undefined",
+          "required": false
+        },
+        {
+          "name": "dir",
+          "type": "\"auto\" | \"ltr\" | \"rtl\" | undefined",
+          "required": false
+        },
+        {
+          "name": "hidden",
+          "type": "boolean | undefined",
+          "required": false
+        },
+        {
+          "name": "id",
+          "type": "string | undefined",
+          "required": false
+        },
+        {
+          "name": "lang",
+          "type": "string | undefined",
+          "required": false
+        },
+        {
+          "name": "style",
+          "type": "StyleProp<ViewStyle> | undefined",
+          "required": false
+        },
+        {
+          "name": "testID",
+          "type": "string | undefined",
+          "required": false
+        },
+        {
+          "name": "title",
+          "type": "string | undefined",
+          "required": false
+        }
+      ],
+      "propsFrom": "./dist/components/html/semantic.web.d.ts",
+      "inheritedProps": {
+        "count": 0,
+        "from": [],
+        "sources": []
+      },
+      "otherContracts": [],
+      "signatures": [
+        "export declare const TableRow: (props: SemanticTableProps) => ReactElement<unknown, string | import(\"react\").JSXElementConstructor<any>>;"
+      ],
+      "example": {
+        "status": "platform example; runtime verification pending",
+        "code": "import * as React from \"react\";\nimport { Text } from \"react-native\";\nimport { TableRow as Component } from \"@nyc-tron/ui/components/html\";\n\n// Minimal controlled data. Connect callbacks to your app's Zustand store.\nconst props = {\n    ...({ ...({ ...({  }), ...({  }) }), ...({  }) }),\n} satisfies React.ComponentProps<typeof Component>;\n\nexport default function Example() {\n  return <Component {...props} />;\n}\n",
+        "limitations": []
+      },
+      "accessibility": [
+        "Provide a meaningful accessible name for interactive content. Preserve focus order, text scaling and reduced-motion preferences.",
+        "The platform table records measured support, not screen-reader speech or physical input acceptance.",
+        "Source-declared roles: banner. Verify the active role, name and value in the mounted host; source inspection is not assistive-technology output.",
+        "Exercise keyboard focus, activation, disabled state and Escape/dismissal in the consuming app."
+      ],
+      "declarationIdentities": [
+        "@nyc-tron/ui/dist/components/html/semantic.web.d.ts#TableRow"
+      ]
+    },
+    {
       "name": "ui-text-736894052e",
       "id": "@nyc-tron/ui/components/html#Text",
       "title": "Text",
@@ -15203,6 +16888,109 @@
       ],
       "declarationIdentities": [
         "@nyc-tron/ui/dist/components/layout/AdaptiveColumns.d.ts#AdaptiveColumns"
+      ]
+    },
+    {
+      "name": "ui-collapsible-b1842ca55a",
+      "id": "@nyc-tron/ui/components/layout/Collapsible#Collapsible",
+      "title": "Collapsible",
+      "symbol": "Collapsible",
+      "description": "Collapsible is a general component exported by @nyc-tron/ui. Its public contract is shown below; the consuming app owns its appearance and state.",
+      "package": "@nyc-tron/ui",
+      "importPath": "@nyc-tron/ui/components/layout/Collapsible",
+      "import": "import { Collapsible } from \"@nyc-tron/ui/components/layout/Collapsible\";",
+      "preferred": true,
+      "preferredId": null,
+      "aliases": [],
+      "category": "general components",
+      "group": "ui-layout",
+      "docs": "llms/ui-layout.txt",
+      "stability": {
+        "label": null,
+        "proposed": "preview",
+        "ownerConfirmation": "pending",
+        "reason": "Shipped public component proposed as preview until its individual library evidence packet and owner-confirmed semver promise are complete."
+      },
+      "platforms": {
+        "ios": "not verified",
+        "android": "not verified",
+        "web": "not verified",
+        "macos": "not verified",
+        "windows": "not verified",
+        "visionos": "not verified",
+        "quest": "not verified",
+        "pico": "not verified"
+      },
+      "platformEvidence": [],
+      "props": [
+        {
+          "name": "bodyClassName",
+          "type": "string | undefined",
+          "required": false
+        },
+        {
+          "name": "children",
+          "type": "React.ReactNode",
+          "required": false
+        },
+        {
+          "name": "className",
+          "type": "string | undefined",
+          "required": false
+        },
+        {
+          "name": "disabled",
+          "type": "boolean | undefined",
+          "required": false
+        },
+        {
+          "name": "headerClassName",
+          "type": "string | undefined",
+          "required": false
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "onOpenChange",
+          "type": "(open: boolean) => void",
+          "required": true
+        },
+        {
+          "name": "open",
+          "type": "boolean",
+          "required": true
+        },
+        {
+          "name": "testID",
+          "type": "string | undefined",
+          "required": false
+        }
+      ],
+      "propsFrom": "./dist/components/layout/Collapsible.d.ts",
+      "inheritedProps": {
+        "count": 0,
+        "from": [],
+        "sources": []
+      },
+      "otherContracts": [],
+      "signatures": [
+        "export declare function Collapsible({ label, open, onOpenChange, children, disabled, className, headerClassName, bodyClassName, testID }: CollapsibleProps): import(\"react\").JSX.Element;"
+      ],
+      "example": {
+        "status": "platform example; runtime verification pending",
+        "code": "import * as React from \"react\";\nimport { Text } from \"react-native\";\nimport { Collapsible as Component } from \"@nyc-tron/ui/components/layout/Collapsible\";\n\n// Minimal controlled data. Connect callbacks to your app's Zustand store.\nconst props = {\n    \"label\": \"Example\",\n    \"onOpenChange\": () => {},\n    \"open\": false,\n} satisfies React.ComponentProps<typeof Component>;\n\nexport default function Example() {\n  return <Component {...props} />;\n}\n",
+        "limitations": []
+      },
+      "accessibility": [
+        "Provide a meaningful accessible name for interactive content. Preserve focus order, text scaling and reduced-motion preferences.",
+        "The platform table records measured support, not screen-reader speech or physical input acceptance.",
+        "Source-declared roles: button. Verify the active role, name and value in the mounted host; source inspection is not assistive-technology output."
+      ],
+      "declarationIdentities": [
+        "@nyc-tron/ui/dist/components/layout/Collapsible.d.ts#Collapsible"
       ]
     },
     {
