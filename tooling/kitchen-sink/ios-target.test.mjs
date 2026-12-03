@@ -28,7 +28,10 @@ test('each iOS mode uses fresh default driver installation while Android behavio
 });
 test('the kitchen workflow invokes and retains its exact target preparation', () => {
   const workflow=readFileSync(new URL('../../.github/workflows/kitchen-sink.yml',import.meta.url),'utf8').replace(/\r\n/g,'\n');
-  assert.match(workflow,/run: node tooling\/kitchen-sink\/prepare-ios\.mjs/);
+  assert.match(workflow,/native-proof\.mjs[^\n]+--platform ios --app "\$app"/);
+  const collector=readFileSync(new URL('./native-proof.mjs',import.meta.url),'utf8');
+  assert.match(collector,/prepareKitchenIos\(\{ app \}\)\.udid/);
+  assert.match(collector,/requireKitchenIosExecutionTarget\(junitText, device\)/);
   assert.doesNotMatch(workflow,/run: node tooling\/native\/prewarm-ios\.mjs/);
   assert.match(workflow,/name: kitchen-ios-target/);
   assert.match(workflow,/path: \$\{\{ runner.temp \}\}\/kitchen-ios-target\//);

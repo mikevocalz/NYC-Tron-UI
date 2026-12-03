@@ -69,14 +69,15 @@ test('workflow preflight precedes expensive build and boot while native-proof re
   const workflow=readFileSync(new URL('../../.github/workflows/kitchen-sink.yml',import.meta.url),'utf8').replace(/\r\n/g,'\n').split('\n  ios:')[1];
   assert.ok(workflow.indexOf('install-maestro.mjs')<workflow.indexOf('maestro-preflight.mjs'));
   assert.ok(workflow.indexOf('maestro-preflight.mjs')<workflow.indexOf('Generate and compile'));
-  assert.ok(workflow.indexOf('maestro-preflight.mjs')<workflow.indexOf('prepare-ios.mjs'));
+  assert.ok(workflow.indexOf('Generate and compile')<workflow.indexOf('native-proof.mjs'));
+  assert.match(workflow,/native-proof\.mjs[^\n]+--platform ios --app "\$app"/);
   assert.match(workflow,/if: always\(\)\n        with:\n          name: kitchen-maestro-preflight/);
   const native=readFileSync(new URL('./native-proof.mjs',import.meta.url),'utf8');
-  assert.match(native,/verifyMaestroVersion\(\{ maestro, output \}\)/);
+  assert.match(native,/verifyMaestroVersion\(\{ maestro, output \}\);\n  if \(app\) device = prepareKitchenIos\(\{ app \}\).udid;/);
   assert.match(native,/timeout: 600000/);
 });
 
-test('both early and postboot probes share one guarded watcher and unchanged strict cap', () => {
+test('both early and pre-device proofs share one guarded watcher and unchanged strict cap', () => {
  const allowed={output:'/owned/proof',platform:'darwin',env:{GITHUB_ACTIONS:'true',RUNNER_TEMP:'/owned',JAVA_HOME:'/pinned'}};
  assert.equal(diagnosticWatchdogAllowed(allowed),true);
  for(const changed of [{platform:'linux'},{output:'/owned-foreign/proof'},{env:{...allowed.env,GITHUB_ACTIONS:'false'}},{env:{...allowed.env,JAVA_HOME:''}}]) assert.equal(diagnosticWatchdogAllowed({...allowed,...changed}),false);
