@@ -1,0 +1,40 @@
+plugins {
+  id 'com.android.library'
+  id 'expo-module-gradle-plugin'
+}
+
+group = 'com.nyctron'
+version = '0.1.0'
+
+/*
+ * Expo Modules 2, the same setup as @nyc-tron/reserved-regions: `v2 true`
+ * applies the io.github.expo.modules.v2 compiler plugin, and the module is
+ * found through ExpoModulesV2ModuleList, so it stays out of
+ * "android.modules" in expo-module.config.json.
+ *
+ * Jetpack XR: the stable 1.0.0 Runtime and SceneCore lines from Google Maven
+ * (androidx/xr/runtime/runtime/maven-metadata.xml and
+ * androidx/xr/scenecore/scenecore/maven-metadata.xml, read 2026-12-03). Every
+ * API this module calls exists in those two artifacts; no preview artifact is
+ * needed. On a device without the Android XR system features the module never
+ * calls into them.
+ */
+expoModule {
+  canBePublished false
+  v2 true
+}
+
+android {
+  namespace "com.nyctron.spatialandroidxr"
+  defaultConfig {
+    versionCode 1
+    versionName "0.1.0"
+  }
+}
+
+dependencies {
+  // LifecycleEventListener, PermissionAwareActivity; the host app's react-android.
+  implementation 'com.facebook.react:react-android'
+  implementation "androidx.xr.runtime:runtime:1.0.0"
+  implementation "androidx.xr.scenecore:scenecore:1.0.0"
+}

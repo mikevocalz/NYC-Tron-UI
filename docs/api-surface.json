@@ -13,6 +13,7 @@
     "./presets/tron",
     "./spatial",
     "./spatial-interactions",
+    "./spatial-provider",
     "./theme",
     "./theme.css",
     "./window-chrome",
@@ -87,6 +88,9 @@
     ".",
     "./ReservedRegionsOverride",
     "./payload"
+  ],
+  "@nyc-tron/spatial-android-xr": [
+    "."
   ],
   "@nyc-tron/ui": [
     ".",

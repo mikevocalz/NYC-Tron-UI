@@ -149,11 +149,53 @@
             "Runtime": [
               "@nyc-tron/core/dist/navigation.d.ts#Runtime"
             ],
+            "SpatialCapabilities": [
+              "@nyc-tron/core/dist/spatial-provider.d.ts#SpatialCapabilities"
+            ],
+            "SpatialMode": [
+              "@nyc-tron/core/dist/spatial-provider.d.ts#SpatialMode"
+            ],
             "SpatialModelHandoff": [
               "@nyc-tron/core/dist/spatial-interactions.d.ts#SpatialModelHandoff"
             ],
             "SpatialPanelSpec": [
               "@nyc-tron/core/dist/spatial.d.ts#SpatialPanelSpec"
+            ],
+            "SpatialPermission": [
+              "@nyc-tron/core/dist/spatial-provider.d.ts#SpatialPermission"
+            ],
+            "SpatialPermissionState": [
+              "@nyc-tron/core/dist/spatial-provider.d.ts#SpatialPermissionState"
+            ],
+            "SpatialPlatform": [
+              "@nyc-tron/core/dist/spatial-provider.d.ts#SpatialPlatform"
+            ],
+            "SpatialProvider": [
+              "@nyc-tron/core/dist/spatial-provider.d.ts#SpatialProvider"
+            ],
+            "SpatialProviderChoice": [
+              "@nyc-tron/core/dist/spatial-provider.d.ts#SpatialProviderChoice"
+            ],
+            "SpatialSession": [
+              "@nyc-tron/core/dist/spatial-provider.d.ts#SpatialSession"
+            ],
+            "SpatialSessionEvent": [
+              "@nyc-tron/core/dist/spatial-provider.d.ts#SpatialSessionEvent"
+            ],
+            "SpatialSessionSnapshot": [
+              "@nyc-tron/core/dist/spatial-provider.d.ts#SpatialSessionSnapshot"
+            ],
+            "SpatialSessionState": [
+              "@nyc-tron/core/dist/spatial-provider.d.ts#SpatialSessionState"
+            ],
+            "SpatialStartRequest": [
+              "@nyc-tron/core/dist/spatial-provider.d.ts#SpatialStartRequest"
+            ],
+            "SpatialStartResult": [
+              "@nyc-tron/core/dist/spatial-provider.d.ts#SpatialStartResult"
+            ],
+            "SpatialUnavailableReason": [
+              "@nyc-tron/core/dist/spatial-provider.d.ts#SpatialUnavailableReason"
             ],
             "TRON_NATIVE_METRICS": [
               "@nyc-tron/core/dist/theme.d.ts#TRON_NATIVE_METRICS"
@@ -212,6 +254,12 @@
             "advancedNativeCatalog": [
               "@nyc-tron/core/dist/advanced-catalog.d.ts#advancedNativeCatalog"
             ],
+            "chooseSpatialProvider": [
+              "@nyc-tron/core/dist/spatial-provider.d.ts#chooseSpatialProvider"
+            ],
+            "createSpatialSession": [
+              "@nyc-tron/core/dist/spatial-provider.d.ts#createSpatialSession"
+            ],
             "createTronTheme": [
               "@nyc-tron/core/dist/theme.d.ts#createTronTheme"
             ],
@@ -233,8 +281,14 @@
             "foldPostureFromRegions": [
               "@nyc-tron/core/dist/folds.d.ts#foldPostureFromRegions"
             ],
+            "missingSpatialPermissions": [
+              "@nyc-tron/core/dist/spatial-provider.d.ts#missingSpatialPermissions"
+            ],
             "nearestSpatialHit": [
               "@nyc-tron/core/dist/spatial-interactions.d.ts#nearestSpatialHit"
+            ],
+            "nextSpatialSessionState": [
+              "@nyc-tron/core/dist/spatial-provider.d.ts#nextSpatialSessionState"
             ],
             "parseModelHandoffParams": [
               "@nyc-tron/core/dist/spatial-interactions.d.ts#parseModelHandoffParams"
@@ -260,6 +314,9 @@
             "resolveVerticalMultiFoldPanePlan": [
               "@nyc-tron/core/dist/folds.d.ts#resolveVerticalMultiFoldPanePlan"
             ],
+            "spatialModes": [
+              "@nyc-tron/core/dist/spatial-provider.d.ts#spatialModes"
+            ],
             "themeCssVariables": [
               "@nyc-tron/core/dist/theme.d.ts#themeCssVariables"
             ],
@@ -280,6 +337,9 @@
             ],
             "validateSpatialPanelSet": [
               "@nyc-tron/core/dist/spatial.d.ts#validateSpatialPanelSet"
+            ],
+            "validateSpatialStartRequest": [
+              "@nyc-tron/core/dist/spatial-provider.d.ts#validateSpatialStartRequest"
             ],
             "validateTheme": [
               "@nyc-tron/core/dist/theme.d.ts#validateTheme"
@@ -616,6 +676,78 @@
             ],
             "validateModelHandoff": [
               "@nyc-tron/core/dist/spatial-interactions.d.ts#validateModelHandoff"
+            ]
+          }
+        }
+      ],
+      "./spatial-provider": [
+        {
+          "target": "./dist/spatial-provider.d.ts",
+          "conditions": {
+            "types": "./dist/spatial-provider.d.ts",
+            "react-native": "./dist/spatial-provider.js",
+            "default": "./dist/spatial-provider.js"
+          },
+          "symbols": {
+            "SpatialCapabilities": [
+              "@nyc-tron/core/dist/spatial-provider.d.ts#SpatialCapabilities"
+            ],
+            "SpatialMode": [
+              "@nyc-tron/core/dist/spatial-provider.d.ts#SpatialMode"
+            ],
+            "SpatialPermission": [
+              "@nyc-tron/core/dist/spatial-provider.d.ts#SpatialPermission"
+            ],
+            "SpatialPermissionState": [
+              "@nyc-tron/core/dist/spatial-provider.d.ts#SpatialPermissionState"
+            ],
+            "SpatialPlatform": [
+              "@nyc-tron/core/dist/spatial-provider.d.ts#SpatialPlatform"
+            ],
+            "SpatialProvider": [
+              "@nyc-tron/core/dist/spatial-provider.d.ts#SpatialProvider"
+            ],
+            "SpatialProviderChoice": [
+              "@nyc-tron/core/dist/spatial-provider.d.ts#SpatialProviderChoice"
+            ],
+            "SpatialSession": [
+              "@nyc-tron/core/dist/spatial-provider.d.ts#SpatialSession"
+            ],
+            "SpatialSessionEvent": [
+              "@nyc-tron/core/dist/spatial-provider.d.ts#SpatialSessionEvent"
+            ],
+            "SpatialSessionSnapshot": [
+              "@nyc-tron/core/dist/spatial-provider.d.ts#SpatialSessionSnapshot"
+            ],
+            "SpatialSessionState": [
+              "@nyc-tron/core/dist/spatial-provider.d.ts#SpatialSessionState"
+            ],
+            "SpatialStartRequest": [
+              "@nyc-tron/core/dist/spatial-provider.d.ts#SpatialStartRequest"
+            ],
+            "SpatialStartResult": [
+              "@nyc-tron/core/dist/spatial-provider.d.ts#SpatialStartResult"
+            ],
+            "SpatialUnavailableReason": [
+              "@nyc-tron/core/dist/spatial-provider.d.ts#SpatialUnavailableReason"
+            ],
+            "chooseSpatialProvider": [
+              "@nyc-tron/core/dist/spatial-provider.d.ts#chooseSpatialProvider"
+            ],
+            "createSpatialSession": [
+              "@nyc-tron/core/dist/spatial-provider.d.ts#createSpatialSession"
+            ],
+            "missingSpatialPermissions": [
+              "@nyc-tron/core/dist/spatial-provider.d.ts#missingSpatialPermissions"
+            ],
+            "nextSpatialSessionState": [
+              "@nyc-tron/core/dist/spatial-provider.d.ts#nextSpatialSessionState"
+            ],
+            "spatialModes": [
+              "@nyc-tron/core/dist/spatial-provider.d.ts#spatialModes"
+            ],
+            "validateSpatialStartRequest": [
+              "@nyc-tron/core/dist/spatial-provider.d.ts#validateSpatialStartRequest"
             ]
           }
         }
@@ -2781,6 +2913,84 @@
             ],
             "windowControlsEqual": [
               "@nyc-tron/reserved-regions/dist/payload.d.ts#windowControlsEqual"
+            ]
+          }
+        }
+      ]
+    },
+    "@nyc-tron/spatial-android-xr": {
+      ".": [
+        {
+          "target": "./dist/index.d.ts",
+          "conditions": {
+            "types": "./dist/index.d.ts",
+            "browser": "./dist/index.js",
+            "react-native": "./dist/index.native.js",
+            "default": "./dist/index.js"
+          },
+          "symbols": {
+            "ANDROID_XR_PERMISSIONS": [
+              "@nyc-tron/spatial-android-xr/dist/mapping.d.ts#ANDROID_XR_PERMISSIONS"
+            ],
+            "AndroidXrNative": [
+              "@nyc-tron/spatial-android-xr/dist/native-records.d.ts#AndroidXrNative"
+            ],
+            "AndroidXrProviderOptions": [
+              "@nyc-tron/spatial-android-xr/dist/provider.d.ts#AndroidXrProviderOptions"
+            ],
+            "JETPACK_XR_VERSIONS": [
+              "@nyc-tron/spatial-android-xr/dist/native-records.d.ts#JETPACK_XR_VERSIONS"
+            ],
+            "NATIVE_MODULE_NAME": [
+              "@nyc-tron/spatial-android-xr/dist/native-records.d.ts#NATIVE_MODULE_NAME"
+            ],
+            "NativeDetection": [
+              "@nyc-tron/spatial-android-xr/dist/native-records.d.ts#NativeDetection"
+            ],
+            "NativePermissionState": [
+              "@nyc-tron/spatial-android-xr/dist/native-records.d.ts#NativePermissionState"
+            ],
+            "NativeSessionCreation": [
+              "@nyc-tron/spatial-android-xr/dist/native-records.d.ts#NativeSessionCreation"
+            ],
+            "NativeSessionEvent": [
+              "@nyc-tron/spatial-android-xr/dist/native-records.d.ts#NativeSessionEvent"
+            ],
+            "NativeStartResult": [
+              "@nyc-tron/spatial-android-xr/dist/native-records.d.ts#NativeStartResult"
+            ],
+            "NativeSubscription": [
+              "@nyc-tron/spatial-android-xr/dist/native-records.d.ts#NativeSubscription"
+            ],
+            "androidPermissionsFor": [
+              "@nyc-tron/spatial-android-xr/dist/mapping.d.ts#androidPermissionsFor"
+            ],
+            "capabilitiesFromNative": [
+              "@nyc-tron/spatial-android-xr/dist/mapping.d.ts#capabilitiesFromNative"
+            ],
+            "createAndroidXrProvider": [
+              "@nyc-tron/spatial-android-xr/dist/provider.d.ts#createAndroidXrProvider"
+            ],
+            "createAndroidXrSpatialProvider": [
+              "@nyc-tron/spatial-android-xr/dist/index.d.ts#createAndroidXrSpatialProvider"
+            ],
+            "isAndroidXrModuleLinked": [
+              "@nyc-tron/spatial-android-xr/dist/index.d.ts#isAndroidXrModuleLinked"
+            ],
+            "modesFromNative": [
+              "@nyc-tron/spatial-android-xr/dist/mapping.d.ts#modesFromNative"
+            ],
+            "permissionStatesFromNative": [
+              "@nyc-tron/spatial-android-xr/dist/mapping.d.ts#permissionStatesFromNative"
+            ],
+            "sessionEventFromNative": [
+              "@nyc-tron/spatial-android-xr/dist/mapping.d.ts#sessionEventFromNative"
+            ],
+            "startFallbackFromNative": [
+              "@nyc-tron/spatial-android-xr/dist/mapping.d.ts#startFallbackFromNative"
+            ],
+            "unavailableReason": [
+              "@nyc-tron/spatial-android-xr/dist/mapping.d.ts#unavailableReason"
             ]
           }
         }
@@ -7356,6 +7566,206 @@
         "@nyc-tron/core/dist/spatial-interactions.d.ts#SpatialModelHandoff"
       ]
     },
+    "@nyc-tron/core/dist/spatial-provider.d.ts#SpatialCapabilities": {
+      "signatures": [
+        "export interface SpatialCapabilities {\n    readonly platform: SpatialPlatform;\n    readonly available: boolean;\n    readonly modes: readonly SpatialMode[];\n    readonly reason?: SpatialUnavailableReason;\n    readonly permissions: Readonly<Partial<Record<SpatialPermission, SpatialPermissionState>>>;\n    readonly details: Readonly<Record<string, string | number | boolean>>;\n}"
+      ],
+      "references": [
+        "@nyc-tron/core/dist/spatial-provider.d.ts#SpatialMode",
+        "@nyc-tron/core/dist/spatial-provider.d.ts#SpatialPermission",
+        "@nyc-tron/core/dist/spatial-provider.d.ts#SpatialPermissionState",
+        "@nyc-tron/core/dist/spatial-provider.d.ts#SpatialPlatform",
+        "@nyc-tron/core/dist/spatial-provider.d.ts#SpatialUnavailableReason",
+        "typescript@6.0.3/lib/lib.es5.d.ts#Partial",
+        "typescript@6.0.3/lib/lib.es5.d.ts#Readonly",
+        "typescript@6.0.3/lib/lib.es5.d.ts#Record"
+      ]
+    },
+    "@nyc-tron/core/dist/spatial-provider.d.ts#SpatialMode": {
+      "signatures": [
+        "export type SpatialMode = \"window\" | \"volume\" | \"immersive-vr\" | \"immersive-ar\";"
+      ],
+      "references": []
+    },
+    "@nyc-tron/core/dist/spatial-provider.d.ts#SpatialPermission": {
+      "signatures": [
+        "export type SpatialPermission = \"hand-tracking\" | \"scene-understanding\" | \"eye-tracking\" | \"head-tracking\" | \"spatial-anchors\" | \"camera\";"
+      ],
+      "references": []
+    },
+    "@nyc-tron/core/dist/spatial-provider.d.ts#SpatialPermissionState": {
+      "signatures": [
+        "export type SpatialPermissionState = \"granted\" | \"denied\" | \"prompt\" | \"unsupported\";"
+      ],
+      "references": []
+    },
+    "@nyc-tron/core/dist/spatial-provider.d.ts#SpatialPlatform": {
+      "signatures": [
+        "export type SpatialPlatform = \"android-xr\" | \"visionos\" | \"quest\" | \"pico-os6\" | \"pico-openxr\" | \"viro\" | \"webxr\";"
+      ],
+      "references": []
+    },
+    "@nyc-tron/core/dist/spatial-provider.d.ts#SpatialProvider": {
+      "signatures": [
+        "export interface SpatialProvider {\n    readonly platform: SpatialPlatform;\n    detect(): Promise<SpatialCapabilities>;\n    requestPermissions(permissions: readonly SpatialPermission[]): Promise<Readonly<Partial<Record<SpatialPermission, SpatialPermissionState>>>>;\n    start(request: SpatialStartRequest): Promise<SpatialStartResult>;\n}"
+      ],
+      "references": [
+        "@nyc-tron/core/dist/spatial-provider.d.ts#SpatialCapabilities",
+        "@nyc-tron/core/dist/spatial-provider.d.ts#SpatialPermission",
+        "@nyc-tron/core/dist/spatial-provider.d.ts#SpatialPermissionState",
+        "@nyc-tron/core/dist/spatial-provider.d.ts#SpatialPlatform",
+        "@nyc-tron/core/dist/spatial-provider.d.ts#SpatialStartRequest",
+        "@nyc-tron/core/dist/spatial-provider.d.ts#SpatialStartResult",
+        "typescript@6.0.3/lib/lib.es2015.iterable.d.ts#Promise",
+        "typescript@6.0.3/lib/lib.es2015.promise.d.ts#Promise",
+        "typescript@6.0.3/lib/lib.es2015.symbol.wellknown.d.ts#Promise",
+        "typescript@6.0.3/lib/lib.es2018.promise.d.ts#Promise",
+        "typescript@6.0.3/lib/lib.es5.d.ts#Partial",
+        "typescript@6.0.3/lib/lib.es5.d.ts#Promise",
+        "typescript@6.0.3/lib/lib.es5.d.ts#Readonly",
+        "typescript@6.0.3/lib/lib.es5.d.ts#Record"
+      ]
+    },
+    "@nyc-tron/core/dist/spatial-provider.d.ts#SpatialProviderChoice": {
+      "signatures": [
+        "export interface SpatialProviderChoice {\n    readonly provider: SpatialProvider | null;\n    readonly capabilities: readonly SpatialCapabilities[];\n    readonly fallbackReason?: SpatialUnavailableReason | \"mode-unsupported\";\n}"
+      ],
+      "references": [
+        "@nyc-tron/core/dist/spatial-provider.d.ts#SpatialCapabilities",
+        "@nyc-tron/core/dist/spatial-provider.d.ts#SpatialProvider",
+        "@nyc-tron/core/dist/spatial-provider.d.ts#SpatialUnavailableReason"
+      ]
+    },
+    "@nyc-tron/core/dist/spatial-provider.d.ts#SpatialSession": {
+      "signatures": [
+        "export interface SpatialSession {\n    readonly id: string;\n    readonly platform: SpatialPlatform;\n    readonly mode: SpatialMode;\n    snapshot(): SpatialSessionSnapshot;\n    subscribe(listener: (snapshot: SpatialSessionSnapshot) => void): () => void;\n    end(): Promise<void>;\n}"
+      ],
+      "references": [
+        "@nyc-tron/core/dist/spatial-provider.d.ts#SpatialMode",
+        "@nyc-tron/core/dist/spatial-provider.d.ts#SpatialPlatform",
+        "@nyc-tron/core/dist/spatial-provider.d.ts#SpatialSessionSnapshot",
+        "typescript@6.0.3/lib/lib.es2015.iterable.d.ts#Promise",
+        "typescript@6.0.3/lib/lib.es2015.promise.d.ts#Promise",
+        "typescript@6.0.3/lib/lib.es2015.symbol.wellknown.d.ts#Promise",
+        "typescript@6.0.3/lib/lib.es2018.promise.d.ts#Promise",
+        "typescript@6.0.3/lib/lib.es5.d.ts#Promise"
+      ]
+    },
+    "@nyc-tron/core/dist/spatial-provider.d.ts#SpatialSessionEvent": {
+      "signatures": [
+        "export type SpatialSessionEvent = {\n    readonly type: \"started\";\n} | {\n    readonly type: \"paused\";\n    readonly reason: \"hidden\" | \"app-background\" | \"system\";\n} | {\n    readonly type: \"resumed\";\n} | {\n    readonly type: \"ended\";\n    readonly reason: \"user\" | \"app\";\n} | {\n    readonly type: \"lost\";\n    readonly reason: string;\n};"
+      ],
+      "references": []
+    },
+    "@nyc-tron/core/dist/spatial-provider.d.ts#SpatialSessionSnapshot": {
+      "signatures": [
+        "export interface SpatialSessionSnapshot {\n    readonly id: string;\n    readonly platform: SpatialPlatform;\n    readonly mode: SpatialMode;\n    readonly state: SpatialSessionState;\n    readonly reason?: string;\n}"
+      ],
+      "references": [
+        "@nyc-tron/core/dist/spatial-provider.d.ts#SpatialMode",
+        "@nyc-tron/core/dist/spatial-provider.d.ts#SpatialPlatform",
+        "@nyc-tron/core/dist/spatial-provider.d.ts#SpatialSessionState"
+      ]
+    },
+    "@nyc-tron/core/dist/spatial-provider.d.ts#SpatialSessionState": {
+      "signatures": [
+        "export type SpatialSessionState = \"starting\" | \"active\" | \"paused\" | \"ended\" | \"lost\";"
+      ],
+      "references": []
+    },
+    "@nyc-tron/core/dist/spatial-provider.d.ts#SpatialStartRequest": {
+      "signatures": [
+        "export interface SpatialStartRequest {\n    readonly mode: SpatialMode;\n    readonly panel?: SpatialPanelSpec;\n    readonly requiredPermissions?: readonly SpatialPermission[];\n    readonly optionalPermissions?: readonly SpatialPermission[];\n}"
+      ],
+      "references": [
+        "@nyc-tron/core/dist/spatial-provider.d.ts#SpatialMode",
+        "@nyc-tron/core/dist/spatial-provider.d.ts#SpatialPermission",
+        "@nyc-tron/core/dist/spatial.d.ts#SpatialPanelSpec"
+      ]
+    },
+    "@nyc-tron/core/dist/spatial-provider.d.ts#SpatialStartResult": {
+      "signatures": [
+        "export type SpatialStartResult = {\n    readonly kind: \"started\";\n    readonly session: SpatialSession;\n} | {\n    readonly kind: \"fallback\";\n    readonly reason: SpatialUnavailableReason | \"mode-unsupported\" | \"busy\" | \"start-failed\";\n    readonly message?: string;\n};"
+      ],
+      "references": [
+        "@nyc-tron/core/dist/spatial-provider.d.ts#SpatialSession",
+        "@nyc-tron/core/dist/spatial-provider.d.ts#SpatialUnavailableReason"
+      ]
+    },
+    "@nyc-tron/core/dist/spatial-provider.d.ts#SpatialUnavailableReason": {
+      "signatures": [
+        "export type SpatialUnavailableReason = \"not-this-platform\" | \"runtime-missing\" | \"feature-missing\" | \"insecure-context\" | \"permission-denied\" | \"policy-blocked\" | \"unknown\";"
+      ],
+      "references": []
+    },
+    "@nyc-tron/core/dist/spatial-provider.d.ts#chooseSpatialProvider": {
+      "signatures": [
+        "export declare function chooseSpatialProvider(providers: readonly SpatialProvider[], mode: SpatialMode): Promise<SpatialProviderChoice>;"
+      ],
+      "references": [
+        "@nyc-tron/core/dist/spatial-provider.d.ts#SpatialMode",
+        "@nyc-tron/core/dist/spatial-provider.d.ts#SpatialProvider",
+        "@nyc-tron/core/dist/spatial-provider.d.ts#SpatialProviderChoice",
+        "typescript@6.0.3/lib/lib.es2015.iterable.d.ts#Promise",
+        "typescript@6.0.3/lib/lib.es2015.promise.d.ts#Promise",
+        "typescript@6.0.3/lib/lib.es2015.symbol.wellknown.d.ts#Promise",
+        "typescript@6.0.3/lib/lib.es2018.promise.d.ts#Promise",
+        "typescript@6.0.3/lib/lib.es5.d.ts#Promise"
+      ]
+    },
+    "@nyc-tron/core/dist/spatial-provider.d.ts#createSpatialSession": {
+      "signatures": [
+        "export declare function createSpatialSession(options: {\n    readonly id: string;\n    readonly platform: SpatialPlatform;\n    readonly mode: SpatialMode;\n    readonly endNative: () => Promise<void> | void;\n}): SpatialSession & {\n    emit(event: SpatialSessionEvent): void;\n};"
+      ],
+      "references": [
+        "@nyc-tron/core/dist/spatial-provider.d.ts#SpatialMode",
+        "@nyc-tron/core/dist/spatial-provider.d.ts#SpatialPlatform",
+        "@nyc-tron/core/dist/spatial-provider.d.ts#SpatialSession",
+        "@nyc-tron/core/dist/spatial-provider.d.ts#SpatialSessionEvent",
+        "typescript@6.0.3/lib/lib.es2015.iterable.d.ts#Promise",
+        "typescript@6.0.3/lib/lib.es2015.promise.d.ts#Promise",
+        "typescript@6.0.3/lib/lib.es2015.symbol.wellknown.d.ts#Promise",
+        "typescript@6.0.3/lib/lib.es2018.promise.d.ts#Promise",
+        "typescript@6.0.3/lib/lib.es5.d.ts#Promise"
+      ]
+    },
+    "@nyc-tron/core/dist/spatial-provider.d.ts#missingSpatialPermissions": {
+      "signatures": [
+        "export declare function missingSpatialPermissions(required: readonly SpatialPermission[], states: Readonly<Partial<Record<SpatialPermission, SpatialPermissionState>>>): SpatialPermission[];"
+      ],
+      "references": [
+        "@nyc-tron/core/dist/spatial-provider.d.ts#SpatialPermission",
+        "@nyc-tron/core/dist/spatial-provider.d.ts#SpatialPermissionState",
+        "typescript@6.0.3/lib/lib.es5.d.ts#Partial",
+        "typescript@6.0.3/lib/lib.es5.d.ts#Readonly",
+        "typescript@6.0.3/lib/lib.es5.d.ts#Record"
+      ]
+    },
+    "@nyc-tron/core/dist/spatial-provider.d.ts#nextSpatialSessionState": {
+      "signatures": [
+        "export declare function nextSpatialSessionState(state: SpatialSessionState, event: SpatialSessionEvent): SpatialSessionState;"
+      ],
+      "references": [
+        "@nyc-tron/core/dist/spatial-provider.d.ts#SpatialSessionEvent",
+        "@nyc-tron/core/dist/spatial-provider.d.ts#SpatialSessionState"
+      ]
+    },
+    "@nyc-tron/core/dist/spatial-provider.d.ts#spatialModes": {
+      "signatures": [
+        "export declare const spatialModes: readonly SpatialMode[];"
+      ],
+      "references": [
+        "@nyc-tron/core/dist/spatial-provider.d.ts#SpatialMode"
+      ]
+    },
+    "@nyc-tron/core/dist/spatial-provider.d.ts#validateSpatialStartRequest": {
+      "signatures": [
+        "export declare function validateSpatialStartRequest(request: SpatialStartRequest): SpatialStartRequest;"
+      ],
+      "references": [
+        "@nyc-tron/core/dist/spatial-provider.d.ts#SpatialStartRequest"
+      ]
+    },
     "@nyc-tron/core/dist/spatial.d.ts#SpatialPanelSpec": {
       "signatures": [
         "export interface SpatialPanelSpec {\n    readonly id: string;\n    readonly role: \"stage\" | \"toolbar\" | \"inspector\" | \"secondary\";\n    readonly anchor: \"world\" | \"head\" | \"hand\" | \"app-window\";\n    readonly units: \"meters\";\n    readonly width: number;\n    readonly height: number;\n    readonly distance: number;\n    readonly curveRadius?: number | null;\n}"
@@ -9697,6 +10107,185 @@
       ],
       "references": [
         "@nyc-tron/core/dist/window-chrome.d.ts#TitleBarInsets"
+      ]
+    },
+    "@nyc-tron/spatial-android-xr/dist/index.d.ts#createAndroidXrSpatialProvider": {
+      "signatures": [
+        "export declare function createAndroidXrSpatialProvider(): SpatialProvider;"
+      ],
+      "references": [
+        "@nyc-tron/core/dist/spatial-provider.d.ts#SpatialProvider"
+      ]
+    },
+    "@nyc-tron/spatial-android-xr/dist/index.d.ts#isAndroidXrModuleLinked": {
+      "signatures": [
+        "export declare function isAndroidXrModuleLinked(): boolean;"
+      ],
+      "references": []
+    },
+    "@nyc-tron/spatial-android-xr/dist/mapping.d.ts#ANDROID_XR_PERMISSIONS": {
+      "signatures": [
+        "export declare const ANDROID_XR_PERMISSIONS: Readonly<Record<SpatialPermission, string | null>>;"
+      ],
+      "references": [
+        "@nyc-tron/core/dist/spatial-provider.d.ts#SpatialPermission",
+        "typescript@6.0.3/lib/lib.es5.d.ts#Readonly",
+        "typescript@6.0.3/lib/lib.es5.d.ts#Record"
+      ]
+    },
+    "@nyc-tron/spatial-android-xr/dist/mapping.d.ts#androidPermissionsFor": {
+      "signatures": [
+        "export declare function androidPermissionsFor(permissions: readonly SpatialPermission[]): string[];"
+      ],
+      "references": [
+        "@nyc-tron/core/dist/spatial-provider.d.ts#SpatialPermission"
+      ]
+    },
+    "@nyc-tron/spatial-android-xr/dist/mapping.d.ts#capabilitiesFromNative": {
+      "signatures": [
+        "export declare function capabilitiesFromNative(detection: NativeDetection, permissions: Partial<Record<SpatialPermission, SpatialPermissionState>>): SpatialCapabilities;"
+      ],
+      "references": [
+        "@nyc-tron/core/dist/spatial-provider.d.ts#SpatialCapabilities",
+        "@nyc-tron/core/dist/spatial-provider.d.ts#SpatialPermission",
+        "@nyc-tron/core/dist/spatial-provider.d.ts#SpatialPermissionState",
+        "@nyc-tron/spatial-android-xr/dist/native-records.d.ts#NativeDetection",
+        "typescript@6.0.3/lib/lib.es5.d.ts#Partial",
+        "typescript@6.0.3/lib/lib.es5.d.ts#Record"
+      ]
+    },
+    "@nyc-tron/spatial-android-xr/dist/mapping.d.ts#modesFromNative": {
+      "signatures": [
+        "export declare function modesFromNative(detection: NativeDetection): SpatialMode[];"
+      ],
+      "references": [
+        "@nyc-tron/core/dist/spatial-provider.d.ts#SpatialMode",
+        "@nyc-tron/spatial-android-xr/dist/native-records.d.ts#NativeDetection"
+      ]
+    },
+    "@nyc-tron/spatial-android-xr/dist/mapping.d.ts#permissionStatesFromNative": {
+      "signatures": [
+        "export declare function permissionStatesFromNative(requested: readonly SpatialPermission[], records: readonly NativePermissionState[]): Partial<Record<SpatialPermission, SpatialPermissionState>>;"
+      ],
+      "references": [
+        "@nyc-tron/core/dist/spatial-provider.d.ts#SpatialPermission",
+        "@nyc-tron/core/dist/spatial-provider.d.ts#SpatialPermissionState",
+        "@nyc-tron/spatial-android-xr/dist/native-records.d.ts#NativePermissionState",
+        "typescript@6.0.3/lib/lib.es5.d.ts#Partial",
+        "typescript@6.0.3/lib/lib.es5.d.ts#Record"
+      ]
+    },
+    "@nyc-tron/spatial-android-xr/dist/mapping.d.ts#sessionEventFromNative": {
+      "signatures": [
+        "export declare function sessionEventFromNative(event: NativeSessionEvent): SpatialSessionEvent | null;"
+      ],
+      "references": [
+        "@nyc-tron/core/dist/spatial-provider.d.ts#SpatialSessionEvent",
+        "@nyc-tron/spatial-android-xr/dist/native-records.d.ts#NativeSessionEvent"
+      ]
+    },
+    "@nyc-tron/spatial-android-xr/dist/mapping.d.ts#startFallbackFromNative": {
+      "signatures": [
+        "export declare function startFallbackFromNative(result: NativeStartResult): Extract<SpatialStartResult, {\n    kind: \"fallback\";\n}> | null;"
+      ],
+      "references": [
+        "@nyc-tron/core/dist/spatial-provider.d.ts#SpatialStartResult",
+        "@nyc-tron/spatial-android-xr/dist/native-records.d.ts#NativeStartResult",
+        "typescript@6.0.3/lib/lib.es5.d.ts#Extract"
+      ]
+    },
+    "@nyc-tron/spatial-android-xr/dist/mapping.d.ts#unavailableReason": {
+      "signatures": [
+        "export declare function unavailableReason(detection: NativeDetection): SpatialUnavailableReason | undefined;"
+      ],
+      "references": [
+        "@nyc-tron/core/dist/spatial-provider.d.ts#SpatialUnavailableReason",
+        "@nyc-tron/spatial-android-xr/dist/native-records.d.ts#NativeDetection"
+      ]
+    },
+    "@nyc-tron/spatial-android-xr/dist/native-records.d.ts#AndroidXrNative": {
+      "signatures": [
+        "export interface AndroidXrNative {\n    detect(): Promise<NativeDetection>;\n    permissionStates(permissions: readonly string[]): Promise<readonly NativePermissionState[]>;\n    requestPermissions(permissions: readonly string[]): Promise<readonly NativePermissionState[]>;\n    startSession(mode: string, widthMeters: number | null, heightMeters: number | null): Promise<NativeStartResult>;\n    endSession(): Promise<void>;\n    addListener(eventName: \"session\", listener: (event: NativeSessionEvent) => void): NativeSubscription;\n}"
+      ],
+      "references": [
+        "@nyc-tron/spatial-android-xr/dist/native-records.d.ts#NativeDetection",
+        "@nyc-tron/spatial-android-xr/dist/native-records.d.ts#NativePermissionState",
+        "@nyc-tron/spatial-android-xr/dist/native-records.d.ts#NativeSessionEvent",
+        "@nyc-tron/spatial-android-xr/dist/native-records.d.ts#NativeStartResult",
+        "@nyc-tron/spatial-android-xr/dist/native-records.d.ts#NativeSubscription",
+        "typescript@6.0.3/lib/lib.es2015.iterable.d.ts#Promise",
+        "typescript@6.0.3/lib/lib.es2015.promise.d.ts#Promise",
+        "typescript@6.0.3/lib/lib.es2015.symbol.wellknown.d.ts#Promise",
+        "typescript@6.0.3/lib/lib.es2018.promise.d.ts#Promise",
+        "typescript@6.0.3/lib/lib.es5.d.ts#Promise"
+      ]
+    },
+    "@nyc-tron/spatial-android-xr/dist/native-records.d.ts#JETPACK_XR_VERSIONS": {
+      "signatures": [
+        "export declare const JETPACK_XR_VERSIONS: Readonly<{\n    \"androidx.xr.runtime:runtime\": \"1.0.0\";\n    \"androidx.xr.scenecore:scenecore\": \"1.0.0\";\n}>;"
+      ],
+      "references": [
+        "typescript@6.0.3/lib/lib.es5.d.ts#Readonly"
+      ]
+    },
+    "@nyc-tron/spatial-android-xr/dist/native-records.d.ts#NATIVE_MODULE_NAME": {
+      "signatures": [
+        "export declare const NATIVE_MODULE_NAME = \"NYCTronSpatialAndroidXR\";"
+      ],
+      "references": []
+    },
+    "@nyc-tron/spatial-android-xr/dist/native-records.d.ts#NativeDetection": {
+      "signatures": [
+        "export interface NativeDetection {\n    readonly sdkInt: number;\n    readonly featureSpatialApi: boolean;\n    readonly featureOpenXr: boolean;\n    readonly session: NativeSessionCreation;\n    readonly sessionDetail?: string | null;\n    readonly capabilities: readonly string[];\n    readonly fullSpace: boolean;\n    readonly passthroughOpacity?: number | null;\n    readonly activeMode?: string | null;\n}"
+      ],
+      "references": [
+        "@nyc-tron/spatial-android-xr/dist/native-records.d.ts#NativeSessionCreation"
+      ]
+    },
+    "@nyc-tron/spatial-android-xr/dist/native-records.d.ts#NativePermissionState": {
+      "signatures": [
+        "export interface NativePermissionState {\n    readonly permission: string;\n    readonly state: string;\n}"
+      ],
+      "references": []
+    },
+    "@nyc-tron/spatial-android-xr/dist/native-records.d.ts#NativeSessionCreation": {
+      "signatures": [
+        "export type NativeSessionCreation = \"ready\" | \"apk-required\" | \"unsupported-device\" | \"timed-out\" | \"failed\" | \"skipped\" | \"no-activity\";"
+      ],
+      "references": []
+    },
+    "@nyc-tron/spatial-android-xr/dist/native-records.d.ts#NativeSessionEvent": {
+      "signatures": [
+        "export interface NativeSessionEvent {\n    readonly type: string;\n    readonly reason?: string | null;\n}"
+      ],
+      "references": []
+    },
+    "@nyc-tron/spatial-android-xr/dist/native-records.d.ts#NativeStartResult": {
+      "signatures": [
+        "export interface NativeStartResult {\n    readonly fallback?: string | null;\n    readonly message?: string | null;\n}"
+      ],
+      "references": []
+    },
+    "@nyc-tron/spatial-android-xr/dist/native-records.d.ts#NativeSubscription": {
+      "signatures": [
+        "export interface NativeSubscription {\n    remove(): void;\n}"
+      ],
+      "references": []
+    },
+    "@nyc-tron/spatial-android-xr/dist/provider.d.ts#AndroidXrProviderOptions": {
+      "signatures": [
+        "export interface AndroidXrProviderOptions {\n    readonly runtime?: string;\n}"
+      ],
+      "references": []
+    },
+    "@nyc-tron/spatial-android-xr/dist/provider.d.ts#createAndroidXrProvider": {
+      "signatures": [
+        "export declare function createAndroidXrProvider(native: AndroidXrNative | null, options?: AndroidXrProviderOptions): SpatialProvider;"
+      ],
+      "references": [
+        "@nyc-tron/core/dist/spatial-provider.d.ts#SpatialProvider",
+        "@nyc-tron/spatial-android-xr/dist/native-records.d.ts#AndroidXrNative",
+        "@nyc-tron/spatial-android-xr/dist/provider.d.ts#AndroidXrProviderOptions"
       ]
     },
     "@nyc-tron/ui/dist/components/Button.d.ts#Button": {
@@ -16066,6 +16655,15 @@
       "symbol": "Exclude",
       "signatures": [
         "type Exclude<T, U> = T extends U ? never : T;"
+      ]
+    },
+    "typescript@6.0.3/lib/lib.es5.d.ts#Extract": {
+      "package": "typescript",
+      "version": "6.0.3",
+      "file": "lib/lib.es5.d.ts",
+      "symbol": "Extract",
+      "signatures": [
+        "type Extract<T, U> = T extends U ? T : never;"
       ]
     },
     "typescript@6.0.3/lib/lib.es5.d.ts#Float32Array": {
