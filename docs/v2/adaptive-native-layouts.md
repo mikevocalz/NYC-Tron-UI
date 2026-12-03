@@ -1,16 +1,61 @@
 # Adaptive layouts, native navigation and input
 
-Baseline: NYC-Tron main f3cf985c694392edd51d41556fb926bec0910da8. Target: v2/nitro-ui-port. This draft starts work; no implementation or device acceptance is implied by the plan.
+Baseline: NYC-Tron main f3cf985c694392edd51d41556fb926bec0910da8. Target: v2/nitro-ui-port.
 
-Retain core/navigation, folds, pane-plan, overlays, window-chrome and geometry as authoritative. Port panes, reserved-regions and native navigation/controls around those functions. Verify current source and the consuming app's exact policy before changing behavior.
+## What ships
 
-- Preserve Master/Detail/Inspector ownership, SplitView, AdaptivePaneHost, ContentFrame, adaptive columns, pane ratios, sheets, docking and window lifecycle. Measure actual container coordinates; normalize density once. Keep product state/session above stable mounted panes. Never fabricate hinge geometry.
-- Ordinary native phones retain authored tabs; foldable/dual-screen/tablet/headset right rail is physical right including RTL and folded cover. Preserve explicit product-specific Apple portrait exceptions only where already authorized; do not infer them from width. Windows left collapsible drawer; AppKit sidebar; web header and compact tabs. Respect app-authored drawer contents and existing router ownership.
-- Read actual SwiftUI/UIKit reserved-region APIs and Android WindowManager FoldingFeature, WindowInsets, current Jetpack adaptive layouts. Keep existing web viewport segments. Test zero-width folds, multi-hinges, safe regions, keyboard, posture changes, RTL, touch targets and resize without remounting.
-- Native gestures, keyboard shortcuts, stylus/palm rejection, haptics, drag cancellation, accessibility focus, reduced motion, menu/popover positioning. Port existing native code before inventing a replacement.
-- Acceptance: same pane-plan fixtures on all hosts, real simulator and device screenshots, active draft and call/media state preserved, physical right rail on supported devices; use current reference examples. No fake hardware validation.
+`@nyc-tron/nitro-layouts` (`packages/nitro-ui/layouts`) is the NitroUI host for the existing layout rules. It draws them with NitroUI 0.3.0 views and binds native code through Nitro v1 HybridObjects. The rules themselves stay in `@nyc-tron/core`: `resolvePanePlan` places panes and `resolveNavigationShell` picks the shell. The React Native and Expo packages (`@nyc-tron/panes`, `reserved-regions`, `native-navigation`, `hardware-keys`) are unchanged and remain the adapters for Expo SDK 58 apps.
 
-Skills: [mikevocalz-foldable-layouts](https://github.com/mikevocalz/nyc-mon/blob/5ed8cf8322c685c86dbe03f4ac7b801255d1b907/skills/mikevocalz-foldable-layouts/SKILL.md), [swiftui-iphone-duo](https://github.com/mikevocalz/nyc-mon/blob/5ed8cf8322c685c86dbe03f4ac7b801255d1b907/skills/swiftui-iphone-duo/SKILL.md), [swift](https://github.com/mikevocalz/nyc-mon/blob/5ed8cf8322c685c86dbe03f4ac7b801255d1b907/skills/margelo/swift/SKILL.md), [kotlin](https://github.com/mikevocalz/nyc-mon/blob/5ed8cf8322c685c86dbe03f4ac7b801255d1b907/skills/margelo/kotlin/SKILL.md), [cpp](https://github.com/mikevocalz/nyc-mon/blob/5ed8cf8322c685c86dbe03f4ac7b801255d1b907/skills/margelo/cpp/SKILL.md), [nitro-ui-native-code](https://github.com/margelo/nitro-ui/blob/5255b442eef0fe166f07f45fc238713ba8f2ad42/packages/nitro-ui-cli/skills/nitro-ui-native-code/SKILL.md), [nitro-ui-renderer-ownership](https://github.com/margelo/nitro-ui/blob/5255b442eef0fe166f07f45fc238713ba8f2ad42/.agents/skills/nitro-ui-renderer-ownership/SKILL.md), [expo-native-ui](https://github.com/expo/skills/blob/a857fb5364531d58c6e702b3398acfbf40bbaf4b/plugins/expo/skills/expo-native-ui/SKILL.md), [expo-router](https://github.com/expo/skills/blob/a857fb5364531d58c6e702b3398acfbf40bbaf4b/plugins/expo/skills/expo-router/SKILL.md), [expo-animation](https://github.com/expo/skills/blob/a857fb5364531d58c6e702b3398acfbf40bbaf4b/plugins/expo/skills/expo-animation/SKILL.md), [gesture-handler-3-migration](https://github.com/mikevocalz/nyc-mon/blob/5ed8cf8322c685c86dbe03f4ac7b801255d1b907/skills/gesture-handler-3-migration/SKILL.md), [agent-device](https://github.com/mikevocalz/nyc-mon/blob/5ed8cf8322c685c86dbe03f4ac7b801255d1b907/skills/agent-device/SKILL.md).
+| Export | What it does |
+| --- | --- |
+| `AdaptivePaneHost` | Master, detail and inspector from `resolvePanePlan`. All three stay mounted; folding, resizing and posture changes only move frames. Panes never cross a separating hinge. A compact master overlay, an inspector sheet, or an inspector overlay as wide as the detail pane hides the covered pane from screen readers and takes focus. `onLayoutChange(layout).dismissTarget` names the layer Back should close. |
+| `NavigationShell` | Bottom tabs on an ordinary phone, a rail on the physical right edge for foldables, tablets and headsets (also in RTL and on a folded cover once the app has seen the fold), a left drawer on Windows and a sidebar on macOS. `selectedKey` and `onSelect` belong to the app's router; the shell stores no selection. |
+| `useReservedRegions` / `ReservedRegions` | iOS 27.1 `UIView.reservedRegions` (division and occlusion) and Android Jetpack WindowManager `FoldingFeature`s, ported from `@nyc-tron/reserved-regions`. Both platforms push changes. |
+| `useHardwareKeyboard` / `HardwareKeys` | A `KeyboardMap` from `@nyc-tron/ui` dispatched through UIKeyCommands on iOS (listed in the iPad Command-key overlay) and unhandled-key listeners on Android 9+, ported from `@nyc-tron/hardware-keys`. |
+| `AccessibleView` | A NitroUI container with label, role (`region`, `button`, `tab`, `header`), selection, hidden subtree, modal focus, activate and escape actions. NitroUI 0.3.0's `View` exposes none of these. |
+| `useWindowGeometry`, `ContentFrameContext` | Root size and safe area from the NitroUI view controller; the shell's content frame in window space, which the pane host uses for fold coordinates. |
+
+Colors come from the app's `TronTheme` through `TronNitroThemeContext`; without one the layouts use Tron's neutral presets.
+
+## Host decision
+
+NitroUI runs its own Hermes runtime and reconciler and mounts UIKit and Android views directly (see #98). It is a separate app target, not something to mount inside Expo/Fabric. This package therefore lives beside the RNW and AppKit desktop archives, outside the fourteen-package release inventory under `packages/*`, and no Expo package imports it. It declares `nitro.json` with `environment: "bare"` so `nitro-ui prepare` discovers it, generates its bindings, links its Swift package and compiles its Kotlin into the NitroUI runtime library.
+
+Pins follow #98: `nitro-core` and `nitrogen` `1.0.0-alpha.nightly.138.g43e09c161101`, NitroUI 0.3.0. NitroUI 0.3.0 itself depends on `.137`, so a NitroUI app overrides `nitro-core` and `nitrogen` to `.138` (the consumer script does this). Nitrogen `.137` and `.138` generate byte-identical bindings for this package.
+
+## Evidence (2026-12-03)
+
+Consumer: `tooling/v2/layouts-consumer/create.sh <packs> <dir>` scaffolds a NitroUI 0.3.0 app with `create-nitro-ui`, installs `@nyc-tron/core`, `@nyc-tron/ui` (from `node tooling/pack-release.mjs --packages core,ui`) and `@nyc-tron/nitro-layouts` (`pnpm pack`) as tarballs, and typechecks. Its `src/` keeps the route and pane state in an app store above every layout wrapper. Screenshots are in `/Volumes/QNX/work/tron-v2-evidence/layouts/` on the build Mac.
+
+| Check | Where | Result |
+| --- | --- | --- |
+| Unit rules (`tests/layout-models.test.mjs`, 22 tests) | Node, CI | Pass |
+| iOS simulator build with the packed module | `nitro-ui ios --build-only`, Xcode 27.1 | BUILD SUCCEEDED |
+| Android build with the packed module | `nitro-ui android --build-only`, arm64-v8a and x86_64 | BUILD SUCCESSFUL |
+| Cover panel: bottom tabs, two camera occlusions, no division | iPhone Duo simulator, iOS 27.1 | `ios-duo-01` |
+| Unfold: live division region, rail on the right, master and detail tiled, draft counter kept (2) | same | `ios-duo-02`, `ios-duo-03` |
+| Half-open: active division at x 456; master left of it, detail right of it | same | `ios-duo-04` |
+| Inspector opens; hardware Escape (UIKeyCommand) closes it | same | `ios-duo-05` |
+| Fold closed: fresh cover regions, rail kept | same | `ios-duo-06` |
+| Compact master overlay is modal (detail leaves the accessibility tree); choosing a note closes it and updates the detail | same | `ios-duo-07` |
+| Phone: bottom tabs, `TabWidget` roles with selection | Android emulator API 36 (`ForgeCompletion_API36`) | `android-phone-01` |
+| Pixel Fold open: zero-width vertical `FoldingFeature` at x 421, rail, master and detail | Pixel Fold emulator API 36 | `android-pixelfold-01` |
+| Half-open: posture `book`, panes split at the fold | same | `android-pixelfold-02` |
+| Hardware Escape (`KEYCODE_ESCAPE`, unhandled-key listener) closes the inspector | same | `android-pixelfold-03` |
+| Closed: rail kept on the cover display | same | `android-pixelfold-04` |
+
+The device runs found and fixed three defects: a stale iOS region read during a fold's resize, early label truncation in tabs and the rail, and a full-width inspector overlay that left the covered detail reachable by screen readers.
+
+## Open items
+
+- The device runs above used `nitro-core` `.137`, NitroUI 0.3.0's own pin. The switch to the `.138` contract is recorded below once the `.138` consumer build has run.
+- TalkBack: argent's Android tree still lists the hidden compact master subtree (marked disabled). The view sets `IMPORTANT_FOR_ACCESSIBILITY_NO_HIDE_DESCENDANTS`; a TalkBack swipe-through on a device is still needed to confirm it is skipped. VoiceOver focus order was read from the accessibility tree, not with VoiceOver running.
+- iOS reports no hinge state, so `foldPostureFromRegions` returns `flat` for UIKit regions and tabletop needs the app's `posture` prop. Android reports `halfOpened` and gives `book`.
+- NitroUI 0.3.0 has no RTL layout direction and no window-level Back API outside its stack navigator; RTL is the `isRTL` prop and Back goes through `onAndroidBackPress`.
+- Stylus, pointer hover, drag cancellation and menu positioning have no NitroUI 0.3.0 API to build on; they stay with the Expo adapters.
+- The physical iPhone 17 Pro acceptance pass and a real foldable (Pixel Fold or Galaxy Z Fold) are still to run.
+
+Skills used (revisions): nitro-ui `cff4f408201368e60381b47317b1f5a7aec60d9f` (`nitro-ui-migrate-react-native`, `nitro-ui-native-code`, `nitro-ui-missing-api`), Margelo react-native-skills `d774c5108c38ecf33dd9ecef5c55ee699ce268d0` (`build-nitro-modules`, `api-design`), plus local `build-nitro-modules` (with its Nitro v1 reference), `swift`, `kotlin`, `systematic-debugging`, `argent-device-interact` and `no-ai-slop`.
 
 ## Required review
 

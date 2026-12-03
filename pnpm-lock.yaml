@@ -509,8 +509,8 @@ importers:
         specifier: ~19.3.0
         version: 19.3.0
       nitro-core:
-        specifier: 1.0.0-alpha.nightly.137.gd4793c40b8b8
-        version: 1.0.0-alpha.nightly.137.gd4793c40b8b8
+        specifier: 1.0.0-alpha.nightly.138.g43e09c161101
+        version: 1.0.0-alpha.nightly.138.g43e09c161101
       nitro-ui-renderer:
         specifier: 0.3.0
         version: 0.3.0(@types/react@19.3.0)
@@ -518,8 +518,8 @@ importers:
         specifier: 0.3.0
         version: 0.3.0
       nitrogen:
-        specifier: 1.0.0-alpha.nightly.137.gd4793c40b8b8
-        version: 1.0.0-alpha.nightly.137.gd4793c40b8b8
+        specifier: 1.0.0-alpha.nightly.138.g43e09c161101
+        version: 1.0.0-alpha.nightly.138.g43e09c161101
       react:
         specifier: 19.3.0
         version: 19.3.0
@@ -2842,6 +2842,9 @@ packages:
   nitro-core@1.0.0-alpha.nightly.137.gd4793c40b8b8:
     resolution: {integrity: sha512-9qahcBuzPx+yhhtL4whV798AQ3XtaI5aFUPGE59dNHIT6UDHxGb2jq1BhVNPIGP8wFKd724nIL8KW5fAmWb/jA==}
 
+  nitro-core@1.0.0-alpha.nightly.138.g43e09c161101:
+    resolution: {integrity: sha512-PTOpc4jUIzfsyWUWJgXT+3of9xqbOBCenS6dkhrEmYPvHsZ+VKMK61RO+ph38UKVZLAd/zLij3uh2ZU0g1AtYQ==}
+
   nitro-networking@0.3.0:
     resolution: {integrity: sha512-sdSaHV0ey6v80WbwilxNxSdt5YtLErzzInOTjvyA0c5SXU2JJ7aG5oqTiYkz1xoDNZhxYpfYwW1RoH1jSxmVyQ==}
 
@@ -2857,8 +2860,8 @@ packages:
   nitro-ui-runtime@0.3.0:
     resolution: {integrity: sha512-+Sz0dsM21m+blTlVXQ9ccrFWt8S67CLLhcgXs6DXPlsLR+I+eFSukKx4UpmCXRKUctrfMdDXbRsOhwkaFROPvA==}
 
-  nitrogen@1.0.0-alpha.nightly.137.gd4793c40b8b8:
-    resolution: {integrity: sha512-U+/MugSAIfM55gzXCFyND9vb2c4FCOWROr/TlYEHE3Bt+55lXmxEFsmK/ohdGL3n7jiDrrWcR2gf7uf55C9eHw==}
+  nitrogen@1.0.0-alpha.nightly.138.g43e09c161101:
+    resolution: {integrity: sha512-cFf+u0MQqy7e1uipRBoipkYVHMxN8KaB2LUs/9G0BHQPMZJu7KjVt7t1moPicBtrMPfZPDW/aClpUylYfNDpkA==}
     hasBin: true
 
   node-fetch@2.7.0:
@@ -6026,6 +6029,8 @@ snapshots:
 
   nitro-core@1.0.0-alpha.nightly.137.gd4793c40b8b8: {}
 
+  nitro-core@1.0.0-alpha.nightly.138.g43e09c161101: {}
+
   nitro-networking@0.3.0:
     dependencies:
       event-target-shim: 5.0.1
@@ -6055,10 +6060,10 @@ snapshots:
       nitro-networking: 0.3.0
       nitro-ui-core: 0.3.0
 
-  nitrogen@1.0.0-alpha.nightly.137.gd4793c40b8b8:
+  nitrogen@1.0.0-alpha.nightly.138.g43e09c161101:
     dependencies:
       chalk: 5.6.2
-      nitro-core: 1.0.0-alpha.nightly.137.gd4793c40b8b8
+      nitro-core: 1.0.0-alpha.nightly.138.g43e09c161101
       ts-morph: 28.0.0
       yargs: 18.2.0
       zod: 4.6.7

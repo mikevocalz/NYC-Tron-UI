@@ -26,12 +26,15 @@ tarball() { ls "$packs"/nyc-tron-$1-*.tgz | head -n 1; }
 printf '[install]\npeer = false\n' > bunfig.toml
 # Tarballs go in as file: dependencies. @nyc-tron/ui and the layouts package
 # declare @nyc-tron/core as a peer, which is not on npm, so overrides point
-# every request for it at the same tarball.
+# every request for it at the same tarball. The v2 contract (#98) pins one
+# Nitro runtime, nitro-core 1.0.0-alpha.nightly.138; NitroUI 0.3.0 publishes
+# exact .137 dependencies, so nitro-core and nitrogen are overridden too.
 node -e '
 const fs = require("fs"), [core, ui, layouts] = process.argv.slice(1);
 const p = JSON.parse(fs.readFileSync("package.json", "utf8"));
 Object.assign(p.dependencies, { "@nyc-tron/core": "file:" + core, "@nyc-tron/ui": "file:" + ui, "@nyc-tron/nitro-layouts": "file:" + layouts });
-p.overrides = { "@nyc-tron/core": "file:" + core, "@nyc-tron/ui": "file:" + ui };
+const nitro = "1.0.0-alpha.nightly.138.g43e09c161101";
+p.overrides = { "@nyc-tron/core": "file:" + core, "@nyc-tron/ui": "file:" + ui, "nitro-core": nitro, nitrogen: nitro };
 fs.writeFileSync("package.json", JSON.stringify(p, null, 2) + "\n");
 ' "$(tarball core)" "$(tarball ui)" "$(tarball nitro-layouts)"
 bun install
