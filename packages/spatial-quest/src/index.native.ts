@@ -1,6 +1,7 @@
 // iOS / Android entry (the "react-native" export condition). Only Android
 // links the NYCTronSpatialQuest module; iOS and Android phones report
 // not-this-platform from the same code path.
+import { requireOptionalNativeModule } from "expo";
 import { AppRegistry, Platform } from "react-native";
 import type { ComponentType } from "react";
 import type { SpatialProvider } from "@nyc-tron/core/spatial-provider";
@@ -29,10 +30,15 @@ interface ExpoModulesV2Global {
   expoV2?: { modules?: Record<string, QuestNative | undefined> };
 }
 
-// SDK 58 exposes Expo Modules 2 objects on globalThis.expoV2.modules.
+// Where the Expo Modules 2 object appears depends on the host: the packaged
+// Expo 58.0.24 consumer (expo-modules-core 58) registers it on
+// globalThis.expo.modules, read here through requireOptionalNativeModule;
+// globalThis.expoV2.modules is checked first, as @nyc-tron/reserved-regions does.
 function nativeModule(): QuestNative | null {
   if (Platform.OS !== "android") return null;
-  return (globalThis as typeof globalThis & ExpoModulesV2Global).expoV2?.modules?.[NATIVE_MODULE_NAME] ?? null;
+  return (globalThis as typeof globalThis & ExpoModulesV2Global).expoV2?.modules?.[NATIVE_MODULE_NAME]
+    ?? requireOptionalNativeModule<QuestNative>(NATIVE_MODULE_NAME)
+    ?? null;
 }
 
 /**

@@ -376,7 +376,10 @@ test("the second panel uses the documented multi-panel flags and is not immersiv
 test("the web entry imports no native code", () => {
   const web = read("src/index.ts");
   assert.doesNotMatch(web, /from "react-native"|from "expo"/);
-  assert.match(read("src/index.native.ts"), /globalThis as typeof globalThis & ExpoModulesV2Global\)\.expoV2\?\.modules\?\.\[NATIVE_MODULE_NAME\]/);
+  const native = read("src/index.native.ts");
+  assert.match(native, /globalThis as typeof globalThis & ExpoModulesV2Global\)\.expoV2\?\.modules\?\.\[NATIVE_MODULE_NAME\]/);
+  // The packaged Expo 58 consumer exposes the v2 module on globalThis.expo.modules.
+  assert.match(native, /requireOptionalNativeModule<QuestNative>\(NATIVE_MODULE_NAME\)/);
 });
 
 test("two quick starts: the second is busy while the first is in flight", async () => {
