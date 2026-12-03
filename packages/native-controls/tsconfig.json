@@ -3,7 +3,11 @@
   "compilerOptions": {
     "types": [
       "react"
-    ]
+    ],
+    "paths": {
+      "@nyc-tron/ui/components/shell/*": ["../ui/src/components/shell/*.tsx", "../ui/src/components/shell/*.ts"],
+      "@nyc-tron/ui/components/useLocalStore": ["../ui/src/components/useLocalStore.ts"]
+    }
   },
   "include": [
     "src/**/*.ts",
