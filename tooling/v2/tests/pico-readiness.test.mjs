@@ -1,23 +1,20 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { assessPicoSpatialFeature } from "../pico-readiness.mjs";
+import { assessPicoSpatialFeature, picoBoundFeatures } from "../pico-readiness.mjs";
 
-const bridgeStatus = { sdkLinked: true, spatialPlatform: true };
-const assess = (overrides = {}) => assessPicoSpatialFeature({ feature: "window-container", bridgeStatus, bindingPresent: true, ...overrides });
+const capabilities = { platform: "pico-os6", available: true, modes: ["window"], permissions: {}, details: {} };
+const assess = (overrides = {}) => assessPicoSpatialFeature({ feature: "window-resize", capabilities, ...overrides });
 
-test("linked SDK on OS 5 cannot imply OS 6 native availability", () => {
-  assert.equal(assess({ bridgeStatus: { sdkLinked: true, spatialPlatform: false }, observation: "physical-passed" }), "unavailable");
+test("an unavailable OS 6 provider cannot pass, whatever was observed", () => {
+  const os5 = { ...capabilities, available: false, modes: [], reason: "not-this-platform" };
+  assert.equal(assess({ capabilities: os5, observation: "physical-passed" }), "unavailable");
+  assert.equal(assess({ capabilities: { ...capabilities, platform: "pico-openxr" }, observation: "physical-passed" }), "unavailable");
 });
-test("a window bridge does not certify subwindow or attachment bindings", () => {
-  for (const feature of ["subwindow", "attachment-panel", "stage"]) {
-    assert.equal(assess({ feature, bindingPresent: false, observation: "physical-passed" }), "unbound");
+test("features the package does not bind stay unbound", () => {
+  for (const feature of ["subwindow", "attachment-panel", "stage", "hand-tracking"]) {
+    assert.equal(assess({ feature, observation: "physical-passed" }), "unbound");
   }
-});
-test("missing or revoked spatial permission prevents tracking acceptance", () => {
-  for (const feature of ["hand-tracking", "scene-mesh", "spatial-anchor"]) {
-    assert.equal(assess({ feature, permission: "denied", observation: "physical-passed" }), "permission-required");
-    assert.equal(assess({ feature, permission: "granted", observation: "physical-passed" }), "physical-passed");
-  }
+  assert.deepEqual(picoBoundFeatures, ["window-container", "window-resize"]);
 });
 test("emulator is not physical evidence and a request alone proves nothing", () => {
   assert.equal(assess(), "unverified");

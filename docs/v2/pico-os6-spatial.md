@@ -1,77 +1,132 @@
-# PICO native spatial integration
+# PICO spatial provider
 
-Target NYC-Tron v2. Keep one public component catalog, existing web implementation and the core spatial/pane contracts. Coordinate with #98, #99, #100, #102 and #103. This is a separate provider lane, not another Android XR or Viro renderer.
+`@nyc-tron/spatial-pico` implements `SpatialProvider` from
+`@nyc-tron/core/spatial-provider` for PICO OS 6 and PICO OS 5. It is one
+Kotlin Expo Modules 2 module (`NYCTronSpatialPico`), a small C++ OpenXR probe,
+an Expo config plugin and a web entry with no native import. Package details
+and usage are in [packages/spatial-pico/README.md](../../packages/spatial-pico/README.md).
 
-## Current source baseline (2026-12-02)
+## Runtime selection
 
-- [expo-pico at 5965882](https://github.com/mikevocalz/expo-pico/tree/596588242dad2ed19bff57992b66d4c3bf7d2b2a) already pins Spatial SDK 6.2.8, implements activity-backed WindowContainer open/close, and has SDK/runtime diagnostics. It does not implement the other layout primitives or live spatial/tracking operations. See [layout bridge](https://github.com/mikevocalz/expo-pico/blob/596588242dad2ed19bff57992b66d4c3bf7d2b2a/docs/PICO-SPATIAL-LAYOUT-6.md) and [spatial package](https://github.com/mikevocalz/expo-pico/blob/596588242dad2ed19bff57992b66d4c3bf7d2b2a/packages/expo-pico-spatial/README.md).
-- [viro-external at dcc33ed](https://github.com/mikevocalz/viro-external/tree/dcc33ed316c54f259181fc11a700052cb170ecaf) already owns the PICO role-to-primitive resolver and activity-backed WindowContainer host. Reuse [pico-layout](https://github.com/mikevocalz/viro-external/tree/dcc33ed316c54f259181fc11a700052cb170ecaf/packages/pico-layout) and xr-contract at the application/host boundary. Do not duplicate their resolver or claim classpath probes prove presentation.
-- NYC-Tron owns UI and layout contracts, expo-pico owns SDK detection, native APIs and platform configuration, Viro/virocore owns immersive scene rendering. Integrate through optional host-provided interfaces so importing Tron on web or non-PICO devices does not load native PICO SDKs. Use compatible pinned Nitro v1 host bindings. Do not introduce a circular dependency or a second Hermes/renderer runtime.
-- Maintain PICO 4 / 4 Ultra OS 5 OpenXR support. The OS 6 Spatial SDK is documented for Project Swan / Space Pro and the PICO OS 6 emulator. Select by actual runtime and capabilities, not Android device name, build flavor, or SDK presence. PICO OpenXR SDK 3.0.0 is the OS 5 native LTS lane; keep entitlement and paired Viro artifact gates independent. Do not claim OS 6 support on older hardware without verified SDK/device evidence.
+The module reads the device at `detect()` time. Device model, build flavor and
+SDK presence alone never select a path.
 
-## Native UI and layout
-
-Reuse the current role mapping and existing component APIs:
-
-| Role | OS 6 native primitive | Required behavior |
+| What the device reports | Provider | Modes |
 | --- | --- | --- |
-| Content/detail | Planar WindowContainer | Open, close, live geometry, resize and preserve content |
-| Master / inspector | Subwindow or Augment | Preserve authored placement, focus, state and actual geometry |
-| Rail / accessories | Native Toolbar, TabBar, Augment | Keep NYC-Tron right rail/navigation policy, app-owned selection and content |
-| Menus / dialogs / tooltips | SpatialPopup and native SpatialUI | Focus, dismissal, keyboard, pointer, accessibility |
-| Volume | Volumetric WindowContainer | Real volume bounds and transforms |
-| Immersive | Stage | Shared/Full Space lifecycle, cancellation and recovery |
-| Native child surface | AttachmentPanelComponent | Actual Android View hosting; prove NitroUI native view ownership and existing Fabric host separately |
+| PICO Spatial SDK 6.2.8 in the APK, `SpatialBuild.isSpatialPlatform()` true, React activity hosted in a WindowContainer | `pico-os6` | `window` |
+| Khronos loader 1.1.65 finds an OpenXR runtime that names itself PICO or lists `XR_PICO_*` / `XR_BD_*`, and `xrGetSystem` returns a head-mounted system | `pico-openxr` | `immersive-vr`; `immersive-ar` only with a `XR_*_passthrough` extension |
+| SDK not linked, not a spatial platform, no PICO runtime, web, iOS | both | none: `available: false` with `runtime-missing`, `not-this-platform`, `feature-missing` or `unknown` |
 
-Use the actual Spatial SDK 6.2.8 API references. In particular, evaluate ExpandableView, ExpandableViewState and SpatialContainerUtils for resizing, current Augment size/focus behavior, and current Subwindow/Toolbar constructors. Use native PICO SpatialUI components when they implement the required behavior; preserve app-owned tokens and native material defaults (Cloud Crystal) rather than adding fake glass or restyling the catalog. Reuse existing component state and portable geometry; respect meter versus dp conversion and physical-right navigation. A successful WindowContainer request is not proof that a window is visible.
+A detection that throws is `available: false`, reason `unknown`. The OS 6
+provider comes first in `createPicoSpatialProviders().ordered`, so
+`chooseSpatialProvider(ordered, "window")` picks OS 6 and
+`chooseSpatialProvider(ordered, "immersive-vr")` picks OpenXR.
 
-## API wiring (coordinate upstream changes in expo-pico and Viro)
+## PICO OS 6 window
 
-- SpatialPack/SpatialCore: real scene entities, transforms, world/hand/head/app anchors, scene capture/render texture (SceneCaptureComponent, RenderTextureDescriptor), dynamic shadows/mesh where relevant to panel and model surfaces, SpatialModelView load/error status, and native spatial scrolling. Keep 3D engines and GPU buffers owned by their providers.
-- TrackingPack and InteractionKit: actual hand joints, new AimPose/HandAim/PinchPose/HandPinch, drag/rotate/scale with data-bearing start/end/cancel events, supported controller/ray/near-touch and gaze input, keyboard/mouse and supported motion tracker/peripheral events. No fabricated poses or automatic tracking on unsupported hardware.
-- SensePack: supported planes, scene mesh, spatial anchors/persistence, scene capture, passthrough and tracking loss. Request user authorization for hand tracking and MR spatial data as required in 6.2.8, in addition to manifest declarations. Permission denied/revoked, unavailable device and wrong space state must be distinct; do not conflate a registered listener with data delivery. Respect Full Space restrictions on hand provider APIs. Face/body/camera access only with capability and purpose-specific permission.
-- Shared/Full Space and Stage transitions must use real observed lifecycle and state rather than BuildConfig. Use verified OpenXR extensions and controller profiles on the existing OS 5 path. Keep PPS entitlement, account and publishing separate from UI.
-- Spatial audio/video and optional SpatialML integrations belong to provider/consumer packages; use only when a real component requires them. Avoid importing unrelated SDKs into general UI.
+PICO Spatial SDK 6.2.8 is `compileOnly` in the module. The config plugin adds
+`com.pico.spatial.ui:platform:6.2.8` to the app; without it the OS 6 provider
+reports `runtime-missing`. Every SDK call is in `PicoSpatialSdkCalls.java`,
+with signatures read by `javap` from the 6.2.8 AARs:
 
-### Resize compatibility with Expo
+- `SpatialBuild.isSpatialPlatform()` decides the platform.
+- `ContextExtKt.retrieveSpatialContainer(Activity)` and `getSelfSpaceState(Context)` report the container type and `shared` / `full` space.
+- `SpatialLengthConvert(View).meterToPxWithUnScale` converts the panel's meters to window pixels.
+- `SpatialContainerUtils.resizeCurrentWindowContainer(Context, widthPx, heightPx)` resizes. Its `Boolean` is a request result; the root view's measured size arrives later as a `resized` event (`onWindowResized`).
+- `SpatialContainerStateObservable` sighted/unsighted events become `paused` (`hidden`) and `resumed`; the React host lifecycle adds `paused` (`app-background`), `resumed` and `lost` (`activity-destroyed`).
 
-SDK 6.2.8 exposes `SpatialContainerUtils.resizeCurrentWindowContainer(Context,
-widthPx, heightPx): Boolean`. A Java call compiled against PICO's published
-platform AAR and Android API 36. This is compile-time evidence for the
-signature only. A successful request is not an observed resize.
+`start({ mode: "window", panel })` resizes the React activity's own
+WindowContainer and records the size it had; `end()` restores it.
+`resizeWindow({ width, height })` changes it live.
 
-The utility lives in `com.pico.spatial.ui:platform:6.2.8`, which brings PICO's
-Compose UI fork. The published PICO `ui-android:2.1.2` and AndroidX
-`ui-android:1.10.4` AARs have 1,673 identical class paths in their
-`classes.jar` files, including `ComposeView` and `AndroidViewHolder`. Do not
-add both implementations to the same APK. Keep the existing core/foundation
-bridge unchanged until the PICO-specific consuming build can prove a
-consistent Compose dependency graph and a visible resize without changing
-the mobile or PICO 4 Ultra/OpenXR path.
+Runtime permissions: Spatial SDK 6.2.8 made hand, mesh and plane data runtime
+grants. The plugin declares `com.picovr.permission.HAND_TRACKING`,
+`SPATIAL_DATA` and `EYE_TRACKING` on request, and `requestPermissions` asks
+Android for them from the current activity. An undeclared permission reports
+`unsupported`.
+
+Not bound here: opening a second WindowContainer (the SDK opens an Activity
+class, not a React subtree), volumes, Stage and Full Space transitions
+(`openStageForResult` needs a Stage registered in the manifest), Subwindow,
+Augment, Toolbar, SpatialPopup, AttachmentPanelComponent and tracking data
+(`HandTrackingProvider` is `@RequiredFullSpace`). `detect()` reports the space
+state only as a detail.
+
+## PICO OS 5 / OpenXR
+
+`libnyctronspatialpico.so` links `org.khronos.openxr:openxr_loader_for_android:1.1.65`
+through prefab, the loader version ViroCore's renderer ships (viro PR #93). It
+calls `xrInitializeLoaderKHR`, `xrEnumerateInstanceExtensionProperties`,
+`xrCreateInstance` (with `XR_KHR_android_create_instance`),
+`xrGetInstanceProperties`, `xrGetSystem` for `XR_FORM_FACTOR_HEAD_MOUNTED_DISPLAY`
+and `xrEnumerateEnvironmentBlendModes`, then destroys the instance. The probe
+runs on `Dispatchers.IO` and its answer is cached for the process once the
+loader starts.
+
+The provider renders nothing. `start` calls the app's
+`immersiveHost.enter(mode)` (its Viro route) and the session's `end()` calls
+`exit()`; `onLost` reports a session the runtime ended. Without a host,
+`start` returns a `start-failed` fallback and the app stays inline.
+
+## One Compose graph
+
+`com.pico.spatial.ui:platform:6.2.8` depends on PICO's fork of Compose UI and
+Foundation, 2.1.2. The fork keeps the `androidx.compose.*` package names; the
+earlier probe on this branch found 1,673 identical class paths between PICO
+`ui-android:2.1.2` and AndroidX `ui-android:1.10.4`, so both cannot ship.
+
+From the 2.1.2 POMs on PICO's Maven:
+
+- Forked (group `com.pico.spatial.ui`): `ui`, `ui-graphics`, `ui-text`, each with `-android`. Forked (group `com.pico.spatial.ui.foundation`): `foundation`, `foundation-android`.
+- Not forked, required at 1.10.4: `androidx.compose.runtime:runtime-android`, `runtime-saveable-android`, `runtime-retain-android`, `androidx.compose.ui:ui-unit-android`, `ui-util-android`, `ui-geometry-android`, `androidx.compose.animation:animation-android`, `androidx.compose.foundation:foundation-layout-android`.
+- PICO's `ui-android:2.1.2` POM also lists `androidx.compose.foundation:foundation:1.7.0`, which the substitution turns back into PICO's foundation fork.
+
+So PICO 2.1.2 forks AndroidX Compose 1.10.4. The config plugin writes one
+`allprojects` block into `android/build.gradle` that substitutes the eight
+forked AndroidX modules with PICO 2.1.2 and pins every other
+`androidx.compose.runtime`, `.ui`, `.animation` and `.foundation` module to
+1.10.4 (text in `packages/spatial-pico/src/plugin/gradle.ts`).
+
+Jetpack XR: `androidx.xr.compose:compose:1.0.0-rc01` asks for Compose 1.7.5
+(`foundation`, `ui`, `runtime`, `animation-core`, `foundation-layout`,
+`ui-unit`). The same rules resolve it onto the PICO 1.10.4 graph. This is a
+resolution result only; Jetpack XR's Compose running on PICO's fork has not
+been tested, and Android XR builds do not need the PICO SDK.
+
+The proof (raw Gradle output from the packaged consumer) is listed in the PR
+body and saved under `tron-v2-evidence/spatial/pico/` on the build host.
 
 ## Web
 
-Reuse NYC-Tron's existing RN Web/semantic HTML components and the existing Viro WebXR path. Add optional WebSpatial enhancement only in a PICO OS 6 Web App Runtime that actually reports it. PICO Browser and WebView support WebXR but are not the same as the WebSpatial-capable Web App Runtime. Every component must remain functional on ordinary browsers with keyboard/pointer and accessible inline/2D fallback. No WebView native renderer or duplicate web catalog.
+The web entry (`dist/index.js`, selected by the `browser` and `default`
+conditions) imports no native code and reports `not-this-platform`. WebSpatial
+and WebXR selection on PICO's Web App Runtime stays in
+[examples/pico-web](../../examples/pico-web/README.md); it does not start
+sessions.
 
-## Skills and validation
+## Device tests still needed
 
-Read [NYC-Tron AGENTS](../../AGENTS.md), [NYC-Tron UI skill](../../skills/nyc-tron-ui/SKILL.md), [native feel](../EXACT_NATIVE_FEEL.md), [no-ai-slop](https://github.com/mikevocalz/nyc-mon/blob/5ed8cf8322c685c86dbe03f4ac7b801255d1b907/skills/no-ai-slop/SKILL.md), [Impeccable](https://github.com/mikevocalz/nyc-mon/blob/5ed8cf8322c685c86dbe03f4ac7b801255d1b907/skills/impeccable/SKILL.md), [foldable layouts](https://github.com/mikevocalz/nyc-mon/blob/5ed8cf8322c685c86dbe03f4ac7b801255d1b907/skills/mikevocalz-foldable-layouts/SKILL.md), Margelo [Kotlin](https://github.com/mikevocalz/nyc-mon/blob/5ed8cf8322c685c86dbe03f4ac7b801255d1b907/skills/margelo/kotlin/SKILL.md), [C++](https://github.com/mikevocalz/nyc-mon/blob/5ed8cf8322c685c86dbe03f4ac7b801255d1b907/skills/margelo/cpp/SKILL.md), [Nitro Modules](https://github.com/mikevocalz/nyc-mon/blob/5ed8cf8322c685c86dbe03f4ac7b801255d1b907/skills/margelo/build-nitro-modules/SKILL.md), [API design](https://github.com/mikevocalz/nyc-mon/blob/5ed8cf8322c685c86dbe03f4ac7b801255d1b907/skills/margelo/api-design/SKILL.md), NitroUI [native code](https://github.com/margelo/nitro-ui/blob/5255b442eef0fe166f07f45fc238713ba8f2ad42/packages/nitro-ui-cli/skills/nitro-ui-native-code/SKILL.md), [renderer ownership](https://github.com/margelo/nitro-ui/blob/5255b442eef0fe166f07f45fc238713ba8f2ad42/.agents/skills/nitro-ui-renderer-ownership/SKILL.md), [Nitrogen](https://github.com/margelo/nitro-ui/blob/5255b442eef0fe166f07f45fc238713ba8f2ad42/.agents/skills/nitro-ui-nitrogen/SKILL.md), and [performance](https://github.com/margelo/nitro-ui/blob/5255b442eef0fe166f07f45fc238713ba8f2ad42/packages/nitro-ui-cli/skills/nitro-ui-performance/SKILL.md). Apply Expo skills for Expo consumer compatibility and independent native/accessibility review.
+Hardware is not attached to the build host. Each test below runs the packaged
+consumer app (`com.nyctron.picospatial`) built with the config plugin.
+Record each OS 6 result with `assessPicoSpatialFeature` from
+`tooling/v2/pico-readiness.mjs`: it takes the provider's `detect()` output and
+the observation, and keeps emulator and physical results apart.
 
-Use official PICO CLI 0.7.0 and matching SDK knowledge: project detect/configure, pico-spatial-agentic-tools, spatial-app-dev-workflow, knowledge-query, spatial-accessibility, performance-workflow. Use threejs-to-spatial only for a real Three.js migration. Load these through the official CLI on the build host; they are not installed or executed by this draft. Do not publish or enroll accounts automatically.
+### PICO OS 6 (Project Swan / Space Pro, record the OS build from Settings > About)
 
-Release acceptance requires actual clean Gradle builds and separate receipts for OS 6 emulator, physical Space Pro/Swan, physical PICO 4 Ultra OS 5, and ordinary web. Run realistic Master/Detail/Inspector flows, native navigation and all component-level web equivalence; capture visible window open/close, resize, permission refusal/revocation, tracking loss, focus, pause/resume, resource teardown and retained app state. Device and emulator evidence are not interchangeable. PICO CLI accessibility/interact and emulator hand tracking can validate UI paths; physical latency/performance and input need separate device traces. Keep v1 untouched.
+1. Launch the app. Pass: "PICO OS 6: available: window", details show `sdkStatus: spatial-platform`, `containerType: window`, `spaceState: shared`.
+2. Tap Request permissions; deny hand tracking, allow spatial data. Pass: line shows `hand-tracking: denied, spatial-anchors: granted`. Revoke spatial data in Settings, return, tap Detect again. Pass: `spatial-anchors` is no longer `granted`.
+3. Tap Open window. Pass: session `active`, the window visibly changes to about 1.2 m x 0.8 m, "Observed window" shows the new pixel size.
+4. Tap Resize small, then Resize large. Pass: the window visibly shrinks and grows; "Observed window" follows each change within one second.
+5. Look away until the window leaves view, then back. Pass: session shows `paused (hidden)` then `active`.
+6. Press the home button, reopen the app. Pass: `paused (app-background)` then `active`, window size kept.
+7. Tap End window. Pass: session `ended`, window returns to its starting size, inline content unchanged.
+8. Force-stop the app with a session open. Relaunch. Pass: no crash; session `none`; inline content shown.
 
-Initial PR adds a portable readiness classifier for future evidence collection. It does not query the SDK, add native dependencies, or implement the outstanding operations. Run `node --test tooling/v2/tests/pico-readiness.test.mjs`. Wire actual receipts and native results into this gate before calling any component supported.
+### PICO 4 Ultra on PICO OS 5 (OpenXR)
 
-## Official sources
-
-- [Spatial SDK release notes (6.2.8)](https://developer.picoxr.com/document/spatial-sdk/release-notes/)
-- [6.2.8 Augment](https://developer.picoxr.com/spatial-api/6.2.8/spatialui/foundation/com.pico.spatial.ui.foundation.window/-augment.html)
-- [6.2.8 Stage](https://developer.picoxr.com/spatial-api/6.2.8/spatialui/foundation/com.pico.spatial.ui.foundation.dsl/-stage.html)
-- [6.2.8 spatial gesture types](https://developer.picoxr.com/spatial-api/6.2.8/spatialui/foundation/com.pico.spatial.ui.foundation.gesture/index.html)
-- [6.2.8 hand tracking types](https://developer.picoxr.com/spatial-api/6.2.8/trackingpack/tracking/com.pico.spatial.tracking.hand/index.html)
-- [Native OpenXR SDK](https://developer.picoxr.com/resources/?platform=native)
-- [Web runtime capabilities](https://developer.picoxr.com/document/web/)
-- [PICO CLI release notes](https://developer.picoxr.com/document/pico-cli/)
-- [PICO CLI skills and environment](https://developer.picoxr.com/document/pico-cli/config/)
-- [PICO emulator hand tracking](https://developer.picoxr.com/document/spatial-toolkit/emulator-handtracking/)
+1. Launch the app. Pass: "PICO OS 6: unavailable" (`not-linked`, `not-this-platform` or `unknown` with the error recorded), "PICO OpenXR: available: immersive-vr" plus `immersive-ar` only if details list a passthrough extension; record `openXrRuntimeName`, `openXrRuntimeVersion`, `openXrSystemName`.
+2. With the app's Viro route passed as `immersiveHost`, start `immersive-vr`. Pass: the Viro scene renders; End returns to the same inline screen.
+3. During a session, cover the tracking cameras until tracking is lost. Pass: the host reports loss and the session shows `lost`; inline content returns.
+4. Deny hand tracking when asked. Pass: a start that requires `hand-tracking` returns `permission-denied` and stays inline.
+5. Without an `immersiveHost`, start `immersive-vr`. Pass: `start-failed` fallback, no crash.
