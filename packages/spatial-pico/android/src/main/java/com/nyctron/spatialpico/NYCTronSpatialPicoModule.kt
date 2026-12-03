@@ -157,11 +157,13 @@ class NYCTronSpatialPicoModule : Module() {
         )
       PicoSpatialSdkStatus.SpatialPlatform -> {
         val context = activity ?: androidContext
+        val container = activity?.let { runCatching { PicoSpatialSdkCalls.containerType(it) } }
         DetectionRecord(
           sdkStatus = "spatial-platform",
           sdkVersion = PicoSpatialSdkRuntime.SDK_VERSION,
           spaceState = runCatching { PicoSpatialSdkCalls.selfSpaceState(context) }.getOrDefault("unknown"),
-          containerType = activity?.let { runCatching { PicoSpatialSdkCalls.containerType(it) }.getOrNull() } ?: "none",
+          containerType = container?.getOrNull() ?: "none",
+          containerError = container?.exceptionOrNull()?.let { "${it.javaClass.name}: ${it.message}" } ?: "",
           containerName = activity?.let { runCatching { PicoSpatialSdkCalls.containerName(it) }.getOrNull() } ?: "",
           hasActivity = activity != null,
           openXr = openXr,
@@ -170,11 +172,22 @@ class NYCTronSpatialPicoModule : Module() {
     }
   }
 
+  /*
+   * PICO OS 6 puts every activity of a spatial app in a WindowContainer
+   * (PICO_SYSTEM_DEFAULT_WINDOWCONTAINER in the emulator's ContainerManager
+   * log), but the SDK's own registry, read by retrieveSpatialContainer, stays
+   * empty for an activity the SDK did not open. So a missing record is not a
+   * refusal; a Stage or Full Space is.
+   */
   private fun windowRefusal(): String? {
     if (PicoSpatialSdkRuntime.status != PicoSpatialSdkStatus.SpatialPlatform) return "NOT_SPATIAL_PLATFORM"
     val activity = currentActivity ?: return "NO_ACTIVITY"
-    val type = runCatching { PicoSpatialSdkCalls.containerType(activity) }.getOrElse { return "CONTAINER_LOOKUP_FAILED" }
-    return if (type == "window") null else "NOT_IN_WINDOW_CONTAINER"
+    // retrieveSpatialContainer throws on the OS 6 emulator for an activity the
+    // SDK did not open; only a positive Stage answer refuses.
+    val type = runCatching { PicoSpatialSdkCalls.containerType(activity) }.getOrNull()
+    if (type == "stage") return "IN_STAGE"
+    val space = runCatching { PicoSpatialSdkCalls.selfSpaceState(activity) }.getOrDefault("unknown")
+    return if (space == "full") "IN_FULL_SPACE" else null
   }
 
   private fun registerLifecycle() {

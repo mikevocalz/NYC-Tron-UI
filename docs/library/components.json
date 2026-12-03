@@ -50,7 +50,7 @@
   "inputs": [
     {
       "path": "docs/api-signatures.json",
-      "sha256": "6663f68dc36d64826eed24c69a4daa69bbd27f49d0154c9b7c5903866e605006"
+      "sha256": "599cc1dcd19132357f886a769290b8c0496f20d7faa2da63751049ef55d0dd31"
     },
     {
       "path": "docs/api-signatures-windows.json",
@@ -71,7 +71,7 @@
   ],
   "summary": {
     "packageCount": 17,
-    "publicSymbolExportCount": 1632,
+    "publicSymbolExportCount": 1634,
     "componentCount": 164,
     "declarationIdentityCount": 143,
     "proposedStable": 10,
@@ -14361,6 +14361,14 @@
       "exports": [
         "@nyc-tron/spatial-pico#OPENXR_LOADER_VERSION",
         "@nyc-tron/spatial-pico/mapping#OPENXR_LOADER_VERSION"
+      ]
+    },
+    {
+      "declarationIdentity": "@nyc-tron/spatial-pico/dist/mapping.d.ts#PICO_APP_TYPE_META_DATA",
+      "reason": "non-callable exported value",
+      "exports": [
+        "@nyc-tron/spatial-pico#PICO_APP_TYPE_META_DATA",
+        "@nyc-tron/spatial-pico/mapping#PICO_APP_TYPE_META_DATA"
       ]
     },
     {

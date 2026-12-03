@@ -12,7 +12,7 @@
 import * as configPlugins from "expo/config-plugins";
 import type { ConfigPlugin } from "expo/config-plugins";
 import { APP_MARKER, ROOT_MARKER, appendOnce, picoAppGradleBlock, picoRootGradleBlock } from "./gradle.ts";
-import { PICO_EYE_TRACKING_PERMISSION, PICO_HAND_TRACKING_PERMISSION, PICO_SPATIAL_DATA_PERMISSION } from "../mapping.ts";
+import { PICO_APP_TYPE_META_DATA, PICO_EYE_TRACKING_PERMISSION, PICO_HAND_TRACKING_PERMISSION, PICO_SPATIAL_DATA_PERMISSION } from "../mapping.ts";
 
 export interface SpatialPicoPluginOptions {
   /** Add the PICO Spatial SDK 6.2.8 runtime and the Compose alignment. Default true. */
@@ -23,6 +23,13 @@ export interface SpatialPicoPluginOptions {
   readonly spatialData?: boolean;
   /** Declare com.picovr.permission.EYE_TRACKING. */
   readonly eyeTracking?: boolean;
+  /**
+   * Mark the app as an XR app for PICO's OpenXR runtime (application
+   * meta-data pvr.app.type = vr). PICO OS 5 apps with an immersive Viro route
+   * need it, and the runtime refuses xrCreateInstance without it. Leave it off
+   * for a PICO OS 6 windowed app.
+   */
+  readonly openXrApp?: boolean;
 }
 
 export function picoManifestPermissions(options: SpatialPicoPluginOptions): string[] {
@@ -51,6 +58,13 @@ const withSpatialPico: ConfigPlugin<SpatialPicoPluginOptions | void> = (config, 
         throw new Error("@nyc-tron/spatial-pico: android/app/build.gradle must be Groovy to add the PICO Spatial SDK");
       }
       mod.modResults.contents = appendOnce(mod.modResults.contents, picoAppGradleBlock(), APP_MARKER);
+      return mod;
+    });
+  }
+  if (options.openXrApp === true) {
+    next = withAndroidManifest(next, mod => {
+      const app = AndroidConfig.Manifest.getMainApplicationOrThrow(mod.modResults);
+      AndroidConfig.Manifest.addMetaDataItemToMainApplication(app, PICO_APP_TYPE_META_DATA, "vr");
       return mod;
     });
   }

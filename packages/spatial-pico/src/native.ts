@@ -28,6 +28,8 @@ export interface PicoNativeDetection {
   readonly spaceState: string;
   /** "window" | "stage" | "none", or "" when the SDK was not asked. */
   readonly containerType: string;
+  /** Set when the SDK's container lookup threw; containerType is then "none". */
+  readonly containerError: string;
   readonly containerName: string;
   readonly hasActivity: boolean;
   readonly openXr: PicoOpenXrProbe;

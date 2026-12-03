@@ -18,6 +18,8 @@ export const PICO_HAND_TRACKING_PERMISSION = "com.picovr.permission.HAND_TRACKIN
 export const PICO_SPATIAL_DATA_PERMISSION = "com.picovr.permission.SPATIAL_DATA";
 export const PICO_EYE_TRACKING_PERMISSION = "com.picovr.permission.EYE_TRACKING";
 export const ANDROID_CAMERA_PERMISSION = "android.permission.CAMERA";
+/** Application meta-data PICO's OpenXR runtime reads to accept an app as an XR app. */
+export const PICO_APP_TYPE_META_DATA = "pvr.app.type";
 
 /**
  * Android permission behind each contract permission on PICO. PICO Spatial SDK
@@ -106,9 +108,9 @@ function openXrDetails(probe: PicoOpenXrProbe): Details {
 }
 
 /**
- * PICO OS 6 capabilities. Only `window` is offered, and only when the SDK
- * reports a spatial platform and the React activity sits in a
- * WindowContainer: that container is what the provider resizes.
+ * PICO OS 6 capabilities. Only `window` is offered: the SDK reports a
+ * spatial platform and the React activity is in Shared Space, not a Stage.
+ * Its WindowContainer is what the provider resizes.
  */
 export function mapPicoOs6Capabilities(
   detection: PicoNativeDetection,
@@ -119,6 +121,7 @@ export function mapPicoOs6Capabilities(
   if (detection.sdkError) details.sdkError = detection.sdkError;
   if (detection.spaceState) details.spaceState = detection.spaceState;
   if (detection.containerType) details.containerType = detection.containerType;
+  if (detection.containerError) details.containerError = detection.containerError;
   if (detection.containerName) details.containerName = detection.containerName;
   const unavailable = (reason: SpatialCapabilities["reason"]): SpatialCapabilities =>
     ({ platform: "pico-os6", available: false, modes: [], reason, permissions, details });
@@ -128,7 +131,9 @@ export function mapPicoOs6Capabilities(
     case "check-failed": return unavailable("unknown");
     case "not-spatial-platform": return unavailable("not-this-platform");
     case "spatial-platform":
-      if (detection.containerType !== "window") return unavailable("feature-missing");
+      // The OS gives every activity of a spatial app a WindowContainer; the
+      // SDK's registry ("none") only knows containers the SDK opened.
+      if (detection.containerType === "stage" || detection.spaceState === "full") return unavailable("feature-missing");
       return { platform: "pico-os6", available: true, modes: ["window"], permissions, details };
   }
 }
@@ -152,7 +157,9 @@ export function mapPicoOpenXrCapabilities(
     return unavailable(runtimeMissingResults.has(probe.enumerate) ? "runtime-missing" : "unknown");
   }
   if (!isPicoOpenXrRuntime(probe)) return unavailable("not-this-platform");
-  if (probe.createInstance !== XR_SUCCESS) return unavailable("unknown");
+  // PICO's runtime refuses an instance for an app that is not marked as an XR
+  // app ("current activity is not marked as an xr app" on the OS 6 emulator).
+  if (probe.createInstance !== XR_SUCCESS) return unavailable("feature-missing");
   if (probe.getSystem !== XR_SUCCESS) return unavailable("feature-missing");
 
   const passthrough = passthroughExtensions(probe);

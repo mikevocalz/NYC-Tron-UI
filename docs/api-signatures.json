@@ -2941,6 +2941,9 @@
             "OPENXR_LOADER_VERSION": [
               "@nyc-tron/spatial-pico/dist/mapping.d.ts#OPENXR_LOADER_VERSION"
             ],
+            "PICO_APP_TYPE_META_DATA": [
+              "@nyc-tron/spatial-pico/dist/mapping.d.ts#PICO_APP_TYPE_META_DATA"
+            ],
             "PICO_EYE_TRACKING_PERMISSION": [
               "@nyc-tron/spatial-pico/dist/mapping.d.ts#PICO_EYE_TRACKING_PERMISSION"
             ],
@@ -3078,6 +3081,9 @@
             ],
             "OPENXR_LOADER_VERSION": [
               "@nyc-tron/spatial-pico/dist/mapping.d.ts#OPENXR_LOADER_VERSION"
+            ],
+            "PICO_APP_TYPE_META_DATA": [
+              "@nyc-tron/spatial-pico/dist/mapping.d.ts#PICO_APP_TYPE_META_DATA"
             ],
             "PICO_EYE_TRACKING_PERMISSION": [
               "@nyc-tron/spatial-pico/dist/mapping.d.ts#PICO_EYE_TRACKING_PERMISSION"
@@ -10339,6 +10345,12 @@
       ],
       "references": []
     },
+    "@nyc-tron/spatial-pico/dist/mapping.d.ts#PICO_APP_TYPE_META_DATA": {
+      "signatures": [
+        "export declare const PICO_APP_TYPE_META_DATA = \"pvr.app.type\";"
+      ],
+      "references": []
+    },
     "@nyc-tron/spatial-pico/dist/mapping.d.ts#PICO_EYE_TRACKING_PERMISSION": {
       "signatures": [
         "export declare const PICO_EYE_TRACKING_PERMISSION = \"com.picovr.permission.EYE_TRACKING\";"
@@ -10469,7 +10481,7 @@
     },
     "@nyc-tron/spatial-pico/dist/native.d.ts#PicoNativeDetection": {
       "signatures": [
-        "export interface PicoNativeDetection {\n    readonly sdkStatus: PicoSdkStatus;\n    readonly sdkError: string;\n    readonly sdkVersion: string;\n    readonly spaceState: string;\n    readonly containerType: string;\n    readonly containerName: string;\n    readonly hasActivity: boolean;\n    readonly openXr: PicoOpenXrProbe;\n}"
+        "export interface PicoNativeDetection {\n    readonly sdkStatus: PicoSdkStatus;\n    readonly sdkError: string;\n    readonly sdkVersion: string;\n    readonly spaceState: string;\n    readonly containerType: string;\n    readonly containerError: string;\n    readonly containerName: string;\n    readonly hasActivity: boolean;\n    readonly openXr: PicoOpenXrProbe;\n}"
       ],
       "references": [
         "@nyc-tron/spatial-pico/dist/native.d.ts#PicoOpenXrProbe",
@@ -10608,7 +10620,7 @@
     },
     "@nyc-tron/spatial-pico/dist/plugin/withSpatialPico.d.ts#SpatialPicoPluginOptions": {
       "signatures": [
-        "export interface SpatialPicoPluginOptions {\n    readonly spatialSdk?: boolean;\n    readonly handTracking?: boolean;\n    readonly spatialData?: boolean;\n    readonly eyeTracking?: boolean;\n}"
+        "export interface SpatialPicoPluginOptions {\n    readonly spatialSdk?: boolean;\n    readonly handTracking?: boolean;\n    readonly spatialData?: boolean;\n    readonly eyeTracking?: boolean;\n    readonly openXrApp?: boolean;\n}"
       ],
       "references": []
     },

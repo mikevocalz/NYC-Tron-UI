@@ -30,7 +30,7 @@ const picoOpenXr = {
   createInstance: "XR_SUCCESS", runtimeName: "Pico OpenXR runtime", runtimeVersion: "5.13.0", getSystem: "XR_SUCCESS",
   systemName: "PICO 4 Ultra", vendorId: 42, blendModes: ["XR_ENVIRONMENT_BLEND_MODE_OPAQUE"],
 };
-const phone = { sdkStatus: "not-spatial-platform", sdkError: "", sdkVersion: "6.2.8", spaceState: "", containerType: "", containerName: "", hasActivity: true, openXr: noOpenXr };
+const phone = { sdkStatus: "not-spatial-platform", sdkError: "", sdkVersion: "6.2.8", spaceState: "", containerType: "", containerError: "", containerName: "", hasActivity: true, openXr: noOpenXr };
 const os6 = { ...phone, sdkStatus: "spatial-platform", spaceState: "shared", containerType: "window", containerName: "main" };
 const panel = { id: "main", role: "stage", anchor: "app-window", units: "meters", width: 1.2, height: 0.8, distance: 1.5 };
 
@@ -74,6 +74,9 @@ test("OS 6 capabilities come only from the SDK's own platform report", () => {
   assert.equal(mapPicoOs6Capabilities(phone, {}).reason, "not-this-platform");
   const stage = mapPicoOs6Capabilities({ ...os6, containerType: "stage" }, {});
   assert.deepEqual([stage.available, stage.reason], [false, "feature-missing"]);
+  assert.equal(mapPicoOs6Capabilities({ ...os6, spaceState: "full" }, {}).reason, "feature-missing");
+  // OS 6 emulator: the OS made a WindowContainer but the SDK registry is empty.
+  assert.deepEqual(mapPicoOs6Capabilities({ ...os6, containerType: "none" }, {}).modes, ["window"]);
   const caps = mapPicoOs6Capabilities(os6, { "hand-tracking": "prompt" });
   assert.deepEqual([caps.available, caps.modes, caps.platform], [true, ["window"], "pico-os6"]);
   assert.equal(caps.details.spaceState, "shared");
@@ -86,6 +89,8 @@ test("OpenXR capabilities need a PICO runtime and an HMD system; AR needs passth
   assert.equal(isPicoOpenXrRuntime(quest), false);
   assert.equal(mapPicoOpenXrCapabilities(quest, {}).reason, "not-this-platform");
   assert.equal(mapPicoOpenXrCapabilities({ ...picoOpenXr, getSystem: "XR_ERROR_FORM_FACTOR_UNAVAILABLE" }, {}).reason, "feature-missing");
+  // OS 6 emulator, 2D activity: "current activity is not marked as an xr app".
+  assert.equal(mapPicoOpenXrCapabilities({ ...picoOpenXr, createInstance: "XR_ERROR_VALIDATION_FAILURE", getSystem: "" }, {}).reason, "feature-missing");
   assert.deepEqual(mapPicoOpenXrCapabilities(picoOpenXr, {}).modes, ["immersive-vr", "immersive-ar"]);
   const vrOnly = { ...picoOpenXr, extensions: picoOpenXr.extensions.filter(e => e !== "XR_FB_passthrough") };
   assert.deepEqual(passthroughExtensions(vrOnly), []);

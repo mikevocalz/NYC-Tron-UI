@@ -6,7 +6,7 @@ reports and picks the path at runtime:
 
 | Device reports | Provider | Modes |
 | --- | --- | --- |
-| PICO Spatial SDK 6.2.8 linked and `SpatialBuild.isSpatialPlatform()` true, React activity in a WindowContainer | `pico-os6` | `window` |
+| PICO Spatial SDK 6.2.8 linked, `SpatialBuild.isSpatialPlatform()` true, app in Shared Space (not a Stage) | `pico-os6` | `window` |
 | Khronos OpenXR loader finds a PICO runtime (runtime name or `XR_PICO_*` / `XR_BD_*` extension) with a head-mounted system | `pico-openxr` | `immersive-vr`, plus `immersive-ar` when the runtime lists a `XR_*_passthrough` extension |
 | Anything else, the web entry, iOS | both | none: `available: false`, the app stays inline |
 
@@ -29,6 +29,11 @@ Prebuild then adds to the Android project:
 - `implementation 'com.pico.spatial.ui:platform:6.2.8'` in `android/app/build.gradle`. The module itself compiles against the SDK `compileOnly`.
 - An `allprojects` block in `android/build.gradle` with PICO's Maven repository (limited to `com.pico.spatial*` groups) and the Compose rules below.
 - `com.picovr.permission.HAND_TRACKING`, `SPATIAL_DATA` or `EYE_TRACKING` in the manifest for the options set to `true`. Spatial SDK 6.2.8 made these runtime grants; `requestPermissions` asks for them.
+
+Set `{ "openXrApp": true }` for a PICO OS 5 app with an immersive Viro route:
+it adds the application meta-data `pvr.app.type = vr`. PICO's OpenXR runtime
+refuses `xrCreateInstance` without it, and the OpenXR provider then reports
+`feature-missing`. Leave it off for a PICO OS 6 windowed app.
 
 Pass `{ "spatialSdk": false }` to leave the SDK and the Compose rules out. The
 OS 6 provider then reports `runtime-missing`; the OpenXR path still works.
@@ -66,8 +71,8 @@ if (choice.provider) {
 }
 ```
 
-- `window` (PICO OS 6): `start` resizes the WindowContainer that hosts the React
-  activity to the panel's meters (`SpatialLengthConvert.meterToPxWithUnScale`,
+- `window` (PICO OS 6): `start` resizes the WindowContainer the OS created for
+  the React activity to the panel's meters (`SpatialLengthConvert.meterToPxWithUnScale`,
   then `SpatialContainerUtils.resizeCurrentWindowContainer`). `end()` restores
   the size recorded at start. `resizeWindow` changes it live. A `requested`
   result is the SDK accepting the request; `onWindowResized` reports the size
