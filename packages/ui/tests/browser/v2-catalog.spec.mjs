@@ -65,6 +65,10 @@ test("catalog controls expose names and respond to keyboard and pointer", async 
   await expect(page.getByLabel("Decoder test clip")).toHaveAttribute("src", /decoder\.webm$/);
   await expect(page.getByTestId("events")).toContainText(/video (loading|ready|paused)/);
   await expect(page.getByRole("img", { name: "Back" })).toBeVisible();
+  const chart = page.getByRole("img", { name: "Line chart. X axis: Day. Y axis: Visits. Visits: 3 points, from 3 to 5." });
+  await expect(chart).toBeVisible();
+  expect(await chart.locator("polyline").count()).toBe(1);
+  await expect(page.getByRole("img", { name: "Column chart. Visits: 3 points, from 3 to 5." }).locator("rect")).toHaveCount(3);
   await page.getByRole("button", { name: "Scroll up" }).click();
   await expect(page.getByTestId("events")).toContainText("icon up");
 });

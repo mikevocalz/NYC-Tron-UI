@@ -3,7 +3,8 @@ import { CHART_UNAVAILABLE_MESSAGE } from "./NativeChart.types.ts";
 import type { NativeChartProps } from "./NativeChart.types.ts";
 
 /**
- * Web, Windows and macOS charts are deferred. This renders a plain notice
+ * Windows and macOS hosts (the `default` export target) have no chart view yet;
+ * this renders a plain notice
  * instead of an imitation chart, sized like the native view would be.
  */
 export function NativeChart({ height = 240, width, colors }: NativeChartProps) {

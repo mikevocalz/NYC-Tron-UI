@@ -1659,7 +1659,7 @@
             "types": "./dist/index.native.d.ts",
             "browser": "./dist/index.web.js",
             "react-native": "./dist/index.native.js",
-            "default": "./dist/index.web.js"
+            "default": "./dist/index.fallback.js"
           },
           "symbols": {
             "CHART_UNAVAILABLE_MESSAGE": [
@@ -1705,7 +1705,7 @@
             "types": "./dist/NativeChart.native.d.ts",
             "browser": "./dist/NativeChart.web.js",
             "react-native": "./dist/NativeChart.native.js",
-            "default": "./dist/NativeChart.web.js"
+            "default": "./dist/NativeChart.fallback.js"
           },
           "symbols": {
             "NativeChart": [
