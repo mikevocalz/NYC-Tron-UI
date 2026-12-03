@@ -14,6 +14,20 @@ Skills: [nitro-ui-migrate-react-native](https://github.com/margelo/nitro-ui/blob
 
 The initial `node tooling/v2/web-parity.mjs` enumerates all exposures and reports missing evidence. Later supply a JSON evidence array with id, status ("passed"), candidate (40-character commit), receipt (nonempty test receipt identifier), and scenario (nonempty behavior case). Use `node tooling/v2/web-parity.mjs --require-pass <evidence.json> <candidate>` to enforce completeness. The checker validates receipt metadata and coverage; CI must validate actual artifacts before declaring acceptance.
 
+## Running the browser lane against packed archives
+
+```sh
+node tooling/pack-release.mjs "$PACKS" --packages core,ui,expo-controls,icons,native-charts,native-controls,native-navigation,panes,reserved-regions
+node tooling/v2/browser-consumer.mjs --packs "$PACKS" --destination "$CONSUMER"
+UI_ACCEPTANCE_CONSUMER="$CONSUMER" npm --prefix packages/ui/tests/browser test
+node tooling/v2/browser-coverage.mjs --json coverage.json
+node tooling/v2/export-inventory.mjs --coverage coverage.json --out inventory.md
+```
+
+The consumer must be a new directory. Its `candidate.json` records the source commit, whether the checkout was dirty, and each archive's sha256 and npm lockfile integrity. With `UI_ACCEPTANCE_CONSUMER` set, the lane's server resolves every `@nyc-tron` import from the installed archives under the `browser` export condition, and maps a fixture's import of a file under `packages/ui/src/components` to the public subpath built from it. A fixture that reaches a module no export is built from fails the build. CI runs this as the `chromium against the packed release archives` job in `ui-browser.yml`.
+
+`fixtures/v2-catalog.tsx` renders every catalog row that no other page imports, each inside its own error boundary; `?only=<entry>` renders one entry. `v2-catalog.spec.mjs` checks that every entry renders, the controls' names and keys, a full Tab sweep, and axe (WCAG 2.0/2.1 A and AA) in light and dark. `browser-coverage.mjs` is static: it reports which rows a visited page imports, and the spec results say whether those pages passed. AppKit and WinUI hosts cannot load in a browser; the inventory names the `@nyc-tron/ui` owner each maps to. Screen-reader speech and device runs are separate evidence.
+
 ## Required review
 
 Read [AGENTS](../../AGENTS.md), [NYC-Tron skill](../../skills/nyc-tron-ui/SKILL.md), [native feel](../EXACT_NATIVE_FEEL.md) and [no-ai-slop](https://github.com/mikevocalz/nyc-mon/blob/5ed8cf8322c685c86dbe03f4ac7b801255d1b907/skills/no-ai-slop/SKILL.md) before editing or documenting. Use [impeccable](https://github.com/mikevocalz/nyc-mon/blob/5ed8cf8322c685c86dbe03f4ac7b801255d1b907/skills/impeccable/SKILL.md) for visual and interaction review, [expo-design-system](https://github.com/expo/skills/blob/a857fb5364531d58c6e702b3398acfbf40bbaf4b/plugins/expo/skills/expo-design-system/SKILL.md) (including its native-slop reference) for design drift, and [api-design](https://github.com/mikevocalz/nyc-mon/blob/5ed8cf8322c685c86dbe03f4ac7b801255d1b907/skills/margelo/api-design/SKILL.md) for contract review. Use principal/distinguished native engineers and an independent accessibility and runtime reviewer as workstream roles. Record loaded skill revision and relevant findings with the patch. No claim of a delegated agent, compiled binary, simulator run, or device pass without evidence. No v1 release or npm publication from this branch. Keep the existing public component subpaths, behavior, app-owned tokens, state and third-party notices. General UI belongs to Tron; editor controls belong to Nitro Forge (D10).
