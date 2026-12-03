@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import { readFileSync, readdirSync, existsSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { V1_WORKSPACE_PACKAGE_NAMES } from '../workspace-pack-artifact.mjs';
 import { RECEIPT_FILES } from '../collect-library-evidence.mjs';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '../..');
@@ -28,7 +29,13 @@ test('publication requires the reusable installed-library producer with all nati
 });
 test('only the twelve untested workspace packages may be freshly packed for publication', () => {
   const actual = step('Pack and check every tarball').text.match(/--packages ([a-z0-9,-]+)/)?.[1].split(',').sort();
-  const expected = readdirSync(join(root, 'packages')).filter(name => existsSync(join(root, 'packages', name, 'package.json')) && !['core', 'ui'].includes(name)).sort();
+  const expected = V1_WORKSPACE_PACKAGE_NAMES.map(name => name.slice('@nyc-tron/'.length))
+    .filter(name => !['core', 'ui'].includes(name)).sort();
+  const workspace = new Map(readdirSync(join(root, 'packages')).flatMap(directory => {
+    const path = join(root, 'packages', directory, 'package.json');
+    return existsSync(path) ? [[JSON.parse(readFileSync(path, 'utf8')).name, directory]] : [];
+  }));
+  for (const name of V1_WORKSPACE_PACKAGE_NAMES) assert.equal(workspace.get(name), name.split('/')[1]);
   assert.equal(expected.length, 12);
   assert.deepEqual(actual, expected);
   assert.equal(new Set(actual).size, 12);
