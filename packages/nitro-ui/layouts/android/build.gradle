@@ -1,0 +1,9 @@
+// NitroUI applies this file to its runtime library when an app depends on
+// @nyc-tron/nitro-layouts (nitro-ui-runtime/android/build.gradle.kts). It
+// only adds the AndroidX artifacts the Kotlin sources use.
+dependencies {
+  // WindowInfoTracker / FoldingFeature, with the callback adapter so no
+  // coroutine runtime is needed.
+  implementation "androidx.window:window:1.5.1"
+  implementation "androidx.window:window-java:1.5.1"
+}

@@ -106,7 +106,12 @@ fun FunctionalComposableScope.TronRailContent(
                 fontSize = 20.sp
               )
             },
-            label = { if (props.expanded) Text(label, maxLines = 1) },
+            // Material clears the icon's semantics whenever an item has a label
+            // slot and is selected or always shows labels (NavigationRail.kt in
+            // material3 1.5.0-beta01). An empty label slot on a collapsed rail
+            // therefore left the selected destination with no name. Collapsed
+            // rails pass no label, so the icon's description names every item.
+            label = if (props.expanded) ({ Text(label, maxLines = 1) }) else null,
             alwaysShowLabel = props.expanded,
             colors = NavigationRailItemDefaults.colors(
               selectedIconColor = accent, selectedTextColor = accent,
