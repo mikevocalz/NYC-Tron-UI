@@ -13,6 +13,7 @@
     "./presets/tron",
     "./spatial",
     "./spatial-interactions",
+    "./spatial-provider",
     "./theme",
     "./theme.css",
     "./window-chrome",
@@ -86,6 +87,21 @@
   "@nyc-tron/reserved-regions": [
     ".",
     "./ReservedRegionsOverride",
+    "./payload"
+  ],
+  "@nyc-tron/spatial": [
+    "./SpatialEntry",
+    "./viro",
+    "./webxr"
+  ],
+  "@nyc-tron/spatial-quest": [
+    ".",
+    "./app.plugin.cjs",
+    "./plugin"
+  ],
+  "@nyc-tron/spatial-visionos": [
+    ".",
+    "./mapping",
     "./payload"
   ],
   "@nyc-tron/ui": [

@@ -3,10 +3,10 @@
   "verification": {
     "path": "website/generated/verification.json"
   },
-  "manifestSha256": "0f4f47d173c64a32458404538718a0079e9a770eb10aabf03a9352cc12b30a80",
+  "manifestSha256": "373722f4dabc8f8e7a30cbf11b6b7be7e3cdd9dfe439f5d8015c95e5864e07b5",
   "ownerConfirmation": "pending",
   "source": "website/src/App.tsx",
-  "componentCount": 164,
+  "componentCount": 165,
   "components": [
     {
       "id": "@nyc-tron/expo-controls#NativeDropdown",
@@ -1295,6 +1295,35 @@
       "dataSha256": "e82f6db6b4ab47520e4a658ee88da4614e50a14019771f48bfc3b515c72557ed",
       "pageSourceSha256": "f426de3b54562803e84cb318e438a2315819845acc27ff2bd014ad07394bc8b8",
       "exampleSha256": "0b89cda63221477b9709c15b34ac8a79fadc06b5d2bb0b9ac88280c4f2d96c38",
+      "exampleStatus": "platform example; runtime verification pending",
+      "unresolvedExampleProps": []
+    },
+    {
+      "id": "@nyc-tron/spatial/SpatialEntry#SpatialEntry",
+      "importPath": "@nyc-tron/spatial/SpatialEntry",
+      "symbol": "SpatialEntry",
+      "route": "/components/spatial-spatialentry-719fc36022/",
+      "page": "website/dist/components/spatial-spatialentry-719fc36022/index.html",
+      "pageSource": "website/src/App.tsx",
+      "data": "website/dist/data/components/spatial-spatialentry-719fc36022.json",
+      "propsSources": [
+        {
+          "snapshot": "docs/api-signatures.json",
+          "declaration": "@nyc-tron/spatial/dist/SpatialEntry.d.ts#SpatialEntry"
+        }
+      ],
+      "accessibilityNotes": [
+        "Provide a meaningful accessible name for interactive content. Preserve focus order, text scaling and reduced-motion preferences.",
+        "The platform table records measured support, not screen-reader speech or physical input acceptance.",
+        "Source-declared roles: status. Verify the active role, name and value in the mounted host; source inspection is not assistive-technology output."
+      ],
+      "stability": null,
+      "proposedStability": "preview",
+      "example": "website/generated/examples/spatial-spatialentry-719fc36022.tsx",
+      "pageSha256": "0f648cb980f34b0fc5645418832eff46327a9b2e1af3129b0ecf95b08ab546a4",
+      "dataSha256": "ab0e302e600720bcc9b35ebea84941948ee0e65feca4421c1759983118164f7f",
+      "pageSourceSha256": "f426de3b54562803e84cb318e438a2315819845acc27ff2bd014ad07394bc8b8",
+      "exampleSha256": "7cdba0a9d1121d96ca7376b2746dfd00cbcc35047be73d7afafecd7d33a4f9f7",
       "exampleStatus": "platform example; runtime verification pending",
       "unresolvedExampleProps": []
     },
