@@ -78,7 +78,7 @@ test("the native driver is an immutable official tool and its flows contain no i
   assert.match(MAESTRO.archiveSha256, /^[a-f0-9]{64}$/);
   assert.match(MAESTRO.revision, /^[a-f0-9]{40}$/);
   assert.equal(MAESTRO.url, "https://github.com/mobile-dev-inc/Maestro/releases/download/cli-2.12.1/maestro.zip");
-  for (const name of ["settings", "editor", "pointer", "pointer-cancel"]) {
+  for (const name of ["settings", "editor", "pointer", "pointer-cancel", "workspace-baseline", "workspace-color", "workspace-return", "workspace-preset"]) {
     const flow = readFileSync(new URL("../native/ui-flows/" + name + ".yaml", import.meta.url), "utf8");
     assert.match(flow, /^appId: com\.nyctron\.instruments\.example/m);
     assert.match(flow, /- assertVisible:/);
@@ -93,6 +93,29 @@ test("the native driver is an immutable official tool and its flows contain no i
   assert.doesNotMatch(runner, /stages\.length\s*\?/);
 });
 
+test("the workspace pilot reveals its tab with bounded touches inside the family strip", () => {
+  const baseline = readFileSync(new URL("../native/ui-flows/workspace-baseline.yaml", import.meta.url), "utf8");
+  assert.match(baseline, /- repeat:\s+times: 3\s+while:\s+notVisible: "workspace"\s+commands:\s+- swipe:\s+from:\s+id: "library-family-scroll"\s+point: "90%, 50%"\s+direction: LEFT\s+- assertVisible: "workspace"\s+- tapOn: "workspace"/);
+  assert.match(baseline, /- assertVisible: "Canvas edits 0"[\s\S]+- tapOn: "Edit canvas state"[\s\S]+- assertVisible: "Canvas edits 1"/);
+});
+
+test("edited workspace flow titles match the native dirty-document accessibility label", () => {
+  const baseline = readFileSync(new URL("../native/ui-flows/workspace-baseline.yaml", import.meta.url), "utf8");
+  assert.match(baseline, /- assertVisible: "Harbor"/);
+  for (const [name, expectedCount] of [["workspace-color", 1], ["workspace-return", 2]]) {
+    const flow = readFileSync(new URL("../native/ui-flows/" + name + ".yaml", import.meta.url), "utf8");
+    const selectors = [...flow.matchAll(/^- assertVisible: "(\^Harbor[^"]+)"$/gm)];
+    assert.equal(selectors.length, expectedCount);
+    for (const [, selector] of selectors) {
+      const title = new RegExp(selector);
+      assert.match("Harbor", title);
+      assert.match("Harbor, unsaved changes", title);
+      assert.doesNotMatch("Old Harbor", title);
+      assert.doesNotMatch("Harbor Studio", title);
+    }
+  }
+});
+
 test("both installed native jobs require the real UI runner and retain semantic and image artifacts", () => {
   const workflow = readFileSync(new URL("../../.github/workflows/native-controls-port.yml", import.meta.url), "utf8");
   for (const platform of ["ios", "android"]) {
@@ -101,4 +124,15 @@ test("both installed native jobs require the real UI runner and retain semantic 
   }
   assert.match(workflow, /node tooling\/native\/install-maestro\.mjs/);
   assert.doesNotMatch(workflow, /continue-on-error:\s*true/);
+});
+
+// Android exposes the modal group and the actual button under the same label.
+test("the workspace preset flow taps the named native save control, not the dialog label", () => {
+  const flow = readFileSync(new URL("../native/ui-flows/workspace-preset.yaml", import.meta.url), "utf8");
+  const switcher = readFileSync(new URL("../../packages/ui/src/components/shell/WorkspacePresetSwitcher.tsx", import.meta.url), "utf8");
+  const button = readFileSync(new URL("../../packages/ui/src/components/Button.tsx", import.meta.url), "utf8");
+  assert.match(flow, /- assertVisible: "Preset name"\r?\n- tapOn:\r?\n    id: "workspace-preset-save"\r?\n- assertVisible: "Workspace preset: Custom layout copy"/);
+  assert.doesNotMatch(flow, /- tapOn: "Save preset"/);
+  assert.match(switcher, /<Button testID=\{named\.kind==="save"\?"workspace-preset-save":undefined\} title=\{named\.kind==="save"\?"Save preset":"Rename"\} onPress=\{submitName\}\/>/);
+  assert.match(button, /<Pressable\s+\{\.\.\.rest\}/);
 });
