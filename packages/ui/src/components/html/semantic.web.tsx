@@ -2,13 +2,15 @@ import * as ReactNative from "react-native";
 import { StyleSheet, type StyleProp } from "react-native";
 import type { ReactElement } from "react";
 import type {
-  HeadingProps, LinkProps, SemanticBaseProps, SemanticBlockProps, SemanticTextProps,
+  HeadingProps, LinkProps, SemanticBaseProps, SemanticBlockProps, SemanticTableCellProps, SemanticTableProps,
+  SemanticTextProps, TableHeaderCellProps,
 } from "./types.ts";
 
 export { Input } from "./Input.web.tsx";
 export type {
   HeadingLevel, HeadingProps, InputProps, InputType, LinkProps,
-  SemanticBaseProps, SemanticBlockProps, SemanticTextProps,
+  SemanticBaseProps, SemanticBlockProps, SemanticTableCellProps, SemanticTableProps, SemanticTextProps,
+  TableHeaderCellProps,
 } from "./types.ts";
 
 /**
@@ -36,6 +38,9 @@ const base=StyleSheet.create({
   // app's classes restyle them.
   text:{margin:0},
   link:{margin:0,color:"inherit",textDecorationLine:"none"},
+  // Table parts keep the browser's table display; only UA spacing is reset.
+  table:{margin:0},
+  cell:{margin:0,textAlign:"start" as "left"},
 });
 
 function render(tag:string,{className,style,hidden,dataSet,children,...rest}:SemanticBaseProps&{style?:StyleProp<object>},
@@ -76,3 +81,17 @@ export function Link({href,target,rel,onPress,numberOfLines:_n,selectable:_s,...
   });
 }
 const joinRel=(rel:string|undefined,add:string)=>[...new Set([...(rel??"").split(/\s+/),...add.split(" ")].filter(Boolean))].join(" ");
+
+// Real table elements, so the browser exposes rows, column headers and the
+// caption to assistive technology and copy/paste keeps the grid.
+export const Table=(props:SemanticTableProps)=>render("table",props,base.table);
+export const TableCaption=(props:SemanticTableProps)=>render("caption",auto(props),base.text);
+export const TableHead=(props:SemanticTableProps)=>render("thead",props,base.table);
+export const TableBody=(props:SemanticTableProps)=>render("tbody",props,base.table);
+export const TableRow=(props:SemanticTableProps)=>render("tr",props,base.table);
+export function TableHeaderCell({scope="col",colSpan,rowSpan,...props}:TableHeaderCellProps) {
+  return render("th",auto(props),base.cell,{scope,colSpan,rowSpan});
+}
+export function TableCell({colSpan,rowSpan,...props}:SemanticTableCellProps) {
+  return render("td",auto(props),base.cell,{colSpan,rowSpan});
+}

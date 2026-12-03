@@ -53,3 +53,16 @@ export type InputProps=Omit<TextInputProps,"id">&{
   className?:string;
   "aria-label"?:string;
 };
+
+/** Table parts share the block props; cells add spans. */
+export type SemanticTableProps=SemanticBlockProps;
+export type SemanticTableCellProps=SemanticBlockProps&{
+  /** Web only: columns the cell spans. Native rows lay cells out with flex. */
+  colSpan?:number;
+  /** Web only: rows the cell spans. */
+  rowSpan?:number;
+};
+export type TableHeaderCellProps=SemanticTableCellProps&{
+  /** Whether the header names a column or a row. @default "col" */
+  scope?:"col"|"row";
+};

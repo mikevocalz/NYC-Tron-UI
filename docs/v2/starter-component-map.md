@@ -19,7 +19,21 @@ This integration adds the following preview subpaths on top of that successor. T
 | `@nyc-tron/ui/components/files/UploadManager` | Renders caller-owned transfers; retry/cancel/remove are caller callbacks. No upload or storage authority. |
 | `@nyc-tron/expo-controls/CalendarDateRangePicker` | Ordered civil dates, caller-owned presets, cleared/incomplete state, and platform dispatch through the existing date picker. No appointment timezone conversion. |
 
-The next DataTable change keeps the same public TanStack component. It adds controlled server page/sort state with authoritative row count, app-owned search/filter slots, stable-ID selection across pages, and an app-owned bulk-action slot. It does not ship native HTML table semantics, inline client pagination, Starter's responsive priority/detail and row-link behavior, server queries, or a CMS migration. Semantic table parity, complete shared form bindings, portable month grid and the remaining entries below are still separate work. This integration does not rewire Starter dashboards or certify native hardware behavior.
+The next DataTable change keeps the same public TanStack component. It adds controlled server page/sort state with authoritative row count, app-owned search/filter slots, stable-ID selection across pages, and an app-owned bulk-action slot. It does not ship native HTML table semantics, inline client pagination, Starter's responsive priority/detail and row-link behavior, server queries, or a CMS migration. This integration does not rewire Starter dashboards or certify native hardware behavior.
+
+The 2026-12-03 component pass adds these preview subpaths. Each one composes an existing Tron owner; none adds a styling stack or a Starter preset.
+
+| Public entry | Contract and boundaries |
+| --- | --- |
+| `@nyc-tron/ui/components/forms/CalendarMonthGrid` | Inline month of civil `YYYY-MM-DD` dates with inclusive bounds, a locale and a week start. One tab stop; arrows, Home/End and PageUp/PageDown (Shift for a year) follow the WAI-ARIA date grid, mirrored in RTL. Date math never passes through a time zone. |
+| `@nyc-tron/ui/components/data/Pagination` | Previous/Next and the visible row range for app-owned paging, with an optional page-size Select. The app chooses the compact layout. It never fetches or slices rows. |
+| `@nyc-tron/ui/components/data/FilterBar` | FilterBar and FilterChip: applied filters as a named, wrapping list with per-chip remove buttons, plus optional Add filter and Clear all. Filter state stays with the app. |
+| `@nyc-tron/ui/components/LinkButton` | Button's variants and sizes on a real `<a href>` on web; on native, a pressable with role link that follows the semantic Link's href rules. |
+| `@nyc-tron/ui/components/layout/Collapsible` | Controlled disclosure with `aria-expanded` and `aria-controls`. Closed content stays mounted, so form state inside survives. |
+| `@nyc-tron/ui/components/content/Timestamp` and `MaskedValue` | Absolute or relative time against an app-supplied clock, with the absolute time in the accessible name; a server mask that the app replaces with the revealed value after its own confirmation. |
+| `@nyc-tron/ui/components/html` (extended) | Table, TableCaption, TableHead, TableBody, TableRow, TableHeaderCell and TableCell: real table elements on web, RN table roles on native. |
+
+Still open from the tables below: shared typed form bindings (`useAppForm`), semantic HTML form hosts (Form, Fieldset, Legend), Image/Photo, VirtualList, Timeline, CopyButton (needs a clipboard owner on native), Checklist, NotificationPreview, YearGrid, CircularProgress and the decorative and media families marked Scope.
 
 ## Controls, content and feedback
 

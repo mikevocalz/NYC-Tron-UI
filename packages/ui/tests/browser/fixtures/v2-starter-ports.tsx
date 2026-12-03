@@ -1,0 +1,91 @@
+import { AppRegistry, ScrollView, Text, View } from "react-native";
+import { create } from "zustand";
+import { CalendarMonthGrid } from "@nyc-tron/ui/components/forms/CalendarMonthGrid";
+import { Pagination } from "@nyc-tron/ui/components/data/Pagination";
+import { FilterBar, FilterChip } from "@nyc-tron/ui/components/data/FilterBar";
+import { LinkButton } from "@nyc-tron/ui/components/LinkButton";
+import { Collapsible } from "@nyc-tron/ui/components/layout/Collapsible";
+import { Timestamp } from "@nyc-tron/ui/components/content/Timestamp";
+import { MaskedValue } from "@nyc-tron/ui/components/content/MaskedValue";
+import {
+  Table, TableBody, TableCaption, TableCell, TableHead, TableHeaderCell, TableRow,
+} from "@nyc-tron/ui/components/html";
+import { TextField } from "@nyc-tron/ui/components/TextField";
+
+type Filter = { label: string; value: string };
+const useFixture = create<{
+  date?: string; page: number; pageSize: number; filters: Filter[]; added: number; open: boolean;
+  revealed: boolean; note: string; linkPresses: number;
+}>(() => ({
+  page: 1, pageSize: 25, added: 0, open: false, revealed: false, note: "", linkPresses: 0,
+  filters: [{ label: "Status", value: "Pending" }, { label: "Region", value: "Brooklyn" }],
+}));
+const NOW = Date.UTC(2026, 11, 3, 15, 0);
+
+function Fixture() {
+  const s = useFixture();
+  const query = new URLSearchParams(location.search);
+  return <ScrollView style={{ width: "100%" }} contentContainerStyle={{ maxWidth: 720, padding: 16, gap: 24 }}>
+    <CalendarMonthGrid label="Delivery date" value={s.date} today="2026-12-03"
+      minimumDate="2026-11-15" maximumDate="2027-02-10" weekStartsOn={query.has("monday") ? 1 : 0}
+      onValueChange={date => useFixture.setState({ date })} testID="month"/>
+    <Text testID="date-result" {...{className:"text-text"}}>{s.date ? `Chosen: ${s.date}` : "No date chosen"}</Text>
+
+    <Pagination page={s.page} pageSize={s.pageSize} totalCount={1204} pageSizeOptions={[25, 50, 100]}
+      locale="en-US" compact={query.has("compact")}
+      onPageChange={page => useFixture.setState({ page })}
+      onPageSizeChange={pageSize => useFixture.setState({ pageSize, page: 1 })} testID="pager"/>
+
+    <FilterBar count={s.filters.length}
+      onAddFilter={() => useFixture.setState(p => ({ added: p.added + 1, filters: [...p.filters, { label: "Owner", value: `Team ${p.added + 1}` }] }))}
+      onClearAll={() => useFixture.setState({ filters: [] })} testID="filters">
+      {s.filters.map(f => <FilterChip key={f.label + f.value} label={f.label} value={f.value}
+        onRemove={() => useFixture.setState(p => ({ filters: p.filters.filter(x => x !== f) }))}/>)}
+    </FilterBar>
+    <Text testID="filter-result" {...{className:"text-text"}}>{`${s.filters.length} filters`}</Text>
+
+    <View style={{ flexDirection: "row", flexWrap: "wrap", gap: 12 }}>
+      <LinkButton title="Open orders" href="/v2-starter-ports?orders" testID="link-primary"/>
+      <LinkButton title="Help center" href="https://example.com/help" target="_blank" variant="secondary" testID="link-external"/>
+      <LinkButton title="Read the policy" href="#policy" variant="inline" testID="link-inline"
+        onPress={() => useFixture.setState(p => ({ linkPresses: p.linkPresses + 1 }))}/>
+    </View>
+    <Text testID="link-result" {...{className:"text-text"}}>{`Inline presses: ${s.linkPresses}`}</Text>
+
+    <Collapsible label="Shipping notes" open={s.open} onOpenChange={open => useFixture.setState({ open })} testID="collapsible">
+      <TextField label="Note" value={s.note} onChangeText={note => useFixture.setState({ note })}/>
+    </Collapsible>
+
+    <Timestamp at={NOW - 2 * 3600_000} now={NOW} format="relative" timeZone="UTC" locale="en-US" testID="relative-time"/>
+    <Timestamp at={NOW} format="absolute" timeZone="UTC" locale="en-US" testID="absolute-time"/>
+
+    <MaskedValue label="Card number" mask="•••• 4242" revealedValue={s.revealed ? "4242 4242 4242 4242" : undefined}
+      onRevealRequest={() => useFixture.setState({ revealed: true })} onHide={() => useFixture.setState({ revealed: false })}/>
+
+    <Table className="w-full border-collapse" testID="orders-table">
+      <TableCaption className="text-left text-sm text-text-muted">Open orders</TableCaption>
+      <TableHead>
+        <TableRow>
+          <TableHeaderCell className="border-b border-border p-2 text-left text-text">Order</TableHeaderCell>
+          <TableHeaderCell className="border-b border-border p-2 text-left text-text">Customer</TableHeaderCell>
+          <TableHeaderCell className="border-b border-border p-2 text-right text-text">Total</TableHeaderCell>
+        </TableRow>
+      </TableHead>
+      <TableBody>
+        {[["1042", "Ada Lovelace", "$120.00"], ["1043", "Grace Hopper", "$64.50"]].map(([id, name, total]) =>
+          <TableRow key={id}>
+            <TableHeaderCell scope="row" className="border-b border-border p-2 text-left text-text">{id}</TableHeaderCell>
+            <TableCell className="border-b border-border p-2 text-text">{name}</TableCell>
+            <TableCell className="border-b border-border p-2 text-right text-text">{total}</TableCell>
+          </TableRow>)}
+      </TableBody>
+    </Table>
+  </ScrollView>;
+}
+
+const query = new URLSearchParams(location.search);
+document.documentElement.dataset.theme = query.get("theme") ?? "light";
+document.documentElement.lang = "en";
+if (query.has("rtl")) document.documentElement.dir = "rtl";
+AppRegistry.registerComponent("V2StarterPorts", () => Fixture);
+AppRegistry.runApplication("V2StarterPorts", { rootTag: document.getElementById("root") });

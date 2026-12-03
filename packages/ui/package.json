@@ -796,6 +796,42 @@
       "types": "./dist/components/files/UploadManager.d.ts",
       "react-native": "./dist/components/files/UploadManager.js",
       "default": "./dist/components/files/UploadManager.js"
+    },
+    "./components/LinkButton": {
+      "types": "./dist/components/LinkButton.web.d.ts",
+      "browser": "./dist/components/LinkButton.web.js",
+      "react-native": "./dist/components/LinkButton.native.js",
+      "default": "./dist/components/LinkButton.web.js"
+    },
+    "./components/data/Pagination": {
+      "types": "./dist/components/data/Pagination.d.ts",
+      "react-native": "./dist/components/data/Pagination.js",
+      "default": "./dist/components/data/Pagination.js"
+    },
+    "./components/data/FilterBar": {
+      "types": "./dist/components/data/FilterBar.d.ts",
+      "react-native": "./dist/components/data/FilterBar.js",
+      "default": "./dist/components/data/FilterBar.js"
+    },
+    "./components/forms/CalendarMonthGrid": {
+      "types": "./dist/components/forms/CalendarMonthGrid.d.ts",
+      "react-native": "./dist/components/forms/CalendarMonthGrid.js",
+      "default": "./dist/components/forms/CalendarMonthGrid.js"
+    },
+    "./components/layout/Collapsible": {
+      "types": "./dist/components/layout/Collapsible.d.ts",
+      "react-native": "./dist/components/layout/Collapsible.js",
+      "default": "./dist/components/layout/Collapsible.js"
+    },
+    "./components/content/Timestamp": {
+      "types": "./dist/components/content/Timestamp.d.ts",
+      "react-native": "./dist/components/content/Timestamp.js",
+      "default": "./dist/components/content/Timestamp.js"
+    },
+    "./components/content/MaskedValue": {
+      "types": "./dist/components/content/MaskedValue.d.ts",
+      "react-native": "./dist/components/content/MaskedValue.js",
+      "default": "./dist/components/content/MaskedValue.js"
     }
   },
   "scripts": {
