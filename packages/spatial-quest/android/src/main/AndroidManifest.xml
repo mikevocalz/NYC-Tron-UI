@@ -1,0 +1,27 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+  <application>
+    <!--
+      Second Horizon OS panel for window sessions. Horizon OS opens an
+      activity started with FLAG_ACTIVITY_LAUNCH_ADJACENT | NEW_TASK |
+      MULTIPLE_TASK in its own panel ("Multi-panel activities",
+      developers.meta.com/horizon/documentation/android-apps/features-overview).
+      Its initial size comes from <layout>. Horizon OS documents no runtime
+      resize for a 2D panel; the user resizes it within the system limits.
+      The config plugin (app.plugin.cjs, option panelWindow) replaces this
+      element in the app manifest to change the default size.
+
+      No com.oculus.intent.category.VR here: that category makes Horizon OS
+      treat an activity as immersive. The immersive activity is Viro's.
+    -->
+    <activity
+      android:name="com.nyctron.spatialquest.QuestPanelActivity"
+      android:exported="false"
+      android:resizeableActivity="true"
+      android:theme="@style/Theme.AppCompat.DayNight.NoActionBar"
+      android:configChanges="keyboard|keyboardHidden|orientation|screenLayout|screenSize|smallestScreenSize|uiMode|density">
+      <layout
+        android:defaultWidth="1024dp"
+        android:defaultHeight="640dp" />
+    </activity>
+  </application>
+</manifest>
