@@ -1,0 +1,117 @@
+{
+  "name": "@nyc-tron/nitro-layouts",
+  "version": "1.0.0-rc.3",
+  "private": true,
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/mikevocalz/NYC-Tron-UI.git",
+    "directory": "packages/nitro-ui/layouts"
+  },
+  "homepage": "https://github.com/mikevocalz/NYC-Tron-UI/tree/main/packages/nitro-ui/layouts#readme",
+  "bugs": {
+    "url": "https://github.com/mikevocalz/NYC-Tron-UI/issues"
+  },
+  "type": "module",
+  "sideEffects": false,
+  "description": "Adaptive panes, navigation shells, fold geometry, hardware keys and accessibility semantics for NitroUI apps (UIKit and Android views through Nitro v1)",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "react-native": "./dist/index.js",
+      "default": "./dist/index.js"
+    },
+    "./AdaptivePaneHost": {
+      "types": "./dist/AdaptivePaneHost.d.ts",
+      "react-native": "./dist/AdaptivePaneHost.js",
+      "default": "./dist/AdaptivePaneHost.js"
+    },
+    "./NavigationShell": {
+      "types": "./dist/NavigationShell.d.ts",
+      "react-native": "./dist/NavigationShell.js",
+      "default": "./dist/NavigationShell.js"
+    },
+    "./AccessibleView": {
+      "types": "./dist/AccessibleView.d.ts",
+      "react-native": "./dist/AccessibleView.js",
+      "default": "./dist/AccessibleView.js"
+    },
+    "./useReservedRegions": {
+      "types": "./dist/useReservedRegions.d.ts",
+      "react-native": "./dist/useReservedRegions.js",
+      "default": "./dist/useReservedRegions.js"
+    },
+    "./useHardwareKeyboard": {
+      "types": "./dist/useHardwareKeyboard.d.ts",
+      "react-native": "./dist/useHardwareKeyboard.js",
+      "default": "./dist/useHardwareKeyboard.js"
+    },
+    "./useWindowGeometry": {
+      "types": "./dist/useWindowGeometry.d.ts",
+      "react-native": "./dist/useWindowGeometry.js",
+      "default": "./dist/useWindowGeometry.js"
+    },
+    "./pane-layout": {
+      "types": "./dist/pane-layout.d.ts",
+      "react-native": "./dist/pane-layout.js",
+      "default": "./dist/pane-layout.js"
+    },
+    "./shell-layout": {
+      "types": "./dist/shell-layout.d.ts",
+      "react-native": "./dist/shell-layout.js",
+      "default": "./dist/shell-layout.js"
+    },
+    "./key-bindings": {
+      "types": "./dist/key-bindings.d.ts",
+      "react-native": "./dist/key-bindings.js",
+      "default": "./dist/key-bindings.js"
+    }
+  },
+  "imports": {
+    "#nitro/*": "./nitrogen/generated/shared/javascript/*.cjs"
+  },
+  "files": [
+    "dist",
+    "src/specs",
+    "nitro.json",
+    "Package.swift",
+    "ios",
+    "android/build.gradle",
+    "android/src",
+    "nitrogen/generated",
+    "README.md",
+    "THIRD_PARTY_NOTICES.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "typecheck": "tsc --noEmit -p tsconfig.json",
+    "build": "tsc -p tsconfig.build.json",
+    "specs": "nitrogen . --out nitrogen/generated",
+    "prepack": "pnpm build"
+  },
+  "peerDependencies": {
+    "@nyc-tron/core": "workspace:^",
+    "@nyc-tron/ui": "workspace:^",
+    "nitro-core": "1.0.0-alpha.nightly.137.gd4793c40b8b8",
+    "nitro-ui-renderer": "0.3.0",
+    "react": "19.3.0"
+  },
+  "peerDependenciesMeta": {
+    "@nyc-tron/ui": {
+      "optional": true
+    }
+  },
+  "devDependencies": {
+    "@nyc-tron/core": "workspace:*",
+    "@nyc-tron/ui": "workspace:*",
+    "@types/react": "~19.3.0",
+    "nitro-core": "1.0.0-alpha.nightly.137.gd4793c40b8b8",
+    "nitrogen": "1.0.0-alpha.nightly.137.gd4793c40b8b8",
+    "nitro-ui-renderer": "0.3.0",
+    "nitro-ui-runtime": "0.3.0",
+    "react": "19.3.0",
+    "typescript": "7.0.2"
+  }
+}
