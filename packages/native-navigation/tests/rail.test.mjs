@@ -79,3 +79,13 @@ test("selected indicator is a fully rounded pill filled from a theme token on ev
  assert.match(web,/borderRadius:9999/);
  assert.match(web,/accessibilityRole="tab"/);
 });
+
+test("collapsed Compose rail keeps the selected destination named for TalkBack",()=>{
+ // Material 3 drops the icon's semantics when a label slot exists and the item
+ // is selected, so a collapsed rail must pass no label slot at all.
+ const android=readFileSync("packages/native-navigation/android/src/main/java/com/nyctron/navigation/TronNavigationRailView.kt","utf8");
+ assert.match(android,/label = if \(props\.expanded\) \(\{ Text\(label, maxLines = 1\) \}\) else null/);
+ assert.doesNotMatch(android,/label = \{ if \(props\.expanded\)/);
+ assert.match(android,/if \(!props\.expanded\) contentDescription = label/);
+});
+
