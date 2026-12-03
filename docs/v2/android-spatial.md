@@ -123,7 +123,7 @@ lists every file). Nothing here ran on headset hardware.
 | Pause / resume | same | Opening Settings over the Full Space app emitted `paused` (app-background); returning emitted `resumed`. The XR Home key alone did not pause the Full Space activity |
 | Leave Full Space (`end()`) | same | Session `ended`; task back to `xrDesktopMode=home-space` |
 | `window` start and end | same | started and ended; no visible size check (see below) |
-| Inline fallback on a non-XR device | `ForgeCompletion_API36` | Not run yet: waiting for a free emulator slot (host rule: one emulator at a time) |
+| Inline fallback on a non-XR device | `ForgeCompletion_API36` phone emulator, API 36, no XR features | detect: `available: false`, `not-this-platform`, Session `skipped`, every permission `unsupported`; the consumer shows the inline panel. Start and permission presses were not captured there: the shared emulator was shut down before the log could be read |
 
 Limits of the emulator run:
 
