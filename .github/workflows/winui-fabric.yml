@@ -14,6 +14,8 @@ on:
       - "docs/api-signatures-windows.json"
       - ".github/workflows/winui-fabric.yml"
       - "tooling/app-identity/capture/**"
+      # The desktop host results doc (#101) records this workflow's run.
+      - "docs/v2/desktop-embedded.md"
   push:
     branches:
       - "feat/winui-fabric-xaml-navigation-20261105"

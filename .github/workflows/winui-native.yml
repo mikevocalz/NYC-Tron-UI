@@ -5,6 +5,8 @@ on:
     paths:
       - "packages/windows-fluent/**"
       - ".github/workflows/winui-native.yml"
+      # The desktop host results doc (#101) records this workflow's run.
+      - "docs/v2/desktop-embedded.md"
   push:
     branches:
       - "feat/winui3-native-host-navigation-20261105"
