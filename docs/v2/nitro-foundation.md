@@ -19,6 +19,8 @@ Baseline: NYC-Tron main f3cf985c694392edd51d41556fb926bec0910da8. Target: `v2/ni
 
 Every app resolves one Nitro runtime: `.138`. The owner chose it on 2026-12-03; Viro External (`@viro-external/native-panels`, `react-native-viro-mux`) and the Universal Spatial Starter (`pnpm-workspace.yaml` at `2de06946`) pin the same build. `nitro-core`, `react-native-nitro-modules` and `nitrogen` move together. A mismatch fails at runtime with "Nitro was installed twice".
 
+**Recorded exception: the Spark macOS desktop host.** `examples/macos-appkit/spark` and `packages/macos-appkit/spark` pin `react-native-nitro-modules` `0.37.0` with React Native macOS 0.83 and Expo 55. That host stays on `0.37.0` until React Native macOS ships a 0.88 line: npm `react-native-macos` `latest` is `0.83.0` (checked 2026-12-03), and `react-native-nitro-modules@.138` peers `react-native >=0.88.0`. The exception is safe because Spark is its own install graph: the example has its own npm `overrides` and lockfile, and `packages/macos-appkit/spark` is outside the `packages/*` workspace glob, so no app ever installs `0.37.0` and `.138` together or links both into one binary. Check that host with `nitro-runtime-lock.mjs <its package-lock.json> 0.37.0`. No other host gets a `0.37.x` exception; when React Native macOS reaches 0.88, Spark moves to `.138` with the Nitro v1 spec changes in `build-nitro-modules/references/nitro-v1-migration.md`.
+
 NitroUI 0.3.0 publishes exact `.137` dependencies (`nitro-ui-core`, `-runtime`, `-renderer`, `-navigation`, `-cli`, and the monorepo catalog at `cff4f408`). The `.137` and `.138` tarballs differ only in version strings: `nitro-core` in `NITRO_VERSION` (`native/cpp/include/NitroModules/NitroDefines.hpp`), `js/src/version.ts` and their built copies; `nitrogen` in `package.json` and `lib/tsconfig.tsbuildinfo`. A NitroUI app therefore takes a package-manager override to `.138`, which the reference build below confirms compiles.
 
 ### Install line (Expo SDK 58 consumer)
@@ -63,6 +65,10 @@ Each item below names the upstream file or the observed result.
 | Metro bundling | Works. Metro bundles `nitro-ui-renderer/hybrids` and `nitro-ui-runtime`, including the `#nitro/*` subpath imports. | `/Volumes/QNX/work/tron-v2-evidence/foundation/probe/metro-export-ios.log` |
 
 Closing the gap upstream would need a NitroUI host view for Fabric that runs the renderer on React Native's runtime and threads. No such API or issue exists in `margelo/nitro-ui` at `cff4f408`.
+
+### Known NitroUI dev-client error on a version mismatch
+
+The NitroUI Debug launcher can show `ReferenceError: Property 'console' doesn't exist` before it loads the app. Cause, upstream in NitroUI 0.3.0: the dev client (`nitro-ui-bundler/src/client/index.ts`) imports `nitro-ui-runtime` first, but `nitro-ui-runtime/src/installGlobals.ts` imports `nitro-ui-core`, and through it `nitro-core`, before it assigns `globalThis.console` (line 58). `nitro-core/js/src/NitroModules.ts` calls `console.warn` when the native `NITRO_VERSION` differs from the bundled JS version, so a mismatch throws instead of warning. Our `.138` reference app has matching native and JS versions and does not take that branch. The layouts lane saw it, which points to a launcher built against one Nitro build talking to a dev server bundling another; rebuild the launcher after changing the override. Reproduced in isolation by loading the published `.138` `NitroModules.js` with no `console`: native `.138` loads, native `.137` throws `ReferenceError: console is not defined` (`/Volumes/QNX/work/tron-v2-evidence/foundation/nitroui-ref/console-referenceerror-repro.txt`). Not yet reported upstream.
 
 ## Evidence
 
