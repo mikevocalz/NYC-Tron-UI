@@ -23,7 +23,10 @@ export const V1_WORKSPACE_PACKAGE_NAMES = Object.freeze([
   "reserved-regions", "ui", "windows-fluent",
 ].map(name => "@nyc-tron/" + name));
 const v1Names = new Set(V1_WORKSPACE_PACKAGE_NAMES);
-const spatialNames = new Set(["@nyc-tron/spatial-android-xr", "@nyc-tron/spatial-pico"]);
+const spatialNames = new Set([
+  "@nyc-tron/spatial", "@nyc-tron/spatial-android-xr", "@nyc-tron/spatial-pico",
+  "@nyc-tron/spatial-quest", "@nyc-tron/spatial-visionos",
+]);
 
 export function checkoutRevision(rootDir = root) {
   const revision = execFileSync("git", ["rev-parse", "HEAD"], { cwd: rootDir, encoding: "utf8" }).trim();
