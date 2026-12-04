@@ -57,8 +57,11 @@ test("studio primitives expose the semantics their pattern requires",()=>{
   assert.match(seg,/role="radiogroup"/);assert.match(seg,/role="radio" aria-checked=\{active\}/);
   assert.match(seg,/tabIndex:i===stop\?0:-1/);
   const tabs=read("TabBar.tsx");
-  assert.match(tabs,/role=\{nav\?"navigation":"tablist"\}/);
-  assert.match(tabs,/role=\{nav\?"link":"tab"\}/);
+  // Web and Android: tablist/tab. iOS: buttons in a tabbar container (RN maps role "tab" to no iOS trait).
+  assert.match(tabs,/role:nav\?"navigation" as const:"tablist" as const/);
+  assert.match(tabs,/role:nav\?"link" as const:"tab" as const/);
+  assert.match(tabs,/iosTabs\?\{accessibilityRole:"tabbar" as const\}/);
+  assert.match(tabs,/iosTabs\?\{accessibilityRole:"button" as const\}/);
   assert.match(tabs,/aria-selected=\{nav\?undefined:active\}/);
   assert.match(tabs,/"aria-current":nav&&active\?"page":undefined/);
   const select=read("Select.tsx");

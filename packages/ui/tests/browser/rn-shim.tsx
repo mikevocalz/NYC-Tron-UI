@@ -15,3 +15,10 @@ export const View=withClass(RNW.View);
 export const Text=withClass(RNW.Text);
 export const Pressable=withClass(RNW.Pressable);
 export const TextInput=withClass(RNW.TextInput);
+// react-native-svg's web entry still names its fabric module specs. Metro
+// leaves a missing named import undefined; esbuild rejects it. A registry with
+// no modules gives the same result: `get` finds nothing, `getEnforcing` throws.
+export const TurboModuleRegistry={
+  get:(_name:string)=>null,
+  getEnforcing:(name:string)=>{throw new Error(`TurboModule ${name} is not available on web`);},
+};
