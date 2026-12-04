@@ -19,7 +19,7 @@ This integration adds the following preview subpaths on top of that successor. T
 | `@nyc-tron/ui/components/files/UploadManager` | Renders caller-owned transfers; retry/cancel/remove are caller callbacks. No upload or storage authority. |
 | `@nyc-tron/expo-controls/CalendarDateRangePicker` | Ordered civil dates, caller-owned presets, cleared/incomplete state, and platform dispatch through the existing date picker. No appointment timezone conversion. |
 
-The next DataTable change keeps the same public TanStack component. It adds controlled server page/sort state with authoritative row count, app-owned search/filter slots, stable-ID selection across pages, and an app-owned bulk-action slot. It does not ship native HTML table semantics, inline client pagination, Starter's responsive priority/detail and row-link behavior, server queries, or a CMS migration. This integration does not rewire Starter dashboards or certify native hardware behavior.
+The next DataTable change keeps the same public TanStack component. It adds controlled server page/sort state with authoritative row count, app-owned search/filter slots, stable-ID selection across pages, and an app-owned bulk-action slot. It now also supports pane-width column priorities, compact record details, and a real browser link per record. It does not ship native HTML table semantics, inline client pagination, server queries, or a CMS migration. This integration does not rewire Starter dashboards or certify native hardware behavior.
 
 The 2026-12-03 component pass adds these preview subpaths. Each one composes an existing Tron owner; none adds a styling stack or a Starter preset.
 
@@ -33,7 +33,7 @@ The 2026-12-03 component pass adds these preview subpaths. Each one composes an 
 | `@nyc-tron/ui/components/content/Timestamp` and `MaskedValue` | Absolute or relative time against an app-supplied clock, with the absolute time in the accessible name; a server mask that the app replaces with the revealed value after its own confirmation. |
 | `@nyc-tron/ui/components/html` (extended) | Table, TableCaption, TableHead, TableBody, TableRow, TableHeaderCell and TableCell: real table elements on web, RN table roles on native. |
 
-Still open from the tables below: shared typed form bindings (`useAppForm`), Image/Photo, CopyButton (needs a clipboard owner on native), NotificationPreview, YearGrid and the decorative and media families marked Scope.
+Still open from the tables below: native clipboard adapter integration and the decorative and media families marked Scope.
 
 ## Controls, content and feedback
 
@@ -46,8 +46,8 @@ Still open from the tables below: shared typed form bindings (`useAppForm`), Ima
 | PlainSelect, SemanticSelect | Extend / host only | Select and `@nyc-tron/expo-controls/NativeDropdown` exist. PlainSelect is low-level conditional selection; real `select/option` DOM/form submission belongs to semantic web owner; don't duplicate NativeDropdown or claim RN choices are select elements. |
 | SearchBar | Add or compose canonically | Input is not complete: verify labeled search, clear affordance and onSubmit semantics; preserve app query/filter ownership. CatalogSection consumes it. |
 | Pagination, FilterBar, FilterChip | Add or compose canonically | No corresponding public pager/filter composites; generic Button/Badge don't establish page boundaries, accessible current page or selected/removable filter semantics. Coordinate pager with DataTable. |
-| Checklist, CheckRow; StatusRow; Timestamp; MaskedValue; CopyButton | Partly shipped in v2 | Checklist and CheckRow expose named results without treating a check as an editable checkbox. Timestamp and MaskedValue are available. StatusRow composition and native clipboard behavior remain open. |
-| NotificationPreview; YearGrid | Add / assess reuse | Public root exports, not replacement of Toast or Calendar. Notification preview is a display component; year-grid has app-steered step navigation. No non-test production callsite confirmed during focused search. |
+| Checklist, CheckRow; StatusRow; Timestamp; MaskedValue; CopyButton | Partly shipped in v2 | Checklist and CheckRow expose named results without treating a check as an editable checkbox. Timestamp and MaskedValue are available. CopyButton supports browser clipboard and an injected native writer. StatusRow composition and native clipboard integration remain open. |
+| NotificationPreview; YearGrid | Shipped in v2 | Static, named notification preview; two-step year selection using the existing Select owner. Neither requests notification permission or opens a system date picker. |
 | AuthProviderButton, AppleMark, GoogleMark | Host only / scope | Provider calls and requirements belong to auth host. Consider only generic provider-brand button conventions or mark assets; no auth routing or credentials in Tron. Scan license/brand requirements before copying. |
 | LoadingSkeleton | Add; separate candidate prepared | No public Skeleton at `a9213ef`; support busy-region semantics and reduced motion, not a spinner substitution. Commerce `parts.tsx` and ShowroomScreen use it. |
 | ProgressBar | Present | Tron feedback ProgressBar owner. Different decorative neon styles are not parity blockers. |
@@ -55,7 +55,7 @@ Still open from the tables below: shared typed form bindings (`useAppForm`), Ima
 | Toast, ToastCard, notify, Toaster | Present / extend | Tron Toast, ToastProvider, ToastViewport plus announce model. Verify queue/lifetime/deduplication/action behavior and native/browser announcement before labeling Starter host semantics interchangeable; no Sonner/auth app dependency. |
 | DropZone | Present / extend | Tron DropZone and FilePicker cover generic input. Compare accept, disabled, multiple, rejection and keyboard fallbacks; DropZone is not the full upload manager. |
 | Avatar | Add | No equivalent component exposure found. Preserve image, initials/fallback and decorative naming; leave Starter gradient presets out. |
-| Image, Photo | Add / extend | Lightbox uses RN Image internally; it does not expose the reusable Image/Photo wrappers. A portable image owner should cover alt/decorative semantics, intrinsic ratio, fit, dark-source art and error/fallback where applicable. Tailwind props/optional Next optimization stay host-side; do not require Solito. |
+| Image, Photo | Shipped in v2 | Portable image frame with explicit alt/decorative semantics, ratio, fit, optional themed source and error/placeholder. Next optimization and project assets stay host-side. |
 | EditorialCard | Scope / compose | Existing Card is the owner, but no one-to-one editorial composition; port reusable slot contract only if needed, not material/story/brand layout. |
 
 ## Layout, overlays, navigation and schedules
@@ -84,7 +84,7 @@ Still open from the tables below: shared typed form bindings (`useAppForm`), Ima
 | DataTable, `admin/table` | Extend existing DataTable | Starter `data-table-core.tsx` has client pagination, controlled server sort/paging with authoritative page/total (no double sort/slice), bulk selection, href/current record, priority columns, grouped record/details display, captions and error/loading/empty states. Tron today has local TanStack sort, fixed layout/proportions and virtualized card/table; not full parity. Semantic web table needs real table/header/caption/body semantics and current sort. |
 | Payload SemanticCollectionList, HealthTable, OverviewTables | Host only | All consume Starter admin/table. SemanticCollectionList preserves Payload auth, cached query, sort heading, selection cells, grouping/drawer fallback, locks and pagination; it passes current page once and `sortable=false`. Port compatible render contract, not Payload queries/roles/vendor components. |
 | VirtualList | Shipped in v2 | Named, bounded vertical list using RN FlatList and RN Web with app-owned items and keys. The packed browser fixture tests windowing, empty state, row positions, and keyboard scrolling. Native screen-reader behavior remains unverified. |
-| `form`: useAppForm, withForm, useFieldContext, useFormContext, useFormStore | Add over existing fields | Starter's TanStack createFormHook plus typed control bindings are not in #99. Do not duplicate Zustand component state or copy a consumer's schema. Public form owner needs submit/pending, controlled values/validation/blur and accessibility. |
+| `form`: useAppForm, withForm, useFieldContext, useFormContext, useFormStore | Shipped in v2 | Optional TanStack peer; an app-owned typed schema drives TextField, Textarea, Select, Checkbox and Switch. Browser submit, validation and labeling use the shared form and control owners. |
 | `admin/form`, `admin/form-controls` (TextField, Textarea, Select, Checkbox, Switch, Button) | Host only / extend semantics | DOM wrappers are separate from shared control behavior. Payload actively uses Select/TextField/Textarea via `Semantic*Field.tsx`; keep Payload validation and auth in Payload, align real labels/required/describedby and exact DOM form behavior in a general web layer. |
 | `admin/content`: DateRangePicker, TimezonePicker, SortableList, UploadManager, JsonEditor, DiffViewer | Extend / scope | DateRange/Timezone can build on separate portable date controls and select. SortableList can reuse drag owner but needs ordered keyboard alternative, same semantics and screen-reader announcements. UploadManager extends DropZone/FilePicker with rows/retry/progress/cancel/remove, not upload authority. JSON/Diff can be developer/admin adapters over an appropriate editor; no editor engines in Tron. No production callsite found in scoped app/Payload/Medusa grep for these six named APIs. |
 | `html` and `primitives`: common Page, Main, Header, Footer, Nav, Section, Article, Aside, Heading, Paragraph, Text, Link, Input | Present | `@nyc-tron/ui/components/html` exports these web/native hosts; retain actually semantic markup on web. |
@@ -112,6 +112,6 @@ Still open from the tables below: shared typed form bindings (`useAppForm`), Ima
 
 ### Form host coverage
 
-The semantic UI export provides Form, Fieldset, Legend, Label, and FormSubmitButton. The browser uses standard submission and label semantics; native falls back to the app-owned submit callback and explicit accessibility labels. Shared typed field bindings are separate and remain open.
+The semantic UI export provides Form, Fieldset, Legend, Label, and FormSubmitButton. The browser uses standard submission and label semantics; native falls back to the app-owned submit callback and explicit accessibility labels. The separate app-form subpath shares TanStack Form state across the existing inputs and does not make network requests. Apps that use semantic browser Enter submission should use FormSubmitButton in the Form host.
 
 CircularProgress uses a themed web ring and visible value, Expo native indicators on iOS and Android, and a linear kit fallback elsewhere. Native runtime acceptance remains open.

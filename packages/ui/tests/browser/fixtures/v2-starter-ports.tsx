@@ -3,6 +3,11 @@ import { create } from "zustand";
 import { CalendarMonthGrid } from "@nyc-tron/ui/components/forms/CalendarMonthGrid";
 import { Pagination } from "@nyc-tron/ui/components/data/Pagination";
 import { VirtualList } from "@nyc-tron/ui/components/data/VirtualList";
+import { Image } from "@nyc-tron/ui/components/content/Image";
+import { Photo } from "@nyc-tron/ui/components/content/Photo";
+import { CopyButton } from "@nyc-tron/ui/components/feedback/CopyButton";
+import { NotificationPreview } from "@nyc-tron/ui/components/feedback/NotificationPreview";
+import { YearGrid, type YearGridStep } from "@nyc-tron/ui/components/forms/YearGrid";
 import { CircularProgress } from "@nyc-tron/ui/components/feedback/CircularProgress";
 import { Timeline } from "@nyc-tron/ui/components/data/Timeline";
 import { Checklist, CheckRow } from "@nyc-tron/ui/components/data/Checklist";
@@ -20,11 +25,12 @@ import { TextField } from "@nyc-tron/ui/components/TextField";
 type Filter = { label: string; value: string };
 const useFixture = create<{
   date?: string; page: number; pageSize: number; filters: Filter[]; added: number; open: boolean;
-  revealed: boolean; note: string; linkPresses: number; submitCount: number;
+  revealed: boolean; note: string; linkPresses: number; submitCount: number; year: number|null; yearStep: YearGridStep;
 }>(() => ({
-  page: 1, pageSize: 25, added: 0, open: false, revealed: false, note: "", linkPresses: 0, submitCount: 0,
+  page: 1, pageSize: 25, added: 0, open: false, revealed: false, note: "", linkPresses: 0, submitCount: 0, year: null, yearStep: "decade",
   filters: [{ label: "Status", value: "Pending" }, { label: "Region", value: "Brooklyn" }],
 }));
+const IMAGE = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVQIW2P8z8DwHwAFgAI/ScLbtAAAAABJRU5ErkJggg==";
 const NOW = Date.UTC(2026, 11, 3, 15, 0);
 const records = Array.from({ length: 1000 }, (_, index) => ({ id: String(index + 1), label: `Record ${index + 1}` }));
 
@@ -99,6 +105,16 @@ function Fixture() {
       <FormSubmitButton title="Unavailable save" disabled/>
     </Form>
     <Text testID="submit-count">{s.submitCount}</Text>
+    <Photo image={{src:{src:IMAGE,width:4,height:3}}} alt="Showroom photo" style={{width:120}} testID="showroom-photo"/>
+    <Image source="/missing-demo.webp" alt="Unavailable swatch" fallback={<Text>Preview unavailable</Text>} style={{width:120,height:40}}/>
+    <Image source={IMAGE} alt="" darkSource={IMAGE} scheme="dark" style={{width:36,height:36}} testID="decorative-image"/>
+    <CopyButton value="fixture-order-52" label="Copy order reference" testID="copy-order"/>
+    <CopyButton value="fixture-order-53" label="Try copy without access" writeText={()=>false} testID="copy-blocked"/>
+    <NotificationPreview appName="Atelier" time="Now" title="Reservation confirmed" body="Your showroom visit is booked."/>
+    <YearGrid value={s.year} onChange={year=>useFixture.setState({year})} groupLabel="Choose a decade"
+      yearGroupLabel={decade=>"Years in "+decade} minYear={1998} maxYear={2002} step={s.yearStep}
+      onStepChange={yearStep=>useFixture.setState({yearStep})}/>
+    <Text testID="selected-year">{s.year??"No year selected"}</Text>
     <CircularProgress label="Import progress" min={10} max={30} value={15}/>
     <CircularProgress label="Upload progress" value={130}/>
     <Timeline label="Order activity" entries={[

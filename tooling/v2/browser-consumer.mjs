@@ -24,6 +24,7 @@ export function runtimeDependencies(sourceRoot = root) {
   const lane = json(join(sourceRoot, "packages/ui/tests/browser/package.json")).dependencies;
   return {
     react: ui.react, "react-dom": ui["react-dom"], "react-native": ui["react-native"], "react-native-web": lane["react-native-web"],
+    "@tanstack/react-form": ui["@tanstack/react-form"],
     "@tanstack/react-table": ui["@tanstack/react-table"], "react-native-gesture-handler": ui["react-native-gesture-handler"],
     uniwind: ui.uniwind, zustand: ui.zustand, "@expo/ui": ui["@expo/ui"], expo: ui.expo,
     "expo-drag-drop-content-view": ui["expo-drag-drop-content-view"],

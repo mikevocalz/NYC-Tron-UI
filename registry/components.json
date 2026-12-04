@@ -14,7 +14,7 @@
   "inputs": [
     {
       "path": "docs/library/components.json",
-      "sha256": "ce41787ee71e0c8bf377d897541b07d96f1a41f164819c10c3eb5d22de149ed9"
+      "sha256": "3f0950e3dab22e30e6375eac6c07d03e515661bea1d9e946ff4fdbdb94c0401e"
     }
   ],
   "ownerConfirmation": "pending",
@@ -63,11 +63,11 @@
     }
   },
   "summary": {
-    "componentCount": 208,
-    "preferredImportCount": 196,
+    "componentCount": 213,
+    "preferredImportCount": 201,
     "groupCount": 22,
     "proposedStable": 10,
-    "proposedPreview": 198
+    "proposedPreview": 203
   },
   "guides": [
     {
@@ -429,12 +429,14 @@
         "general components"
       ],
       "docs": "llms/ui-content.txt",
-      "count": 4,
-      "preferredCount": 4,
+      "count": 6,
+      "preferredCount": 6,
       "symbols": [
         "Avatar",
+        "Image",
         "KeyValueList",
         "MaskedValue",
+        "Photo",
         "Timestamp"
       ]
     },
@@ -472,15 +474,17 @@
         "general components"
       ],
       "docs": "llms/ui-feedback.txt",
-      "count": 12,
-      "preferredCount": 12,
+      "count": 14,
+      "preferredCount": 14,
       "symbols": [
         "Badge",
         "Banner",
         "CircularProgress",
+        "CopyButton",
         "EmptyState",
         "ErrorMessage",
         "LoadingSkeleton",
+        "NotificationPreview",
         "ProgressBar",
         "Spinner",
         "StatusDot",
@@ -514,8 +518,8 @@
         "general components"
       ],
       "docs": "llms/ui-forms.txt",
-      "count": 16,
-      "preferredCount": 16,
+      "count": 17,
+      "preferredCount": 17,
       "symbols": [
         "CalendarMonthGrid",
         "Checkbox",
@@ -532,7 +536,8 @@
         "SettingSwitch",
         "Switch",
         "Textarea",
-        "TimezonePicker"
+        "TimezonePicker",
+        "YearGrid"
       ]
     },
     {
@@ -8685,6 +8690,124 @@
       ]
     },
     {
+      "name": "ui-image-1d849006a4",
+      "id": "@nyc-tron/ui/components/content/Image#Image",
+      "title": "Image",
+      "symbol": "Image",
+      "description": "Image is a general component exported by @nyc-tron/ui. Its public contract is shown below; the consuming app owns its appearance and state.",
+      "package": "@nyc-tron/ui",
+      "importPath": "@nyc-tron/ui/components/content/Image",
+      "import": "import { Image } from \"@nyc-tron/ui/components/content/Image\";",
+      "preferred": true,
+      "preferredId": null,
+      "aliases": [],
+      "category": "general components",
+      "group": "ui-content",
+      "docs": "llms/ui-content.txt",
+      "stability": {
+        "label": null,
+        "proposed": "preview",
+        "ownerConfirmation": "pending",
+        "reason": "Shipped public component proposed as preview until its individual library evidence packet and owner-confirmed semver promise are complete."
+      },
+      "platforms": {
+        "ios": "not verified",
+        "android": "not verified",
+        "web": "not verified",
+        "macos": "not verified",
+        "windows": "not verified",
+        "visionos": "not verified",
+        "quest": "not verified",
+        "pico": "not verified"
+      },
+      "platformEvidence": [],
+      "props": [
+        {
+          "name": "alt",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "aspectRatio",
+          "type": "number | undefined",
+          "required": false
+        },
+        {
+          "name": "className",
+          "type": "string | undefined",
+          "required": false
+        },
+        {
+          "name": "darkSource",
+          "type": "ContentImageSource | undefined",
+          "required": false
+        },
+        {
+          "name": "fallback",
+          "type": "React.ReactNode",
+          "required": false
+        },
+        {
+          "name": "fit",
+          "type": "ImageResizeMode | undefined",
+          "required": false
+        },
+        {
+          "name": "placeholder",
+          "type": "ContentImageSource | undefined",
+          "required": false
+        },
+        {
+          "name": "rounded",
+          "type": "boolean | undefined",
+          "required": false
+        },
+        {
+          "name": "scheme",
+          "type": "\"light\" | \"dark\" | undefined",
+          "required": false
+        },
+        {
+          "name": "source",
+          "type": "ContentImageSource",
+          "required": true
+        },
+        {
+          "name": "style",
+          "type": "StyleProp<ViewStyle> | undefined",
+          "required": false
+        },
+        {
+          "name": "testID",
+          "type": "string | undefined",
+          "required": false
+        }
+      ],
+      "propsFrom": "./dist/components/content/Image.d.ts",
+      "inheritedProps": {
+        "count": 0,
+        "from": [],
+        "sources": []
+      },
+      "otherContracts": [],
+      "signatures": [
+        "export declare function Image({ source, alt, darkSource, scheme, fit, aspectRatio, placeholder, fallback, rounded, className, style, testID }: ImageProps): import(\"react\").JSX.Element;"
+      ],
+      "example": {
+        "status": "platform example; runtime verification pending",
+        "code": "import * as React from \"react\";\nimport { Text } from \"react-native\";\nimport { Image as Component } from \"@nyc-tron/ui/components/content/Image\";\n\n// Minimal controlled data. Connect callbacks to your app's Zustand store.\nconst props = {\n    \"alt\": \"sample\",\n    \"source\": \"sample\",\n} satisfies React.ComponentProps<typeof Component>;\n\nexport default function Example() {\n  return <Component {...props} />;\n}\n",
+        "limitations": []
+      },
+      "accessibility": [
+        "Provide a meaningful accessible name for interactive content. Preserve focus order, text scaling and reduced-motion preferences.",
+        "The platform table records measured support, not screen-reader speech or physical input acceptance.",
+        "Mark decorative graphics hidden; give meaningful graphics an accessible text alternative."
+      ],
+      "declarationIdentities": [
+        "@nyc-tron/ui/dist/components/content/Image.d.ts#Image"
+      ]
+    },
+    {
       "name": "ui-keyvaluelist-48fe921937",
       "id": "@nyc-tron/ui/components/content/KeyValueList#KeyValueList",
       "title": "KeyValueList",
@@ -8894,6 +9017,108 @@
       ],
       "declarationIdentities": [
         "@nyc-tron/ui/dist/components/content/MaskedValue.d.ts#MaskedValue"
+      ]
+    },
+    {
+      "name": "ui-photo-3f12f94949",
+      "id": "@nyc-tron/ui/components/content/Photo#Photo",
+      "title": "Photo",
+      "symbol": "Photo",
+      "description": "Photo is a general component exported by @nyc-tron/ui. Its public contract is shown below; the consuming app owns its appearance and state.",
+      "package": "@nyc-tron/ui",
+      "importPath": "@nyc-tron/ui/components/content/Photo",
+      "import": "import { Photo } from \"@nyc-tron/ui/components/content/Photo\";",
+      "preferred": true,
+      "preferredId": null,
+      "aliases": [],
+      "category": "general components",
+      "group": "ui-content",
+      "docs": "llms/ui-content.txt",
+      "stability": {
+        "label": null,
+        "proposed": "preview",
+        "ownerConfirmation": "pending",
+        "reason": "Shipped public component proposed as preview until its individual library evidence packet and owner-confirmed semver promise are complete."
+      },
+      "platforms": {
+        "ios": "not verified",
+        "android": "not verified",
+        "web": "not verified",
+        "macos": "not verified",
+        "windows": "not verified",
+        "visionos": "not verified",
+        "quest": "not verified",
+        "pico": "not verified"
+      },
+      "platformEvidence": [],
+      "props": [
+        {
+          "name": "alt",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "aspectRatio",
+          "type": "number | undefined",
+          "required": false
+        },
+        {
+          "name": "className",
+          "type": "string | undefined",
+          "required": false
+        },
+        {
+          "name": "fallback",
+          "type": "React.ReactNode",
+          "required": false
+        },
+        {
+          "name": "image",
+          "type": "PhotoSource",
+          "required": true
+        },
+        {
+          "name": "rounded",
+          "type": "boolean | undefined",
+          "required": false
+        },
+        {
+          "name": "scheme",
+          "type": "\"light\" | \"dark\" | undefined",
+          "required": false
+        },
+        {
+          "name": "style",
+          "type": "StyleProp<ViewStyle> | undefined",
+          "required": false
+        },
+        {
+          "name": "testID",
+          "type": "string | undefined",
+          "required": false
+        }
+      ],
+      "propsFrom": "./dist/components/content/Photo.d.ts",
+      "inheritedProps": {
+        "count": 0,
+        "from": [],
+        "sources": []
+      },
+      "otherContracts": [],
+      "signatures": [
+        "export declare function Photo({ image, ...props }: PhotoProps): import(\"react\").JSX.Element;"
+      ],
+      "example": {
+        "status": "platform example; runtime verification pending",
+        "code": "import * as React from \"react\";\nimport { Text } from \"react-native\";\nimport { Photo as Component } from \"@nyc-tron/ui/components/content/Photo\";\n\n// Minimal controlled data. Connect callbacks to your app's Zustand store.\nconst props = {\n    \"alt\": \"sample\",\n    \"image\": { \"src\": \"sample\" },\n} satisfies React.ComponentProps<typeof Component>;\n\nexport default function Example() {\n  return <Component {...props} />;\n}\n",
+        "limitations": []
+      },
+      "accessibility": [
+        "Provide a meaningful accessible name for interactive content. Preserve focus order, text scaling and reduced-motion preferences.",
+        "The platform table records measured support, not screen-reader speech or physical input acceptance."
+      ],
+      "declarationIdentities": [
+        "@nyc-tron/ui/dist/components/content/Photo.d.ts#Photo"
       ]
     },
     {
@@ -9213,6 +9438,11 @@
           "required": true
         },
         {
+          "name": "currentRowId",
+          "type": "string | undefined",
+          "required": false
+        },
+        {
           "name": "data",
           "type": "readonly T[]",
           "required": true
@@ -9233,7 +9463,22 @@
           "required": false
         },
         {
+          "name": "getColumnPriority",
+          "type": "((columnId: string) => DataTableColumnPriority) | undefined",
+          "required": false
+        },
+        {
+          "name": "getRowHref",
+          "type": "((row: T) => string | undefined) | undefined",
+          "required": false
+        },
+        {
           "name": "getRowId",
+          "type": "((row: T) => string) | undefined",
+          "required": false
+        },
+        {
+          "name": "getRowLinkLabel",
           "type": "((row: T) => string) | undefined",
           "required": false
         },
@@ -9336,7 +9581,7 @@
       },
       "otherContracts": [],
       "signatures": [
-        "export declare function DataTable<T extends RowData>({ data, columns, getRowId, onRowPress, width, layout, cardsBelow, minColumnWidth, getColumnLabel, renderCard, serverPagination, serverSorting, selection, searchSlot, filterSlot, renderBulkActions, rowHeight, headerHeight, maxHeight, emptyLabel, sortable, className, headerClassName, rowClassName, cellClassName, unstyled, onLayout, style, ...rest }: DataTableProps<T>): import(\"react\").JSX.Element;"
+        "export declare function DataTable<T extends RowData>({ data, columns, getRowId, onRowPress, getRowHref, getRowLinkLabel, currentRowId, width, layout, cardsBelow, minColumnWidth, getColumnLabel, getColumnPriority, renderCard, serverPagination, serverSorting, selection, searchSlot, filterSlot, renderBulkActions, rowHeight, headerHeight, maxHeight, emptyLabel, sortable, className, headerClassName, rowClassName, cellClassName, unstyled, onLayout, style, ...rest }: DataTableProps<T>): import(\"react\").JSX.Element;"
       ],
       "example": {
         "status": "platform example; runtime verification pending",
@@ -9346,7 +9591,7 @@
       "accessibility": [
         "Provide a meaningful accessible name for interactive content. Preserve focus order, text scaling and reduced-motion preferences.",
         "The platform table records measured support, not screen-reader speech or physical input acceptance.",
-        "Source-declared roles: button. Verify the active role, name and value in the mounted host; source inspection is not assistive-technology output.",
+        "Source-declared roles: button, link. Verify the active role, name and value in the mounted host; source inspection is not assistive-technology output.",
         "Exercise keyboard focus, activation, disabled state and Escape/dismissal in the consuming app."
       ],
       "declarationIdentities": [
@@ -10813,6 +11058,100 @@
       ]
     },
     {
+      "name": "ui-copybutton-bed04b7320",
+      "id": "@nyc-tron/ui/components/feedback/CopyButton#CopyButton",
+      "title": "CopyButton",
+      "symbol": "CopyButton",
+      "description": "CopyButton is a general component exported by @nyc-tron/ui. Its public contract is shown below; the consuming app owns its appearance and state.",
+      "package": "@nyc-tron/ui",
+      "importPath": "@nyc-tron/ui/components/feedback/CopyButton",
+      "import": "import { CopyButton } from \"@nyc-tron/ui/components/feedback/CopyButton\";",
+      "preferred": true,
+      "preferredId": null,
+      "aliases": [],
+      "category": "general components",
+      "group": "ui-feedback",
+      "docs": "llms/ui-feedback.txt",
+      "stability": {
+        "label": null,
+        "proposed": "preview",
+        "ownerConfirmation": "pending",
+        "reason": "Shipped public component proposed as preview until its individual library evidence packet and owner-confirmed semver promise are complete."
+      },
+      "platforms": {
+        "ios": "not verified",
+        "android": "not verified",
+        "web": "not verified",
+        "macos": "not verified",
+        "windows": "not verified",
+        "visionos": "not verified",
+        "quest": "not verified",
+        "pico": "not verified"
+      },
+      "platformEvidence": [],
+      "props": [
+        {
+          "name": "className",
+          "type": "string | undefined",
+          "required": false
+        },
+        {
+          "name": "copiedLabel",
+          "type": "string | undefined",
+          "required": false
+        },
+        {
+          "name": "failedLabel",
+          "type": "string | undefined",
+          "required": false
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "testID",
+          "type": "string | undefined",
+          "required": false
+        },
+        {
+          "name": "value",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "writeText",
+          "type": "((value: string) => void | boolean | Promise<void | boolean>) | undefined",
+          "required": false
+        }
+      ],
+      "propsFrom": "./dist/components/feedback/CopyButton.d.ts",
+      "inheritedProps": {
+        "count": 0,
+        "from": [],
+        "sources": []
+      },
+      "otherContracts": [],
+      "signatures": [
+        "export declare function CopyButton({ value, label, writeText, copiedLabel, failedLabel, className, testID }: CopyButtonProps): import(\"react\").JSX.Element;"
+      ],
+      "example": {
+        "status": "platform example; runtime verification pending",
+        "code": "import * as React from \"react\";\nimport { Text } from \"react-native\";\nimport { CopyButton as Component } from \"@nyc-tron/ui/components/feedback/CopyButton\";\n\n// Minimal controlled data. Connect callbacks to your app's Zustand store.\nconst props = {\n    \"label\": \"Example\",\n    \"value\": \"sample\",\n} satisfies React.ComponentProps<typeof Component>;\n\nexport default function Example() {\n  return <Component {...props} />;\n}\n",
+        "limitations": []
+      },
+      "accessibility": [
+        "Provide a meaningful accessible name for interactive content. Preserve focus order, text scaling and reduced-motion preferences.",
+        "The platform table records measured support, not screen-reader speech or physical input acceptance.",
+        "Source-declared roles: status. Verify the active role, name and value in the mounted host; source inspection is not assistive-technology output.",
+        "Exercise keyboard focus, activation, disabled state and Escape/dismissal in the consuming app."
+      ],
+      "declarationIdentities": [
+        "@nyc-tron/ui/dist/components/feedback/CopyButton.d.ts#CopyButton"
+      ]
+    },
+    {
       "name": "ui-emptystate-3095ec5f62",
       "id": "@nyc-tron/ui/components/feedback/EmptyState#EmptyState",
       "title": "EmptyState",
@@ -11101,6 +11440,99 @@
       ],
       "declarationIdentities": [
         "@nyc-tron/ui/dist/components/feedback/LoadingSkeleton.d.ts#LoadingSkeleton"
+      ]
+    },
+    {
+      "name": "ui-notificationpreview-ba5c65131f",
+      "id": "@nyc-tron/ui/components/feedback/NotificationPreview#NotificationPreview",
+      "title": "NotificationPreview",
+      "symbol": "NotificationPreview",
+      "description": "NotificationPreview is a general component exported by @nyc-tron/ui. Its public contract is shown below; the consuming app owns its appearance and state.",
+      "package": "@nyc-tron/ui",
+      "importPath": "@nyc-tron/ui/components/feedback/NotificationPreview",
+      "import": "import { NotificationPreview } from \"@nyc-tron/ui/components/feedback/NotificationPreview\";",
+      "preferred": true,
+      "preferredId": null,
+      "aliases": [],
+      "category": "general components",
+      "group": "ui-feedback",
+      "docs": "llms/ui-feedback.txt",
+      "stability": {
+        "label": null,
+        "proposed": "preview",
+        "ownerConfirmation": "pending",
+        "reason": "Shipped public component proposed as preview until its individual library evidence packet and owner-confirmed semver promise are complete."
+      },
+      "platforms": {
+        "ios": "not verified",
+        "android": "not verified",
+        "web": "not verified",
+        "macos": "not verified",
+        "windows": "not verified",
+        "visionos": "not verified",
+        "quest": "not verified",
+        "pico": "not verified"
+      },
+      "platformEvidence": [],
+      "props": [
+        {
+          "name": "accessibilityLabel",
+          "type": "string | undefined",
+          "required": false
+        },
+        {
+          "name": "appName",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "body",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "className",
+          "type": "string | undefined",
+          "required": false
+        },
+        {
+          "name": "testID",
+          "type": "string | undefined",
+          "required": false
+        },
+        {
+          "name": "time",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "title",
+          "type": "string",
+          "required": true
+        }
+      ],
+      "propsFrom": "./dist/components/feedback/NotificationPreview.d.ts",
+      "inheritedProps": {
+        "count": 0,
+        "from": [],
+        "sources": []
+      },
+      "otherContracts": [],
+      "signatures": [
+        "export declare function NotificationPreview({ appName, title, body, time, accessibilityLabel, className, testID }: NotificationPreviewProps): import(\"react\").JSX.Element;"
+      ],
+      "example": {
+        "status": "platform example; runtime verification pending",
+        "code": "import * as React from \"react\";\nimport { Text } from \"react-native\";\nimport { NotificationPreview as Component } from \"@nyc-tron/ui/components/feedback/NotificationPreview\";\n\n// Minimal controlled data. Connect callbacks to your app's Zustand store.\nconst props = {\n    \"appName\": \"Example\",\n    \"body\": \"sample\",\n    \"time\": \"sample\",\n    \"title\": \"Example\",\n} satisfies React.ComponentProps<typeof Component>;\n\nexport default function Example() {\n  return <Component {...props} />;\n}\n",
+        "limitations": []
+      },
+      "accessibility": [
+        "Provide a meaningful accessible name for interactive content. Preserve focus order, text scaling and reduced-motion preferences.",
+        "The platform table records measured support, not screen-reader speech or physical input acceptance.",
+        "Source-declared roles: image. Verify the active role, name and value in the mounted host; source inspection is not assistive-technology output."
+      ],
+      "declarationIdentities": [
+        "@nyc-tron/ui/dist/components/feedback/NotificationPreview.d.ts#NotificationPreview"
       ]
     },
     {
@@ -14248,6 +14680,108 @@
       ],
       "declarationIdentities": [
         "@nyc-tron/ui/dist/components/forms/TimezonePicker.d.ts#TimezonePicker"
+      ]
+    },
+    {
+      "name": "ui-yeargrid-5a45acf440",
+      "id": "@nyc-tron/ui/components/forms/YearGrid#YearGrid",
+      "title": "YearGrid",
+      "symbol": "YearGrid",
+      "description": "YearGrid is a general component exported by @nyc-tron/ui. Its public contract is shown below; the consuming app owns its appearance and state.",
+      "package": "@nyc-tron/ui",
+      "importPath": "@nyc-tron/ui/components/forms/YearGrid",
+      "import": "import { YearGrid } from \"@nyc-tron/ui/components/forms/YearGrid\";",
+      "preferred": true,
+      "preferredId": null,
+      "aliases": [],
+      "category": "general components",
+      "group": "ui-forms",
+      "docs": "llms/ui-forms.txt",
+      "stability": {
+        "label": null,
+        "proposed": "preview",
+        "ownerConfirmation": "pending",
+        "reason": "Shipped public component proposed as preview until its individual library evidence packet and owner-confirmed semver promise are complete."
+      },
+      "platforms": {
+        "ios": "not verified",
+        "android": "not verified",
+        "web": "not verified",
+        "macos": "not verified",
+        "windows": "not verified",
+        "visionos": "not verified",
+        "quest": "not verified",
+        "pico": "not verified"
+      },
+      "platformEvidence": [],
+      "props": [
+        {
+          "name": "className",
+          "type": "string | undefined",
+          "required": false
+        },
+        {
+          "name": "groupLabel",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "maxYear",
+          "type": "number",
+          "required": true
+        },
+        {
+          "name": "minYear",
+          "type": "number",
+          "required": true
+        },
+        {
+          "name": "onChange",
+          "type": "(year: number) => void",
+          "required": true
+        },
+        {
+          "name": "onStepChange",
+          "type": "((step: YearGridStep) => void) | undefined",
+          "required": false
+        },
+        {
+          "name": "step",
+          "type": "YearGridStep",
+          "required": true
+        },
+        {
+          "name": "value",
+          "type": "number | null",
+          "required": true
+        },
+        {
+          "name": "yearGroupLabel",
+          "type": "((decade: number) => string) | undefined",
+          "required": false
+        }
+      ],
+      "propsFrom": "./dist/components/forms/YearGrid.d.ts",
+      "inheritedProps": {
+        "count": 0,
+        "from": [],
+        "sources": []
+      },
+      "otherContracts": [],
+      "signatures": [
+        "export declare function YearGrid({ value, onChange, minYear, maxYear, step, onStepChange, groupLabel, yearGroupLabel, className }: YearGridProps): import(\"react\").JSX.Element;"
+      ],
+      "example": {
+        "status": "platform example; runtime verification pending",
+        "code": "import * as React from \"react\";\nimport { Text } from \"react-native\";\nimport { YearGrid as Component } from \"@nyc-tron/ui/components/forms/YearGrid\";\n\n// Minimal controlled data. Connect callbacks to your app's Zustand store.\nconst props = {\n    \"groupLabel\": \"Example\",\n    \"maxYear\": 100,\n    \"minYear\": 0,\n    \"onChange\": () => {},\n    \"step\": \"decade\",\n    \"value\": null,\n} satisfies React.ComponentProps<typeof Component>;\n\nexport default function Example() {\n  return <Component {...props} />;\n}\n",
+        "limitations": []
+      },
+      "accessibility": [
+        "Provide a meaningful accessible name for interactive content. Preserve focus order, text scaling and reduced-motion preferences.",
+        "The platform table records measured support, not screen-reader speech or physical input acceptance."
+      ],
+      "declarationIdentities": [
+        "@nyc-tron/ui/dist/components/forms/YearGrid.d.ts#YearGrid"
       ]
     },
     {

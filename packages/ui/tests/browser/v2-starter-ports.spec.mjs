@@ -237,3 +237,51 @@ test("CircularProgress renders the clamped value and a themed ring", async ({pag
   await expect(ring).toBeHidden();
   await expect(progress.getByText("Import progress: 25%",{exact:true})).toBeVisible();
 });
+
+test("Image and Photo reserve layout and expose meaningful or decorative semantics", async ({page}) => {
+  await page.goto("/v2-starter-ports");
+  const photo=page.getByRole("img",{name:"Showroom photo"});
+  await expect(photo).toBeVisible();
+  const box=await photo.boundingBox();
+  expect(box?.width).toBeCloseTo(120);
+  expect(box?.height).toBeCloseTo(90);
+  await expect(page.getByRole("img",{name:"Unavailable swatch"}).getByText("Preview unavailable")).toBeVisible();
+  await expect(page.getByTestId("decorative-image")).toHaveAttribute("aria-hidden","true");
+  await expect(photo.locator("img")).toHaveJSProperty("naturalWidth",1);
+});
+
+test("CopyButton writes on demand and reports refusal without exposing the value", async ({page,context}) => {
+  await context.grantPermissions(["clipboard-read","clipboard-write"]);
+  await page.goto("/v2-starter-ports");
+  await page.getByRole("button",{name:"Copy order reference"}).click();
+  await expect(page.getByTestId("copy-order").getByRole("status")).toHaveText("Copied");
+  expect(await page.evaluate(()=>navigator.clipboard.readText())).toBe("fixture-order-52");
+  await page.getByRole("button",{name:"Try copy without access"}).click();
+  await expect(page.getByTestId("copy-blocked").getByRole("status")).toHaveText("Couldn't copy. Select the text and copy it.");
+  expect(await page.evaluate(()=>navigator.clipboard.readText())).toBe("fixture-order-52");
+});
+
+test("NotificationPreview is a named picture, not a live notification", async ({page}) => {
+  await page.goto("/v2-starter-ports");
+  const item=page.getByRole("img",{name:"Atelier. Now. Reservation confirmed. Your showroom visit is booked."});
+  await expect(item).toBeVisible();
+  await expect(item.getByRole("button")).toHaveCount(0);
+});
+
+test("YearGrid keyboard selection respects both bounds without implicitly choosing a year", async ({page}) => {
+  await page.goto("/v2-starter-ports");
+  const decade=page.getByRole("combobox",{name:"Choose a decade"});
+  await decade.focus();
+  await page.keyboard.press("ArrowDown");
+  await expect(page.getByRole("option",{name:"1998–1999"})).toBeVisible();
+  await page.keyboard.press("Enter");
+  await expect(page.getByTestId("selected-year")).toHaveText("No year selected");
+  const years=page.getByRole("combobox",{name:"Years in 1990"});
+  await years.focus();
+  await page.keyboard.press("ArrowDown");
+  await expect(page.getByRole("option")).toHaveCount(2);
+  await expect(page.getByRole("option",{name:"1998",exact:true})).toBeVisible();
+  await page.keyboard.press("ArrowDown");
+  await page.keyboard.press("Enter");
+  await expect(page.getByTestId("selected-year")).toHaveText("1999");
+});

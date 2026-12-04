@@ -3,10 +3,10 @@
   "verification": {
     "path": "website/generated/verification.json"
   },
-  "manifestSha256": "ce41787ee71e0c8bf377d897541b07d96f1a41f164819c10c3eb5d22de149ed9",
+  "manifestSha256": "3f0950e3dab22e30e6375eac6c07d03e515661bea1d9e946ff4fdbdb94c0401e",
   "ownerConfirmation": "pending",
   "source": "website/src/App.tsx",
-  "componentCount": 208,
+  "componentCount": 213,
   "components": [
     {
       "id": "@nyc-tron/expo-controls#NativeDropdown",
@@ -2035,6 +2035,35 @@
       "unresolvedExampleProps": []
     },
     {
+      "id": "@nyc-tron/ui/components/content/Image#Image",
+      "importPath": "@nyc-tron/ui/components/content/Image",
+      "symbol": "Image",
+      "route": "/components/ui-image-1d849006a4/",
+      "page": "website/dist/components/ui-image-1d849006a4/index.html",
+      "pageSource": "website/src/App.tsx",
+      "data": "website/dist/data/components/ui-image-1d849006a4.json",
+      "propsSources": [
+        {
+          "snapshot": "docs/api-signatures.json",
+          "declaration": "@nyc-tron/ui/dist/components/content/Image.d.ts#Image"
+        }
+      ],
+      "accessibilityNotes": [
+        "Provide a meaningful accessible name for interactive content. Preserve focus order, text scaling and reduced-motion preferences.",
+        "The platform table records measured support, not screen-reader speech or physical input acceptance.",
+        "Mark decorative graphics hidden; give meaningful graphics an accessible text alternative."
+      ],
+      "stability": null,
+      "proposedStability": "preview",
+      "example": "website/generated/examples/ui-image-1d849006a4.tsx",
+      "pageSha256": "86aba354856bc85c3ac18d6f938fe947674a54738c430c27734a8c1ee3f4a861",
+      "dataSha256": "83e46fdd886584293d43a8e5c35c7ba7712686b78f0b66355f0e6fea60f1ca87",
+      "pageSourceSha256": "f426de3b54562803e84cb318e438a2315819845acc27ff2bd014ad07394bc8b8",
+      "exampleSha256": "a8fa506b5cc36f971fb8d40c7f3ddb145ef6d0b35a38d121d2b3a6046825a30f",
+      "exampleStatus": "platform example; runtime verification pending",
+      "unresolvedExampleProps": []
+    },
+    {
       "id": "@nyc-tron/ui/components/content/KeyValueList#KeyValueList",
       "importPath": "@nyc-tron/ui/components/content/KeyValueList",
       "symbol": "KeyValueList",
@@ -2088,6 +2117,34 @@
       "dataSha256": "d2165d0bf11976bb7a46def60aeb61c93f7a479e173271af2a88258c6619ba53",
       "pageSourceSha256": "f426de3b54562803e84cb318e438a2315819845acc27ff2bd014ad07394bc8b8",
       "exampleSha256": "48499c378b8b617dfc407f28450f8682b30375669f65a1ebda9065020916b1b9",
+      "exampleStatus": "platform example; runtime verification pending",
+      "unresolvedExampleProps": []
+    },
+    {
+      "id": "@nyc-tron/ui/components/content/Photo#Photo",
+      "importPath": "@nyc-tron/ui/components/content/Photo",
+      "symbol": "Photo",
+      "route": "/components/ui-photo-3f12f94949/",
+      "page": "website/dist/components/ui-photo-3f12f94949/index.html",
+      "pageSource": "website/src/App.tsx",
+      "data": "website/dist/data/components/ui-photo-3f12f94949.json",
+      "propsSources": [
+        {
+          "snapshot": "docs/api-signatures.json",
+          "declaration": "@nyc-tron/ui/dist/components/content/Photo.d.ts#Photo"
+        }
+      ],
+      "accessibilityNotes": [
+        "Provide a meaningful accessible name for interactive content. Preserve focus order, text scaling and reduced-motion preferences.",
+        "The platform table records measured support, not screen-reader speech or physical input acceptance."
+      ],
+      "stability": null,
+      "proposedStability": "preview",
+      "example": "website/generated/examples/ui-photo-3f12f94949.tsx",
+      "pageSha256": "fafb63774b219c29f8af391a9fe691b66cbc44ea0fe12f798d2bf5153a3049ee",
+      "dataSha256": "0ba5c69113e485a780676579c34bfa6b338e7d3b5ce34634a1f45c1a49e9ca05",
+      "pageSourceSha256": "f426de3b54562803e84cb318e438a2315819845acc27ff2bd014ad07394bc8b8",
+      "exampleSha256": "26f9ad88b4f028ea2531e2f8b7d4bebe25478a67ff99db1b1636cceb559a9e14",
       "exampleStatus": "platform example; runtime verification pending",
       "unresolvedExampleProps": []
     },
@@ -2192,14 +2249,14 @@
       "accessibilityNotes": [
         "Provide a meaningful accessible name for interactive content. Preserve focus order, text scaling and reduced-motion preferences.",
         "The platform table records measured support, not screen-reader speech or physical input acceptance.",
-        "Source-declared roles: button. Verify the active role, name and value in the mounted host; source inspection is not assistive-technology output.",
+        "Source-declared roles: button, link. Verify the active role, name and value in the mounted host; source inspection is not assistive-technology output.",
         "Exercise keyboard focus, activation, disabled state and Escape/dismissal in the consuming app."
       ],
       "stability": null,
       "proposedStability": "preview",
       "example": "website/generated/examples/ui-datatable-b4b736c4e3.tsx",
       "pageSha256": "fb3f21de6658408592cdd99221c46a5dfdf1a4d15d91efe55697349475c6f1a1",
-      "dataSha256": "1c12e57484a72b55abf87c8aa60cb3f5efaac4d92b5f290bf08ab162ab95dd61",
+      "dataSha256": "b9910c6d41100d3fe902581cde521a39e401bee9b642df09b3609c2388c5dece",
       "pageSourceSha256": "f426de3b54562803e84cb318e438a2315819845acc27ff2bd014ad07394bc8b8",
       "exampleSha256": "ffc3d45824f585ee52a7b787ceaf9c39e46c8e4d9e96947815705992551886ea",
       "exampleStatus": "platform example; runtime verification pending",
@@ -2582,6 +2639,36 @@
       "unresolvedExampleProps": []
     },
     {
+      "id": "@nyc-tron/ui/components/feedback/CopyButton#CopyButton",
+      "importPath": "@nyc-tron/ui/components/feedback/CopyButton",
+      "symbol": "CopyButton",
+      "route": "/components/ui-copybutton-bed04b7320/",
+      "page": "website/dist/components/ui-copybutton-bed04b7320/index.html",
+      "pageSource": "website/src/App.tsx",
+      "data": "website/dist/data/components/ui-copybutton-bed04b7320.json",
+      "propsSources": [
+        {
+          "snapshot": "docs/api-signatures.json",
+          "declaration": "@nyc-tron/ui/dist/components/feedback/CopyButton.d.ts#CopyButton"
+        }
+      ],
+      "accessibilityNotes": [
+        "Provide a meaningful accessible name for interactive content. Preserve focus order, text scaling and reduced-motion preferences.",
+        "The platform table records measured support, not screen-reader speech or physical input acceptance.",
+        "Source-declared roles: status. Verify the active role, name and value in the mounted host; source inspection is not assistive-technology output.",
+        "Exercise keyboard focus, activation, disabled state and Escape/dismissal in the consuming app."
+      ],
+      "stability": null,
+      "proposedStability": "preview",
+      "example": "website/generated/examples/ui-copybutton-bed04b7320.tsx",
+      "pageSha256": "be38c35c8f196315b11fad60560d309748efb862e338e05e803bb45683381401",
+      "dataSha256": "2835af9ff1f0246100c98ce5649e3c7e795b8acc433ca4005b8277c6459eaf82",
+      "pageSourceSha256": "f426de3b54562803e84cb318e438a2315819845acc27ff2bd014ad07394bc8b8",
+      "exampleSha256": "a11db52b7e75c31a935e346a4212e65efac5596bb317b980d61860ceceab3aa0",
+      "exampleStatus": "platform example; runtime verification pending",
+      "unresolvedExampleProps": []
+    },
+    {
       "id": "@nyc-tron/ui/components/feedback/EmptyState#EmptyState",
       "importPath": "@nyc-tron/ui/components/feedback/EmptyState",
       "symbol": "EmptyState",
@@ -2664,6 +2751,35 @@
       "dataSha256": "64a39c2b5c226ea62f8f4e05da300de83729292f60fc48c3d6a51bd24ee54dcc",
       "pageSourceSha256": "f426de3b54562803e84cb318e438a2315819845acc27ff2bd014ad07394bc8b8",
       "exampleSha256": "ac14a2fd32c2f4002515594e66032333d3b525b31dc64bbf1fb236ff4e21025b",
+      "exampleStatus": "platform example; runtime verification pending",
+      "unresolvedExampleProps": []
+    },
+    {
+      "id": "@nyc-tron/ui/components/feedback/NotificationPreview#NotificationPreview",
+      "importPath": "@nyc-tron/ui/components/feedback/NotificationPreview",
+      "symbol": "NotificationPreview",
+      "route": "/components/ui-notificationpreview-ba5c65131f/",
+      "page": "website/dist/components/ui-notificationpreview-ba5c65131f/index.html",
+      "pageSource": "website/src/App.tsx",
+      "data": "website/dist/data/components/ui-notificationpreview-ba5c65131f.json",
+      "propsSources": [
+        {
+          "snapshot": "docs/api-signatures.json",
+          "declaration": "@nyc-tron/ui/dist/components/feedback/NotificationPreview.d.ts#NotificationPreview"
+        }
+      ],
+      "accessibilityNotes": [
+        "Provide a meaningful accessible name for interactive content. Preserve focus order, text scaling and reduced-motion preferences.",
+        "The platform table records measured support, not screen-reader speech or physical input acceptance.",
+        "Source-declared roles: image. Verify the active role, name and value in the mounted host; source inspection is not assistive-technology output."
+      ],
+      "stability": null,
+      "proposedStability": "preview",
+      "example": "website/generated/examples/ui-notificationpreview-ba5c65131f.tsx",
+      "pageSha256": "f39fe9a1967b3e1ecb035d280f91bdb0d107316fca2f48d06dedddbed41f9295",
+      "dataSha256": "207bcab1cb88d41cab94f569645c99be047f060589829a803b9b72130e35ee6b",
+      "pageSourceSha256": "f426de3b54562803e84cb318e438a2315819845acc27ff2bd014ad07394bc8b8",
+      "exampleSha256": "177de5cd3bd1eb69d41e116bb7ec8d1d5399d07c2716040857ac7cd53fdcff5e",
       "exampleStatus": "platform example; runtime verification pending",
       "unresolvedExampleProps": []
     },
@@ -3411,6 +3527,34 @@
       "dataSha256": "0d1cf06bc158969cf1093203b3bf9581a41d45a3a85a6784891f28ace9df47c5",
       "pageSourceSha256": "f426de3b54562803e84cb318e438a2315819845acc27ff2bd014ad07394bc8b8",
       "exampleSha256": "534e2355a26aca4f696499a0add51083229bff61ff9646ee2f32ed2131311a29",
+      "exampleStatus": "platform example; runtime verification pending",
+      "unresolvedExampleProps": []
+    },
+    {
+      "id": "@nyc-tron/ui/components/forms/YearGrid#YearGrid",
+      "importPath": "@nyc-tron/ui/components/forms/YearGrid",
+      "symbol": "YearGrid",
+      "route": "/components/ui-yeargrid-5a45acf440/",
+      "page": "website/dist/components/ui-yeargrid-5a45acf440/index.html",
+      "pageSource": "website/src/App.tsx",
+      "data": "website/dist/data/components/ui-yeargrid-5a45acf440.json",
+      "propsSources": [
+        {
+          "snapshot": "docs/api-signatures.json",
+          "declaration": "@nyc-tron/ui/dist/components/forms/YearGrid.d.ts#YearGrid"
+        }
+      ],
+      "accessibilityNotes": [
+        "Provide a meaningful accessible name for interactive content. Preserve focus order, text scaling and reduced-motion preferences.",
+        "The platform table records measured support, not screen-reader speech or physical input acceptance."
+      ],
+      "stability": null,
+      "proposedStability": "preview",
+      "example": "website/generated/examples/ui-yeargrid-5a45acf440.tsx",
+      "pageSha256": "0c84dcae5ea7016b190c00a0663ecec1f1c8e901518e5a18de079b38b88a17d8",
+      "dataSha256": "7761ed090749dade2539e230b9c63b00636600a9bd5a69d337cb35d68bc80625",
+      "pageSourceSha256": "f426de3b54562803e84cb318e438a2315819845acc27ff2bd014ad07394bc8b8",
+      "exampleSha256": "3624a9988a02919bf406dcd078c30a56a1ef973a5cfb227f3b54b5422ec9aa5b",
       "exampleStatus": "platform example; runtime verification pending",
       "unresolvedExampleProps": []
     },

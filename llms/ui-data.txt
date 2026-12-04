@@ -99,11 +99,15 @@ Props:
 - `cellClassName?: string | undefined`
 - `className?: string | undefined`
 - `columns: ColumnDef<{ rowSortingFeature: TableFeature; sortedRowModel: (table: Table<any, any>) => () => RowModel<any, any>; sortFns: { alphanumeric: CreatedSortFn<any, any>; alphanumericCaseSensitive: CreatedSortFn<any, any>; basic: CreatedSortFn<any, any>; datetime: CreatedSortFn<any, any>; text: CreatedSortFn<any, any>; textCaseSensitive: CreatedSortFn<any, any>; }; }, T, unknown>[]` (required)
+- `currentRowId?: string | undefined`
 - `data: readonly T[]` (required)
 - `emptyLabel?: string | undefined`
 - `filterSlot?: React.ReactNode`
 - `getColumnLabel?: ((columnId: string) => string) | undefined`
+- `getColumnPriority?: ((columnId: string) => DataTableColumnPriority) | undefined`
+- `getRowHref?: ((row: T) => string | undefined) | undefined`
 - `getRowId?: ((row: T) => string) | undefined`
+- `getRowLinkLabel?: ((row: T) => string) | undefined`
 - `headerClassName?: string | undefined`
 - `headerHeight?: number | undefined`
 - `layout?: DataTableLayout | undefined`
@@ -144,7 +148,7 @@ export default function Example() {
 Accessibility:
 - Provide a meaningful accessible name for interactive content. Preserve focus order, text scaling and reduced-motion preferences.
 - The platform table records measured support, not screen-reader speech or physical input acceptance.
-- Source-declared roles: button. Verify the active role, name and value in the mounted host; source inspection is not assistive-technology output.
+- Source-declared roles: button, link. Verify the active role, name and value in the mounted host; source inspection is not assistive-technology output.
 - Exercise keyboard focus, activation, disabled state and Escape/dismissal in the consuming app.
 
 ## DaySchedule (@nyc-tron/ui/components/data/DaySchedule)
