@@ -50,7 +50,7 @@
   "inputs": [
     {
       "path": "docs/api-signatures.json",
-      "sha256": "e0a06490ea0d7787e03bf8105d54041fc082de1a92924447a446715c1d808196"
+      "sha256": "184682ddbcff4d9177908589b08b5f78d8d436ad08b22cc8c48cbb49851e7b23"
     },
     {
       "path": "docs/api-signatures-windows.json",
@@ -62,7 +62,7 @@
     },
     {
       "path": "docs/api-surface.json",
-      "sha256": "d4d632d129ca17e60d93a1ad58e901ea3865591c32da9be22dccf26055c1bdb7"
+      "sha256": "162b55d8b44189ba68325f7b94a9657dbb3900812d1247caf7ddc3245da29d24"
     },
     {
       "path": "docs/desktop-support.json",
@@ -70,12 +70,12 @@
     }
   ],
   "summary": {
-    "packageCount": 16,
-    "publicSymbolExportCount": 1660,
-    "componentCount": 213,
-    "declarationIdentityCount": 192,
+    "packageCount": 21,
+    "publicSymbolExportCount": 1883,
+    "componentCount": 214,
+    "declarationIdentityCount": 193,
     "proposedStable": 10,
-    "proposedPreview": 203,
+    "proposedPreview": 204,
     "proposedStableIdentityCount": 5
   },
   "packages": [
@@ -158,8 +158,32 @@
       "snapshot": "docs/api-signatures.json"
     },
     {
+      "package": "@nyc-tron/spatial",
+      "exportCount": 3,
+      "componentExposureCount": 1,
+      "snapshot": "docs/api-signatures.json"
+    },
+    {
       "package": "@nyc-tron/spatial-android-xr",
       "exportCount": 1,
+      "componentExposureCount": 0,
+      "snapshot": "docs/api-signatures.json"
+    },
+    {
+      "package": "@nyc-tron/spatial-pico",
+      "exportCount": 5,
+      "componentExposureCount": 0,
+      "snapshot": "docs/api-signatures.json"
+    },
+    {
+      "package": "@nyc-tron/spatial-quest",
+      "exportCount": 3,
+      "componentExposureCount": 0,
+      "snapshot": "docs/api-signatures.json"
+    },
+    {
+      "package": "@nyc-tron/spatial-visionos",
+      "exportCount": 3,
       "componentExposureCount": 0,
       "snapshot": "docs/api-signatures.json"
     },
@@ -17313,6 +17337,959 @@
       "reason": "callable model/helper with a non-React return type",
       "exports": [
         "@nyc-tron/spatial-android-xr#createAndroidXrProvider"
+      ]
+    },
+    {
+      "declarationIdentity": "@nyc-tron/spatial-pico/dist/index.d.ts#CreatePicoSpatialProvidersOptions",
+      "reason": "type-only declaration",
+      "exports": [
+        "@nyc-tron/spatial-pico#CreatePicoSpatialProvidersOptions"
+      ]
+    },
+    {
+      "declarationIdentity": "@nyc-tron/spatial-pico/dist/index.d.ts#createPicoSpatialProviders",
+      "reason": "callable model/helper with a non-React return type",
+      "exports": [
+        "@nyc-tron/spatial-pico#createPicoSpatialProviders"
+      ]
+    },
+    {
+      "declarationIdentity": "@nyc-tron/spatial-pico/dist/index.d.ts#isPicoNativeModuleLinked",
+      "reason": "callable model/helper with a non-React return type",
+      "exports": [
+        "@nyc-tron/spatial-pico#isPicoNativeModuleLinked"
+      ]
+    },
+    {
+      "declarationIdentity": "@nyc-tron/spatial-pico/dist/mapping.d.ts#ANDROID_CAMERA_PERMISSION",
+      "reason": "non-callable exported value",
+      "exports": [
+        "@nyc-tron/spatial-pico#ANDROID_CAMERA_PERMISSION",
+        "@nyc-tron/spatial-pico/mapping#ANDROID_CAMERA_PERMISSION"
+      ]
+    },
+    {
+      "declarationIdentity": "@nyc-tron/spatial-pico/dist/mapping.d.ts#OPENXR_LOADER_VERSION",
+      "reason": "non-callable exported value",
+      "exports": [
+        "@nyc-tron/spatial-pico#OPENXR_LOADER_VERSION",
+        "@nyc-tron/spatial-pico/mapping#OPENXR_LOADER_VERSION"
+      ]
+    },
+    {
+      "declarationIdentity": "@nyc-tron/spatial-pico/dist/mapping.d.ts#PICO_APP_TYPE_META_DATA",
+      "reason": "non-callable exported value",
+      "exports": [
+        "@nyc-tron/spatial-pico#PICO_APP_TYPE_META_DATA",
+        "@nyc-tron/spatial-pico/mapping#PICO_APP_TYPE_META_DATA"
+      ]
+    },
+    {
+      "declarationIdentity": "@nyc-tron/spatial-pico/dist/mapping.d.ts#PICO_EYE_TRACKING_PERMISSION",
+      "reason": "non-callable exported value",
+      "exports": [
+        "@nyc-tron/spatial-pico#PICO_EYE_TRACKING_PERMISSION",
+        "@nyc-tron/spatial-pico/mapping#PICO_EYE_TRACKING_PERMISSION"
+      ]
+    },
+    {
+      "declarationIdentity": "@nyc-tron/spatial-pico/dist/mapping.d.ts#PICO_HAND_TRACKING_PERMISSION",
+      "reason": "non-callable exported value",
+      "exports": [
+        "@nyc-tron/spatial-pico#PICO_HAND_TRACKING_PERMISSION",
+        "@nyc-tron/spatial-pico/mapping#PICO_HAND_TRACKING_PERMISSION"
+      ]
+    },
+    {
+      "declarationIdentity": "@nyc-tron/spatial-pico/dist/mapping.d.ts#PICO_SPATIAL_DATA_PERMISSION",
+      "reason": "non-callable exported value",
+      "exports": [
+        "@nyc-tron/spatial-pico#PICO_SPATIAL_DATA_PERMISSION",
+        "@nyc-tron/spatial-pico/mapping#PICO_SPATIAL_DATA_PERMISSION"
+      ]
+    },
+    {
+      "declarationIdentity": "@nyc-tron/spatial-pico/dist/mapping.d.ts#PICO_SPATIAL_SDK_VERSION",
+      "reason": "non-callable exported value",
+      "exports": [
+        "@nyc-tron/spatial-pico#PICO_SPATIAL_SDK_VERSION",
+        "@nyc-tron/spatial-pico/mapping#PICO_SPATIAL_SDK_VERSION"
+      ]
+    },
+    {
+      "declarationIdentity": "@nyc-tron/spatial-pico/dist/mapping.d.ts#androidPermissionsFor",
+      "reason": "callable model/helper with a non-React return type",
+      "exports": [
+        "@nyc-tron/spatial-pico#androidPermissionsFor",
+        "@nyc-tron/spatial-pico/mapping#androidPermissionsFor"
+      ]
+    },
+    {
+      "declarationIdentity": "@nyc-tron/spatial-pico/dist/mapping.d.ts#isPicoOpenXrRuntime",
+      "reason": "callable model/helper with a non-React return type",
+      "exports": [
+        "@nyc-tron/spatial-pico#isPicoOpenXrRuntime",
+        "@nyc-tron/spatial-pico/mapping#isPicoOpenXrRuntime"
+      ]
+    },
+    {
+      "declarationIdentity": "@nyc-tron/spatial-pico/dist/mapping.d.ts#mapPicoOpenXrCapabilities",
+      "reason": "callable model/helper with a non-React return type",
+      "exports": [
+        "@nyc-tron/spatial-pico#mapPicoOpenXrCapabilities",
+        "@nyc-tron/spatial-pico/mapping#mapPicoOpenXrCapabilities"
+      ]
+    },
+    {
+      "declarationIdentity": "@nyc-tron/spatial-pico/dist/mapping.d.ts#mapPicoOs6Capabilities",
+      "reason": "callable model/helper with a non-React return type",
+      "exports": [
+        "@nyc-tron/spatial-pico#mapPicoOs6Capabilities",
+        "@nyc-tron/spatial-pico/mapping#mapPicoOs6Capabilities"
+      ]
+    },
+    {
+      "declarationIdentity": "@nyc-tron/spatial-pico/dist/mapping.d.ts#passthroughExtensions",
+      "reason": "callable model/helper with a non-React return type",
+      "exports": [
+        "@nyc-tron/spatial-pico#passthroughExtensions",
+        "@nyc-tron/spatial-pico/mapping#passthroughExtensions"
+      ]
+    },
+    {
+      "declarationIdentity": "@nyc-tron/spatial-pico/dist/mapping.d.ts#permissionStatesFor",
+      "reason": "callable model/helper with a non-React return type",
+      "exports": [
+        "@nyc-tron/spatial-pico#permissionStatesFor",
+        "@nyc-tron/spatial-pico/mapping#permissionStatesFor"
+      ]
+    },
+    {
+      "declarationIdentity": "@nyc-tron/spatial-pico/dist/mapping.d.ts#picoPermissionMap",
+      "reason": "non-callable exported value",
+      "exports": [
+        "@nyc-tron/spatial-pico#picoPermissionMap",
+        "@nyc-tron/spatial-pico/mapping#picoPermissionMap"
+      ]
+    },
+    {
+      "declarationIdentity": "@nyc-tron/spatial-pico/dist/mapping.d.ts#reportedPermissions",
+      "reason": "non-callable exported value",
+      "exports": [
+        "@nyc-tron/spatial-pico#reportedPermissions",
+        "@nyc-tron/spatial-pico/mapping#reportedPermissions"
+      ]
+    },
+    {
+      "declarationIdentity": "@nyc-tron/spatial-pico/dist/mapping.d.ts#toSpatialPermissionState",
+      "reason": "callable model/helper with a non-React return type",
+      "exports": [
+        "@nyc-tron/spatial-pico#toSpatialPermissionState",
+        "@nyc-tron/spatial-pico/mapping#toSpatialPermissionState"
+      ]
+    },
+    {
+      "declarationIdentity": "@nyc-tron/spatial-pico/dist/mapping.d.ts#unlinkedCapabilities",
+      "reason": "callable model/helper with a non-React return type",
+      "exports": [
+        "@nyc-tron/spatial-pico#unlinkedCapabilities",
+        "@nyc-tron/spatial-pico/mapping#unlinkedCapabilities"
+      ]
+    },
+    {
+      "declarationIdentity": "@nyc-tron/spatial-pico/dist/native.d.ts#NATIVE_MODULE_NAME",
+      "reason": "non-callable exported value",
+      "exports": [
+        "@nyc-tron/spatial-pico#NATIVE_MODULE_NAME"
+      ]
+    },
+    {
+      "declarationIdentity": "@nyc-tron/spatial-pico/dist/native.d.ts#PicoNativeDetection",
+      "reason": "type-only declaration",
+      "exports": [
+        "@nyc-tron/spatial-pico#PicoNativeDetection"
+      ]
+    },
+    {
+      "declarationIdentity": "@nyc-tron/spatial-pico/dist/native.d.ts#PicoNativeModule",
+      "reason": "type-only declaration",
+      "exports": [
+        "@nyc-tron/spatial-pico#PicoNativeModule"
+      ]
+    },
+    {
+      "declarationIdentity": "@nyc-tron/spatial-pico/dist/native.d.ts#PicoNativePermissionState",
+      "reason": "type-only declaration",
+      "exports": [
+        "@nyc-tron/spatial-pico#PicoNativePermissionState"
+      ]
+    },
+    {
+      "declarationIdentity": "@nyc-tron/spatial-pico/dist/native.d.ts#PicoNativeSessionEvent",
+      "reason": "type-only declaration",
+      "exports": [
+        "@nyc-tron/spatial-pico#PicoNativeSessionEvent"
+      ]
+    },
+    {
+      "declarationIdentity": "@nyc-tron/spatial-pico/dist/native.d.ts#PicoNativeWindowResult",
+      "reason": "type-only declaration",
+      "exports": [
+        "@nyc-tron/spatial-pico#PicoNativeWindowResult"
+      ]
+    },
+    {
+      "declarationIdentity": "@nyc-tron/spatial-pico/dist/native.d.ts#PicoOpenXrProbe",
+      "reason": "type-only declaration",
+      "exports": [
+        "@nyc-tron/spatial-pico#PicoOpenXrProbe"
+      ]
+    },
+    {
+      "declarationIdentity": "@nyc-tron/spatial-pico/dist/native.d.ts#PicoSdkStatus",
+      "reason": "type-only declaration",
+      "exports": [
+        "@nyc-tron/spatial-pico#PicoSdkStatus"
+      ]
+    },
+    {
+      "declarationIdentity": "@nyc-tron/spatial-pico/dist/plugin/gradle.d.ts#ANDROIDX_COMPOSE_BASE_VERSION",
+      "reason": "non-callable exported value",
+      "exports": [
+        "@nyc-tron/spatial-pico/plugin/gradle#ANDROIDX_COMPOSE_BASE_VERSION"
+      ]
+    },
+    {
+      "declarationIdentity": "@nyc-tron/spatial-pico/dist/plugin/gradle.d.ts#APP_MARKER",
+      "reason": "non-callable exported value",
+      "exports": [
+        "@nyc-tron/spatial-pico/plugin/gradle#APP_MARKER"
+      ]
+    },
+    {
+      "declarationIdentity": "@nyc-tron/spatial-pico/dist/plugin/gradle.d.ts#PICO_COMPOSE_FORK_VERSION",
+      "reason": "non-callable exported value",
+      "exports": [
+        "@nyc-tron/spatial-pico/plugin/gradle#PICO_COMPOSE_FORK_VERSION"
+      ]
+    },
+    {
+      "declarationIdentity": "@nyc-tron/spatial-pico/dist/plugin/gradle.d.ts#PICO_MAVEN_URL",
+      "reason": "non-callable exported value",
+      "exports": [
+        "@nyc-tron/spatial-pico/plugin/gradle#PICO_MAVEN_URL"
+      ]
+    },
+    {
+      "declarationIdentity": "@nyc-tron/spatial-pico/dist/plugin/gradle.d.ts#PICO_PLATFORM_COORDINATE",
+      "reason": "non-callable exported value",
+      "exports": [
+        "@nyc-tron/spatial-pico/plugin/gradle#PICO_PLATFORM_COORDINATE"
+      ]
+    },
+    {
+      "declarationIdentity": "@nyc-tron/spatial-pico/dist/plugin/gradle.d.ts#ROOT_MARKER",
+      "reason": "non-callable exported value",
+      "exports": [
+        "@nyc-tron/spatial-pico/plugin/gradle#ROOT_MARKER"
+      ]
+    },
+    {
+      "declarationIdentity": "@nyc-tron/spatial-pico/dist/plugin/gradle.d.ts#alignedComposeGroups",
+      "reason": "non-callable exported value",
+      "exports": [
+        "@nyc-tron/spatial-pico/plugin/gradle#alignedComposeGroups"
+      ]
+    },
+    {
+      "declarationIdentity": "@nyc-tron/spatial-pico/dist/plugin/gradle.d.ts#appendOnce",
+      "reason": "callable model/helper with a non-React return type",
+      "exports": [
+        "@nyc-tron/spatial-pico/plugin/gradle#appendOnce"
+      ]
+    },
+    {
+      "declarationIdentity": "@nyc-tron/spatial-pico/dist/plugin/gradle.d.ts#picoAppGradleBlock",
+      "reason": "callable model/helper with a non-React return type",
+      "exports": [
+        "@nyc-tron/spatial-pico/plugin/gradle#picoAppGradleBlock"
+      ]
+    },
+    {
+      "declarationIdentity": "@nyc-tron/spatial-pico/dist/plugin/gradle.d.ts#picoComposeForks",
+      "reason": "non-callable exported value",
+      "exports": [
+        "@nyc-tron/spatial-pico/plugin/gradle#picoComposeForks"
+      ]
+    },
+    {
+      "declarationIdentity": "@nyc-tron/spatial-pico/dist/plugin/gradle.d.ts#picoRootGradleBlock",
+      "reason": "callable model/helper with a non-React return type",
+      "exports": [
+        "@nyc-tron/spatial-pico/plugin/gradle#picoRootGradleBlock"
+      ]
+    },
+    {
+      "declarationIdentity": "@nyc-tron/spatial-pico/dist/plugin/withSpatialPico.d.ts#SpatialPicoPluginOptions",
+      "reason": "type-only declaration",
+      "exports": [
+        "@nyc-tron/spatial-pico/app.plugin.js#SpatialPicoPluginOptions",
+        "@nyc-tron/spatial-pico/plugin#SpatialPicoPluginOptions"
+      ]
+    },
+    {
+      "declarationIdentity": "@nyc-tron/spatial-pico/dist/plugin/withSpatialPico.d.ts#picoManifestPermissions",
+      "reason": "callable model/helper with a non-React return type",
+      "exports": [
+        "@nyc-tron/spatial-pico/app.plugin.js#picoManifestPermissions",
+        "@nyc-tron/spatial-pico/plugin#picoManifestPermissions"
+      ]
+    },
+    {
+      "declarationIdentity": "@nyc-tron/spatial-pico/dist/plugin/withSpatialPico.d.ts#withSpatialPico",
+      "reason": "non-callable exported value",
+      "exports": [
+        "@nyc-tron/spatial-pico/app.plugin.js#default",
+        "@nyc-tron/spatial-pico/plugin#default"
+      ]
+    },
+    {
+      "declarationIdentity": "@nyc-tron/spatial-pico/dist/provider.d.ts#PicoImmersiveHost",
+      "reason": "type-only declaration",
+      "exports": [
+        "@nyc-tron/spatial-pico#PicoImmersiveHost"
+      ]
+    },
+    {
+      "declarationIdentity": "@nyc-tron/spatial-pico/dist/provider.d.ts#PicoObservedWindowSize",
+      "reason": "type-only declaration",
+      "exports": [
+        "@nyc-tron/spatial-pico#PicoObservedWindowSize"
+      ]
+    },
+    {
+      "declarationIdentity": "@nyc-tron/spatial-pico/dist/provider.d.ts#PicoOpenXrProviderOptions",
+      "reason": "type-only declaration",
+      "exports": [
+        "@nyc-tron/spatial-pico#PicoOpenXrProviderOptions"
+      ]
+    },
+    {
+      "declarationIdentity": "@nyc-tron/spatial-pico/dist/provider.d.ts#PicoOs6Provider",
+      "reason": "type-only declaration",
+      "exports": [
+        "@nyc-tron/spatial-pico#PicoOs6Provider"
+      ]
+    },
+    {
+      "declarationIdentity": "@nyc-tron/spatial-pico/dist/provider.d.ts#PicoProviderOptions",
+      "reason": "type-only declaration",
+      "exports": [
+        "@nyc-tron/spatial-pico#PicoProviderOptions"
+      ]
+    },
+    {
+      "declarationIdentity": "@nyc-tron/spatial-pico/dist/provider.d.ts#PicoResizeResult",
+      "reason": "type-only declaration",
+      "exports": [
+        "@nyc-tron/spatial-pico#PicoResizeResult"
+      ]
+    },
+    {
+      "declarationIdentity": "@nyc-tron/spatial-pico/dist/provider.d.ts#PicoSpatialProviders",
+      "reason": "type-only declaration",
+      "exports": [
+        "@nyc-tron/spatial-pico#PicoSpatialProviders"
+      ]
+    },
+    {
+      "declarationIdentity": "@nyc-tron/spatial-pico/dist/provider.d.ts#createPicoOpenXrProvider",
+      "reason": "callable model/helper with a non-React return type",
+      "exports": [
+        "@nyc-tron/spatial-pico#createPicoOpenXrProvider"
+      ]
+    },
+    {
+      "declarationIdentity": "@nyc-tron/spatial-pico/dist/provider.d.ts#createPicoOs6Provider",
+      "reason": "callable model/helper with a non-React return type",
+      "exports": [
+        "@nyc-tron/spatial-pico#createPicoOs6Provider"
+      ]
+    },
+    {
+      "declarationIdentity": "@nyc-tron/spatial-pico/dist/provider.d.ts#createPicoProviders",
+      "reason": "callable model/helper with a non-React return type",
+      "exports": [
+        "@nyc-tron/spatial-pico#createPicoProviders"
+      ]
+    },
+    {
+      "declarationIdentity": "@nyc-tron/spatial-quest/dist/capabilities.d.ts#QuestFacts",
+      "reason": "type-only declaration",
+      "exports": [
+        "@nyc-tron/spatial-quest#QuestFacts"
+      ]
+    },
+    {
+      "declarationIdentity": "@nyc-tron/spatial-quest/dist/capabilities.d.ts#questCapabilities",
+      "reason": "callable model/helper with a non-React return type",
+      "exports": [
+        "@nyc-tron/spatial-quest#questCapabilities"
+      ]
+    },
+    {
+      "declarationIdentity": "@nyc-tron/spatial-quest/dist/index.d.ts#QuestPanelProps",
+      "reason": "type-only declaration",
+      "exports": [
+        "@nyc-tron/spatial-quest#QuestPanelProps"
+      ]
+    },
+    {
+      "declarationIdentity": "@nyc-tron/spatial-quest/dist/index.d.ts#createQuestSpatialProvider",
+      "reason": "callable model/helper with a non-React return type",
+      "exports": [
+        "@nyc-tron/spatial-quest#createQuestSpatialProvider"
+      ]
+    },
+    {
+      "declarationIdentity": "@nyc-tron/spatial-quest/dist/index.d.ts#probeQuestOpenXr",
+      "reason": "callable model/helper with a non-React return type",
+      "exports": [
+        "@nyc-tron/spatial-quest#probeQuestOpenXr"
+      ]
+    },
+    {
+      "declarationIdentity": "@nyc-tron/spatial-quest/dist/index.d.ts#registerQuestPanelComponent",
+      "reason": "callable model/helper with a non-React return type",
+      "exports": [
+        "@nyc-tron/spatial-quest#registerQuestPanelComponent"
+      ]
+    },
+    {
+      "declarationIdentity": "@nyc-tron/spatial-quest/dist/native-contract.d.ts#AppStateEvent",
+      "reason": "type-only declaration",
+      "exports": [
+        "@nyc-tron/spatial-quest#AppStateEvent"
+      ]
+    },
+    {
+      "declarationIdentity": "@nyc-tron/spatial-quest/dist/native-contract.d.ts#HorizonSignals",
+      "reason": "type-only declaration",
+      "exports": [
+        "@nyc-tron/spatial-quest#HorizonSignals"
+      ]
+    },
+    {
+      "declarationIdentity": "@nyc-tron/spatial-quest/dist/native-contract.d.ts#NATIVE_MODULE_NAME",
+      "reason": "non-callable exported value",
+      "exports": [
+        "@nyc-tron/spatial-quest#NATIVE_MODULE_NAME"
+      ]
+    },
+    {
+      "declarationIdentity": "@nyc-tron/spatial-quest/dist/native-contract.d.ts#OpenXrProbe",
+      "reason": "type-only declaration",
+      "exports": [
+        "@nyc-tron/spatial-quest#OpenXrProbe"
+      ]
+    },
+    {
+      "declarationIdentity": "@nyc-tron/spatial-quest/dist/native-contract.d.ts#PanelEvent",
+      "reason": "type-only declaration",
+      "exports": [
+        "@nyc-tron/spatial-quest#PanelEvent"
+      ]
+    },
+    {
+      "declarationIdentity": "@nyc-tron/spatial-quest/dist/native-contract.d.ts#PermissionFact",
+      "reason": "type-only declaration",
+      "exports": [
+        "@nyc-tron/spatial-quest#PermissionFact"
+      ]
+    },
+    {
+      "declarationIdentity": "@nyc-tron/spatial-quest/dist/native-contract.d.ts#QUEST_PANEL_COMPONENT",
+      "reason": "non-callable exported value",
+      "exports": [
+        "@nyc-tron/spatial-quest#QUEST_PANEL_COMPONENT"
+      ]
+    },
+    {
+      "declarationIdentity": "@nyc-tron/spatial-quest/dist/openxr.d.ts#XR_EXT_HAND_TRACKING",
+      "reason": "non-callable exported value",
+      "exports": [
+        "@nyc-tron/spatial-quest#XR_EXT_HAND_TRACKING"
+      ]
+    },
+    {
+      "declarationIdentity": "@nyc-tron/spatial-quest/dist/openxr.d.ts#XR_FB_PASSTHROUGH",
+      "reason": "non-callable exported value",
+      "exports": [
+        "@nyc-tron/spatial-quest#XR_FB_PASSTHROUGH"
+      ]
+    },
+    {
+      "declarationIdentity": "@nyc-tron/spatial-quest/dist/openxr.d.ts#xrResultName",
+      "reason": "callable model/helper with a non-React return type",
+      "exports": [
+        "@nyc-tron/spatial-quest#xrResultName"
+      ]
+    },
+    {
+      "declarationIdentity": "@nyc-tron/spatial-quest/dist/permissions.d.ts#permissionState",
+      "reason": "callable model/helper with a non-React return type",
+      "exports": [
+        "@nyc-tron/spatial-quest#permissionState"
+      ]
+    },
+    {
+      "declarationIdentity": "@nyc-tron/spatial-quest/dist/permissions.d.ts#questPermissionNames",
+      "reason": "non-callable exported value",
+      "exports": [
+        "@nyc-tron/spatial-quest#questPermissionNames"
+      ]
+    },
+    {
+      "declarationIdentity": "@nyc-tron/spatial-quest/dist/permissions.d.ts#questPermissionStates",
+      "reason": "callable model/helper with a non-React return type",
+      "exports": [
+        "@nyc-tron/spatial-quest#questPermissionStates"
+      ]
+    },
+    {
+      "declarationIdentity": "@nyc-tron/spatial-quest/dist/permissions.d.ts#questPermissions",
+      "reason": "non-callable exported value",
+      "exports": [
+        "@nyc-tron/spatial-quest#questPermissions"
+      ]
+    },
+    {
+      "declarationIdentity": "@nyc-tron/spatial-quest/dist/plugin.d.ts#PANEL_CONFIG_CHANGES",
+      "reason": "non-callable exported value",
+      "exports": [
+        "@nyc-tron/spatial-quest/app.plugin.cjs#PANEL_CONFIG_CHANGES",
+        "@nyc-tron/spatial-quest/plugin#PANEL_CONFIG_CHANGES"
+      ]
+    },
+    {
+      "declarationIdentity": "@nyc-tron/spatial-quest/dist/plugin.d.ts#QuestPanelWindowOptions",
+      "reason": "type-only declaration",
+      "exports": [
+        "@nyc-tron/spatial-quest/app.plugin.cjs#QuestPanelWindowOptions",
+        "@nyc-tron/spatial-quest/plugin#QuestPanelWindowOptions"
+      ]
+    },
+    {
+      "declarationIdentity": "@nyc-tron/spatial-quest/dist/plugin.d.ts#SpatialQuestPluginOptions",
+      "reason": "type-only declaration",
+      "exports": [
+        "@nyc-tron/spatial-quest/app.plugin.cjs#SpatialQuestPluginOptions",
+        "@nyc-tron/spatial-quest/plugin#SpatialQuestPluginOptions"
+      ]
+    },
+    {
+      "declarationIdentity": "@nyc-tron/spatial-quest/dist/plugin.d.ts#applyQuestAppBuildGradle",
+      "reason": "callable model/helper with a non-React return type",
+      "exports": [
+        "@nyc-tron/spatial-quest/app.plugin.cjs#applyQuestAppBuildGradle",
+        "@nyc-tron/spatial-quest/plugin#applyQuestAppBuildGradle"
+      ]
+    },
+    {
+      "declarationIdentity": "@nyc-tron/spatial-quest/dist/plugin.d.ts#applyQuestManifest",
+      "reason": "callable model/helper with a non-React return type",
+      "exports": [
+        "@nyc-tron/spatial-quest/app.plugin.cjs#applyQuestManifest",
+        "@nyc-tron/spatial-quest/plugin#applyQuestManifest"
+      ]
+    },
+    {
+      "declarationIdentity": "@nyc-tron/spatial-quest/dist/plugin.d.ts#horizonCoreKeepsHeadtrackingRequired",
+      "reason": "callable model/helper with a non-React return type",
+      "exports": [
+        "@nyc-tron/spatial-quest/app.plugin.cjs#horizonCoreKeepsHeadtrackingRequired",
+        "@nyc-tron/spatial-quest/plugin#horizonCoreKeepsHeadtrackingRequired"
+      ]
+    },
+    {
+      "declarationIdentity": "@nyc-tron/spatial-quest/dist/plugin.d.ts#questManifestPermissions",
+      "reason": "callable model/helper with a non-React return type",
+      "exports": [
+        "@nyc-tron/spatial-quest/app.plugin.cjs#questManifestPermissions",
+        "@nyc-tron/spatial-quest/plugin#questManifestPermissions"
+      ]
+    },
+    {
+      "declarationIdentity": "@nyc-tron/spatial-quest/dist/plugin.d.ts#withSpatialQuest",
+      "reason": "non-callable exported value",
+      "exports": [
+        "@nyc-tron/spatial-quest/app.plugin.cjs#default",
+        "@nyc-tron/spatial-quest/plugin#default"
+      ]
+    },
+    {
+      "declarationIdentity": "@nyc-tron/spatial-quest/dist/provider.d.ts#QuestImmersiveHost",
+      "reason": "type-only declaration",
+      "exports": [
+        "@nyc-tron/spatial-quest#QuestImmersiveHost"
+      ]
+    },
+    {
+      "declarationIdentity": "@nyc-tron/spatial-quest/dist/provider.d.ts#QuestSpatialProviderOptions",
+      "reason": "type-only declaration",
+      "exports": [
+        "@nyc-tron/spatial-quest#QuestSpatialProviderOptions"
+      ]
+    },
+    {
+      "declarationIdentity": "@nyc-tron/spatial-quest/dist/provider.d.ts#QuestWindowSession",
+      "reason": "type-only declaration",
+      "exports": [
+        "@nyc-tron/spatial-quest#QuestWindowSession"
+      ]
+    },
+    {
+      "declarationIdentity": "@nyc-tron/spatial-quest/dist/provider.d.ts#appEventToSessionEvent",
+      "reason": "callable model/helper with a non-React return type",
+      "exports": [
+        "@nyc-tron/spatial-quest#appEventToSessionEvent"
+      ]
+    },
+    {
+      "declarationIdentity": "@nyc-tron/spatial-quest/dist/provider.d.ts#isQuestWindowSession",
+      "reason": "callable model/helper with a non-React return type",
+      "exports": [
+        "@nyc-tron/spatial-quest#isQuestWindowSession"
+      ]
+    },
+    {
+      "declarationIdentity": "@nyc-tron/spatial-quest/dist/provider.d.ts#notThisPlatformQuestProvider",
+      "reason": "callable model/helper with a non-React return type",
+      "exports": [
+        "@nyc-tron/spatial-quest#notThisPlatformQuestProvider"
+      ]
+    },
+    {
+      "declarationIdentity": "@nyc-tron/spatial-quest/dist/provider.d.ts#panelEventToSessionEvent",
+      "reason": "callable model/helper with a non-React return type",
+      "exports": [
+        "@nyc-tron/spatial-quest#panelEventToSessionEvent"
+      ]
+    },
+    {
+      "declarationIdentity": "@nyc-tron/spatial-visionos/dist/index.d.ts#createVisionOSSpatialProvider",
+      "reason": "callable model/helper with a non-React return type",
+      "exports": [
+        "@nyc-tron/spatial-visionos#createVisionOSSpatialProvider"
+      ]
+    },
+    {
+      "declarationIdentity": "@nyc-tron/spatial-visionos/dist/index.d.ts#isVisionOSSpatialModuleLinked",
+      "reason": "callable model/helper with a non-React return type",
+      "exports": [
+        "@nyc-tron/spatial-visionos#isVisionOSSpatialModuleLinked"
+      ]
+    },
+    {
+      "declarationIdentity": "@nyc-tron/spatial-visionos/dist/mapping.d.ts#NativeEventOutcome",
+      "reason": "type-only declaration",
+      "exports": [
+        "@nyc-tron/spatial-visionos/mapping#NativeEventOutcome"
+      ]
+    },
+    {
+      "declarationIdentity": "@nyc-tron/spatial-visionos/dist/mapping.d.ts#SessionPhases",
+      "reason": "type-only declaration",
+      "exports": [
+        "@nyc-tron/spatial-visionos/mapping#SessionPhases"
+      ]
+    },
+    {
+      "declarationIdentity": "@nyc-tron/spatial-visionos/dist/mapping.d.ts#allSpatialPermissions",
+      "reason": "non-callable exported value",
+      "exports": [
+        "@nyc-tron/spatial-visionos/mapping#allSpatialPermissions"
+      ]
+    },
+    {
+      "declarationIdentity": "@nyc-tron/spatial-visionos/dist/mapping.d.ts#arkitPermissionsOutsideImmersion",
+      "reason": "callable model/helper with a non-React return type",
+      "exports": [
+        "@nyc-tron/spatial-visionos/mapping#arkitPermissionsOutsideImmersion"
+      ]
+    },
+    {
+      "declarationIdentity": "@nyc-tron/spatial-visionos/dist/mapping.d.ts#arkitPermissions",
+      "reason": "non-callable exported value",
+      "exports": [
+        "@nyc-tron/spatial-visionos/mapping#arkitPermissions"
+      ]
+    },
+    {
+      "declarationIdentity": "@nyc-tron/spatial-visionos/dist/mapping.d.ts#availableModes",
+      "reason": "callable model/helper with a non-React return type",
+      "exports": [
+        "@nyc-tron/spatial-visionos/mapping#availableModes"
+      ]
+    },
+    {
+      "declarationIdentity": "@nyc-tron/spatial-visionos/dist/mapping.d.ts#phaseEvent",
+      "reason": "callable model/helper with a non-React return type",
+      "exports": [
+        "@nyc-tron/spatial-visionos/mapping#phaseEvent"
+      ]
+    },
+    {
+      "declarationIdentity": "@nyc-tron/spatial-visionos/dist/mapping.d.ts#reduceNativeEvent",
+      "reason": "callable model/helper with a non-React return type",
+      "exports": [
+        "@nyc-tron/spatial-visionos/mapping#reduceNativeEvent"
+      ]
+    },
+    {
+      "declarationIdentity": "@nyc-tron/spatial-visionos/dist/mapping.d.ts#sceneForMode",
+      "reason": "non-callable exported value",
+      "exports": [
+        "@nyc-tron/spatial-visionos/mapping#sceneForMode"
+      ]
+    },
+    {
+      "declarationIdentity": "@nyc-tron/spatial-visionos/dist/mapping.d.ts#toCapabilities",
+      "reason": "callable model/helper with a non-React return type",
+      "exports": [
+        "@nyc-tron/spatial-visionos/mapping#toCapabilities"
+      ]
+    },
+    {
+      "declarationIdentity": "@nyc-tron/spatial-visionos/dist/mapping.d.ts#toOpenRequest",
+      "reason": "callable model/helper with a non-React return type",
+      "exports": [
+        "@nyc-tron/spatial-visionos/mapping#toOpenRequest"
+      ]
+    },
+    {
+      "declarationIdentity": "@nyc-tron/spatial-visionos/dist/mapping.d.ts#toPermissionState",
+      "reason": "callable model/helper with a non-React return type",
+      "exports": [
+        "@nyc-tron/spatial-visionos/mapping#toPermissionState"
+      ]
+    },
+    {
+      "declarationIdentity": "@nyc-tron/spatial-visionos/dist/mapping.d.ts#toPermissionStates",
+      "reason": "callable model/helper with a non-React return type",
+      "exports": [
+        "@nyc-tron/spatial-visionos/mapping#toPermissionStates"
+      ]
+    },
+    {
+      "declarationIdentity": "@nyc-tron/spatial-visionos/dist/mapping.d.ts#toStartFallback",
+      "reason": "callable model/helper with a non-React return type",
+      "exports": [
+        "@nyc-tron/spatial-visionos/mapping#toStartFallback"
+      ]
+    },
+    {
+      "declarationIdentity": "@nyc-tron/spatial-visionos/dist/payload.d.ts#NATIVE_MODULE_NAME",
+      "reason": "non-callable exported value",
+      "exports": [
+        "@nyc-tron/spatial-visionos#NATIVE_MODULE_NAME",
+        "@nyc-tron/spatial-visionos/payload#NATIVE_MODULE_NAME"
+      ]
+    },
+    {
+      "declarationIdentity": "@nyc-tron/spatial-visionos/dist/payload.d.ts#NativeAuthorization",
+      "reason": "type-only declaration",
+      "exports": [
+        "@nyc-tron/spatial-visionos/payload#NativeAuthorization"
+      ]
+    },
+    {
+      "declarationIdentity": "@nyc-tron/spatial-visionos/dist/payload.d.ts#NativeEvent",
+      "reason": "type-only declaration",
+      "exports": [
+        "@nyc-tron/spatial-visionos/payload#NativeEvent"
+      ]
+    },
+    {
+      "declarationIdentity": "@nyc-tron/spatial-visionos/dist/payload.d.ts#NativeOpenOutcome",
+      "reason": "type-only declaration",
+      "exports": [
+        "@nyc-tron/spatial-visionos/payload#NativeOpenOutcome"
+      ]
+    },
+    {
+      "declarationIdentity": "@nyc-tron/spatial-visionos/dist/payload.d.ts#NativeOpenRequest",
+      "reason": "type-only declaration",
+      "exports": [
+        "@nyc-tron/spatial-visionos/payload#NativeOpenRequest"
+      ]
+    },
+    {
+      "declarationIdentity": "@nyc-tron/spatial-visionos/dist/payload.d.ts#NativeOpenResult",
+      "reason": "type-only declaration",
+      "exports": [
+        "@nyc-tron/spatial-visionos/payload#NativeOpenResult"
+      ]
+    },
+    {
+      "declarationIdentity": "@nyc-tron/spatial-visionos/dist/payload.d.ts#NativePermission",
+      "reason": "type-only declaration",
+      "exports": [
+        "@nyc-tron/spatial-visionos/payload#NativePermission"
+      ]
+    },
+    {
+      "declarationIdentity": "@nyc-tron/spatial-visionos/dist/payload.d.ts#NativePhase",
+      "reason": "type-only declaration",
+      "exports": [
+        "@nyc-tron/spatial-visionos/payload#NativePhase"
+      ]
+    },
+    {
+      "declarationIdentity": "@nyc-tron/spatial-visionos/dist/payload.d.ts#NativeProbe",
+      "reason": "type-only declaration",
+      "exports": [
+        "@nyc-tron/spatial-visionos/payload#NativeProbe"
+      ]
+    },
+    {
+      "declarationIdentity": "@nyc-tron/spatial-visionos/dist/payload.d.ts#NativeSceneKind",
+      "reason": "type-only declaration",
+      "exports": [
+        "@nyc-tron/spatial-visionos/payload#NativeSceneKind"
+      ]
+    },
+    {
+      "declarationIdentity": "@nyc-tron/spatial-visionos/dist/payload.d.ts#toNativeEvent",
+      "reason": "callable model/helper with a non-React return type",
+      "exports": [
+        "@nyc-tron/spatial-visionos/payload#toNativeEvent"
+      ]
+    },
+    {
+      "declarationIdentity": "@nyc-tron/spatial-visionos/dist/payload.d.ts#toOpenResult",
+      "reason": "callable model/helper with a non-React return type",
+      "exports": [
+        "@nyc-tron/spatial-visionos/payload#toOpenResult"
+      ]
+    },
+    {
+      "declarationIdentity": "@nyc-tron/spatial-visionos/dist/payload.d.ts#toPermissions",
+      "reason": "callable model/helper with a non-React return type",
+      "exports": [
+        "@nyc-tron/spatial-visionos/payload#toPermissions"
+      ]
+    },
+    {
+      "declarationIdentity": "@nyc-tron/spatial-visionos/dist/payload.d.ts#toProbe",
+      "reason": "callable model/helper with a non-React return type",
+      "exports": [
+        "@nyc-tron/spatial-visionos/payload#toProbe"
+      ]
+    },
+    {
+      "declarationIdentity": "@nyc-tron/spatial-visionos/dist/provider.d.ts#VisionOSNativeModule",
+      "reason": "type-only declaration",
+      "exports": [
+        "@nyc-tron/spatial-visionos#VisionOSNativeModule"
+      ]
+    },
+    {
+      "declarationIdentity": "@nyc-tron/spatial/dist/SpatialEntry.d.ts#SpatialEntryLabels",
+      "reason": "type-only declaration",
+      "exports": [
+        "@nyc-tron/spatial/SpatialEntry#SpatialEntryLabels"
+      ]
+    },
+    {
+      "declarationIdentity": "@nyc-tron/spatial/dist/SpatialEntry.d.ts#SpatialEntryProps",
+      "reason": "type-only declaration",
+      "exports": [
+        "@nyc-tron/spatial/SpatialEntry#SpatialEntryProps"
+      ]
+    },
+    {
+      "declarationIdentity": "@nyc-tron/spatial/dist/viro.d.ts#ViroImmersiveHost",
+      "reason": "type-only declaration",
+      "exports": [
+        "@nyc-tron/spatial/viro#ViroImmersiveHost"
+      ]
+    },
+    {
+      "declarationIdentity": "@nyc-tron/spatial/dist/viro.d.ts#ViroPlatformFlags",
+      "reason": "type-only declaration",
+      "exports": [
+        "@nyc-tron/spatial/viro#ViroPlatformFlags"
+      ]
+    },
+    {
+      "declarationIdentity": "@nyc-tron/spatial/dist/viro.d.ts#ViroProviderOptions",
+      "reason": "type-only declaration",
+      "exports": [
+        "@nyc-tron/spatial/viro#ViroProviderOptions"
+      ]
+    },
+    {
+      "declarationIdentity": "@nyc-tron/spatial/dist/viro.d.ts#createViroProvider",
+      "reason": "callable model/helper with a non-React return type",
+      "exports": [
+        "@nyc-tron/spatial/viro#createViroProvider"
+      ]
+    },
+    {
+      "declarationIdentity": "@nyc-tron/spatial/dist/viro.d.ts#viroModes",
+      "reason": "callable model/helper with a non-React return type",
+      "exports": [
+        "@nyc-tron/spatial/viro#viroModes"
+      ]
+    },
+    {
+      "declarationIdentity": "@nyc-tron/spatial/dist/webxr.d.ts#WebXRHost",
+      "reason": "type-only declaration",
+      "exports": [
+        "@nyc-tron/spatial/webxr#WebXRHost"
+      ]
+    },
+    {
+      "declarationIdentity": "@nyc-tron/spatial/dist/webxr.d.ts#WebXRProviderOptions",
+      "reason": "type-only declaration",
+      "exports": [
+        "@nyc-tron/spatial/webxr#WebXRProviderOptions"
+      ]
+    },
+    {
+      "declarationIdentity": "@nyc-tron/spatial/dist/webxr.d.ts#WebXRSessionLike",
+      "reason": "type-only declaration",
+      "exports": [
+        "@nyc-tron/spatial/webxr#WebXRSessionLike"
+      ]
+    },
+    {
+      "declarationIdentity": "@nyc-tron/spatial/dist/webxr.d.ts#WebXRSystemLike",
+      "reason": "type-only declaration",
+      "exports": [
+        "@nyc-tron/spatial/webxr#WebXRSystemLike"
+      ]
+    },
+    {
+      "declarationIdentity": "@nyc-tron/spatial/dist/webxr.d.ts#createWebXRProvider",
+      "reason": "callable model/helper with a non-React return type",
+      "exports": [
+        "@nyc-tron/spatial/webxr#createWebXRProvider"
+      ]
+    },
+    {
+      "declarationIdentity": "@nyc-tron/spatial/dist/webxr.d.ts#webxrFeatureFor",
+      "reason": "non-callable exported value",
+      "exports": [
+        "@nyc-tron/spatial/webxr#webxrFeatureFor"
+      ]
+    },
+    {
+      "declarationIdentity": "@nyc-tron/spatial/dist/webxr.d.ts#webxrStartFailure",
+      "reason": "callable model/helper with a non-React return type",
+      "exports": [
+        "@nyc-tron/spatial/webxr#webxrStartFailure"
       ]
     },
     {

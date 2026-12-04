@@ -14,7 +14,7 @@
   "inputs": [
     {
       "path": "docs/library/components.json",
-      "sha256": "3f0950e3dab22e30e6375eac6c07d03e515661bea1d9e946ff4fdbdb94c0401e"
+      "sha256": "ea676955a99d1a4b14ee926daef241361bfbbf1c35e0700c10ab7a030b6c3be0"
     }
   ],
   "ownerConfirmation": "pending",
@@ -63,11 +63,11 @@
     }
   },
   "summary": {
-    "componentCount": 213,
-    "preferredImportCount": 201,
-    "groupCount": 22,
+    "componentCount": 214,
+    "preferredImportCount": 202,
+    "groupCount": 23,
     "proposedStable": 10,
-    "proposedPreview": 203
+    "proposedPreview": 204
   },
   "guides": [
     {

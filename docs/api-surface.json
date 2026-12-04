@@ -91,8 +91,30 @@
     "./ReservedRegionsOverride",
     "./payload"
   ],
+  "@nyc-tron/spatial": [
+    "./SpatialEntry",
+    "./viro",
+    "./webxr"
+  ],
   "@nyc-tron/spatial-android-xr": [
     "."
+  ],
+  "@nyc-tron/spatial-pico": [
+    ".",
+    "./app.plugin.js",
+    "./mapping",
+    "./plugin",
+    "./plugin/gradle"
+  ],
+  "@nyc-tron/spatial-quest": [
+    ".",
+    "./app.plugin.cjs",
+    "./plugin"
+  ],
+  "@nyc-tron/spatial-visionos": [
+    ".",
+    "./mapping",
+    "./payload"
   ],
   "@nyc-tron/ui": [
     ".",
