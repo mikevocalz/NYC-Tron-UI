@@ -95,10 +95,10 @@ function Fixture() {
 
     <Form aria-label="Shipping preferences" onSubmit={()=>useFixture.setState(state=>({submitCount:state.submitCount+1}))}>
       <Fieldset>
-        <Legend>Delivery contact</Legend>
-        <Label htmlFor="shipping-contact">Contact name</Label>
-        <TextInput nativeID="shipping-contact"/>
-        <FormSubmitButton title="Save delivery"/>
+        <Legend className="text-text">Delivery contact</Legend>
+        <Label htmlFor="shipping-contact" className="text-text">Contact name</Label>
+        <TextInput nativeID="shipping-contact" {...{className:"text-text"}}/>
+        <FormSubmitButton title="Save delivery" className="text-text"/>
       </Fieldset>
     </Form>
     <Form aria-label="Disabled submission" onSubmit={()=>useFixture.setState(state=>({submitCount:state.submitCount+1}))}>
@@ -106,7 +106,7 @@ function Fixture() {
     </Form>
     <Text testID="submit-count">{s.submitCount}</Text>
     <Photo image={{src:{src:IMAGE,width:4,height:3}}} alt="Showroom photo" style={{width:120}} testID="showroom-photo"/>
-    <Image source="/missing-demo.webp" alt="Unavailable swatch" fallback={<Text>Preview unavailable</Text>} style={{width:120,height:40}}/>
+    <Image source="/missing-demo.webp" alt="Unavailable swatch" fallback={<Text {...{className:"text-text"}}>Preview unavailable</Text>} style={{width:120,height:40}}/>
     <Image source={IMAGE} alt="" darkSource={IMAGE} scheme="dark" style={{width:36,height:36}} testID="decorative-image"/>
     <CopyButton value="fixture-order-52" label="Copy order reference" testID="copy-order"/>
     <CopyButton value="fixture-order-53" label="Try copy without access" writeText={()=>false} testID="copy-blocked"/>
@@ -114,14 +114,14 @@ function Fixture() {
     <YearGrid value={s.year} onChange={year=>useFixture.setState({year})} groupLabel="Choose a decade"
       yearGroupLabel={decade=>"Years in "+decade} minYear={1998} maxYear={2002} step={s.yearStep}
       onStepChange={yearStep=>useFixture.setState({yearStep})}/>
-    <Text testID="selected-year">{s.year??"No year selected"}</Text>
+    <Text testID="selected-year" {...{className:"text-text"}}>{s.year??"No year selected"}</Text>
     <CircularProgress label="Import progress" min={10} max={30} value={15}/>
     <CircularProgress label="Upload progress" value={130}/>
     <Timeline label="Order activity" entries={[
       {id:"received", title:"Order received", at:NOW-2*60*60*1000, action:<LinkButton title="Open order event" href="/v2-starter-ports?event" variant="inline"/>},
       {id:"packed", title:"Order packed", at:NOW-60*60*1000, description:"Ready to ship."},
     ]} timestamp={{format:"relative",now:NOW,locale:"en-US",timeZone:"UTC"}}/>
-    <Timeline label="No activity" entries={[]} empty={<Text>No activity yet</Text>}/>
+    <Timeline label="No activity" entries={[]} empty={<Text {...{className:"text-text"}}>No activity yet</Text>}/>
     <Checklist label="Release checks">
       <CheckRow label="Archive" result={{kind:"pass"}}/>
       <CheckRow label="Device test" result={{kind:"fail",count:2}} detail="Two targets did not pass."
@@ -129,9 +129,9 @@ function Fixture() {
       <CheckRow label="Headset" result={{kind:"unavailable",reason:"No device"}}/>
     </Checklist>
     <VirtualList label="Recent records" testID="recent-records" style={{height:180}} items={records}
-      getKey={item=>item.id} renderItem={item=><Text style={{height:36}}>{item.label}</Text>}/>
+      getKey={item=>item.id} renderItem={item=><Text style={{height:36}} {...{className:"text-text"}}>{item.label}</Text>}/>
     <VirtualList label="No recent records" style={{height:88}} items={records.slice(0,0)}
-      getKey={item=>item.id} renderItem={item=><Text>{item.label}</Text>} empty={<Text>No new records</Text>}/>
+      getKey={item=>item.id} renderItem={item=><Text>{item.label}</Text>} empty={<Text {...{className:"text-text"}}>No new records</Text>}/>
   </ScrollView>;
 }
 
