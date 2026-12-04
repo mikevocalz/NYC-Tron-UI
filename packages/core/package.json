@@ -45,6 +45,11 @@
       "react-native": "./dist/spatial-interactions.js",
       "default": "./dist/spatial-interactions.js"
     },
+    "./spatial-provider": {
+      "types": "./dist/spatial-provider.d.ts",
+      "react-native": "./dist/spatial-provider.js",
+      "default": "./dist/spatial-provider.js"
+    },
     "./advanced-catalog": {
       "types": "./dist/advanced-catalog.d.ts",
       "react-native": "./dist/advanced-catalog.js",
