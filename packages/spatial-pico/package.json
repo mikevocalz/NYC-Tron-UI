@@ -1,0 +1,78 @@
+{
+  "name": "@nyc-tron/spatial-pico",
+  "version": "1.0.0-rc.3",
+  "private": true,
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/mikevocalz/NYC-Tron-UI.git",
+    "directory": "packages/spatial-pico"
+  },
+  "homepage": "https://github.com/mikevocalz/NYC-Tron-UI/tree/main/packages/spatial-pico#readme",
+  "bugs": {
+    "url": "https://github.com/mikevocalz/NYC-Tron-UI/issues"
+  },
+  "type": "module",
+  "sideEffects": false,
+  "description": "PICO spatial provider for NYC-Tron UI: PICO OS 6 windows through the PICO Spatial SDK 6.2.8, PICO OS 5 OpenXR detection for the app's Viro route, inline fallback everywhere else",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "browser": "./dist/index.js",
+      "react-native": "./dist/index.native.js",
+      "default": "./dist/index.js"
+    },
+    "./mapping": {
+      "types": "./dist/mapping.d.ts",
+      "react-native": "./dist/mapping.js",
+      "default": "./dist/mapping.js"
+    },
+    "./plugin": {
+      "types": "./dist/plugin/withSpatialPico.d.ts",
+      "react-native": "./dist/plugin/withSpatialPico.js",
+      "default": "./dist/plugin/withSpatialPico.js"
+    },
+    "./plugin/gradle": {
+      "types": "./dist/plugin/gradle.d.ts",
+      "react-native": "./dist/plugin/gradle.js",
+      "default": "./dist/plugin/gradle.js"
+    },
+    "./app.plugin.js": {
+      "types": "./dist/plugin/withSpatialPico.d.ts",
+      "react-native": "./dist/plugin/withSpatialPico.js",
+      "default": "./dist/plugin/withSpatialPico.js"
+    }
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit -p tsconfig.json",
+    "build": "tsc -p tsconfig.build.json",
+    "prepack": "pnpm build",
+    "test": "node --experimental-strip-types --test tests/*.test.mjs"
+  },
+  "peerDependencies": {
+    "@nyc-tron/core": "workspace:^",
+    "expo": "^58.0.0",
+    "react-native": ">=0.88.0"
+  },
+  "devDependencies": {
+    "@nyc-tron/core": "workspace:*",
+    "@typescript/typescript6": "6.0.2",
+    "expo": "58.0.24",
+    "react": "19.3.0",
+    "react-native": "0.88.1",
+    "typescript": "7.0.2"
+  },
+  "files": [
+    "dist",
+    "app.plugin.js",
+    "android/build.gradle",
+    "android/CMakeLists.txt",
+    "android/consumer-rules.pro",
+    "android/src",
+    "expo-module.config.json",
+    "README.md",
+    "LICENSE"
+  ]
+}
