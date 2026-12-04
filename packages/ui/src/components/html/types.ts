@@ -42,11 +42,40 @@ export type LinkProps=SemanticTextProps&{
    */
   onPress?:(event:GestureResponderEvent)=>void;
 };
-export type InputType="text"|"search"|"email"|"url"|"tel"|"number"|"password";
+export type InputType="text"|"search"|"email"|"url"|"tel"|"number"|"password"|"date"|"time";
 export type InputProps=Omit<TextInputProps,"id">&{
   id?:string;
   /** Maps to the platform keyboard and secure entry; never a file input (use FilePicker). @default "text" */
   type?:InputType;
+  /** Browser constraints for date/time; native adapters enforce the civil range. */
+  min?:string;
+  max?:string;
   className?:string;
   "aria-label"?:string;
+};
+
+/** Table parts share the block props; cells add spans. */
+export type SemanticTableProps=SemanticBlockProps;
+export type SemanticTableCellProps=SemanticBlockProps&{
+  /** Web only: columns the cell spans. Native rows lay cells out with flex. */
+  colSpan?:number;
+  /** Web only: rows the cell spans. */
+  rowSpan?:number;
+};
+export type TableHeaderCellProps=SemanticTableCellProps&{
+  /** Whether the header names a column or a row. @default "col" */
+  scope?:"col"|"row";
+};
+
+export type SemanticFormProps=SemanticBlockProps&{
+  /** Called after browser constraints pass or the native submit button is pressed. The app owns validation and transport. */
+  onSubmit?:()=>void;
+};
+export type SemanticLabelProps=SemanticTextProps&{
+  /** The associated input id on web. Supply the native field's label separately. */
+  htmlFor?:string;
+};
+export type SemanticSubmitButtonProps=Omit<SemanticBlockProps,"children">&{
+  title:string;
+  disabled?:boolean;
 };

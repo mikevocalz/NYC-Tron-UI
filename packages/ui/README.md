@@ -30,8 +30,9 @@ and only needed by the subpaths that import them:
 | --- | --- |
 | `@nyc-tron/core` | 22 shell, overlay, file and window subpaths, for example `components/shell/AdaptiveDock`, `components/overlays/CommandPalette` and `components/window/WindowTitleBar` |
 | `zustand` ^5 | 41 stateful subpaths, for example `components/shell/InspectorPanel`, `components/shell/PrecisionScrubber`, `components/data/DataTable`, `components/data/TreeGrid`, `components/Select`, `components/local-store` and `components/useLocalStore` |
-| `@expo/ui` ^58 | `components/forms/Switch`, `components/forms/Checkbox`, `components/forms/Textarea`, `components/overlays/Sheet` |
+| `@expo/ui` ^58 | `components/forms/Switch`, `components/forms/Checkbox`, `components/forms/Textarea`, `components/forms/app-form` (native), `components/feedback/CircularProgress` (native), `components/overlays/Sheet` |
 | `@tanstack/react-table` ^9 | `components/data/DataTable` |
+| `@tanstack/react-form` ^1.33.6 | `components/forms/app-form` |
 | `react-native-gesture-handler` >=3.3.0 <4 | `components/gestures/GestureHandlerDrag`, `components/gestures/useEditorPan` |
 | `uniwind` >=1.12.2 <2 | `components/theme/NightScope`, `components/theme/TronThemeProvider` (scoped variables verified with 1.13.2) |
 | `expo-drag-drop-content-view` >=0.9.2 <1 | `components/files/DropZone` on iOS and Android (needs a dev or production build) |

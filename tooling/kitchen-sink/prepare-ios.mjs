@@ -1,6 +1,6 @@
 import { spawnSync } from 'node:child_process';
-import { appendFileSync, mkdirSync, writeFileSync } from 'node:fs';
-import { join, resolve } from 'node:path';
+import { appendFileSync, mkdirSync, realpathSync, writeFileSync } from 'node:fs';
+import { join, resolve, sep } from 'node:path';
 import { isMainModule } from '../library-components.mjs';
 
 export const KITCHEN_IOS_RUNTIME = 'com.apple.CoreSimulator.SimRuntime.iOS-27-2-iPhone19-4';
@@ -18,10 +18,29 @@ export function verifyKitchenIosReady(selected, run) {
   return { ...selected, state: 'Booted', verification: { method: 'required bootstatus; actual identity required from each Maestro JUnit flow' } };
 }
 
-// This executable is exclusively for the disposable hosted CI runner. Local
-// simulator control remains Argent-owned. Imports/tests exercise selection only.
-if (isMainModule(import.meta.url)) {
+/**
+ * Installs the app, retrying once when `simctl install` times out. Hosted
+ * runners have hung on install with no output (two of four runs on
+ * 2026-12-03); any other failure, or a second timeout, still fails. Both
+ * attempts keep their own log.
+ */
+export function installKitchenIosApp(selected, app, run) {
+  try { return run(['simctl', 'install', selected.udid, app], 'install', 120000); }
+  catch (error) {
+    if (!/: ETIMEDOUT$/.test(String(error?.message))) throw error;
+    return run(['simctl', 'install', selected.udid, app], 'install-retry', 120000);
+  }
+}
+
+// This is exclusively for the disposable hosted CI runner. Local simulator
+// control remains Argent-owned. Selection is still verified from each JUnit flow.
+export function prepareKitchenIos({ app } = {}) {
   if (process.platform !== 'darwin' || process.env.GITHUB_ACTIONS !== 'true' || !process.env.RUNNER_TEMP || !process.env.GITHUB_ENV) throw new Error('Kitchen iOS preparation only runs on the hosted macOS CI runner');
+  if (app) {
+    const builds = realpathSync(join(process.env.RUNNER_TEMP, 'derived/Build/Products/Release-iphonesimulator'));
+    app = realpathSync(app);
+    if (!app.startsWith(builds + sep) || !app.endsWith('.app')) throw new Error('Kitchen iOS app must be the current runner simulator build');
+  }
   const output = resolve(process.env.RUNNER_TEMP, 'kitchen-ios-target'); mkdirSync(output);
   const run = (args, label, timeout) => {
     const result = spawnSync('xcrun', args, { encoding: 'utf8', timeout, maxBuffer: 4 * 1024 * 1024 });
@@ -34,7 +53,10 @@ if (isMainModule(import.meta.url)) {
     if (selected.state !== 'Booted') run(['simctl', 'boot', selected.udid], 'boot', 90000);
     const verified = verifyKitchenIosReady(selected, run);
     writeFileSync(join(output, 'selection.json'), JSON.stringify({ ...verified, runtime: KITCHEN_IOS_RUNTIME }, null, 2) + '\n');
-    appendFileSync(process.env.GITHUB_ENV, 'NYC_TRON_IOS_UDID=' + selected.udid + '\n');
+    if (app) installKitchenIosApp(selected, app, run);
+    else appendFileSync(process.env.GITHUB_ENV, 'NYC_TRON_IOS_UDID=' + selected.udid + '\n');
     console.log('Prepared explicit ' + KITCHEN_IOS_DEVICE + ' / iOS 27.2 (' + selected.udid + '), built with the separately pinned Xcode 27.1 SDK; actual target identity is required from each Maestro JUnit flow.');
+    return verified;
   } catch (error) { writeFileSync(join(output, 'failure.txt'), String(error.stack ?? error) + '\n'); throw error; }
 }
+if (isMainModule(import.meta.url)) prepareKitchenIos();

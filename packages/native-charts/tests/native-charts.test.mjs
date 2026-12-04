@@ -109,16 +109,40 @@ test("chart colors come from semantic theme tokens", () => {
   assert.deepEqual(out, { series: ["p", "a", "f"], axis: "m", grid: "b", label: "t" });
 });
 
-test("web renders an explicit unavailable notice, not a chart", () => {
+test("the browser build draws the validated chart; desktop hosts keep the notice", () => {
   const web = read("src/NativeChart.web.tsx");
-  assert.match(web, /CHART_UNAVAILABLE_MESSAGE/);
-  assert.doesNotMatch(web, /requireNativeView|<svg|<canvas|Path|Polyline/i);
+  assert.match(web, /toNativeChartProps\(props\)/);
+  assert.match(web, /svg\("svg"/);
+  assert.match(web, /role: "img", "aria-label"/);
+  assert.doesNotMatch(web, /requireNativeView|CHART_UNAVAILABLE_MESSAGE/);
+  assert.match(read("src/NativeChart.fallback.tsx"), /CHART_UNAVAILABLE_MESSAGE/);
   assert.equal(CHART_UNAVAILABLE_MESSAGE, "Charts aren't available on this platform yet.");
   const pkg = JSON.parse(read("package.json"));
   for (const key of [".", "./NativeChart"]) {
     assert.match(pkg.exports[key].browser, /\.web\.js$/);
+    assert.match(pkg.exports[key].default, /\.fallback\.js$/);
     assert.match(pkg.exports[key]["react-native"], /^\.\/dist\/.*\.native\.js$/);
   }
+});
+
+test("browser chart geometry places marks inside the plot for every kind", async () => {
+  const { chartGeometry } = await import("../src/chart-geometry.ts");
+  const base = { xAxisLabel: "Day", yAxisLabel: "Visits", axisColor: "a", gridColor: "g", labelColor: "l",
+    series: [{ id: "v", label: "Visits", color: "c", points: [{ x: 1, y: 3 }, { x: 2, y: 5 }, { x: 3, y: -1 }] }] };
+  for (const kind of ["line", "area", "column"]) {
+    const g = chartGeometry({ ...base, kind }, 320, 200);
+    assert.deepEqual(g.yTicks.map(t => t.label), ["-2", "0", "2", "4", "6"]);
+    assert.deepEqual(g.xTicks.map(t => t.label), ["1", "2", "3"]);
+    const coords = g.series[0].line.split(" ").map(pair => pair.split(",").map(Number));
+    for (const [x, y] of coords) { assert.ok(x >= g.left && x <= g.right, kind); assert.ok(y >= g.top && y <= g.bottom, kind); }
+    if (kind === "column") for (const c of g.series[0].columns) { assert.ok(c.height >= 0); assert.ok(c.x >= g.left && c.x + c.width <= g.right + 0.001, kind); }
+  }
+  const { chartSummary } = await import("../src/chart-geometry.ts");
+  assert.equal(chartSummary({ ...base, kind: "line" }), "Line chart. X axis: Day. Y axis: Visits. Visits: 3 points, from -1 to 5.");
+  assert.equal(chartSummary({ ...base, kind: "column", xAxisLabel: "", yAxisLabel: "", series: [{ ...base.series[0], points: [{ x: 1, y: 2.505 }] }] }), "Column chart. Visits: 1 point, from 2.51 to 2.51.");
+  assert.equal(chartSummary({ ...base, kind: "area", series: [] }), "Area chart. X axis: Day. Y axis: Visits. No data.");
+  const empty = chartGeometry({ ...base, kind: "line", series: [] }, 320, 200);
+  assert.deepEqual(empty.series, []);
 });
 
 test("example app renders a native chart so the compile lanes build it", () => {

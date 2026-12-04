@@ -66,7 +66,13 @@ export function TabBar({
   // Compact bars size to their tabs instead of claiming the whole row: a
   // full-width bar beside a header action pushed the action out of the pane
   // and left the tab no room to keep its label (Forge Design Studio, 2026-11-05).
-  return <View {...rest} role={nav?"navigation":"tablist"} aria-label={ariaLabel}
+  // iOS has no tab trait. VoiceOver announces "tab, 1 of 2" for buttons inside
+  // a container with the tab bar trait, which RN sets for accessibilityRole
+  // "tabbar"; RN maps role "tab" to no trait at all, so the tabs read as plain
+  // groups. Web keeps tablist/tab, and Android maps role "tab" to TalkBack's
+  // "Tab" role description.
+  const iosTabs=Platform.OS==="ios"&&!nav;
+  return <View {...rest} {...(iosTabs?{accessibilityRole:"tabbar" as const}:{role:nav?"navigation" as const:"tablist" as const})} aria-label={ariaLabel}
     {...{className:joinClasses(compact?"min-w-0 shrink flex-row items-stretch":"w-full min-w-0 flex-row items-stretch",
       styled&&(compact?"gap-0.5":"border-t border-border bg-surface-raised px-1 py-1"),className)}}>
     {tabs.map((tab,i)=>{
@@ -74,7 +80,7 @@ export function TabBar({
       const web=Platform.OS==="web";
       const linkProps=nav&&tab.href&&web?{href:tab.href}:{};
       return <Pressable key={tab.key} ref={node=>{refs.current[i]=node;}}
-        role={nav?"link":"tab"}
+        {...(iosTabs?{accessibilityRole:"button" as const}:{role:nav?"link" as const:"tab" as const})}
         aria-label={tab.label}
         aria-selected={nav?undefined:active}
         aria-disabled={tab.disabled||undefined}

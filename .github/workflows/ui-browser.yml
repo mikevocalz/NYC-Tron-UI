@@ -44,3 +44,42 @@ jobs:
             packages/ui/tests/browser/shots/
             packages/ui/tests/browser/test-results/
           retention-days: 7
+  packed-candidate:
+    name: chromium against the packed release archives
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24.19.0"
+      - name: Install and build the workspace
+        run: corepack enable && corepack pnpm install --frozen-lockfile && corepack pnpm build
+      - name: Pack the browser-installable packages
+        run: node tooling/pack-release.mjs "$RUNNER_TEMP/packs" --packages core,ui,expo-controls,icons,native-charts,native-controls,native-navigation,panes,reserved-regions
+      - name: Install the archives into a clean consumer
+        run: node tooling/v2/browser-consumer.mjs --packs "$RUNNER_TEMP/packs" --destination "$RUNNER_TEMP/consumer"
+      - name: Install isolated browser test dependencies
+        working-directory: packages/ui/tests/browser
+        run: npm ci --ignore-scripts --no-audit --no-fund && npx --no-install playwright install --with-deps chromium
+      - name: Run every rendered page against the installed archives
+        working-directory: packages/ui/tests/browser
+        env:
+          UI_ACCEPTANCE_CONSUMER: ${{ runner.temp }}/consumer
+        run: npm test
+      - name: Record which component rows a visited page renders
+        if: always()
+        run: |
+          node tooling/v2/browser-coverage.mjs --json "$RUNNER_TEMP/consumer/browser-coverage.json"
+          node tooling/v2/export-inventory.mjs --coverage "$RUNNER_TEMP/consumer/browser-coverage.json" --out "$RUNNER_TEMP/consumer/export-inventory.md"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ui-browser-packed-candidate
+          path: |
+            ${{ runner.temp }}/consumer/candidate.json
+            ${{ runner.temp }}/consumer/browser-coverage.json
+            ${{ runner.temp }}/consumer/export-inventory.md
+            packages/ui/tests/browser/shots/
+            packages/ui/tests/browser/test-results/
+          retention-days: 14
