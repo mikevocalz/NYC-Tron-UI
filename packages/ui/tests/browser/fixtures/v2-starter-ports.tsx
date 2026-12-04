@@ -1,7 +1,11 @@
-import { AppRegistry, ScrollView, Text, View } from "react-native";
+import { AppRegistry, ScrollView, Text, TextInput, View } from "react-native";
 import { create } from "zustand";
 import { CalendarMonthGrid } from "@nyc-tron/ui/components/forms/CalendarMonthGrid";
 import { Pagination } from "@nyc-tron/ui/components/data/Pagination";
+import { VirtualList } from "@nyc-tron/ui/components/data/VirtualList";
+import { CircularProgress } from "@nyc-tron/ui/components/feedback/CircularProgress";
+import { Timeline } from "@nyc-tron/ui/components/data/Timeline";
+import { Checklist, CheckRow } from "@nyc-tron/ui/components/data/Checklist";
 import { FilterBar, FilterChip } from "@nyc-tron/ui/components/data/FilterBar";
 import { LinkButton } from "@nyc-tron/ui/components/LinkButton";
 import { Collapsible } from "@nyc-tron/ui/components/layout/Collapsible";
@@ -9,18 +13,20 @@ import { Timestamp } from "@nyc-tron/ui/components/content/Timestamp";
 import { MaskedValue } from "@nyc-tron/ui/components/content/MaskedValue";
 import {
   Table, TableBody, TableCaption, TableCell, TableHead, TableHeaderCell, TableRow,
+  Form, Fieldset, Legend, Label, FormSubmitButton,
 } from "@nyc-tron/ui/components/html";
 import { TextField } from "@nyc-tron/ui/components/TextField";
 
 type Filter = { label: string; value: string };
 const useFixture = create<{
   date?: string; page: number; pageSize: number; filters: Filter[]; added: number; open: boolean;
-  revealed: boolean; note: string; linkPresses: number;
+  revealed: boolean; note: string; linkPresses: number; submitCount: number;
 }>(() => ({
-  page: 1, pageSize: 25, added: 0, open: false, revealed: false, note: "", linkPresses: 0,
+  page: 1, pageSize: 25, added: 0, open: false, revealed: false, note: "", linkPresses: 0, submitCount: 0,
   filters: [{ label: "Status", value: "Pending" }, { label: "Region", value: "Brooklyn" }],
 }));
 const NOW = Date.UTC(2026, 11, 3, 15, 0);
+const records = Array.from({ length: 1000 }, (_, index) => ({ id: String(index + 1), label: `Record ${index + 1}` }));
 
 function Fixture() {
   const s = useFixture();
@@ -80,6 +86,36 @@ function Fixture() {
           </TableRow>)}
       </TableBody>
     </Table>
+
+    <Form aria-label="Shipping preferences" onSubmit={()=>useFixture.setState(state=>({submitCount:state.submitCount+1}))}>
+      <Fieldset>
+        <Legend>Delivery contact</Legend>
+        <Label htmlFor="shipping-contact">Contact name</Label>
+        <TextInput nativeID="shipping-contact"/>
+        <FormSubmitButton title="Save delivery"/>
+      </Fieldset>
+    </Form>
+    <Form aria-label="Disabled submission" onSubmit={()=>useFixture.setState(state=>({submitCount:state.submitCount+1}))}>
+      <FormSubmitButton title="Unavailable save" disabled/>
+    </Form>
+    <Text testID="submit-count">{s.submitCount}</Text>
+    <CircularProgress label="Import progress" min={10} max={30} value={15}/>
+    <CircularProgress label="Upload progress" value={130}/>
+    <Timeline label="Order activity" entries={[
+      {id:"received", title:"Order received", at:NOW-2*60*60*1000, action:<LinkButton title="Open order event" href="/v2-starter-ports?event" variant="inline"/>},
+      {id:"packed", title:"Order packed", at:NOW-60*60*1000, description:"Ready to ship."},
+    ]} timestamp={{format:"relative",now:NOW,locale:"en-US",timeZone:"UTC"}}/>
+    <Timeline label="No activity" entries={[]} empty={<Text>No activity yet</Text>}/>
+    <Checklist label="Release checks">
+      <CheckRow label="Archive" result={{kind:"pass"}}/>
+      <CheckRow label="Device test" result={{kind:"fail",count:2}} detail="Two targets did not pass."
+        action={<LinkButton title="Open failed checks" href="/v2-starter-ports?failed" variant="inline"/>}/>
+      <CheckRow label="Headset" result={{kind:"unavailable",reason:"No device"}}/>
+    </Checklist>
+    <VirtualList label="Recent records" testID="recent-records" style={{height:180}} items={records}
+      getKey={item=>item.id} renderItem={item=><Text style={{height:36}}>{item.label}</Text>}/>
+    <VirtualList label="No recent records" style={{height:88}} items={records.slice(0,0)}
+      getKey={item=>item.id} renderItem={item=><Text>{item.label}</Text>} empty={<Text>No new records</Text>}/>
   </ScrollView>;
 }
 

@@ -1,9 +1,10 @@
 import * as ReactNative from "react-native";
 import { StyleSheet, type StyleProp } from "react-native";
-import type { ReactElement } from "react";
+import type { FormEvent, ReactElement } from "react";
 import type {
   HeadingProps, LinkProps, SemanticBaseProps, SemanticBlockProps, SemanticTableCellProps, SemanticTableProps,
   SemanticTextProps, TableHeaderCellProps,
+  SemanticFormProps, SemanticLabelProps, SemanticSubmitButtonProps,
 } from "./types.ts";
 
 export { Input } from "./Input.web.tsx";
@@ -11,6 +12,7 @@ export type {
   HeadingLevel, HeadingProps, InputProps, InputType, LinkProps,
   SemanticBaseProps, SemanticBlockProps, SemanticTableCellProps, SemanticTableProps, SemanticTextProps,
   TableHeaderCellProps,
+  SemanticFormProps, SemanticLabelProps, SemanticSubmitButtonProps,
 } from "./types.ts";
 
 /**
@@ -39,6 +41,8 @@ const base=StyleSheet.create({
   text:{margin:0},
   link:{margin:0,color:"inherit",textDecorationLine:"none"},
   // Table parts keep the browser's table display; only UA spacing is reset.
+  fieldset:{margin:0,padding:0,borderWidth:0,minWidth:0},
+  submit:{minHeight:44,minWidth:44},
   table:{margin:0},
   cell:{margin:0,textAlign:"start" as "left"},
 });
@@ -94,4 +98,21 @@ export function TableHeaderCell({scope="col",colSpan,rowSpan,...props}:TableHead
 }
 export function TableCell({colSpan,rowSpan,...props}:SemanticTableCellProps) {
   return render("td",auto(props),base.cell,{colSpan,rowSpan});
+}
+
+// Keep real form semantics on web: Enter and the submit button share this
+// event, and the browser's native constraint validation can run first.
+export function Form({onSubmit,...props}:SemanticFormProps) {
+  return render("form",props,base.block,{
+    method:"post",
+    onSubmit:(event:FormEvent<HTMLFormElement>)=>{event.preventDefault();onSubmit?.();},
+  });
+}
+export const Fieldset=(props:SemanticBlockProps)=>render("fieldset",props,base.fieldset);
+export const Legend=({numberOfLines:_n,selectable:_s,...props}:SemanticTextProps)=>render("legend",auto(props),base.text);
+export function Label({htmlFor,numberOfLines:_n,selectable:_s,...props}:SemanticLabelProps) {
+  return render("label",auto(props),base.text,{htmlFor});
+}
+export function FormSubmitButton({title,disabled=false,...props}:SemanticSubmitButtonProps) {
+  return render("button",{...props,children:title},base.submit,{type:"submit",disabled});
 }

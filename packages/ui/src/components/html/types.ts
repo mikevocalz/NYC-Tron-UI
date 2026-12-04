@@ -66,3 +66,16 @@ export type TableHeaderCellProps=SemanticTableCellProps&{
   /** Whether the header names a column or a row. @default "col" */
   scope?:"col"|"row";
 };
+
+export type SemanticFormProps=SemanticBlockProps&{
+  /** Called after browser constraints pass or the native submit button is pressed. The app owns validation and transport. */
+  onSubmit?:()=>void;
+};
+export type SemanticLabelProps=SemanticTextProps&{
+  /** The associated input id on web. Supply the native field's label separately. */
+  htmlFor?:string;
+};
+export type SemanticSubmitButtonProps=Omit<SemanticBlockProps,"children">&{
+  title:string;
+  disabled?:boolean;
+};

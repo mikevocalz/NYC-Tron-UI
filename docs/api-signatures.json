@@ -3280,6 +3280,33 @@
           }
         }
       ],
+      "./components/data/Checklist": [
+        {
+          "target": "./dist/components/data/Checklist.d.ts",
+          "conditions": {
+            "types": "./dist/components/data/Checklist.d.ts",
+            "react-native": "./dist/components/data/Checklist.js",
+            "default": "./dist/components/data/Checklist.js"
+          },
+          "symbols": {
+            "CheckResult": [
+              "@nyc-tron/ui/dist/components/data/Checklist.d.ts#CheckResult"
+            ],
+            "CheckRow": [
+              "@nyc-tron/ui/dist/components/data/Checklist.d.ts#CheckRow"
+            ],
+            "CheckRowProps": [
+              "@nyc-tron/ui/dist/components/data/Checklist.d.ts#CheckRowProps"
+            ],
+            "Checklist": [
+              "@nyc-tron/ui/dist/components/data/Checklist.d.ts#Checklist"
+            ],
+            "ChecklistProps": [
+              "@nyc-tron/ui/dist/components/data/Checklist.d.ts#ChecklistProps"
+            ]
+          }
+        }
+      ],
       "./components/data/DataTable": [
         {
           "target": "./dist/components/data/DataTable.d.ts",
@@ -3445,6 +3472,27 @@
           }
         }
       ],
+      "./components/data/Timeline": [
+        {
+          "target": "./dist/components/data/Timeline.d.ts",
+          "conditions": {
+            "types": "./dist/components/data/Timeline.d.ts",
+            "react-native": "./dist/components/data/Timeline.js",
+            "default": "./dist/components/data/Timeline.js"
+          },
+          "symbols": {
+            "Timeline": [
+              "@nyc-tron/ui/dist/components/data/Timeline.d.ts#Timeline"
+            ],
+            "TimelineEntry": [
+              "@nyc-tron/ui/dist/components/data/Timeline.d.ts#TimelineEntry"
+            ],
+            "TimelineProps": [
+              "@nyc-tron/ui/dist/components/data/Timeline.d.ts#TimelineProps"
+            ]
+          }
+        }
+      ],
       "./components/data/TreeGrid": [
         {
           "target": "./dist/components/data/TreeGrid.d.ts",
@@ -3462,6 +3510,24 @@
             ],
             "TreeGridProps": [
               "@nyc-tron/ui/dist/components/data/TreeGrid.d.ts#TreeGridProps"
+            ]
+          }
+        }
+      ],
+      "./components/data/VirtualList": [
+        {
+          "target": "./dist/components/data/VirtualList.d.ts",
+          "conditions": {
+            "types": "./dist/components/data/VirtualList.d.ts",
+            "react-native": "./dist/components/data/VirtualList.js",
+            "default": "./dist/components/data/VirtualList.js"
+          },
+          "symbols": {
+            "VirtualList": [
+              "@nyc-tron/ui/dist/components/data/VirtualList.d.ts#VirtualList"
+            ],
+            "VirtualListProps": [
+              "@nyc-tron/ui/dist/components/data/VirtualList.d.ts#VirtualListProps"
             ]
           }
         }
@@ -3579,6 +3645,27 @@
             ],
             "BannerTone": [
               "@nyc-tron/ui/dist/components/feedback/Banner.d.ts#BannerTone"
+            ]
+          }
+        }
+      ],
+      "./components/feedback/CircularProgress": [
+        {
+          "target": "./dist/components/feedback/CircularProgress.web.d.ts",
+          "conditions": {
+            "types": "./dist/components/feedback/CircularProgress.web.d.ts",
+            "qnx": "./dist/components/feedback/CircularProgress.kit.js",
+            "marathon": "./dist/components/feedback/CircularProgress.kit.js",
+            "browser": "./dist/components/feedback/CircularProgress.web.js",
+            "react-native": "./dist/components/feedback/CircularProgress.native.js",
+            "default": "./dist/components/feedback/CircularProgress.web.js"
+          },
+          "symbols": {
+            "CircularProgress": [
+              "@nyc-tron/ui/dist/components/feedback/CircularProgress.web.d.ts#CircularProgress"
+            ],
+            "CircularProgressProps": [
+              "@nyc-tron/ui/dist/components/feedback/CircularProgress.types.d.ts#CircularProgressProps"
             ]
           }
         }
@@ -4654,8 +4741,17 @@
             "Aside": [
               "@nyc-tron/ui/dist/components/html/semantic.web.d.ts#Aside"
             ],
+            "Fieldset": [
+              "@nyc-tron/ui/dist/components/html/semantic.web.d.ts#Fieldset"
+            ],
             "Footer": [
               "@nyc-tron/ui/dist/components/html/semantic.web.d.ts#Footer"
+            ],
+            "Form": [
+              "@nyc-tron/ui/dist/components/html/semantic.web.d.ts#Form"
+            ],
+            "FormSubmitButton": [
+              "@nyc-tron/ui/dist/components/html/semantic.web.d.ts#FormSubmitButton"
             ],
             "Header": [
               "@nyc-tron/ui/dist/components/html/semantic.web.d.ts#Header"
@@ -4677,6 +4773,12 @@
             ],
             "InputType": [
               "@nyc-tron/ui/dist/components/html/types.d.ts#InputType"
+            ],
+            "Label": [
+              "@nyc-tron/ui/dist/components/html/semantic.web.d.ts#Label"
+            ],
+            "Legend": [
+              "@nyc-tron/ui/dist/components/html/semantic.web.d.ts#Legend"
             ],
             "Link": [
               "@nyc-tron/ui/dist/components/html/semantic.web.d.ts#Link"
@@ -4704,6 +4806,15 @@
             ],
             "SemanticBlockProps": [
               "@nyc-tron/ui/dist/components/html/types.d.ts#SemanticBlockProps"
+            ],
+            "SemanticFormProps": [
+              "@nyc-tron/ui/dist/components/html/types.d.ts#SemanticFormProps"
+            ],
+            "SemanticLabelProps": [
+              "@nyc-tron/ui/dist/components/html/types.d.ts#SemanticLabelProps"
+            ],
+            "SemanticSubmitButtonProps": [
+              "@nyc-tron/ui/dist/components/html/types.d.ts#SemanticSubmitButtonProps"
             ],
             "SemanticTableCellProps": [
               "@nyc-tron/ui/dist/components/html/types.d.ts#SemanticTableCellProps"
@@ -10971,6 +11082,51 @@
       ],
       "references": []
     },
+    "@nyc-tron/ui/dist/components/data/Checklist.d.ts#CheckResult": {
+      "signatures": [
+        "export type CheckResult = {\n    kind: \"pass\";\n} | {\n    kind: \"fail\" | \"info\";\n    count?: number;\n} | {\n    kind: \"pending\";\n} | {\n    kind: \"unavailable\";\n    reason: string;\n};"
+      ],
+      "references": []
+    },
+    "@nyc-tron/ui/dist/components/data/Checklist.d.ts#CheckRow": {
+      "signatures": [
+        "export declare function CheckRow({ label, result, detail, formatResult, action, className }: CheckRowProps): import(\"react\").JSX.Element;"
+      ],
+      "references": [
+        "@nyc-tron/ui/dist/components/data/Checklist.d.ts#CheckRowProps",
+        "@types/react@19.3.0/index.d.ts#$module",
+        "@types/react@19.3.0/index.d.ts#React.JSX",
+        "@types/react@19.3.0/index.d.ts#React.JSX.Element"
+      ]
+    },
+    "@nyc-tron/ui/dist/components/data/Checklist.d.ts#CheckRowProps": {
+      "signatures": [
+        "export interface CheckRowProps {\n    label: string;\n    result: CheckResult;\n    detail?: string;\n    formatResult?: (result: CheckResult) => string;\n    action?: ReactNode;\n    className?: string;\n}"
+      ],
+      "references": [
+        "@nyc-tron/ui/dist/components/data/Checklist.d.ts#CheckResult",
+        "@types/react@19.3.0/index.d.ts#React.ReactNode"
+      ]
+    },
+    "@nyc-tron/ui/dist/components/data/Checklist.d.ts#Checklist": {
+      "signatures": [
+        "export declare function Checklist({ label, children, className, testID }: ChecklistProps): import(\"react\").JSX.Element;"
+      ],
+      "references": [
+        "@nyc-tron/ui/dist/components/data/Checklist.d.ts#ChecklistProps",
+        "@types/react@19.3.0/index.d.ts#$module",
+        "@types/react@19.3.0/index.d.ts#React.JSX",
+        "@types/react@19.3.0/index.d.ts#React.JSX.Element"
+      ]
+    },
+    "@nyc-tron/ui/dist/components/data/Checklist.d.ts#ChecklistProps": {
+      "signatures": [
+        "export interface ChecklistProps {\n    label: string;\n    children?: ReactNode;\n    className?: string;\n    testID?: string;\n}"
+      ],
+      "references": [
+        "@types/react@19.3.0/index.d.ts#React.ReactNode"
+      ]
+    },
     "@nyc-tron/ui/dist/components/data/DataTable.d.ts#DataTable": {
       "signatures": [
         "export declare function DataTable<T extends RowData>({ data, columns, getRowId, onRowPress, width, layout, cardsBelow, minColumnWidth, getColumnLabel, renderCard, serverPagination, serverSorting, selection, searchSlot, filterSlot, renderBulkActions, rowHeight, headerHeight, maxHeight, emptyLabel, sortable, className, headerClassName, rowClassName, cellClassName, unstyled, onLayout, style, ...rest }: DataTableProps<T>): import(\"react\").JSX.Element;"
@@ -11230,6 +11386,41 @@
       ],
       "references": []
     },
+    "@nyc-tron/ui/dist/components/data/Timeline.d.ts#Timeline": {
+      "signatures": [
+        "export declare function Timeline({ label, entries, timestamp, empty, className, testID }: TimelineProps): import(\"react\").JSX.Element;"
+      ],
+      "references": [
+        "@nyc-tron/ui/dist/components/data/Timeline.d.ts#TimelineProps",
+        "@types/react@19.3.0/index.d.ts#$module",
+        "@types/react@19.3.0/index.d.ts#React.JSX",
+        "@types/react@19.3.0/index.d.ts#React.JSX.Element"
+      ]
+    },
+    "@nyc-tron/ui/dist/components/data/Timeline.d.ts#TimelineEntry": {
+      "signatures": [
+        "export interface TimelineEntry {\n    id: string;\n    title: string;\n    at: Date | number;\n    description?: string;\n    tone?: StatusDotTone;\n    action?: ReactNode;\n}"
+      ],
+      "references": [
+        "@nyc-tron/ui/dist/components/feedback/StatusDot.d.ts#StatusDotTone",
+        "@types/react@19.3.0/index.d.ts#React.ReactNode",
+        "typescript@6.0.3/lib/lib.es2015.symbol.wellknown.d.ts#Date",
+        "typescript@6.0.3/lib/lib.es2020.date.d.ts#Date",
+        "typescript@6.0.3/lib/lib.es5.d.ts#Date",
+        "typescript@6.0.3/lib/lib.scripthost.d.ts#Date"
+      ]
+    },
+    "@nyc-tron/ui/dist/components/data/Timeline.d.ts#TimelineProps": {
+      "signatures": [
+        "export interface TimelineProps {\n    label: string;\n    entries: readonly TimelineEntry[];\n    timestamp?: Pick<TimestampProps, \"format\" | \"now\" | \"locale\" | \"timeZone\" | \"dateStyle\">;\n    empty?: ReactNode;\n    className?: string;\n    testID?: string;\n}"
+      ],
+      "references": [
+        "@nyc-tron/ui/dist/components/content/Timestamp.d.ts#TimestampProps",
+        "@nyc-tron/ui/dist/components/data/Timeline.d.ts#TimelineEntry",
+        "@types/react@19.3.0/index.d.ts#React.ReactNode",
+        "typescript@6.0.3/lib/lib.es5.d.ts#Pick"
+      ]
+    },
     "@nyc-tron/ui/dist/components/data/TreeGrid.d.ts#TreeGrid": {
       "signatures": [
         "export declare function TreeGrid({ nodes, columns, expandedIds, defaultExpandedIds, onExpandedChange, selectedIds, defaultSelectedIds, onSelectionChange, columnOrder, onColumnOrderChange, pinnedColumnIds, renderCell, compactBelow, rowHeight, maxHeight, emptyLabel, className, unstyled, onLayout, ...rest }: TreeGridProps): import(\"react\").JSX.Element;"
@@ -11257,6 +11448,27 @@
         "@types/react@19.3.0/index.d.ts#React.ReactNode",
         "react-native@0.88.1/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#ViewProps",
         "typescript@6.0.3/lib/lib.es5.d.ts#Omit"
+      ]
+    },
+    "@nyc-tron/ui/dist/components/data/VirtualList.d.ts#VirtualList": {
+      "signatures": [
+        "export declare function VirtualList<Item>({ items, getKey, renderItem, label, style, className, empty, extraData, testID }: VirtualListProps<Item>): import(\"react\").JSX.Element;"
+      ],
+      "references": [
+        "@nyc-tron/ui/dist/components/data/VirtualList.d.ts#VirtualListProps",
+        "@types/react@19.3.0/index.d.ts#$module",
+        "@types/react@19.3.0/index.d.ts#React.JSX",
+        "@types/react@19.3.0/index.d.ts#React.JSX.Element"
+      ]
+    },
+    "@nyc-tron/ui/dist/components/data/VirtualList.d.ts#VirtualListProps": {
+      "signatures": [
+        "export interface VirtualListProps<Item> {\n    items: readonly Item[];\n    getKey: (item: Item) => string;\n    renderItem: (item: Item, index: number) => ReactNode;\n    label: string;\n    style?: StyleProp<ViewStyle>;\n    className?: string;\n    empty?: ReactNode;\n    extraData?: unknown;\n    testID?: string;\n}"
+      ],
+      "references": [
+        "@types/react@19.3.0/index.d.ts#React.ReactNode",
+        "react-native@0.88.1/types_generated/Libraries/StyleSheet/StyleSheetTypes.d.ts#StyleProp",
+        "react-native@0.88.1/types_generated/Libraries/StyleSheet/StyleSheetTypes.d.ts#ViewStyle"
       ]
     },
     "@nyc-tron/ui/dist/components/data/day-schedule-model.d.ts#DayScheduleEntry": {
@@ -11462,6 +11674,27 @@
       ],
       "references": [
         "@nyc-tron/ui/dist/components/feedback/glyphs.d.ts#StatusTone"
+      ]
+    },
+    "@nyc-tron/ui/dist/components/feedback/CircularProgress.types.d.ts#CircularProgressProps": {
+      "signatures": [
+        "export interface CircularProgressProps {\n    label: string;\n    value: number;\n    min?: number;\n    max?: number;\n    valueText?: (value: number, context: ProgressValueContext) => string;\n    color?: string;\n    className?: string;\n    style?: StyleProp<ViewStyle>;\n    testID?: string;\n}"
+      ],
+      "references": [
+        "@nyc-tron/ui/dist/components/feedback/progress-model.d.ts#ProgressValueContext",
+        "react-native@0.88.1/types_generated/Libraries/StyleSheet/StyleSheetTypes.d.ts#StyleProp",
+        "react-native@0.88.1/types_generated/Libraries/StyleSheet/StyleSheetTypes.d.ts#ViewStyle"
+      ]
+    },
+    "@nyc-tron/ui/dist/components/feedback/CircularProgress.web.d.ts#CircularProgress": {
+      "signatures": [
+        "export declare function CircularProgress(props: CircularProgressProps): import(\"react\").JSX.Element;"
+      ],
+      "references": [
+        "@nyc-tron/ui/dist/components/feedback/CircularProgress.types.d.ts#CircularProgressProps",
+        "@types/react@19.3.0/index.d.ts#$module",
+        "@types/react@19.3.0/index.d.ts#React.JSX",
+        "@types/react@19.3.0/index.d.ts#React.JSX.Element"
       ]
     },
     "@nyc-tron/ui/dist/components/feedback/EmptyState.d.ts#EmptyState": {
@@ -13115,12 +13348,45 @@
         "@types/react@19.3.0/index.d.ts#React.ReactElement"
       ]
     },
+    "@nyc-tron/ui/dist/components/html/semantic.web.d.ts#Fieldset": {
+      "signatures": [
+        "export declare const Fieldset: (props: SemanticBlockProps) => ReactElement<unknown, string | import(\"react\").JSXElementConstructor<any>>;"
+      ],
+      "references": [
+        "@nyc-tron/ui/dist/components/html/types.d.ts#SemanticBlockProps",
+        "@types/react@19.3.0/index.d.ts#$module",
+        "@types/react@19.3.0/index.d.ts#React.JSXElementConstructor",
+        "@types/react@19.3.0/index.d.ts#React.ReactElement"
+      ]
+    },
     "@nyc-tron/ui/dist/components/html/semantic.web.d.ts#Footer": {
       "signatures": [
         "export declare const Footer: (props: SemanticBlockProps) => ReactElement<unknown, string | import(\"react\").JSXElementConstructor<any>>;"
       ],
       "references": [
         "@nyc-tron/ui/dist/components/html/types.d.ts#SemanticBlockProps",
+        "@types/react@19.3.0/index.d.ts#$module",
+        "@types/react@19.3.0/index.d.ts#React.JSXElementConstructor",
+        "@types/react@19.3.0/index.d.ts#React.ReactElement"
+      ]
+    },
+    "@nyc-tron/ui/dist/components/html/semantic.web.d.ts#Form": {
+      "signatures": [
+        "export declare function Form({ onSubmit, ...props }: SemanticFormProps): ReactElement<unknown, string | import(\"react\").JSXElementConstructor<any>>;"
+      ],
+      "references": [
+        "@nyc-tron/ui/dist/components/html/types.d.ts#SemanticFormProps",
+        "@types/react@19.3.0/index.d.ts#$module",
+        "@types/react@19.3.0/index.d.ts#React.JSXElementConstructor",
+        "@types/react@19.3.0/index.d.ts#React.ReactElement"
+      ]
+    },
+    "@nyc-tron/ui/dist/components/html/semantic.web.d.ts#FormSubmitButton": {
+      "signatures": [
+        "export declare function FormSubmitButton({ title, disabled, ...props }: SemanticSubmitButtonProps): ReactElement<unknown, string | import(\"react\").JSXElementConstructor<any>>;"
+      ],
+      "references": [
+        "@nyc-tron/ui/dist/components/html/types.d.ts#SemanticSubmitButtonProps",
         "@types/react@19.3.0/index.d.ts#$module",
         "@types/react@19.3.0/index.d.ts#React.JSXElementConstructor",
         "@types/react@19.3.0/index.d.ts#React.ReactElement"
@@ -13143,6 +13409,29 @@
       ],
       "references": [
         "@nyc-tron/ui/dist/components/html/types.d.ts#HeadingProps",
+        "@nyc-tron/ui/dist/components/html/types.d.ts#SemanticTextProps",
+        "@types/react@19.3.0/index.d.ts#$module",
+        "@types/react@19.3.0/index.d.ts#React.JSXElementConstructor",
+        "@types/react@19.3.0/index.d.ts#React.ReactElement"
+      ]
+    },
+    "@nyc-tron/ui/dist/components/html/semantic.web.d.ts#Label": {
+      "signatures": [
+        "export declare function Label({ htmlFor, numberOfLines: _n, selectable: _s, ...props }: SemanticLabelProps): ReactElement<unknown, string | import(\"react\").JSXElementConstructor<any>>;"
+      ],
+      "references": [
+        "@nyc-tron/ui/dist/components/html/types.d.ts#SemanticLabelProps",
+        "@nyc-tron/ui/dist/components/html/types.d.ts#SemanticTextProps",
+        "@types/react@19.3.0/index.d.ts#$module",
+        "@types/react@19.3.0/index.d.ts#React.JSXElementConstructor",
+        "@types/react@19.3.0/index.d.ts#React.ReactElement"
+      ]
+    },
+    "@nyc-tron/ui/dist/components/html/semantic.web.d.ts#Legend": {
+      "signatures": [
+        "export declare const Legend: ({ numberOfLines: _n, selectable: _s, ...props }: SemanticTextProps) => ReactElement<unknown, string | import(\"react\").JSXElementConstructor<any>>;"
+      ],
+      "references": [
         "@nyc-tron/ui/dist/components/html/types.d.ts#SemanticTextProps",
         "@types/react@19.3.0/index.d.ts#$module",
         "@types/react@19.3.0/index.d.ts#React.JSXElementConstructor",
@@ -13369,6 +13658,31 @@
         "@nyc-tron/ui/dist/components/html/types.d.ts#SemanticBaseProps",
         "react-native@0.88.1/types_generated/Libraries/StyleSheet/StyleSheetTypes.d.ts#StyleProp",
         "react-native@0.88.1/types_generated/Libraries/StyleSheet/StyleSheetTypes.d.ts#ViewStyle"
+      ]
+    },
+    "@nyc-tron/ui/dist/components/html/types.d.ts#SemanticFormProps": {
+      "signatures": [
+        "export type SemanticFormProps = SemanticBlockProps & {\n    onSubmit?: () => void;\n};"
+      ],
+      "references": [
+        "@nyc-tron/ui/dist/components/html/types.d.ts#SemanticBlockProps"
+      ]
+    },
+    "@nyc-tron/ui/dist/components/html/types.d.ts#SemanticLabelProps": {
+      "signatures": [
+        "export type SemanticLabelProps = SemanticTextProps & {\n    htmlFor?: string;\n};"
+      ],
+      "references": [
+        "@nyc-tron/ui/dist/components/html/types.d.ts#SemanticTextProps"
+      ]
+    },
+    "@nyc-tron/ui/dist/components/html/types.d.ts#SemanticSubmitButtonProps": {
+      "signatures": [
+        "export type SemanticSubmitButtonProps = Omit<SemanticBlockProps, \"children\"> & {\n    title: string;\n    disabled?: boolean;\n};"
+      ],
+      "references": [
+        "@nyc-tron/ui/dist/components/html/types.d.ts#SemanticBlockProps",
+        "typescript@6.0.3/lib/lib.es5.d.ts#Omit"
       ]
     },
     "@nyc-tron/ui/dist/components/html/types.d.ts#SemanticTableCellProps": {

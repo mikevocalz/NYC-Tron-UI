@@ -14,7 +14,7 @@
   "inputs": [
     {
       "path": "docs/library/components.json",
-      "sha256": "bd9a73bd72d301823ba4a8f5c503cf9973b513bf7563022de37bc1f19f6a20e3"
+      "sha256": "ce41787ee71e0c8bf377d897541b07d96f1a41f164819c10c3eb5d22de149ed9"
     }
   ],
   "ownerConfirmation": "pending",
@@ -63,11 +63,11 @@
     }
   },
   "summary": {
-    "componentCount": 198,
-    "preferredImportCount": 186,
+    "componentCount": 208,
+    "preferredImportCount": 196,
     "groupCount": 22,
     "proposedStable": 10,
-    "proposedPreview": 188
+    "proposedPreview": 198
   },
   "guides": [
     {
@@ -375,8 +375,8 @@
         "general components"
       ],
       "docs": "llms/ui-components.txt",
-      "count": 41,
-      "preferredCount": 36,
+      "count": 46,
+      "preferredCount": 41,
       "symbols": [
         "Article",
         "Aside",
@@ -385,11 +385,16 @@
         "DragGrabHandle",
         "FieldGroup",
         "FieldSection",
+        "Fieldset",
         "Footer",
+        "Form",
+        "FormSubmitButton",
         "Header",
         "Heading",
         "IconButton",
         "Input",
+        "Label",
+        "Legend",
         "Link",
         "LinkButton",
         "List",
@@ -441,9 +446,11 @@
         "general components"
       ],
       "docs": "llms/ui-data.txt",
-      "count": 9,
-      "preferredCount": 9,
+      "count": 13,
+      "preferredCount": 13,
       "symbols": [
+        "CheckRow",
+        "Checklist",
         "DataTable",
         "DaySchedule",
         "FilterBar",
@@ -452,7 +459,9 @@
         "RelationshipPicker",
         "SortableList",
         "StatCard",
-        "TreeGrid"
+        "Timeline",
+        "TreeGrid",
+        "VirtualList"
       ]
     },
     {
@@ -463,11 +472,12 @@
         "general components"
       ],
       "docs": "llms/ui-feedback.txt",
-      "count": 11,
-      "preferredCount": 11,
+      "count": 12,
+      "preferredCount": 12,
       "symbols": [
         "Badge",
         "Banner",
+        "CircularProgress",
         "EmptyState",
         "ErrorMessage",
         "LoadingSkeleton",
@@ -8984,6 +8994,170 @@
       ]
     },
     {
+      "name": "ui-checkrow-eaa63125a1",
+      "id": "@nyc-tron/ui/components/data/Checklist#CheckRow",
+      "title": "CheckRow",
+      "symbol": "CheckRow",
+      "description": "CheckRow is a general component exported by @nyc-tron/ui. Its public contract is shown below; the consuming app owns its appearance and state.",
+      "package": "@nyc-tron/ui",
+      "importPath": "@nyc-tron/ui/components/data/Checklist",
+      "import": "import { CheckRow } from \"@nyc-tron/ui/components/data/Checklist\";",
+      "preferred": true,
+      "preferredId": null,
+      "aliases": [],
+      "category": "general components",
+      "group": "ui-data",
+      "docs": "llms/ui-data.txt",
+      "stability": {
+        "label": null,
+        "proposed": "preview",
+        "ownerConfirmation": "pending",
+        "reason": "Shipped public component proposed as preview until its individual library evidence packet and owner-confirmed semver promise are complete."
+      },
+      "platforms": {
+        "ios": "not verified",
+        "android": "not verified",
+        "web": "not verified",
+        "macos": "not verified",
+        "windows": "not verified",
+        "visionos": "not verified",
+        "quest": "not verified",
+        "pico": "not verified"
+      },
+      "platformEvidence": [],
+      "props": [
+        {
+          "name": "action",
+          "type": "React.ReactNode",
+          "required": false
+        },
+        {
+          "name": "className",
+          "type": "string | undefined",
+          "required": false
+        },
+        {
+          "name": "detail",
+          "type": "string | undefined",
+          "required": false
+        },
+        {
+          "name": "formatResult",
+          "type": "((result: CheckResult) => string) | undefined",
+          "required": false
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "result",
+          "type": "CheckResult",
+          "required": true
+        }
+      ],
+      "propsFrom": "./dist/components/data/Checklist.d.ts",
+      "inheritedProps": {
+        "count": 0,
+        "from": [],
+        "sources": []
+      },
+      "otherContracts": [],
+      "signatures": [
+        "export declare function CheckRow({ label, result, detail, formatResult, action, className }: CheckRowProps): import(\"react\").JSX.Element;"
+      ],
+      "example": {
+        "status": "platform example; runtime verification pending",
+        "code": "import * as React from \"react\";\nimport { Text } from \"react-native\";\nimport { CheckRow as Component } from \"@nyc-tron/ui/components/data/Checklist\";\n\n// Minimal controlled data. Connect callbacks to your app's Zustand store.\nconst props = {\n    \"label\": \"Example\",\n    \"result\": { \"kind\": \"pass\" },\n} satisfies React.ComponentProps<typeof Component>;\n\nexport default function Example() {\n  return <Component {...props} />;\n}\n",
+        "limitations": []
+      },
+      "accessibility": [
+        "Provide a meaningful accessible name for interactive content. Preserve focus order, text scaling and reduced-motion preferences.",
+        "The platform table records measured support, not screen-reader speech or physical input acceptance."
+      ],
+      "declarationIdentities": [
+        "@nyc-tron/ui/dist/components/data/Checklist.d.ts#CheckRow"
+      ]
+    },
+    {
+      "name": "ui-checklist-3dca23e7d8",
+      "id": "@nyc-tron/ui/components/data/Checklist#Checklist",
+      "title": "Checklist",
+      "symbol": "Checklist",
+      "description": "Checklist is a general component exported by @nyc-tron/ui. Its public contract is shown below; the consuming app owns its appearance and state.",
+      "package": "@nyc-tron/ui",
+      "importPath": "@nyc-tron/ui/components/data/Checklist",
+      "import": "import { Checklist } from \"@nyc-tron/ui/components/data/Checklist\";",
+      "preferred": true,
+      "preferredId": null,
+      "aliases": [],
+      "category": "general components",
+      "group": "ui-data",
+      "docs": "llms/ui-data.txt",
+      "stability": {
+        "label": null,
+        "proposed": "preview",
+        "ownerConfirmation": "pending",
+        "reason": "Shipped public component proposed as preview until its individual library evidence packet and owner-confirmed semver promise are complete."
+      },
+      "platforms": {
+        "ios": "not verified",
+        "android": "not verified",
+        "web": "not verified",
+        "macos": "not verified",
+        "windows": "not verified",
+        "visionos": "not verified",
+        "quest": "not verified",
+        "pico": "not verified"
+      },
+      "platformEvidence": [],
+      "props": [
+        {
+          "name": "children",
+          "type": "React.ReactNode",
+          "required": false
+        },
+        {
+          "name": "className",
+          "type": "string | undefined",
+          "required": false
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "testID",
+          "type": "string | undefined",
+          "required": false
+        }
+      ],
+      "propsFrom": "./dist/components/data/Checklist.d.ts",
+      "inheritedProps": {
+        "count": 0,
+        "from": [],
+        "sources": []
+      },
+      "otherContracts": [],
+      "signatures": [
+        "export declare function Checklist({ label, children, className, testID }: ChecklistProps): import(\"react\").JSX.Element;"
+      ],
+      "example": {
+        "status": "platform example; runtime verification pending",
+        "code": "import * as React from \"react\";\nimport { Text } from \"react-native\";\nimport { Checklist as Component } from \"@nyc-tron/ui/components/data/Checklist\";\n\n// Minimal controlled data. Connect callbacks to your app's Zustand store.\nconst props = {\n    \"label\": \"Example\",\n} satisfies React.ComponentProps<typeof Component>;\n\nexport default function Example() {\n  return <Component {...props} />;\n}\n",
+        "limitations": []
+      },
+      "accessibility": [
+        "Provide a meaningful accessible name for interactive content. Preserve focus order, text scaling and reduced-motion preferences.",
+        "The platform table records measured support, not screen-reader speech or physical input acceptance."
+      ],
+      "declarationIdentities": [
+        "@nyc-tron/ui/dist/components/data/Checklist.d.ts#Checklist"
+      ]
+    },
+    {
       "name": "ui-datatable-b4b736c4e3",
       "id": "@nyc-tron/ui/components/data/DataTable#DataTable",
       "title": "DataTable",
@@ -9972,6 +10146,93 @@
       ]
     },
     {
+      "name": "ui-timeline-e49c0f3546",
+      "id": "@nyc-tron/ui/components/data/Timeline#Timeline",
+      "title": "Timeline",
+      "symbol": "Timeline",
+      "description": "Timeline is a general component exported by @nyc-tron/ui. Its public contract is shown below; the consuming app owns its appearance and state.",
+      "package": "@nyc-tron/ui",
+      "importPath": "@nyc-tron/ui/components/data/Timeline",
+      "import": "import { Timeline } from \"@nyc-tron/ui/components/data/Timeline\";",
+      "preferred": true,
+      "preferredId": null,
+      "aliases": [],
+      "category": "general components",
+      "group": "ui-data",
+      "docs": "llms/ui-data.txt",
+      "stability": {
+        "label": null,
+        "proposed": "preview",
+        "ownerConfirmation": "pending",
+        "reason": "Shipped public component proposed as preview until its individual library evidence packet and owner-confirmed semver promise are complete."
+      },
+      "platforms": {
+        "ios": "not verified",
+        "android": "not verified",
+        "web": "not verified",
+        "macos": "not verified",
+        "windows": "not verified",
+        "visionos": "not verified",
+        "quest": "not verified",
+        "pico": "not verified"
+      },
+      "platformEvidence": [],
+      "props": [
+        {
+          "name": "className",
+          "type": "string | undefined",
+          "required": false
+        },
+        {
+          "name": "empty",
+          "type": "React.ReactNode",
+          "required": false
+        },
+        {
+          "name": "entries",
+          "type": "readonly TimelineEntry[]",
+          "required": true
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "testID",
+          "type": "string | undefined",
+          "required": false
+        },
+        {
+          "name": "timestamp",
+          "type": "Pick<TimestampProps, \"now\" | \"format\" | \"locale\" | \"timeZone\" | \"dateStyle\"> | undefined",
+          "required": false
+        }
+      ],
+      "propsFrom": "./dist/components/data/Timeline.d.ts",
+      "inheritedProps": {
+        "count": 0,
+        "from": [],
+        "sources": []
+      },
+      "otherContracts": [],
+      "signatures": [
+        "export declare function Timeline({ label, entries, timestamp, empty, className, testID }: TimelineProps): import(\"react\").JSX.Element;"
+      ],
+      "example": {
+        "status": "platform example; runtime verification pending",
+        "code": "import * as React from \"react\";\nimport { Text } from \"react-native\";\nimport { Timeline as Component } from \"@nyc-tron/ui/components/data/Timeline\";\n\n// Minimal controlled data. Connect callbacks to your app's Zustand store.\nconst props = {\n    \"entries\": [],\n    \"label\": \"Example\",\n} satisfies React.ComponentProps<typeof Component>;\n\nexport default function Example() {\n  return <Component {...props} />;\n}\n",
+        "limitations": []
+      },
+      "accessibility": [
+        "Provide a meaningful accessible name for interactive content. Preserve focus order, text scaling and reduced-motion preferences.",
+        "The platform table records measured support, not screen-reader speech or physical input acceptance."
+      ],
+      "declarationIdentities": [
+        "@nyc-tron/ui/dist/components/data/Timeline.d.ts#Timeline"
+      ]
+    },
+    {
       "name": "ui-treegrid-a5ae01c5b7",
       "id": "@nyc-tron/ui/components/data/TreeGrid#TreeGrid",
       "title": "TreeGrid",
@@ -10124,6 +10385,109 @@
       ],
       "declarationIdentities": [
         "@nyc-tron/ui/dist/components/data/TreeGrid.d.ts#TreeGrid"
+      ]
+    },
+    {
+      "name": "ui-virtuallist-ee22c68d55",
+      "id": "@nyc-tron/ui/components/data/VirtualList#VirtualList",
+      "title": "VirtualList",
+      "symbol": "VirtualList",
+      "description": "VirtualList is a general component exported by @nyc-tron/ui. Its public contract is shown below; the consuming app owns its appearance and state.",
+      "package": "@nyc-tron/ui",
+      "importPath": "@nyc-tron/ui/components/data/VirtualList",
+      "import": "import { VirtualList } from \"@nyc-tron/ui/components/data/VirtualList\";",
+      "preferred": true,
+      "preferredId": null,
+      "aliases": [],
+      "category": "general components",
+      "group": "ui-data",
+      "docs": "llms/ui-data.txt",
+      "stability": {
+        "label": null,
+        "proposed": "preview",
+        "ownerConfirmation": "pending",
+        "reason": "Shipped public component proposed as preview until its individual library evidence packet and owner-confirmed semver promise are complete."
+      },
+      "platforms": {
+        "ios": "not verified",
+        "android": "not verified",
+        "web": "not verified",
+        "macos": "not verified",
+        "windows": "not verified",
+        "visionos": "not verified",
+        "quest": "not verified",
+        "pico": "not verified"
+      },
+      "platformEvidence": [],
+      "props": [
+        {
+          "name": "className",
+          "type": "string | undefined",
+          "required": false
+        },
+        {
+          "name": "empty",
+          "type": "React.ReactNode",
+          "required": false
+        },
+        {
+          "name": "extraData",
+          "type": "unknown",
+          "required": false
+        },
+        {
+          "name": "getKey",
+          "type": "(item: Item) => string",
+          "required": true
+        },
+        {
+          "name": "items",
+          "type": "readonly Item[]",
+          "required": true
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "renderItem",
+          "type": "(item: Item, index: number) => ReactNode",
+          "required": true
+        },
+        {
+          "name": "style",
+          "type": "StyleProp<ViewStyle> | undefined",
+          "required": false
+        },
+        {
+          "name": "testID",
+          "type": "string | undefined",
+          "required": false
+        }
+      ],
+      "propsFrom": "./dist/components/data/VirtualList.d.ts",
+      "inheritedProps": {
+        "count": 0,
+        "from": [],
+        "sources": []
+      },
+      "otherContracts": [],
+      "signatures": [
+        "export declare function VirtualList<Item>({ items, getKey, renderItem, label, style, className, empty, extraData, testID }: VirtualListProps<Item>): import(\"react\").JSX.Element;"
+      ],
+      "example": {
+        "status": "platform example; runtime verification pending",
+        "code": "import * as React from \"react\";\nimport { Text } from \"react-native\";\nimport { VirtualList as Component } from \"@nyc-tron/ui/components/data/VirtualList\";\n\n// Minimal controlled data. Connect callbacks to your app's Zustand store.\nconst props = {\n    \"getKey\": () => \"example\",\n    \"items\": [],\n    \"label\": \"Example\",\n    \"renderItem\": () => <Text>Example content</Text>,\n} satisfies React.ComponentProps<typeof Component>;\n\nexport default function Example() {\n  return <Component {...props} />;\n}\n",
+        "limitations": []
+      },
+      "accessibility": [
+        "Provide a meaningful accessible name for interactive content. Preserve focus order, text scaling and reduced-motion preferences.",
+        "The platform table records measured support, not screen-reader speech or physical input acceptance.",
+        "Source-declared roles: list, listitem. Verify the active role, name and value in the mounted host; source inspection is not assistive-technology output."
+      ],
+      "declarationIdentities": [
+        "@nyc-tron/ui/dist/components/data/VirtualList.d.ts#VirtualList"
       ]
     },
     {
@@ -10343,6 +10707,109 @@
       ],
       "declarationIdentities": [
         "@nyc-tron/ui/dist/components/feedback/Banner.d.ts#Banner"
+      ]
+    },
+    {
+      "name": "ui-circularprogress-6da2e8b8d9",
+      "id": "@nyc-tron/ui/components/feedback/CircularProgress#CircularProgress",
+      "title": "CircularProgress",
+      "symbol": "CircularProgress",
+      "description": "CircularProgress is a general component exported by @nyc-tron/ui. Its public contract is shown below; the consuming app owns its appearance and state.",
+      "package": "@nyc-tron/ui",
+      "importPath": "@nyc-tron/ui/components/feedback/CircularProgress",
+      "import": "import { CircularProgress } from \"@nyc-tron/ui/components/feedback/CircularProgress\";",
+      "preferred": true,
+      "preferredId": null,
+      "aliases": [],
+      "category": "general components",
+      "group": "ui-feedback",
+      "docs": "llms/ui-feedback.txt",
+      "stability": {
+        "label": null,
+        "proposed": "preview",
+        "ownerConfirmation": "pending",
+        "reason": "Shipped public component proposed as preview until its individual library evidence packet and owner-confirmed semver promise are complete."
+      },
+      "platforms": {
+        "ios": "not verified",
+        "android": "not verified",
+        "web": "not verified",
+        "macos": "not verified",
+        "windows": "not verified",
+        "visionos": "not verified",
+        "quest": "not verified",
+        "pico": "not verified"
+      },
+      "platformEvidence": [],
+      "props": [
+        {
+          "name": "className",
+          "type": "string | undefined",
+          "required": false
+        },
+        {
+          "name": "color",
+          "type": "string | undefined",
+          "required": false
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "max",
+          "type": "number | undefined",
+          "required": false
+        },
+        {
+          "name": "min",
+          "type": "number | undefined",
+          "required": false
+        },
+        {
+          "name": "style",
+          "type": "StyleProp<ViewStyle> | undefined",
+          "required": false
+        },
+        {
+          "name": "testID",
+          "type": "string | undefined",
+          "required": false
+        },
+        {
+          "name": "value",
+          "type": "number",
+          "required": true
+        },
+        {
+          "name": "valueText",
+          "type": "((value: number, context: ProgressValueContext) => string) | undefined",
+          "required": false
+        }
+      ],
+      "propsFrom": "./dist/components/feedback/CircularProgress.web.d.ts",
+      "inheritedProps": {
+        "count": 0,
+        "from": [],
+        "sources": []
+      },
+      "otherContracts": [],
+      "signatures": [
+        "export declare function CircularProgress(props: CircularProgressProps): import(\"react\").JSX.Element;"
+      ],
+      "example": {
+        "status": "platform example; runtime verification pending",
+        "code": "import * as React from \"react\";\nimport { Text } from \"react-native\";\nimport { CircularProgress as Component } from \"@nyc-tron/ui/components/feedback/CircularProgress\";\n\n// Minimal controlled data. Connect callbacks to your app's Zustand store.\nconst props = {\n    \"label\": \"Example\",\n    \"value\": 1,\n} satisfies React.ComponentProps<typeof Component>;\n\nexport default function Example() {\n  return <Component {...props} />;\n}\n",
+        "limitations": []
+      },
+      "accessibility": [
+        "Provide a meaningful accessible name for interactive content. Preserve focus order, text scaling and reduced-motion preferences.",
+        "The platform table records measured support, not screen-reader speech or physical input acceptance.",
+        "Source-declared roles: progressbar. Verify the active role, name and value in the mounted host; source inspection is not assistive-technology output."
+      ],
+      "declarationIdentities": [
+        "@nyc-tron/ui/dist/components/feedback/CircularProgress.web.d.ts#CircularProgress"
       ]
     },
     {
@@ -14348,6 +14815,135 @@
       ]
     },
     {
+      "name": "ui-fieldset-c161bc4abf",
+      "id": "@nyc-tron/ui/components/html#Fieldset",
+      "title": "Fieldset",
+      "symbol": "Fieldset",
+      "description": "Fieldset is a general component exported by @nyc-tron/ui. Its public contract is shown below; the consuming app owns its appearance and state.",
+      "package": "@nyc-tron/ui",
+      "importPath": "@nyc-tron/ui/components/html",
+      "import": "import { Fieldset } from \"@nyc-tron/ui/components/html\";",
+      "preferred": true,
+      "preferredId": null,
+      "aliases": [],
+      "category": "general components",
+      "group": "ui-components",
+      "docs": "llms/ui-components.txt",
+      "stability": {
+        "label": null,
+        "proposed": "preview",
+        "ownerConfirmation": "pending",
+        "reason": "Shipped public component proposed as preview until its individual library evidence packet and owner-confirmed semver promise are complete."
+      },
+      "platforms": {
+        "ios": "not verified",
+        "android": "not verified",
+        "web": "not verified",
+        "macos": "not verified",
+        "windows": "not verified",
+        "visionos": "not verified",
+        "quest": "not verified",
+        "pico": "not verified"
+      },
+      "platformEvidence": [],
+      "props": [
+        {
+          "name": "aria-describedby",
+          "type": "string | undefined",
+          "required": false
+        },
+        {
+          "name": "aria-hidden",
+          "type": "boolean | undefined",
+          "required": false
+        },
+        {
+          "name": "aria-label",
+          "type": "string | undefined",
+          "required": false
+        },
+        {
+          "name": "aria-labelledby",
+          "type": "string | undefined",
+          "required": false
+        },
+        {
+          "name": "children",
+          "type": "React.ReactNode",
+          "required": false
+        },
+        {
+          "name": "className",
+          "type": "string | undefined",
+          "required": false
+        },
+        {
+          "name": "dataSet",
+          "type": "Readonly<Record<string, string | number | boolean>> | undefined",
+          "required": false
+        },
+        {
+          "name": "dir",
+          "type": "\"auto\" | \"ltr\" | \"rtl\" | undefined",
+          "required": false
+        },
+        {
+          "name": "hidden",
+          "type": "boolean | undefined",
+          "required": false
+        },
+        {
+          "name": "id",
+          "type": "string | undefined",
+          "required": false
+        },
+        {
+          "name": "lang",
+          "type": "string | undefined",
+          "required": false
+        },
+        {
+          "name": "style",
+          "type": "StyleProp<ViewStyle> | undefined",
+          "required": false
+        },
+        {
+          "name": "testID",
+          "type": "string | undefined",
+          "required": false
+        },
+        {
+          "name": "title",
+          "type": "string | undefined",
+          "required": false
+        }
+      ],
+      "propsFrom": "./dist/components/html/semantic.web.d.ts",
+      "inheritedProps": {
+        "count": 0,
+        "from": [],
+        "sources": []
+      },
+      "otherContracts": [],
+      "signatures": [
+        "export declare const Fieldset: (props: SemanticBlockProps) => ReactElement<unknown, string | import(\"react\").JSXElementConstructor<any>>;"
+      ],
+      "example": {
+        "status": "platform example; runtime verification pending",
+        "code": "import * as React from \"react\";\nimport { Text } from \"react-native\";\nimport { Fieldset as Component } from \"@nyc-tron/ui/components/html\";\n\n// Minimal controlled data. Connect callbacks to your app's Zustand store.\nconst props = {\n    ...({ ...({ ...({  }), ...({  }) }), ...({  }) }),\n} satisfies React.ComponentProps<typeof Component>;\n\nexport default function Example() {\n  return <Component {...props} />;\n}\n",
+        "limitations": []
+      },
+      "accessibility": [
+        "Provide a meaningful accessible name for interactive content. Preserve focus order, text scaling and reduced-motion preferences.",
+        "The platform table records measured support, not screen-reader speech or physical input acceptance.",
+        "Source-declared roles: banner. Verify the active role, name and value in the mounted host; source inspection is not assistive-technology output.",
+        "Keep the visible label associated with the control. Announce value and validation changes; offer a keyboard or non-drag alternative."
+      ],
+      "declarationIdentities": [
+        "@nyc-tron/ui/dist/components/html/semantic.web.d.ts#Fieldset"
+      ]
+    },
+    {
       "name": "ui-footer-9c8f3e040c",
       "id": "@nyc-tron/ui/components/html#Footer",
       "title": "Footer",
@@ -14475,6 +15071,268 @@
       ],
       "declarationIdentities": [
         "@nyc-tron/ui/dist/components/html/semantic.web.d.ts#Footer"
+      ]
+    },
+    {
+      "name": "ui-form-e93274bc04",
+      "id": "@nyc-tron/ui/components/html#Form",
+      "title": "Form",
+      "symbol": "Form",
+      "description": "Form is a general component exported by @nyc-tron/ui. Its public contract is shown below; the consuming app owns its appearance and state.",
+      "package": "@nyc-tron/ui",
+      "importPath": "@nyc-tron/ui/components/html",
+      "import": "import { Form } from \"@nyc-tron/ui/components/html\";",
+      "preferred": true,
+      "preferredId": null,
+      "aliases": [],
+      "category": "general components",
+      "group": "ui-components",
+      "docs": "llms/ui-components.txt",
+      "stability": {
+        "label": null,
+        "proposed": "preview",
+        "ownerConfirmation": "pending",
+        "reason": "Shipped public component proposed as preview until its individual library evidence packet and owner-confirmed semver promise are complete."
+      },
+      "platforms": {
+        "ios": "not verified",
+        "android": "not verified",
+        "web": "not verified",
+        "macos": "not verified",
+        "windows": "not verified",
+        "visionos": "not verified",
+        "quest": "not verified",
+        "pico": "not verified"
+      },
+      "platformEvidence": [],
+      "props": [
+        {
+          "name": "aria-describedby",
+          "type": "string | undefined",
+          "required": false
+        },
+        {
+          "name": "aria-hidden",
+          "type": "boolean | undefined",
+          "required": false
+        },
+        {
+          "name": "aria-label",
+          "type": "string | undefined",
+          "required": false
+        },
+        {
+          "name": "aria-labelledby",
+          "type": "string | undefined",
+          "required": false
+        },
+        {
+          "name": "children",
+          "type": "React.ReactNode",
+          "required": false
+        },
+        {
+          "name": "className",
+          "type": "string | undefined",
+          "required": false
+        },
+        {
+          "name": "dataSet",
+          "type": "Readonly<Record<string, string | number | boolean>> | undefined",
+          "required": false
+        },
+        {
+          "name": "dir",
+          "type": "\"auto\" | \"ltr\" | \"rtl\" | undefined",
+          "required": false
+        },
+        {
+          "name": "hidden",
+          "type": "boolean | undefined",
+          "required": false
+        },
+        {
+          "name": "id",
+          "type": "string | undefined",
+          "required": false
+        },
+        {
+          "name": "lang",
+          "type": "string | undefined",
+          "required": false
+        },
+        {
+          "name": "onSubmit",
+          "type": "(() => void) | undefined",
+          "required": false
+        },
+        {
+          "name": "style",
+          "type": "StyleProp<ViewStyle> | undefined",
+          "required": false
+        },
+        {
+          "name": "testID",
+          "type": "string | undefined",
+          "required": false
+        },
+        {
+          "name": "title",
+          "type": "string | undefined",
+          "required": false
+        }
+      ],
+      "propsFrom": "./dist/components/html/semantic.web.d.ts",
+      "inheritedProps": {
+        "count": 0,
+        "from": [],
+        "sources": []
+      },
+      "otherContracts": [],
+      "signatures": [
+        "export declare function Form({ onSubmit, ...props }: SemanticFormProps): ReactElement<unknown, string | import(\"react\").JSXElementConstructor<any>>;"
+      ],
+      "example": {
+        "status": "platform example; runtime verification pending",
+        "code": "import * as React from \"react\";\nimport { Text } from \"react-native\";\nimport { Form as Component } from \"@nyc-tron/ui/components/html\";\n\n// Minimal controlled data. Connect callbacks to your app's Zustand store.\nconst props = {\n    ...({ ...({ ...({ ...({  }), ...({  }) }), ...({  }) }), ...({  }) }),\n} satisfies React.ComponentProps<typeof Component>;\n\nexport default function Example() {\n  return <Component {...props} />;\n}\n",
+        "limitations": []
+      },
+      "accessibility": [
+        "Provide a meaningful accessible name for interactive content. Preserve focus order, text scaling and reduced-motion preferences.",
+        "The platform table records measured support, not screen-reader speech or physical input acceptance.",
+        "Source-declared roles: banner. Verify the active role, name and value in the mounted host; source inspection is not assistive-technology output."
+      ],
+      "declarationIdentities": [
+        "@nyc-tron/ui/dist/components/html/semantic.web.d.ts#Form"
+      ]
+    },
+    {
+      "name": "ui-formsubmitbutton-ae1915c8ed",
+      "id": "@nyc-tron/ui/components/html#FormSubmitButton",
+      "title": "FormSubmitButton",
+      "symbol": "FormSubmitButton",
+      "description": "FormSubmitButton is a general component exported by @nyc-tron/ui. Its public contract is shown below; the consuming app owns its appearance and state.",
+      "package": "@nyc-tron/ui",
+      "importPath": "@nyc-tron/ui/components/html",
+      "import": "import { FormSubmitButton } from \"@nyc-tron/ui/components/html\";",
+      "preferred": true,
+      "preferredId": null,
+      "aliases": [],
+      "category": "general components",
+      "group": "ui-components",
+      "docs": "llms/ui-components.txt",
+      "stability": {
+        "label": null,
+        "proposed": "preview",
+        "ownerConfirmation": "pending",
+        "reason": "Shipped public component proposed as preview until its individual library evidence packet and owner-confirmed semver promise are complete."
+      },
+      "platforms": {
+        "ios": "not verified",
+        "android": "not verified",
+        "web": "not verified",
+        "macos": "not verified",
+        "windows": "not verified",
+        "visionos": "not verified",
+        "quest": "not verified",
+        "pico": "not verified"
+      },
+      "platformEvidence": [],
+      "props": [
+        {
+          "name": "aria-describedby",
+          "type": "string | undefined",
+          "required": false
+        },
+        {
+          "name": "aria-hidden",
+          "type": "boolean | undefined",
+          "required": false
+        },
+        {
+          "name": "aria-label",
+          "type": "string | undefined",
+          "required": false
+        },
+        {
+          "name": "aria-labelledby",
+          "type": "string | undefined",
+          "required": false
+        },
+        {
+          "name": "className",
+          "type": "string | undefined",
+          "required": false
+        },
+        {
+          "name": "dataSet",
+          "type": "Readonly<Record<string, string | number | boolean>> | undefined",
+          "required": false
+        },
+        {
+          "name": "dir",
+          "type": "\"auto\" | \"ltr\" | \"rtl\" | undefined",
+          "required": false
+        },
+        {
+          "name": "disabled",
+          "type": "boolean | undefined",
+          "required": false
+        },
+        {
+          "name": "hidden",
+          "type": "boolean | undefined",
+          "required": false
+        },
+        {
+          "name": "id",
+          "type": "string | undefined",
+          "required": false
+        },
+        {
+          "name": "lang",
+          "type": "string | undefined",
+          "required": false
+        },
+        {
+          "name": "style",
+          "type": "StyleProp<ViewStyle> | undefined",
+          "required": false
+        },
+        {
+          "name": "testID",
+          "type": "string | undefined",
+          "required": false
+        },
+        {
+          "name": "title",
+          "type": "string",
+          "required": true
+        }
+      ],
+      "propsFrom": "./dist/components/html/semantic.web.d.ts",
+      "inheritedProps": {
+        "count": 0,
+        "from": [],
+        "sources": []
+      },
+      "otherContracts": [],
+      "signatures": [
+        "export declare function FormSubmitButton({ title, disabled, ...props }: SemanticSubmitButtonProps): ReactElement<unknown, string | import(\"react\").JSXElementConstructor<any>>;"
+      ],
+      "example": {
+        "status": "platform example; runtime verification pending",
+        "code": "import * as React from \"react\";\nimport { Text } from \"react-native\";\nimport { FormSubmitButton as Component } from \"@nyc-tron/ui/components/html\";\n\n// Minimal controlled data. Connect callbacks to your app's Zustand store.\nconst props = {\n    \"title\": \"Example\",\n} satisfies React.ComponentProps<typeof Component>;\n\nexport default function Example() {\n  return <Component {...props} />;\n}\n",
+        "limitations": []
+      },
+      "accessibility": [
+        "Provide a meaningful accessible name for interactive content. Preserve focus order, text scaling and reduced-motion preferences.",
+        "The platform table records measured support, not screen-reader speech or physical input acceptance.",
+        "Source-declared roles: banner. Verify the active role, name and value in the mounted host; source inspection is not assistive-technology output.",
+        "Exercise keyboard focus, activation, disabled state and Escape/dismissal in the consuming app."
+      ],
+      "declarationIdentities": [
+        "@nyc-tron/ui/dist/components/html/semantic.web.d.ts#FormSubmitButton"
       ]
     },
     {
@@ -14847,6 +15705,287 @@
       ],
       "declarationIdentities": [
         "@nyc-tron/ui/dist/components/html/Input.web.d.ts#Input"
+      ]
+    },
+    {
+      "name": "ui-label-3b53825745",
+      "id": "@nyc-tron/ui/components/html#Label",
+      "title": "Label",
+      "symbol": "Label",
+      "description": "Label is a general component exported by @nyc-tron/ui. Its public contract is shown below; the consuming app owns its appearance and state.",
+      "package": "@nyc-tron/ui",
+      "importPath": "@nyc-tron/ui/components/html",
+      "import": "import { Label } from \"@nyc-tron/ui/components/html\";",
+      "preferred": true,
+      "preferredId": null,
+      "aliases": [],
+      "category": "general components",
+      "group": "ui-components",
+      "docs": "llms/ui-components.txt",
+      "stability": {
+        "label": null,
+        "proposed": "preview",
+        "ownerConfirmation": "pending",
+        "reason": "Shipped public component proposed as preview until its individual library evidence packet and owner-confirmed semver promise are complete."
+      },
+      "platforms": {
+        "ios": "not verified",
+        "android": "not verified",
+        "web": "not verified",
+        "macos": "not verified",
+        "windows": "not verified",
+        "visionos": "not verified",
+        "quest": "not verified",
+        "pico": "not verified"
+      },
+      "platformEvidence": [],
+      "props": [
+        {
+          "name": "aria-describedby",
+          "type": "string | undefined",
+          "required": false
+        },
+        {
+          "name": "aria-hidden",
+          "type": "boolean | undefined",
+          "required": false
+        },
+        {
+          "name": "aria-label",
+          "type": "string | undefined",
+          "required": false
+        },
+        {
+          "name": "aria-labelledby",
+          "type": "string | undefined",
+          "required": false
+        },
+        {
+          "name": "children",
+          "type": "React.ReactNode",
+          "required": false
+        },
+        {
+          "name": "className",
+          "type": "string | undefined",
+          "required": false
+        },
+        {
+          "name": "dataSet",
+          "type": "Readonly<Record<string, string | number | boolean>> | undefined",
+          "required": false
+        },
+        {
+          "name": "dir",
+          "type": "\"auto\" | \"ltr\" | \"rtl\" | undefined",
+          "required": false
+        },
+        {
+          "name": "hidden",
+          "type": "boolean | undefined",
+          "required": false
+        },
+        {
+          "name": "htmlFor",
+          "type": "string | undefined",
+          "required": false
+        },
+        {
+          "name": "id",
+          "type": "string | undefined",
+          "required": false
+        },
+        {
+          "name": "lang",
+          "type": "string | undefined",
+          "required": false
+        },
+        {
+          "name": "numberOfLines",
+          "type": "number | undefined",
+          "required": false
+        },
+        {
+          "name": "selectable",
+          "type": "boolean | undefined",
+          "required": false
+        },
+        {
+          "name": "style",
+          "type": "StyleProp<TextStyle> | undefined",
+          "required": false
+        },
+        {
+          "name": "testID",
+          "type": "string | undefined",
+          "required": false
+        },
+        {
+          "name": "title",
+          "type": "string | undefined",
+          "required": false
+        }
+      ],
+      "propsFrom": "./dist/components/html/semantic.web.d.ts",
+      "inheritedProps": {
+        "count": 0,
+        "from": [],
+        "sources": []
+      },
+      "otherContracts": [],
+      "signatures": [
+        "export declare function Label({ htmlFor, numberOfLines: _n, selectable: _s, ...props }: SemanticLabelProps): ReactElement<unknown, string | import(\"react\").JSXElementConstructor<any>>;"
+      ],
+      "example": {
+        "status": "platform example; runtime verification pending",
+        "code": "import * as React from \"react\";\nimport { Text } from \"react-native\";\nimport { Label as Component } from \"@nyc-tron/ui/components/html\";\n\n// Minimal controlled data. Connect callbacks to your app's Zustand store.\nconst props = {\n    ...({ ...({ ...({ ...({  }), ...({  }) }), ...({  }) }), ...({  }) }),\n} satisfies React.ComponentProps<typeof Component>;\n\nexport default function Example() {\n  return <Component {...props} />;\n}\n",
+        "limitations": []
+      },
+      "accessibility": [
+        "Provide a meaningful accessible name for interactive content. Preserve focus order, text scaling and reduced-motion preferences.",
+        "The platform table records measured support, not screen-reader speech or physical input acceptance.",
+        "Source-declared roles: banner. Verify the active role, name and value in the mounted host; source inspection is not assistive-technology output."
+      ],
+      "declarationIdentities": [
+        "@nyc-tron/ui/dist/components/html/semantic.web.d.ts#Label"
+      ]
+    },
+    {
+      "name": "ui-legend-59f08e64dc",
+      "id": "@nyc-tron/ui/components/html#Legend",
+      "title": "Legend",
+      "symbol": "Legend",
+      "description": "Legend is a general component exported by @nyc-tron/ui. Its public contract is shown below; the consuming app owns its appearance and state.",
+      "package": "@nyc-tron/ui",
+      "importPath": "@nyc-tron/ui/components/html",
+      "import": "import { Legend } from \"@nyc-tron/ui/components/html\";",
+      "preferred": true,
+      "preferredId": null,
+      "aliases": [],
+      "category": "general components",
+      "group": "ui-components",
+      "docs": "llms/ui-components.txt",
+      "stability": {
+        "label": null,
+        "proposed": "preview",
+        "ownerConfirmation": "pending",
+        "reason": "Shipped public component proposed as preview until its individual library evidence packet and owner-confirmed semver promise are complete."
+      },
+      "platforms": {
+        "ios": "not verified",
+        "android": "not verified",
+        "web": "not verified",
+        "macos": "not verified",
+        "windows": "not verified",
+        "visionos": "not verified",
+        "quest": "not verified",
+        "pico": "not verified"
+      },
+      "platformEvidence": [],
+      "props": [
+        {
+          "name": "aria-describedby",
+          "type": "string | undefined",
+          "required": false
+        },
+        {
+          "name": "aria-hidden",
+          "type": "boolean | undefined",
+          "required": false
+        },
+        {
+          "name": "aria-label",
+          "type": "string | undefined",
+          "required": false
+        },
+        {
+          "name": "aria-labelledby",
+          "type": "string | undefined",
+          "required": false
+        },
+        {
+          "name": "children",
+          "type": "React.ReactNode",
+          "required": false
+        },
+        {
+          "name": "className",
+          "type": "string | undefined",
+          "required": false
+        },
+        {
+          "name": "dataSet",
+          "type": "Readonly<Record<string, string | number | boolean>> | undefined",
+          "required": false
+        },
+        {
+          "name": "dir",
+          "type": "\"auto\" | \"ltr\" | \"rtl\" | undefined",
+          "required": false
+        },
+        {
+          "name": "hidden",
+          "type": "boolean | undefined",
+          "required": false
+        },
+        {
+          "name": "id",
+          "type": "string | undefined",
+          "required": false
+        },
+        {
+          "name": "lang",
+          "type": "string | undefined",
+          "required": false
+        },
+        {
+          "name": "numberOfLines",
+          "type": "number | undefined",
+          "required": false
+        },
+        {
+          "name": "selectable",
+          "type": "boolean | undefined",
+          "required": false
+        },
+        {
+          "name": "style",
+          "type": "StyleProp<TextStyle> | undefined",
+          "required": false
+        },
+        {
+          "name": "testID",
+          "type": "string | undefined",
+          "required": false
+        },
+        {
+          "name": "title",
+          "type": "string | undefined",
+          "required": false
+        }
+      ],
+      "propsFrom": "./dist/components/html/semantic.web.d.ts",
+      "inheritedProps": {
+        "count": 0,
+        "from": [],
+        "sources": []
+      },
+      "otherContracts": [],
+      "signatures": [
+        "export declare const Legend: ({ numberOfLines: _n, selectable: _s, ...props }: SemanticTextProps) => ReactElement<unknown, string | import(\"react\").JSXElementConstructor<any>>;"
+      ],
+      "example": {
+        "status": "platform example; runtime verification pending",
+        "code": "import * as React from \"react\";\nimport { Text } from \"react-native\";\nimport { Legend as Component } from \"@nyc-tron/ui/components/html\";\n\n// Minimal controlled data. Connect callbacks to your app's Zustand store.\nconst props = {\n    ...({ ...({ ...({  }), ...({  }) }), ...({  }) }),\n} satisfies React.ComponentProps<typeof Component>;\n\nexport default function Example() {\n  return <Component {...props} />;\n}\n",
+        "limitations": []
+      },
+      "accessibility": [
+        "Provide a meaningful accessible name for interactive content. Preserve focus order, text scaling and reduced-motion preferences.",
+        "The platform table records measured support, not screen-reader speech or physical input acceptance.",
+        "Source-declared roles: banner. Verify the active role, name and value in the mounted host; source inspection is not assistive-technology output."
+      ],
+      "declarationIdentities": [
+        "@nyc-tron/ui/dist/components/html/semantic.web.d.ts#Legend"
       ]
     },
     {

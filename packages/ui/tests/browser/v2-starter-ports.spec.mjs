@@ -158,3 +158,82 @@ for (const theme of ["light", "dark"]) {
     await page.screenshot({ path: `${SHOTS}/v2-starter-ports-${theme}-390.png`, fullPage: true });
   });
 }
+
+test("Checklist names its statuses without relying on color and keeps details keyboard operable", async ({page}) => {
+  await page.goto("/v2-starter-ports");
+  const checks=page.getByRole("list",{name:"Release checks"});
+  await expect(checks.getByRole("listitem")).toHaveCount(3);
+  await expect(checks.getByText("Passing",{exact:true})).toBeVisible();
+  await expect(checks.getByText("Failing (2)",{exact:true})).toBeVisible();
+  await expect(checks.getByText("Unavailable: No device",{exact:true})).toBeVisible();
+  await checks.getByRole("link",{name:"Open failed checks"}).focus();
+  await page.keyboard.press("Enter");
+  await expect(page).toHaveURL(/\?failed$/);
+});
+
+test("VirtualList windows a large collection, names its region and shows empty content", async ({page}) => {
+  await page.goto("/v2-starter-ports");
+  const list=page.getByRole("list",{name:"Recent records",exact:true});
+  await expect(list.getByText("Record 1",{exact:true})).toBeVisible();
+  const first=list.getByRole("listitem").filter({hasText:/^Record 1$/});
+  await expect(first).toHaveAttribute("aria-posinset","1");
+  await expect(first).toHaveAttribute("aria-setsize","1000");
+  expect(await list.getByRole("listitem").count()).toBeLessThan(100);
+  await list.scrollIntoViewIfNeeded();
+  await list.focus();
+  await expect(list).toBeFocused();
+  await page.keyboard.press("PageDown");
+  await expect.poll(() => list.evaluate(node => node.scrollTop)).toBeGreaterThan(0);
+  await expect(list.getByText("Record 200",{exact:true})).toHaveCount(0);
+  await expect(page.getByRole("list",{name:"No recent records",exact:true}).getByText("No new records")).toBeVisible();
+});
+
+test("semantic form submits by Enter or button and labels the input", async ({page}) => {
+  await page.goto("/v2-starter-ports");
+  const form=page.getByRole("form",{name:"Shipping preferences"});
+  const group=form.getByRole("group",{name:"Delivery contact"});
+  const input=group.getByRole("textbox",{name:"Contact name"});
+  expect(await form.evaluate(el=>el.tagName)).toBe("FORM");
+  expect(await group.evaluate(el=>el.tagName)).toBe("FIELDSET");
+  await group.locator("label").click();
+  await expect(input).toBeFocused();
+  await input.fill("Mike");
+  await input.press("Enter");
+  await expect(page.getByTestId("submit-count")).toHaveText("1");
+  await group.getByRole("button",{name:"Save delivery"}).click();
+  await expect(page.getByTestId("submit-count")).toHaveText("2");
+  const disabled=page.getByRole("button",{name:"Unavailable save"});
+  await expect(disabled).toBeDisabled();
+  await disabled.evaluate(button=>button.click());
+  await expect(page.getByTestId("submit-count")).toHaveText("2");
+  await expect(page).toHaveURL(/\/v2-starter-ports$/);
+});
+
+test("Timeline preserves event order and gives relative time an absolute label", async ({page}) => {
+  await page.goto("/v2-starter-ports");
+  const history=page.getByRole("list",{name:"Order activity"});
+  const rows=history.getByRole("listitem");
+  await expect(rows).toHaveCount(2);
+  await expect(rows.nth(0).getByText("Order received")).toBeVisible();
+  await expect(rows.nth(1).getByText("Order packed")).toBeVisible();
+  await expect(rows.nth(0).getByText("2 hours ago")).toHaveAttribute("aria-label",/Dec 3, 2026/);
+  await expect(page.getByRole("list",{name:"No activity",exact:true}).getByText("No activity yet")).toBeVisible();
+  await history.getByRole("link",{name:"Open order event"}).focus();
+  await page.keyboard.press("Enter");
+  await expect(page).toHaveURL(/\?event$/);
+});
+
+test("CircularProgress renders the clamped value and a themed ring", async ({page}) => {
+  await page.goto("/v2-starter-ports");
+  const progress=page.getByRole("progressbar",{name:"Import progress"});
+  await expect(progress).toHaveAttribute("aria-valuemin","10");
+  await expect(progress).toHaveAttribute("aria-valuemax","30");
+  await expect(progress).toHaveAttribute("aria-valuenow","15");
+  await expect(progress).toHaveAttribute("aria-valuetext","25%");
+  const ring=progress.locator("div[aria-hidden=true]").first();
+  expect(await ring.evaluate(node=>getComputedStyle(node).backgroundImage)).toMatch(/conic-gradient.*25%/);
+  await expect(page.getByRole("progressbar",{name:"Upload progress"})).toHaveAttribute("aria-valuenow","100");
+  await page.emulateMedia({forcedColors:"active"});
+  await expect(ring).toBeHidden();
+  await expect(progress.getByText("Import progress: 25%",{exact:true})).toBeVisible();
+});
