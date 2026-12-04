@@ -14,9 +14,9 @@ export { validateDropdownOptions, dropdownOptions } from "./NativeDropdown.types
  * Web (and default) presentation.
  *
  * Flat `options`: Expo's universal Picker, which renders a native <select>.
- * The universal Picker takes no label prop, so the visible caption names a
- * role="group" wrapper. Screen readers announce the group name ("Lesson")
- * when focus enters the select, then the select's own value. A role="button"
+ * The visible caption names a role="group" wrapper, and the same label goes
+ * to the select through Picker's `accessibilityLabel`, so the control itself
+ * has a name (WCAG 4.1.2), not just its group. A role="button"
  * wrapper is avoided on purpose: it would swallow the select's keyboard and
  * option semantics.
  *
@@ -41,7 +41,7 @@ export function NativeDropdown(props:NativeDropdownProps){
     {...{className:joinDropdownClasses("w-full min-w-0 gap-1",className)}}>
     <Text aria-hidden {...{className:joinDropdownClasses("text-sm text-text",labelClassName)}}>{label}</Text>
     <Host colorScheme={colorScheme} matchContents={{vertical:true}} style={{width:"100%"}}>
-      <Picker selectedValue={value} appearance={appearance}
+      <Picker selectedValue={value} appearance={appearance} accessibilityLabel={label}
         onValueChange={next=>{if(!disabled && next!==value)onValueChange(next);}}
         enabled={!disabled && options.length>0} testID={testID}>
         {options.map(option=><Picker.Item key={option.value} label={option.label} value={option.value}/>)}

@@ -7,7 +7,9 @@
   },
   "dependencies": {
     "@expo/ui": "58.0.28",
+    "@react-native/assets-registry": "0.88.1",
     "@tailwindcss/cli": "4.3.4",
+    "axe-core": "4.11.0",
     "esbuild": "0.28.2",
     "playwright": "1.62.1",
     "react": "19.3.0",

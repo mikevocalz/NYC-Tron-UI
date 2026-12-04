@@ -1,0 +1,7 @@
+{
+  "name": "NYCTronSpatialVisionOS",
+  "platforms": ["apple"],
+  "apple": {
+    "modules": ["NYCTronSpatialVisionOSModule"]
+  }
+}

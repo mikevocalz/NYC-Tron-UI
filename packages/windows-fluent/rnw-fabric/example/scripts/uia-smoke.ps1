@@ -75,6 +75,7 @@ New-Item -ItemType Directory -Force -Path $OutDir | Out-Null
 . "$PSScriptRoot\uia-drag-environment.ps1"
 $AE = [System.Windows.Automation.AutomationElement]
 $Tree = [System.Windows.Automation.TreeScope]
+. "$PSScriptRoot\uia-drag-witness.ps1"
 . "$PSScriptRoot\uia-drag-input.ps1"
 
 # UIA SetFocus throws "Target element cannot receive focus" while the window is
@@ -869,7 +870,7 @@ try {
   Arrange-DragWindows $window $document
   Invoke-Button $window "Accept native drops"
   Find-ByName $window "Native drop policy: accept" | Out-Null
-  Invoke-NativeDrag $window $document
+  Invoke-NativeDrag $window $document -RequireAllowedTarget
   Find-ByName $window "Completed native drags: 4" | Out-Null
   Find-ByName $window "Native drag result: move/accepted" | Out-Null
   Find-ByName $window "Document owner: document" | Out-Null

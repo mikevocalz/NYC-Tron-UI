@@ -24,6 +24,16 @@
       "react-native": "./dist/index.native.js",
       "default": "./dist/index.shared.js"
     },
+    "./CalendarDatePicker": {
+      "types": "./dist/components/CalendarDatePicker.web.d.ts",
+      "qnx": "./dist/components/CalendarDatePicker.fallback.js",
+      "marathon": "./dist/components/CalendarDatePicker.fallback.js",
+      "windows": "./dist/components/CalendarDatePicker.fallback.js",
+      "macos": "./dist/components/CalendarDatePicker.fallback.js",
+      "browser": "./dist/components/CalendarDatePicker.web.js",
+      "react-native": "./dist/components/CalendarDatePicker.native.js",
+      "default": "./dist/components/CalendarDatePicker.web.js"
+    },
     "./NativeDropdown": {
       "types": "./dist/components/NativeDropdown.d.ts",
       "qnx": "./dist/components/NativeDropdown.shared.js",
@@ -102,6 +112,16 @@
       "react-native": "./dist/components/FindReplacePopover.native.js",
       "browser": "./dist/components/FindReplacePopover.web.js",
       "default": "./dist/components/FindReplacePopover.web.js"
+    },
+    "./CalendarDateRangePicker": {
+      "types": "./dist/components/CalendarDateRangePicker.web.d.ts",
+      "qnx": "./dist/components/CalendarDateRangePicker.fallback.js",
+      "marathon": "./dist/components/CalendarDateRangePicker.fallback.js",
+      "windows": "./dist/components/CalendarDateRangePicker.fallback.js",
+      "macos": "./dist/components/CalendarDateRangePicker.fallback.js",
+      "browser": "./dist/components/CalendarDateRangePicker.web.js",
+      "react-native": "./dist/components/CalendarDateRangePicker.native.js",
+      "default": "./dist/components/CalendarDateRangePicker.web.js"
     }
   },
   "main": "./dist/index.shared.js",

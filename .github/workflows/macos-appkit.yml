@@ -17,6 +17,8 @@ on:
       - 'licenses/**'
       - '.github/workflows/macos-appkit.yml'
       - 'pnpm-lock.yaml'
+      # The desktop host results doc (#101) records this workflow's run.
+      - 'docs/v2/desktop-embedded.md'
   workflow_dispatch:
   workflow_call:
 
