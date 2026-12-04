@@ -12,7 +12,10 @@ const repo = fileURLToPath(new URL("../..", import.meta.url));
 const hash = bytes => createHash("sha256").update(bytes).digest("hex");
 const filename = (name, version) => name.slice(1).replace("/", "-") + "-" + version + ".tgz";
 
-const spatialPackages = ["@nyc-tron/spatial-android-xr", "@nyc-tron/spatial-pico"];
+const spatialPackages = [
+  "@nyc-tron/spatial", "@nyc-tron/spatial-android-xr", "@nyc-tron/spatial-pico",
+  "@nyc-tron/spatial-quest", "@nyc-tron/spatial-visionos",
+];
 
 function fixture(t, { revision = "a".repeat(40), spatial = "checkout" } = {}) {
   const directory = mkdtempSync(join(tmpdir(), "tron-workspace-artifact-"));

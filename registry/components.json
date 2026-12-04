@@ -829,6 +829,20 @@
       ]
     },
     {
+      "id": "spatial",
+      "title": "@nyc-tron/spatial",
+      "importPrefix": "@nyc-tron/spatial",
+      "categories": [
+        "general components"
+      ],
+      "docs": "llms/spatial.txt",
+      "count": 1,
+      "preferredCount": 1,
+      "symbols": [
+        "SpatialEntry"
+      ]
+    },
+    {
       "id": "windows-fluent-fabric",
       "title": "@nyc-tron/windows-fluent-fabric",
       "importPrefix": "@nyc-tron/windows-fluent-fabric",
@@ -6242,6 +6256,99 @@
       ],
       "declarationIdentities": [
         "@nyc-tron/reserved-regions/dist/ReservedRegionsOverride.d.ts#ReservedRegionsOverride"
+      ]
+    },
+    {
+      "name": "spatial-spatialentry-719fc36022",
+      "id": "@nyc-tron/spatial/SpatialEntry#SpatialEntry",
+      "title": "SpatialEntry",
+      "symbol": "SpatialEntry",
+      "description": "SpatialEntry is a general component exported by @nyc-tron/spatial. Its public contract is shown below; the consuming app owns its appearance and state.",
+      "package": "@nyc-tron/spatial",
+      "importPath": "@nyc-tron/spatial/SpatialEntry",
+      "import": "import { SpatialEntry } from \"@nyc-tron/spatial/SpatialEntry\";",
+      "preferred": true,
+      "preferredId": null,
+      "aliases": [],
+      "category": "general components",
+      "group": "spatial",
+      "docs": "llms/spatial.txt",
+      "stability": {
+        "label": null,
+        "proposed": "preview",
+        "ownerConfirmation": "pending",
+        "reason": "Shipped public component proposed as preview until its individual library evidence packet and owner-confirmed semver promise are complete."
+      },
+      "platforms": {
+        "ios": "not verified",
+        "android": "not verified",
+        "web": "not verified",
+        "macos": "not verified",
+        "windows": "not verified",
+        "visionos": "not verified",
+        "quest": "not verified",
+        "pico": "not verified"
+      },
+      "platformEvidence": [],
+      "props": [
+        {
+          "name": "children",
+          "type": "React.ReactNode",
+          "required": true
+        },
+        {
+          "name": "className",
+          "type": "string | undefined",
+          "required": false
+        },
+        {
+          "name": "labels",
+          "type": "SpatialEntryLabels",
+          "required": true
+        },
+        {
+          "name": "onSessionChange",
+          "type": "((snapshot: SpatialSessionSnapshot | null) => void) | undefined",
+          "required": false
+        },
+        {
+          "name": "providers",
+          "type": "readonly SpatialProvider[]",
+          "required": true
+        },
+        {
+          "name": "request",
+          "type": "SpatialStartRequest",
+          "required": true
+        },
+        {
+          "name": "testID",
+          "type": "string | undefined",
+          "required": false
+        }
+      ],
+      "propsFrom": "./dist/SpatialEntry.d.ts",
+      "inheritedProps": {
+        "count": 0,
+        "from": [],
+        "sources": []
+      },
+      "otherContracts": [],
+      "signatures": [
+        "export declare function SpatialEntry({ providers, request, labels, children, onSessionChange, testID, className }: SpatialEntryProps): import(\"react\").JSX.Element;"
+      ],
+      "example": {
+        "status": "platform example; runtime verification pending",
+        "code": "import * as React from \"react\";\nimport { Text } from \"react-native\";\nimport { SpatialEntry as Component } from \"@nyc-tron/spatial/SpatialEntry\";\n\n// Minimal controlled data. Connect callbacks to your app's Zustand store.\nconst props = {\n    \"children\": <Text>Example content</Text>,\n    \"labels\": { \"enter\": \"sample\", \"exit\": \"sample\" },\n    \"providers\": [],\n    \"request\": { \"mode\": \"window\" },\n} satisfies React.ComponentProps<typeof Component>;\n\nexport default function Example() {\n  return <Component {...props} />;\n}\n",
+        "limitations": []
+      },
+      "accessibility": [
+        "Provide a meaningful accessible name for interactive content. Preserve focus order, text scaling and reduced-motion preferences.",
+        "The platform table records measured support, not screen-reader speech or physical input acceptance.",
+        "Source-declared roles: status. Verify the active role, name and value in the mounted host; source inspection is not assistive-technology output."
+      ],
+      "declarationIdentities": [
+        "@nyc-tron/spatial/dist/SpatialEntry.d.ts#SpatialEntry"
       ]
     },
     {
