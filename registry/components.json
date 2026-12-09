@@ -14,7 +14,7 @@
   "inputs": [
     {
       "path": "docs/library/components.json",
-      "sha256": "0f4f47d173c64a32458404538718a0079e9a770eb10aabf03a9352cc12b30a80"
+      "sha256": "85724a8dc168566031fa884c6e33a832c0b356a515f20f03e8292f53fef0030f"
     }
   ],
   "ownerConfirmation": "pending",
@@ -902,8 +902,8 @@
           "ViewProps"
         ],
         "sources": [
-          "react-native@0.88.1 declarations",
-          "react-native@0.88.1/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#GestureResponderHandlers"
+          "react-native@0.89.0-rc.4 declarations",
+          "react-native@0.89.0-rc.4/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#GestureResponderHandlers"
         ]
       },
       "otherContracts": [],
@@ -1354,8 +1354,8 @@
           "ViewProps"
         ],
         "sources": [
-          "react-native@0.88.1 declarations",
-          "react-native@0.88.1/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#GestureResponderHandlers"
+          "react-native@0.89.0-rc.4 declarations",
+          "react-native@0.89.0-rc.4/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#GestureResponderHandlers"
         ]
       },
       "otherContracts": [],
@@ -1822,8 +1822,8 @@
           "ViewProps"
         ],
         "sources": [
-          "react-native@0.88.1 declarations",
-          "react-native@0.88.1/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#GestureResponderHandlers"
+          "react-native@0.89.0-rc.4 declarations",
+          "react-native@0.89.0-rc.4/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#GestureResponderHandlers"
         ]
       },
       "otherContracts": [],
@@ -5392,8 +5392,8 @@
           "ViewProps"
         ],
         "sources": [
-          "react-native@0.88.1 declarations",
-          "react-native@0.88.1/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#GestureResponderHandlers"
+          "react-native@0.89.0-rc.4 declarations",
+          "react-native@0.89.0-rc.4/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#GestureResponderHandlers"
         ]
       },
       "otherContracts": [],
@@ -5562,8 +5562,8 @@
           "ViewProps"
         ],
         "sources": [
-          "react-native@0.88.1 declarations",
-          "react-native@0.88.1/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#GestureResponderHandlers"
+          "react-native@0.89.0-rc.4 declarations",
+          "react-native@0.89.0-rc.4/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#GestureResponderHandlers"
         ]
       },
       "otherContracts": [],
@@ -5745,8 +5745,8 @@
           "ViewProps"
         ],
         "sources": [
-          "react-native@0.88.1 declarations",
-          "react-native@0.88.1/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#GestureResponderHandlers"
+          "react-native@0.89.0-rc.4 declarations",
+          "react-native@0.89.0-rc.4/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#GestureResponderHandlers"
         ]
       },
       "otherContracts": [],
@@ -6015,8 +6015,8 @@
           "ViewProps"
         ],
         "sources": [
-          "react-native@0.88.1 declarations",
-          "react-native@0.88.1/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#GestureResponderHandlers"
+          "react-native@0.89.0-rc.4 declarations",
+          "react-native@0.89.0-rc.4/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#GestureResponderHandlers"
         ]
       },
       "otherContracts": [],
@@ -6108,8 +6108,8 @@
           "ViewProps"
         ],
         "sources": [
-          "react-native@0.88.1 declarations",
-          "react-native@0.88.1/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#GestureResponderHandlers"
+          "react-native@0.89.0-rc.4 declarations",
+          "react-native@0.89.0-rc.4/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#GestureResponderHandlers"
         ]
       },
       "otherContracts": [],
@@ -6224,8 +6224,8 @@
           "ViewProps"
         ],
         "sources": [
-          "react-native@0.88.1 declarations",
-          "react-native@0.88.1/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#GestureResponderHandlers"
+          "react-native@0.89.0-rc.4 declarations",
+          "react-native@0.89.0-rc.4/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#GestureResponderHandlers"
         ]
       },
       "otherContracts": [],
@@ -6322,8 +6322,8 @@
           "ViewProps"
         ],
         "sources": [
-          "react-native@0.88.1 declarations",
-          "react-native@0.88.1/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#GestureResponderHandlers"
+          "react-native@0.89.0-rc.4 declarations",
+          "react-native@0.89.0-rc.4/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#GestureResponderHandlers"
         ]
       },
       "otherContracts": [],
@@ -6435,14 +6435,14 @@
       ],
       "propsFrom": "./dist/index.d.ts",
       "inheritedProps": {
-        "count": 181,
+        "count": 180,
         "from": [
           "TextInputProps",
           "ViewProps"
         ],
         "sources": [
-          "react-native@0.88.1 declarations",
-          "react-native@0.88.1/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#GestureResponderHandlers"
+          "react-native@0.89.0-rc.4 declarations",
+          "react-native@0.89.0-rc.4/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#GestureResponderHandlers"
         ]
       },
       "otherContracts": [],
@@ -6575,8 +6575,8 @@
           "ViewProps"
         ],
         "sources": [
-          "react-native@0.88.1 declarations",
-          "react-native@0.88.1/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#GestureResponderHandlers"
+          "react-native@0.89.0-rc.4 declarations",
+          "react-native@0.89.0-rc.4/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#GestureResponderHandlers"
         ]
       },
       "otherContracts": [],
@@ -6668,8 +6668,8 @@
           "ViewProps"
         ],
         "sources": [
-          "react-native@0.88.1 declarations",
-          "react-native@0.88.1/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#GestureResponderHandlers"
+          "react-native@0.89.0-rc.4 declarations",
+          "react-native@0.89.0-rc.4/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#GestureResponderHandlers"
         ]
       },
       "otherContracts": [],
@@ -6787,8 +6787,8 @@
           "ViewProps"
         ],
         "sources": [
-          "react-native@0.88.1 declarations",
-          "react-native@0.88.1/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#GestureResponderHandlers"
+          "react-native@0.89.0-rc.4 declarations",
+          "react-native@0.89.0-rc.4/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#GestureResponderHandlers"
         ]
       },
       "otherContracts": [],
@@ -6861,8 +6861,8 @@
           "ViewProps"
         ],
         "sources": [
-          "react-native@0.88.1 declarations",
-          "react-native@0.88.1/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#GestureResponderHandlers"
+          "react-native@0.89.0-rc.4 declarations",
+          "react-native@0.89.0-rc.4/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#GestureResponderHandlers"
         ]
       },
       "otherContracts": [],
@@ -6967,8 +6967,8 @@
           "ViewProps"
         ],
         "sources": [
-          "react-native@0.88.1 declarations",
-          "react-native@0.88.1/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#GestureResponderHandlers"
+          "react-native@0.89.0-rc.4 declarations",
+          "react-native@0.89.0-rc.4/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#GestureResponderHandlers"
         ]
       },
       "otherContracts": [],
@@ -7096,8 +7096,8 @@
           "ViewProps"
         ],
         "sources": [
-          "react-native@0.88.1 declarations",
-          "react-native@0.88.1/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#GestureResponderHandlers"
+          "react-native@0.89.0-rc.4 declarations",
+          "react-native@0.89.0-rc.4/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#GestureResponderHandlers"
         ]
       },
       "otherContracts": [],
@@ -7184,8 +7184,8 @@
           "ViewProps"
         ],
         "sources": [
-          "react-native@0.88.1 declarations",
-          "react-native@0.88.1/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#GestureResponderHandlers"
+          "react-native@0.89.0-rc.4 declarations",
+          "react-native@0.89.0-rc.4/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#GestureResponderHandlers"
         ]
       },
       "otherContracts": [],
@@ -7310,8 +7310,8 @@
           "ViewProps"
         ],
         "sources": [
-          "react-native@0.88.1 declarations",
-          "react-native@0.88.1/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#GestureResponderHandlers"
+          "react-native@0.89.0-rc.4 declarations",
+          "react-native@0.89.0-rc.4/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#GestureResponderHandlers"
         ]
       },
       "otherContracts": [],
@@ -7427,8 +7427,8 @@
           "ViewProps"
         ],
         "sources": [
-          "react-native@0.88.1 declarations",
-          "react-native@0.88.1/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#GestureResponderHandlers"
+          "react-native@0.89.0-rc.4 declarations",
+          "react-native@0.89.0-rc.4/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#GestureResponderHandlers"
         ]
       },
       "otherContracts": [],
@@ -7525,8 +7525,8 @@
           "ViewProps"
         ],
         "sources": [
-          "react-native@0.88.1 declarations",
-          "react-native@0.88.1/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#GestureResponderHandlers"
+          "react-native@0.89.0-rc.4 declarations",
+          "react-native@0.89.0-rc.4/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#GestureResponderHandlers"
         ]
       },
       "otherContracts": [],
@@ -7652,8 +7652,8 @@
           "ViewProps"
         ],
         "sources": [
-          "react-native@0.88.1 declarations",
-          "react-native@0.88.1/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#GestureResponderHandlers"
+          "react-native@0.89.0-rc.4 declarations",
+          "react-native@0.89.0-rc.4/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#GestureResponderHandlers"
         ]
       },
       "otherContracts": [],
@@ -7784,8 +7784,8 @@
           "ViewProps"
         ],
         "sources": [
-          "react-native@0.88.1 declarations",
-          "react-native@0.88.1/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#GestureResponderHandlers"
+          "react-native@0.89.0-rc.4 declarations",
+          "react-native@0.89.0-rc.4/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#GestureResponderHandlers"
         ]
       },
       "otherContracts": [],
@@ -7891,8 +7891,8 @@
           "ViewProps"
         ],
         "sources": [
-          "react-native@0.88.1 declarations",
-          "react-native@0.88.1/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#GestureResponderHandlers"
+          "react-native@0.89.0-rc.4 declarations",
+          "react-native@0.89.0-rc.4/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#GestureResponderHandlers"
         ]
       },
       "otherContracts": [],
@@ -8004,14 +8004,14 @@
       ],
       "propsFrom": "./dist/components/TextField.d.ts",
       "inheritedProps": {
-        "count": 181,
+        "count": 180,
         "from": [
           "TextInputProps",
           "ViewProps"
         ],
         "sources": [
-          "react-native@0.88.1 declarations",
-          "react-native@0.88.1/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#GestureResponderHandlers"
+          "react-native@0.89.0-rc.4 declarations",
+          "react-native@0.89.0-rc.4/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#GestureResponderHandlers"
         ]
       },
       "otherContracts": [],
@@ -8116,8 +8116,8 @@
           "ViewProps"
         ],
         "sources": [
-          "react-native@0.88.1 declarations",
-          "react-native@0.88.1/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#GestureResponderHandlers"
+          "react-native@0.89.0-rc.4 declarations",
+          "react-native@0.89.0-rc.4/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#GestureResponderHandlers"
         ]
       },
       "otherContracts": [],
@@ -8227,8 +8227,8 @@
           "ViewProps"
         ],
         "sources": [
-          "react-native@0.88.1 declarations",
-          "react-native@0.88.1/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#GestureResponderHandlers"
+          "react-native@0.89.0-rc.4 declarations",
+          "react-native@0.89.0-rc.4/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#GestureResponderHandlers"
         ]
       },
       "otherContracts": [],
@@ -8392,8 +8392,8 @@
           "ViewProps"
         ],
         "sources": [
-          "react-native@0.88.1 declarations",
-          "react-native@0.88.1/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#GestureResponderHandlers"
+          "react-native@0.89.0-rc.4 declarations",
+          "react-native@0.89.0-rc.4/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#GestureResponderHandlers"
         ]
       },
       "otherContracts": [],
@@ -8548,8 +8548,8 @@
           "ViewProps"
         ],
         "sources": [
-          "react-native@0.88.1 declarations",
-          "react-native@0.88.1/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#GestureResponderHandlers"
+          "react-native@0.89.0-rc.4 declarations",
+          "react-native@0.89.0-rc.4/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#GestureResponderHandlers"
         ]
       },
       "otherContracts": [],
@@ -8643,8 +8643,8 @@
           "ViewProps"
         ],
         "sources": [
-          "react-native@0.88.1 declarations",
-          "react-native@0.88.1/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#GestureResponderHandlers"
+          "react-native@0.89.0-rc.4 declarations",
+          "react-native@0.89.0-rc.4/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#GestureResponderHandlers"
         ]
       },
       "otherContracts": [],
@@ -8767,8 +8767,8 @@
           "ViewProps"
         ],
         "sources": [
-          "react-native@0.88.1 declarations",
-          "react-native@0.88.1/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#GestureResponderHandlers"
+          "react-native@0.89.0-rc.4 declarations",
+          "react-native@0.89.0-rc.4/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#GestureResponderHandlers"
         ]
       },
       "otherContracts": [],
@@ -8892,8 +8892,8 @@
           "ViewProps"
         ],
         "sources": [
-          "react-native@0.88.1 declarations",
-          "react-native@0.88.1/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#GestureResponderHandlers"
+          "react-native@0.89.0-rc.4 declarations",
+          "react-native@0.89.0-rc.4/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#GestureResponderHandlers"
         ]
       },
       "otherContracts": [],
@@ -8982,8 +8982,8 @@
           "ViewProps"
         ],
         "sources": [
-          "react-native@0.88.1 declarations",
-          "react-native@0.88.1/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#GestureResponderHandlers"
+          "react-native@0.89.0-rc.4 declarations",
+          "react-native@0.89.0-rc.4/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#GestureResponderHandlers"
         ]
       },
       "otherContracts": [],
@@ -9140,8 +9140,8 @@
           "ViewProps"
         ],
         "sources": [
-          "react-native@0.88.1 declarations",
-          "react-native@0.88.1/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#GestureResponderHandlers"
+          "react-native@0.89.0-rc.4 declarations",
+          "react-native@0.89.0-rc.4/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#GestureResponderHandlers"
         ]
       },
       "otherContracts": [],
@@ -9242,8 +9242,8 @@
           "ViewProps"
         ],
         "sources": [
-          "react-native@0.88.1 declarations",
-          "react-native@0.88.1/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#GestureResponderHandlers"
+          "react-native@0.89.0-rc.4 declarations",
+          "react-native@0.89.0-rc.4/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#GestureResponderHandlers"
         ]
       },
       "otherContracts": [],
@@ -9375,8 +9375,8 @@
           "ViewProps"
         ],
         "sources": [
-          "react-native@0.88.1 declarations",
-          "react-native@0.88.1/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#GestureResponderHandlers"
+          "react-native@0.89.0-rc.4 declarations",
+          "react-native@0.89.0-rc.4/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#GestureResponderHandlers"
         ]
       },
       "otherContracts": [],
@@ -9580,8 +9580,8 @@
           "ViewProps"
         ],
         "sources": [
-          "react-native@0.88.1 declarations",
-          "react-native@0.88.1/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#GestureResponderHandlers"
+          "react-native@0.89.0-rc.4 declarations",
+          "react-native@0.89.0-rc.4/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#GestureResponderHandlers"
         ]
       },
       "otherContracts": [],
@@ -9724,8 +9724,8 @@
           "ViewProps"
         ],
         "sources": [
-          "react-native@0.88.1 declarations",
-          "react-native@0.88.1/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#GestureResponderHandlers"
+          "react-native@0.89.0-rc.4 declarations",
+          "react-native@0.89.0-rc.4/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#GestureResponderHandlers"
         ]
       },
       "otherContracts": [],
@@ -10148,8 +10148,8 @@
           "ViewProps"
         ],
         "sources": [
-          "react-native@0.88.1 declarations",
-          "react-native@0.88.1/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#GestureResponderHandlers"
+          "react-native@0.89.0-rc.4 declarations",
+          "react-native@0.89.0-rc.4/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#GestureResponderHandlers"
         ]
       },
       "otherContracts": [],
@@ -10291,8 +10291,8 @@
           "ViewProps"
         ],
         "sources": [
-          "react-native@0.88.1 declarations",
-          "react-native@0.88.1/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#GestureResponderHandlers"
+          "react-native@0.89.0-rc.4 declarations",
+          "react-native@0.89.0-rc.4/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#GestureResponderHandlers"
         ]
       },
       "otherContracts": [],
@@ -10492,12 +10492,12 @@
       ],
       "propsFrom": "./dist/components/forms/Field.d.ts",
       "inheritedProps": {
-        "count": 69,
+        "count": 71,
         "from": [
           "TextProps"
         ],
         "sources": [
-          "react-native@0.88.1 declarations"
+          "react-native@0.89.0-rc.4 declarations"
         ]
       },
       "otherContracts": [],
@@ -10619,8 +10619,8 @@
           "ViewProps"
         ],
         "sources": [
-          "react-native@0.88.1 declarations",
-          "react-native@0.88.1/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#GestureResponderHandlers"
+          "react-native@0.89.0-rc.4 declarations",
+          "react-native@0.89.0-rc.4/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#GestureResponderHandlers"
         ]
       },
       "otherContracts": [],
@@ -10742,8 +10742,8 @@
           "ViewProps"
         ],
         "sources": [
-          "react-native@0.88.1 declarations",
-          "react-native@0.88.1/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#GestureResponderHandlers"
+          "react-native@0.89.0-rc.4 declarations",
+          "react-native@0.89.0-rc.4/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#GestureResponderHandlers"
         ]
       },
       "otherContracts": [],
@@ -10866,8 +10866,8 @@
           "ViewProps"
         ],
         "sources": [
-          "react-native@0.88.1 declarations",
-          "react-native@0.88.1/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#GestureResponderHandlers"
+          "react-native@0.89.0-rc.4 declarations",
+          "react-native@0.89.0-rc.4/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#GestureResponderHandlers"
         ]
       },
       "otherContracts": [],
@@ -11093,8 +11093,8 @@
           "ViewProps"
         ],
         "sources": [
-          "react-native@0.88.1 declarations",
-          "react-native@0.88.1/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#GestureResponderHandlers"
+          "react-native@0.89.0-rc.4 declarations",
+          "react-native@0.89.0-rc.4/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#GestureResponderHandlers"
         ]
       },
       "otherContracts": [],
@@ -11248,14 +11248,14 @@
       ],
       "propsFrom": "./dist/components/forms/Textarea.d.ts",
       "inheritedProps": {
-        "count": 176,
+        "count": 175,
         "from": [
           "TextInputProps",
           "ViewProps"
         ],
         "sources": [
-          "react-native@0.88.1 declarations",
-          "react-native@0.88.1/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#GestureResponderHandlers"
+          "react-native@0.89.0-rc.4 declarations",
+          "react-native@0.89.0-rc.4/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#GestureResponderHandlers"
         ]
       },
       "otherContracts": [],
@@ -11491,7 +11491,7 @@
         "count": 2,
         "from": [],
         "sources": [
-          "react-native@0.88.1 declarations"
+          "react-native@0.89.0-rc.4 declarations"
         ]
       },
       "otherContracts": [
@@ -11554,7 +11554,7 @@
         "count": 2,
         "from": [],
         "sources": [
-          "react-native@0.88.1 declarations"
+          "react-native@0.89.0-rc.4 declarations"
         ]
       },
       "otherContracts": [
@@ -12303,14 +12303,14 @@
       ],
       "propsFrom": "./dist/components/html/semantic.web.d.ts",
       "inheritedProps": {
-        "count": 180,
+        "count": 179,
         "from": [
           "TextInputProps",
           "ViewProps"
         ],
         "sources": [
-          "react-native@0.88.1 declarations",
-          "react-native@0.88.1/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#GestureResponderHandlers"
+          "react-native@0.89.0-rc.4 declarations",
+          "react-native@0.89.0-rc.4/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#GestureResponderHandlers"
         ]
       },
       "otherContracts": [],
@@ -13349,8 +13349,8 @@
           "ViewProps"
         ],
         "sources": [
-          "react-native@0.88.1 declarations",
-          "react-native@0.88.1/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#GestureResponderHandlers"
+          "react-native@0.89.0-rc.4 declarations",
+          "react-native@0.89.0-rc.4/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#GestureResponderHandlers"
         ]
       },
       "otherContracts": [],
@@ -13423,8 +13423,8 @@
           "ViewProps"
         ],
         "sources": [
-          "react-native@0.88.1 declarations",
-          "react-native@0.88.1/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#GestureResponderHandlers"
+          "react-native@0.89.0-rc.4 declarations",
+          "react-native@0.89.0-rc.4/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#GestureResponderHandlers"
         ]
       },
       "otherContracts": [],
@@ -13502,8 +13502,8 @@
           "ViewProps"
         ],
         "sources": [
-          "react-native@0.88.1 declarations",
-          "react-native@0.88.1/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#GestureResponderHandlers"
+          "react-native@0.89.0-rc.4 declarations",
+          "react-native@0.89.0-rc.4/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#GestureResponderHandlers"
         ]
       },
       "otherContracts": [],
@@ -13651,8 +13651,8 @@
           "ViewProps"
         ],
         "sources": [
-          "react-native@0.88.1 declarations",
-          "react-native@0.88.1/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#GestureResponderHandlers"
+          "react-native@0.89.0-rc.4 declarations",
+          "react-native@0.89.0-rc.4/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#GestureResponderHandlers"
         ]
       },
       "otherContracts": [],
@@ -14592,8 +14592,8 @@
           "ViewProps"
         ],
         "sources": [
-          "react-native@0.88.1 declarations",
-          "react-native@0.88.1/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#GestureResponderHandlers"
+          "react-native@0.89.0-rc.4 declarations",
+          "react-native@0.89.0-rc.4/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#GestureResponderHandlers"
         ]
       },
       "otherContracts": [],
@@ -14941,8 +14941,8 @@
           "ViewProps"
         ],
         "sources": [
-          "react-native@0.88.1 declarations",
-          "react-native@0.88.1/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#GestureResponderHandlers"
+          "react-native@0.89.0-rc.4 declarations",
+          "react-native@0.89.0-rc.4/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#GestureResponderHandlers"
         ]
       },
       "otherContracts": [],
@@ -15091,8 +15091,8 @@
           "ViewProps"
         ],
         "sources": [
-          "react-native@0.88.1 declarations",
-          "react-native@0.88.1/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#GestureResponderHandlers"
+          "react-native@0.89.0-rc.4 declarations",
+          "react-native@0.89.0-rc.4/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#GestureResponderHandlers"
         ]
       },
       "otherContracts": [],
@@ -15203,8 +15203,8 @@
           "ViewProps"
         ],
         "sources": [
-          "react-native@0.88.1 declarations",
-          "react-native@0.88.1/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#GestureResponderHandlers"
+          "react-native@0.89.0-rc.4 declarations",
+          "react-native@0.89.0-rc.4/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#GestureResponderHandlers"
         ]
       },
       "otherContracts": [],
@@ -15318,8 +15318,8 @@
           "ViewProps"
         ],
         "sources": [
-          "react-native@0.88.1 declarations",
-          "react-native@0.88.1/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#GestureResponderHandlers"
+          "react-native@0.89.0-rc.4 declarations",
+          "react-native@0.89.0-rc.4/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#GestureResponderHandlers"
         ]
       },
       "otherContracts": [],
@@ -15444,8 +15444,8 @@
           "ViewProps"
         ],
         "sources": [
-          "react-native@0.88.1 declarations",
-          "react-native@0.88.1/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#GestureResponderHandlers"
+          "react-native@0.89.0-rc.4 declarations",
+          "react-native@0.89.0-rc.4/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#GestureResponderHandlers"
         ]
       },
       "otherContracts": [],
@@ -15865,8 +15865,8 @@
           "ViewProps"
         ],
         "sources": [
-          "react-native@0.88.1 declarations",
-          "react-native@0.88.1/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#GestureResponderHandlers"
+          "react-native@0.89.0-rc.4 declarations",
+          "react-native@0.89.0-rc.4/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#GestureResponderHandlers"
         ]
       },
       "otherContracts": [],
@@ -15975,8 +15975,8 @@
           "ViewProps"
         ],
         "sources": [
-          "react-native@0.88.1 declarations",
-          "react-native@0.88.1/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#GestureResponderHandlers"
+          "react-native@0.89.0-rc.4 declarations",
+          "react-native@0.89.0-rc.4/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#GestureResponderHandlers"
         ]
       },
       "otherContracts": [],
@@ -16085,8 +16085,8 @@
           "ViewProps"
         ],
         "sources": [
-          "react-native@0.88.1 declarations",
-          "react-native@0.88.1/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#GestureResponderHandlers"
+          "react-native@0.89.0-rc.4 declarations",
+          "react-native@0.89.0-rc.4/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#GestureResponderHandlers"
         ]
       },
       "otherContracts": [],
@@ -16200,8 +16200,8 @@
           "ViewProps"
         ],
         "sources": [
-          "react-native@0.88.1 declarations",
-          "react-native@0.88.1/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#GestureResponderHandlers"
+          "react-native@0.89.0-rc.4 declarations",
+          "react-native@0.89.0-rc.4/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#GestureResponderHandlers"
         ]
       },
       "otherContracts": [],
@@ -16442,8 +16442,8 @@
           "ViewProps"
         ],
         "sources": [
-          "react-native@0.88.1 declarations",
-          "react-native@0.88.1/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#GestureResponderHandlers"
+          "react-native@0.89.0-rc.4 declarations",
+          "react-native@0.89.0-rc.4/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#GestureResponderHandlers"
         ]
       },
       "otherContracts": [],
@@ -16610,8 +16610,8 @@
           "ViewProps"
         ],
         "sources": [
-          "react-native@0.88.1 declarations",
-          "react-native@0.88.1/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#GestureResponderHandlers"
+          "react-native@0.89.0-rc.4 declarations",
+          "react-native@0.89.0-rc.4/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#GestureResponderHandlers"
         ]
       },
       "otherContracts": [],
@@ -16791,8 +16791,8 @@
           "ViewProps"
         ],
         "sources": [
-          "react-native@0.88.1 declarations",
-          "react-native@0.88.1/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#GestureResponderHandlers"
+          "react-native@0.89.0-rc.4 declarations",
+          "react-native@0.89.0-rc.4/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#GestureResponderHandlers"
         ]
       },
       "otherContracts": [],
@@ -16955,8 +16955,8 @@
           "ViewProps"
         ],
         "sources": [
-          "react-native@0.88.1 declarations",
-          "react-native@0.88.1/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#GestureResponderHandlers"
+          "react-native@0.89.0-rc.4 declarations",
+          "react-native@0.89.0-rc.4/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#GestureResponderHandlers"
         ]
       },
       "otherContracts": [],
@@ -17091,8 +17091,8 @@
           "ViewProps"
         ],
         "sources": [
-          "react-native@0.88.1 declarations",
-          "react-native@0.88.1/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#GestureResponderHandlers"
+          "react-native@0.89.0-rc.4 declarations",
+          "react-native@0.89.0-rc.4/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#GestureResponderHandlers"
         ]
       },
       "otherContracts": [],
@@ -17206,8 +17206,8 @@
           "ViewProps"
         ],
         "sources": [
-          "react-native@0.88.1 declarations",
-          "react-native@0.88.1/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#GestureResponderHandlers"
+          "react-native@0.89.0-rc.4 declarations",
+          "react-native@0.89.0-rc.4/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#GestureResponderHandlers"
         ]
       },
       "otherContracts": [],
@@ -17366,8 +17366,8 @@
           "ViewProps"
         ],
         "sources": [
-          "react-native@0.88.1 declarations",
-          "react-native@0.88.1/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#GestureResponderHandlers"
+          "react-native@0.89.0-rc.4 declarations",
+          "react-native@0.89.0-rc.4/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#GestureResponderHandlers"
         ]
       },
       "otherContracts": [],
@@ -17497,8 +17497,8 @@
           "ViewProps"
         ],
         "sources": [
-          "react-native@0.88.1 declarations",
-          "react-native@0.88.1/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#GestureResponderHandlers"
+          "react-native@0.89.0-rc.4 declarations",
+          "react-native@0.89.0-rc.4/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#GestureResponderHandlers"
         ]
       },
       "otherContracts": [],
@@ -17663,8 +17663,8 @@
           "ViewProps"
         ],
         "sources": [
-          "react-native@0.88.1 declarations",
-          "react-native@0.88.1/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#GestureResponderHandlers"
+          "react-native@0.89.0-rc.4 declarations",
+          "react-native@0.89.0-rc.4/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#GestureResponderHandlers"
         ]
       },
       "otherContracts": [],
@@ -17819,8 +17819,8 @@
           "ViewProps"
         ],
         "sources": [
-          "react-native@0.88.1 declarations",
-          "react-native@0.88.1/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#GestureResponderHandlers"
+          "react-native@0.89.0-rc.4 declarations",
+          "react-native@0.89.0-rc.4/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#GestureResponderHandlers"
         ]
       },
       "otherContracts": [],
@@ -17945,8 +17945,8 @@
           "ViewProps"
         ],
         "sources": [
-          "react-native@0.88.1 declarations",
-          "react-native@0.88.1/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#GestureResponderHandlers"
+          "react-native@0.89.0-rc.4 declarations",
+          "react-native@0.89.0-rc.4/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#GestureResponderHandlers"
         ]
       },
       "otherContracts": [],
@@ -18066,8 +18066,8 @@
           "ViewProps"
         ],
         "sources": [
-          "react-native@0.88.1 declarations",
-          "react-native@0.88.1/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#GestureResponderHandlers"
+          "react-native@0.89.0-rc.4 declarations",
+          "react-native@0.89.0-rc.4/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#GestureResponderHandlers"
         ]
       },
       "otherContracts": [],
@@ -18176,8 +18176,8 @@
           "ViewProps"
         ],
         "sources": [
-          "react-native@0.88.1 declarations",
-          "react-native@0.88.1/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#GestureResponderHandlers"
+          "react-native@0.89.0-rc.4 declarations",
+          "react-native@0.89.0-rc.4/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#GestureResponderHandlers"
         ]
       },
       "otherContracts": [],
@@ -18306,8 +18306,8 @@
           "ViewProps"
         ],
         "sources": [
-          "react-native@0.88.1 declarations",
-          "react-native@0.88.1/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#GestureResponderHandlers"
+          "react-native@0.89.0-rc.4 declarations",
+          "react-native@0.89.0-rc.4/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#GestureResponderHandlers"
         ]
       },
       "otherContracts": [],
@@ -18447,8 +18447,8 @@
           "ViewProps"
         ],
         "sources": [
-          "react-native@0.88.1 declarations",
-          "react-native@0.88.1/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#GestureResponderHandlers"
+          "react-native@0.89.0-rc.4 declarations",
+          "react-native@0.89.0-rc.4/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#GestureResponderHandlers"
         ]
       },
       "otherContracts": [],
@@ -18622,8 +18622,8 @@
           "ViewProps"
         ],
         "sources": [
-          "react-native@0.88.1 declarations",
-          "react-native@0.88.1/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#GestureResponderHandlers"
+          "react-native@0.89.0-rc.4 declarations",
+          "react-native@0.89.0-rc.4/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#GestureResponderHandlers"
         ]
       },
       "otherContracts": [],
@@ -18767,8 +18767,8 @@
           "ViewProps"
         ],
         "sources": [
-          "react-native@0.88.1 declarations",
-          "react-native@0.88.1/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#GestureResponderHandlers"
+          "react-native@0.89.0-rc.4 declarations",
+          "react-native@0.89.0-rc.4/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#GestureResponderHandlers"
         ]
       },
       "otherContracts": [],
@@ -18827,7 +18827,7 @@
         "count": 2,
         "from": [],
         "sources": [
-          "react-native@0.88.1 declarations"
+          "react-native@0.89.0-rc.4 declarations"
         ]
       },
       "otherContracts": [
@@ -18890,7 +18890,7 @@
         "count": 2,
         "from": [],
         "sources": [
-          "react-native@0.88.1 declarations"
+          "react-native@0.89.0-rc.4 declarations"
         ]
       },
       "otherContracts": [

@@ -313,7 +313,7 @@ Props:
 - `title: string` (required)
 - `unstyled?: boolean | undefined`
 - `variant?: ButtonVariant | undefined`
-- Inherits 128 React Native props from PressableProps, ViewProps (react-native@0.88.1, react-native@0.88.1/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#GestureResponderHandlers declarations).
+- Inherits 128 React Native props from PressableProps, ViewProps (react-native@0.89.0-rc.4, react-native@0.89.0-rc.4/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#GestureResponderHandlers declarations).
 
 Example (interactive fixture available):
 
@@ -349,7 +349,7 @@ Props:
 - `padded?: boolean | undefined`
 - `surface?: CardSurface | undefined`
 - `unstyled?: boolean | undefined`
-- Inherits 113 React Native props from ViewProps (react-native@0.88.1, react-native@0.88.1/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#GestureResponderHandlers declarations).
+- Inherits 113 React Native props from ViewProps (react-native@0.89.0-rc.4, react-native@0.89.0-rc.4/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#GestureResponderHandlers declarations).
 
 Example (interactive fixture available):
 
@@ -389,7 +389,7 @@ Props:
 - `onStart: () => void` (required)
 - `transport?: any`
 - `unstyled?: boolean | undefined`
-- Inherits 112 React Native props from ViewProps (react-native@0.88.1, react-native@0.88.1/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#GestureResponderHandlers declarations).
+- Inherits 112 React Native props from ViewProps (react-native@0.89.0-rc.4, react-native@0.89.0-rc.4/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#GestureResponderHandlers declarations).
 
 Example (platform example; runtime verification pending):
 
@@ -430,7 +430,7 @@ import { FieldGroup } from "@nyc-tron/ui/components/FieldGroup";
 Props:
 - `children?: React.ReactNode`
 - `className?: string | undefined`
-- Inherits 113 React Native props from ViewProps (react-native@0.88.1, react-native@0.88.1/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#GestureResponderHandlers declarations).
+- Inherits 113 React Native props from ViewProps (react-native@0.89.0-rc.4, react-native@0.89.0-rc.4/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#GestureResponderHandlers declarations).
 
 Example (platform example; runtime verification pending):
 
@@ -475,7 +475,7 @@ Props:
 - `titleClassName?: string | undefined`
 - `titleUppercase?: boolean | undefined`
 - `unstyled?: boolean | undefined`
-- Inherits 112 React Native props from ViewProps (react-native@0.88.1, react-native@0.88.1/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#GestureResponderHandlers declarations).
+- Inherits 112 React Native props from ViewProps (react-native@0.89.0-rc.4, react-native@0.89.0-rc.4/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#GestureResponderHandlers declarations).
 
 Example (platform example; runtime verification pending):
 
@@ -524,7 +524,7 @@ Props:
 - `targetSize?: number | undefined`
 - `unstyled?: boolean | undefined`
 - `variant?: IconButtonVariant | undefined`
-- Inherits 125 React Native props from PressableProps, ViewProps (react-native@0.88.1, react-native@0.88.1/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#GestureResponderHandlers declarations).
+- Inherits 125 React Native props from PressableProps, ViewProps (react-native@0.89.0-rc.4, react-native@0.89.0-rc.4/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#GestureResponderHandlers declarations).
 
 Example (platform example; runtime verification pending):
 
@@ -567,7 +567,7 @@ Props:
 - `children?: React.ReactNode`
 - `className?: string | undefined`
 - `unstyled?: boolean | undefined`
-- Inherits 111 React Native props from ViewProps (react-native@0.88.1, react-native@0.88.1/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#GestureResponderHandlers declarations).
+- Inherits 111 React Native props from ViewProps (react-native@0.89.0-rc.4, react-native@0.89.0-rc.4/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#GestureResponderHandlers declarations).
 
 Example (platform example; runtime verification pending):
 
@@ -615,7 +615,7 @@ Props:
 - `titleClassName?: string | undefined`
 - `trailing?: React.ReactNode`
 - `unstyled?: boolean | undefined`
-- Inherits 111 React Native props from ViewProps (react-native@0.88.1, react-native@0.88.1/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#GestureResponderHandlers declarations).
+- Inherits 111 React Native props from ViewProps (react-native@0.89.0-rc.4, react-native@0.89.0-rc.4/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#GestureResponderHandlers declarations).
 
 Example (platform example; runtime verification pending):
 
@@ -662,7 +662,7 @@ Props:
 - `selectedId: string | null` (required)
 - `selectedItemClassName?: string | undefined`
 - `unstyled?: boolean | undefined`
-- Inherits 113 React Native props from ViewProps (react-native@0.88.1, react-native@0.88.1/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#GestureResponderHandlers declarations).
+- Inherits 113 React Native props from ViewProps (react-native@0.89.0-rc.4, react-native@0.89.0-rc.4/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#GestureResponderHandlers declarations).
 
 Example (interactive fixture available):
 
@@ -705,7 +705,7 @@ Props:
 - `edge: "left" | "right"` (required)
 - `isRTL?: boolean | undefined`
 - `rail: React.ReactNode` (required)
-- Inherits 113 React Native props from ViewProps (react-native@0.88.1, react-native@0.88.1/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#GestureResponderHandlers declarations).
+- Inherits 113 React Native props from ViewProps (react-native@0.89.0-rc.4, react-native@0.89.0-rc.4/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#GestureResponderHandlers declarations).
 
 Example (interactive fixture available):
 
@@ -752,7 +752,7 @@ Props:
 - `segmentStyle?: StyleProp<ViewStyle> | ((state: { selected: boolean; disabled: boolean; pressed: boolean; }) => StyleProp<ViewStyle>) | undefined`
 - `unstyled?: boolean | undefined`
 - `value: "" | T` (required)
-- Inherits 110 React Native props from ViewProps (react-native@0.88.1, react-native@0.88.1/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#GestureResponderHandlers declarations).
+- Inherits 110 React Native props from ViewProps (react-native@0.89.0-rc.4, react-native@0.89.0-rc.4/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#GestureResponderHandlers declarations).
 
 Example (platform example; runtime verification pending):
 
@@ -804,7 +804,7 @@ Props:
 - `triggerClassName?: string | undefined`
 - `unstyled?: boolean | undefined`
 - `value: string` (required)
-- Inherits 112 React Native props from ViewProps (react-native@0.88.1, react-native@0.88.1/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#GestureResponderHandlers declarations).
+- Inherits 112 React Native props from ViewProps (react-native@0.89.0-rc.4, react-native@0.89.0-rc.4/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#GestureResponderHandlers declarations).
 
 Example (platform example; runtime verification pending):
 
@@ -852,7 +852,7 @@ Props:
 - `tabClassName?: string | undefined`
 - `tabs: readonly TabBarTab[]` (required)
 - `unstyled?: boolean | undefined`
-- Inherits 111 React Native props from ViewProps (react-native@0.88.1, react-native@0.88.1/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#GestureResponderHandlers declarations).
+- Inherits 111 React Native props from ViewProps (react-native@0.89.0-rc.4, react-native@0.89.0-rc.4/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#GestureResponderHandlers declarations).
 
 Example (platform example; runtime verification pending):
 
@@ -899,7 +899,7 @@ Props:
 - `ref?: React.Ref<any> | undefined`
 - `startAdornment?: React.ReactNode`
 - `unstyled?: boolean | undefined`
-- Inherits 181 React Native props from TextInputProps, ViewProps (react-native@0.88.1, react-native@0.88.1/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#GestureResponderHandlers declarations).
+- Inherits 180 React Native props from TextInputProps, ViewProps (react-native@0.89.0-rc.4, react-native@0.89.0-rc.4/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#GestureResponderHandlers declarations).
 
 Example (interactive fixture available):
 
@@ -941,7 +941,7 @@ Props:
 - `title?: string | undefined`
 - `titleClassName?: string | undefined`
 - `unstyled?: boolean | undefined`
-- Inherits 112 React Native props from ViewProps (react-native@0.88.1, react-native@0.88.1/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#GestureResponderHandlers declarations).
+- Inherits 112 React Native props from ViewProps (react-native@0.89.0-rc.4, react-native@0.89.0-rc.4/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#GestureResponderHandlers declarations).
 
 Example (platform example; runtime verification pending):
 
@@ -1230,7 +1230,7 @@ Props:
 - `className?: string | undefined`
 - `id?: string | undefined`
 - `type?: InputType | undefined`
-- Inherits 180 React Native props from TextInputProps, ViewProps (react-native@0.88.1, react-native@0.88.1/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#GestureResponderHandlers declarations).
+- Inherits 179 React Native props from TextInputProps, ViewProps (react-native@0.89.0-rc.4, react-native@0.89.0-rc.4/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#GestureResponderHandlers declarations).
 
 Example (platform example; runtime verification pending):
 
@@ -1634,7 +1634,7 @@ Props:
 - `twoColumnMinWidth?: number | undefined`
 - `unstyled?: boolean | undefined`
 - `valueClassName?: string | undefined`
-- Inherits 113 React Native props from ViewProps (react-native@0.88.1, react-native@0.88.1/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#GestureResponderHandlers declarations).
+- Inherits 113 React Native props from ViewProps (react-native@0.89.0-rc.4, react-native@0.89.0-rc.4/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#GestureResponderHandlers declarations).
 
 Example (platform example; runtime verification pending):
 
@@ -1696,7 +1696,7 @@ Props:
 - `sortable?: boolean | undefined`
 - `unstyled?: boolean | undefined`
 - `width?: number | undefined`
-- Inherits 113 React Native props from ViewProps (react-native@0.88.1, react-native@0.88.1/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#GestureResponderHandlers declarations).
+- Inherits 113 React Native props from ViewProps (react-native@0.89.0-rc.4, react-native@0.89.0-rc.4/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#GestureResponderHandlers declarations).
 
 Example (platform example; runtime verification pending):
 
@@ -1752,7 +1752,7 @@ Props:
 - `rowHeight?: number | undefined`
 - `selectedIds?: readonly string[] | undefined`
 - `unstyled?: boolean | undefined`
-- Inherits 113 React Native props from ViewProps (react-native@0.88.1, react-native@0.88.1/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#GestureResponderHandlers declarations).
+- Inherits 113 React Native props from ViewProps (react-native@0.89.0-rc.4, react-native@0.89.0-rc.4/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#GestureResponderHandlers declarations).
 
 Example (platform example; runtime verification pending):
 
@@ -1801,7 +1801,7 @@ Props:
 - `size?: BadgeSize | undefined`
 - `tone?: BadgeTone | undefined`
 - `unstyled?: boolean | undefined`
-- Inherits 113 React Native props from ViewProps (react-native@0.88.1, react-native@0.88.1/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#GestureResponderHandlers declarations).
+- Inherits 113 React Native props from ViewProps (react-native@0.89.0-rc.4, react-native@0.89.0-rc.4/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#GestureResponderHandlers declarations).
 
 Example (platform example; runtime verification pending):
 
@@ -1848,7 +1848,7 @@ Props:
 - `titleClassName?: string | undefined`
 - `tone: StatusTone` (required)
 - `unstyled?: boolean | undefined`
-- Inherits 112 React Native props from ViewProps (react-native@0.88.1, react-native@0.88.1/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#GestureResponderHandlers declarations).
+- Inherits 112 React Native props from ViewProps (react-native@0.89.0-rc.4, react-native@0.89.0-rc.4/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#GestureResponderHandlers declarations).
 
 Example (platform example; runtime verification pending):
 
@@ -1897,7 +1897,7 @@ Props:
 - `titleLevel?: 1 | 2 | 3 | 4 | 5 | 6 | undefined`
 - `tone?: string | undefined`
 - `unstyled?: boolean | undefined`
-- Inherits 113 React Native props from ViewProps (react-native@0.88.1, react-native@0.88.1/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#GestureResponderHandlers declarations).
+- Inherits 113 React Native props from ViewProps (react-native@0.89.0-rc.4, react-native@0.89.0-rc.4/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#GestureResponderHandlers declarations).
 
 Example (platform example; runtime verification pending):
 
@@ -1938,7 +1938,7 @@ Props:
 - `messageClassName?: string | undefined`
 - `surface?: "page" | "night" | undefined`
 - `unstyled?: boolean | undefined`
-- Inherits 113 React Native props from ViewProps (react-native@0.88.1, react-native@0.88.1/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#GestureResponderHandlers declarations).
+- Inherits 113 React Native props from ViewProps (react-native@0.89.0-rc.4, react-native@0.89.0-rc.4/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#GestureResponderHandlers declarations).
 
 Example (platform example; runtime verification pending):
 
@@ -1993,7 +1993,7 @@ Props:
 - `value?: number | undefined`
 - `valueClassName?: string | undefined`
 - `valueText?: ((value: number, context: ProgressValueContext) => string) | undefined`
-- Inherits 110 React Native props from ViewProps (react-native@0.88.1, react-native@0.88.1/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#GestureResponderHandlers declarations).
+- Inherits 110 React Native props from ViewProps (react-native@0.89.0-rc.4, react-native@0.89.0-rc.4/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#GestureResponderHandlers declarations).
 
 Example (platform example; runtime verification pending):
 
@@ -2036,7 +2036,7 @@ Props:
 - `ref?: React.Ref<any> | undefined`
 - `size?: SpinnerSize | undefined`
 - `unstyled?: boolean | undefined`
-- Inherits 111 React Native props from ViewProps (react-native@0.88.1, react-native@0.88.1/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#GestureResponderHandlers declarations).
+- Inherits 111 React Native props from ViewProps (react-native@0.89.0-rc.4, react-native@0.89.0-rc.4/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#GestureResponderHandlers declarations).
 
 Example (platform example; runtime verification pending):
 
@@ -2086,7 +2086,7 @@ Props:
 - `titleClassName?: string | undefined`
 - `tone?: ToastTone | undefined`
 - `unstyled?: boolean | undefined`
-- Inherits 112 React Native props from ViewProps (react-native@0.88.1, react-native@0.88.1/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#GestureResponderHandlers declarations).
+- Inherits 112 React Native props from ViewProps (react-native@0.89.0-rc.4, react-native@0.89.0-rc.4/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#GestureResponderHandlers declarations).
 
 Example (platform example; runtime verification pending):
 
@@ -2173,7 +2173,7 @@ Props:
 - `placement?: ToastPlacement | undefined`
 - `toastClassName?: string | undefined`
 - `unstyled?: boolean | undefined`
-- Inherits 113 React Native props from ViewProps (react-native@0.88.1, react-native@0.88.1/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#GestureResponderHandlers declarations).
+- Inherits 113 React Native props from ViewProps (react-native@0.89.0-rc.4, react-native@0.89.0-rc.4/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#GestureResponderHandlers declarations).
 
 Example (platform example; runtime verification pending):
 
@@ -2230,7 +2230,7 @@ Props:
 - `onExit?: (() => void) | undefined`
 - `title?: string | undefined`
 - `unstyled?: boolean | undefined`
-- Inherits 113 React Native props from ViewProps (react-native@0.88.1, react-native@0.88.1/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#GestureResponderHandlers declarations).
+- Inherits 113 React Native props from ViewProps (react-native@0.89.0-rc.4, react-native@0.89.0-rc.4/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#GestureResponderHandlers declarations).
 
 Example (platform example; runtime verification pending):
 
@@ -2398,7 +2398,7 @@ Props:
 - `rowClassName?: string | undefined`
 - `style?: StyleProp<ViewStyle> | undefined`
 - `unstyled?: boolean | undefined`
-- Inherits 126 React Native props from PressableProps, ViewProps (react-native@0.88.1, react-native@0.88.1/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#GestureResponderHandlers declarations).
+- Inherits 126 React Native props from PressableProps, ViewProps (react-native@0.89.0-rc.4, react-native@0.89.0-rc.4/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#GestureResponderHandlers declarations).
 
 Example (platform example; runtime verification pending):
 
@@ -2450,7 +2450,7 @@ Props:
 - `required?: boolean | undefined`
 - `requiredText?: string | undefined`
 - `unstyled?: boolean | undefined`
-- Inherits 112 React Native props from ViewProps (react-native@0.88.1, react-native@0.88.1/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#GestureResponderHandlers declarations).
+- Inherits 112 React Native props from ViewProps (react-native@0.89.0-rc.4, react-native@0.89.0-rc.4/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#GestureResponderHandlers declarations).
 
 Example (platform example; runtime verification pending):
 
@@ -2538,7 +2538,7 @@ Props:
 - `requiredClassName?: string | undefined`
 - `requiredText?: string | undefined`
 - `unstyled?: boolean | undefined`
-- Inherits 69 React Native props from TextProps (react-native@0.88.1 declarations).
+- Inherits 71 React Native props from TextProps (react-native@0.89.0-rc.4 declarations).
 
 Example (platform example; runtime verification pending):
 
@@ -2585,7 +2585,7 @@ Props:
 - `style?: StyleProp<ViewStyle> | undefined`
 - `unstyled?: boolean | undefined`
 - `value: string` (required)
-- Inherits 126 React Native props from PressableProps, ViewProps (react-native@0.88.1, react-native@0.88.1/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#GestureResponderHandlers declarations).
+- Inherits 126 React Native props from PressableProps, ViewProps (react-native@0.89.0-rc.4, react-native@0.89.0-rc.4/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#GestureResponderHandlers declarations).
 
 Example (platform example; runtime verification pending):
 
@@ -2633,7 +2633,7 @@ Props:
 - `ref?: React.Ref<any> | undefined`
 - `unstyled?: boolean | undefined`
 - `value: string` (required)
-- Inherits 112 React Native props from ViewProps (react-native@0.88.1, react-native@0.88.1/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#GestureResponderHandlers declarations).
+- Inherits 112 React Native props from ViewProps (react-native@0.89.0-rc.4, react-native@0.89.0-rc.4/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#GestureResponderHandlers declarations).
 
 Example (platform example; runtime verification pending):
 
@@ -2682,7 +2682,7 @@ Props:
 - `style?: StyleProp<ViewStyle> | undefined`
 - `unstyled?: boolean | undefined`
 - `value: string` (required)
-- Inherits 126 React Native props from PressableProps, ViewProps (react-native@0.88.1, react-native@0.88.1/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#GestureResponderHandlers declarations).
+- Inherits 126 React Native props from PressableProps, ViewProps (react-native@0.89.0-rc.4, react-native@0.89.0-rc.4/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#GestureResponderHandlers declarations).
 
 Example (platform example; runtime verification pending):
 
@@ -2778,7 +2778,7 @@ Props:
 - `trackClassName?: string | undefined`
 - `unstyled?: boolean | undefined`
 - `value: boolean` (required)
-- Inherits 126 React Native props from PressableProps, ViewProps (react-native@0.88.1, react-native@0.88.1/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#GestureResponderHandlers declarations).
+- Inherits 126 React Native props from PressableProps, ViewProps (react-native@0.89.0-rc.4, react-native@0.89.0-rc.4/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#GestureResponderHandlers declarations).
 
 Example (platform example; runtime verification pending):
 
@@ -2834,7 +2834,7 @@ Props:
 - `rows?: number | undefined`: Sets the number of rows for a `TextInput`. Use it with multiline set to `true` to be able to fill the lines.
 - `showCount?: boolean | undefined`
 - `unstyled?: boolean | undefined`
-- Inherits 176 React Native props from TextInputProps, ViewProps (react-native@0.88.1, react-native@0.88.1/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#GestureResponderHandlers declarations).
+- Inherits 175 React Native props from TextInputProps, ViewProps (react-native@0.89.0-rc.4, react-native@0.89.0-rc.4/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#GestureResponderHandlers declarations).
 
 Example (platform example; runtime verification pending):
 
@@ -2963,7 +2963,7 @@ import { CanvasGestureRelations } from "@nyc-tron/ui/components/gestures/canvas-
 - Platforms: not verified: ios, android, web, macos, windows, visionos, quest, pico
 
 Props:
-- Inherits 2 React Native props (react-native@0.88.1 declarations).
+- Inherits 2 React Native props (react-native@0.89.0-rc.4 declarations).
 - Also accepts `See declaration` (component has a construct or generic signature).
 
 Example (platform example; runtime verification pending):
@@ -2999,7 +2999,7 @@ import { EditorInteractionScope } from "@nyc-tron/ui/components/gestures/editor-
 - Platforms: not verified: ios, android, web, macos, windows, visionos, quest, pico
 
 Props:
-- Inherits 2 React Native props (react-native@0.88.1 declarations).
+- Inherits 2 React Native props (react-native@0.89.0-rc.4 declarations).
 - Also accepts `See declaration` (component has a construct or generic signature).
 
 Example (platform example; runtime verification pending):
@@ -3044,7 +3044,7 @@ Props:
 - `className?: string | undefined`
 - `grow?: number | undefined`
 - `minWidth: number` (required)
-- Inherits 114 React Native props from ViewProps (react-native@0.88.1, react-native@0.88.1/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#GestureResponderHandlers declarations).
+- Inherits 114 React Native props from ViewProps (react-native@0.89.0-rc.4, react-native@0.89.0-rc.4/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#GestureResponderHandlers declarations).
 
 Example (platform example; runtime verification pending):
 
@@ -3081,7 +3081,7 @@ import { AdaptiveColumns } from "@nyc-tron/ui/components/layout/AdaptiveColumns"
 Props:
 - `className?: string | undefined`
 - `gap: number` (required)
-- Inherits 114 React Native props from ViewProps (react-native@0.88.1, react-native@0.88.1/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#GestureResponderHandlers declarations).
+- Inherits 114 React Native props from ViewProps (react-native@0.89.0-rc.4, react-native@0.89.0-rc.4/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#GestureResponderHandlers declarations).
 
 Example (platform example; runtime verification pending):
 
@@ -3119,7 +3119,7 @@ Props:
 - `align?: "center" | "start" | "end" | undefined`
 - `className?: string | undefined`
 - `maxWidth: number` (required)
-- Inherits 114 React Native props from ViewProps (react-native@0.88.1, react-native@0.88.1/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#GestureResponderHandlers declarations).
+- Inherits 114 React Native props from ViewProps (react-native@0.89.0-rc.4, react-native@0.89.0-rc.4/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#GestureResponderHandlers declarations).
 
 Example (platform example; runtime verification pending):
 
@@ -3177,7 +3177,7 @@ Props:
 - `selectedItemClassName?: string | undefined`
 - `title?: string | undefined`
 - `unstyled?: boolean | undefined`
-- Inherits 113 React Native props from ViewProps (react-native@0.88.1, react-native@0.88.1/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#GestureResponderHandlers declarations).
+- Inherits 113 React Native props from ViewProps (react-native@0.89.0-rc.4, react-native@0.89.0-rc.4/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#GestureResponderHandlers declarations).
 
 Example (platform example; runtime verification pending):
 
@@ -3559,7 +3559,7 @@ Props:
 - `name?: string | undefined`
 - `ref?: React.Ref<any> | undefined`
 - `unstyled?: boolean | undefined`
-- Inherits 113 React Native props from ViewProps (react-native@0.88.1, react-native@0.88.1/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#GestureResponderHandlers declarations).
+- Inherits 113 React Native props from ViewProps (react-native@0.89.0-rc.4, react-native@0.89.0-rc.4/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#GestureResponderHandlers declarations).
 
 Example (platform example; runtime verification pending):
 
@@ -3706,7 +3706,7 @@ Props:
 - `unstyled?: boolean | undefined`
 - `usableRegions?: readonly Readonly<{ x: number; y: number; width: number; height: number; }>[] | undefined`
 - `workspaceLabel?: string | undefined`
-- Inherits 113 React Native props from ViewProps (react-native@0.88.1, react-native@0.88.1/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#GestureResponderHandlers declarations).
+- Inherits 113 React Native props from ViewProps (react-native@0.89.0-rc.4, react-native@0.89.0-rc.4/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#GestureResponderHandlers declarations).
 
 Example (platform example; runtime verification pending):
 
@@ -3762,7 +3762,7 @@ Props:
 - `selectedIds: readonly string[]` (required)
 - `selectionMode?: "multiple" | "single" | undefined`
 - `unstyled?: boolean | undefined`
-- Inherits 113 React Native props from ViewProps (react-native@0.88.1, react-native@0.88.1/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#GestureResponderHandlers declarations).
+- Inherits 113 React Native props from ViewProps (react-native@0.89.0-rc.4, react-native@0.89.0-rc.4/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#GestureResponderHandlers declarations).
 
 Example (platform example; runtime verification pending):
 
@@ -3814,7 +3814,7 @@ Props:
 - `revision?: string | number | undefined`
 - `scope?: string | undefined`
 - `usableRegions?: readonly Readonly<{ x: number; y: number; width: number; height: number; }>[] | undefined`
-- Inherits 127 React Native props from PressableProps, ViewProps (react-native@0.88.1, react-native@0.88.1/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#GestureResponderHandlers declarations).
+- Inherits 127 React Native props from PressableProps, ViewProps (react-native@0.89.0-rc.4, react-native@0.89.0-rc.4/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#GestureResponderHandlers declarations).
 
 Example (platform example; runtime verification pending):
 
@@ -3863,7 +3863,7 @@ Props:
 - `scope?: string | undefined`
 - `selectionKind: string` (required)
 - `unstyled?: boolean | undefined`
-- Inherits 113 React Native props from ViewProps (react-native@0.88.1, react-native@0.88.1/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#GestureResponderHandlers declarations).
+- Inherits 113 React Native props from ViewProps (react-native@0.89.0-rc.4, react-native@0.89.0-rc.4/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#GestureResponderHandlers declarations).
 
 Example (platform example; runtime verification pending):
 
@@ -3915,7 +3915,7 @@ Props:
 - `scope?: string | undefined`
 - `tabClassName?: string | undefined`
 - `unstyled?: boolean | undefined`
-- Inherits 113 React Native props from ViewProps (react-native@0.88.1, react-native@0.88.1/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#GestureResponderHandlers declarations).
+- Inherits 113 React Native props from ViewProps (react-native@0.89.0-rc.4, react-native@0.89.0-rc.4/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#GestureResponderHandlers declarations).
 
 Example (platform example; runtime verification pending):
 
@@ -4102,7 +4102,7 @@ Props:
 - `onJump: (request: HistoryJump, signal: AbortSignal) => void | Promise<void>` (required)
 - `revision: string` (required)
 - `unstyled?: boolean | undefined`
-- Inherits 113 React Native props from ViewProps (react-native@0.88.1, react-native@0.88.1/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#GestureResponderHandlers declarations).
+- Inherits 113 React Native props from ViewProps (react-native@0.89.0-rc.4, react-native@0.89.0-rc.4/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#GestureResponderHandlers declarations).
 
 Example (platform example; runtime verification pending):
 
@@ -4151,7 +4151,7 @@ Props:
 - `scope?: string | undefined`
 - `selection: InspectorSelection` (required)
 - `unstyled?: boolean | undefined`
-- Inherits 113 React Native props from ViewProps (react-native@0.88.1, react-native@0.88.1/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#GestureResponderHandlers declarations).
+- Inherits 113 React Native props from ViewProps (react-native@0.89.0-rc.4, react-native@0.89.0-rc.4/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#GestureResponderHandlers declarations).
 
 Example (platform example; runtime verification pending):
 
@@ -4196,7 +4196,7 @@ Props:
 - `scope?: string | undefined`
 - `summary?: string | undefined`
 - `unstyled?: boolean | undefined`
-- Inherits 113 React Native props from ViewProps (react-native@0.88.1, react-native@0.88.1/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#GestureResponderHandlers declarations).
+- Inherits 113 React Native props from ViewProps (react-native@0.89.0-rc.4, react-native@0.89.0-rc.4/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#GestureResponderHandlers declarations).
 
 Example (platform example; runtime verification pending):
 
@@ -4243,7 +4243,7 @@ Props:
 - `onReset?: (() => void) | undefined`
 - `title: string` (required)
 - `unstyled?: boolean | undefined`
-- Inherits 113 React Native props from ViewProps (react-native@0.88.1, react-native@0.88.1/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#GestureResponderHandlers declarations).
+- Inherits 113 React Native props from ViewProps (react-native@0.89.0-rc.4, react-native@0.89.0-rc.4/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#GestureResponderHandlers declarations).
 
 Example (platform example; runtime verification pending):
 
@@ -4342,7 +4342,7 @@ Props:
 - `ref?: React.Ref<any> | undefined`
 - `unstyled?: boolean | undefined`
 - `usableRegions?: readonly Readonly<{ x: number; y: number; width: number; height: number; }>[] | undefined`
-- Inherits 125 React Native props from PressableProps, ViewProps (react-native@0.88.1, react-native@0.88.1/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#GestureResponderHandlers declarations).
+- Inherits 125 React Native props from PressableProps, ViewProps (react-native@0.89.0-rc.4, react-native@0.89.0-rc.4/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#GestureResponderHandlers declarations).
 
 Example (platform example; runtime verification pending):
 
@@ -4403,7 +4403,7 @@ Props:
 - `unit?: string | undefined`
 - `unstyled?: boolean | undefined`
 - `value: number` (required)
-- Inherits 113 React Native props from ViewProps (react-native@0.88.1, react-native@0.88.1/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#GestureResponderHandlers declarations).
+- Inherits 113 React Native props from ViewProps (react-native@0.89.0-rc.4, react-native@0.89.0-rc.4/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#GestureResponderHandlers declarations).
 
 Example (platform example; runtime verification pending):
 
@@ -4468,7 +4468,7 @@ Props:
 - `startClassName?: string | undefined`
 - `transport?: any`
 - `unstyled?: boolean | undefined`
-- Inherits 113 React Native props from ViewProps (react-native@0.88.1, react-native@0.88.1/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#GestureResponderHandlers declarations).
+- Inherits 113 React Native props from ViewProps (react-native@0.89.0-rc.4, react-native@0.89.0-rc.4/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#GestureResponderHandlers declarations).
 
 Example (platform example; runtime verification pending):
 
@@ -4529,7 +4529,7 @@ Props:
 - `unit?: string | undefined`
 - `unstyled?: boolean | undefined`
 - `value: number` (required)
-- Inherits 113 React Native props from ViewProps (react-native@0.88.1, react-native@0.88.1/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#GestureResponderHandlers declarations).
+- Inherits 113 React Native props from ViewProps (react-native@0.89.0-rc.4, react-native@0.89.0-rc.4/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#GestureResponderHandlers declarations).
 
 Example (platform example; runtime verification pending):
 
@@ -4585,7 +4585,7 @@ Props:
 - `scope?: string | undefined`
 - `selectedId: string | undefined` (required)
 - `unstyled?: boolean | undefined`
-- Inherits 113 React Native props from ViewProps (react-native@0.88.1, react-native@0.88.1/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#GestureResponderHandlers declarations).
+- Inherits 113 React Native props from ViewProps (react-native@0.89.0-rc.4, react-native@0.89.0-rc.4/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#GestureResponderHandlers declarations).
 
 Example (platform example; runtime verification pending):
 
@@ -4634,7 +4634,7 @@ Props:
 - `override?: PropertyOverride | undefined`
 - `stackBelow?: number | undefined`
 - `unstyled?: boolean | undefined`
-- Inherits 113 React Native props from ViewProps (react-native@0.88.1, react-native@0.88.1/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#GestureResponderHandlers declarations).
+- Inherits 113 React Native props from ViewProps (react-native@0.89.0-rc.4, react-native@0.89.0-rc.4/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#GestureResponderHandlers declarations).
 
 Example (platform example; runtime verification pending):
 
@@ -4690,7 +4690,7 @@ Props:
 - `unit?: string | undefined`
 - `unstyled?: boolean | undefined`
 - `value: RangeValue` (required)
-- Inherits 113 React Native props from ViewProps (react-native@0.88.1, react-native@0.88.1/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#GestureResponderHandlers declarations).
+- Inherits 113 React Native props from ViewProps (react-native@0.89.0-rc.4, react-native@0.89.0-rc.4/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#GestureResponderHandlers declarations).
 
 Example (platform example; runtime verification pending):
 
@@ -4745,7 +4745,7 @@ Props:
 - `tabs: readonly RibbonTab[]` (required)
 - `unstyled?: boolean | undefined`
 - `usableRegions?: readonly Readonly<{ x: number; y: number; width: number; height: number; }>[] | undefined`
-- Inherits 113 React Native props from ViewProps (react-native@0.88.1, react-native@0.88.1/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#GestureResponderHandlers declarations).
+- Inherits 113 React Native props from ViewProps (react-native@0.89.0-rc.4, react-native@0.89.0-rc.4/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#GestureResponderHandlers declarations).
 
 Example (platform example; runtime verification pending):
 
@@ -4805,7 +4805,7 @@ Props:
 - `unit?: string | undefined`
 - `unstyled?: boolean | undefined`
 - `value: number` (required)
-- Inherits 113 React Native props from ViewProps (react-native@0.88.1, react-native@0.88.1/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#GestureResponderHandlers declarations).
+- Inherits 113 React Native props from ViewProps (react-native@0.89.0-rc.4, react-native@0.89.0-rc.4/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#GestureResponderHandlers declarations).
 
 Example (platform example; runtime verification pending):
 
@@ -4865,7 +4865,7 @@ Props:
 - `unit?: string | undefined`
 - `unstyled?: boolean | undefined`
 - `value: number` (required)
-- Inherits 113 React Native props from ViewProps (react-native@0.88.1, react-native@0.88.1/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#GestureResponderHandlers declarations).
+- Inherits 113 React Native props from ViewProps (react-native@0.89.0-rc.4, react-native@0.89.0-rc.4/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#GestureResponderHandlers declarations).
 
 Example (platform example; runtime verification pending):
 
@@ -4919,7 +4919,7 @@ Props:
 - `unstyled?: boolean | undefined`
 - `usableRegions?: readonly Readonly<{ x: number; y: number; width: number; height: number; }>[] | undefined`
 - `variant?: "primary" | "secondary" | undefined`
-- Inherits 113 React Native props from ViewProps (react-native@0.88.1, react-native@0.88.1/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#GestureResponderHandlers declarations).
+- Inherits 113 React Native props from ViewProps (react-native@0.89.0-rc.4, react-native@0.89.0-rc.4/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#GestureResponderHandlers declarations).
 
 Example (platform example; runtime verification pending):
 
@@ -4970,7 +4970,7 @@ Props:
 - `unstyled?: boolean | undefined`
 - `usableRegions?: readonly Readonly<{ x: number; y: number; width: number; height: number; }>[] | undefined`
 - `zoom?: StatusZoom | undefined`
-- Inherits 113 React Native props from ViewProps (react-native@0.88.1, react-native@0.88.1/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#GestureResponderHandlers declarations).
+- Inherits 113 React Native props from ViewProps (react-native@0.89.0-rc.4, react-native@0.89.0-rc.4/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#GestureResponderHandlers declarations).
 
 Example (platform example; runtime verification pending):
 
@@ -5015,7 +5015,7 @@ Props:
 - `scope: string` (required)
 - `toasts: readonly ToastMessage[]` (required)
 - `unstyled?: boolean | undefined`
-- Inherits 113 React Native props from ViewProps (react-native@0.88.1, react-native@0.88.1/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#GestureResponderHandlers declarations).
+- Inherits 113 React Native props from ViewProps (react-native@0.89.0-rc.4, react-native@0.89.0-rc.4/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#GestureResponderHandlers declarations).
 
 Example (platform example; runtime verification pending):
 
@@ -5067,7 +5067,7 @@ Props:
 - `tools: readonly RailTool[]` (required)
 - `unstyled?: boolean | undefined`
 - `usableRegions?: readonly Readonly<{ x: number; y: number; width: number; height: number; }>[] | undefined`
-- Inherits 113 React Native props from ViewProps (react-native@0.88.1, react-native@0.88.1/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#GestureResponderHandlers declarations).
+- Inherits 113 React Native props from ViewProps (react-native@0.89.0-rc.4, react-native@0.89.0-rc.4/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#GestureResponderHandlers declarations).
 
 Example (platform example; runtime verification pending):
 
@@ -5121,7 +5121,7 @@ Props:
 - `units?: readonly ("s" | "ms" | "f" | "smp" | "px" | "pt" | "mm" | "cm" | "in" | "%" | "dB" | "x")[] | undefined`
 - `unstyled?: boolean | undefined`
 - `value: number` (required)
-- Inherits 113 React Native props from ViewProps (react-native@0.88.1, react-native@0.88.1/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#GestureResponderHandlers declarations).
+- Inherits 113 React Native props from ViewProps (react-native@0.89.0-rc.4, react-native@0.89.0-rc.4/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#GestureResponderHandlers declarations).
 
 Example (platform example; runtime verification pending):
 
@@ -5181,7 +5181,7 @@ Props:
 - `trailing?: React.ReactNode`
 - `unstyled?: boolean | undefined`
 - `usableRegions?: readonly Readonly<{ x: number; y: number; width: number; height: number; }>[] | undefined`
-- Inherits 113 React Native props from ViewProps (react-native@0.88.1, react-native@0.88.1/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#GestureResponderHandlers declarations).
+- Inherits 113 React Native props from ViewProps (react-native@0.89.0-rc.4, react-native@0.89.0-rc.4/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#GestureResponderHandlers declarations).
 
 Example (platform example; runtime verification pending):
 
@@ -5240,7 +5240,7 @@ Props:
 - `scope?: string | undefined`
 - `unstyled?: boolean | undefined`
 - `usableRegions?: readonly Readonly<{ x: number; y: number; width: number; height: number; }>[] | undefined`
-- Inherits 113 React Native props from ViewProps (react-native@0.88.1, react-native@0.88.1/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#GestureResponderHandlers declarations).
+- Inherits 113 React Native props from ViewProps (react-native@0.89.0-rc.4, react-native@0.89.0-rc.4/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#GestureResponderHandlers declarations).
 
 Example (platform example; runtime verification pending):
 
@@ -5282,7 +5282,7 @@ import { InspectorPanelContext } from "@nyc-tron/ui/components/shell/inspector-c
 - Platforms: not verified: ios, android, web, macos, windows, visionos, quest, pico
 
 Props:
-- Inherits 2 React Native props (react-native@0.88.1 declarations).
+- Inherits 2 React Native props (react-native@0.89.0-rc.4 declarations).
 - Also accepts `See declaration` (component has a construct or generic signature).
 
 Example (platform example; runtime verification pending):
@@ -5317,7 +5317,7 @@ import { InspectorSectionContext } from "@nyc-tron/ui/components/shell/inspector
 - Platforms: not verified: ios, android, web, macos, windows, visionos, quest, pico
 
 Props:
-- Inherits 2 React Native props (react-native@0.88.1 declarations).
+- Inherits 2 React Native props (react-native@0.89.0-rc.4 declarations).
 - Also accepts `See declaration` (component has a construct or generic signature).
 
 Example (platform example; runtime verification pending):
@@ -5658,7 +5658,7 @@ Props:
 - `options?: readonly NativeDropdownOption[] | undefined`
 - `testID?: string | undefined`: Used to locate this view in end-to-end tests. > This disables the 'layout-only view removal' optimization for this view! See https://reactnative.dev/docs/view#testid
 - `value: string` (required)
-- Inherits 112 React Native props from ViewProps (react-native@0.88.1, react-native@0.88.1/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#GestureResponderHandlers declarations).
+- Inherits 112 React Native props from ViewProps (react-native@0.89.0-rc.4, react-native@0.89.0-rc.4/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#GestureResponderHandlers declarations).
 
 Example (platform example; runtime verification pending):
 
@@ -5860,7 +5860,7 @@ Props:
 - `triggerClassName?: string | undefined`
 - `unstyled?: boolean | undefined`
 - `value: string` (required)
-- Inherits 112 React Native props from ViewProps (react-native@0.88.1, react-native@0.88.1/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#GestureResponderHandlers declarations).
+- Inherits 112 React Native props from ViewProps (react-native@0.89.0-rc.4, react-native@0.89.0-rc.4/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#GestureResponderHandlers declarations).
 
 Example (platform example; runtime verification pending):
 
@@ -7231,7 +7231,7 @@ Props:
 - `onPlanChange?: ((plan: PanePlan) => void) | undefined`
 - `posture?: "flat" | "book" | "tabletop" | undefined`
 - `regions?: readonly ReservedRegion[] | undefined`
-- Inherits 113 React Native props from ViewProps (react-native@0.88.1, react-native@0.88.1/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#GestureResponderHandlers declarations).
+- Inherits 113 React Native props from ViewProps (react-native@0.89.0-rc.4, react-native@0.89.0-rc.4/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#GestureResponderHandlers declarations).
 
 Example (platform example; runtime verification pending):
 
@@ -7294,7 +7294,7 @@ Props:
 - `regions?: readonly ReservedRegion[] | undefined`
 - `safeAreaInsets: { top: number; right: number; bottom: number; left: number; }` (required)
 - `style?: ____ViewStyleProp_Internal | undefined`
-- Inherits 111 React Native props from ViewProps (react-native@0.88.1, react-native@0.88.1/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#GestureResponderHandlers declarations).
+- Inherits 111 React Native props from ViewProps (react-native@0.89.0-rc.4, react-native@0.89.0-rc.4/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#GestureResponderHandlers declarations).
 
 Example (platform example; runtime verification pending):
 

@@ -43,6 +43,9 @@
   "overrides": {
     "uniwind@1.13.2": {
       "react-native": "$react-native"
+    },
+    "react-native-skia@3.10.0": {
+      "react-native": "$react-native"
     }
   }
 }
