@@ -81,6 +81,9 @@ function prepare(packs, output, kind, manifestSha256) {
     devDependencies: { typescript: devVersion("typescript"), "@types/react": devVersion("@types/react") },
   };
   if (kind === "expo-native") {
+    // Preserve the native example's exact npm compatibility pins. npm
+    // evaluates overrides only in the generated root consumer manifest.
+    if (native.overrides) manifest.overrides = native.overrides;
     copyNativeHost(project);
     manifest.main = "reference-app.js";
     manifest.scripts = { typecheck: "tsc --noEmit" };

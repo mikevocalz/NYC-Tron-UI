@@ -104,7 +104,7 @@ import { CanvasGestureRelations } from "@nyc-tron/ui/components/gestures/canvas-
 - Platforms: not verified: ios, android, web, macos, windows, visionos, quest, pico
 
 Props:
-- Inherits 2 React Native props (react-native@0.88.1 declarations).
+- Inherits 2 React Native props (react-native@0.89.0-rc.4 declarations).
 - Also accepts `See declaration` (component has a construct or generic signature).
 
 Example (platform example; runtime verification pending):
@@ -140,7 +140,7 @@ import { EditorInteractionScope } from "@nyc-tron/ui/components/gestures/editor-
 - Platforms: not verified: ios, android, web, macos, windows, visionos, quest, pico
 
 Props:
-- Inherits 2 React Native props (react-native@0.88.1 declarations).
+- Inherits 2 React Native props (react-native@0.89.0-rc.4 declarations).
 - Also accepts `See declaration` (component has a construct or generic signature).
 
 Example (platform example; runtime verification pending):
