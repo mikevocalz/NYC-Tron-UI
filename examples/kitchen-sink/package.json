@@ -12,15 +12,16 @@
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
+    "@expo/metro-config": "59.0.0-canary-20261202212253-0a54c1b2aa55839ae9b668e6412fa888ee8e7ac9",
     "@nyc-tron/core": "workspace:*",
     "@nyc-tron/ui": "workspace:*",
-    "expo": "58.0.24",
-    "expo-system-ui": "58.0.7",
+    "expo": "59.0.0-canary-20261202212253-0a54c1b2aa55839ae9b668e6412fa888ee8e7ac9",
+    "expo-system-ui": "59.0.0-canary-20261202212253-0a54c1b2aa55839ae9b668e6412fa888ee8e7ac9",
     "react": "19.3.0",
     "react-dom": "19.3.0",
-    "react-native": "0.88.1",
+    "react-native": "0.89.0-rc.4",
     "react-native-safe-area-context": "5.11.1",
-    "react-native-web": "0.21.4",
+    "react-native-web": "0.22.0-canary-20261202-18668de",
     "tailwindcss": "4.3.5",
     "uniwind": "1.13.2",
     "zustand": "5.1.0"
@@ -28,5 +29,11 @@
   "devDependencies": {
     "@types/react": "~19.3.0",
     "typescript": "7.0.2"
+  },
+  "overrides": {
+    "uniwind@1.13.2": {
+      "react-native": "$react-native",
+      "react-native-web": "$react-native-web"
+    }
   }
 }
