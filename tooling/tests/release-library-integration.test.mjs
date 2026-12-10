@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { readFileSync, readdirSync, existsSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { V1_WORKSPACE_PACKAGE_NAMES } from '../workspace-pack-artifact.mjs';
+import { V1_WORKSPACE_PACKAGE_NAMES, V2_WORKSPACE_PACKAGE_NAMES } from '../workspace-pack-artifact.mjs';
 import { RECEIPT_FILES } from '../collect-library-evidence.mjs';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '../..');
@@ -27,18 +27,18 @@ test('publication requires the reusable installed-library producer with all nati
   assert.match(kitchen, /^  workflow_call:\s*$/m);
   for (const job of ['candidate', 'web', 'android', 'ios']) assert.match(kitchen, new RegExp('^  ' + job + ':$', 'm'));
 });
-test('only the twelve untested workspace packages may be freshly packed for publication', () => {
-  const actual = step('Pack and check every tarball').text.match(/--packages ([a-z0-9,-]+)/)?.[1].split(',').sort();
-  const expected = V1_WORKSPACE_PACKAGE_NAMES.map(name => name.slice('@nyc-tron/'.length))
-    .filter(name => !['core', 'ui'].includes(name)).sort();
+test('publication uses the exact versioned workspace packer instead of a hard-coded subset', () => {
+  const pack = step('Pack and check every tarball').text;
+  assert.match(pack, /pack-release\.mjs "\$RUNNER_TEMP\/release" --expect-version "\$\{\{ steps\.version\.outputs\.version \}\}" --fresh-release/);
+  assert.doesNotMatch(pack, /--packages\b/);
   const workspace = new Map(readdirSync(join(root, 'packages')).flatMap(directory => {
     const path = join(root, 'packages', directory, 'package.json');
     return existsSync(path) ? [[JSON.parse(readFileSync(path, 'utf8')).name, directory]] : [];
   }));
-  for (const name of V1_WORKSPACE_PACKAGE_NAMES) assert.equal(workspace.get(name), name.split('/')[1]);
-  assert.equal(expected.length, 12);
-  assert.deepEqual(actual, expected);
-  assert.equal(new Set(actual).size, 12);
+  for (const name of V2_WORKSPACE_PACKAGE_NAMES) assert.equal(workspace.get(name), name.split('/')[1]);
+  assert.equal(V1_WORKSPACE_PACKAGE_NAMES.length, 14);
+  assert.equal(V2_WORKSPACE_PACKAGE_NAMES.length, 19);
+  assert.equal(V2_WORKSPACE_PACKAGE_NAMES.includes('@nyc-tron/nitro-layouts'), false);
 });
 test('downloaded artifact names and the seven expected receipt paths match actual producers', () => {
   const names = ['kitchen-candidate-archives', 'kitchen-proof-web', 'kitchen-proof-ios', 'kitchen-proof-android'];

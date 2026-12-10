@@ -1,4 +1,5 @@
 // Synthetic assertion fixtures only. Never repository acceptance or owner evidence.
+import {execFileSync} from 'node:child_process';
 import {createHash} from 'node:crypto';
 import {mkdirSync,mkdtempSync,rmSync,writeFileSync,readFileSync} from 'node:fs';
 import {tmpdir} from 'node:os';
@@ -6,24 +7,40 @@ import {join} from 'node:path';
 import {generateLibraryManifest,stabilityProposalDigest,sourceFingerprint} from '../../library-components.mjs';
 import {createImage,encodePng} from '../../app-identity/png.mjs';
 import {LIBRARY_EVIDENCE_KINDS,REQUIRED_COMPONENT_STATES} from '../../library-readiness.mjs';
+import {usesV2ReleaseInventory,V2_WORKSPACE_PACKAGE_NAMES} from '../../workspace-pack-artifact.mjs';
 export const sha = value => createHash('sha256').update(value).digest('hex');
 export function libraryFixture(t,{confirmed=true,label='stable',previewOne=false,version='1.0.0'}={}) {
  const validPng=encodePng(createImage(1,1,[0,0,0,255]));
  const rootDir=mkdtempSync(join(tmpdir(),'tron-synthetic-release-'));t.after(()=>rmSync(rootDir,{recursive:true,force:true}));
  const write=(path,data)=>{mkdirSync(join(rootDir,path,'..'),{recursive:true});writeFileSync(join(rootDir,path),typeof data==='string'?data:JSON.stringify(data,null,2)+'\n');};
  const records=[{packages:{},declarations:{},externalTypes:{}},{packages:{},declarations:{},externalTypes:{}},{packages:{},declarations:{},externalTypes:{}}];
- const hashes=[], sums=[];
- for(let i=0;i<16;i++){
-  const relative=i===14?'windows-fluent/rnw-fabric':i===15?'macos-appkit/spark':'example'+i;
-  const name='@nyc-tron/'+(i===14?'windows-fluent-fabric':i===15?'macos-appkit':i===0?'ui':'example'+i);
+ const hashes=[], sums=[],v2=usesV2ReleaseInventory(version);
+ const workspace=v2?['@nyc-tron/ui',...V2_WORKSPACE_PACKAGE_NAMES.filter(name=>name!=='@nyc-tron/ui')]:
+  Array.from({length:14},(_,i)=>'@nyc-tron/'+(i===0?'ui':'example'+i));
+ const names=[...workspace,'@nyc-tron/windows-fluent-fabric','@nyc-tron/macos-appkit'];
+ for(const [i,name] of names.entries()){
+  const relative=i===workspace.length?'windows-fluent/rnw-fabric':i===workspace.length+1?'macos-appkit/spark':v2?name.split('/')[1]:'example'+i;
   const symbol=i===0?'Button':'Control',subpath=i===0?'.':'./Control';
   const target='./dist/Control.d.ts',conditions={types:target,default:'./dist/Control.js'};
-  write('packages/'+relative+'/package.json',{name,private:true,version,exports:{[subpath]:conditions}});
-  const snapshot=records[i<14?0:i===14?1:2],identity=name+'/dist/Control.d.ts#'+symbol;
+  const packageManifest={name,private:true,version,exports:{[subpath]:conditions}};
+  write('packages/'+relative+'/package.json',packageManifest);
+  const snapshot=records[i<workspace.length?0:i===workspace.length?1:2],identity=name+'/dist/Control.d.ts#'+symbol;
   snapshot.packages[name]={[subpath]:[{target,conditions,symbols:{[symbol]:[identity]}}]};
   snapshot.declarations[identity]={signatures:['export declare function '+symbol+'(props: {}): React.JSX.Element;'],references:[]};
-  const filename=name.slice(1).replace('/','-')+'-'+version+'.tgz',bytes='SYNTHETIC archive fixture '+i;
-  write('artifacts/'+filename,bytes);hashes.push([filename,sha(bytes)]);sums.push(sha(bytes)+'  '+filename);
+  const filename=name.slice(1).replace('/','-')+'-'+version+'.tgz';
+  let bytes;
+  if(v2){
+    write('staging/package/package.json',packageManifest);
+    mkdirSync(join(rootDir,'artifacts'),{recursive:true});
+    const archive=join(rootDir,'artifacts',filename);
+    execFileSync('tar',['-czf',archive,'-C',join(rootDir,'staging'),'package']);
+    bytes=readFileSync(archive);
+  } else {
+    bytes='SYNTHETIC archive fixture '+i;
+    write('artifacts/'+filename,bytes);
+  }
+  const hash=sha(bytes);
+  hashes.push([filename,hash]);sums.push(hash+'  '+filename);
  }
  for(const [i,name] of ['api-signatures.json','api-signatures-windows.json','api-signatures-macos.json'].entries())write('docs/'+name,records[i]);
  write('docs/api-surface.json',{});write('docs/desktop-support.json',{lanes:{macos:{supported:[],struck:[],notVerified:[]},windows:{supported:[],struck:[],notVerified:[]}}});

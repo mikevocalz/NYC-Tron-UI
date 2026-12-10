@@ -14,9 +14,8 @@ const sha256 = bytes => createHash("sha256").update(bytes).digest("hex");
 const fail = message => { throw new Error("Canonical workspace packages: " + message); };
 const archiveFilename = (name, version) => name.slice(1).replace("/", "-") + "-" + version + ".tgz";
 
-// Keep the released v1 identity contract exact. These opt-in v2 provider
-// packages may participate in native acceptance when they exist in the checkout,
-// but a native acceptance run does not authorize a new release inventory.
+// A native acceptance run may include a subset of the spatial providers.
+// Publication uses the exact inventory selected by the release version.
 export const V1_WORKSPACE_PACKAGE_NAMES = Object.freeze([
   "app-identity", "core", "expo-controls", "geometry", "hardware-keys", "icons",
   "native-charts", "native-controls", "native-navigation", "panes", "platform-services",
@@ -27,6 +26,18 @@ const spatialNames = new Set([
   "@nyc-tron/spatial", "@nyc-tron/spatial-android-xr", "@nyc-tron/spatial-pico",
   "@nyc-tron/spatial-quest", "@nyc-tron/spatial-visionos",
 ]);
+export const V2_WORKSPACE_PACKAGE_NAMES = Object.freeze([...v1Names, ...spatialNames]);
+const desktopPackages = new Map([
+  ["@nyc-tron/windows-fluent-fabric", "packages/windows-fluent/rnw-fabric/package.json"],
+  ["@nyc-tron/macos-appkit", "packages/macos-appkit/spark/package.json"],
+]);
+const testedWorkspacePackages = new Set(["@nyc-tron/core", "@nyc-tron/ui"]);
+
+/** The v2 archive layout is authorized for the 2.0.0 prerelease line only. */
+export function usesV2ReleaseInventory(version) {
+  const match = /^2\.0\.0-([0-9A-Za-z-]+(?:\.[0-9A-Za-z-]+)*)$/.exec(version);
+  return Boolean(match && !match[1].split(".").some(part => /^0[0-9]+$/.test(part)));
+}
 
 export function checkoutRevision(rootDir = root) {
   const revision = execFileSync("git", ["rev-parse", "HEAD"], { cwd: rootDir, encoding: "utf8" }).trim();
@@ -46,16 +57,19 @@ function packageInventory(rootDir, version, { release = false } = {}) {
   const packages = join(rootDir, "packages");
   const manifests = readdirSync(packages, { withFileTypes: true })
     .filter(entry => entry.isDirectory() && existsSync(join(packages, entry.name, "package.json")))
-    .map(entry => JSON.parse(readFileSync(join(packages, entry.name, "package.json"), "utf8")))
-    .sort((a, b) => a.name < b.name ? -1 : a.name > b.name ? 1 : 0);
-  const expectedVersion = version ?? manifests[0]?.version;
+    .map(entry => ({ dirname: entry.name, manifest: JSON.parse(readFileSync(join(packages, entry.name, "package.json"), "utf8")) }))
+    .sort((a, b) => a.manifest.name < b.manifest.name ? -1 : a.manifest.name > b.manifest.name ? 1 : 0);
+  const expectedVersion = version ?? manifests[0]?.manifest.version;
   exactPin("workspace release version", expectedVersion);
   const inventory = new Map();
-  for (const manifest of manifests) {
+  for (const { dirname, manifest } of manifests) {
     if (!/^@nyc-tron\/[a-z0-9-]+$/.test(manifest.name ?? "") || manifest.private !== true || manifest.version !== expectedVersion) {
       fail("checkout package identity, private distribution or version differs: " + manifest.name);
     }
     if (inventory.has(manifest.name)) fail("duplicate checkout package " + manifest.name);
+    if (release && manifest.name !== "@nyc-tron/" + dirname) {
+      fail("release workspace directory does not match its package name: " + dirname);
+    }
     inventory.set(manifest.name, { filename: archiveFilename(manifest.name, expectedVersion), version: expectedVersion });
   }
   for (const name of v1Names) {
@@ -64,8 +78,14 @@ function packageInventory(rootDir, version, { release = false } = {}) {
   for (const name of inventory.keys()) {
     if (!v1Names.has(name) && !spatialNames.has(name)) fail("unexpected workspace package: " + name);
   }
-  if (release && inventory.size !== v1Names.size) {
-    fail("assembled v1 release cannot include v2 spatial provider archives");
+  if (release) {
+    if (usesV2ReleaseInventory(expectedVersion)) {
+      for (const name of spatialNames) {
+        if (!inventory.has(name)) fail("missing required v2 workspace package: " + name);
+      }
+    } else if (inventory.size !== v1Names.size) {
+      fail("assembled v1 release cannot include v2 spatial provider archives; only 2.0.0 prereleases can include them");
+    }
   }
   return { inventory, version: expectedVersion };
 }
@@ -74,14 +94,21 @@ export function workspacePackageNames(rootDir = root) {
   return [...packageInventory(rootDir).inventory.keys()];
 }
 
-function inspectArchives(directory, inventory, { release = false } = {}) {
+/** Only these directories may be freshly packed. The installed core/UI bytes are
+ * merged later from kitchen-sink, and desktop archives from their own jobs. */
+export function freshReleasePackageDirectories(version, { rootDir = root } = {}) {
+  return [...packageInventory(rootDir, version, { release: true }).inventory.keys()]
+    .filter(name => !testedWorkspacePackages.has(name))
+    .map(name => name.slice("@nyc-tron/".length));
+}
+
+function inspectArchives(directory, inventory, { release = false, complete = false } = {}) {
   const checksumBytes = regularFile(directory, "SHA256SUMS");
   const hashes = releaseChecksums(checksumBytes.toString("utf8"));
   const expected = new Set([...inventory.values()].map(pkg => pkg.filename));
-  if (release) {
+  if (release && !complete) {
     const version = inventory.values().next().value.version;
-    expected.add(archiveFilename("@nyc-tron/windows-fluent-fabric", version));
-    expected.add(archiveFilename("@nyc-tron/macos-appkit", version));
+    for (const name of desktopPackages.keys()) expected.add(archiveFilename(name, version));
   }
   const archives = readdirSync(directory).filter(name => name.endsWith(".tgz"));
   if (hashes.size !== expected.size || archives.length !== expected.size ||
@@ -102,6 +129,27 @@ function inspectArchives(directory, inventory, { release = false } = {}) {
     records.push({ packageName, version, filename, bytes: bytes.length, sha256: hashes.get(filename) });
   }
   return { records, checksumBytes };
+}
+
+function addDesktopInventory(inventory, rootDir, version) {
+  const complete = new Map(inventory);
+  for (const [name, path] of desktopPackages) {
+    const manifest = JSON.parse(readFileSync(join(rootDir, path), "utf8"));
+    if (manifest.name !== name || manifest.version !== version || manifest.private !== true) {
+      fail("desktop package identity, private distribution or version differs: " + path);
+    }
+    complete.set(name, { filename: archiveFilename(name, version), version });
+  }
+  return complete;
+}
+
+/** Verify v2 archive identities and exact hashes, including the isolated hosts. */
+export function verifyV2ReleaseArchiveSet(artifacts, version, { rootDir = root } = {}) {
+  if (!usesV2ReleaseInventory(version)) fail("the v2 archive inventory requires a 2.0.0 prerelease version");
+  const { inventory } = packageInventory(rootDir, version, { release: true });
+  const expected = addDesktopInventory(inventory, rootDir, version);
+  const { records, checksumBytes } = inspectArchives(realpathSync(resolve(artifacts)), expected, { release: true, complete: true });
+  return { archiveCount: records.length, manifestSha256: sha256(checksumBytes) };
 }
 
 /** Run once after the standard release packer, before uploading its artifact. */
@@ -131,7 +179,10 @@ export function verifyWorkspacePackages(artifacts, { rootDir = root, revision, v
       !/^[a-f0-9]{64}$/.test(manifest.checksumsSha256 ?? "") || !Array.isArray(manifest.archives) || manifest.archives.length !== expected.inventory.size) {
     fail("producer manifest does not identify this source revision and workspace version");
   }
-  const { records, checksumBytes } = inspectArchives(directory, expected.inventory, { release });
+  const complete = release && usesV2ReleaseInventory(expected.version);
+  const archivesToInspect = complete ? addDesktopInventory(expected.inventory, rootDir, expected.version) : expected.inventory;
+  const { records: inspected, checksumBytes } = inspectArchives(directory, archivesToInspect, { release, complete });
+  const records = complete ? inspected.filter(record => expected.inventory.has(record.packageName)) : inspected;
   if (!release && sha256(checksumBytes) !== manifest.checksumsSha256) fail("original workspace SHA256SUMS changed");
   if (release && sha256(regularFile(directory, "workspace-SHA256SUMS")) !== manifest.checksumsSha256) {
     fail("retained workspace SHA256SUMS differs from the producer");

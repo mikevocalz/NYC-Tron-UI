@@ -150,7 +150,7 @@ jobs:
       # Fails if any package version differs from the tag, a tarball lacks
       # dist/README/notices, ships src/, or keeps an export outside dist.
       - name: Pack and check every tarball
-        run: node tooling/pack-release.mjs "$RUNNER_TEMP/release" --expect-version "${{ steps.version.outputs.version }}" --packages app-identity,expo-controls,geometry,hardware-keys,icons,native-charts,native-controls,native-navigation,panes,platform-services,reserved-regions,windows-fluent
+        run: node tooling/pack-release.mjs "$RUNNER_TEMP/release" --expect-version "${{ steps.version.outputs.version }}" --fresh-release
 
       - name: Download the exact tested library archives
         uses: actions/download-artifact@v4
@@ -200,7 +200,7 @@ jobs:
           node tooling/merge-tested-package.mjs "$RUNNER_TEMP/tested-windows" "$RUNNER_TEMP/release" @nyc-tron/windows-fluent-fabric "$VERSION" "$GITHUB_SHA"
           node tooling/merge-tested-package.mjs "$RUNNER_TEMP/tested-macos" "$RUNNER_TEMP/release" @nyc-tron/macos-appkit "$VERSION" "$GITHUB_SHA"
 
-      # Preserve the concrete sixteen-archive candidate before D2/D3 can block
+      # Preserve the concrete candidate archives before D2/D3 can block
       # stable publication. The owner reviews these exact checksums, not a
       # hypothetical package inventory. This action does not create a release.
       - name: Retain the candidate archives and checksums for distribution review
