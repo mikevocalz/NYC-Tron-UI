@@ -3,7 +3,7 @@
   "verification": {
     "path": "website/generated/verification.json"
   },
-  "manifestSha256": "06017774a3dfd7c59b19d7027fecfc8021bd356dc1ecb5250af4ec3fa94de41f",
+  "manifestSha256": "6d8e433954bd302bb2dd9083e87c7b482d3a4388b09fba9bfa74fd89ae72cbc5",
   "ownerConfirmation": "confirmed",
   "source": "website/src/App.tsx",
   "componentCount": 214,
@@ -2575,7 +2575,7 @@
       "proposedStability": "preview",
       "example": "website/generated/examples/ui-virtuallist-ee22c68d55.tsx",
       "pageSha256": "2c11d234cc86dccc4b78348d0cb7a328004437d2a9fa606461360a4f69b87fe7",
-      "dataSha256": "4e7b692840bca0655f2f27a441c400ad2ba8711c1d083d2dcf4403f6f3b8ad58",
+      "dataSha256": "bd51ee35c1259345641125e3308964fa961c8bd82414be0fc5672d1bede61bfc",
       "pageSourceSha256": "f426de3b54562803e84cb318e438a2315819845acc27ff2bd014ad07394bc8b8",
       "exampleSha256": "e65916e2fc3e458c71b96f714253dd9c42a20e078302c7575e7dd0ca603cb309",
       "exampleStatus": "platform example; runtime verification pending",

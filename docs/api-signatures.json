@@ -4446,6 +4446,9 @@
             "VirtualList": [
               "@nyc-tron/ui/dist/components/data/VirtualList.d.ts#VirtualList"
             ],
+            "VirtualListHandle": [
+              "@nyc-tron/ui/dist/components/data/VirtualList.d.ts#VirtualListHandle"
+            ],
             "VirtualListProps": [
               "@nyc-tron/ui/dist/components/data/VirtualList.d.ts#VirtualListProps"
             ]
@@ -14055,7 +14058,7 @@
     },
     "@nyc-tron/ui/dist/components/data/VirtualList.d.ts#VirtualList": {
       "signatures": [
-        "export declare function VirtualList<Item>({ items, getKey, renderItem, label, style, className, empty, extraData, testID }: VirtualListProps<Item>): import(\"react\").JSX.Element;"
+        "export declare function VirtualList<Item>({ items, getKey, renderItem, label, style, className, empty, extraData, fixedRowHeight, testID, ref }: VirtualListProps<Item>): import(\"react\").JSX.Element;"
       ],
       "references": [
         "@nyc-tron/ui/dist/components/data/VirtualList.d.ts#VirtualListProps",
@@ -14064,12 +14067,20 @@
         "@types/react@19.3.0/index.d.ts#React.JSX.Element"
       ]
     },
+    "@nyc-tron/ui/dist/components/data/VirtualList.d.ts#VirtualListHandle": {
+      "signatures": [
+        "export interface VirtualListHandle {\n    scrollToOffset: (offset: number) => void;\n}"
+      ],
+      "references": []
+    },
     "@nyc-tron/ui/dist/components/data/VirtualList.d.ts#VirtualListProps": {
       "signatures": [
-        "export interface VirtualListProps<Item> {\n    items: readonly Item[];\n    getKey: (item: Item) => string;\n    renderItem: (item: Item, index: number) => ReactNode;\n    label: string;\n    style?: StyleProp<ViewStyle>;\n    className?: string;\n    empty?: ReactNode;\n    extraData?: unknown;\n    testID?: string;\n}"
+        "export interface VirtualListProps<Item> {\n    ref?: Ref<VirtualListHandle>;\n    items: readonly Item[];\n    getKey: (item: Item) => string;\n    renderItem: (item: Item, index: number) => ReactNode;\n    label: string;\n    style?: StyleProp<ViewStyle>;\n    className?: string;\n    empty?: ReactNode;\n    extraData?: unknown;\n    fixedRowHeight?: number;\n    testID?: string;\n}"
       ],
       "references": [
+        "@nyc-tron/ui/dist/components/data/VirtualList.d.ts#VirtualListHandle",
         "@types/react@19.3.0/index.d.ts#React.ReactNode",
+        "@types/react@19.3.0/index.d.ts#React.Ref",
         "react-native@0.88.1/types_generated/Libraries/StyleSheet/StyleSheetTypes.d.ts#StyleProp",
         "react-native@0.88.1/types_generated/Libraries/StyleSheet/StyleSheetTypes.d.ts#ViewStyle"
       ]

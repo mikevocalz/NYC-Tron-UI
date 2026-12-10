@@ -15,6 +15,7 @@ export const View=withClass(RNW.View);
 export const Text=withClass(RNW.Text);
 export const Pressable=withClass(RNW.Pressable);
 export const TextInput=withClass(RNW.TextInput);
+export const FlatList=withClass(RNW.FlatList);
 // react-native-svg's web entry still names its fabric module specs. Metro
 // leaves a missing named import undefined; esbuild rejects it. A registry with
 // no modules gives the same result: `get` finds nothing, `getEnforcing` throws.

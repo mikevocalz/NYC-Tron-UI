@@ -50,7 +50,7 @@
   "inputs": [
     {
       "path": "docs/api-signatures.json",
-      "sha256": "184682ddbcff4d9177908589b08b5f78d8d436ad08b22cc8c48cbb49851e7b23"
+      "sha256": "3891a383ab52231a4f6a71bd2a5ff8657cc9a83307a83dc2ab3dbdded22ebfbd"
     },
     {
       "path": "docs/api-signatures-windows.json",
@@ -71,7 +71,7 @@
   ],
   "summary": {
     "packageCount": 21,
-    "publicSymbolExportCount": 1883,
+    "publicSymbolExportCount": 1884,
     "componentCount": 214,
     "declarationIdentityCount": 193,
     "proposedStable": 10,
@@ -18756,6 +18756,13 @@
       "reason": "type-only declaration",
       "exports": [
         "@nyc-tron/ui/components/data/TreeGrid#TreeGridProps"
+      ]
+    },
+    {
+      "declarationIdentity": "@nyc-tron/ui/dist/components/data/VirtualList.d.ts#VirtualListHandle",
+      "reason": "type-only declaration",
+      "exports": [
+        "@nyc-tron/ui/components/data/VirtualList#VirtualListHandle"
       ]
     },
     {
