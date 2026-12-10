@@ -110,6 +110,19 @@ source or evidence, then run `node tooling/library-completeness.mjs --write`.
 `pnpm verify` rejects missing exports, unexplained checks, unsupported pass
 claims, and changes not reflected in the generated report.
 
+## Expo UI coverage
+
+[expo-ui-coverage.json](expo-ui-coverage.json) tracks named component exports in
+the SwiftUI, Compose, community and universal entrypoints. A mapped Tron export
+covers the control's core task. Its behavior and platform evidence remain in
+the separate completeness audit.
+
+Run `node tooling/expo-ui-coverage.mjs` to check the installed SDK 58 source and
+the pinned SDK 59 reference. To re-read the SDK 59 source itself, unpack the exact
+`@expo/ui@59.0.0` package and pass `--sdk59 <package-directory>`. Change the
+[decision table](expo-ui-coverage-decisions.tsv) before regenerating with
+`--write`.
+
 ## Forge lookup
 
 [forge-imports.json](forge-imports.json) is a separate downstream row-to-import
