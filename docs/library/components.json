@@ -50,7 +50,7 @@
   "inputs": [
     {
       "path": "docs/api-signatures.json",
-      "sha256": "184682ddbcff4d9177908589b08b5f78d8d436ad08b22cc8c48cbb49851e7b23"
+      "sha256": "a248c82a70f36c2ec80281d870d277cbb008ca9f21277c1aa38448f19e4597cc"
     },
     {
       "path": "docs/api-signatures-windows.json",
@@ -71,7 +71,7 @@
   ],
   "summary": {
     "packageCount": 21,
-    "publicSymbolExportCount": 1883,
+    "publicSymbolExportCount": 1884,
     "componentCount": 214,
     "declarationIdentityCount": 193,
     "proposedStable": 10,
@@ -20304,6 +20304,13 @@
       "reason": "type-only declaration",
       "exports": [
         "@nyc-tron/ui/components/overlays/Portal#PortalProviderProps"
+      ]
+    },
+    {
+      "declarationIdentity": "@nyc-tron/ui/dist/components/overlays/Sheet.types.d.ts#SheetController",
+      "reason": "type-only declaration",
+      "exports": [
+        "@nyc-tron/ui/components/overlays/Sheet#SheetController"
       ]
     },
     {

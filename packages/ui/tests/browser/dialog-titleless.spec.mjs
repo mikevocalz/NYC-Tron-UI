@@ -1,0 +1,116 @@
+import {expect,test} from "playwright/test";
+
+test("titleless dialog stays named, traps keyboard focus and closes through its explicit action",async({page})=>{
+  await page.goto("/dialog-titleless");
+  const opener=page.getByRole("button",{name:"Open titleless"});
+  await opener.click();
+  const dialog=page.getByRole("dialog",{name:"Document settings"});
+  await expect(dialog).toBeVisible();
+  await expect(dialog).toHaveAccessibleDescription("Update the document's metadata.");
+  await expect(dialog.getByRole("heading")).toHaveCount(0);
+  const close=dialog.getByRole("button",{name:"Close settings"});
+  await expect(close).toBeFocused();
+  expect((await close.boundingBox()).height).toBeGreaterThanOrEqual(44);
+  expect((await close.boundingBox()).width).toBeGreaterThanOrEqual(44);
+  await page.keyboard.press("Shift+Tab");
+  await expect(dialog.getByRole("button",{name:"Reset settings"})).toBeFocused();
+  await page.keyboard.press("Tab");
+  await expect(close).toBeFocused();
+  await page.keyboard.press("Enter");
+  await expect(dialog).toHaveCount(0);
+  await expect(opener).toBeFocused();
+  await expect(page.getByTestId("dismiss-reason")).toHaveText("action");
+});
+
+test("caller label names a headed dialog and busy dialogs block the close action",async({page})=>{
+  await page.goto("/dialog-titleless");
+  await page.getByRole("button",{name:"Open labeled heading"}).click();
+  const dialog=page.getByRole("dialog",{name:"Document settings"});
+  await expect(dialog.getByRole("heading",{name:"Visible title"})).toBeVisible();
+  await page.keyboard.press("Escape");
+  await expect(dialog).toHaveCount(0);
+  await expect(page.getByTestId("dismiss-reason")).toHaveText("escape");
+  await page.getByRole("button",{name:"Open busy"}).click();
+  const close=dialog.getByRole("button",{name:"Close settings"});
+  await expect(close).toBeDisabled();
+  await page.keyboard.press("Escape");
+  await expect(dialog).toBeVisible();
+});
+
+test("a browser confirmation above an open modal returns to it after Cancel",async({page})=>{
+  await page.goto("/dialog-titleless");
+  await page.getByRole("button",{name:"Open modal route"}).click();
+  const opener=page.getByRole("button",{name:"Request delete"});
+  await opener.click();
+  const alert=page.getByRole("alertdialog",{name:"Delete this draft?"});
+  const cancel=alert.getByRole("button",{name:"Cancel"});
+  await expect(cancel).toBeFocused();
+  await page.keyboard.press("Enter");
+  await expect(alert).toHaveCount(0);
+  await expect(page.getByText("Document route")).toBeVisible();
+  await expect(page.getByTestId("cancel-count")).toHaveText("1");
+  await expect(opener).toBeFocused();
+});
+
+function luminance(rgb){
+  const channels=rgb.match(/\d+(?:\.\d+)?/g).slice(0,3).map(value=>Number(value)/255);
+  const linear=channels.map(value=>value<=0.04045?value/12.92:((value+0.055)/1.055)**2.4);
+  return 0.2126*linear[0]+0.7152*linear[1]+0.0722*linear[2];
+}
+
+for(const theme of ["light","dark"]){
+  test(`dialog text contrast is at least 4.5:1 in ${theme} mode`,async({page})=>{
+    await page.goto(`/dialog-titleless?theme=${theme}`);
+    await page.getByRole("button",{name:"Open labeled heading"}).click();
+    const dialog=page.getByRole("dialog",{name:"Document settings"});
+    for(const text of [dialog.getByRole("heading"),dialog.getByText("Update the document's metadata.",{exact:true})]){
+      const colors=await text.evaluate(node=>({
+        foreground:getComputedStyle(node).color,
+        background:getComputedStyle(node.closest('[role="dialog"]')).backgroundColor,
+      }));
+      const values=[luminance(colors.foreground),luminance(colors.background)];
+      expect((Math.max(...values)+0.05)/(Math.min(...values)+0.05)).toBeGreaterThanOrEqual(4.5);
+    }
+  });
+}
+
+test("a legacy title may be blank while closed and populated when opening",async({page})=>{
+  await page.goto("/dialog-titleless");
+  const opener=page.getByRole("button",{name:"Load and open legacy title"});
+  await opener.click();
+  const dialog=page.getByRole("dialog",{name:"Loaded settings"});
+  await expect(dialog.getByRole("heading",{name:"Loaded settings"})).toBeVisible();
+  await dialog.getByRole("button",{name:"Close",exact:true}).click();
+  await expect(dialog).toHaveCount(0);
+  await expect(opener).toBeFocused();
+});
+
+test("a nested dialog owns Tab and only the active modal consumes one Escape press",async({page})=>{
+  await page.goto("/dialog-titleless");
+  const parentOpener=page.getByRole("button",{name:"Open parent panel"});
+  await parentOpener.click();
+  const parent=page.getByRole("dialog",{name:"Parent panel"});
+  const childOpener=parent.getByRole("button",{name:"Open child panel"});
+  await childOpener.click();
+  const child=page.getByRole("dialog",{name:"Child panel"});
+  const closeChild=child.getByRole("button",{name:"Close child"});
+  await expect(closeChild).toBeFocused();
+  await page.keyboard.press("Tab");
+  await expect(child.getByRole("button",{name:"Child action"})).toBeFocused();
+  await page.keyboard.press("Tab");
+  await expect(closeChild).toBeFocused();
+  await page.keyboard.press("Shift+Tab");
+  await expect(child.getByRole("button",{name:"Child action"})).toBeFocused();
+
+  await page.keyboard.down("Escape");
+  await expect(child).toBeVisible();
+  await expect(parent).toBeVisible();
+  await page.keyboard.up("Escape");
+  await expect(child).toHaveCount(0);
+  await expect(parent).toBeVisible();
+  await expect(childOpener).toBeFocused();
+
+  await page.keyboard.press("Escape");
+  await expect(parent).toHaveCount(0);
+  await expect(parentOpener).toBeFocused();
+});

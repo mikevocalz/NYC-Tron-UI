@@ -245,11 +245,13 @@ import { Dialog } from "@nyc-tron/ui/components/overlays/Dialog";
 - Platforms: not verified: ios, android, web, macos, windows, visionos, quest, pico
 
 Props:
+- `accessibilityLabel?: string | undefined`
 - `backdropLabel?: string | undefined`
 - `bodyClassName?: string | undefined`
 - `busy?: boolean | undefined`
 - `children?: React.ReactNode`
 - `className?: string | undefined`
+- `closeButtonLabel?: string | undefined`
 - `closeOnBackdrop?: boolean | undefined`
 - `colorScheme?: "light" | "dark" | undefined`
 - `contentClassName?: string | undefined`
@@ -267,9 +269,10 @@ Props:
 - `ref?: React.Ref<any> | undefined`
 - `role?: "alertdialog" | "dialog" | undefined`
 - `safeAreaInsets?: DialogInsets | undefined`
+- `showCloseButton?: boolean | undefined`
 - `size?: DialogSize | undefined`
 - `testID?: string | undefined`
-- `title: string` (required)
+- `title?: string | undefined`
 - `titleClassName?: string | undefined`
 - `unstyled?: boolean | undefined`
 
@@ -284,7 +287,6 @@ import { Dialog as Component } from "@nyc-tron/ui/components/overlays/Dialog";
 const props = {
     "onOpenChange": () => {},
     "open": false,
-    "title": "Example",
 } satisfies React.ComponentProps<typeof Component>;
 
 export default function Example() {
@@ -471,18 +473,23 @@ import { Sheet } from "@nyc-tron/ui/components/overlays/Sheet";
 
 Props:
 - `bodyClassName?: string | undefined`
+- `bodyMode?: "custom" | "scroll" | undefined`
 - `children?: React.ReactNode`
 - `className?: string | undefined`
 - `closeClassName?: string | undefined`
 - `closeIcon?: React.ReactNode`
 - `closeLabel: string` (required)
 - `colorScheme?: "light" | "dark" | undefined`
+- `controllerRef?: React.Ref<SheetController> | undefined`
+- `defaultOpen?: boolean | undefined`
 - `dismissible?: boolean | undefined`
 - `headerClassName?: string | undefined`
-- `onOpenChange: (open: boolean) => void` (required)
-- `open: boolean` (required)
+- `onOpenChange?: ((open: boolean) => void) | undefined`
+- `open?: boolean | undefined`
 - `ref?: React.Ref<any> | undefined`
+- `snapLabel?: string | undefined`
 - `snapPoints?: readonly SheetSnapPoint[] | undefined`
+- `style?: StyleProp<ViewStyle> | undefined`
 - `testID?: string | undefined`
 - `title: string` (required)
 - `titleClassName?: string | undefined`
@@ -498,8 +505,6 @@ import { Sheet as Component } from "@nyc-tron/ui/components/overlays/Sheet";
 // Minimal controlled data. Connect callbacks to your app's Zustand store.
 const props = {
     "closeLabel": "Example",
-    "onOpenChange": () => {},
-    "open": false,
     "title": "Example",
 } satisfies React.ComponentProps<typeof Component>;
 
@@ -511,4 +516,3 @@ export default function Example() {
 Accessibility:
 - Provide a meaningful accessible name for interactive content. Preserve focus order, text scaling and reduced-motion preferences.
 - The platform table records measured support, not screen-reader speech or physical input acceptance.
-- Source-declared roles: button, header, heading. Verify the active role, name and value in the mounted host; source inspection is not assistive-technology output.

@@ -64,6 +64,8 @@ jobs:
         run: |
           node tooling/kitchen-sink/unit-proof.mjs --consumer "$RUNNER_TEMP/consumer" --tools "$RUNNER_TEMP/tools" --output "$RUNNER_TEMP/proof/unit.json"
           node tooling/kitchen-sink/web-proof.mjs --consumer "$RUNNER_TEMP/consumer" --web-dir "$RUNNER_TEMP/consumer/web-export" --tools "$RUNNER_TEMP/tools" --output "$RUNNER_TEMP/proof/web.json"
+      - name: Verify the installed overlay fixtures in Chromium
+        run: node tooling/kitchen-sink/overlay-web-proof.mjs "$RUNNER_TEMP/consumer" "$RUNNER_TEMP/consumer/web-export" "$RUNNER_TEMP/tools" "$RUNNER_TEMP/proof/overlays"
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -128,6 +130,7 @@ jobs:
           script: |
             adb install -r "$RUNNER_TEMP/consumer/android/app/build/outputs/apk/release/app-release.apk"
             node tooling/kitchen-sink/native-proof.mjs --consumer "$RUNNER_TEMP/consumer" --platform android --device emulator-5554 --maestro "$RUNNER_TEMP/maestro/maestro/bin/maestro" --output "$RUNNER_TEMP/proof"
+            node tooling/kitchen-sink/native-proof.mjs --consumer "$RUNNER_TEMP/consumer" --platform android --device emulator-5554 --maestro "$RUNNER_TEMP/maestro/maestro/bin/maestro" --suite route-alert --output "$RUNNER_TEMP/proof/overlay"
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -186,6 +189,7 @@ jobs:
           app=$(find "$RUNNER_TEMP/derived/Build/Products/Release-iphonesimulator" -maxdepth 1 -name '*.app' -print -quit)
           test -n "$app"
           node tooling/kitchen-sink/native-proof.mjs --consumer "$RUNNER_TEMP/consumer" --platform ios --app "$app" --maestro "$RUNNER_TEMP/maestro/maestro/bin/maestro" --output "$RUNNER_TEMP/proof"
+          node tooling/kitchen-sink/native-proof.mjs --consumer "$RUNNER_TEMP/consumer" --platform ios --after "$RUNNER_TEMP/proof" --maestro "$RUNNER_TEMP/maestro/maestro/bin/maestro" --suite route-alert --output "$RUNNER_TEMP/proof/overlay"
       - uses: actions/upload-artifact@v4
         if: always()
         with:
