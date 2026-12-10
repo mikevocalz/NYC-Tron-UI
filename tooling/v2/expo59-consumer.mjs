@@ -3,6 +3,7 @@ import { copyFileSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { isMainModule } from '../library-components.mjs';
+import { installExpo59UIFixture } from './expo59-ui-fixture.mjs';
 import { prepareConsumer, verifyInstalledConsumer } from '../kitchen-sink/prepare-consumer.mjs';
 
 const nitro = '1.0.0-nightly.141.gd8c0fd3b1c0d';
@@ -77,6 +78,7 @@ if (isMainModule(import.meta.url)) {
     throw new Error('Usage: expo59-consumer.mjs <candidate-packs> <new-consumer> [--android]');
   }
   const { destination } = prepareConsumer({ packs, destination: output, install: false });
+  installExpo59UIFixture(destination);
   const json = name => JSON.parse(readFileSync(join(destination, name), 'utf8'));
   const fixture = new URL('../consumer-fixtures/native/', import.meta.url);
   mkdirSync(join(destination, 'plugins'));
