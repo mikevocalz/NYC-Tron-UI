@@ -1,0 +1,75 @@
+import { spawnSync } from 'node:child_process';
+import { readFileSync, writeFileSync } from 'node:fs';
+import { join } from 'node:path';
+import { isMainModule } from '../library-components.mjs';
+import { prepareConsumer, verifyInstalledConsumer } from '../kitchen-sink/prepare-consumer.mjs';
+
+const nitro = '1.0.0-nightly.141.gd8c0fd3b1c0d';
+const pins = Object.freeze({
+  expo: '59.0.0',
+  '@expo/ui': '59.0.0',
+  '@expo/metro-config': '59.0.0',
+  'expo-system-ui': '59.0.0',
+  'expo-modules-autolinking': '59.0.0',
+  'react-native': '0.89.0',
+  'react-native-web': '0.22.0-rc.0',
+  'react-native-worklets': '0.14.0',
+  'nitro-core': nitro,
+  'react-native-nitro-modules': nitro,
+});
+
+export function expo59Manifest(manifest) {
+  return {
+    ...manifest,
+    dependencies: { ...manifest.dependencies, ...pins },
+    devDependencies: { ...manifest.devDependencies, nitrogen: nitro },
+    overrides: {
+      ...manifest.overrides,
+      // Qualify the live ABI without rewriting the packed library's Expo 58
+      // peer metadata. Normal consumers still get the unchanged peer ranges.
+      '@nyc-tron/ui': { '@expo/ui': '$@expo/ui' },
+      '@expo/metro-config': '$@expo/metro-config',
+      'expo-modules-autolinking': '$expo-modules-autolinking',
+      'nitro-core': '$nitro-core',
+      'react-native-nitro-modules': '$react-native-nitro-modules',
+      nitrogen: '$nitrogen',
+      // Expo CLI's optional router graph otherwise selects 19.3.1, whose
+      // React peer cannot use Expo 59's bundled React 19.3.0.
+      'react-server-dom-webpack': manifest.dependencies.react,
+      'uniwind@1.13.2': {
+        'react-native': '$react-native',
+        'react-native-web': '$react-native-web',
+      },
+    },
+  };
+}
+
+export function verifyPinnedGraph(lock) {
+  const allPins = { ...pins, nitrogen: nitro };
+  for (const [name, version] of Object.entries(allPins)) {
+    const module = 'node_modules/' + name;
+    const entries = Object.entries(lock.packages).filter(([path]) =>
+      path === module || path.endsWith('/' + module));
+    if (entries.length !== 1 || entries[0][0] !== module || entries[0][1].version !== version) {
+      throw new Error('Expo 59 consumer did not resolve exactly one ' + name + '@' + version);
+    }
+  }
+}
+
+if (isMainModule(import.meta.url)) {
+  const [packs, output, ...extra] = process.argv.slice(2);
+  if (!packs || !output || extra.length) throw new Error('Usage: expo59-consumer.mjs <candidate-packs> <new-consumer>');
+  const { destination } = prepareConsumer({ packs, destination: output, install: false });
+  const json = name => JSON.parse(readFileSync(join(destination, name), 'utf8'));
+  const packageFile = join(destination, 'package.json');
+  writeFileSync(packageFile, JSON.stringify(expo59Manifest(json('package.json')), null, 2) + '\n');
+  const candidate = json('candidate.json');
+  candidate.installCommand.push('--strict-peer-deps');
+  writeFileSync(join(destination, 'candidate.json'), JSON.stringify(candidate, null, 2) + '\n');
+  const [command, ...args] = candidate.installCommand;
+  const install = spawnSync(command, args, { cwd: destination, stdio: 'inherit' });
+  if (install.error || install.status !== 0) throw new Error('Expo 59 consumer install failed: ' + (install.error?.message ?? install.status));
+  verifyInstalledConsumer(destination);
+  verifyPinnedGraph(json('package-lock.json'));
+  console.log('Expo 59 consumer: archives, strict peers, and pinned runtime graph verified.');
+}
