@@ -7,6 +7,7 @@ import { isMainModule } from '../library-components.mjs';
 export const KITCHEN_IOS_RUNTIME = 'com.apple.CoreSimulator.SimRuntime.iOS-27-2-iPhone19-4';
 export const KITCHEN_IOS_VERSION = '27.2';
 export const KITCHEN_IOS_DEVICE = 'iPhone Duo';
+const KITCHEN_IOS_BOOTSTATUS_TIMEOUT_MS = 420000;
 export const KITCHEN_IOS_INSTALL_TIMEOUT_MS = 420000;
 // bootstatus reports the simulator booted while the hosted runner is still
 // saturated by it. Run 48476959618: install took 148 s, the next Maestro JVM
@@ -36,7 +37,15 @@ export function selectKitchenIosDevice(inventory) {
   return { ...candidates[0], runtime: KITCHEN_IOS_RUNTIME };
 }
 export function verifyKitchenIosReady(selected, run) {
-  run(['simctl', 'bootstatus', selected.udid, '-b'], 'bootstatus', 420000);
+  const args = ['simctl', 'bootstatus', selected.udid, '-b'];
+  try {
+    run(args, 'bootstatus', KITCHEN_IOS_BOOTSTATUS_TIMEOUT_MS);
+  } catch (error) {
+    // A timed-out waiter does not prove the simulator is ready or has stopped.
+    // Wait once more for the same target, retaining a separate attempt log.
+    if (error?.cause?.code !== 'ETIMEDOUT') throw error;
+    run(args, 'bootstatus-retry', KITCHEN_IOS_BOOTSTATUS_TIMEOUT_MS);
+  }
   return { ...selected, state: 'Booted', verification: { method: 'required bootstatus; actual identity required from each Maestro JUnit flow' } };
 }
 
@@ -65,8 +74,11 @@ export function prepareKitchenIos({ app } = {}) {
   const output = resolve(process.env.RUNNER_TEMP, 'kitchen-ios-target'); mkdirSync(output);
   const run = (args, label, timeout) => {
     const result = spawnSync('xcrun', args, { encoding: 'utf8', timeout, maxBuffer: 4 * 1024 * 1024 });
-    writeFileSync(join(output, label + '.log'), (result.stdout ?? '') + (result.stderr ?? '') + `\nExit code: ${result.status}\n`);
-    if (result.error || result.status !== 0) throw new Error('Pinned iOS setup failed at ' + label + ': ' + (result.error?.code ?? result.status));
+    const diagnostic = result.error ? 'Spawn error: ' + result.error.code + '\n' : '';
+    writeFileSync(join(output, label + '.log'), (result.stdout ?? '') + (result.stderr ?? '') + `\nExit code: ${result.status}\n` + diagnostic);
+    if (result.error || result.status !== 0) {
+      throw new Error('Pinned iOS setup failed at ' + label + ': ' + (result.error?.code ?? result.status), { cause: result.error });
+    }
     return result.stdout;
   };
   try {

@@ -6,6 +6,7 @@ import { Button } from '@nyc-tron/ui/components/Button';
 import { useStore } from 'zustand';
 import { ALIASES_MATCH, ButtonFixture, CardFixture, TextFieldFixture, NavigationRailFixture, NavigationShellFixture } from './fixtures';
 import { createKitchenStore, type AppearanceChoice, type KitchenStore } from './model';
+import { OverlayFixtures } from './overlay-fixtures';
 import './global.css';
 
 const classes = (className: string) => ({ className });
@@ -45,6 +46,7 @@ function KitchenScreen({ store }: { store: KitchenStore }) {
         </View>
         <ButtonFixture store={store} /><CardFixture store={store} /><TextFieldFixture store={store} />
         <NavigationRailFixture store={store} /><NavigationShellFixture store={store} />
+        <OverlayFixtures />
       </View>
     </ScrollView>
   </SafeAreaView>;

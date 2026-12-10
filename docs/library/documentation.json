@@ -3,7 +3,7 @@
   "verification": {
     "path": "website/generated/verification.json"
   },
-  "manifestSha256": "06017774a3dfd7c59b19d7027fecfc8021bd356dc1ecb5250af4ec3fa94de41f",
+  "manifestSha256": "56667b5cfeaefc6700baaeab38f9b2fc6a905f6a9288ad6595e70955ff3ca306",
   "ownerConfirmation": "confirmed",
   "source": "website/src/App.tsx",
   "componentCount": 214,
@@ -4770,9 +4770,9 @@
       "proposedStability": "preview",
       "example": "website/generated/examples/ui-dialog-a4ee6f5679.tsx",
       "pageSha256": "d53a7bc360be2c27286e222eb815d7c5ad6813b6707a164bafb784f17650def0",
-      "dataSha256": "37195d94c5502f668a9e742f1ebfff5170dce987582be4c2766944311764cec4",
+      "dataSha256": "e9c5c726490f97ec8dbaa996ae9326aaa46f39b5305aa54f68e5127d37c55ed2",
       "pageSourceSha256": "f426de3b54562803e84cb318e438a2315819845acc27ff2bd014ad07394bc8b8",
-      "exampleSha256": "70710d0b1ff7033ee96c4a3958f1180c658ffddbf3f5279284768bc43a0f9049",
+      "exampleSha256": "724b6a165150901c5e75d832c1a6140f42fa27eb7942dbcc0c54b5791ec2fbd0",
       "exampleStatus": "platform example; runtime verification pending",
       "unresolvedExampleProps": []
     },
@@ -4798,7 +4798,7 @@
       "proposedStability": "preview",
       "example": "website/generated/examples/ui-lightbox-128f7b9393.tsx",
       "pageSha256": "2694ef133f75fd69f0fa7154b8c2808f3c637a6d2ca44b1f929b1b94f621f866",
-      "dataSha256": "950c4be100cddf5c2f91dee994fda9f7bb6dfbbbb98bb6430ab36c6a03372981",
+      "dataSha256": "89719e531ada1fef8b09417d27008a4ecd74febde29e53008412e3fc3994f5d8",
       "pageSourceSha256": "f426de3b54562803e84cb318e438a2315819845acc27ff2bd014ad07394bc8b8",
       "exampleSha256": "0e9a205de07ce4317ccd5a9084ef34a9dc50cd97e353bbb202f91a3ae8e0d72a",
       "exampleStatus": "platform example; runtime verification pending",
@@ -4904,16 +4904,15 @@
       ],
       "accessibilityNotes": [
         "Provide a meaningful accessible name for interactive content. Preserve focus order, text scaling and reduced-motion preferences.",
-        "The platform table records measured support, not screen-reader speech or physical input acceptance.",
-        "Source-declared roles: button, header, heading. Verify the active role, name and value in the mounted host; source inspection is not assistive-technology output."
+        "The platform table records measured support, not screen-reader speech or physical input acceptance."
       ],
       "stability": "preview",
       "proposedStability": "preview",
       "example": "website/generated/examples/ui-sheet-b4f2f1dd09.tsx",
       "pageSha256": "5c2d10b9bbd8fe1a1723914be366ba890b741e368628733ba4fd4ce6ae6358c7",
-      "dataSha256": "57705619edf3a853aefb2d77f8d40b4f33988613ceeb325e76a1377593c4e976",
+      "dataSha256": "14abc4623f27bd9d9a31ea782c007d5f601a50481268ac915793eeab95ad2e59",
       "pageSourceSha256": "f426de3b54562803e84cb318e438a2315819845acc27ff2bd014ad07394bc8b8",
-      "exampleSha256": "424405b548a035be3a7b22830b77471301c7e4631b9cf0a2c1dfde07e67fca5b",
+      "exampleSha256": "563ded896f596596cde95f6669adab260397c0f02970e20d98f2c2d8abb9a1bb",
       "exampleStatus": "platform example; runtime verification pending",
       "unresolvedExampleProps": []
     },

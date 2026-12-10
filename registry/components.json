@@ -14,7 +14,7 @@
   "inputs": [
     {
       "path": "docs/library/components.json",
-      "sha256": "06017774a3dfd7c59b19d7027fecfc8021bd356dc1ecb5250af4ec3fa94de41f"
+      "sha256": "56667b5cfeaefc6700baaeab38f9b2fc6a905f6a9288ad6595e70955ff3ca306"
     }
   ],
   "ownerConfirmation": "confirmed",
@@ -19783,6 +19783,11 @@
       "platformEvidence": [],
       "props": [
         {
+          "name": "accessibilityLabel",
+          "type": "string | undefined",
+          "required": false
+        },
+        {
           "name": "backdropLabel",
           "type": "string | undefined",
           "required": false
@@ -19804,6 +19809,11 @@
         },
         {
           "name": "className",
+          "type": "string | undefined",
+          "required": false
+        },
+        {
+          "name": "closeButtonLabel",
           "type": "string | undefined",
           "required": false
         },
@@ -19893,6 +19903,11 @@
           "required": false
         },
         {
+          "name": "showCloseButton",
+          "type": "boolean | undefined",
+          "required": false
+        },
+        {
           "name": "size",
           "type": "DialogSize | undefined",
           "required": false
@@ -19904,8 +19919,8 @@
         },
         {
           "name": "title",
-          "type": "string",
-          "required": true
+          "type": "string | undefined",
+          "required": false
         },
         {
           "name": "titleClassName",
@@ -19926,11 +19941,11 @@
       },
       "otherContracts": [],
       "signatures": [
-        "export declare function Dialog({ ref, open, onOpenChange, title, description, children, footer, dismissible, closeOnBackdrop, busy, size, initialFocusRef, onDismiss, safeAreaInsets, reduceMotion, backdropLabel, role, testID, className, overlayClassName, contentClassName, titleClassName, descriptionClassName, bodyClassName, footerClassName, unstyled, colorScheme: _colorScheme, }: DialogProps): import(\"react\").JSX.Element;"
+        "export declare function Dialog({ ref, open, onOpenChange, title, accessibilityLabel, showCloseButton, closeButtonLabel, description, children, footer, dismissible, closeOnBackdrop, busy, size, initialFocusRef, onDismiss, safeAreaInsets, reduceMotion, backdropLabel, role, testID, className, overlayClassName, contentClassName, titleClassName, descriptionClassName, bodyClassName, footerClassName, unstyled, colorScheme: _colorScheme, }: DialogProps): import(\"react\").JSX.Element;"
       ],
       "example": {
         "status": "platform example; runtime verification pending",
-        "code": "import * as React from \"react\";\nimport { Text } from \"react-native\";\nimport { Dialog as Component } from \"@nyc-tron/ui/components/overlays/Dialog\";\n\n// Minimal controlled data. Connect callbacks to your app's Zustand store.\nconst props = {\n    \"onOpenChange\": () => {},\n    \"open\": false,\n    \"title\": \"Example\",\n} satisfies React.ComponentProps<typeof Component>;\n\nexport default function Example() {\n  return <Component {...props} />;\n}\n",
+        "code": "import { Text } from \"react-native\";\nimport { create } from \"zustand\";\nimport { Button } from \"@nyc-tron/ui/components/Button\";\nimport { Dialog } from \"@nyc-tron/ui/components/overlays/Dialog\";\n\nconst useReview = create<{ open: boolean; setOpen: (open: boolean) => void }>(set => ({\n  open: false,\n  setOpen: open => set({open}),\n}));\n\nexport default function Example() {\n  const open = useReview(state => state.open);\n  const setOpen = useReview(state => state.setOpen);\n  return <>\n    <Button title=\"Review export settings\" onPress={() => setOpen(true)} />\n    <Dialog open={open} onOpenChange={setOpen} accessibilityLabel=\"Export settings\"\n      showCloseButton closeButtonLabel=\"Close export settings\">\n      <Text>Exports include visible layers only.</Text>\n    </Dialog>\n  </>;\n}\n",
         "limitations": []
       },
       "accessibility": [
@@ -20319,6 +20334,11 @@
           "required": false
         },
         {
+          "name": "bodyMode",
+          "type": "\"custom\" | \"scroll\" | undefined",
+          "required": false
+        },
+        {
           "name": "children",
           "type": "React.ReactNode",
           "required": false
@@ -20349,6 +20369,16 @@
           "required": false
         },
         {
+          "name": "controllerRef",
+          "type": "React.Ref<SheetController> | undefined",
+          "required": false
+        },
+        {
+          "name": "defaultOpen",
+          "type": "boolean | undefined",
+          "required": false
+        },
+        {
           "name": "dismissible",
           "type": "boolean | undefined",
           "required": false
@@ -20360,13 +20390,13 @@
         },
         {
           "name": "onOpenChange",
-          "type": "(open: boolean) => void",
-          "required": true
+          "type": "((open: boolean) => void) | undefined",
+          "required": false
         },
         {
           "name": "open",
-          "type": "boolean",
-          "required": true
+          "type": "boolean | undefined",
+          "required": false
         },
         {
           "name": "ref",
@@ -20374,8 +20404,18 @@
           "required": false
         },
         {
+          "name": "snapLabel",
+          "type": "string | undefined",
+          "required": false
+        },
+        {
           "name": "snapPoints",
           "type": "readonly SheetSnapPoint[] | undefined",
+          "required": false
+        },
+        {
+          "name": "style",
+          "type": "StyleProp<ViewStyle> | undefined",
           "required": false
         },
         {
@@ -20407,17 +20447,16 @@
       },
       "otherContracts": [],
       "signatures": [
-        "export declare function Sheet({ ref, open, onOpenChange, title, children, snapPoints, dismissible, closeLabel, closeIcon, colorScheme, testID, className, headerClassName, titleClassName, closeClassName, bodyClassName, unstyled, }: SheetProps): import(\"react\").JSX.Element;"
+        "export declare function Sheet(props: SheetProps): import(\"react\").JSX.Element;"
       ],
       "example": {
         "status": "platform example; runtime verification pending",
-        "code": "import * as React from \"react\";\nimport { Text } from \"react-native\";\nimport { Sheet as Component } from \"@nyc-tron/ui/components/overlays/Sheet\";\n\n// Minimal controlled data. Connect callbacks to your app's Zustand store.\nconst props = {\n    \"closeLabel\": \"Example\",\n    \"onOpenChange\": () => {},\n    \"open\": false,\n    \"title\": \"Example\",\n} satisfies React.ComponentProps<typeof Component>;\n\nexport default function Example() {\n  return <Component {...props} />;\n}\n",
+        "code": "import * as React from \"react\";\nimport { Text } from \"react-native\";\nimport { Sheet as Component } from \"@nyc-tron/ui/components/overlays/Sheet\";\n\n// Minimal controlled data. Connect callbacks to your app's Zustand store.\nconst props = {\n    \"closeLabel\": \"Example\",\n    \"title\": \"Example\",\n} satisfies React.ComponentProps<typeof Component>;\n\nexport default function Example() {\n  return <Component {...props} />;\n}\n",
         "limitations": []
       },
       "accessibility": [
         "Provide a meaningful accessible name for interactive content. Preserve focus order, text scaling and reduced-motion preferences.",
-        "The platform table records measured support, not screen-reader speech or physical input acceptance.",
-        "Source-declared roles: button, header, heading. Verify the active role, name and value in the mounted host; source inspection is not assistive-technology output."
+        "The platform table records measured support, not screen-reader speech or physical input acceptance."
       ],
       "declarationIdentities": [
         "@nyc-tron/ui/dist/components/overlays/Sheet.d.ts#Sheet"

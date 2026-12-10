@@ -9,14 +9,15 @@ import {useId,useLayoutEffect,useRef,useSyncExternalStore,type ComponentRef} fro
 import {AccessibilityInfo,Modal,Platform,Pressable,ScrollView,Text,View,type ViewProps} from "react-native";
 import {cycleFocusIndex} from "./focus-cycle.ts";
 import {useRestoreFocus} from "./focus-restore.ts";
-import {TABBABLE_SELECTOR,canDismiss,dialogAnimation,dialogFramePadding,dialogMaxWidth,
+import {TABBABLE_SELECTOR,canDismiss,dialogAnimation,dialogFramePadding,dialogMaxWidth,dialogNaming,
   type DialogDismissReason} from "./dialog-model.ts";
 import type {DialogProps} from "./Dialog.types.ts";
+import {Button} from "../Button.tsx";
 import {joinClasses} from "../styles.ts";
 export type {DialogProps,DialogDismissReason,DialogInsets,DialogSize} from "./Dialog.types.ts";
 
 type KeyEvent=Parameters<NonNullable<ViewProps["onKeyDown"]>>[0];
-type FocusNode={focus:()=>void;querySelectorAll:(selector:string)=>ArrayLike<FocusNode>;getAttribute:(name:string)=>string|null};
+type FocusNode={focus:()=>void;contains:(target:unknown)=>boolean;querySelectorAll:(selector:string)=>ArrayLike<FocusNode>;getAttribute:(name:string)=>string|null};
 
 // System reduce-motion setting, read once and kept current for every dialog.
 let reduceMotionValue=false,reduceMotionStarted=false;
@@ -43,14 +44,14 @@ const readReduceMotion=()=>reduceMotionValue;
  * Modal dialog on an RN `Modal`, which portals above the app on every
  * platform. Controlled: the app owns `open` and receives `onOpenChange(false)`.
  *
- * - Title is a heading (`accessibilityRole="header"`) and names the dialog.
+ * - A visible title is a heading. A titleless dialog has an explicit accessible name.
  * - Web: role="dialog" (or "alertdialog") with aria-modal, labelled by the
  *   title and described by the description. Focus moves into the dialog on
  *   open, Tab and Shift+Tab stay inside it, Escape closes when `dismissible`,
  *   and focus returns to the opener on close.
  * - iOS: `accessibilityViewIsModal` keeps VoiceOver inside the panel, the
  *   escape gesture closes when `dismissible`, and VoiceOver focus starts on
- *   the title. Android: the back button closes when `dismissible`, and is
+ *   the title or name anchor. Android: the back button closes when `dismissible`, and is
  *   ignored otherwise.
  * - Opens with a fade on native kit hosts, or instantly when reduce motion
  *   is on and always on web (see `dialogAnimation`).
@@ -59,11 +60,13 @@ const readReduceMotion=()=>reduceMotionValue;
  * hosts without Expo UI.
  */
 export function Dialog({
-  ref,open,onOpenChange,title,description,children,footer,dismissible=true,closeOnBackdrop,busy=false,
+  ref,open,onOpenChange,title,accessibilityLabel,showCloseButton=false,closeButtonLabel="Close",description,children,footer,
+  dismissible=true,closeOnBackdrop,busy=false,
   size="md",initialFocusRef,onDismiss,safeAreaInsets,reduceMotion,backdropLabel="Close dialog",role="dialog",testID,
   className,overlayClassName,contentClassName,titleClassName,descriptionClassName,bodyClassName,footerClassName,
   unstyled=false,colorScheme:_colorScheme,
 }:DialogProps){
+  const name=dialogNaming(title,accessibilityLabel,open);
   const maxWidth=dialogMaxWidth(size);
   const frame=dialogFramePadding(safeAreaInsets);
   const systemReduce=useSyncExternalStore(subscribeReduceMotion,readReduceMotion,readReduceMotion);
@@ -73,15 +76,22 @@ export function Dialog({
   const titleId=`${id}-title`,descriptionId=`${id}-description`;
   const panel=useRef<ComponentRef<typeof View>|null>(null);
   const heading=useRef<ComponentRef<typeof Text>|null>(null);
+  const fallbackAnchor=useRef<ComponentRef<typeof View>|null>(null);
+  const modal=useRef<ComponentRef<typeof Modal>|null>(null);
+  const focusFrame=useRef<number|null>(null);
+  const activateObserver=useRef<MutationObserver|null>(null);
   useRestoreFocus(open);
+  useLayoutEffect(()=>()=>{
+    activateObserver.current?.disconnect();
+    activateObserver.current=null;
+    if(focusFrame.current!==null){
+      cancelAnimationFrame(focusFrame.current);
+      focusFrame.current=null;
+    }
+  },[open]);
 
   const latest=useRef({open,dismissible,closeOnBackdrop,busy,onOpenChange,onDismiss});
   useLayoutEffect(()=>{latest.current={open,dismissible,closeOnBackdrop,busy,onOpenChange,onDismiss};});
-  // react-native-web's Modal also answers Escape, on keyup at the document.
-  // When the panel already handled that key on keydown, skip the second request.
-  const escapeHandled=useRef(false);
-  // A flag left from a keydown whose keyup never reached the Modal (it closed first) must not eat the next Escape.
-  useLayoutEffect(()=>{if(open)escapeHandled.current=false;},[open]);
   const request=(reason:DialogDismissReason)=>{
     const now=latest.current;
     if(!now.open)return;
@@ -89,11 +99,7 @@ export function Dialog({
     now.onDismiss?.(reason);
     now.onOpenChange(false);
   };
-  const onRequestClose=()=>{
-    if(Platform.OS!=="web"){request("back");return;}
-    if(escapeHandled.current){escapeHandled.current=false;return;}
-    request("escape");
-  };
+  const onRequestClose=()=>request(Platform.OS==="web"?"escape":"back");
   const backdropCloses=canDismiss("backdrop",{dismissible,closeOnBackdrop,busy});
 
   const node=()=>panel.current as unknown as FocusNode|null;
@@ -105,28 +111,62 @@ export function Dialog({
   const focusInitial=()=>{
     if(!latest.current.open)return;
     if(Platform.OS!=="web"){
-      // Native: move screen-reader focus to the title so the dialog is announced.
-      const target=heading.current;
+      // Native fallback focuses the heading or the separate name anchor.
+      const target=heading.current??fallbackAnchor.current;
       if(target)try{AccessibilityInfo.sendAccessibilityEvent(target,"focus");}catch{/* not supported on this host */}
       return;
     }
-    const preferred=initialFocusRef?.current;
-    if(preferred&&typeof preferred.focus==="function"){preferred.focus();return;}
-    (stops()[0]??node())?.focus?.();
+    const enqueueFocus=()=>{
+      if(focusFrame.current!==null)cancelAnimationFrame(focusFrame.current);
+      focusFrame.current=requestAnimationFrame(()=>{
+        focusFrame.current=null;
+        if(!latest.current.open)return;
+        const preferred=initialFocusRef?.current;
+        if(preferred&&typeof preferred.focus==="function"){preferred.focus();return;}
+        (stops()[0]??node())?.focus?.();
+      });
+    };
+    // RN Web runs onShow before switching its active modal. The previous
+    // modal still intercepts focus until the new wrapper gets its dialog role.
+    const host=modal.current as unknown as Element|null;
+    if(typeof host?.getAttribute!=="function"||host.getAttribute("role")==="dialog"||typeof MutationObserver==="undefined"){
+      enqueueFocus();
+      return;
+    }
+    activateObserver.current?.disconnect();
+    const observer=new MutationObserver(()=>{
+      if(host.getAttribute("role")!=="dialog")return;
+      observer.disconnect();
+      activateObserver.current=null;
+      enqueueFocus();
+    });
+    activateObserver.current=observer;
+    observer.observe(host,{attributes:true,attributeFilter:["role"]});
   };
   const onKeyDown=(event:KeyEvent)=>{
     if(!latest.current.open)return;
     const data=(event.nativeEvent??event) as unknown as {key:string;shiftKey?:boolean};
+    if(Platform.OS!=="web"){
+      if(data.key==="Escape"){
+        event.preventDefault?.();event.stopPropagation?.();
+        request("escape");
+      }
+      return;
+    }
+    const root=node();
+    // React events bubble from a portal through its JSX ancestors, not its
+    // DOM ancestors. Do not trap keys from a child dialog in this panel.
+    if(!root?.contains(event.target))return;
     if(data.key==="Escape"){
       event.preventDefault?.();event.stopPropagation?.();
-      if(Platform.OS==="web")escapeHandled.current=true;
-      request("escape");return;
+      // RN Web dispatches one keyup to the active Modal. Closing on keydown
+      // would route that release to the parent after the child disappears.
+      return;
     }
-    // Native hosts own their Tab chain; only the DOM fallback is trapped here.
-    if(data.key!=="Tab"||Platform.OS!=="web")return;
-    event.preventDefault?.();
+    if(data.key!=="Tab")return;
+    event.preventDefault?.();event.stopPropagation?.();
     const list=stops();
-    if(!list.length){node()?.focus?.();return;}
+    if(!list.length){root.focus?.();return;}
     const active=(globalThis as {document?:{activeElement:unknown}}).document?.activeElement;
     const next=cycleFocusIndex(list.length,list.findIndex(element=>element===active),!!data.shiftKey);
     list[next]?.focus();
@@ -138,7 +178,7 @@ export function Dialog({
   };
 
   return (
-    <Modal transparent visible={open} animationType={animationType} onShow={focusInitial}
+    <Modal ref={modal} transparent visible={open} animationType={animationType} onShow={focusInitial}
       // Web: Escape. Android: the back button. Ignored unless dismissible.
       onRequestClose={onRequestClose}>
       <View style={{flex:1}}>
@@ -147,21 +187,32 @@ export function Dialog({
             zIndex keeps it drawn above the backdrop that follows. */}
         <View testID={testID} style={[{flex:1,alignItems:"center",justifyContent:"center",zIndex:1,pointerEvents:"box-none"},frame]}
           {...{className:joinClasses(className)}}>
-          <View ref={setPanel} role={role} aria-modal aria-labelledby={titleId}
+          <View ref={setPanel} role={role} aria-modal aria-labelledby={name.heading&&!name.label?titleId:undefined}
+            accessibilityLabel={name.label}
             {...{"aria-describedby":description?descriptionId:undefined,"aria-busy":busy||undefined,tabIndex:-1}}
             accessibilityViewIsModal accessibilityState={{busy}}
             onAccessibilityEscape={()=>request("escape")}
             focusable onKeyDown={onKeyDown}
             style={{width:"100%",maxWidth,maxHeight:"100%",overflow:"hidden"}}
             {...{className:joinClasses(styled&&"rounded-card border border-border bg-surface-raised",contentClassName)}}>
-            <View {...{className:joinClasses(styled&&"gap-2 px-6 pt-6",styled&&!children&&!footer&&"pb-6")}}>
-              <Text ref={heading} nativeID={titleId} accessibilityRole="header" role="heading" aria-level={2}
-                {...{className:joinClasses(styled&&"text-lg font-semibold leading-6 text-text",titleClassName)}}>{title}</Text>
-              {description?(
-                <Text nativeID={descriptionId}
-                  {...{className:joinClasses(styled&&"text-sm leading-5 text-text-muted",descriptionClassName)}}>{description}</Text>
-              ):null}
-            </View>
+            {Platform.OS!=="web"&&!name.heading&&name.label?<View ref={fallbackAnchor} accessible
+              collapsable={false} accessibilityRole="header" accessibilityLabel={name.label}
+              style={{position:"absolute",top:0,start:0,width:1,height:1}}/>:null}
+            {name.heading||description||showCloseButton?(
+              <View {...{className:joinClasses(styled&&"gap-2 px-6 pt-6",styled&&!children&&!footer&&"pb-6")}}>
+                {name.heading||showCloseButton?(
+                  <View {...{className:joinClasses("flex-row flex-wrap items-center justify-end",styled&&"gap-2")}}>
+                    {name.heading?<Text ref={heading} nativeID={titleId} accessibilityRole="header" role="heading" aria-level={2}
+                      accessibilityLabel={Platform.OS!=="web"?name.label:undefined}
+                      {...{className:joinClasses("grow shrink basis-0",styled&&"text-lg font-semibold leading-6 text-text",titleClassName)}}>{name.heading}</Text>:null}
+                    {showCloseButton?<Button title={closeButtonLabel} variant="secondary" targetSize={44}
+                      unstyled={unstyled} disabled={busy} onPress={()=>request("action")}/>:null}
+                  </View>
+                ):null}
+                {description?<Text nativeID={descriptionId}
+                  {...{className:joinClasses(styled&&"text-sm leading-5 text-text-muted",descriptionClassName)}}>{description}</Text>:null}
+              </View>
+            ):null}
             {children?(
               <ScrollView style={{flexGrow:0,flexShrink:1}} keyboardShouldPersistTaps="handled"
                 {...{contentContainerClassName:joinClasses(styled&&"px-6 pt-4",styled&&!footer&&"pb-6",bodyClassName)}}>

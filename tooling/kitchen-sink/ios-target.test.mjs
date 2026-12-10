@@ -49,6 +49,47 @@ test('bootstatus failure remains fatal', () => {
   assert.throws(()=>verifyKitchenIosReady(device('iPhone Duo','selected'),()=>{throw new Error('boot failed');}),/boot failed/);
 });
 
+const bootTimeout = label => new Error('Pinned iOS setup failed at ' + label + ': ETIMEDOUT', {
+  cause: Object.assign(new Error('spawnSync xcrun ETIMEDOUT'), { code: 'ETIMEDOUT' }),
+});
+const bootstatusCall = label => [['simctl', 'bootstatus', 'selected', '-b'], label, 420000];
+
+test('a bootstatus timeout rechecks the same selected device once and keeps distinct attempt logs', () => {
+  const selected = selectKitchenIosDevice({ devices: { [KITCHEN_IOS_RUNTIME]: [device('iPhone Duo', 'selected')] } });
+  const calls = [];
+  const ready = verifyKitchenIosReady(selected, (...args) => {
+    calls.push(args);
+    if (calls.length === 1) throw bootTimeout('bootstatus');
+  });
+  assert.deepEqual(calls, [bootstatusCall('bootstatus'), bootstatusCall('bootstatus-retry')]);
+  assert.equal(ready.udid, selected.udid);
+  assert.equal(ready.runtime, selected.runtime);
+  assert.equal(ready.state, 'Booted');
+});
+
+test('two bootstatus timeouts or a failed retry never count as verification', () => {
+  for (const failure of [bootTimeout('bootstatus-retry'), new Error('Pinned iOS setup failed at bootstatus-retry: 1')]) {
+    const calls = [];
+    assert.throws(() => verifyKitchenIosReady(device('iPhone Duo', 'selected'), (...args) => {
+      calls.push(args);
+      throw calls.length === 1 ? bootTimeout('bootstatus') : failure;
+    }), error => error === failure);
+    assert.deepEqual(calls, [bootstatusCall('bootstatus'), bootstatusCall('bootstatus-retry')]);
+  }
+});
+
+test('non-timeout bootstatus failures do not retry even if their text mentions ETIMEDOUT', () => {
+  const failure = new Error('Pinned iOS setup failed at bootstatus: ETIMEDOUT', {
+    cause: Object.assign(new Error('spawnSync xcrun EIO'), { code: 'EIO' }),
+  });
+  const calls = [];
+  assert.throws(() => verifyKitchenIosReady(device('iPhone Duo', 'selected'), (...args) => {
+    calls.push(args);
+    throw failure;
+  }), error => error === failure);
+  assert.deepEqual(calls, [bootstatusCall('bootstatus')]);
+});
+
 test('a timed-out simulator install is retried once; other failures are not', async () => {
   const { installKitchenIosApp, KITCHEN_IOS_INSTALL_TIMEOUT_MS } = await import('./prepare-ios.mjs');
   const selected = { udid: 'U' };

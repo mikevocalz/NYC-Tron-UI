@@ -1,0 +1,99 @@
+import assert from 'node:assert/strict';
+import test from 'node:test';
+import { readFileSync } from 'node:fs';
+import { SHEET_DIALOG_SCREENSHOTS, SHEET_DRAFT, sheetDialogNativeFlow } from './native-flow-sheet-dialog.mjs';
+
+const read = path => readFileSync(new URL(path, import.meta.url), 'utf8');
+const steps = platform => sheetDialogNativeFlow(platform).split(/\n(?=- )/).slice(1).map(step => step.trimEnd());
+const tap = id => '- tapOn:\n    id: ' + id;
+const byId = (command, id) => '- ' + command + ':\n    id: ' + JSON.stringify(id);
+
+for (const [platform, keyboard] of [
+  ['ios', '^Return$'],
+  ['android', '^com\\.google\\.android\\.inputmethod\\.latin:id/.+$'],
+]) {
+  test(`${platform} Sheet proof checks measured geometry before and after imperative commands`, () => {
+    const flow = steps(platform);
+    const sample = variable => flow.indexOf('- evalScript: ' + JSON.stringify('${output.' + variable + ' = maestro.copiedText.split(": ")[1].split(",").map(Number)}'));
+    const half = sample('half'), full = sample('full'), halfAgain = sample('halfAgain'), fullAgain = sample('fullAgain');
+    assert.ok(half > flow.indexOf(tap('kitchen-sheet-open-half')));
+    assert.ok(full > half && full > flow.indexOf(tap('kitchen-sheet-snap-full')));
+    assert.ok(halfAgain > full && halfAgain > flow.indexOf(tap('kitchen-sheet-snap-half')));
+    assert.ok(fullAgain > halfAgain && fullAgain > flow.indexOf(tap('kitchen-sheet-open-full')));
+    for (const [index, sampleIndex] of [half, full, halfAgain, fullAgain].entries()) {
+      assert.equal(flow[sampleIndex - 4], '- waitForAnimationToEnd:\n    timeout: 10000');
+      assert.equal(flow[sampleIndex - 3], tap('kitchen-sheet-measure'));
+      assert.match(flow[sampleIndex - 2], new RegExp(`Sheet frame ${index + 1}: `));
+      assert.equal(flow[sampleIndex - 1], '- copyTextFrom:\n    id: kitchen-sheet-frame');
+    }
+    assert.ok(flow.some(step => step.startsWith('- assertTrue:') && step.includes('output.full[1] - output.half[1] >= 40')));
+    assert.ok(flow.some(step => step.startsWith('- assertTrue:') && step.includes('output.halfAgain[1]')));
+    assert.ok(flow.some(step => step.startsWith('- assertTrue:') && step.includes('output.fullAgain[1]')));
+    const dismiss = flow.indexOf(tap('kitchen-sheet-dismiss'));
+    assert.ok(dismiss > halfAgain && dismiss < fullAgain);
+    assert.equal(flow[dismiss + 1], byId('assertNotVisible', 'kitchen-route-sheet'));
+  });
+
+  test(`${platform} scroll and save happen while the OS software keyboard remains visible`, () => {
+    const flow = steps(platform), save = 'kitchen-sheet-save', first = flow.indexOf(tap('kitchen-sheet-departure'));
+    const wasHidden = flow.indexOf(byId('assertNotVisible', keyboard));
+    const sawKeyboard = byId('assertVisible', keyboard);
+    assert.ok(first > wasHidden && wasHidden >= 0);
+    assert.equal(flow[first + 1], sawKeyboard);
+    assert.ok(flow.includes('- inputText: ' + JSON.stringify(SHEET_DRAFT.departure)));
+    assert.ok(flow.includes('- inputText: ' + JSON.stringify(SHEET_DRAFT.destination)));
+    const hiddenAction = flow.indexOf(byId('assertNotVisible', save));
+    assert.ok(hiddenAction > first);
+    assert.equal(flow[hiddenAction - 1], sawKeyboard);
+    assert.match(flow[hiddenAction + 1], /- scrollUntilVisible:\n    element:\n      id: kitchen-sheet-save[\s\S]*visibilityPercentage: 100\n    centerElement: false$/);
+    assert.deepEqual(flow.slice(hiddenAction + 2, hiddenAction + 9), [
+      sawKeyboard,
+      byId('assertVisible', save),
+      '- takeScreenshot: sheet-keyboard-action',
+      tap(save),
+      byId('assertNotVisible', 'kitchen-route-sheet'),
+      byId('assertNotVisible', keyboard),
+      '- scrollUntilVisible:\n    element:\n      id: kitchen-sheet-result\n    direction: DOWN\n    timeout: 30000\n    visibilityPercentage: 100\n    centerElement: false',
+    ]);
+    assert.doesNotMatch(sheetDialogNativeFlow(platform), /hideKeyboard:|pressKey:|optional:|runScript:|point:/);
+  });
+
+  test(`${platform} a titleless Dialog shows the saved plan and reports explicit Close`, () => {
+    const flow = steps(platform);
+    const opener = flow.indexOf(tap('kitchen-dialog-open'));
+    assert.ok(opener > flow.indexOf(tap('kitchen-sheet-save')));
+    assert.deepEqual(flow.slice(opener + 1, opener + 7), [
+      byId('assertVisible', 'kitchen-titleless-dialog'),
+      '- assertVisible:\n    text: "^Route added: Oak Square to Town Hall\\\\.$"',
+      '- assertVisible:\n    text: "^Close review$"',
+      '- takeScreenshot: titleless-dialog',
+      '- tapOn:\n    text: "^Close review$"',
+      byId('assertNotVisible', 'kitchen-titleless-dialog'),
+    ]);
+    assert.match(flow.at(-1), /id: kitchen-dialog-result\n    text: "\^Review closed with Close review/);
+    assert.deepEqual(flow.filter(step => step.startsWith('- takeScreenshot: ')), SHEET_DIALOG_SCREENSHOTS.map(name => '- takeScreenshot: ' + name));
+  });
+}
+
+test('fixture reports observed viewport frames rather than requested detent values', () => {
+  const source = read('../../examples/kitchen-sink/overlay-fixtures.tsx');
+  assert.match(source, /sheetSurface\.current\?\.measureInWindow\(/);
+  assert.match(source, /height <= 0/);
+  assert.match(source, /testID="kitchen-sheet-measure"[^\n]*onPress=\{measureSheet\}/);
+  assert.match(source, /testID="kitchen-sheet-frame"/);
+  assert.match(source, /<Sheet ref=\{sheetSurface\} controllerRef=\{controller\}/);
+  assert.match(source, /accessibilityLabel="Route review" showCloseButton closeButtonLabel="Close review" testID="kitchen-titleless-dialog"/);
+});
+
+test('all supplemental outputs remain separate from the import contract receipts', () => {
+  const workflow = read('../../.github/workflows/kitchen-sink.yml');
+  const lines = workflow.split('\n').filter(line => line.includes('native-proof.mjs --consumer '));
+  assert.match(lines[2], /--platform android --device emulator-5554 .*--suite sheet-dialog --output "\$RUNNER_TEMP\/proof\/sheet-dialog"$/);
+  assert.match(lines[5], /--platform ios --after "\$RUNNER_TEMP\/proof" .*--suite sheet-dialog --output "\$RUNNER_TEMP\/proof\/sheet-dialog"$/);
+  assert.doesNotMatch(lines[5], /--app|--device/);
+  for (const index of [1, 4]) assert.match(lines[index], /--suite route-alert --output "\$RUNNER_TEMP\/proof\/overlay"$/);
+  const proof = read('./native-proof.mjs');
+  const writer = proof.slice(proof.indexOf('function proveSheetDialog'), proof.indexOf('export function proveNative'));
+  assert.match(writer, /'sheet-dialog-results\.json'/);
+  assert.doesNotMatch(writer, /'ios\.json'|'android\.json'|COMPONENT_CONTRACTS/);
+});

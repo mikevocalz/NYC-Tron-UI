@@ -6,185 +6,148 @@
  * NYC-MON night facade, controlled `open` / `onOpenChange`, app-set snap
  * points, `dismissible`, and the web dialog named by the title.
  */
-import {useCallback,useEffect,useImperativeHandle,useLayoutEffect,useRef,useState,type ComponentRef} from "react";
-import {Platform,Pressable,ScrollView,Text,View} from "react-native";
-import {BottomSheet,Host,RNHostView,type BottomSheetProps} from "@expo/ui";
+import {useEffect,useRef,useSyncExternalStore,type ComponentRef} from "react";
+import {Modal,Platform,Pressable,View,type ViewProps} from "react-native";
 import {joinClasses} from "../styles.ts";
-import {useWebAriaPatch} from "../useWebAriaPatch.ts";
-import {requireCloseLabel,requireSheetTitle,resolveSnapPoints} from "./sheet-model.ts";
+import {useLocalStore} from "../useLocalStore.ts";
+import {useRestoreFocus} from "./focus-restore.ts";
+import {SheetSurface,useSheet} from "./Sheet.shared.tsx";
+import {adjacentSheetSnap,nearestSheetSnap,requireSheetTitle,SHEET_HEADER_MIN,SHEET_TARGET_SIZE,sheetViewport,visibleSheetSnapHeight} from "./sheet-model.ts";
 import type {SheetProps} from "./Sheet.types.ts";
 
-export type {SheetProps,SheetSnapPoint} from "./Sheet.types.ts";
+export type {SheetController,SheetProps,SheetSnapPoint} from "./Sheet.types.ts";
 
-/** Pointer travel, in CSS pixels, after which a web press counts as a drag (the sheet's own threshold). */
-const DRAG_PX=8;
-/** Android: time for the hidden Compose sheet to unmount before it is presented again. */
-const REPRESENT_MS=500;
-
-/**
- * SwiftUI's `interactiveDismissDisabled`, written as the plain modifier
- * config that `createModifier` from `@expo/ui/swift-ui/modifiers` returns.
- * Importing that module loads the native ExpoUI module, which throws on web,
- * so this file builds the config itself. Passed on iOS only.
- */
-const HOLD_OPEN_IOS:NonNullable<BottomSheetProps["modifiers"]>=[{$type:"interactiveDismissDisabled",isDisabled:true}];
-
-/**
- * Bottom sheet on @expo/ui's universal `BottomSheet` on every platform, the
- * way NYC-MON presents its sheets: a SwiftUI sheet on iOS, a Material 3
- * `ModalBottomSheet` on Android and an HTML `<dialog>` that slides up on
- * web. The platform owns the scrim, drag, snapping, motion (the web sheet
- * skips its slide under reduced motion), focus containment and safe area.
- *
- * Inside, a token-styled RN surface: the title as a level-2 heading, a 44pt
- * close button named by `closeLabel`, and a scrolling body. On web the
- * `<dialog>` is named by the title (it would otherwise read "Bottom sheet").
- * The header uses logical padding, so it mirrors in right-to-left layouts.
- *
- * `dismissible={false}` hides the grabber and leaves only the close button:
- * iOS holds the sheet with `interactiveDismissDisabled`; Android turns off
- * back and the backdrop; web ignores Escape and the backdrop. A swipe-down
- * cannot be refused on Android or web, so the sheet is presented again
- * (on Android its content remounts).
- */
-export function Sheet({
-  ref,open,onOpenChange,title,children,snapPoints,dismissible=true,closeLabel,closeIcon,colorScheme,testID,
-  className,headerClassName,titleClassName,closeClassName,bodyClassName,unstyled=false,
-}:SheetProps){
-  const name=requireSheetTitle(title);
-  const close=requireCloseLabel(closeLabel);
-  const snaps=resolveSnapPoints(snapPoints);
-  if(typeof dismissible!=="boolean")throw new TypeError("Sheet dismissible must be a boolean");
-  const styled=!unstyled;
-  const web=Platform.OS==="web",ios=Platform.OS==="ios";
-
-  const latest=useRef({onOpenChange,dismissible});
-  useLayoutEffect(()=>{latest.current={onOpenChange,dismissible};});
-
-  // A refused swipe still hides the Android and web sheet: present it again.
-  const [held,setHeld]=useState(false);
-  useEffect(()=>{
-    if(!held)return;
-    const timer=setTimeout(()=>setHeld(false),web?0:REPRESENT_MS);
-    return ()=>clearTimeout(timer);
-  },[held,web]);
-
-  // The web BottomSheet renders its <dialog> one commit after it is first
-  // presented, so the content node arrives after this component's effects
-  // ran. The callback ref stores it as layout state; the re-render it causes
-  // applies the dialog name and attaches the drag listener.
-  const root=useRef<ComponentRef<typeof View>|null>(null);
-  const [node,setNode]=useState<ComponentRef<typeof View>|null>(null);
-  const setRoot=useCallback((next:ComponentRef<typeof View>|null)=>{root.current=next;setNode(next);},[]);
-  useImperativeHandle(ref,()=>node as ComponentRef<typeof View>,[node]);
-  const dragged=useWebDrag(node,open&&web&&!dismissible);
-  useWebAriaPatch(root,"dialog",{"aria-label":name},"ancestor");
-
-  const onDismiss=()=>{
-    const now=latest.current;
-    if(now.dismissible){now.onOpenChange(false);return;}
-    if(ios)return;
-    const swiped=dragged.current;
-    dragged.current=false;
-    if(!web||swiped)setHeld(true);
+const subscribeViewport=(notify:()=>void)=>{
+  if(typeof window==="undefined")return ()=>{};
+  const viewport=window.visualViewport;
+  window.addEventListener("resize",notify);
+  viewport?.addEventListener("resize",notify);
+  viewport?.addEventListener("scroll",notify);
+  return ()=>{
+    window.removeEventListener("resize",notify);
+    viewport?.removeEventListener("resize",notify);
+    viewport?.removeEventListener("scroll",notify);
   };
-
-  const surface=(
-    <View ref={setRoot} testID={testID} style={snaps?{flex:1}:undefined}
-      {...{className:joinClasses("w-full min-w-0",snaps&&"flex-1",styled&&"bg-surface-raised",className)}}>
-      <View style={{minHeight:44}}
-        {...{className:joinClasses("flex-row items-center gap-3",styled&&"pe-2 ps-4 pt-2",headerClassName)}}>
-        <Text accessibilityRole="header" role="heading" aria-level={2}
-          {...{className:joinClasses("min-w-0 flex-1",styled&&"text-lg font-semibold leading-6 text-text",titleClassName)}}>{name}</Text>
-        <Pressable onPress={()=>latest.current.onOpenChange(false)} accessibilityRole="button"
-          accessibilityLabel={close} aria-label={close} testID={testID?testID+"-close":undefined}
-          style={{minWidth:44,minHeight:44}}
-          {...{className:joinClasses("h-11 w-11 shrink-0 items-center justify-center",
-            styled&&"rounded-control focus-visible:ring-2 focus-visible:ring-focus hover:bg-surface-sunken active:opacity-80 motion-reduce:transition-none",
-            closeClassName)}}>
-          <View aria-hidden accessibilityElementsHidden importantForAccessibility="no-hide-descendants"
-            {...{className:"items-center justify-center"}}>
-            {closeIcon??<CloseGlyph/>}
-          </View>
-        </Pressable>
-      </View>
-      <ScrollView style={snaps?{flex:1}:{flexGrow:0,flexShrink:1}} keyboardShouldPersistTaps="handled"
-        showsVerticalScrollIndicator={false}
-        {...{contentContainerClassName:joinClasses(styled&&"px-4 pb-6 pt-2",bodyClassName)}}>
-        {children}
-      </ScrollView>
-    </View>
-  );
-
-  const sheet=(
-    <BottomSheet isPresented={open&&!held} onDismiss={onDismiss} snapPoints={snaps} contentPadding={0}
-      showDragIndicator={dismissible} shouldDismissOnBackPress={dismissible} shouldDismissOnClickOutside={dismissible}
-      containerColor={web?"var(--color-surface-raised)":undefined}
-      modifiers={ios&&!dismissible?HOLD_OPEN_IOS:undefined}>
-      <RNHostView matchContents={snaps?false:{vertical:true}}>{surface}</RNHostView>
-    </BottomSheet>
-  );
-  // A Host only carries the color scheme; without one the universal sheet makes its own.
-  return colorScheme&&!web?<Host matchContents colorScheme={colorScheme}>{sheet}</Host>:sheet;
-}
-
-/** A drawn cross, so the kit needs no icon dependency. */
-function CloseGlyph(){
-  return (
-    <View style={{width:16,height:16,alignItems:"center",justifyContent:"center"}}>
-      <View style={{position:"absolute",width:16,height:2,borderRadius:1,transform:[{rotate:"45deg"}]}}
-        {...{className:"bg-text"}}/>
-      <View style={{position:"absolute",width:16,height:2,borderRadius:1,transform:[{rotate:"-45deg"}]}}
-        {...{className:"bg-text"}}/>
-    </View>
-  );
-}
-
-/**
- * Web: whether the latest press on the sheet content moved far enough to be
- * a drag. Read when the sheet asks to close, to tell a refused swipe (which
- * leaves the web sheet squashed) from Escape or the backdrop (which do not).
- * A press ends on `pointerup` or `pointercancel`, so a mouse moving with no
- * button held never counts. The flag outlives the release for one task, long
- * enough for the sheet's own `pointerup` to ask to close, and is then
- * cleared so a later Escape or backdrop click is not taken for a swipe.
- * Listens only; it never stops or changes an event.
- */
-type PointerTarget={
-  addEventListener?:(t:string,f:(e:PointerEvent)=>void,o?:boolean)=>void;
-  removeEventListener?:(t:string,f:(e:PointerEvent)=>void,o?:boolean)=>void;
 };
-function useWebDrag(node:unknown,active:boolean){
-  const dragged=useRef(false);
+const readViewport=()=>{
+  if(typeof window==="undefined")return "0:0";
+  const layout=window.innerHeight,visual=window.visualViewport;
+  const {height,bottom}=sheetViewport(layout,visual?.height??layout,visual?.offsetTop??0);
+  return `${height}:${bottom}`;
+};
+const serverViewport=()=>"0:0";
+const DRAG_THRESHOLD=8;
+
+type Drag={id:number;startY:number;startHeight:number};
+
+/** Browser sheet. React Native Web's Modal owns the portal, tab trap, and Escape routing. */
+export function Sheet(props:SheetProps){
+  const model=useSheet(props);
+  const {visible,index,snaps,commands,dismissSystem}=model;
+  const name=requireSheetTitle(props.title);
+  const dismissible=props.dismissible??true;
+  useRestoreFocus(visible);
+  const [height=0,bottom=0]=useSyncExternalStore(subscribeViewport,readViewport,serverViewport).split(":").map(Number);
+  const [headerHeight,headerStore]=useLocalStore(()=>SHEET_HEADER_MIN);
+  const resizing=(snaps?.length??0)>1;
+  const showGrip=(dismissible||resizing)&&height>=headerHeight+SHEET_TARGET_SIZE;
+  const minimum=headerHeight+(showGrip?SHEET_TARGET_SIZE:0);
+  const heights=snaps?.map(point=>visibleSheetSnapHeight(point,height,minimum))??[];
+  const [dragHeight,dragStore]=useLocalStore<number|null>(()=>null);
+  const panel=useRef<ComponentRef<typeof View>|null>(null);
+  const drag=useRef<Drag|null>(null);
+  const [gripNode,setGripNode]=useLocalStore<ComponentRef<typeof View>|null>(()=>null);
+  const latest=useRef({height,index,heights,dismissible,dismissSystem,commands});
+  useEffect(()=>{latest.current={height,index,heights,dismissible,dismissSystem,commands};});
   useEffect(()=>{
-    if(!active)return;
-    const el=node as PointerTarget|null;
-    const win=globalThis as unknown as PointerTarget;
-    if(!el?.addEventListener||!win.addEventListener)return;
-    let start:number|null=null;
-    let clear:ReturnType<typeof setTimeout>|undefined;
+    if(!visible||!gripNode)return;
+    // React Native Web does not forward every PointerEvent prop. The grip's
+    // DOM node owns capture so dragging can end outside its bounds.
+    const target=gripNode as unknown as HTMLElement;
     const down=(event:PointerEvent)=>{
-      if(clear!==undefined){clearTimeout(clear);clear=undefined;}
-      start=event.clientY;dragged.current=false;
+      if(event.button!==0||drag.current)return;
+      const node=panel.current as unknown as HTMLElement|null;
+      if(!node)return;
+      drag.current={id:event.pointerId,startY:event.clientY,startHeight:node.getBoundingClientRect().height};
+      target.setPointerCapture(event.pointerId);
     };
-    const move=(event:PointerEvent)=>{if(start!==null&&Math.abs(event.clientY-start)>=DRAG_PX)dragged.current=true;};
-    const up=()=>{
-      if(start===null)return;
-      start=null;
-      if(dragged.current)clear=setTimeout(()=>{clear=undefined;dragged.current=false;},0);
+    const move=(event:PointerEvent)=>{
+      const current=drag.current;
+      if(!current||current.id!==event.pointerId)return;
+      const delta=event.clientY-current.startY;
+      if(Math.abs(delta)<DRAG_THRESHOLD&&dragStore.get()===null)return;
+      dragStore.set(Math.max(0,Math.min(latest.current.height,current.startHeight-delta)));
     };
-    el.addEventListener("pointerdown",down);
-    win.addEventListener("pointermove",move,true);
-    win.addEventListener("pointerup",up,true);
-    win.addEventListener("pointercancel",up,true);
+    const release=(event:PointerEvent)=>{
+      const current=drag.current;
+      if(!current||current.id!==event.pointerId)return;
+      drag.current=null;
+      const value=dragStore.get();
+      dragStore.set(null);
+      if(value===null||event.type!=="pointerup")return;
+      const next=latest.current;
+      const floor=next.heights.length?Math.max(0,Math.min(...next.heights)-SHEET_TARGET_SIZE):current.startHeight/2;
+      if(next.dismissible&&value<floor){next.dismissSystem();return;}
+      if(next.heights.length)next.commands.snapToIndex(nearestSheetSnap(next.heights,value,next.index));
+    };
+    target.addEventListener("pointerdown",down);
+    target.addEventListener("pointermove",move);
+    target.addEventListener("pointerup",release);
+    target.addEventListener("pointercancel",release);
+    target.addEventListener("lostpointercapture",release);
     return ()=>{
-      if(clear!==undefined)clearTimeout(clear);
-      el.removeEventListener?.("pointerdown",down);
-      win.removeEventListener?.("pointermove",move,true);
-      win.removeEventListener?.("pointerup",up,true);
-      win.removeEventListener?.("pointercancel",up,true);
-      dragged.current=false;
+      target.removeEventListener("pointerdown",down);
+      target.removeEventListener("pointermove",move);
+      target.removeEventListener("pointerup",release);
+      target.removeEventListener("pointercancel",release);
+      target.removeEventListener("lostpointercapture",release);
+      drag.current=null;
+      dragStore.set(null);
     };
-  },[active,node]);
-  return dragged;
+  },[visible,gripNode,dragStore]);
+  // A viewport resize can leave the focused input outside the shortened scroll body.
+  useEffect(()=>{
+    if(!visible||bottom===0||Platform.OS!=="web")return;
+    const node=panel.current as unknown as HTMLElement|null;
+    const focused=document.activeElement;
+    if(focused instanceof HTMLElement&&node?.contains(focused))focused.scrollIntoView({block:"nearest"});
+  },[visible,height,bottom]);
+  const onSnapKey:ViewProps["onKeyDown"]=event=>{
+    const {key}=(event.nativeEvent??event) as {key:string};
+    if(!["ArrowUp","ArrowDown","Home","End"].includes(key))return;
+    event.preventDefault();
+    commands.snapToIndex(adjacentSheetSnap(heights,index,key));
+  };
+  const order=heights.map((h,i)=>({h,i})).sort((a,b)=>a.h-b.h);
+  const rank=order.findIndex(p=>p.i===index)+1;
+  const handle=showGrip?<View
+    ref={setGripNode.set}
+    role={resizing?"slider":undefined} aria-hidden={!resizing}
+    aria-label={resizing?props.snapLabel??"Sheet height":undefined}
+    aria-orientation={resizing?"vertical":undefined}
+    aria-valuemin={resizing?1:undefined} aria-valuemax={resizing?heights.length:undefined} aria-valuenow={resizing?rank:undefined}
+    tabIndex={resizing?0:-1} onKeyDown={resizing?onSnapKey:undefined}
+    {...{className:"h-11 shrink-0 touch-none cursor-grab items-center justify-center focus-visible:ring-2 focus-visible:ring-focus forced-colors:focus-visible:outline"}}>
+    <View style={{flexShrink:0}} {...{className:"h-1 w-10 rounded-full bg-text-muted forced-colors:border"}}/>
+  </View>:undefined;
+  return (
+    <Modal visible={visible} animationType="none" transparent onRequestClose={dismissSystem} aria-label={name}>
+      <View style={{flex:1,justifyContent:"flex-end"}} onKeyDown={event=>{
+        // Portal events also bubble through their React owners. The covered
+        // dialog must not trap Tab or dismiss when this sheet owns the key.
+        const {key}=(event.nativeEvent??event) as {key:string};
+        if(key==="Tab"||key==="Escape")event.stopPropagation();
+      }}>
+        <Pressable onPress={dismissSystem} focusable={false} aria-hidden
+          style={{position:"absolute",top:0,right:0,bottom:0,left:0}} {...{className:"bg-surface-sunken opacity-80"}}/>
+        <View ref={panel} testID={props.testID?props.testID+"-panel":undefined}
+          style={{maxHeight:height||"100%",height:dragHeight??heights[index],marginBottom:bottom,minHeight:0}}
+          {...{className:joinClasses("overflow-hidden",!props.unstyled&&"rounded-t-card bg-surface-raised",
+            dragHeight===null&&"motion-safe:transition-[height] motion-reduce:transition-none")}}>
+          <SheetSurface props={props} onClose={commands.dismiss} handle={handle} fill={!!snaps||dragHeight!==null}
+            onHeaderLayout={event=>headerStore.set(Math.max(SHEET_TARGET_SIZE,event.nativeEvent.layout.height))}/>
+        </View>
+      </View>
+    </Modal>
+  );
 }

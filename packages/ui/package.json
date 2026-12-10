@@ -438,7 +438,8 @@
     },
     "./components/overlays/Sheet": {
       "types": "./dist/components/overlays/Sheet.d.ts",
-      "react-native": "./dist/components/overlays/Sheet.js",
+      "browser": "./dist/components/overlays/Sheet.js",
+      "react-native": "./dist/components/overlays/Sheet.native.js",
       "default": "./dist/components/overlays/Sheet.js"
     },
     "./components/overlays/AlertDialog": {

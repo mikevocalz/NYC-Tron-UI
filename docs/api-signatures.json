@@ -6233,12 +6233,16 @@
           "target": "./dist/components/overlays/Sheet.d.ts",
           "conditions": {
             "types": "./dist/components/overlays/Sheet.d.ts",
-            "react-native": "./dist/components/overlays/Sheet.js",
+            "browser": "./dist/components/overlays/Sheet.js",
+            "react-native": "./dist/components/overlays/Sheet.native.js",
             "default": "./dist/components/overlays/Sheet.js"
           },
           "symbols": {
             "Sheet": [
               "@nyc-tron/ui/dist/components/overlays/Sheet.d.ts#Sheet"
+            ],
+            "SheetController": [
+              "@nyc-tron/ui/dist/components/overlays/Sheet.types.d.ts#SheetController"
             ],
             "SheetProps": [
               "@nyc-tron/ui/dist/components/overlays/Sheet.types.d.ts#SheetProps"
@@ -16879,9 +16883,9 @@
         "@nyc-tron/core/dist/overlays.d.ts#Rect2D"
       ]
     },
-    "@nyc-tron/ui/dist/components/overlays/Dialog.types.d.ts#DialogProps": {
+    "@nyc-tron/ui/dist/components/overlays/Dialog.types.d.ts#DialogOptions": {
       "signatures": [
-        "export interface DialogProps {\n    ref?: Ref<ComponentRef<typeof View>>;\n    open: boolean;\n    onOpenChange: (open: boolean) => void;\n    title: string;\n    description?: string;\n    children?: ReactNode;\n    footer?: ReactNode;\n    dismissible?: boolean;\n    closeOnBackdrop?: boolean;\n    busy?: boolean;\n    size?: DialogSize;\n    initialFocusRef?: RefObject<{\n        focus?: () => void;\n    } | null>;\n    onDismiss?: (reason: DialogDismissReason) => void;\n    safeAreaInsets?: DialogInsets;\n    reduceMotion?: boolean;\n    backdropLabel?: string;\n    role?: \"dialog\" | \"alertdialog\";\n    testID?: string;\n    className?: string;\n    overlayClassName?: string;\n    contentClassName?: string;\n    titleClassName?: string;\n    descriptionClassName?: string;\n    bodyClassName?: string;\n    footerClassName?: string;\n    unstyled?: boolean;\n    colorScheme?: \"light\" | \"dark\";\n}"
+        "interface DialogOptions {\n    ref?: Ref<ComponentRef<typeof View>>;\n    open: boolean;\n    onOpenChange: (open: boolean) => void;\n    showCloseButton?: boolean;\n    closeButtonLabel?: string;\n    description?: string;\n    children?: ReactNode;\n    footer?: ReactNode;\n    dismissible?: boolean;\n    closeOnBackdrop?: boolean;\n    busy?: boolean;\n    size?: DialogSize;\n    initialFocusRef?: RefObject<{\n        focus?: () => void;\n    } | null>;\n    onDismiss?: (reason: DialogDismissReason) => void;\n    safeAreaInsets?: DialogInsets;\n    reduceMotion?: boolean;\n    backdropLabel?: string;\n    role?: \"dialog\" | \"alertdialog\";\n    testID?: string;\n    className?: string;\n    overlayClassName?: string;\n    contentClassName?: string;\n    titleClassName?: string;\n    descriptionClassName?: string;\n    bodyClassName?: string;\n    footerClassName?: string;\n    unstyled?: boolean;\n    colorScheme?: \"light\" | \"dark\";\n}"
       ],
       "references": [
         "@nyc-tron/ui/dist/components/overlays/dialog-model.d.ts#DialogDismissReason",
@@ -16894,11 +16898,20 @@
         "react-native@0.88.1/types_generated/Libraries/Components/View/View.d.ts#$$View"
       ]
     },
-    "@nyc-tron/ui/dist/components/overlays/Dialog.web.d.ts#Dialog": {
+    "@nyc-tron/ui/dist/components/overlays/Dialog.types.d.ts#DialogProps": {
       "signatures": [
-        "export declare function Dialog({ ref, open, onOpenChange, title, description, children, footer, dismissible, closeOnBackdrop, busy, size, initialFocusRef, onDismiss, safeAreaInsets, reduceMotion, backdropLabel, role, testID, className, overlayClassName, contentClassName, titleClassName, descriptionClassName, bodyClassName, footerClassName, unstyled, colorScheme: _colorScheme, }: DialogProps): import(\"react\").JSX.Element;"
+        "export type DialogProps = DialogOptions & ({\n    title: string;\n    accessibilityLabel?: string;\n} | {\n    title?: undefined;\n    accessibilityLabel: string;\n});"
       ],
       "references": [
+        "@nyc-tron/ui/dist/components/overlays/Dialog.types.d.ts#DialogOptions"
+      ]
+    },
+    "@nyc-tron/ui/dist/components/overlays/Dialog.web.d.ts#Dialog": {
+      "signatures": [
+        "export declare function Dialog({ ref, open, onOpenChange, title, accessibilityLabel, showCloseButton, closeButtonLabel, description, children, footer, dismissible, closeOnBackdrop, busy, size, initialFocusRef, onDismiss, safeAreaInsets, reduceMotion, backdropLabel, role, testID, className, overlayClassName, contentClassName, titleClassName, descriptionClassName, bodyClassName, footerClassName, unstyled, colorScheme: _colorScheme, }: DialogProps): import(\"react\").JSX.Element;"
+      ],
+      "references": [
+        "@nyc-tron/ui/dist/components/overlays/Dialog.types.d.ts#DialogOptions",
         "@nyc-tron/ui/dist/components/overlays/Dialog.types.d.ts#DialogProps",
         "@types/react@19.3.0/index.d.ts#$module",
         "@types/react@19.3.0/index.d.ts#React.JSX",
@@ -16921,7 +16934,7 @@
     },
     "@nyc-tron/ui/dist/components/overlays/Lightbox.shared.d.ts#LightboxProps": {
       "signatures": [
-        "export interface LightboxProps extends Pick<DialogProps, \"title\" | \"safeAreaInsets\" | \"colorScheme\" | \"reduceMotion\" | \"size\" | \"testID\" | \"contentClassName\"> {\n    images: readonly (string | LightboxImage)[];\n    initialIndex?: number;\n    open: boolean;\n    onClose: () => void;\n    labels?: LightboxLabels;\n}"
+        "export interface LightboxProps extends Pick<DialogProps, \"safeAreaInsets\" | \"colorScheme\" | \"reduceMotion\" | \"size\" | \"testID\" | \"contentClassName\"> {\n    title: string;\n    images: readonly (string | LightboxImage)[];\n    initialIndex?: number;\n    open: boolean;\n    onClose: () => void;\n    labels?: LightboxLabels;\n}"
       ],
       "references": [
         "@nyc-tron/ui/dist/components/overlays/Dialog.types.d.ts#DialogProps",
@@ -17005,7 +17018,7 @@
     },
     "@nyc-tron/ui/dist/components/overlays/Sheet.d.ts#Sheet": {
       "signatures": [
-        "export declare function Sheet({ ref, open, onOpenChange, title, children, snapPoints, dismissible, closeLabel, closeIcon, colorScheme, testID, className, headerClassName, titleClassName, closeClassName, bodyClassName, unstyled, }: SheetProps): import(\"react\").JSX.Element;"
+        "export declare function Sheet(props: SheetProps): import(\"react\").JSX.Element;"
       ],
       "references": [
         "@nyc-tron/ui/dist/components/overlays/Sheet.types.d.ts#SheetProps",
@@ -17014,16 +17027,25 @@
         "@types/react@19.3.0/index.d.ts#React.JSX.Element"
       ]
     },
+    "@nyc-tron/ui/dist/components/overlays/Sheet.types.d.ts#SheetController": {
+      "signatures": [
+        "export interface SheetController {\n    present(index?: number): boolean;\n    dismiss(): boolean;\n    snapToIndex(index: number): boolean;\n}"
+      ],
+      "references": []
+    },
     "@nyc-tron/ui/dist/components/overlays/Sheet.types.d.ts#SheetProps": {
       "signatures": [
-        "export interface SheetProps {\n    ref?: Ref<ComponentRef<typeof View>>;\n    open: boolean;\n    onOpenChange: (open: boolean) => void;\n    title: string;\n    children?: ReactNode;\n    snapPoints?: readonly SheetSnapPoint[];\n    dismissible?: boolean;\n    closeLabel: string;\n    closeIcon?: ReactNode;\n    colorScheme?: \"light\" | \"dark\";\n    testID?: string;\n    className?: string;\n    headerClassName?: string;\n    titleClassName?: string;\n    closeClassName?: string;\n    bodyClassName?: string;\n    unstyled?: boolean;\n}"
+        "export interface SheetProps {\n    ref?: Ref<ComponentRef<typeof View>>;\n    controllerRef?: Ref<SheetController>;\n    open?: boolean;\n    defaultOpen?: boolean;\n    onOpenChange?: (open: boolean) => void;\n    title: string;\n    children?: ReactNode;\n    snapPoints?: readonly SheetSnapPoint[];\n    dismissible?: boolean;\n    closeLabel: string;\n    closeIcon?: ReactNode;\n    colorScheme?: \"light\" | \"dark\";\n    bodyMode?: \"scroll\" | \"custom\";\n    snapLabel?: string;\n    testID?: string;\n    style?: StyleProp<ViewStyle>;\n    className?: string;\n    headerClassName?: string;\n    titleClassName?: string;\n    closeClassName?: string;\n    bodyClassName?: string;\n    unstyled?: boolean;\n}"
       ],
       "references": [
+        "@nyc-tron/ui/dist/components/overlays/Sheet.types.d.ts#SheetController",
         "@nyc-tron/ui/dist/components/overlays/sheet-model.d.ts#SheetSnapPoint",
         "@types/react@19.3.0/index.d.ts#React.ComponentRef",
         "@types/react@19.3.0/index.d.ts#React.ReactNode",
         "@types/react@19.3.0/index.d.ts#React.Ref",
-        "react-native@0.88.1/types_generated/Libraries/Components/View/View.d.ts#$$View"
+        "react-native@0.88.1/types_generated/Libraries/Components/View/View.d.ts#$$View",
+        "react-native@0.88.1/types_generated/Libraries/StyleSheet/StyleSheetTypes.d.ts#StyleProp",
+        "react-native@0.88.1/types_generated/Libraries/StyleSheet/StyleSheetTypes.d.ts#ViewStyle"
       ]
     },
     "@nyc-tron/ui/dist/components/overlays/anchored-popover-types.d.ts#PopoverAnchorProps": {

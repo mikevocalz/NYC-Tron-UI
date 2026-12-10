@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import {
   canDismiss, dialogMaxWidth, DIALOG_MAX_WIDTH, dialogFramePadding, dialogAnimation, alertInitialFocus,
-  alertAction, prefersSystemAlert, composeDialogProperties, TABBABLE_SELECTOR,
+  alertAction, dialogNaming, prefersSystemAlert, composeDialogProperties, TABBABLE_SELECTOR,
 } from "../src/components/overlays/dialog-model.ts";
 import { createPortalStore } from "../src/components/overlays/portal-store.ts";
 
@@ -164,7 +164,7 @@ test("Dialog and AlertDialog forks: same runtime names, native forks on @expo/ui
     assert.ok(native.includes('from "@expo/ui/jetpack-compose"'),name+" Compose");
     assert.ok(!web.includes("@expo/ui"),name+" web fork stays RN-only");
     assert.ok(native.includes(`from "./${name}.web.tsx"`),name+" kit fallback for hosts without Expo UI");
-    assert.ok(src(`${name}.types.ts`).includes(`export interface ${name}Props`));
+    assert.match(src(`${name}.types.ts`),new RegExp(`export (?:interface|type) ${name}Props\\b`));
   }
   const dialogNative=src("Dialog.native.tsx");
   assert.ok(dialogNative.includes("BasicAlertDialog")&&dialogNative.includes("BottomSheet"));
@@ -189,7 +189,7 @@ test("kit Dialog source contract: modal semantics, keyboard, focus, tokens",()=>
     assert.match(header(src(file)),PROVENANCE,file+" provenance names source, upstream commit, copyright and changes");
   }
   assert.match(header(web),/^Behaviour adapted from NYC-MON packages\/ui\/Dialog\.tsx \(MIT\)/);
-  for(const needle of ["role={role}","aria-modal","aria-labelledby={titleId}","accessibilityViewIsModal",
+  for(const needle of ["role={role}","aria-modal","aria-labelledby={name.heading&&!name.label?titleId:undefined}","accessibilityViewIsModal",
     'accessibilityRole="header"',"accessibilityState={{busy}}","onAccessibilityEscape","onRequestClose={onRequestClose}",
     'data.key==="Escape"','data.key!=="Tab"',"cycleFocusIndex(","useRestoreFocus(open)","TABBABLE_SELECTOR",
     "isReduceMotionEnabled","reduceMotionChanged","animationType={animationType}","focusable={false}",
@@ -224,7 +224,7 @@ test("Portal reads its registry through useSyncExternalStore, not useState",()=>
   assert.ok(!portal.includes("useState"));
   assert.ok(portal.includes('name="root"')&&portal.includes('host="root"'));
   assert.ok(portal.includes("present?null:<>{children}</>"),"in-place fallback without a host");
-  assert.ok(portal.includes('pointerEvents:"box-none"'));
+  assert.match(portal, /pointerEvents:\s*"box-none"/);
   assert.ok(!/import[^;]*\bModal\b/.test(portal)&&!portal.includes("<Modal"),"Portal never uses Modal");
   assert.ok(!src("portal-store.ts").includes('from "react'),"store is framework-free");
 });
@@ -240,4 +240,13 @@ test("overlay subpaths are exported with web and native forks",()=>{
     assert.match(entry.types,/\.web\.d\.ts$/,sub);
   }
   assert.ok(pkg.exports["./components/overlays/Portal"],"Portal");
+});
+
+test("a titleless Dialog requires an accessible label, while its title remains a heading when present",()=>{
+  assert.deepEqual(dialogNaming("Rename file",undefined),{heading:"Rename file",label:undefined});
+  assert.deepEqual(dialogNaming(" ", " Name the file "),{heading:undefined,label:"Name the file"});
+  assert.deepEqual(dialogNaming("Rename file","Edit file name"),{heading:"Rename file",label:"Edit file name"});
+  assert.throws(()=>dialogNaming(undefined,"  "),/needs a title or accessibilityLabel/);
+  assert.deepEqual(dialogNaming("",undefined,false),{heading:undefined,label:undefined});
+  assert.throws(()=>dialogNaming("",undefined,true),/needs a title or accessibilityLabel/);
 });
