@@ -24,7 +24,19 @@ test('every current component export is inventoried across workspace and desktop
   assert.ok(m.components.every(e => !e.importPath.includes('/components/forge/')), 'editor controls belong to @nitro-forge/editor-controls (D10)');
   assert.equal(m.components.filter(e => e.proposedStability === 'stable').length, 10);
   assert.equal(m.summary.proposedStableIdentityCount, 5);
-  assert.ok(m.components.every(e => e.stability === null && e.ownerConfirmation === 'pending'));
+  // The generator never decides labels: they are null until the tracked owner
+  // review is confirmed, and then exactly the labels that review records.
+  const review = json('docs/library/stability-review.json');
+  if (review.status === 'pending') assert.ok(m.components.every(e => e.stability === null && e.ownerConfirmation === 'pending'));
+  else {
+    assert.equal(review.status, 'confirmed');
+    assert.equal(m.ownerConfirmation, 'confirmed');
+    assert.ok(m.components.every(e => e.ownerConfirmation === 'confirmed' && e.stability === review.approval.labels[e.id]));
+    assert.deepEqual(m.components.filter(e => e.stability === 'stable').map(e => e.id), [
+      '@nyc-tron/ui#Button', '@nyc-tron/ui#Card', '@nyc-tron/ui#TextField',
+      '@nyc-tron/ui/components/Button#Button', '@nyc-tron/ui/components/Card#Card', '@nyc-tron/ui/components/TextField#TextField']);
+    assert.ok(m.components.filter(e => e.stability === 'stable').every(e => e.proposedStability === 'stable'), 'a confirmed stable label must have been proposed as stable');
+  }
   for (const name of ['FieldGroup', 'AdaptiveColumns']) assert.ok(m.components.some(e => e.symbol === name));
   for (const [a, b] of [['NumericScrubField', 'PrecisionScrubber'], ['TronIcon', 'ForgeIcon']]) {
     const aa = m.components.find(e => e.symbol === a), bb = m.components.find(e => e.symbol === b);
