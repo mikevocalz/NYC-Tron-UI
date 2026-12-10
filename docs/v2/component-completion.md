@@ -8,8 +8,8 @@ inventory is 214 exports across 11 component-producing packages.
 The [completeness report](../library/completeness.json) retains all 214 audit
 rows and names the outstanding work. Its source commit is the integrated
 baseline. The [Expo UI report](../library/expo-ui-coverage.json) compares the
-installed 58.0.28 sources with 59.0.0: 118 mapped exports, 15 layout mappings,
-eight upstream infrastructure entries, and 73 missing rows with reasons.
+installed 58.0.28 sources with 59.0.0: 120 mapped exports, 15 layout mappings,
+eight upstream infrastructure entries, and 71 missing rows with reasons.
 Both Expo versions expose the same 214 named component exports in scope.
 A mapping identifies an owner for the core task. It does not certify parity.
 
