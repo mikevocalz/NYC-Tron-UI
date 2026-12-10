@@ -89,12 +89,12 @@ test('Android uses the emulator keyboard command without changing the route asse
 test('hosted CI runs the overlay flow after both proofs, reusing their simulator and emulator', () => {
   const workflow = read('../../.github/workflows/kitchen-sink.yml');
   const commands = workflow.split('\n').filter(line => line.includes('node tooling/kitchen-sink/native-proof.mjs'));
-  assert.equal(commands.length, 4);
+  assert.equal(commands.length, 6);
   assert.match(commands[0], /--platform android --device emulator-5554 .*--output "\$RUNNER_TEMP\/proof"$/);
   assert.match(commands[1], /--platform android --device emulator-5554 .*--suite route-alert --output "\$RUNNER_TEMP\/proof\/overlay"$/);
-  assert.match(commands[2], /--platform ios --app "\$app" .*--output "\$RUNNER_TEMP\/proof"$/);
-  assert.match(commands[3], /--platform ios --after "\$RUNNER_TEMP\/proof" .*--suite route-alert --output "\$RUNNER_TEMP\/proof\/overlay"$/);
-  assert.doesNotMatch(commands[3], /--app|--device/);
+  assert.match(commands[3], /--platform ios --app "\$app" .*--output "\$RUNNER_TEMP\/proof"$/);
+  assert.match(commands[4], /--platform ios --after "\$RUNNER_TEMP\/proof" .*--suite route-alert --output "\$RUNNER_TEMP\/proof\/overlay"$/);
+  assert.doesNotMatch(commands[4], /--app|--device/);
 });
 
 test('the iOS supplemental run can only reuse both checksum-bound reports from the same tested install and target', t => {

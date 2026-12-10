@@ -131,6 +131,7 @@ jobs:
             adb install -r "$RUNNER_TEMP/consumer/android/app/build/outputs/apk/release/app-release.apk"
             node tooling/kitchen-sink/native-proof.mjs --consumer "$RUNNER_TEMP/consumer" --platform android --device emulator-5554 --maestro "$RUNNER_TEMP/maestro/maestro/bin/maestro" --output "$RUNNER_TEMP/proof"
             node tooling/kitchen-sink/native-proof.mjs --consumer "$RUNNER_TEMP/consumer" --platform android --device emulator-5554 --maestro "$RUNNER_TEMP/maestro/maestro/bin/maestro" --suite route-alert --output "$RUNNER_TEMP/proof/overlay"
+            node tooling/kitchen-sink/native-proof.mjs --consumer "$RUNNER_TEMP/consumer" --platform android --device emulator-5554 --maestro "$RUNNER_TEMP/maestro/maestro/bin/maestro" --suite sheet-dialog --output "$RUNNER_TEMP/proof/sheet-dialog"
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -190,6 +191,7 @@ jobs:
           test -n "$app"
           node tooling/kitchen-sink/native-proof.mjs --consumer "$RUNNER_TEMP/consumer" --platform ios --app "$app" --maestro "$RUNNER_TEMP/maestro/maestro/bin/maestro" --output "$RUNNER_TEMP/proof"
           node tooling/kitchen-sink/native-proof.mjs --consumer "$RUNNER_TEMP/consumer" --platform ios --after "$RUNNER_TEMP/proof" --maestro "$RUNNER_TEMP/maestro/maestro/bin/maestro" --suite route-alert --output "$RUNNER_TEMP/proof/overlay"
+          node tooling/kitchen-sink/native-proof.mjs --consumer "$RUNNER_TEMP/consumer" --platform ios --after "$RUNNER_TEMP/proof" --maestro "$RUNNER_TEMP/maestro/maestro/bin/maestro" --suite sheet-dialog --output "$RUNNER_TEMP/proof/sheet-dialog"
       - uses: actions/upload-artifact@v4
         if: always()
         with:

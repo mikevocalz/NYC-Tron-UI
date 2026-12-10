@@ -1,5 +1,5 @@
-import { useRef } from 'react';
-import { Modal, ScrollView, Text, View } from 'react-native';
+import { useRef, type ComponentRef } from 'react';
+import { Modal, Platform, ScrollView, Text, View, useWindowDimensions } from 'react-native';
 import { SafeAreaProvider, SafeAreaView } from 'react-native-safe-area-context';
 import { useStore } from 'zustand';
 import { createStore } from 'zustand/vanilla';
@@ -17,6 +17,7 @@ const snapPoints = ['half', 'full'] as const;
 
 type OverlayState = {
   sheetOpen: boolean;
+  sheetFrame: { sequence: number; top: number; height: number } | null;
   requestedHeight: 'Half height' | 'Full height';
   departure: string;
   destination: string;
@@ -32,7 +33,7 @@ type OverlayState = {
 
 function createOverlayStore() {
   return createStore<OverlayState>(() => ({
-    sheetOpen: false, requestedHeight: 'Half height', departure: '', destination: '',
+    sheetOpen: false, sheetFrame: null, requestedHeight: 'Half height', departure: '', destination: '',
     accessNotes: '', planResult: 'No route added.', dialogOpen: false,
     dialogResult: 'Review is closed.', routeOpen: false, draft: '', confirmOpen: false,
     discardResult: 'No discard requested.',
@@ -52,6 +53,18 @@ export function OverlayFixtures() {
   const store = local.current;
   const state = useStore(store);
   const controller = useRef<SheetController>(null);
+  const sheetSurface = useRef<ComponentRef<typeof View>>(null);
+  const { height: viewportHeight } = useWindowDimensions();
+  const native = Platform.OS !== 'web';
+
+  const measureSheet = () => {
+    sheetSurface.current?.measureInWindow((_x, y, _width, height) => {
+      if (!Number.isFinite(y) || !Number.isFinite(height) || height <= 0) return;
+      store.setState(({ sheetFrame }) => ({
+        sheetFrame: { sequence: (sheetFrame?.sequence ?? 0) + 1, top: Math.round(y), height: Math.round(height) },
+      }));
+    });
+  };
 
   const requestHeight = (index: 0 | 1, present: boolean) => {
     const accepted = present ? controller.current?.present(index) : controller.current?.snapToIndex(index);
@@ -112,7 +125,7 @@ export function OverlayFixtures() {
       <PortalHost name={confirmationHost} fill={false} testID="kitchen-alert-root-host" />
     </View>
 
-    <Sheet controllerRef={controller} title="Plan a route" closeLabel="Close route sheet" snapLabel="Route sheet height"
+    <Sheet ref={sheetSurface} controllerRef={controller} title="Plan a route" closeLabel="Close route sheet" snapLabel="Route sheet height"
       snapPoints={snapPoints} testID="kitchen-route-sheet" onOpenChange={sheetOpen => store.setState({ sheetOpen })}>
       <View {...classes('gap-4')}>
         <View {...classes('flex-row flex-wrap gap-3')}>
@@ -122,10 +135,21 @@ export function OverlayFixtures() {
         <Text testID="kitchen-sheet-height-request" accessibilityLiveRegion="polite" {...classes('text-base text-text')}>
           Requested height: {state.requestedHeight}
         </Text>
+        {native && <View {...classes('gap-2')}>
+          <Button title="Measure sheet frame" testID="kitchen-sheet-measure" variant="ghost" onPress={measureSheet} />
+          <Text testID="kitchen-sheet-frame" {...classes('text-sm text-text-muted')}>
+            {state.sheetFrame ? `Sheet frame ${state.sheetFrame.sequence}: ${state.sheetFrame.top},${state.sheetFrame.height}` : 'No sheet frame measured.'}
+          </Text>
+        </View>}
         <TextField id="overlays-departure" testID="kitchen-sheet-departure" label="Starting point"
           placeholder="Enter starting point" value={state.departure} onChangeText={departure => store.setState({ departure })} />
         <TextField id="overlays-destination" testID="kitchen-sheet-destination" label="Destination"
           placeholder="Enter destination" value={state.destination} onChangeText={destination => store.setState({ destination })} />
+        {native && <View style={{ minHeight: viewportHeight * 0.45 }} {...classes('gap-3')}>
+          <Text accessibilityRole="header" {...classes('text-base font-semibold text-text')}>Prepare the visit</Text>
+          <Text {...classes('text-base leading-6 text-text-muted')}>Check the entrance and opening hours before leaving. Note the closest accessible door, lifts and places to take a break.</Text>
+          <Text {...classes('text-base leading-6 text-text-muted')}>If the main entrance is closed, record the alternative route and tell the group where to meet.</Text>
+        </View>}
         <TextField id="overlays-access" testID="kitchen-sheet-notes" label="Access notes"
           placeholder="Add entrance or access details" value={state.accessNotes} onChangeText={accessNotes => store.setState({ accessNotes })} multiline />
         <Text testID="kitchen-sheet-plan-result" accessibilityLiveRegion="polite" {...classes('text-base text-text')}>{state.planResult}</Text>

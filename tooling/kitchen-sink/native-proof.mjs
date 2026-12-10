@@ -8,6 +8,7 @@ import { requireKitchenIosExecutionTarget } from './ios-execution-target.mjs';
 import { COMPONENT_CONTRACTS, MODES, importFor } from './contracts.mjs';
 import { nativeFlow } from './native-flow.mjs';
 import { ROUTE_ALERT_SCREENSHOTS, routeAlertNativeFlow } from './native-flow-route-alert.mjs';
+import { SHEET_DIALOG_SCREENSHOTS, sheetDialogNativeFlow } from './native-flow-sheet-dialog.mjs';
 import { prepareKitchenIos } from './prepare-ios.mjs';
 import { sha256, verifyInstalledConsumer } from './prepare-consumer.mjs';
 import { KITCHEN_FLOW_TIMEOUT_MS, maestroEnvironment, verifyMaestroVersion } from './maestro-version.mjs';
@@ -119,16 +120,31 @@ function proveRouteAlert({ device, platform, maestro, output, candidate }) {
   return summary;
 }
 
+function proveSheetDialog({ device, platform, maestro, output, candidate }) {
+  const suite = 'sheet-dialog', directory = join(output, suite);
+  const run = runMaestroFlow({ device, platform, directory, maestro, source: sheetDialogNativeFlow(platform), label: `${platform}/${suite}` });
+  const artifact = absolute => ({ path: relative(output, absolute), sha256: sha256(readFileSync(absolute)) });
+  const summary = { status: 'passed', suite, platform, candidate,
+    ...(run.executionTarget ? { executionTarget: run.executionTarget } : { device }), executedFlows: run.verdict.executed,
+    artifacts: [artifact(run.flow), artifact(run.junit), artifact(run.log), artifact(join(output, 'maestro-version.json'))],
+    screenshots: SHEET_DIALOG_SCREENSHOTS.map(name => artifact(screenshot(directory, name))),
+    limits: ['Hosted simulator or emulator only. Native screen-reader speech and physical hardware are not tested.'] };
+  writeFileSync(join(output, 'sheet-dialog-results.json'), JSON.stringify(summary, null, 2) + '\n');
+  console.log(`Kitchen ${platform} ${suite}: one executed passing supplemental Maestro flow.`);
+  return summary;
+}
+
 /** Creates the disposable CI iOS target or uses an already installed release app.
  * Local device installation/launch and interactive QA use Argent. */
 export function proveNative({ consumer, platform, device, app, after, maestro, output, suite }) {
-  const routeAlert = suite === 'route-alert';
-  if (suite !== undefined && !routeAlert) throw new Error('Unknown supplemental native suite');
-  if (after && (!routeAlert || platform !== 'ios' || app || device ||
+  const routeAlert = suite === 'route-alert', sheetDialog = suite === 'sheet-dialog';
+  const supplemental = routeAlert || sheetDialog;
+  if (suite !== undefined && !supplemental) throw new Error('Unknown supplemental native suite');
+  if (after && (!supplemental || platform !== 'ios' || app || device ||
       process.platform !== 'darwin' || process.env.GITHUB_ACTIONS !== 'true' || !process.env.RUNNER_TEMP)) {
-    throw new Error('Prior proof reuse requires the hosted iOS route-alert suite');
+    throw new Error('Prior proof reuse requires the hosted iOS ' + (suite ?? 'supplemental') + ' suite');
   }
-  if (routeAlert && platform === 'ios' && !app && !after) throw new Error('The iOS route-alert suite needs a hosted app or verified prior proof');
+  if (supplemental && platform === 'ios' && !app && !after) throw new Error(`The iOS ${suite} suite needs a hosted app or verified prior proof`);
   if (!['ios', 'android'].includes(platform) || !maestro || (app ? platform !== 'ios' || device : (!device && !after))) {
     throw new Error('Native proof needs a platform, a Maestro executable and either an explicit device or a hosted iOS build');
   }
@@ -148,6 +164,7 @@ export function proveNative({ consumer, platform, device, app, after, maestro, o
   verifyMaestroVersion({ maestro, output });
   if (app) device = prepareKitchenIos({ app }).udid;
   if (routeAlert) return proveRouteAlert({ device, platform, maestro, output, candidate });
+  if (sheetDialog) return proveSheetDialog({ device, platform, maestro, output, candidate });
   for (const mode of MODES) {
     const directory = join(output, mode);
     const run = runMaestroFlow({ device, platform, directory, maestro, source: nativeFlow(mode), label: `${platform}/${mode}` });
@@ -178,7 +195,7 @@ if (isMainModule(import.meta.url)) {
   const args = process.argv.slice(2), options = {};
   for (let index = 0; index < args.length; index += 2) {
     const key = args[index]?.replace(/^--/, '');
-    if (!['consumer', 'platform', 'device', 'app', 'after', 'maestro', 'output', 'suite'].includes(key) || !args[index + 1] || options[key]) throw new Error('Usage: --consumer <dir> --platform ios|android (--device <id> | --app <hosted-ios-build> | --after <ios-proof>) --maestro <executable> --output <dir> [--suite route-alert]');
+    if (!['consumer', 'platform', 'device', 'app', 'after', 'maestro', 'output', 'suite'].includes(key) || !args[index + 1] || options[key]) throw new Error('Usage: --consumer <dir> --platform ios|android (--device <id> | --app <hosted-ios-build> | --after <ios-proof>) --maestro <executable> --output <dir> [--suite route-alert|sheet-dialog]');
     options[key] = args[index + 1];
   }
   proveNative(options);
