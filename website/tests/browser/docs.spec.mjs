@@ -10,6 +10,20 @@ test('all manifest component routes render their exact import, generated props, 
 });
 test('documented example works, search has an empty state, and state survives responsive resizing',async({page})=>{
  await page.goto('/');await page.getByRole('button',{name:'Try Button',exact:true}).click();await expect(page.getByTestId('press-result')).toHaveText('Pressed 1 time');await page.setViewportSize({width:390,height:844});await expect(page.getByTestId('press-result')).toHaveText('Pressed 1 time');await page.getByRole('button',{name:'Try Button',exact:true}).click();await expect(page.getByTestId('press-result')).toHaveText('Pressed 2 times');await page.getByRole('textbox',{name:'Search components'}).fill('not-a-component-xyz');await expect(page.getByRole('navigation',{name:'Component directory'})).toContainText('No components match');await page.getByRole('textbox',{name:'Search components'}).fill('TextField');await page.getByRole('navigation',{name:'Component directory'}).getByRole('link').first().click();await expect(page.getByRole('heading',{level:1})).toHaveText('TextField');await page.getByRole('textbox',{name:'Project name',exact:true}).fill('Retained draft');await page.setViewportSize({width:1440,height:1000});await expect(page.getByRole('textbox',{name:'Project name',exact:true})).toHaveValue('Retained draft');
+ await test.step('the live navigation rail receives keyboard focus and requests selection',async()=>{
+  const rail=index.components.find(c=>c.id==='@nyc-tron/ui/components/NavigationRail#NavigationRail');
+  await page.goto(`/components/${rail.slug}/`);
+  const overview=page.getByRole('tab',{name:'Overview',exact:true});
+  const details=page.getByRole('tab',{name:'Details',exact:true});
+  await expect(overview).toHaveAttribute('aria-selected','true');
+  await overview.focus();
+  await overview.press('ArrowDown');
+  await expect(details).toBeFocused();
+  await expect(overview).toHaveAttribute('aria-selected','true');
+  await details.press('Space');
+  await expect(details).toHaveAttribute('aria-selected','true');
+  await expect(page.getByTestId('component-demo')).toContainText('Selected: details');
+ });
 });
 test('all nine guides render and the copyable install example is exact',async({page,request})=>{
  for(const g of index.guides){await page.goto(`/guides/${g.slug}/`);await expect(page.getByRole('heading',{level:1})).toHaveText(g.title);}

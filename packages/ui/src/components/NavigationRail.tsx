@@ -1,9 +1,53 @@
-import type { ReactNode } from "react";
 import {
-  Pressable,Text,View,
+  createContext,useCallback,useContext,useLayoutEffect,useRef,useSyncExternalStore,
+  type ComponentRef,type ReactNode,type Ref
+} from "react";
+import {
+  I18nManager,Platform,Pressable,StyleSheet,Text,View,
   type ViewProps
 } from "react-native";
+import { domIsRTL,isModified,nextChoiceIndex,rovingStop,webKey } from "./forms/choice-keys.ts";
 import { joinClasses } from "./styles.ts";
+import type { LocalStore } from "./local-store.ts";
+
+type RailEdge = "left"|"right";
+const RailPlacement = createContext<{edge:RailEdge;rtl:boolean}|undefined>(undefined);
+
+// The root UI import works without Zustand, so these snapshots have no runtime peer.
+function useNavigationStore<T>(initial:()=>T):readonly [T,LocalStore<T>]{
+  const instance=useRef<LocalStore<T>|null>(null);
+  if(!instance.current){
+    let snapshot=initial();
+    const listeners=new Set<()=>void>();
+    instance.current={
+      get:()=>snapshot,
+      set(next){
+        const value=typeof next==="function"?(next as (previous:T)=>T)(snapshot):next;
+        if(Object.is(snapshot,value))return;
+        snapshot=value;
+        for(const listener of [...listeners])listener();
+      },
+      subscribe(listener){
+        listeners.add(listener);
+        return ()=>{listeners.delete(listener);};
+      },
+    };
+  }
+  const store=instance.current;
+  return [useSyncExternalStore(store.subscribe,store.get,store.get),store];
+}
+
+function useHostView(ref:Ref<ComponentRef<typeof View>>|undefined){
+  const host=useRef<ComponentRef<typeof View>|null>(null);
+  const connect=useCallback((node:ComponentRef<typeof View>|null)=>{
+    host.current=node;
+    if(typeof ref==="function"){
+      const cleanup=ref(node);
+      if(cleanup)return ()=>{host.current=null;cleanup();};
+    }else if(ref)ref.current=node;
+  },[ref]);
+  return [host,connect] as const;
+}
 
 export interface NavigationItem {
   readonly id:string;
@@ -13,64 +57,148 @@ export interface NavigationItem {
 }
 export interface NavigationRailProps extends Omit<ViewProps,"children"> {
   items:readonly NavigationItem[];
-  selectedId:string|null;
-  onSelectionChange:(id:string)=>void;
-  /** Collapses LABELS only, never primary actions or hit targets. */
+  /** The active destination. Omit to let the rail own selection. */
+  selectedId?:string|null;
+  defaultSelectedId?:string|null;
+  onSelectionChange?:(id:string)=>void;
+  /** Collapses labels, retaining a glyph and the full hit area. */
   collapsed?:boolean;
   className?:string;
   unstyled?:boolean;
   itemClassName?:string;
   selectedItemClassName?:string;
   labelClassName?:string;
-  /** Caller provides the actual OS-backed navigation policy. */
-  edge:"left"|"right";
+  /** Inner border placement when standalone. NavigationShell owns the composed edge. */
+  edge?:RailEdge;
+  /** The same enclosing view receives style, className and testID. */
+  ref?:Ref<ComponentRef<typeof View>>;
 }
+
 /** Shared semantic rail; never determines hardware identity from width. */
 export function NavigationRail({
-  items,selectedId,onSelectionChange,collapsed=false,edge,
-  className,unstyled=false,itemClassName,selectedItemClassName,labelClassName,style,...rest
+  items,selectedId,defaultSelectedId=null,onSelectionChange,collapsed=false,edge,
+  className,unstyled=false,itemClassName,selectedItemClassName,labelClassName,style,ref,onBlur,...rest
 }:NavigationRailProps) {
+  const placement=useContext(RailPlacement), physicalEdge=placement?.edge??edge??"left";
+  const [host,connect]=useHostView(ref);
+  const web=Platform.OS==="web", ios=Platform.OS==="ios";
+  const refs=useRef<(ComponentRef<typeof Pressable>|null)[]>([]);
+  const [local,store]=useNavigationStore<{focused:string|null;selected:string|null}>(()=>({
+    focused:null,selected:defaultSelectedId,
+  }));
+  const selected=selectedId===undefined?local.selected:selectedId;
+  const disabled=items.map(item=>!!item.disabled);
+  const activeIndex=items.findIndex(item=>item.id===selected);
+  const focusIndex=items.findIndex(item=>item.id===local.focused);
+  const authored=StyleSheet.flatten(style);
+  const ownsWidth=authored?.width!==undefined;
+  const focusedAvailable=focusIndex>=0&&!disabled[focusIndex];
+  const stop=rovingStop(focusedAvailable?focusIndex:activeIndex,disabled);
+  const rtl=authored?.direction==="rtl"||(
+    authored?.direction!=="ltr"&&(placement?.rtl??I18nManager.isRTL)
+  );
+  // Logical widths avoid React Native's optional physical left/right swap.
+  const nativeBorder=web||unstyled?undefined:((physicalEdge==="right")!==rtl
+    ?{borderStartWidth:StyleSheet.hairlineWidth}:{borderEndWidth:StyleSheet.hairlineWidth});
+
+  useLayoutEffect(()=>{
+    if(!web||local.focused===null||focusedAvailable)return;
+    store.set(current=>current.focused!==local.focused?current:{...current,focused:null});
+    const root=host.current;
+    if(!(root instanceof Element))return;
+    const document=root.ownerDocument, active=document.activeElement;
+    // A removed tab can drop browser focus on body without dispatching blur.
+    // Leave focus alone when the app has already moved it outside the rail.
+    const inRail=active!==null&&root.contains(active);
+    if(!inRail&&active!==document.body&&active!==document.documentElement)return;
+    if(stop>=0)refs.current[stop]?.focus();
+    else if(inRail&&active instanceof HTMLElement)active.blur();
+  },[web,local.focused,focusedAvailable,stop,store,host]);
+
+  const rememberFocus=(id:string|null)=>store.set(current=>
+    current.focused===id?current:{...current,focused:id});
+  const press=(id:string)=>{
+    if(selectedId===undefined)store.set(current=>
+      current.selected===id?current:{...current,selected:id});
+    onSelectionChange?.(id);
+  };
+  const onKeyDown=(index:number)=>(event:unknown)=>{
+    const key=webKey(event);
+    if(disabled[index]||isModified(key)||key.shiftKey)return;
+    // Judge activation modifiers at keydown, before any modifier is released.
+    if(key.key==="Enter"||key.key===" "||key.key==="Spacebar"){
+      key.preventDefault();
+      const item=items[index];
+      if(item&&!(event as {repeat?:boolean}).repeat)press(item.id);
+      return;
+    }
+    const next=nextChoiceIndex(index,key.key,disabled,{axis:"vertical"});
+    if(next===null)return;
+    key.preventDefault();
+    refs.current[next]?.focus();
+  };
+
   return (
     <View
       {...rest}
+      ref={connect}
       {...{className:joinClasses(
-        "shrink-0 items-center gap-1",collapsed?"w-16":"w-52",
+        "items-center",!unstyled&&"gap-1",
+        !unstyled&&!ownsWidth&&(collapsed?"w-16":"w-52"),
         !unstyled&&"bg-surface-raised py-3",
-        !unstyled&&(edge==="right"?"border-l border-border":"border-r border-border"),
+        !unstyled&&"border-border",
+        !unstyled&&web&&(physicalEdge==="right"?"border-l":"border-r"),
         className
       )}}
-      style={style}
+      style={[{flexShrink:0,minWidth:44},!web&&{direction:rtl?"rtl":"ltr"},nativeBorder,style]}
       accessibilityRole="tablist"
+      {...(ios?{accessibilityRole:"tabbar" as const}:null)}
+      {...(web?{"aria-orientation":"vertical"}:null)}
+      onBlur={web?event=>{
+        const {currentTarget,relatedTarget}=event as unknown as {currentTarget?:Element;relatedTarget?:Node|null};
+        if(!(relatedTarget instanceof Node)||!currentTarget?.contains(relatedTarget))rememberFocus(null);
+        onBlur?.(event);
+      }:onBlur}
     >
-      {items.map(item=> {
-        const selected=item.id===selectedId;
+      {items.map((item,index)=> {
+        const active=item.id===selected;
         return <Pressable
           key={item.id}
-          onPress={()=>onSelectionChange(item.id)}
+          ref={node=>{refs.current[index]=node;}}
+          onPress={event=>{
+            // RN Web also dispatches Enter on keyup. Keep pointer and synthesized clicks.
+            if(!web||event.type!=="keyup")press(item.id);
+          }}
           disabled={item.disabled}
           accessibilityRole="tab"
+          {...(ios?{accessibilityRole:"button" as const}:null)}
           accessibilityLabel={item.label}
-          accessibilityState={{selected,disabled:!!item.disabled}}
-          aria-selected={selected}
-          aria-disabled={!!item.disabled}
+          accessibilityState={{selected:active,disabled:disabled[index]}}
+          aria-selected={active}
+          aria-disabled={item.disabled}
+          {...(web?{onKeyDown:onKeyDown(index),tabIndex:index===stop?0:-1,
+            onFocus:()=>rememberFocus(item.id)}:null)}
+          style={{minHeight:44,minWidth:44}}
           {...{className:joinClasses(
-            "flex-row w-full min-h-11 items-center gap-2",
-            !unstyled&&"rounded-control px-3 focus-visible:ring-2 focus-visible:ring-focus",
-            !unstyled&&(selected?"bg-primary":"bg-transparent"),
-            item.disabled&&"opacity-40",
-            itemClassName,selected&&selectedItemClassName
+            "w-full flex-row items-center",collapsed&&"justify-center",
+            !unstyled&&"gap-2 rounded-control px-3 focus-visible:ring-2 focus-visible:ring-focus",
+            !unstyled&&(active?"bg-primary forced-colors:border-2 forced-colors:border-[Highlight]":"bg-transparent hover:bg-surface-sunken active:bg-surface-sunken"),
+            !unstyled&&item.disabled&&"opacity-40",
+            itemClassName,active&&selectedItemClassName
           )}}
         >
           {item.icon ? <View accessibilityElementsHidden aria-hidden importantForAccessibility="no-hide-descendants">
             {item.icon}
           </View> : null}
-          {!collapsed ?
+          {!collapsed||!item.icon ?
             <Text numberOfLines={1}
+              {...(collapsed?{accessibilityElementsHidden:true,"aria-hidden":true,importantForAccessibility:"no" as const}:null)}
               {...{className:joinClasses(
-                "flex-1",!unstyled&&"text-sm",
-                !unstyled&&(selected?"text-on-primary":"text-text"),labelClassName
+                !collapsed&&"min-w-0 flex-1",!unstyled&&"text-sm",
+                !unstyled&&collapsed&&"font-medium",
+                !unstyled&&(active?"text-on-primary":"text-text"),labelClassName
               )}}
-            >{item.label}</Text> : null}
+            >{collapsed?Array.from(item.label.trim())[0]:item.label}</Text> : null}
         </Pressable>;
       })}
     </View>
@@ -79,25 +207,48 @@ export function NavigationRail({
 export interface NavigationShellProps extends Omit<ViewProps,"children"> {
   children:ReactNode;
   rail:ReactNode;
-  /** Physical placement; independent of text RTL. */
-  edge:"left"|"right";
+  /** Physical placement, independent of text direction. */
+  edge:RailEdge;
   className?:string;
   contentClassName?:string;
+  /** Omit to inherit the web container or native locale direction. */
   isRTL?:boolean;
+  /** The same enclosing view receives style, className and testID. */
+  ref?:Ref<ComponentRef<typeof View>>;
 }
-/**
- * The outer row is explicitly physically LTR to prevent RTL mirroring the
- * rail edge. The content restores its own semantic text/layout direction.
- */
+
+/** Preserves the physical edge without resetting the rail or content locale. */
 export function NavigationShell({
- children,rail,edge,className,contentClassName,isRTL=false,style,...props
+ children,rail,edge,className,contentClassName,isRTL,style,ref,...props
 }:NavigationShellProps){
- return <View {...props}
+ const [host,connect]=useHostView(ref);
+ const web=Platform.OS==="web";
+ const [inheritedRTL,direction]=useNavigationStore(()=>false);
+ const styledDirection=StyleSheet.flatten(style)?.direction;
+ const fallbackRTL=web?inheritedRTL:I18nManager.isRTL;
+ const rtl=isRTL??(styledDirection==="rtl"?true:styledDirection==="ltr"?false:fallbackRTL);
+
+ useLayoutEffect(()=>{
+   if(!web||isRTL!==undefined||styledDirection==="rtl"||styledDirection==="ltr")return;
+   // RN Web has no inherited CSS direction in the native layout event.
+   // Watch the shell's own ancestor chain so locale changes don't need a remount.
+   const node=host.current;
+   if(!(node instanceof Element))return;
+   const sync=()=>direction.set(domIsRTL(node));
+   sync();
+   const observer=new MutationObserver(sync);
+   for(let current:Element|null=node;current;current=current.parentElement){
+     observer.observe(current,{attributes:true,attributeFilter:["dir","class","style"]});
+   }
+   return ()=>observer.disconnect();
+ },[web,isRTL,styledDirection,direction]);
+
+ const directionStyle=isRTL!==undefined||!web?{direction:rtl?"rtl" as const:"ltr" as const}:undefined;
+ const railSlot=<RailPlacement key="rail" value={{edge,rtl}}>{rail}</RailPlacement>;
+ const content=<View key="content" {...{className:joinClasses("min-w-0 flex-1",contentClassName)}}>{children}</View>;
+ return <View {...props} ref={connect}
   {...{className:joinClasses("flex-1",className)}}
-  style={[{flexDirection:"row",direction:"ltr"},style]}>
-    {edge==="left" ? rail : null}
-    <View {...{className:joinClasses("flex-1",contentClassName)}}
-      style={{direction:isRTL?"rtl":"ltr"}}>{children}</View>
-    {edge==="right" ? rail : null}
+  style={[style,directionStyle,{flexDirection:rtl?"row-reverse":"row"}]}>
+    {edge==="left"?[railSlot,content]:[content,railSlot]}
   </View>;
 }

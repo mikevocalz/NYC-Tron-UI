@@ -14,7 +14,7 @@
   "inputs": [
     {
       "path": "docs/library/components.json",
-      "sha256": "06017774a3dfd7c59b19d7027fecfc8021bd356dc1ecb5250af4ec3fa94de41f"
+      "sha256": "2279a66bc98fe19083de2c23fa29878a102720c3c89ccaf9c8447437cdd6d3cf"
     }
   ],
   "ownerConfirmation": "confirmed",
@@ -6624,9 +6624,14 @@
           "required": false
         },
         {
+          "name": "defaultSelectedId",
+          "type": "string | null | undefined",
+          "required": false
+        },
+        {
           "name": "edge",
-          "type": "\"left\" | \"right\"",
-          "required": true
+          "type": "RailEdge | undefined",
+          "required": false
         },
         {
           "name": "itemClassName",
@@ -6645,13 +6650,18 @@
         },
         {
           "name": "onSelectionChange",
-          "type": "(id: string) => void",
-          "required": true
+          "type": "((id: string) => void) | undefined",
+          "required": false
+        },
+        {
+          "name": "ref",
+          "type": "React.Ref<any> | undefined",
+          "required": false
         },
         {
           "name": "selectedId",
-          "type": "string | null",
-          "required": true
+          "type": "string | null | undefined",
+          "required": false
         },
         {
           "name": "selectedItemClassName",
@@ -6677,7 +6687,7 @@
       },
       "otherContracts": [],
       "signatures": [
-        "export declare function NavigationRail({ items, selectedId, onSelectionChange, collapsed, edge, className, unstyled, itemClassName, selectedItemClassName, labelClassName, style, ...rest }: NavigationRailProps): import(\"react\").JSX.Element;"
+        "export declare function NavigationRail({ items, selectedId, defaultSelectedId, onSelectionChange, collapsed, edge, className, unstyled, itemClassName, selectedItemClassName, labelClassName, style, ref, onBlur, ...rest }: NavigationRailProps): import(\"react\").JSX.Element;"
       ],
       "example": {
         "status": "interactive fixture available",
@@ -6748,7 +6758,7 @@
         },
         {
           "name": "edge",
-          "type": "\"left\" | \"right\"",
+          "type": "RailEdge",
           "required": true
         },
         {
@@ -6760,6 +6770,11 @@
           "name": "rail",
           "type": "React.ReactNode",
           "required": true
+        },
+        {
+          "name": "ref",
+          "type": "React.Ref<any> | undefined",
+          "required": false
         }
       ],
       "propsFrom": "./dist/index.d.ts",
@@ -6775,7 +6790,7 @@
       },
       "otherContracts": [],
       "signatures": [
-        "export declare function NavigationShell({ children, rail, edge, className, contentClassName, isRTL, style, ...props }: NavigationShellProps): import(\"react\").JSX.Element;"
+        "export declare function NavigationShell({ children, rail, edge, className, contentClassName, isRTL, style, ref, ...props }: NavigationShellProps): import(\"react\").JSX.Element;"
       ],
       "example": {
         "status": "interactive fixture available",
@@ -7940,9 +7955,14 @@
           "required": false
         },
         {
+          "name": "defaultSelectedId",
+          "type": "string | null | undefined",
+          "required": false
+        },
+        {
           "name": "edge",
-          "type": "\"left\" | \"right\"",
-          "required": true
+          "type": "RailEdge | undefined",
+          "required": false
         },
         {
           "name": "itemClassName",
@@ -7961,13 +7981,18 @@
         },
         {
           "name": "onSelectionChange",
-          "type": "(id: string) => void",
-          "required": true
+          "type": "((id: string) => void) | undefined",
+          "required": false
+        },
+        {
+          "name": "ref",
+          "type": "React.Ref<any> | undefined",
+          "required": false
         },
         {
           "name": "selectedId",
-          "type": "string | null",
-          "required": true
+          "type": "string | null | undefined",
+          "required": false
         },
         {
           "name": "selectedItemClassName",
@@ -7993,7 +8018,7 @@
       },
       "otherContracts": [],
       "signatures": [
-        "export declare function NavigationRail({ items, selectedId, onSelectionChange, collapsed, edge, className, unstyled, itemClassName, selectedItemClassName, labelClassName, style, ...rest }: NavigationRailProps): import(\"react\").JSX.Element;"
+        "export declare function NavigationRail({ items, selectedId, defaultSelectedId, onSelectionChange, collapsed, edge, className, unstyled, itemClassName, selectedItemClassName, labelClassName, style, ref, onBlur, ...rest }: NavigationRailProps): import(\"react\").JSX.Element;"
       ],
       "example": {
         "status": "interactive fixture available",
@@ -8064,7 +8089,7 @@
         },
         {
           "name": "edge",
-          "type": "\"left\" | \"right\"",
+          "type": "RailEdge",
           "required": true
         },
         {
@@ -8076,6 +8101,11 @@
           "name": "rail",
           "type": "React.ReactNode",
           "required": true
+        },
+        {
+          "name": "ref",
+          "type": "React.Ref<any> | undefined",
+          "required": false
         }
       ],
       "propsFrom": "./dist/components/NavigationRail.d.ts",
@@ -8091,7 +8121,7 @@
       },
       "otherContracts": [],
       "signatures": [
-        "export declare function NavigationShell({ children, rail, edge, className, contentClassName, isRTL, style, ...props }: NavigationShellProps): import(\"react\").JSX.Element;"
+        "export declare function NavigationShell({ children, rail, edge, className, contentClassName, isRTL, style, ref, ...props }: NavigationShellProps): import(\"react\").JSX.Element;"
       ],
       "example": {
         "status": "interactive fixture available",
