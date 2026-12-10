@@ -1,0 +1,154 @@
+{
+  "status": "passed",
+  "evidenceKinds": [
+    "declarations"
+  ],
+  "assertions": {
+    "passed": 1,
+    "failed": 0,
+    "skipped": 0
+  },
+  "exitCode": 0,
+  "components": [
+    {
+      "symbol": "Button",
+      "status": "passed",
+      "imports": [
+        {
+          "path": "@nyc-tron/ui/components/Button",
+          "symbol": "Button",
+          "rendered": true,
+          "assertedStates": [
+            "enabled press",
+            "disabled",
+            "loading",
+            "variants"
+          ]
+        },
+        {
+          "path": "@nyc-tron/ui",
+          "symbol": "Button",
+          "rendered": true,
+          "assertedStates": [
+            "enabled press",
+            "disabled",
+            "loading",
+            "variants"
+          ]
+        }
+      ]
+    },
+    {
+      "symbol": "Card",
+      "status": "passed",
+      "imports": [
+        {
+          "path": "@nyc-tron/ui/components/Card",
+          "symbol": "Card",
+          "rendered": true,
+          "assertedStates": [
+            "raised",
+            "sunken",
+            "transparent"
+          ]
+        },
+        {
+          "path": "@nyc-tron/ui",
+          "symbol": "Card",
+          "rendered": true,
+          "assertedStates": [
+            "raised",
+            "sunken",
+            "transparent"
+          ]
+        }
+      ]
+    },
+    {
+      "symbol": "TextField",
+      "status": "passed",
+      "imports": [
+        {
+          "path": "@nyc-tron/ui/components/TextField",
+          "symbol": "TextField",
+          "rendered": true,
+          "assertedStates": [
+            "editable",
+            "helper",
+            "error",
+            "disabled",
+            "retained draft"
+          ]
+        },
+        {
+          "path": "@nyc-tron/ui",
+          "symbol": "TextField",
+          "rendered": true,
+          "assertedStates": [
+            "editable",
+            "helper",
+            "error",
+            "disabled",
+            "retained draft"
+          ]
+        }
+      ]
+    },
+    {
+      "symbol": "NavigationRail",
+      "status": "passed",
+      "imports": [
+        {
+          "path": "@nyc-tron/ui/components/NavigationRail",
+          "symbol": "NavigationRail",
+          "rendered": true,
+          "assertedStates": [
+            "selected",
+            "disabled item",
+            "collapsed labels",
+            "explicit physical edge"
+          ]
+        },
+        {
+          "path": "@nyc-tron/ui",
+          "symbol": "NavigationRail",
+          "rendered": true,
+          "assertedStates": [
+            "selected",
+            "disabled item",
+            "collapsed labels",
+            "explicit physical edge"
+          ]
+        }
+      ]
+    },
+    {
+      "symbol": "NavigationShell",
+      "status": "passed",
+      "imports": [
+        {
+          "path": "@nyc-tron/ui/components/NavigationRail",
+          "symbol": "NavigationShell",
+          "rendered": true,
+          "assertedStates": [
+            "left edge",
+            "right edge",
+            "RTL",
+            "retained child draft"
+          ]
+        },
+        {
+          "path": "@nyc-tron/ui",
+          "symbol": "NavigationShell",
+          "rendered": true,
+          "assertedStates": [
+            "left edge",
+            "right edge",
+            "RTL",
+            "retained child draft"
+          ]
+        }
+      ]
+    }
+  ]
+}

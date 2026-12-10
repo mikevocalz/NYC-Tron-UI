@@ -1,0 +1,5 @@
+PASS direct imports / light / five component state contracts
+PASS direct imports / dark / five component state contracts
+PASS root imports / light / five component state contracts
+PASS root imports / dark / five component state contracts
+Assertions passed: 124; failed: 0; skipped: 0
