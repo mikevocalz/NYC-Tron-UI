@@ -14,9 +14,9 @@
   },
   "componentCount": 214,
   "countsByStatus": {
-    "covered": 118,
+    "covered": 120,
     "layout": 15,
-    "missing": 73,
+    "missing": 71,
     "upstream": 8
   },
   "apiDiff": {
@@ -1386,15 +1386,6 @@
       "status": "missing",
       "tron": [
         {
-          "id": "@nyc-tron/ui/components/feedback/ProgressBar#ProgressBar",
-          "declarations": [
-            {
-              "snapshot": "docs/api-signatures.json",
-              "identity": "@nyc-tron/ui/dist/components/feedback/ProgressBar.web.d.ts#ProgressBar"
-            }
-          ]
-        },
-        {
           "id": "@nyc-tron/ui/components/feedback/CircularProgress#CircularProgress",
           "declarations": [
             {
@@ -1402,9 +1393,18 @@
               "identity": "@nyc-tron/ui/dist/components/feedback/CircularProgress.web.d.ts#CircularProgress"
             }
           ]
+        },
+        {
+          "id": "@nyc-tron/ui/components/feedback/Spinner#Spinner",
+          "declarations": [
+            {
+              "snapshot": "docs/api-signatures.json",
+              "identity": "@nyc-tron/ui/dist/components/feedback/Spinner.web.d.ts#Spinner"
+            }
+          ]
         }
       ],
-      "reason": "The library offers straight or circular progress, but no wavy Material treatment. Extend existing progress components if the animated appearance is in scope."
+      "reason": "CircularProgress and Spinner render a smooth circular track. Extend this family to support circular wavy progress without conflating determinate progress with an indeterminate loading state."
     },
     {
       "expoImport": "@expo/ui/jetpack-compose",
@@ -2011,7 +2011,7 @@
         }
       },
       "declaringSourceDelta": "unchanged",
-      "status": "missing",
+      "status": "covered",
       "tron": [
         {
           "id": "@nyc-tron/expo-controls/NativeDropdown#NativeDropdown",
@@ -2021,18 +2021,9 @@
               "identity": "@nyc-tron/expo-controls/dist/components/NativeDropdown.d.ts#NativeDropdown"
             }
           ]
-        },
-        {
-          "id": "@nyc-tron/ui/components/forms/SearchBar#SearchBar",
-          "declarations": [
-            {
-              "snapshot": "docs/api-signatures.json",
-              "identity": "@nyc-tron/ui/dist/components/forms/SearchBar.d.ts#SearchBar"
-            }
-          ]
         }
       ],
-      "reason": "Selection via a menu and text search exist separately, without the editable anchored combobox pattern and its keyboard/focus behavior."
+      "reason": "NativeDropdown renders both Compose exports around a read-only anchor on Android, matching the Expo UI example. iOS and web expose the same controlled option selection. NativeDropdown does not expose arbitrary anchor or menu slots."
     },
     {
       "expoImport": "@expo/ui/jetpack-compose",
@@ -2048,7 +2039,7 @@
         }
       },
       "declaringSourceDelta": "unchanged",
-      "status": "missing",
+      "status": "covered",
       "tron": [
         {
           "id": "@nyc-tron/expo-controls/NativeDropdown#NativeDropdown",
@@ -2058,18 +2049,9 @@
               "identity": "@nyc-tron/expo-controls/dist/components/NativeDropdown.d.ts#NativeDropdown"
             }
           ]
-        },
-        {
-          "id": "@nyc-tron/ui/components/forms/SearchBar#SearchBar",
-          "declarations": [
-            {
-              "snapshot": "docs/api-signatures.json",
-              "identity": "@nyc-tron/ui/dist/components/forms/SearchBar.d.ts#SearchBar"
-            }
-          ]
         }
       ],
-      "reason": "Selection via a menu and text search exist separately, without the editable anchored combobox pattern and its keyboard/focus behavior."
+      "reason": "NativeDropdown renders both Compose exports around a read-only anchor on Android, matching the Expo UI example. iOS and web expose the same controlled option selection. NativeDropdown does not expose arbitrary anchor or menu slots."
     },
     {
       "expoImport": "@expo/ui/jetpack-compose",
@@ -2106,7 +2088,7 @@
           ]
         }
       ],
-      "reason": "General press targets can be composed by an app, but there is no dedicated anchored or floating primary-action presentation."
+      "reason": "Tron can render an icon with a label, but does not provide an action that keeps its hit target and accessible name as its extended label collapses. The app owns placement."
     },
     {
       "expoImport": "@expo/ui/jetpack-compose",
@@ -2274,15 +2256,6 @@
       "status": "missing",
       "tron": [
         {
-          "id": "@nyc-tron/ui/components/Button#Button",
-          "declarations": [
-            {
-              "snapshot": "docs/api-signatures.json",
-              "identity": "@nyc-tron/ui/dist/components/Button.d.ts#Button"
-            }
-          ]
-        },
-        {
           "id": "@nyc-tron/ui/components/IconButton#IconButton",
           "declarations": [
             {
@@ -2292,7 +2265,7 @@
           ]
         }
       ],
-      "reason": "General press targets can be composed by an app, but there is no dedicated anchored or floating primary-action presentation."
+      "reason": "IconButton covers icon-only activation but not the Material floating surface or its small, regular and large size recipes. The app owns positioning in both designs."
     },
     {
       "expoImport": "@expo/ui/jetpack-compose",
@@ -2422,7 +2395,7 @@
           ]
         }
       ],
-      "reason": "The baseline does not provide the floating Material grouped action treatment with its related floating primary action."
+      "reason": "Toolbar groups actions but has no floating surface variant or distinct primary-action slot. Extend the toolbar family with the slot and keep screen placement app-owned."
     },
     {
       "expoImport": "@expo/ui/jetpack-compose",
@@ -2459,7 +2432,7 @@
           ]
         }
       ],
-      "reason": "The baseline does not provide the floating Material grouped action treatment with its related floating primary action."
+      "reason": "Toolbar groups actions but has no floating surface variant or distinct primary-action slot. Extend the toolbar family with the slot and keep screen placement app-owned."
     },
     {
       "expoImport": "@expo/ui/jetpack-compose",
@@ -2784,15 +2757,6 @@
       "status": "missing",
       "tron": [
         {
-          "id": "@nyc-tron/ui/components/Button#Button",
-          "declarations": [
-            {
-              "snapshot": "docs/api-signatures.json",
-              "identity": "@nyc-tron/ui/dist/components/Button.d.ts#Button"
-            }
-          ]
-        },
-        {
           "id": "@nyc-tron/ui/components/IconButton#IconButton",
           "declarations": [
             {
@@ -2802,7 +2766,7 @@
           ]
         }
       ],
-      "reason": "General press targets can be composed by an app, but there is no dedicated anchored or floating primary-action presentation."
+      "reason": "IconButton covers icon-only activation but not the Material floating surface or its small, regular and large size recipes. The app owns positioning in both designs."
     },
     {
       "expoImport": "@expo/ui/jetpack-compose",
@@ -2940,18 +2904,9 @@
               "identity": "@nyc-tron/ui/dist/components/feedback/ProgressBar.web.d.ts#ProgressBar"
             }
           ]
-        },
-        {
-          "id": "@nyc-tron/ui/components/feedback/CircularProgress#CircularProgress",
-          "declarations": [
-            {
-              "snapshot": "docs/api-signatures.json",
-              "identity": "@nyc-tron/ui/dist/components/feedback/CircularProgress.web.d.ts#CircularProgress"
-            }
-          ]
         }
       ],
-      "reason": "The library offers straight or circular progress, but no wavy Material treatment. Extend existing progress components if the animated appearance is in scope."
+      "reason": "ProgressBar renders a straight track. It has no wavy variant for determinate or indeterminate progress. Extend ProgressBar and respect reduced motion when rendering the wave."
     },
     {
       "expoImport": "@expo/ui/jetpack-compose",
@@ -3675,15 +3630,6 @@
       "status": "missing",
       "tron": [
         {
-          "id": "@nyc-tron/ui/components/Button#Button",
-          "declarations": [
-            {
-              "snapshot": "docs/api-signatures.json",
-              "identity": "@nyc-tron/ui/dist/components/Button.d.ts#Button"
-            }
-          ]
-        },
-        {
           "id": "@nyc-tron/ui/components/IconButton#IconButton",
           "declarations": [
             {
@@ -3693,7 +3639,7 @@
           ]
         }
       ],
-      "reason": "General press targets can be composed by an app, but there is no dedicated anchored or floating primary-action presentation."
+      "reason": "IconButton covers icon-only activation but not the Material floating surface or its small, regular and large size recipes. The app owns positioning in both designs."
     },
     {
       "expoImport": "@expo/ui/jetpack-compose",
