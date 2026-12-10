@@ -1,5 +1,5 @@
 import {
-  createContext,useCallback,useContext,useLayoutEffect,useRef,
+  createContext,useCallback,useContext,useLayoutEffect,useRef,useSyncExternalStore,
   type ComponentRef,type ReactNode,type Ref
 } from "react";
 import {
@@ -8,10 +8,34 @@ import {
 } from "react-native";
 import { domIsRTL,isModified,nextChoiceIndex,rovingStop,webKey } from "./forms/choice-keys.ts";
 import { joinClasses } from "./styles.ts";
-import { useLocalStore } from "./useLocalStore.ts";
+import type { LocalStore } from "./local-store.ts";
 
 type RailEdge = "left"|"right";
 const RailPlacement = createContext<{edge:RailEdge;rtl:boolean}|undefined>(undefined);
+
+// The root UI import works without Zustand, so these snapshots have no runtime peer.
+function useNavigationStore<T>(initial:()=>T):readonly [T,LocalStore<T>]{
+  const instance=useRef<LocalStore<T>|null>(null);
+  if(!instance.current){
+    let snapshot=initial();
+    const listeners=new Set<()=>void>();
+    instance.current={
+      get:()=>snapshot,
+      set(next){
+        const value=typeof next==="function"?(next as (previous:T)=>T)(snapshot):next;
+        if(Object.is(snapshot,value))return;
+        snapshot=value;
+        for(const listener of [...listeners])listener();
+      },
+      subscribe(listener){
+        listeners.add(listener);
+        return ()=>{listeners.delete(listener);};
+      },
+    };
+  }
+  const store=instance.current;
+  return [useSyncExternalStore(store.subscribe,store.get,store.get),store];
+}
 
 function useHostView(ref:Ref<ComponentRef<typeof View>>|undefined){
   const host=useRef<ComponentRef<typeof View>|null>(null);
@@ -59,7 +83,7 @@ export function NavigationRail({
   const [host,connect]=useHostView(ref);
   const web=Platform.OS==="web", ios=Platform.OS==="ios";
   const refs=useRef<(ComponentRef<typeof Pressable>|null)[]>([]);
-  const [local,store]=useLocalStore<{focused:string|null;selected:string|null}>(()=>({
+  const [local,store]=useNavigationStore<{focused:string|null;selected:string|null}>(()=>({
     focused:null,selected:defaultSelectedId,
   }));
   const selected=selectedId===undefined?local.selected:selectedId;
@@ -196,7 +220,7 @@ export function NavigationShell({
 }:NavigationShellProps){
  const [host,connect]=useHostView(ref);
  const web=Platform.OS==="web";
- const [inheritedRTL,direction]=useLocalStore(()=>false);
+ const [inheritedRTL,direction]=useNavigationStore(()=>false);
  const styledDirection=StyleSheet.flatten(style)?.direction;
  const fallbackRTL=web?inheritedRTL:I18nManager.isRTL;
  const rtl=isRTL??(styledDirection==="rtl"?true:styledDirection==="ltr"?false:fallbackRTL);
