@@ -1,4 +1,4 @@
-import { AppRegistry, Pressable, Text, View } from "react-native";
+import { AppRegistry, Modal, Pressable, Text, View } from "react-native";
 import { create } from "zustand";
 import { NativeActionMenu } from "../../src/components/NativeActionMenu.web.tsx";
 import { NativePopover } from "../../src/components/NativePopover.web.tsx";
@@ -6,12 +6,12 @@ import { Tooltip } from "../../src/components/Tooltip.web.tsx";
 import { CommandPopover } from "@nyc-tron/ui/components/overlays/CommandPopover";
 import { CommandPalette } from "@nyc-tron/ui/components/overlays/CommandPalette";
 
-type Overlay="none"|"popover"|"commands"|"palette"|"trigger";
+type Overlay="none"|"popover"|"commands"|"palette"|"trigger"|"tooltip";
 const useFixture = create<{
-  selected:string;count:number;overlay:Overlay;
+  selected:string;count:number;overlay:Overlay;tooltipDisabled:boolean;
   select:(id:string)=>void;show:(overlay:Overlay)=>void;
 }>(set=>({
-  selected:"none",count:0,overlay:"none",
+  selected:"none",count:0,overlay:"none",tooltipDisabled:false,
   select:selected=>set(state=>({selected,count:state.count+1})),
   show:overlay=>set({overlay}),
 }));
@@ -49,6 +49,7 @@ function Fixture(){
   const count=useFixture(state=>state.count);
   const overlay=useFixture(state=>state.overlay);
   const show=useFixture(state=>state.show);
+  const tooltipDisabled=useFixture(state=>state.tooltipDisabled);
   const close=()=>show("none");
   return <View style={{padding:24,gap:8}}>
     <NativeActionMenu accessibilityLabel="Document actions" actions={actions}
@@ -71,13 +72,26 @@ function Fixture(){
           <Button label="Thick" onPress={()=>{select("thick");close();}}/>
         </View>
       </NativePopover>
-      <Tooltip label="Writes the document to disk" delayMs={150} testID="save-tooltip">
+      <Tooltip label="Writes the document to disk" delayMs={150} testID="save-tooltip" disabled={tooltipDisabled}>
         <Pressable accessibilityRole="button" accessibilityLabel="Save" onPress={()=>select("save")}
+          {...{"aria-describedby":"save-shortcut save-status"}}
           style={{minHeight:44,minWidth:44,justifyContent:"center",paddingHorizontal:12}}>
           <Text {...{className:"text-text"}}>Save</Text>
         </Pressable>
       </Tooltip>
     </View>
+    <Text nativeID="save-shortcut">Keyboard shortcut Ctrl+S.</Text>
+    <Text nativeID="save-status">Local copy.</Text>
+    <Button label="Toggle save tooltip" onPress={()=>useFixture.setState(state=>({tooltipDisabled:!state.tooltipDisabled}))}/>
+    <Button label="Open tooltip modal" onPress={()=>show("tooltip")}/>
+    <Modal visible={overlay==="tooltip"} animationType="none" onRequestClose={close}>
+      <View>
+        <Text>Tooltip modal open</Text>
+        <Tooltip label="Writes a copy in the selected folder" delayMs={0}>
+          <Pressable accessibilityRole="button" onPress={()=>select("copy")}><Text>Save copy</Text></Pressable>
+        </Tooltip>
+      </View>
+    </Modal>
     <Text testID="selection" {...{className:"text-text-muted"}}>{selected}</Text>
     <Text testID="action-count" {...{className:"text-text-muted"}}>{count}</Text>
     <NativePopover open={overlay==="popover"} onOpenChange={next=>{if(!next)close();}}
