@@ -125,8 +125,8 @@ export function NavigationRail({
   const onKeyDown=(index:number)=>(event:unknown)=>{
     const key=webKey(event);
     if(disabled[index]||isModified(key)||key.shiftKey)return;
-    // React Native Web activates tab roles on Enter, but does not handle Space.
-    if(key.key===" "||key.key==="Spacebar"){
+    // Judge activation modifiers at keydown, before any modifier is released.
+    if(key.key==="Enter"||key.key===" "||key.key==="Spacebar"){
       key.preventDefault();
       const item=items[index];
       if(item&&!(event as {repeat?:boolean}).repeat)press(item.id);
@@ -165,7 +165,10 @@ export function NavigationRail({
         return <Pressable
           key={item.id}
           ref={node=>{refs.current[index]=node;}}
-          onPress={()=>press(item.id)}
+          onPress={event=>{
+            // RN Web also dispatches Enter on keyup. Keep pointer and synthesized clicks.
+            if(!web||event.type!=="keyup")press(item.id);
+          }}
           disabled={item.disabled}
           accessibilityRole="tab"
           {...(ios?{accessibilityRole:"button" as const}:null)}

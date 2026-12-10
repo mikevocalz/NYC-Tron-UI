@@ -41,6 +41,31 @@ test("a vertical rail moves focus without navigating, skips disabled tabs and co
   await expect(settings).toBeFocused();
 });
 
+test("the rail judges Enter modifiers at keydown and preserves pointer and synthesized clicks",async({page})=>{
+  await page.goto("/navigation-rail");
+  const help=tab(page,"Help");
+  const requests=page.getByTestId("rail-request-count");
+  await help.focus();
+  await page.keyboard.down("Control");
+  await page.keyboard.down("Enter");
+  await page.keyboard.up("Control");
+  await page.keyboard.up("Enter");
+  await expect(requests).toHaveText("0");
+  await expect(tab(page,"Alpha")).toHaveAttribute("aria-selected","true");
+
+  // The fixture vetoes Help, so a duplicate activation would call it again.
+  await page.keyboard.down("Enter");
+  await expect(requests).toHaveText("1");
+  await page.keyboard.down("Enter");
+  await page.keyboard.up("Enter");
+  await expect(requests).toHaveText("1");
+  await help.click();
+  await expect(requests).toHaveText("2");
+  await help.evaluate(node=>node.click());
+  await expect(requests).toHaveText("3");
+  await expect(tab(page,"Alpha")).toHaveAttribute("aria-selected","true");
+});
+
 test("missing or disabled selections fall back to the first enabled tab and no disabled rail tab receives Tab", async ({page}) => {
   await page.goto("/navigation-rail?selected=none");
   await expect(tab(page,"Alpha")).toHaveAttribute("tabindex","0");

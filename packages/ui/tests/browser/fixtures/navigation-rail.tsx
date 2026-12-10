@@ -12,6 +12,7 @@ const items = [
 type Fixture = {
   selected: string | null;
   requested?: string;
+  requestCount: number;
   direction: "ltr" | "rtl";
   edge: "left" | "right";
   selection: "controlled" | "uncontrolled" | "disabled";
@@ -35,6 +36,7 @@ function fixture(search:string):Fixture {
     collapsed:params.get("expanded")!=="true",
     mutation:"restore",
     blurs:0,
+    requestCount:0,
   };
 }
 const useFixture = create<Fixture>(() => fixture(location.search));
@@ -56,6 +58,7 @@ function App() {
     <Pressable accessibilityRole="button" onPress={() => useFixture.setState(s=>({direction:s.direction==="rtl"?"ltr":"rtl"}))}><Text>Toggle direction</Text></Pressable>
     <Pressable accessibilityRole="button" onPress={() => useFixture.setState(s=>({edge:s.edge==="right"?"left":"right"}))}><Text>Switch edge</Text></Pressable>
     <Text testID="rail-request">{state.requested ?? "No request"}</Text>
+    <Text testID="rail-request-count">{state.requestCount}</Text>
     <Text testID="rail-blurs">{state.blurs}</Text>
     <View style={{height:240,direction:state.direction}}>
       <NavigationShell testID="rail-shell" edge={state.edge} isRTL={state.shellOverride?false:undefined}
@@ -65,7 +68,7 @@ function App() {
           items={destinations}
           onBlur={()=>useFixture.setState(({blurs})=>({blurs:blurs+1}))}
           {...(state.selection==="uncontrolled"?{defaultSelectedId:state.selected}:{selectedId:state.selected})}
-          onSelectionChange={id=>useFixture.setState(s=>({requested:id,selected:id==="help"?s.selected:id}))} />}>
+          onSelectionChange={id=>useFixture.setState(s=>({requested:id,requestCount:s.requestCount+1,selected:id==="help"?s.selected:id}))} />}>
         <View testID="rail-content">
           <Text>المشروع</Text>
           <TextInput accessibilityLabel="Draft" />
