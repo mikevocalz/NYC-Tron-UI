@@ -1,9 +1,10 @@
 import { spawnSync } from 'node:child_process';
-import { mkdirSync, readFileSync, readdirSync, realpathSync, writeFileSync } from 'node:fs';
+import { mkdirSync, readFileSync, readdirSync, realpathSync, renameSync, writeFileSync } from 'node:fs';
 import { basename, dirname, join, relative, resolve, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { isMainModule, sourceFingerprint } from '../library-components.mjs';
 import { MAESTRO, requirePassedFlow } from '../native/ui-evidence.mjs';
+import { isInitialKitchenAndroidOffline, kitchenAndroidTransport } from './android-transport.mjs';
 import { requireKitchenIosExecutionTarget } from './ios-execution-target.mjs';
 import { COMPONENT_CONTRACTS, MODES, importFor } from './contracts.mjs';
 import { nativeFlow } from './native-flow.mjs';
@@ -45,24 +46,80 @@ export function printFlowFailure({ label, junit, debug }, write = text => proces
   if (!logs.length) section('debug output', found.length ? 'no maestro.log; files: ' + found.map(file => relative(debug, file)).slice(0, 30).join(', ') : 'no debug files');
   for (const path of logs) section(`debug ${relative(debug, path)} (last 80 lines)`, readFileSync(path, 'utf8').split('\n').slice(-80).join('\n'));
 }
-function runMaestroFlow({ device, platform, directory, maestro, source, label }) {
-  mkdirSync(directory);
-  const flow = join(directory, 'flow.yaml'), junit = join(directory, 'report.xml');
-  writeFileSync(flow, source);
-  const command = maestroFlowArguments({ device, platform, junit, directory, flow });
-  const result = spawnSync(maestro, command, { cwd: directory, encoding: 'utf8', timeout: KITCHEN_FLOW_TIMEOUT_MS, maxBuffer: 32 * 1024 * 1024, env: maestroEnvironment() });
-  const log = join(directory, 'maestro.log');
-  const maestroLog = (result.stdout ?? '') + (result.stderr ?? '') + `\nExit code: ${result.status}\n`;
-  writeFileSync(log, maestroLog);
-  if (result.error || result.status !== 0) {
-    process.stderr.write(`--- ${label} maestro.log (last 80 lines) ---\n` + maestroLog.split('\n').slice(-80).join('\n') + '\n');
-    printFlowFailure({ label, junit, debug: join(directory, 'debug') });
-    throw new Error(`${label} flow failed: ${result.error?.message ?? result.status}`);
+function writeReadiness(transport, output, recover) {
+  const evidence = {};
+  try { transport.ready(evidence, recover); }
+  catch (error) { evidence.status = 'failed'; evidence.error = error.message; throw error; }
+  finally { writeFileSync(output, JSON.stringify(evidence, null, 2) + '\n'); }
+}
+
+const json = (path, value) => writeFileSync(path, JSON.stringify(value, null, 2) + '\n');
+const evidenceFiles = (directory, path) => files(path).sort().map(file => ({
+  path: relative(directory, file), sha256: sha256(readFileSync(file)),
+}));
+
+/** Keeps the original failed attempt separate; the canonical stage must still pass in full. */
+export function runMaestroFlow({ device, platform, directory, maestro, source, label, transport, spawn = spawnSync }) {
+  const attempt = () => {
+    mkdirSync(directory);
+    if (transport) writeReadiness(transport, join(directory, 'android-readiness.json'), false);
+    const flow = join(directory, 'flow.yaml'), junit = join(directory, 'report.xml');
+    writeFileSync(flow, source);
+    const command = maestroFlowArguments({ device, platform, junit, directory, flow });
+    const debug = join(directory, 'debug');
+    const result = spawn(maestro, command, { cwd: directory, encoding: 'utf8', timeout: KITCHEN_FLOW_TIMEOUT_MS, maxBuffer: 32 * 1024 * 1024, env: maestroEnvironment() });
+    const log = join(directory, 'maestro.log');
+    const maestroLog = (result.stdout ?? '') + (result.stderr ?? '') + `\nExit code: ${result.status}\n`;
+    writeFileSync(log, maestroLog);
+    return { flow, junit, log, result, maestroLog, debug };
+  };
+  const failed = attempt => attempt.result.error || attempt.result.status !== 0;
+  const report = attempt => {
+    process.stderr.write(`--- ${label} maestro.log (last 80 lines) ---\n` + attempt.maestroLog.split('\n').slice(-80).join('\n') + '\n');
+    printFlowFailure({ label, junit: attempt.junit, debug: attempt.debug });
+  };
+  const finish = attempt => {
+    if (failed(attempt)) {
+      report(attempt);
+      throw new Error(`${label} flow failed: ${attempt.result.error?.message ?? attempt.result.status}`);
+    }
+    const junitText = readFileSync(attempt.junit, 'utf8');
+    const verdict = requirePassedFlow(junitText);
+    const executionTarget = platform === 'ios' ? requireKitchenIosExecutionTarget(junitText, device) : undefined;
+    return { flow: attempt.flow, junit: attempt.junit, log: attempt.log, verdict, executionTarget };
+  };
+  const initial = attempt();
+  if (platform !== 'android' || !transport || !failed(initial)) return finish(initial);
+
+  let qualifies = false;
+  try {
+    const logs = files(initial.debug).filter(path => basename(path) === 'maestro.log');
+    qualifies = logs.length === 1 && isInitialKitchenAndroidOffline({
+      result: initial.result, junit: readFileSync(initial.junit, 'utf8'), debug: readFileSync(logs[0], 'utf8'),
+    });
+  } catch {} // Missing or unreadable evidence is not a transport diagnosis.
+  if (!qualifies) return finish(initial);
+
+  report(initial);
+  const parent = dirname(directory), original = directory + '-initial-transport-failure';
+  const recoveryLog = directory + '-android-reconnect.json', transportRecovery = directory + '-android-transport.json';
+  renameSync(directory, original);
+  const recovery = { device, reason: 'adb-offline-at-initial-launch', status: 'recovering',
+    initial: evidenceFiles(parent, original), readiness: relative(parent, recoveryLog) };
+  try {
+    writeReadiness(transport, recoveryLog, true);
+    recovery.status = 'retrying';
+    const result = finish(attempt());
+    recovery.status = 'retry-passed';
+    return { ...result, transportRecovery };
+  } catch (error) {
+    recovery.status = recovery.status === 'retrying' ? 'retry-failed' : 'readiness-failed';
+    recovery.error = error.message;
+    throw error;
+  } finally {
+    recovery.readinessSha256 = sha256(readFileSync(recoveryLog));
+    json(transportRecovery, recovery);
   }
-  const junitText = readFileSync(junit, 'utf8');
-  const verdict = requirePassedFlow(junitText);
-  const executionTarget = platform === 'ios' ? requireKitchenIosExecutionTarget(junitText, device) : undefined;
-  return { flow, junit, log, verdict, executionTarget };
 }
 
 function screenshot(directory, name) {
@@ -104,15 +161,16 @@ export function priorKitchenIosDevice(proof, candidate) {
   return device;
 }
 
-function proveRouteAlert({ device, platform, maestro, output, candidate }) {
+function proveRouteAlert({ device, platform, maestro, output, candidate, transport }) {
   const directory = join(output, 'route-alert');
-  const run = runMaestroFlow({ device, platform, directory, maestro, source: routeAlertNativeFlow(platform), label: `${platform}/route-alert` });
+  const run = runMaestroFlow({ device, platform, directory, maestro, transport, source: routeAlertNativeFlow(platform), label: `${platform}/route-alert` });
   const artifact = absolute => ({ path: relative(output, absolute), sha256: sha256(readFileSync(absolute)) });
   // This supplemental behavior check must never be indexed as a five-contract
   // package receipt or increment its executed flow counts.
   const summary = { status: 'passed', suite: 'route-alert', platform, candidate,
     ...(run.executionTarget ? { executionTarget: run.executionTarget } : { device }), executedFlows: run.verdict.executed,
-    artifacts: [artifact(run.flow), artifact(run.junit), artifact(run.log), artifact(join(output, 'maestro-version.json'))],
+    artifacts: [artifact(run.flow), artifact(run.junit), artifact(run.log), artifact(join(output, 'maestro-version.json')),
+      ...(run.transportRecovery ? [artifact(run.transportRecovery)] : [])],
     screenshots: ROUTE_ALERT_SCREENSHOTS.map(name => artifact(screenshot(directory, name))),
     limits: ['Hosted simulator or emulator only. Native screen-reader speech and physical hardware are not tested.'] };
   writeFileSync(join(output, 'route-alert-results.json'), JSON.stringify(summary, null, 2) + '\n');
@@ -120,13 +178,14 @@ function proveRouteAlert({ device, platform, maestro, output, candidate }) {
   return summary;
 }
 
-function proveSheetDialog({ device, platform, maestro, output, candidate }) {
+function proveSheetDialog({ device, platform, maestro, output, candidate, transport }) {
   const suite = 'sheet-dialog', directory = join(output, suite);
-  const run = runMaestroFlow({ device, platform, directory, maestro, source: sheetDialogNativeFlow(platform), label: `${platform}/${suite}` });
+  const run = runMaestroFlow({ device, platform, directory, maestro, transport, source: sheetDialogNativeFlow(platform), label: `${platform}/${suite}` });
   const artifact = absolute => ({ path: relative(output, absolute), sha256: sha256(readFileSync(absolute)) });
   const summary = { status: 'passed', suite, platform, candidate,
     ...(run.executionTarget ? { executionTarget: run.executionTarget } : { device }), executedFlows: run.verdict.executed,
-    artifacts: [artifact(run.flow), artifact(run.junit), artifact(run.log), artifact(join(output, 'maestro-version.json'))],
+    artifacts: [artifact(run.flow), artifact(run.junit), artifact(run.log), artifact(join(output, 'maestro-version.json')),
+      ...(run.transportRecovery ? [artifact(run.transportRecovery)] : [])],
     screenshots: SHEET_DIALOG_SCREENSHOTS.map(name => artifact(screenshot(directory, name))),
     limits: ['Hosted simulator or emulator only. Native screen-reader speech and physical hardware are not tested.'] };
   writeFileSync(join(output, 'sheet-dialog-results.json'), JSON.stringify(summary, null, 2) + '\n');
@@ -136,7 +195,7 @@ function proveSheetDialog({ device, platform, maestro, output, candidate }) {
 
 /** Creates the disposable CI iOS target or uses an already installed release app.
  * Local device installation/launch and interactive QA use Argent. */
-export function proveNative({ consumer, platform, device, app, after, maestro, output, suite }) {
+export function proveNative({ consumer, platform, device, app, after, maestro, output, suite, androidAdb }) {
   const routeAlert = suite === 'route-alert', sheetDialog = suite === 'sheet-dialog';
   const supplemental = routeAlert || sheetDialog;
   if (suite !== undefined && !supplemental) throw new Error('Unknown supplemental native suite');
@@ -148,6 +207,7 @@ export function proveNative({ consumer, platform, device, app, after, maestro, o
   if (!['ios', 'android'].includes(platform) || !maestro || (app ? platform !== 'ios' || device : (!device && !after))) {
     throw new Error('Native proof needs a platform, a Maestro executable and either an explicit device or a hosted iOS build');
   }
+  const transport = androidAdb ? kitchenAndroidTransport({ adb: androidAdb, platform, device }) : undefined;
   consumer = resolve(consumer); output = resolve(output);
   const candidate = verifyInstalledConsumer(consumer), stages = [];
   if (after) {
@@ -163,14 +223,15 @@ export function proveNative({ consumer, platform, device, app, after, maestro, o
   // neither the early build preflight nor a cached record can satisfy this gate.
   verifyMaestroVersion({ maestro, output });
   if (app) device = prepareKitchenIos({ app }).udid;
-  if (routeAlert) return proveRouteAlert({ device, platform, maestro, output, candidate });
-  if (sheetDialog) return proveSheetDialog({ device, platform, maestro, output, candidate });
+  if (routeAlert) return proveRouteAlert({ device, platform, maestro, output, candidate, transport });
+  if (sheetDialog) return proveSheetDialog({ device, platform, maestro, output, candidate, transport });
   for (const mode of MODES) {
     const directory = join(output, mode);
-    const run = runMaestroFlow({ device, platform, directory, maestro, source: nativeFlow(mode), label: `${platform}/${mode}` });
+    const run = runMaestroFlow({ device, platform, directory, maestro, transport, source: nativeFlow(mode), label: `${platform}/${mode}` });
     const { executionTarget } = run;
     const image = screenshot(directory, `kitchen-${mode}-retained-shell`);
     stages.push({ importMode: mode, ...run.verdict, ...(executionTarget ? { executionTarget } : {}),
+      ...(run.transportRecovery ? { transportRecovery: relative(output, run.transportRecovery) } : {}),
       flow: relative(output, run.flow), report: relative(output, run.junit), screenshot: relative(output, image) });
   }
   const artifact = path => ({ path, sha256: sha256(readFileSync(join(output, path))) });
@@ -183,9 +244,10 @@ export function proveNative({ consumer, platform, device, app, after, maestro, o
   const testSource = 'tooling/kitchen-sink/native-flow.mjs';
   const receipt = { schemaVersion: 1, kind: 'nyc-tron-library-render-evidence', platform, status: 'passed', candidate,
     manifestSha256: sourceFingerprint(readFileSync(join(root, 'docs/library/components.json'))), assertions, components,
-    runner: { name: 'maestro', version: MAESTRO.version, command: 'node tooling/kitchen-sink/native-proof.mjs --consumer <installed-consumer> --platform ' + platform + (app ? ' --app <runner-simulator-build>' : ' --device <ephemeral-device>') + ' --maestro <pinned-maestro> --output <evidence-directory>',
+    runner: { name: 'maestro', version: MAESTRO.version, command: 'node tooling/kitchen-sink/native-proof.mjs --consumer <installed-consumer> --platform ' + platform + (app ? ' --app <runner-simulator-build>' : ' --device <ephemeral-device>') + (transport ? ' --android-adb <hosted-sdk-adb>' : '') + ' --maestro <pinned-maestro> --output <evidence-directory>',
       testSource, testSha256: sha256(readFileSync(join(root, testSource))), exitCode: 0, log: artifact(log), screenshots: stages.map(stage => artifact(stage.screenshot)) },
-    artifacts: [artifact(summaryPath), artifact('maestro-version.json'), ...stages.flatMap(stage => [artifact(stage.report), artifact(stage.flow), artifact(`${stage.importMode}/maestro.log`)])],
+    artifacts: [artifact(summaryPath), artifact('maestro-version.json'), ...stages.flatMap(stage => [artifact(stage.report), artifact(stage.flow), artifact(`${stage.importMode}/maestro.log`),
+      ...(stage.transportRecovery ? [artifact(stage.transportRecovery)] : [])])],
     limits: ['JUnit counts are full executed flow cases; manual screen-reader speech and pixel contrast are separate reviews.', 'Dirty source is not release-candidate evidence.'] };
   writeFileSync(join(output, platform + '.json'), JSON.stringify(receipt, null, 2) + '\n');
   console.log(`Kitchen ${platform}: ${assertions.passed} actual passing JUnit flows, both import modes, five component contracts.`);
@@ -195,8 +257,9 @@ if (isMainModule(import.meta.url)) {
   const args = process.argv.slice(2), options = {};
   for (let index = 0; index < args.length; index += 2) {
     const key = args[index]?.replace(/^--/, '');
-    if (!['consumer', 'platform', 'device', 'app', 'after', 'maestro', 'output', 'suite'].includes(key) || !args[index + 1] || options[key]) throw new Error('Usage: --consumer <dir> --platform ios|android (--device <id> | --app <hosted-ios-build> | --after <ios-proof>) --maestro <executable> --output <dir> [--suite route-alert|sheet-dialog]');
-    options[key] = args[index + 1];
+    const option = key === 'android-adb' ? 'androidAdb' : key;
+    if (!['consumer', 'platform', 'device', 'app', 'after', 'maestro', 'output', 'suite', 'android-adb'].includes(key) || !args[index + 1] || options[option]) throw new Error('Usage: --consumer <dir> --platform ios|android (--device <id> | --app <hosted-ios-build> | --after <ios-proof>) --maestro <executable> --output <dir> [--suite route-alert|sheet-dialog] [--android-adb <hosted-sdk-adb>]');
+    options[option] = args[index + 1];
   }
   proveNative(options);
 }
