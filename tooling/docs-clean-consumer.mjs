@@ -16,7 +16,7 @@ export function prepareCleanDocsConsumer(output){
  run('npx',['expo','install','react-native-web','react-dom'],target);
  run('npx',['expo','export','--platform','web','--output-dir','docs-web'],target);
  const manifest=JSON.parse(readFileSync(join(target,'package.json'),'utf8'));
- const proof={schemaVersion:1,kind:'docs-clean-consumer',status:'built',source:'website/guides.mjs',release:'1.0.0-rc.2',commands:'create app; exact documented npm install; copy exact App.tsx; Expo-compatible web peers; export web',installed:{core:manifest.dependencies['@nyc-tron/core'],ui:manifest.dependencies['@nyc-tron/ui']},example:documentedExample};
+ const proof={schemaVersion:1,kind:'docs-clean-consumer',status:'built',source:'website/guides.mjs',release:'1.0.0-rc.3',commands:'create app; exact documented npm install; copy exact App.tsx; Expo-compatible web peers; export web',installed:{core:manifest.dependencies['@nyc-tron/core'],ui:manifest.dependencies['@nyc-tron/ui']},example:documentedExample};
  writeFileSync(join(target,'docs-consumer-proof.json'),JSON.stringify(proof,null,2)+'\n');return target;
 }
 if(isMainModule(import.meta.url)){const args=process.argv.slice(2);if(args.length!==2||args[0]!=='--output')throw new Error('Usage: docs-clean-consumer.mjs --output <new-directory>');prepareCleanDocsConsumer(args[1]);}

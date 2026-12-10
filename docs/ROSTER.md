@@ -6,7 +6,7 @@ and [Support policy](SUPPORT.md).
 ## Current candidate
 
 NYC-Tron UI is an independent UI library of general app components. The
-published candidate is `v1.0.0-rc.2`, which still contains the editor controls
+published candidate is `v1.0.0-rc.3`. `v1.0.0-rc.2` still contained the editor controls
 under `components/forge/*`; after rc.2 they moved to
 `@nitro-forge/editor-controls` in Nitro Forge
 ([D10](V1_DECISIONS.md#d10-editor-controls-move-to-nitro-forge)). Its exact

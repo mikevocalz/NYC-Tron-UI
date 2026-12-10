@@ -32,7 +32,7 @@ Install one component, connect your theme and read the evidence for your target 
 
 NYC-Tron is an independent UI library for React Native and Expo. It ships general app components. Import only the pieces you need. Editor controls such as faders, timelines and color pickers live in Nitro Forge’s @nitro-forge/editor-controls, which builds on Tron.
 
-The current release is v1.0.0-rc.2. The stable/preview list follows the confirmed manifest. A passing install or source check does not certify every component on every platform.
+The current release is v1.0.0-rc.3. The stable/preview list follows the confirmed manifest. A passing install or source check does not certify every component on every platform.
 
 - Installation: the "installation" guide in llms/guides.txt
 - Browse components: the component index in llms.txt
@@ -62,8 +62,8 @@ Core and UI are enough for Button. Some components need optional peers; inspect 
 
 ```
 npm install --allow-remote=all \
-  https://github.com/mikevocalz/NYC-Tron-UI/releases/download/v1.0.0-rc.2/nyc-tron-core-1.0.0-rc.2.tgz \
-  https://github.com/mikevocalz/NYC-Tron-UI/releases/download/v1.0.0-rc.2/nyc-tron-ui-1.0.0-rc.2.tgz
+  https://github.com/mikevocalz/NYC-Tron-UI/releases/download/v1.0.0-rc.3/nyc-tron-core-1.0.0-rc.3.tgz \
+  https://github.com/mikevocalz/NYC-Tron-UI/releases/download/v1.0.0-rc.3/nyc-tron-ui-1.0.0-rc.3.tgz
 ```
 
 ### Render Button
@@ -199,13 +199,15 @@ Existing theme aliases remain accepted. A deprecation must name its replacement 
 
 Release history and the work proposed for the next candidate.
 
-### Unreleased: standalone library v1 work
+### v1.0.0-rc.3
 
-Recorded independent library scope; generated per-export inventory and proposed stability labels; adopted the downstream component program in Forge draft changes.
+Published 2026-12-10 as sixteen GitHub Release tarballs with SHA256SUMS. Recorded independent library scope; generated the per-export inventory; the owner confirmed Button, Card and TextField as stable and every other component export as preview.
 
 Breaking (D10): removed the 453 components/forge subpaths. The editor controls are now @nitro-forge/editor-controls in Nitro Forge; the precision helpers moved to components/shell. Added 20 general subpaths the controls build on. See the migration guide.
 
-This documentation site and kitchen-sink work are proposed. rc.3 has not been published by this slice, and the owner distribution review remains pending. No acceptance value or public API is promoted by these docs.
+Added this documentation site and the kitchen-sink installed-archive checks. The owner distribution review for stable 1.0.0 remains pending.
+
+- Exact rc.3 release: https://github.com/mikevocalz/NYC-Tron-UI/releases/tag/v1.0.0-rc.3
 
 ### v1.0.0-rc.2
 

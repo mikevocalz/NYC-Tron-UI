@@ -2,9 +2,8 @@
 
 Updated 2026-11-22. [D9](#d9-standalone-ui-library-v1) records the owner's
 standalone-library scope. D3 and D6's program-based stable boundary are retained
-as superseded history. The current published candidate is `v1.0.0-rc.2`;
-recording the new scope does not change the existing tooling or publish a new
-candidate. Each evidence record applies to its cited commit.
+as superseded history. When D9 was recorded the published candidate was
+`v1.0.0-rc.2`; `v1.0.0-rc.3` was published on 2026-12-10. Each evidence record applies to its cited commit.
 
 ## D1. Distribution: GitHub Release tarballs
 

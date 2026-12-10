@@ -7,6 +7,11 @@ version per tag.
 
 ## [Unreleased]
 
+## [1.0.0-rc.3] - 2026-12-10
+
+Published as a GitHub prerelease with sixteen tarballs and `SHA256SUMS`:
+[v1.0.0-rc.3](https://github.com/mikevocalz/NYC-Tron-UI/releases/tag/v1.0.0-rc.3).
+
 ### Removed (breaking): editor controls moved to Nitro Forge
 
 - Removed the 453 `@nyc-tron/ui/components/forge/*` subpaths and
@@ -30,7 +35,7 @@ version per tag.
   `professional controls` category. `@nyc-tron/core`'s `advancedNativeCatalog`
   drops the InstrumentKnob, InstrumentXYPad, PatchGraph and ImageCropOverlay
   prototypes, whose sources moved.
-- v1.0.0-rc.2 still contains the removed subpaths. Dated evidence
+- v1.0.0-rc.2 still contains the removed subpaths; v1.0.0-rc.3 does not. Dated evidence
   (`docs/desktop-support.json`, `docs/qt/`, `docs/completion/`) is unchanged.
 
 ### Stability labels
@@ -53,24 +58,22 @@ version per tag.
   sections in README.md and AGENTS.md. No component source, public import or
   stability label changes.
 
-### Release candidate preparation
+### Release candidate
 
 - Prepared synchronized `1.0.0-rc.3` versions for all sixteen release packages,
-  including matching internal desktop peers. Examples retain their own versions;
-  existing consumer release pins remain unchanged until rc.3 is published.
+  including matching internal desktop peers. Examples retain their own versions.
 - Connected publication to the exact tested core/UI tarballs, installed web,
   Android and iOS receipts, and built component documentation. The publication
   path requires the library gate for prereleases as well as stable releases.
   Pending stability labels, missing checks and dirty-source evidence cannot
   authorize publication. Stable distribution still requires the owner's exact
   sixteen-archive approval.
-- This is a release proposal, not a published release. Apart from the D10
-  removal above, no public import, prop signature, acceptance status or owner
-  approval changes.
+- Apart from the D10 removal above, no public import or prop signature changes.
+  The owner distribution review for stable 1.0.0 is unchanged and still pending.
 
 ### Standalone library documentation
 
-- Added a generated component documentation site, install/theming/platform guides, contributor instructions and versioning policy. Stability labels remain proposals pending owner confirmation; no stable release or rc.3 publication is claimed.
+- Added a generated component documentation site, install/theming/platform guides, contributor instructions and versioning policy. No stable release is claimed.
 - Preserved public imports (apart from the D10 removal above) and historical platform evidence. No acceptance or distribution-approval status changes.
 
 ## [1.0.0-rc.2] - Unreleased
@@ -306,7 +309,9 @@ Published 2026-11-06T03:56:20Z (2026-11-05 in US Eastern time).
 
 See the [GitHub release](https://github.com/mikevocalz/NYC-Tron-UI/releases/tag/v0.1.0-alpha.4).
 
-[1.0.0-rc.2]: https://github.com/mikevocalz/NYC-Tron-UI/compare/v1.0.0-rc.1...HEAD
+[Unreleased]: https://github.com/mikevocalz/NYC-Tron-UI/compare/v1.0.0-rc.3...HEAD
+[1.0.0-rc.3]: https://github.com/mikevocalz/NYC-Tron-UI/compare/v1.0.0-rc.2...v1.0.0-rc.3
+[1.0.0-rc.2]: https://github.com/mikevocalz/NYC-Tron-UI/compare/v1.0.0-rc.1...v1.0.0-rc.2
 [1.0.0-rc.1]: https://github.com/mikevocalz/NYC-Tron-UI/compare/v0.1.0-alpha.4...v1.0.0-rc.1
 [1.0.0]: https://github.com/mikevocalz/NYC-Tron-UI/compare/v0.1.0-alpha.4...v1.0.0
 [0.1.0-alpha.4]: https://github.com/mikevocalz/NYC-Tron-UI/releases/tag/v0.1.0-alpha.4
