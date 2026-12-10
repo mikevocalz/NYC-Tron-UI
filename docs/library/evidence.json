@@ -82,6 +82,86 @@
           "sha256": "c16c1d7df236fc517095027b971f480f3c80512ca00ce3eaf14fc7ad3cfe9c89"
         }
       ]
+    },
+    {
+      "sourceCommit": "fcd019df2fefe14d260c7c810a7d7c5250705745",
+      "execution": "browser",
+      "surface": "installed kitchen sink",
+      "importModes": [
+        "root",
+        "direct"
+      ],
+      "assertions": 124,
+      "artifacts": [
+        {
+          "path": "evidence/v2-integrated-web/web-results.json",
+          "sha256": "56e32b8d96883e4cc16e29a9bba768dfdad1e91a01e1adc1fc7dd645033a2256"
+        }
+      ]
+    },
+    {
+      "sourceCommit": "fcd019df2fefe14d260c7c810a7d7c5250705745",
+      "execution": "browser",
+      "surface": "installed Sheet, Dialog and route alert supplement",
+      "importModes": [
+        "direct"
+      ],
+      "assertions": 23,
+      "artifacts": [
+        {
+          "path": "evidence/v2-integrated-web/overlay-results.json",
+          "sha256": "adb913e83e42399644b5c38dc81e91b9f101f62e26bf1eb0130c9ace3ebb288b"
+        }
+      ],
+      "limit": "Keyboard viewport simulated. This evidence does not show native keyboard or modal presentation."
+    },
+    {
+      "sourceCommit": "aa335a5f5e598bb0c92f7b59764468112bf7296f",
+      "pullRequestHead": "9c19e18a9999d7f12401a99bc62676b0cf582bfa",
+      "execution": "simulator",
+      "surface": "installed Expo 59 kitchen sink",
+      "importModes": [
+        "root",
+        "direct"
+      ],
+      "passedJUnitFlows": 2,
+      "components": [
+        "Button",
+        "Card",
+        "TextField",
+        "NavigationRail",
+        "NavigationShell"
+      ],
+      "jobUrl": "https://github.com/mikevocalz/NYC-Tron-UI/actions/runs/48552037268/job/149172889600",
+      "workflowArtifact": {
+        "id": 16412689206,
+        "sha256": "f50760175aeaa0623bb1628a50ecbeed37ba56c2cf748afcd7e403fd7449eba7"
+      },
+      "limit": "This uses the qualification consumer overrides, not widened published peers. It did not exercise Expo UI leaf controls, the route alert, or a release candidate."
+    },
+    {
+      "sourceCommit": "495f9008f0eff538bbc040ae62499e3536793ec9",
+      "pullRequestHead": "5537e446382c694a72fed70bcbdce391336e22f7",
+      "execution": "emulator",
+      "surface": "installed Expo 59 kitchen sink",
+      "importModes": [
+        "root",
+        "direct"
+      ],
+      "passedJUnitFlows": 2,
+      "components": [
+        "Button",
+        "Card",
+        "TextField",
+        "NavigationRail",
+        "NavigationShell"
+      ],
+      "jobUrl": "https://github.com/mikevocalz/NYC-Tron-UI/actions/runs/48556481625/job/149200708138",
+      "workflowArtifact": {
+        "id": 16414512303,
+        "sha256": "c1f023a426728b492c956d85c72d0291ee718d270827affa8114817df903ad45"
+      },
+      "limit": "This uses the qualification consumer overrides and the pinned Nitro Android build patch. It did not exercise Expo UI leaf controls, the route alert, or a release candidate."
     }
   ]
 }
