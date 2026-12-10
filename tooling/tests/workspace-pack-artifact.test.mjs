@@ -6,7 +6,7 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 import test from "node:test";
-import { checkoutRevision, recordWorkspacePackages, verifyWorkspacePackages, WORKSPACE_PACK_MANIFEST } from "../workspace-pack-artifact.mjs";
+import { checkoutRevision, freshReleasePackageDirectories, recordWorkspacePackages, usesV2ReleaseInventory, verifyV2ReleaseArchiveSet, verifyWorkspacePackages, WORKSPACE_PACK_MANIFEST } from "../workspace-pack-artifact.mjs";
 
 const repo = fileURLToPath(new URL("../..", import.meta.url));
 const hash = bytes => createHash("sha256").update(bytes).digest("hex");
@@ -17,7 +17,7 @@ const spatialPackages = [
   "@nyc-tron/spatial-quest", "@nyc-tron/spatial-visionos",
 ];
 
-function fixture(t, { revision = "a".repeat(40), spatial = "checkout" } = {}) {
+function fixture(t, { revision = "a".repeat(40), spatial = "checkout", version: suppliedVersion } = {}) {
   const directory = mkdtempSync(join(tmpdir(), "tron-workspace-artifact-"));
   t.after(() => rmSync(directory, { recursive: true, force: true }));
   const rootDir = join(directory, "checkout"), artifacts = join(directory, "packs"), staging = join(directory, "staging");
@@ -27,7 +27,7 @@ function fixture(t, { revision = "a".repeat(40), spatial = "checkout" } = {}) {
     .map(entry => {
       const source = JSON.parse(readFileSync(join(repo, "packages", entry.name, "package.json"), "utf8"));
       if (spatial !== "checkout" && spatialPackages.includes(source.name)) return null;
-      const manifest = { name: source.name, version: source.version, private: true };
+      const manifest = { name: source.name, version: suppliedVersion ?? source.version, private: true };
       const path = join(rootDir, "packages", entry.name);
       mkdirSync(path, { recursive: true });
       writeFileSync(join(path, "package.json"), JSON.stringify(manifest));
@@ -57,6 +57,23 @@ function fixture(t, { revision = "a".repeat(40), spatial = "checkout" } = {}) {
   return { directory, rootDir, artifacts, packages, pack, checksums, options, recorded, verify };
 }
 
+const desktops = [
+  ["@nyc-tron/windows-fluent-fabric", "windows-fluent/rnw-fabric"],
+  ["@nyc-tron/macos-appkit", "macos-appkit/spark"],
+];
+
+function assembleRelease(f) {
+  cpSync(join(f.artifacts, "SHA256SUMS"), join(f.artifacts, "workspace-SHA256SUMS"));
+  for (const [name, relative] of desktops) {
+    const manifest = { name, version: f.options.version, private: true };
+    const checkout = join(f.rootDir, "packages", relative);
+    mkdirSync(checkout, { recursive: true });
+    writeFileSync(join(checkout, "package.json"), JSON.stringify(manifest));
+    f.pack(manifest);
+  }
+  f.checksums();
+}
+
 test("a relocated canonical artifact retains the producer's exact checkout package identities", t => {
   const f = fixture(t), relocated = join(f.directory, "another-runner");
   cpSync(f.artifacts, relocated, { recursive: true });
@@ -69,7 +86,7 @@ test("a relocated canonical artifact retains the producer's exact checkout packa
 
 for (const names of [[], ...spatialPackages.map(name => [name]), spatialPackages]) {
   test("native producer and verifier bind the v1 inventory plus " + (names.join(", ") || "no spatial providers"), t => {
-    const f = fixture(t, { spatial: names });
+    const f = fixture(t, { spatial: names, version: "1.0.0-rc.3" });
     assert.equal(f.verify().archives.size, 14 + names.length);
     const archives = f.recorded.manifest.archives;
     for (const name of spatialPackages) {
@@ -146,16 +163,59 @@ test("missing, extra and symlinked workspace archives cannot enter the canonical
 });
 
 test("release assembly preserves all fourteen bytes while adding exactly the two desktop archives", t => {
-  const f = fixture(t, { spatial: [] });
-  cpSync(join(f.artifacts, "SHA256SUMS"), join(f.artifacts, "workspace-SHA256SUMS"));
-  for (const name of ["@nyc-tron/windows-fluent-fabric", "@nyc-tron/macos-appkit"]) {
-    f.pack({ name, version: f.options.version, private: true });
-  }
-  f.checksums();
+  const f = fixture(t, { spatial: [], version: "1.0.0-rc.3" });
+  assembleRelease(f);
   assert.equal(f.verify({ release: true }).archives.size, 14);
   f.pack(f.packages[0], undefined, "repacked after native acceptance");
   f.checksums();
   assert.throws(() => f.verify({ release: true }), /differ from the producer manifest/);
+});
+
+test("versioned prerelease assembly requires 19 exact workspace archives and both tested desktop identities", t => {
+  const f = fixture(t, { spatial: spatialPackages, version: "2.0.0-alpha.1" });
+  assembleRelease(f);
+  const validate = () => verifyV2ReleaseArchiveSet(f.artifacts, f.options.version, { rootDir: f.rootDir });
+  assert.equal(f.verify({ release: true }).archives.size, 19);
+  assert.equal(validate().archiveCount, 21);
+  const nested = f.pack({ name: "@nyc-tron/nitro-layouts", private: true, version: f.options.version });
+  f.checksums();
+  assert.throws(validate, /exact workspace archives and two desktop archives/);
+  rmSync(join(f.artifacts, nested));
+  const provider = f.packages.find(pkg => pkg.name === "@nyc-tron/spatial-quest");
+  const file = filename(provider.name, f.options.version);
+  rmSync(join(f.artifacts, file));
+  f.checksums();
+  assert.throws(validate, /exact workspace archives and two desktop archives/);
+  f.pack({ ...provider, name: "@nyc-tron/spatial-visionos" }, file);
+  f.checksums();
+  assert.throws(validate, /archive package identity.*version differs/);
+  f.pack(provider);
+  const [desktop] = desktops[0];
+  f.pack({ name: desktop, private: false, version: f.options.version });
+  f.checksums();
+  assert.throws(validate, /archive package identity.*version differs/);
+  assert.throws(() => f.verify({ release: true }), /archive package identity.*version differs/);
+});
+
+test("fresh release packing keeps tested archives out and limits spatial providers to the 2.0.0 prerelease line", t => {
+  const v1 = fixture(t, { spatial: [], version: "1.0.0-rc.3" });
+  const v2 = fixture(t, { spatial: spatialPackages, version: "2.0.0-alpha.1" });
+  const incomplete = fixture(t, { spatial: spatialPackages.slice(1), version: "2.0.0-alpha.1" });
+  const stable = fixture(t, { spatial: spatialPackages, version: "2.0.0" });
+  const fresh = f => freshReleasePackageDirectories(f.options.version, { rootDir: f.rootDir });
+  assert.deepEqual(fresh(v1), v1.packages.map(p => p.name.split("/")[1]).filter(name => !["core", "ui"].includes(name)).sort());
+  assert.deepEqual(fresh(v2).filter(name => name.startsWith("spatial")), spatialPackages.map(name => name.split("/")[1]));
+  assert.equal(fresh(v1).length, 12);
+  assert.equal(fresh(v2).length, 17);
+  for (const excluded of ["core", "ui", "nitro-layouts", "windows-fluent-fabric", "macos-appkit"]) {
+    assert.equal(fresh(v2).includes(excluded), false);
+  }
+  assert.throws(() => fresh(incomplete), /missing required v2 workspace package/);
+  assert.throws(() => fresh(stable), /only 2\.0\.0 prereleases/);
+  assert.equal(usesV2ReleaseInventory("2.0.0-alpha.1"), true);
+  for (const invalid of ["2.0.0", "2.0.0-alpha.01", "2.0.1-alpha.1", "1.0.0-rc.3", "2.0.0-alpha..1"]) {
+    assert.equal(usesV2ReleaseInventory(invalid), false);
+  }
 });
 
 test("consumer preparation retains producer provenance and uses its exact local archives", t => {
