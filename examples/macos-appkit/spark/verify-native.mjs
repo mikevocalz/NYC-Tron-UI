@@ -1187,10 +1187,20 @@ try {
   checks.push('native-popover-safe-region-shared-content-retained-identity-and-focus');
   await capture('workspace-light');
 
+  for (const [testID, label] of [
+    ['sidebar-document', 'Document'], ['sidebar-preferences', 'Preferences'], ['sidebar-protected', 'Protected destination'],
+  ]) {
+    await mounted(testID);
+    const row = await inspect(testID);
+    assert.ok(row.classes.includes('RNSidebarItem'), 'Expected the real Spark AppKit row for ' + testID);
+    assert.equal(row.label, label);
+  }
+  assert.equal((await inspect('navigation')).selected, 0);
   await control('navigation', 'select', { index: 2 });
   await status('Selection rejected');
   assert.equal((await inspect('navigation')).selected, 0);
   await control('navigation', 'select', { index: 1 }); await mounted('appearance');
+  assert.equal((await inspect('navigation')).selected, 1);
   await control('appearance', 'select', { index: 2 });
   await waitFor(async () => (await inspect('appearance')).appearance === 'NSAppearanceNameDarkAqua', 'native dark appearance');
   await capture('preferences-dark');
