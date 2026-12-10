@@ -9,7 +9,7 @@ import { COMPONENT_CONTRACTS, MODES, importFor } from './contracts.mjs';
 import { nativeFlow } from './native-flow.mjs';
 import { prepareKitchenIos } from './prepare-ios.mjs';
 import { sha256, verifyInstalledConsumer } from './prepare-consumer.mjs';
-import { maestroEnvironment, verifyMaestroVersion } from './maestro-version.mjs';
+import { KITCHEN_FLOW_TIMEOUT_MS, maestroEnvironment, verifyMaestroVersion } from './maestro-version.mjs';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '../..');
 const files = directory => readdirSync(directory, { withFileTypes: true }).flatMap(entry => entry.isDirectory() ? files(join(directory, entry.name)) : [join(directory, entry.name)]);
@@ -64,7 +64,7 @@ export function proveNative({ consumer, platform, device, app, maestro, output }
     const flow = join(directory, 'flow.yaml'), junit = join(directory, 'report.xml');
     writeFileSync(flow, nativeFlow(mode));
     const command = maestroFlowArguments({ device, platform, junit, directory, flow });
-    const result = spawnSync(maestro, command, { cwd: directory, encoding: 'utf8', timeout: 600000, maxBuffer: 32 * 1024 * 1024, env: maestroEnvironment() });
+    const result = spawnSync(maestro, command, { cwd: directory, encoding: 'utf8', timeout: KITCHEN_FLOW_TIMEOUT_MS, maxBuffer: 32 * 1024 * 1024, env: maestroEnvironment() });
     const maestroLog = (result.stdout ?? '') + (result.stderr ?? '') + `\nExit code: ${result.status}\n`;
     writeFileSync(join(directory, 'maestro.log'), maestroLog);
     if (result.error || result.status !== 0) {
