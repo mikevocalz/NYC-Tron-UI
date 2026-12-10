@@ -1,5 +1,5 @@
 import type { ReactNode,Ref,ComponentRef } from "react";
-import { ActivityIndicator, Pressable, Text, View, type PressableProps } from "react-native";
+import { ActivityIndicator, Platform, Pressable, StyleSheet, Text, View, type PressableProps } from "react-native";
 import { joinClasses } from "./styles.ts";
 
 /**
@@ -35,30 +35,64 @@ const variants:Record<ButtonVariant,{root:string;label:string}>={
  danger:{root:"bg-danger border-danger",label:"text-on-danger"}
 };
 const sizes:Record<ButtonSize,string>={
- sm:"min-h-10 gap-2 px-3 py-2",
- md:"min-h-11 gap-2 px-4 py-2.5",
- lg:"min-h-12 gap-3 px-5 py-3"
+ sm:"gap-2 px-3 py-2",
+ md:"gap-2 px-4 py-2.5",
+ lg:"gap-3 px-5 py-3"
 };
+const minimumPressTarget = 44;
+
+function targetAtLeast(value: unknown, minimum: number) {
+  return typeof value === "number" && Number.isFinite(value) ? Math.max(value, minimum) : minimum;
+}
+
+function targetMinimum(value: unknown, minimum: number, hasRequestedTarget: boolean) {
+  const dimension = typeof value === "string" ? value.trim() : undefined;
+  if (dimension && Platform.OS === "web") {
+    if (/^[+-]?(?:\d+(?:\.\d*)?|\.\d+)(?:%|[a-z]+)$/i.test(dimension)
+      || /^(?:calc|min|max|clamp|var|env)\(/i.test(dimension)) {
+      return `max(${minimum}px, ${dimension})`;
+    }
+    // Intrinsic sizes cannot be used in CSS max(). Keep the authored value
+    // unless the caller explicitly requested a numeric target.
+    if (!hasRequestedTarget) return dimension;
+  }
+  if (dimension && /^[+]?(?:\d+(?:\.\d*)?|\.\d+)%$/.test(dimension) && !hasRequestedTarget) {
+    // Yoga cannot combine a percentage and a point minimum.
+    return dimension;
+  }
+  return targetAtLeast(value,minimum);
+}
+
 export function Button({
   title,targetSize,numberOfLines,icon,variant="primary",size="md",disabled=false,loading=false,
   className,unstyled=false,labelClassName,iconClassName,onPress,style,...rest
 }:ButtonProps) {
   if(numberOfLines!==undefined&&(!Number.isInteger(numberOfLines)||numberOfLines<1||numberOfLines>64))throw new RangeError('Invalid button label line limit');
-  if(targetSize!==undefined&&(!Number.isFinite(targetSize)||targetSize<44))throw new RangeError('Button target must be at least 44 points');
   const off=disabled||loading;
   const selected=variants[variant];
+  const requestedTarget=typeof targetSize==="number"&&Number.isFinite(targetSize)
+    ? targetAtLeast(targetSize,minimumPressTarget) : undefined;
+  const minWidth=requestedTarget??minimumPressTarget;
+  const minHeight=requestedTarget??(!unstyled&&size==="lg"?48:minimumPressTarget);
   return (
     <Pressable
       {...rest}
       {...{className:joinClasses(
-        "flex-row items-center justify-center",
+        !unstyled&&"flex-row items-center justify-center",
         !unstyled&&"rounded-control border active:opacity-80 focus-visible:ring-2 focus-visible:ring-focus motion-reduce:transition-none",
-        !unstyled&&(targetSize===undefined?sizes[size]:sizes[size].replace(/min-h-\d+/,"")),!unstyled&&selected.root,
-        off&&"opacity-50",className
+        !unstyled&&sizes[size],!unstyled&&selected.root,
+        !unstyled&&off&&"opacity-50",className
       )}}
-      style={state=>[{minWidth:targetSize??44,minHeight:targetSize??(size==='sm'?40:size==='lg'?48:44)},typeof style==='function'?style(state):style,targetSize===undefined?undefined:{minWidth:targetSize,minHeight:targetSize}]}
-      // sm draws at 40pt; slop brings the touch target to the 44pt minimum.
-      hitSlop={rest.hitSlop??(size==="sm"?2:undefined)}
+      style={state=>{
+        const authored=typeof style==="function"?style(state):style;
+        const dimensions=authored?StyleSheet.flatten(authored):undefined;
+        // A real layout target also works for pointer activation and inside parents
+        // that clip hitSlop. An authored larger minimum can still grow the target.
+        return [authored,{
+          minWidth:targetMinimum(dimensions?.minWidth,minWidth,requestedTarget!==undefined),
+          minHeight:targetMinimum(dimensions?.minHeight,minHeight,requestedTarget!==undefined)
+        }];
+      }}
       disabled={off}
       accessibilityRole="button"
       accessibilityLabel={rest.accessibilityLabel??title}
@@ -67,9 +101,9 @@ export function Button({
       aria-busy={loading}
       onPress={onPress}
     >
-      {loading ? <ActivityIndicator accessibilityLabel="Loading" /> : null}
-      {icon ? <View {...{className:joinClasses("items-center justify-center",iconClassName)}}>{icon}</View> : null}
-      <Text numberOfLines={numberOfLines} style={{flexShrink:1}} {...{className:joinClasses(!unstyled&&"font-semibold",!unstyled&&selected.label,labelClassName)}}>{title}</Text>
+      {!unstyled&&loading ? <ActivityIndicator accessibilityLabel="Loading" /> : null}
+      {icon ? <View {...{className:joinClasses(!unstyled&&"items-center justify-center",iconClassName)}}>{icon}</View> : null}
+      <Text numberOfLines={numberOfLines} style={unstyled?undefined:{flexShrink:1}} {...{className:joinClasses(!unstyled&&"font-semibold",!unstyled&&selected.label,labelClassName)}}>{title}</Text>
     </Pressable>
   );
 }
