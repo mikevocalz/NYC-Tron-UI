@@ -8,28 +8,35 @@ export type { SelectProps, SelectOption, SelectGroup } from "@nyc-tron/ui/compon
  * platform picker (SwiftUI Picker / Material exposed dropdown) through
  * NativeDropdown.
  *
- * Two cases keep the token-styled combobox instead, because the platform
- * pickers cannot express them honestly:
+ * Keep the token-styled combobox for states and style overrides the
+ * platform pickers cannot express:
  *  - `value` matches no option (a placeholder state). SwiftUI's Picker needs
  *    a selection that exists, and NativeDropdown rejects an undeclared value.
- *  - a disabled option other than the current one. Neither platform picker
- *    exposes a per-item disabled state through @expo/ui 58, and silently
- *    dropping the row would hide a choice the host meant to show as
- *    unavailable.
+ *  - a disabled option other than the current one. The SwiftUI picker
+ *    bridge does not support disabled rows, so keep choices visible and
+ *    unavailable in the same way on both hosts.
+ *  - custom trigger styles or unstyled presentation.
  */
 export function Select(props:SelectProps){
-  const {label,value,onValueChange,disabled,hint,errorText,testID,className,labelClassName,groups}=props;
+  const {
+    label,value,onValueChange,disabled,hint,errorText,testID,className,labelClassName,
+    groups,options:_options,placeholder:_placeholder,unstyled,triggerClassName,
+    accessibilityHint,accessibilityLabel,...layout
+  }=props;
   const options=selectOptions(props);
   const declared=options.some(o=>o.value===value);
   const lockedRow=options.some(o=>o.disabled&&o.value!==value);
-  if(!declared||lockedRow)return <TokenSelect {...props}/>;
+  if(!declared||lockedRow||unstyled||triggerClassName!==undefined)return <TokenSelect {...props}/>;
   const message=errorText??hint;
-  return <View {...{className:["w-full min-w-0 gap-1",className].filter(Boolean).join(" ")}}>
+  const pickerHint=[accessibilityHint,message].filter((part,index,parts)=>part&&parts.indexOf(part)===index).join(". ")||undefined;
+  return <View {...layout} {...{className:["w-full min-w-0 gap-1",className].filter(Boolean).join(" ")}}>
     {groups===undefined
       ? <NativeDropdown label={label} value={value} disabled={disabled} testID={testID} labelClassName={labelClassName}
+          accessibilityLabel={accessibilityLabel} accessibilityHint={pickerHint}
           options={options.map(o=>({value:o.value,label:o.label??o.value}))}
           onValueChange={onValueChange}/>
       : <NativeDropdown label={label} value={value} disabled={disabled} testID={testID} labelClassName={labelClassName}
+          accessibilityLabel={accessibilityLabel} accessibilityHint={pickerHint}
           groups={groups.map(g=>({heading:g.heading,options:g.options.map(o=>({value:o.value,label:o.label??o.value}))}))}
           onValueChange={onValueChange}/>}
     {message?<Text

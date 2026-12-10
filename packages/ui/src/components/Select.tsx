@@ -73,7 +73,8 @@ const optionLabel=(o:SelectOption)=>o.label??o.value;
 export function Select(props:SelectProps){
   const {
     label,value,onValueChange,disabled=false,placeholder="Choose…",hint,errorText,
-    className,labelClassName,triggerClassName,unstyled=false,testID,options:_options,groups,...rest
+    className,labelClassName,triggerClassName,unstyled=false,testID,options:_options,groups,
+    accessibilityLabel,accessibilityHint,"aria-label":ariaLabel,...rest
   }=props;
   const options=selectOptions(props);
   const styled=!unstyled,web=Platform.OS==="web";
@@ -129,6 +130,8 @@ export function Select(props:SelectProps){
   const listId=id+"-list",optionId=(i:number)=>id+"-opt-"+i;
   const shown=selected?optionLabel(selected):placeholder;
   const message=errorText??hint;
+  const triggerLabel=ariaLabel??accessibilityLabel??label;
+  const triggerHint=[accessibilityHint,message].filter((part,index,parts)=>part&&parts.indexOf(part)===index).join(". ")||undefined;
   const triggerKeyboard=keyboard?{onKeyDown,onBlur:hide}:{};
   const triggerWeb=web?{
     nativeID:id+"-trigger",
@@ -180,8 +183,8 @@ export function Select(props:SelectProps){
     <Text nativeID={id+"-label"} {...{className:joinClasses(styled&&"text-sm font-semibold text-text",labelClassName)}}>{label}</Text>
     <View {...{className:"relative w-full"}}>
       <Pressable role="combobox" testID={testID}
-        accessibilityLabel={web?label:label+", "+shown}
-        accessibilityHint={message}
+        accessibilityLabel={web?triggerLabel:triggerLabel+", "+shown}
+        accessibilityHint={triggerHint}
         accessibilityState={{disabled,expanded:open}}
         disabled={disabled} onPress={onTriggerPress}
         {...triggerKeyboard} {...triggerWeb}
