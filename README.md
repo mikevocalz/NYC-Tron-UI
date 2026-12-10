@@ -7,15 +7,15 @@ independent layout work in NYC-MON, Moyo Learn, the universal spatial starter an
 Nitro Forge. **The app owns the theme; NYC-Tron owns accessible component behavior
 and documented platform contracts.** No NYC-MON palette is imposed on consumers.
 
-> **Status: v1.0.0-rc.2 prerelease.** NYC-Tron UI is an independent UI library
+> **Status: v1.0.0-rc.3 prerelease.** NYC-Tron UI is an independent UI library
 > of general app components. The release ships
 > sixteen GitHub Release tarballs plus `SHA256SUMS`; nothing is published to npm.
 > Stable 1.0.0 requires the library's own component evidence, documentation and
 > owner distribution approval. [Decision D9](docs/V1_DECISIONS.md#d9-standalone-ui-library-v1)
 > records that scope. Since [D10](docs/V1_DECISIONS.md#d10-editor-controls-move-to-nitro-forge)
 > the editor controls ship from Nitro Forge, not from Tron; rc.2 is the last
-> release that contains them. The manifest, gate migration and docs surface are pending;
-> this documentation change does not make the candidate stable. See
+> release that contains them. `Button`, `Card` and `TextField` are owner-confirmed stable;
+> every other component export is preview. A prerelease is not the stable 1.0.0. See
 > [release-gate evidence](docs/completion/reports/V1-RELEASE-GATES.md) and the
 > [Support policy](docs/SUPPORT.md) for commit-specific results and limits.
 
@@ -73,7 +73,7 @@ Editor controls such as `WaveformLane` and `NativeSeekBar` moved to
 Replace `@nyc-tron/ui/components/forge/<path>` with
 `@nitro-forge/editor-controls/<path>`; [MIGRATION.md](docs/MIGRATION.md#editor-controls-moved-to-nitro-forge-d10)
 lists the three paths that stayed in Tron under `components/shell`. Both
-changes ship in the first release after v1.0.0-rc.2; rc.2 still has the old
+changes ship in v1.0.0-rc.3; rc.2 still has the old
 `components/forge/*` paths and not the `components/shell/precision*` ones.
 
 Pure layout policies are independently importable:
