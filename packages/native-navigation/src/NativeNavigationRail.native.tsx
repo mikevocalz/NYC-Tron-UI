@@ -2,7 +2,7 @@ import { Host } from "@expo/ui";
 import { requireNativeView } from "expo";
 import type { NativeSyntheticEvent } from "react-native";
 import type { NativeRailProps } from "./NativeNavigationRail.types.js";
-import { defaultIndicatorColor, resolveRailDimensions, validateNavigationItems } from "./navigation-model.js";
+import { resolveRailDimensions, validateNavigationItems } from "./navigation-model.js";
 
 type SelectEvent=NativeSyntheticEvent<{id:string}>;
 type NativeProps={
@@ -18,7 +18,7 @@ export function NativeNavigationRail({
 }:NativeRailProps){
   validateNavigationItems(items,selectedId);
   const dimensions=resolveRailDimensions(expanded,width,height);
-  const indicator=indicatorColor??defaultIndicatorColor(activeColor);
+  // Let each native renderer apply alpha to its resolved theme color.
   return <Host style={dimensions}>
     <NativeView
       destinationIds={items.map(i=>i.id)}
@@ -29,7 +29,7 @@ export function NativeNavigationRail({
       {...(activeColor?{activeColor}:{})}
       {...(foregroundColor?{foregroundColor}:{})}
       {...(backgroundColor?{backgroundColor}:{})}
-      {...(indicator?{indicatorColor:indicator}:{})}
+      {...(indicatorColor?{indicatorColor}:{})}
       onSelect={e=>{
         const id=e.nativeEvent.id;
         if(!enabled||id===selectedId)return;
