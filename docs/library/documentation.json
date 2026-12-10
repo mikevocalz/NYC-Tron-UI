@@ -4770,9 +4770,9 @@
       "proposedStability": "preview",
       "example": "website/generated/examples/ui-dialog-a4ee6f5679.tsx",
       "pageSha256": "d53a7bc360be2c27286e222eb815d7c5ad6813b6707a164bafb784f17650def0",
-      "dataSha256": "d37f3fd5735af4d9f81767f11b21a4fe51afa6f5cf39e161baeddd44f2cb59e2",
+      "dataSha256": "e9c5c726490f97ec8dbaa996ae9326aaa46f39b5305aa54f68e5127d37c55ed2",
       "pageSourceSha256": "f426de3b54562803e84cb318e438a2315819845acc27ff2bd014ad07394bc8b8",
-      "exampleSha256": "36ba7d928cd20c9ab738f34107e50b48b621c5ed01c4818454e9523404b668e4",
+      "exampleSha256": "724b6a165150901c5e75d832c1a6140f42fa27eb7942dbcc0c54b5791ec2fbd0",
       "exampleStatus": "platform example; runtime verification pending",
       "unresolvedExampleProps": []
     },

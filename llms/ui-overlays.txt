@@ -279,18 +279,26 @@ Props:
 Example (platform example; runtime verification pending):
 
 ```tsx
-import * as React from "react";
 import { Text } from "react-native";
-import { Dialog as Component } from "@nyc-tron/ui/components/overlays/Dialog";
+import { create } from "zustand";
+import { Button } from "@nyc-tron/ui/components/Button";
+import { Dialog } from "@nyc-tron/ui/components/overlays/Dialog";
 
-// Minimal controlled data. Connect callbacks to your app's Zustand store.
-const props = {
-    "onOpenChange": () => {},
-    "open": false,
-} satisfies React.ComponentProps<typeof Component>;
+const useReview = create<{ open: boolean; setOpen: (open: boolean) => void }>(set => ({
+  open: false,
+  setOpen: open => set({open}),
+}));
 
 export default function Example() {
-  return <Component {...props} />;
+  const open = useReview(state => state.open);
+  const setOpen = useReview(state => state.setOpen);
+  return <>
+    <Button title="Review export settings" onPress={() => setOpen(true)} />
+    <Dialog open={open} onOpenChange={setOpen} accessibilityLabel="Export settings"
+      showCloseButton closeButtonLabel="Close export settings">
+      <Text>Exports include visible layers only.</Text>
+    </Dialog>
+  </>;
 }
 ```
 

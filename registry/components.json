@@ -19945,7 +19945,7 @@
       ],
       "example": {
         "status": "platform example; runtime verification pending",
-        "code": "import * as React from \"react\";\nimport { Text } from \"react-native\";\nimport { Dialog as Component } from \"@nyc-tron/ui/components/overlays/Dialog\";\n\n// Minimal controlled data. Connect callbacks to your app's Zustand store.\nconst props = {\n    \"onOpenChange\": () => {},\n    \"open\": false,\n} satisfies React.ComponentProps<typeof Component>;\n\nexport default function Example() {\n  return <Component {...props} />;\n}\n",
+        "code": "import { Text } from \"react-native\";\nimport { create } from \"zustand\";\nimport { Button } from \"@nyc-tron/ui/components/Button\";\nimport { Dialog } from \"@nyc-tron/ui/components/overlays/Dialog\";\n\nconst useReview = create<{ open: boolean; setOpen: (open: boolean) => void }>(set => ({\n  open: false,\n  setOpen: open => set({open}),\n}));\n\nexport default function Example() {\n  const open = useReview(state => state.open);\n  const setOpen = useReview(state => state.setOpen);\n  return <>\n    <Button title=\"Review export settings\" onPress={() => setOpen(true)} />\n    <Dialog open={open} onOpenChange={setOpen} accessibilityLabel=\"Export settings\"\n      showCloseButton closeButtonLabel=\"Close export settings\">\n      <Text>Exports include visible layers only.</Text>\n    </Dialog>\n  </>;\n}\n",
         "limitations": []
       },
       "accessibility": [
