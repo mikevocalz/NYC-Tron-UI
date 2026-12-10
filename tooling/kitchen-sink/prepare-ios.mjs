@@ -6,6 +6,7 @@ import { isMainModule } from '../library-components.mjs';
 export const KITCHEN_IOS_RUNTIME = 'com.apple.CoreSimulator.SimRuntime.iOS-27-2-iPhone19-4';
 export const KITCHEN_IOS_VERSION = '27.2';
 export const KITCHEN_IOS_DEVICE = 'iPhone Duo';
+export const KITCHEN_IOS_INSTALL_TIMEOUT_MS = 420000;
 export function selectKitchenIosDevice(inventory) {
   const candidates = (inventory.devices?.[KITCHEN_IOS_RUNTIME] ?? [])
     .filter(device => device.isAvailable === true && device.name === KITCHEN_IOS_DEVICE && typeof device.udid === 'string' && device.udid.length > 0)
@@ -39,7 +40,11 @@ export function prepareKitchenIos({ app } = {}) {
     if (selected.state !== 'Booted') run(['simctl', 'boot', selected.udid], 'boot', 90000);
     const verified = verifyKitchenIosReady(selected, run);
     writeFileSync(join(output, 'selection.json'), JSON.stringify({ ...verified, runtime: KITCHEN_IOS_RUNTIME }, null, 2) + '\n');
-    if (app) run(['simctl', 'install', selected.udid, app], 'install', 120000);
+    // bootstatus returns while the hosted simulator is still settling. Run
+    // 48474649754 booted in 206 s and then spent more than 120 s in install,
+    // which an earlier run finished in about 75 s. Installation gets the same
+    // bound as the boot wait; it still has to exit 0.
+    if (app) run(['simctl', 'install', selected.udid, app], 'install', KITCHEN_IOS_INSTALL_TIMEOUT_MS);
     else appendFileSync(process.env.GITHUB_ENV, 'NYC_TRON_IOS_UDID=' + selected.udid + '\n');
     console.log('Prepared explicit ' + KITCHEN_IOS_DEVICE + ' / iOS 27.2 (' + selected.udid + '), built with the separately pinned Xcode 27.1 SDK; actual target identity is required from each Maestro JUnit flow.');
     return verified;
