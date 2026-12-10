@@ -7,6 +7,7 @@ on:
       - 'packages/ui/**'
       - 'tooling/kitchen-sink/**'
       - 'tooling/v2/expo59-consumer.mjs'
+      - 'tooling/v2/patches/nitro-android-rn089-folly.patch'
       - 'docs/library/components.json'
       - 'pnpm-lock.yaml'
       - '.github/workflows/kitchen-sink.yml'
@@ -105,7 +106,7 @@ jobs:
       - name: Install the exact candidate archives
         run: |
           if [ "$KITCHEN_QUALIFY_EXPO_59" = true ]; then
-            node tooling/v2/expo59-consumer.mjs "$RUNNER_TEMP/packs" "$RUNNER_TEMP/consumer"
+            node tooling/v2/expo59-consumer.mjs "$RUNNER_TEMP/packs" "$RUNNER_TEMP/consumer" --android
           else
             node tooling/kitchen-sink/prepare-consumer.mjs --packs "$RUNNER_TEMP/packs" --destination "$RUNNER_TEMP/consumer"
           fi

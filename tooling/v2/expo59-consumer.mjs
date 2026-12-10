@@ -58,9 +58,24 @@ export function verifyPinnedGraph(lock) {
   }
 }
 
+// Only the qualification Android job patches the isolated dependency install.
+export function applyAndroidFollyFlags(destination) {
+  for (const name of ['react-native', 'react-native-nitro-modules']) {
+    const installed = JSON.parse(readFileSync(join(destination, 'node_modules', name, 'package.json'), 'utf8'));
+    if (installed.name !== name || installed.version !== pins[name]) {
+      throw new Error('Cannot patch Folly compile flags for an unexpected ' + name + ' install');
+    }
+  }
+  const patch = fileURLToPath(new URL('./patches/nitro-android-rn089-folly.patch', import.meta.url));
+  const result = spawnSync('git', ['apply', patch], { cwd: destination, stdio: 'inherit' });
+  if (result.error || result.status !== 0) throw new Error('Could not apply the checked Nitro Android Folly flags patch');
+}
+
 if (isMainModule(import.meta.url)) {
-  const [packs, output, ...extra] = process.argv.slice(2);
-  if (!packs || !output || extra.length) throw new Error('Usage: expo59-consumer.mjs <candidate-packs> <new-consumer>');
+  const [packs, output, platform, ...extra] = process.argv.slice(2);
+  if (!packs || !output || extra.length || (platform !== undefined && platform !== '--android')) {
+    throw new Error('Usage: expo59-consumer.mjs <candidate-packs> <new-consumer> [--android]');
+  }
   const { destination } = prepareConsumer({ packs, destination: output, install: false });
   const json = name => JSON.parse(readFileSync(join(destination, name), 'utf8'));
   const fixture = new URL('../consumer-fixtures/native/', import.meta.url);
@@ -79,7 +94,8 @@ if (isMainModule(import.meta.url)) {
   if (install.error || install.status !== 0) throw new Error('Expo 59 consumer install failed: ' + (install.error?.message ?? install.status));
   verifyInstalledConsumer(destination);
   verifyPinnedGraph(json('package-lock.json'));
-  if (process.platform === 'darwin') {
+  if (platform === '--android') applyAndroidFollyFlags(destination);
+  if (process.platform === 'darwin' && platform !== '--android') {
     const podPatch = new URL('patches/react-native-nitro-modules+1.0.0-alpha.nightly.138.g43e09c161101.patch', fixture);
     // The nightly still ships an empty podspec. Reuse the existing CocoaPods
     // adapter only; .141 already handles removed props in ReactProp.hpp.
