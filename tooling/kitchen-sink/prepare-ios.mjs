@@ -1,4 +1,5 @@
 import { spawnSync } from 'node:child_process';
+import { cpus, loadavg } from 'node:os';
 import { appendFileSync, mkdirSync, realpathSync, writeFileSync } from 'node:fs';
 import { join, resolve, sep } from 'node:path';
 import { isMainModule } from '../library-components.mjs';
@@ -7,6 +8,26 @@ export const KITCHEN_IOS_RUNTIME = 'com.apple.CoreSimulator.SimRuntime.iOS-27-2-
 export const KITCHEN_IOS_VERSION = '27.2';
 export const KITCHEN_IOS_DEVICE = 'iPhone Duo';
 export const KITCHEN_IOS_INSTALL_TIMEOUT_MS = 420000;
+// bootstatus reports the simulator booted while the hosted runner is still
+// saturated by it. Run 48476959618: install took 148 s, the next Maestro JVM
+// took 110 s to print its first line (3 s before the boot), and Maestro then
+// reported the booted device as not connected. Wait for the host's one-minute
+// load to fall to its core count before starting Maestro. The wait is bounded
+// and only delays: after the bound the flows run anyway and remain the judge.
+export const KITCHEN_IOS_SETTLE = Object.freeze({ intervalMs: 10000, timeoutMs: 600000, calmSamples: 3 });
+export function waitForHostToSettle({ load = () => loadavg()[0], cores = cpus().length, sleep = ms => Atomics.wait(new Int32Array(new SharedArrayBuffer(4)), 0, 0, ms),
+  now = () => Date.now(), limits = KITCHEN_IOS_SETTLE } = {}) {
+  const started = now(), samples = [];
+  let calm = 0;
+  for (;;) {
+    const value = load(), elapsedMs = now() - started;
+    samples.push({ elapsedMs, load: Math.round(value * 100) / 100 });
+    calm = value <= cores ? calm + 1 : 0;
+    if (calm >= limits.calmSamples) return { settled: true, cores, elapsedMs, samples };
+    if (elapsedMs >= limits.timeoutMs) return { settled: false, cores, elapsedMs, samples };
+    sleep(limits.intervalMs);
+  }
+}
 export function selectKitchenIosDevice(inventory) {
   const candidates = (inventory.devices?.[KITCHEN_IOS_RUNTIME] ?? [])
     .filter(device => device.isAvailable === true && device.name === KITCHEN_IOS_DEVICE && typeof device.udid === 'string' && device.udid.length > 0)
@@ -46,6 +67,9 @@ export function prepareKitchenIos({ app } = {}) {
     // bound as the boot wait; it still has to exit 0.
     if (app) run(['simctl', 'install', selected.udid, app], 'install', KITCHEN_IOS_INSTALL_TIMEOUT_MS);
     else appendFileSync(process.env.GITHUB_ENV, 'NYC_TRON_IOS_UDID=' + selected.udid + '\n');
+    const settle = waitForHostToSettle();
+    writeFileSync(join(output, 'settle.json'), JSON.stringify(settle, null, 2) + '\n');
+    console.log('Host load after boot' + (app ? ' and install' : '') + ': ' + (settle.settled ? 'settled' : 'still above ' + settle.cores + ' cores') + ' after ' + Math.round(settle.elapsedMs / 1000) + ' s (last one-minute load ' + settle.samples.at(-1).load + ').');
     console.log('Prepared explicit ' + KITCHEN_IOS_DEVICE + ' / iOS 27.2 (' + selected.udid + '), built with the separately pinned Xcode 27.1 SDK; actual target identity is required from each Maestro JUnit flow.');
     return verified;
   } catch (error) { writeFileSync(join(output, 'failure.txt'), String(error.stack ?? error) + '\n'); throw error; }
