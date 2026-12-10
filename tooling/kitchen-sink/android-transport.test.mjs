@@ -3,7 +3,7 @@ import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'nod
 import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
 import { test } from 'node:test';
-import { isInitialKitchenAndroidOffline, kitchenAndroidTransport } from './android-transport.mjs';
+import { isInitialKitchenAndroidOffline, isKitchenAndroidFieldTapOffline, kitchenAndroidTransport } from './android-transport.mjs';
 import { runMaestroFlow } from './native-proof.mjs';
 
 const device = 'emulator-5554', platform = 'android', sdk = resolve('/sdk');
@@ -32,6 +32,60 @@ test('only the observed ADB error during incomplete first launch qualifies', () 
     { debug: debug.replace(offline, 'CliConsoleListener.onCommandStart: Assert that "Cancel" is visible RUNNING\n' + offline) },
     { debug: debug.replace(offline, 'CliConsoleListener.onCommandFinished: ' + launch + ' COMPLETED\n' + offline) },
   ]) assert.equal(isInitialKitchenAndroidOffline({ result, junit, debug, ...patch }), false, JSON.stringify(patch));
+});
+
+const fieldStep = 'Tap on id: field-editable';
+const trace = [
+  "maestro.android.DeviceServerDiedException: Device server died during 'viewHierarchy' on emulator-5554 (685ms since last byte, connection age 59906ms): StatusRuntimeException: UNAVAILABLE",
+  '\tat maestro.android.AndroidDeviceConnection.onGrpcDeath(AndroidDeviceConnection.kt:319)',
+  'Caused by: io.grpc.StatusRuntimeException: UNAVAILABLE',
+  '\tat maestro_android.MaestroDriverGrpc$MaestroDriverBlockingStub.viewHierarchy(MaestroDriverGrpc.java:747)',
+  'Caused by: java.io.IOException: Command failed (host:transport:emulator-5554): device offline',
+  '\tat dadb.adbserver.AdbServer.send$dadb(AdbServer.kt:103)',
+].join('\n');
+const fieldFailure = {
+  result, junit: junit.replace('Unknown error', trace),
+  debug: [
+    debug.split('\n')[0],
+    'CliConsoleListener.onCommandStart: ' + launch + ' RUNNING',
+    'CliConsoleListener.onCommandFinished: ' + launch + ' COMPLETED',
+    'CliConsoleListener.onCommandStart: Assert that id: card-transparent is visible RUNNING',
+    'CliConsoleListener.onCommandFinished: Assert that id: card-transparent is visible COMPLETED',
+    'CliConsoleListener.onCommandStart: Scrolling DOWN until id: field-editable is visible RUNNING',
+    '15:12:57.101 [ WARN] maestro.orchestra.Orchestra.scrollUntilVisible: Error: maestro.MaestroException$ElementNotFound: Element not found: Id matching regex: field-editable',
+    'CliConsoleListener.onCommandFinished: Scrolling DOWN until id: field-editable is visible COMPLETED',
+    'CliConsoleListener.onCommandStart: ' + fieldStep + ' RUNNING',
+    '15:13:10.951 [ERROR] maestro.cli.runner.TestSuiteInteractor.runFlow: Failed to complete flow',
+    trace,
+    '15:13:11.004 [ INFO] maestro.cli.runner.TestSuiteInteractor.runFlow: run ended',
+  ].join('\n'),
+  commands: [
+    { defineVariablesCommand: {} }, { applyConfigurationCommand: {} },
+    { launchAppCommand: { appId: 'com.nyctron.kitchensink', clearState: true } },
+    { assertConditionCommand: {} }, { scrollUntilVisible: {} },
+    { tapOnElement: { selector: { idRegex: 'field-editable' } } },
+  ].map((command, i) => ({ command, metadata: { sequenceNumber: i, depth: 0, status: i === 5 ? 'RUNNING' : 'COMPLETED' } })),
+};
+
+test('mid-flow recovery requires matching terminal root causes and an unfailed Maestro timeline', () => {
+  assert.equal(isKitchenAndroidFieldTapOffline(fieldFailure), true);
+  const failedAssertion = structuredClone(fieldFailure.commands);
+  failedAssertion[3].metadata.status = 'FAILED';
+  const hiddenError = structuredClone(fieldFailure.commands);
+  hiddenError[3].metadata.error = { message: 'Assertion failed' };
+  for (const patch of [
+    { result: { error: new Error('timeout'), status: 1 } }, { junit: passed }, { junit },
+    { junit: fieldFailure.junit.replace("DeviceServerDiedException:", 'Assertion failed; DeviceServerDiedException:') },
+    { junit: fieldFailure.junit.replace('status="ERROR"', 'status="FAILED"') },
+    { debug: fieldFailure.debug.replace("during 'viewHierarchy'", "during 'deviceInfo'") },
+    { debug: fieldFailure.debug.replace('Caused by: java.io.IOException:', 'Cleanup warning: java.io.IOException:') },
+    { debug: fieldFailure.debug.replace('host:transport:emulator-5554', 'host:transport:emulator-5556') },
+    { debug: fieldFailure.debug.replace(fieldStep + ' RUNNING', 'Assert that id: field-editable is visible RUNNING') },
+    { debug: fieldFailure.debug + '\nCliConsoleListener.onCommandFinished: ' + fieldStep + ' COMPLETED' },
+    { debug: fieldFailure.debug + '\nCliConsoleListener.onCommandStart: Some following assertion RUNNING' },
+    { debug: fieldFailure.debug.replace('Failed to complete flow\n', 'Failed to complete flow\nAssertion failed\n') },
+    { commands: failedAssertion }, { commands: hiddenError }, { commands: [] }, { commands: undefined },
+  ]) assert.equal(isKitchenAndroidFieldTapOffline({ ...fieldFailure, ...patch }), false, JSON.stringify(patch));
 });
 
 function harness(t, { permanent = false, initialState = 'device', avd = 'test', devices, missingApp = false, boot = '1' } = {}) {
@@ -97,19 +151,25 @@ test('an already-healed transport is rechecked without any kick', t => {
   assert.throws(() => h.transport.ready({}, true), /Already attempted/);
 });
 
-function runFakeFlow(h, { classify = true, retryFails = false, retryBadXml = false } = {}) {
+function runFakeFlow(h, { classify = true, retryFails = false, retryBadXml = false, failure = { debug, junit } } = {}) {
   let attempts = 0;
   const run = () => runMaestroFlow({ device, platform, directory: join(h.dir, 'direct'), maestro: 'mock',
     label: 'android/direct', source: 'fixture', transport: h.transport, spawn: (_program, args, { cwd }) => {
       const report = args[args.indexOf('--output') + 1];
       assert.equal(cwd, join(h.dir, 'direct'));
+      assert.equal(readFileSync(args.at(-1), 'utf8'), 'fixture');
       attempts++;
       if (attempts === 1) h.setOffline();
       if (attempts === 1 || retryFails) {
         const folder = join(cwd, 'debug', '.maestro', 'tests', '2026-12-10');
         mkdirSync(folder, { recursive: true });
-        writeFileSync(join(folder, 'maestro.log'), classify ? debug : debug.replace(offline, 'Observable UI assertion failed'));
-        writeFileSync(report, junit);
+        writeFileSync(join(folder, 'maestro.log'), classify ? failure.debug : failure.debug.replace(offline, 'Observable UI assertion failed'));
+        if (failure.commands) {
+          const timeline = join(cwd, 'artifacts', '2026-12-10', 'Kitchen sink direct imports');
+          mkdirSync(timeline, { recursive: true });
+          writeFileSync(join(timeline, 'commands.json'), JSON.stringify(failure.commands));
+        }
+        writeFileSync(report, failure.junit);
         return result;
       }
       writeFileSync(report, retryBadXml ? junit : passed);
@@ -149,4 +209,20 @@ test('persistent offline, non-transport failures and failed retry all fail close
     assert.equal(next.calls.filter(command => command === 'reconnect').length, 1);
     assert.equal(recovery(next).status, 'retry-failed');
   }
+});
+
+test('confirmed field-tap interruption reruns the whole stage once and keeps its old command evidence', t => {
+  const h = harness(t), flow = runFakeFlow(h, { failure: fieldFailure });
+  assert.equal(flow.run().verdict.executed, 1);
+  assert.equal(flow.attempts(), 2);
+  assert.equal(recovery(h).reason, 'adb-offline-during-field-tap');
+  assert.ok(recovery(h).initial.some(artifact => artifact.path.endsWith('/commands.json')));
+  assert.equal(readFileSync(join(h.dir, 'direct-initial-transport-failure', 'report.xml'), 'utf8'), fieldFailure.junit);
+  assert.equal(readFileSync(join(h.dir, 'direct', 'report.xml'), 'utf8'), passed);
+
+  const next = harness(t), retry = runFakeFlow(next, { failure: fieldFailure, retryFails: true });
+  assert.throws(retry.run, /flow failed/);
+  assert.equal(retry.attempts(), 2);
+  assert.equal(next.calls.filter(command => command === 'reconnect').length, 1);
+  assert.equal(recovery(next).status, 'retry-failed');
 });

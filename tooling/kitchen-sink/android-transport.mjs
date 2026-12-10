@@ -20,6 +20,45 @@ export function isInitialKitchenAndroidOffline({ result, junit = '', debug = '' 
     !debug.includes(`CliConsoleListener.onCommandFinished: Launch app "${APP_ID}" with clear state COMPLETED`);
 }
 
+const fieldTap = 'Tap on id: field-editable';
+const deviceServerDeath = /^maestro\.android\.DeviceServerDiedException: Device server died during 'viewHierarchy' on emulator-5554 \(\d+ms since last byte, connection age \d+ms\): StatusRuntimeException: UNAVAILABLE$/;
+const offlineCause = `Caused by: java.io.IOException: Command failed (host:transport:${SERIAL}): device offline`;
+const grpcCause = 'Caused by: io.grpc.StatusRuntimeException: UNAVAILABLE';
+
+function isOfflineStack(stack) {
+  const [head, ...trace] = stack.trim().split(/\r?\n/);
+  const causes = trace.filter(line => line.startsWith('Caused by: '));
+  return deviceServerDeath.test(head) && causes.length === 2 && causes[0] === grpcCause && causes[1] === offlineCause &&
+    trace.some(line => /^\s+at maestro_android\.MaestroDriverGrpc\$MaestroDriverBlockingStub\.viewHierarchy\(/.test(line));
+}
+
+/** The only mid-flow recovery approved here is the interrupted field tap from
+ * this hosted fixture. A search warning is not a failure if its step completed.
+ * All recorded preceding commands must have completed without any error, and
+ * both terminal error records must identify this emulator's offline ADB. */
+export function isKitchenAndroidFieldTapOffline({ result, junit = '', debug = '', commands }) {
+  if (result.error || result.status !== 1 ||
+      (junit.match(/<testcase\b/g) ?? []).length !== 1 ||
+      !/TestCommand\.runShardSuite: \[shard 1\] Selected device emulator-5554 using port /.test(debug)) return false;
+  const failure = /<testcase\b[^>]*\bstatus="ERROR"[^>]*>\s*<failure>([^<]*)<\/failure>\s*<\/testcase>/.exec(junit)?.[1];
+  if (!failure || !isOfflineStack(failure)) return false;
+
+  const starts = [...debug.matchAll(/CliConsoleListener\.onCommandStart: ([^\r\n]*)/g)];
+  const fatal = [...debug.matchAll(/\[ERROR\] maestro\.cli\.runner\.TestSuiteInteractor\.runFlow: Failed to complete flow\r?\n/g)];
+  if (starts.at(-1)?.[1] !== fieldTap + ' RUNNING' || fatal.length !== 1 || fatal[0].index <= starts.at(-1).index ||
+      debug.slice(starts.at(-1).index).includes('CliConsoleListener.onCommandFinished: ' + fieldTap)) return false;
+  const terminalStack = debug.slice(fatal[0].index + fatal[0][0].length).split(/^\d\d:\d\d:\d\d\.\d+ \[/m, 1)[0];
+  if (!isOfflineStack(terminalStack)) return false;
+
+  if (!Array.isArray(commands) || commands.length < 5) return false;
+  const launch = commands[2]?.command?.launchAppCommand;
+  const tap = commands.at(-1)?.command?.tapOnElement;
+  return launch?.appId === APP_ID && launch.clearState === true && tap?.selector?.idRegex === 'field-editable' &&
+    commands.slice(0, -1).some(step => !!step?.command?.assertConditionCommand) &&
+    commands.every((step, i) => step?.metadata?.sequenceNumber === i && step.metadata.depth === 0 &&
+      !step.metadata.error && step.metadata.status === (i === commands.length - 1 ? 'RUNNING' : 'COMPLETED'));
+}
+
 /** A deliberately opt-in recovery for this job's local, disposable AVD only. */
 export function kitchenAndroidTransport({ adb, platform, device, env = process.env, host = process.platform, run = spawnSync,
   now = () => performance.now(), sleep = ms => Atomics.wait(new Int32Array(new SharedArrayBuffer(4)), 0, 0, ms), timeout = 30_000 }) {

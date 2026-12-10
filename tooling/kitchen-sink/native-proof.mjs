@@ -4,7 +4,7 @@ import { basename, dirname, join, relative, resolve, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { isMainModule, sourceFingerprint } from '../library-components.mjs';
 import { MAESTRO, requirePassedFlow } from '../native/ui-evidence.mjs';
-import { isInitialKitchenAndroidOffline, kitchenAndroidTransport } from './android-transport.mjs';
+import { isInitialKitchenAndroidOffline, isKitchenAndroidFieldTapOffline, kitchenAndroidTransport } from './android-transport.mjs';
 import { requireKitchenIosExecutionTarget } from './ios-execution-target.mjs';
 import { COMPONENT_CONTRACTS, MODES, importFor } from './contracts.mjs';
 import { nativeFlow } from './native-flow.mjs';
@@ -91,20 +91,27 @@ export function runMaestroFlow({ device, platform, directory, maestro, source, l
   const initial = attempt();
   if (platform !== 'android' || !transport || !failed(initial)) return finish(initial);
 
-  let qualifies = false;
+  let reason;
   try {
     const logs = files(initial.debug).filter(path => basename(path) === 'maestro.log');
-    qualifies = logs.length === 1 && isInitialKitchenAndroidOffline({
-      result: initial.result, junit: readFileSync(initial.junit, 'utf8'), debug: readFileSync(logs[0], 'utf8'),
-    });
+    if (logs.length === 1) {
+      const observed = { result: initial.result, junit: readFileSync(initial.junit, 'utf8'), debug: readFileSync(logs[0], 'utf8') };
+      if (isInitialKitchenAndroidOffline(observed)) reason = 'adb-offline-at-initial-launch';
+      else {
+        const timelines = files(join(directory, 'artifacts')).filter(path => basename(path) === 'commands.json');
+        if (timelines.length === 1 && isKitchenAndroidFieldTapOffline({
+          ...observed, commands: JSON.parse(readFileSync(timelines[0], 'utf8')),
+        })) reason = 'adb-offline-during-field-tap';
+      }
+    }
   } catch {} // Missing or unreadable evidence is not a transport diagnosis.
-  if (!qualifies) return finish(initial);
+  if (!reason) return finish(initial);
 
   report(initial);
   const parent = dirname(directory), original = directory + '-initial-transport-failure';
   const recoveryLog = directory + '-android-reconnect.json', transportRecovery = directory + '-android-transport.json';
   renameSync(directory, original);
-  const recovery = { device, reason: 'adb-offline-at-initial-launch', status: 'recovering',
+  const recovery = { device, reason, status: 'recovering',
     initial: evidenceFiles(parent, original), readiness: relative(parent, recoveryLog) };
   try {
     writeReadiness(transport, recoveryLog, true);
