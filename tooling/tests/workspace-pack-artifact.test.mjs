@@ -86,7 +86,7 @@ test("a relocated canonical artifact retains the producer's exact checkout packa
 
 for (const names of [[], ...spatialPackages.map(name => [name]), spatialPackages]) {
   test("native producer and verifier bind the v1 inventory plus " + (names.join(", ") || "no spatial providers"), t => {
-    const f = fixture(t, { spatial: names });
+    const f = fixture(t, { spatial: names, version: "1.0.0-rc.3" });
     assert.equal(f.verify().archives.size, 14 + names.length);
     const archives = f.recorded.manifest.archives;
     for (const name of spatialPackages) {
@@ -163,7 +163,7 @@ test("missing, extra and symlinked workspace archives cannot enter the canonical
 });
 
 test("release assembly preserves all fourteen bytes while adding exactly the two desktop archives", t => {
-  const f = fixture(t, { spatial: [] });
+  const f = fixture(t, { spatial: [], version: "1.0.0-rc.3" });
   assembleRelease(f);
   assert.equal(f.verify({ release: true }).archives.size, 14);
   f.pack(f.packages[0], undefined, "repacked after native acceptance");
