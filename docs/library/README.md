@@ -98,6 +98,18 @@ the drift check. These are source-text fingerprints, not release-archive
 checksums or Git blob identifiers. Archive checksums continue to cover exact
 archive bytes.
 
+## v2 completeness audit
+
+[completeness.json](completeness.json) reports all 12 checks for each public
+import. The source audit records the inspected commit, the evidence checked,
+and what is still needed. A documented platform exception is distinct from a
+missing implementation or test. An open row is not an acceptance result.
+
+Update [completeness-audit.json](completeness-audit.json) after reviewing the
+source or evidence, then run `node tooling/library-completeness.mjs --write`.
+`pnpm verify` rejects missing exports, unexplained checks, unsupported pass
+claims, and changes not reflected in the generated report.
+
 ## Forge lookup
 
 [forge-imports.json](forge-imports.json) is a separate downstream row-to-import

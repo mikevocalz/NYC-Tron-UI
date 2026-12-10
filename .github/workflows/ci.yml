@@ -86,6 +86,8 @@ jobs:
         run: node tooling/api-signatures.mjs
       - name: Verify the library inventory against exports and reviewed declarations
         run: node tooling/library-components.mjs
+      - name: Verify each public component has a completeness audit
+        run: node tooling/library-completeness.mjs
       # The docs catalog reads React Native declarations from the docs
       # tooling install (website/package-lock.json); no website build runs.
       - name: Install the documentation tooling read by the docs catalog
