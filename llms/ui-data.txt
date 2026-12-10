@@ -12,7 +12,7 @@ import { CheckRow } from "@nyc-tron/ui/components/data/Checklist";
 
 - Id: `@nyc-tron/ui/components/data/Checklist#CheckRow`
 - Package: `@nyc-tron/ui`; category: general components
-- Stability: proposed preview; owner confirmation pending, no label approved
+- Stability: preview (owner-confirmed)
 - Platforms: not verified: ios, android, web, macos, windows, visionos, quest, pico
 
 Props:
@@ -53,7 +53,7 @@ import { Checklist } from "@nyc-tron/ui/components/data/Checklist";
 
 - Id: `@nyc-tron/ui/components/data/Checklist#Checklist`
 - Package: `@nyc-tron/ui`; category: general components
-- Stability: proposed preview; owner confirmation pending, no label approved
+- Stability: preview (owner-confirmed)
 - Platforms: not verified: ios, android, web, macos, windows, visionos, quest, pico
 
 Props:
@@ -91,7 +91,7 @@ import { DataTable } from "@nyc-tron/ui/components/data/DataTable";
 
 - Id: `@nyc-tron/ui/components/data/DataTable#DataTable`
 - Package: `@nyc-tron/ui`; category: general components
-- Stability: proposed preview; owner confirmation pending, no label approved
+- Stability: preview (owner-confirmed)
 - Platforms: struck (the lane measurement failed it): macos, windows; not verified: ios, android, web, visionos, quest, pico (desktop measurements: docs/desktop-support.json)
 
 Props:
@@ -159,7 +159,7 @@ import { DaySchedule } from "@nyc-tron/ui/components/data/DaySchedule";
 
 - Id: `@nyc-tron/ui/components/data/DaySchedule#DaySchedule`
 - Package: `@nyc-tron/ui`; category: general components
-- Stability: proposed preview; owner confirmation pending, no label approved
+- Stability: preview (owner-confirmed)
 - Platforms: not verified: ios, android, web, macos, windows, visionos, quest, pico
 
 Props:
@@ -209,7 +209,7 @@ import { FilterBar } from "@nyc-tron/ui/components/data/FilterBar";
 
 - Id: `@nyc-tron/ui/components/data/FilterBar#FilterBar`
 - Package: `@nyc-tron/ui`; category: general components
-- Stability: proposed preview; owner confirmation pending, no label approved
+- Stability: preview (owner-confirmed)
 - Platforms: not verified: ios, android, web, macos, windows, visionos, quest, pico
 
 Props:
@@ -252,7 +252,7 @@ import { FilterChip } from "@nyc-tron/ui/components/data/FilterBar";
 
 - Id: `@nyc-tron/ui/components/data/FilterBar#FilterChip`
 - Package: `@nyc-tron/ui`; category: general components
-- Stability: proposed preview; owner confirmation pending, no label approved
+- Stability: preview (owner-confirmed)
 - Platforms: not verified: ios, android, web, macos, windows, visionos, quest, pico
 
 Props:
@@ -296,7 +296,7 @@ import { Pagination } from "@nyc-tron/ui/components/data/Pagination";
 
 - Id: `@nyc-tron/ui/components/data/Pagination#Pagination`
 - Package: `@nyc-tron/ui`; category: general components
-- Stability: proposed preview; owner confirmation pending, no label approved
+- Stability: preview (owner-confirmed)
 - Platforms: not verified: ios, android, web, macos, windows, visionos, quest, pico
 
 Props:
@@ -346,7 +346,7 @@ import { RelationshipPicker } from "@nyc-tron/ui/components/data/RelationshipPic
 
 - Id: `@nyc-tron/ui/components/data/RelationshipPicker#RelationshipPicker`
 - Package: `@nyc-tron/ui`; category: general components
-- Stability: proposed preview; owner confirmation pending, no label approved
+- Stability: preview (owner-confirmed)
 - Platforms: not verified: ios, android, web, macos, windows, visionos, quest, pico
 
 Props:
@@ -401,7 +401,7 @@ import { SortableList } from "@nyc-tron/ui/components/data/SortableList";
 
 - Id: `@nyc-tron/ui/components/data/SortableList#SortableList`
 - Package: `@nyc-tron/ui`; category: general components
-- Stability: proposed preview; owner confirmation pending, no label approved
+- Stability: preview (owner-confirmed)
 - Platforms: not verified: ios, android, web, macos, windows, visionos, quest, pico
 
 Props:
@@ -447,7 +447,7 @@ import { StatCard } from "@nyc-tron/ui/components/data/StatCard";
 
 - Id: `@nyc-tron/ui/components/data/StatCard#StatCard`
 - Package: `@nyc-tron/ui`; category: general components
-- Stability: proposed preview; owner confirmation pending, no label approved
+- Stability: preview (owner-confirmed)
 - Platforms: not verified: ios, android, web, macos, windows, visionos, quest, pico
 
 Props:
@@ -496,7 +496,7 @@ import { Timeline } from "@nyc-tron/ui/components/data/Timeline";
 
 - Id: `@nyc-tron/ui/components/data/Timeline#Timeline`
 - Package: `@nyc-tron/ui`; category: general components
-- Stability: proposed preview; owner confirmation pending, no label approved
+- Stability: preview (owner-confirmed)
 - Platforms: not verified: ios, android, web, macos, windows, visionos, quest, pico
 
 Props:
@@ -537,7 +537,7 @@ import { TreeGrid } from "@nyc-tron/ui/components/data/TreeGrid";
 
 - Id: `@nyc-tron/ui/components/data/TreeGrid#TreeGrid`
 - Package: `@nyc-tron/ui`; category: general components
-- Stability: proposed preview; owner confirmation pending, no label approved
+- Stability: preview (owner-confirmed)
 - Platforms: supported (recorded measurement): macos, windows; not verified: ios, android, web, visionos, quest, pico (desktop measurements: docs/desktop-support.json)
 
 Props:
@@ -592,7 +592,7 @@ import { VirtualList } from "@nyc-tron/ui/components/data/VirtualList";
 
 - Id: `@nyc-tron/ui/components/data/VirtualList#VirtualList`
 - Package: `@nyc-tron/ui`; category: general components
-- Stability: proposed preview; owner confirmation pending, no label approved
+- Stability: preview (owner-confirmed)
 - Platforms: not verified: ios, android, web, macos, windows, visionos, quest, pico
 
 Props:

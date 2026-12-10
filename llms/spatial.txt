@@ -12,7 +12,7 @@ import { SpatialEntry } from "@nyc-tron/spatial/SpatialEntry";
 
 - Id: `@nyc-tron/spatial/SpatialEntry#SpatialEntry`
 - Package: `@nyc-tron/spatial`; category: general components
-- Stability: proposed preview; owner confirmation pending, no label approved
+- Stability: preview (owner-confirmed)
 - Platforms: not verified: ios, android, web, macos, windows, visionos, quest, pico
 
 Props:

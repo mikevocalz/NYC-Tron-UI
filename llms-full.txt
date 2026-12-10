@@ -32,7 +32,7 @@ Install one component, connect your theme and read the evidence for your target 
 
 NYC-Tron is an independent UI library for React Native and Expo. It ships general app components. Import only the pieces you need. Editor controls such as faders, timelines and color pickers live in Nitro Forge’s @nitro-forge/editor-controls, which builds on Tron.
 
-The current release is v1.0.0-rc.2. The new stable/preview list is a proposal awaiting owner confirmation. A passing install or source check does not certify every component on every platform.
+The current release is v1.0.0-rc.2. The stable/preview list follows the confirmed manifest. A passing install or source check does not certify every component on every platform.
 
 - Installation: the "installation" guide in llms/guides.txt
 - Browse components: the component index in llms.txt
@@ -221,7 +221,7 @@ Define the public contract before making a stability promise.
 
 A confirmed stable API is covered by Semantic Versioning: compatible fixes are patches; compatible additions are minors; removals, renames, incompatible types or behavior require a major. Broader support claims require their own evidence.
 
-Stable labels are not yet confirmed in the current proposed manifest. A label alone cannot satisfy release evidence.
+Stable labels follow the owner-confirmed manifest. A label alone cannot satisfy release evidence.
 
 ### Preview components
 
@@ -295,7 +295,7 @@ import { Button } from "@nyc-tron/ui/components/Button";
 
 - Id: `@nyc-tron/ui/components/Button#Button`
 - Package: `@nyc-tron/ui`; category: general components
-- Stability: proposed stable; owner confirmation pending, no label approved
+- Stability: stable (owner-confirmed)
 - Platforms: supported (recorded measurement): macos, windows; not verified: ios, android, web, visionos, quest, pico (desktop measurements: docs/desktop-support.json)
 - Also exported as: `@nyc-tron/ui#Button` (package root barrel; use the subpath import above)
 
@@ -339,7 +339,7 @@ import { Card } from "@nyc-tron/ui/components/Card";
 
 - Id: `@nyc-tron/ui/components/Card#Card`
 - Package: `@nyc-tron/ui`; category: general components
-- Stability: proposed stable; owner confirmation pending, no label approved
+- Stability: stable (owner-confirmed)
 - Platforms: supported (recorded measurement): macos, windows; not verified: ios, android, web, visionos, quest, pico (desktop measurements: docs/desktop-support.json)
 - Also exported as: `@nyc-tron/ui#Card` (package root barrel; use the subpath import above)
 
@@ -374,7 +374,7 @@ import { DragGrabHandle } from "@nyc-tron/ui/components/DragGrabHandle";
 
 - Id: `@nyc-tron/ui/components/DragGrabHandle#DragGrabHandle`
 - Package: `@nyc-tron/ui`; category: general components
-- Stability: proposed preview; owner confirmation pending, no label approved
+- Stability: preview (owner-confirmed)
 - Platforms: supported (recorded measurement): macos, windows; not verified: ios, android, web, visionos, quest, pico (desktop measurements: docs/desktop-support.json)
 
 Props:
@@ -424,7 +424,7 @@ import { FieldGroup } from "@nyc-tron/ui/components/FieldGroup";
 
 - Id: `@nyc-tron/ui/components/FieldGroup#FieldGroup`
 - Package: `@nyc-tron/ui`; category: general components
-- Stability: proposed preview; owner confirmation pending, no label approved
+- Stability: preview (owner-confirmed)
 - Platforms: supported (recorded measurement): macos, windows; not verified: ios, android, web, visionos, quest, pico (desktop measurements: docs/desktop-support.json)
 
 Props:
@@ -463,7 +463,7 @@ import { FieldSection } from "@nyc-tron/ui/components/FieldGroup";
 
 - Id: `@nyc-tron/ui/components/FieldGroup#FieldSection`
 - Package: `@nyc-tron/ui`; category: general components
-- Stability: proposed preview; owner confirmation pending, no label approved
+- Stability: preview (owner-confirmed)
 - Platforms: supported (recorded measurement): macos, windows; not verified: ios, android, web, visionos, quest, pico (desktop measurements: docs/desktop-support.json)
 
 Props:
@@ -508,7 +508,7 @@ import { IconButton } from "@nyc-tron/ui/components/IconButton";
 
 - Id: `@nyc-tron/ui/components/IconButton#IconButton`
 - Package: `@nyc-tron/ui`; category: general components
-- Stability: proposed preview; owner confirmation pending, no label approved
+- Stability: preview (owner-confirmed)
 - Platforms: supported (recorded measurement): macos, windows; not verified: ios, android, web, visionos, quest, pico (desktop measurements: docs/desktop-support.json)
 
 Props:
@@ -559,7 +559,7 @@ import { LinkButton } from "@nyc-tron/ui/components/LinkButton";
 
 - Id: `@nyc-tron/ui/components/LinkButton#LinkButton`
 - Package: `@nyc-tron/ui`; category: general components
-- Stability: proposed preview; owner confirmation pending, no label approved
+- Stability: preview (owner-confirmed)
 - Platforms: not verified: ios, android, web, macos, windows, visionos, quest, pico
 
 Props:
@@ -606,7 +606,7 @@ import { List } from "@nyc-tron/ui/components/List";
 
 - Id: `@nyc-tron/ui/components/List#List`
 - Package: `@nyc-tron/ui`; category: general components
-- Stability: proposed preview; owner confirmation pending, no label approved
+- Stability: preview (owner-confirmed)
 - Platforms: supported (recorded measurement): macos, windows; not verified: ios, android, web, visionos, quest, pico (desktop measurements: docs/desktop-support.json)
 
 Props:
@@ -646,7 +646,7 @@ import { ListItem } from "@nyc-tron/ui/components/List";
 
 - Id: `@nyc-tron/ui/components/List#ListItem`
 - Package: `@nyc-tron/ui`; category: general components
-- Stability: proposed preview; owner confirmation pending, no label approved
+- Stability: preview (owner-confirmed)
 - Platforms: supported (recorded measurement): macos, windows; not verified: ios, android, web, visionos, quest, pico (desktop measurements: docs/desktop-support.json)
 
 Props:
@@ -694,7 +694,7 @@ import { NavigationRail } from "@nyc-tron/ui/components/NavigationRail";
 
 - Id: `@nyc-tron/ui/components/NavigationRail#NavigationRail`
 - Package: `@nyc-tron/ui`; category: general components
-- Stability: proposed stable; owner confirmation pending, no label approved
+- Stability: preview (owner-confirmed)
 - Platforms: supported (recorded measurement): macos, windows; not verified: ios, android, web, visionos, quest, pico (desktop measurements: docs/desktop-support.json)
 - Also exported as: `@nyc-tron/ui#NavigationRail` (package root barrel; use the subpath import above)
 
@@ -741,7 +741,7 @@ import { NavigationShell } from "@nyc-tron/ui/components/NavigationRail";
 
 - Id: `@nyc-tron/ui/components/NavigationRail#NavigationShell`
 - Package: `@nyc-tron/ui`; category: general components
-- Stability: proposed stable; owner confirmation pending, no label approved
+- Stability: preview (owner-confirmed)
 - Platforms: supported (recorded measurement): macos, windows; not verified: ios, android, web, visionos, quest, pico (desktop measurements: docs/desktop-support.json)
 - Also exported as: `@nyc-tron/ui#NavigationShell` (package root barrel; use the subpath import above)
 
@@ -783,7 +783,7 @@ import { SegmentedControl } from "@nyc-tron/ui/components/SegmentedControl";
 
 - Id: `@nyc-tron/ui/components/SegmentedControl#SegmentedControl`
 - Package: `@nyc-tron/ui`; category: general components
-- Stability: proposed preview; owner confirmation pending, no label approved
+- Stability: preview (owner-confirmed)
 - Platforms: supported (recorded measurement): macos, windows; not verified: ios, android, web, visionos, quest, pico (desktop measurements: docs/desktop-support.json)
 
 Props:
@@ -833,7 +833,7 @@ import { Select } from "@nyc-tron/ui/components/Select";
 
 - Id: `@nyc-tron/ui/components/Select#Select`
 - Package: `@nyc-tron/ui`; category: general components
-- Stability: proposed preview; owner confirmation pending, no label approved
+- Stability: preview (owner-confirmed)
 - Platforms: supported (recorded measurement): macos, windows; not verified: ios, android, web, visionos, quest, pico (desktop measurements: docs/desktop-support.json)
 - Also exported as: `@nyc-tron/expo-controls/Select#Select`
 
@@ -887,7 +887,7 @@ import { TabBar } from "@nyc-tron/ui/components/TabBar";
 
 - Id: `@nyc-tron/ui/components/TabBar#TabBar`
 - Package: `@nyc-tron/ui`; category: general components
-- Stability: proposed preview; owner confirmation pending, no label approved
+- Stability: preview (owner-confirmed)
 - Platforms: supported (recorded measurement): macos, windows; not verified: ios, android, web, visionos, quest, pico (desktop measurements: docs/desktop-support.json)
 
 Props:
@@ -931,7 +931,7 @@ import { TextField } from "@nyc-tron/ui/components/TextField";
 
 - Id: `@nyc-tron/ui/components/TextField#TextField`
 - Package: `@nyc-tron/ui`; category: general components
-- Stability: proposed stable; owner confirmation pending, no label approved
+- Stability: stable (owner-confirmed)
 - Platforms: supported (recorded measurement): macos, windows; not verified: ios, android, web, visionos, quest, pico (desktop measurements: docs/desktop-support.json)
 - Also exported as: `@nyc-tron/ui#TextField` (package root barrel; use the subpath import above)
 
@@ -976,7 +976,7 @@ import { Toolbar } from "@nyc-tron/ui/components/Toolbar";
 
 - Id: `@nyc-tron/ui/components/Toolbar#Toolbar`
 - Package: `@nyc-tron/ui`; category: general components
-- Stability: proposed preview; owner confirmation pending, no label approved
+- Stability: preview (owner-confirmed)
 - Platforms: supported (recorded measurement): macos, windows; not verified: ios, android, web, visionos, quest, pico (desktop measurements: docs/desktop-support.json)
 
 Props:
@@ -1021,7 +1021,7 @@ import { Article } from "@nyc-tron/ui/components/html";
 
 - Id: `@nyc-tron/ui/components/html#Article`
 - Package: `@nyc-tron/ui`; category: general components
-- Stability: proposed preview; owner confirmation pending, no label approved
+- Stability: preview (owner-confirmed)
 - Platforms: supported (recorded measurement): macos, windows; not verified: ios, android, web, visionos, quest, pico (desktop measurements: docs/desktop-support.json)
 
 Props:
@@ -1070,7 +1070,7 @@ import { Aside } from "@nyc-tron/ui/components/html";
 
 - Id: `@nyc-tron/ui/components/html#Aside`
 - Package: `@nyc-tron/ui`; category: general components
-- Stability: proposed preview; owner confirmation pending, no label approved
+- Stability: preview (owner-confirmed)
 - Platforms: supported (recorded measurement): macos, windows; not verified: ios, android, web, visionos, quest, pico (desktop measurements: docs/desktop-support.json)
 
 Props:
@@ -1119,7 +1119,7 @@ import { Fieldset } from "@nyc-tron/ui/components/html";
 
 - Id: `@nyc-tron/ui/components/html#Fieldset`
 - Package: `@nyc-tron/ui`; category: general components
-- Stability: proposed preview; owner confirmation pending, no label approved
+- Stability: preview (owner-confirmed)
 - Platforms: not verified: ios, android, web, macos, windows, visionos, quest, pico
 
 Props:
@@ -1169,7 +1169,7 @@ import { Footer } from "@nyc-tron/ui/components/html";
 
 - Id: `@nyc-tron/ui/components/html#Footer`
 - Package: `@nyc-tron/ui`; category: general components
-- Stability: proposed preview; owner confirmation pending, no label approved
+- Stability: preview (owner-confirmed)
 - Platforms: supported (recorded measurement): macos, windows; not verified: ios, android, web, visionos, quest, pico (desktop measurements: docs/desktop-support.json)
 
 Props:
@@ -1218,7 +1218,7 @@ import { Form } from "@nyc-tron/ui/components/html";
 
 - Id: `@nyc-tron/ui/components/html#Form`
 - Package: `@nyc-tron/ui`; category: general components
-- Stability: proposed preview; owner confirmation pending, no label approved
+- Stability: preview (owner-confirmed)
 - Platforms: not verified: ios, android, web, macos, windows, visionos, quest, pico
 
 Props:
@@ -1268,7 +1268,7 @@ import { FormSubmitButton } from "@nyc-tron/ui/components/html";
 
 - Id: `@nyc-tron/ui/components/html#FormSubmitButton`
 - Package: `@nyc-tron/ui`; category: general components
-- Stability: proposed preview; owner confirmation pending, no label approved
+- Stability: preview (owner-confirmed)
 - Platforms: not verified: ios, android, web, macos, windows, visionos, quest, pico
 
 Props:
@@ -1318,7 +1318,7 @@ import { Header } from "@nyc-tron/ui/components/html";
 
 - Id: `@nyc-tron/ui/components/html#Header`
 - Package: `@nyc-tron/ui`; category: general components
-- Stability: proposed preview; owner confirmation pending, no label approved
+- Stability: preview (owner-confirmed)
 - Platforms: supported (recorded measurement): macos, windows; not verified: ios, android, web, visionos, quest, pico (desktop measurements: docs/desktop-support.json)
 
 Props:
@@ -1367,7 +1367,7 @@ import { Heading } from "@nyc-tron/ui/components/html";
 
 - Id: `@nyc-tron/ui/components/html#Heading`
 - Package: `@nyc-tron/ui`; category: general components
-- Stability: proposed preview; owner confirmation pending, no label approved
+- Stability: preview (owner-confirmed)
 - Platforms: supported (recorded measurement): macos, windows; not verified: ios, android, web, visionos, quest, pico (desktop measurements: docs/desktop-support.json)
 
 Props:
@@ -1419,7 +1419,7 @@ import { Input } from "@nyc-tron/ui/components/html";
 
 - Id: `@nyc-tron/ui/components/html#Input`
 - Package: `@nyc-tron/ui`; category: general components
-- Stability: proposed preview; owner confirmation pending, no label approved
+- Stability: preview (owner-confirmed)
 - Platforms: supported (recorded measurement): macos, windows; not verified: ios, android, web, visionos, quest, pico (desktop measurements: docs/desktop-support.json)
 
 Props:
@@ -1461,7 +1461,7 @@ import { Label } from "@nyc-tron/ui/components/html";
 
 - Id: `@nyc-tron/ui/components/html#Label`
 - Package: `@nyc-tron/ui`; category: general components
-- Stability: proposed preview; owner confirmation pending, no label approved
+- Stability: preview (owner-confirmed)
 - Platforms: not verified: ios, android, web, macos, windows, visionos, quest, pico
 
 Props:
@@ -1513,7 +1513,7 @@ import { Legend } from "@nyc-tron/ui/components/html";
 
 - Id: `@nyc-tron/ui/components/html#Legend`
 - Package: `@nyc-tron/ui`; category: general components
-- Stability: proposed preview; owner confirmation pending, no label approved
+- Stability: preview (owner-confirmed)
 - Platforms: not verified: ios, android, web, macos, windows, visionos, quest, pico
 
 Props:
@@ -1564,7 +1564,7 @@ import { Link } from "@nyc-tron/ui/components/html";
 
 - Id: `@nyc-tron/ui/components/html#Link`
 - Package: `@nyc-tron/ui`; category: general components
-- Stability: proposed preview; owner confirmation pending, no label approved
+- Stability: preview (owner-confirmed)
 - Platforms: supported (recorded measurement): macos, windows; not verified: ios, android, web, visionos, quest, pico (desktop measurements: docs/desktop-support.json)
 
 Props:
@@ -1619,7 +1619,7 @@ import { Main } from "@nyc-tron/ui/components/html";
 
 - Id: `@nyc-tron/ui/components/html#Main`
 - Package: `@nyc-tron/ui`; category: general components
-- Stability: proposed preview; owner confirmation pending, no label approved
+- Stability: preview (owner-confirmed)
 - Platforms: supported (recorded measurement): macos, windows; not verified: ios, android, web, visionos, quest, pico (desktop measurements: docs/desktop-support.json)
 
 Props:
@@ -1668,7 +1668,7 @@ import { Nav } from "@nyc-tron/ui/components/html";
 
 - Id: `@nyc-tron/ui/components/html#Nav`
 - Package: `@nyc-tron/ui`; category: general components
-- Stability: proposed preview; owner confirmation pending, no label approved
+- Stability: preview (owner-confirmed)
 - Platforms: supported (recorded measurement): macos, windows; not verified: ios, android, web, visionos, quest, pico (desktop measurements: docs/desktop-support.json)
 
 Props:
@@ -1717,7 +1717,7 @@ import { Page } from "@nyc-tron/ui/components/html";
 
 - Id: `@nyc-tron/ui/components/html#Page`
 - Package: `@nyc-tron/ui`; category: general components
-- Stability: proposed preview; owner confirmation pending, no label approved
+- Stability: preview (owner-confirmed)
 - Platforms: supported (recorded measurement): macos, windows; not verified: ios, android, web, visionos, quest, pico (desktop measurements: docs/desktop-support.json)
 
 Props:
@@ -1766,7 +1766,7 @@ import { Paragraph } from "@nyc-tron/ui/components/html";
 
 - Id: `@nyc-tron/ui/components/html#Paragraph`
 - Package: `@nyc-tron/ui`; category: general components
-- Stability: proposed preview; owner confirmation pending, no label approved
+- Stability: preview (owner-confirmed)
 - Platforms: supported (recorded measurement): macos, windows; not verified: ios, android, web, visionos, quest, pico (desktop measurements: docs/desktop-support.json)
 
 Props:
@@ -1817,7 +1817,7 @@ import { Section } from "@nyc-tron/ui/components/html";
 
 - Id: `@nyc-tron/ui/components/html#Section`
 - Package: `@nyc-tron/ui`; category: general components
-- Stability: proposed preview; owner confirmation pending, no label approved
+- Stability: preview (owner-confirmed)
 - Platforms: supported (recorded measurement): macos, windows; not verified: ios, android, web, visionos, quest, pico (desktop measurements: docs/desktop-support.json)
 
 Props:
@@ -1866,7 +1866,7 @@ import { Table } from "@nyc-tron/ui/components/html";
 
 - Id: `@nyc-tron/ui/components/html#Table`
 - Package: `@nyc-tron/ui`; category: general components
-- Stability: proposed preview; owner confirmation pending, no label approved
+- Stability: preview (owner-confirmed)
 - Platforms: not verified: ios, android, web, macos, windows, visionos, quest, pico
 
 Props:
@@ -1916,7 +1916,7 @@ import { TableBody } from "@nyc-tron/ui/components/html";
 
 - Id: `@nyc-tron/ui/components/html#TableBody`
 - Package: `@nyc-tron/ui`; category: general components
-- Stability: proposed preview; owner confirmation pending, no label approved
+- Stability: preview (owner-confirmed)
 - Platforms: not verified: ios, android, web, macos, windows, visionos, quest, pico
 
 Props:
@@ -1966,7 +1966,7 @@ import { TableCaption } from "@nyc-tron/ui/components/html";
 
 - Id: `@nyc-tron/ui/components/html#TableCaption`
 - Package: `@nyc-tron/ui`; category: general components
-- Stability: proposed preview; owner confirmation pending, no label approved
+- Stability: preview (owner-confirmed)
 - Platforms: not verified: ios, android, web, macos, windows, visionos, quest, pico
 
 Props:
@@ -2016,7 +2016,7 @@ import { TableCell } from "@nyc-tron/ui/components/html";
 
 - Id: `@nyc-tron/ui/components/html#TableCell`
 - Package: `@nyc-tron/ui`; category: general components
-- Stability: proposed preview; owner confirmation pending, no label approved
+- Stability: preview (owner-confirmed)
 - Platforms: not verified: ios, android, web, macos, windows, visionos, quest, pico
 
 Props:
@@ -2068,7 +2068,7 @@ import { TableHead } from "@nyc-tron/ui/components/html";
 
 - Id: `@nyc-tron/ui/components/html#TableHead`
 - Package: `@nyc-tron/ui`; category: general components
-- Stability: proposed preview; owner confirmation pending, no label approved
+- Stability: preview (owner-confirmed)
 - Platforms: not verified: ios, android, web, macos, windows, visionos, quest, pico
 
 Props:
@@ -2118,7 +2118,7 @@ import { TableHeaderCell } from "@nyc-tron/ui/components/html";
 
 - Id: `@nyc-tron/ui/components/html#TableHeaderCell`
 - Package: `@nyc-tron/ui`; category: general components
-- Stability: proposed preview; owner confirmation pending, no label approved
+- Stability: preview (owner-confirmed)
 - Platforms: not verified: ios, android, web, macos, windows, visionos, quest, pico
 
 Props:
@@ -2171,7 +2171,7 @@ import { TableRow } from "@nyc-tron/ui/components/html";
 
 - Id: `@nyc-tron/ui/components/html#TableRow`
 - Package: `@nyc-tron/ui`; category: general components
-- Stability: proposed preview; owner confirmation pending, no label approved
+- Stability: preview (owner-confirmed)
 - Platforms: not verified: ios, android, web, macos, windows, visionos, quest, pico
 
 Props:
@@ -2221,7 +2221,7 @@ import { Text } from "@nyc-tron/ui/components/html";
 
 - Id: `@nyc-tron/ui/components/html#Text`
 - Package: `@nyc-tron/ui`; category: general components
-- Stability: proposed preview; owner confirmation pending, no label approved
+- Stability: preview (owner-confirmed)
 - Platforms: supported (recorded measurement): macos, windows; not verified: ios, android, web, visionos, quest, pico (desktop measurements: docs/desktop-support.json)
 
 Props:
@@ -2278,7 +2278,7 @@ import { Avatar } from "@nyc-tron/ui/components/content/Avatar";
 
 - Id: `@nyc-tron/ui/components/content/Avatar#Avatar`
 - Package: `@nyc-tron/ui`; category: general components
-- Stability: proposed preview; owner confirmation pending, no label approved
+- Stability: preview (owner-confirmed)
 - Platforms: not verified: ios, android, web, macos, windows, visionos, quest, pico
 
 Props:
@@ -2320,7 +2320,7 @@ import { Image } from "@nyc-tron/ui/components/content/Image";
 
 - Id: `@nyc-tron/ui/components/content/Image#Image`
 - Package: `@nyc-tron/ui`; category: general components
-- Stability: proposed preview; owner confirmation pending, no label approved
+- Stability: preview (owner-confirmed)
 - Platforms: not verified: ios, android, web, macos, windows, visionos, quest, pico
 
 Props:
@@ -2368,7 +2368,7 @@ import { KeyValueList } from "@nyc-tron/ui/components/content/KeyValueList";
 
 - Id: `@nyc-tron/ui/components/content/KeyValueList#KeyValueList`
 - Package: `@nyc-tron/ui`; category: general components
-- Stability: proposed preview; owner confirmation pending, no label approved
+- Stability: preview (owner-confirmed)
 - Platforms: supported (recorded measurement): macos, windows; not verified: ios, android, web, visionos, quest, pico (desktop measurements: docs/desktop-support.json)
 
 Props:
@@ -2413,7 +2413,7 @@ import { MaskedValue } from "@nyc-tron/ui/components/content/MaskedValue";
 
 - Id: `@nyc-tron/ui/components/content/MaskedValue#MaskedValue`
 - Package: `@nyc-tron/ui`; category: general components
-- Stability: proposed preview; owner confirmation pending, no label approved
+- Stability: preview (owner-confirmed)
 - Platforms: not verified: ios, android, web, macos, windows, visionos, quest, pico
 
 Props:
@@ -2459,7 +2459,7 @@ import { Photo } from "@nyc-tron/ui/components/content/Photo";
 
 - Id: `@nyc-tron/ui/components/content/Photo#Photo`
 - Package: `@nyc-tron/ui`; category: general components
-- Stability: proposed preview; owner confirmation pending, no label approved
+- Stability: preview (owner-confirmed)
 - Platforms: not verified: ios, android, web, macos, windows, visionos, quest, pico
 
 Props:
@@ -2503,7 +2503,7 @@ import { Timestamp } from "@nyc-tron/ui/components/content/Timestamp";
 
 - Id: `@nyc-tron/ui/components/content/Timestamp#Timestamp`
 - Package: `@nyc-tron/ui`; category: general components
-- Stability: proposed preview; owner confirmation pending, no label approved
+- Stability: preview (owner-confirmed)
 - Platforms: not verified: ios, android, web, macos, windows, visionos, quest, pico
 
 Props:
@@ -2551,7 +2551,7 @@ import { CheckRow } from "@nyc-tron/ui/components/data/Checklist";
 
 - Id: `@nyc-tron/ui/components/data/Checklist#CheckRow`
 - Package: `@nyc-tron/ui`; category: general components
-- Stability: proposed preview; owner confirmation pending, no label approved
+- Stability: preview (owner-confirmed)
 - Platforms: not verified: ios, android, web, macos, windows, visionos, quest, pico
 
 Props:
@@ -2592,7 +2592,7 @@ import { Checklist } from "@nyc-tron/ui/components/data/Checklist";
 
 - Id: `@nyc-tron/ui/components/data/Checklist#Checklist`
 - Package: `@nyc-tron/ui`; category: general components
-- Stability: proposed preview; owner confirmation pending, no label approved
+- Stability: preview (owner-confirmed)
 - Platforms: not verified: ios, android, web, macos, windows, visionos, quest, pico
 
 Props:
@@ -2630,7 +2630,7 @@ import { DataTable } from "@nyc-tron/ui/components/data/DataTable";
 
 - Id: `@nyc-tron/ui/components/data/DataTable#DataTable`
 - Package: `@nyc-tron/ui`; category: general components
-- Stability: proposed preview; owner confirmation pending, no label approved
+- Stability: preview (owner-confirmed)
 - Platforms: struck (the lane measurement failed it): macos, windows; not verified: ios, android, web, visionos, quest, pico (desktop measurements: docs/desktop-support.json)
 
 Props:
@@ -2698,7 +2698,7 @@ import { DaySchedule } from "@nyc-tron/ui/components/data/DaySchedule";
 
 - Id: `@nyc-tron/ui/components/data/DaySchedule#DaySchedule`
 - Package: `@nyc-tron/ui`; category: general components
-- Stability: proposed preview; owner confirmation pending, no label approved
+- Stability: preview (owner-confirmed)
 - Platforms: not verified: ios, android, web, macos, windows, visionos, quest, pico
 
 Props:
@@ -2748,7 +2748,7 @@ import { FilterBar } from "@nyc-tron/ui/components/data/FilterBar";
 
 - Id: `@nyc-tron/ui/components/data/FilterBar#FilterBar`
 - Package: `@nyc-tron/ui`; category: general components
-- Stability: proposed preview; owner confirmation pending, no label approved
+- Stability: preview (owner-confirmed)
 - Platforms: not verified: ios, android, web, macos, windows, visionos, quest, pico
 
 Props:
@@ -2791,7 +2791,7 @@ import { FilterChip } from "@nyc-tron/ui/components/data/FilterBar";
 
 - Id: `@nyc-tron/ui/components/data/FilterBar#FilterChip`
 - Package: `@nyc-tron/ui`; category: general components
-- Stability: proposed preview; owner confirmation pending, no label approved
+- Stability: preview (owner-confirmed)
 - Platforms: not verified: ios, android, web, macos, windows, visionos, quest, pico
 
 Props:
@@ -2835,7 +2835,7 @@ import { Pagination } from "@nyc-tron/ui/components/data/Pagination";
 
 - Id: `@nyc-tron/ui/components/data/Pagination#Pagination`
 - Package: `@nyc-tron/ui`; category: general components
-- Stability: proposed preview; owner confirmation pending, no label approved
+- Stability: preview (owner-confirmed)
 - Platforms: not verified: ios, android, web, macos, windows, visionos, quest, pico
 
 Props:
@@ -2885,7 +2885,7 @@ import { RelationshipPicker } from "@nyc-tron/ui/components/data/RelationshipPic
 
 - Id: `@nyc-tron/ui/components/data/RelationshipPicker#RelationshipPicker`
 - Package: `@nyc-tron/ui`; category: general components
-- Stability: proposed preview; owner confirmation pending, no label approved
+- Stability: preview (owner-confirmed)
 - Platforms: not verified: ios, android, web, macos, windows, visionos, quest, pico
 
 Props:
@@ -2940,7 +2940,7 @@ import { SortableList } from "@nyc-tron/ui/components/data/SortableList";
 
 - Id: `@nyc-tron/ui/components/data/SortableList#SortableList`
 - Package: `@nyc-tron/ui`; category: general components
-- Stability: proposed preview; owner confirmation pending, no label approved
+- Stability: preview (owner-confirmed)
 - Platforms: not verified: ios, android, web, macos, windows, visionos, quest, pico
 
 Props:
@@ -2986,7 +2986,7 @@ import { StatCard } from "@nyc-tron/ui/components/data/StatCard";
 
 - Id: `@nyc-tron/ui/components/data/StatCard#StatCard`
 - Package: `@nyc-tron/ui`; category: general components
-- Stability: proposed preview; owner confirmation pending, no label approved
+- Stability: preview (owner-confirmed)
 - Platforms: not verified: ios, android, web, macos, windows, visionos, quest, pico
 
 Props:
@@ -3035,7 +3035,7 @@ import { Timeline } from "@nyc-tron/ui/components/data/Timeline";
 
 - Id: `@nyc-tron/ui/components/data/Timeline#Timeline`
 - Package: `@nyc-tron/ui`; category: general components
-- Stability: proposed preview; owner confirmation pending, no label approved
+- Stability: preview (owner-confirmed)
 - Platforms: not verified: ios, android, web, macos, windows, visionos, quest, pico
 
 Props:
@@ -3076,7 +3076,7 @@ import { TreeGrid } from "@nyc-tron/ui/components/data/TreeGrid";
 
 - Id: `@nyc-tron/ui/components/data/TreeGrid#TreeGrid`
 - Package: `@nyc-tron/ui`; category: general components
-- Stability: proposed preview; owner confirmation pending, no label approved
+- Stability: preview (owner-confirmed)
 - Platforms: supported (recorded measurement): macos, windows; not verified: ios, android, web, visionos, quest, pico (desktop measurements: docs/desktop-support.json)
 
 Props:
@@ -3131,7 +3131,7 @@ import { VirtualList } from "@nyc-tron/ui/components/data/VirtualList";
 
 - Id: `@nyc-tron/ui/components/data/VirtualList#VirtualList`
 - Package: `@nyc-tron/ui`; category: general components
-- Stability: proposed preview; owner confirmation pending, no label approved
+- Stability: preview (owner-confirmed)
 - Platforms: not verified: ios, android, web, macos, windows, visionos, quest, pico
 
 Props:
@@ -3184,7 +3184,7 @@ import { Badge } from "@nyc-tron/ui/components/feedback/Badge";
 
 - Id: `@nyc-tron/ui/components/feedback/Badge#Badge`
 - Package: `@nyc-tron/ui`; category: general components
-- Stability: proposed preview; owner confirmation pending, no label approved
+- Stability: preview (owner-confirmed)
 - Platforms: supported (recorded measurement): macos, windows; not verified: ios, android, web, visionos, quest, pico (desktop measurements: docs/desktop-support.json)
 
 Props:
@@ -3225,7 +3225,7 @@ import { Banner } from "@nyc-tron/ui/components/feedback/Banner";
 
 - Id: `@nyc-tron/ui/components/feedback/Banner#Banner`
 - Package: `@nyc-tron/ui`; category: general components
-- Stability: proposed preview; owner confirmation pending, no label approved
+- Stability: preview (owner-confirmed)
 - Platforms: supported (recorded measurement): macos, windows; not verified: ios, android, web, visionos, quest, pico (desktop measurements: docs/desktop-support.json)
 
 Props:
@@ -3274,7 +3274,7 @@ import { CircularProgress } from "@nyc-tron/ui/components/feedback/CircularProgr
 
 - Id: `@nyc-tron/ui/components/feedback/CircularProgress#CircularProgress`
 - Package: `@nyc-tron/ui`; category: general components
-- Stability: proposed preview; owner confirmation pending, no label approved
+- Stability: preview (owner-confirmed)
 - Platforms: not verified: ios, android, web, macos, windows, visionos, quest, pico
 
 Props:
@@ -3319,7 +3319,7 @@ import { CopyButton } from "@nyc-tron/ui/components/feedback/CopyButton";
 
 - Id: `@nyc-tron/ui/components/feedback/CopyButton#CopyButton`
 - Package: `@nyc-tron/ui`; category: general components
-- Stability: proposed preview; owner confirmation pending, no label approved
+- Stability: preview (owner-confirmed)
 - Platforms: not verified: ios, android, web, macos, windows, visionos, quest, pico
 
 Props:
@@ -3363,7 +3363,7 @@ import { EmptyState } from "@nyc-tron/ui/components/feedback/EmptyState";
 
 - Id: `@nyc-tron/ui/components/feedback/EmptyState#EmptyState`
 - Package: `@nyc-tron/ui`; category: general components
-- Stability: proposed preview; owner confirmation pending, no label approved
+- Stability: preview (owner-confirmed)
 - Platforms: supported (recorded measurement): macos, windows; not verified: ios, android, web, visionos, quest, pico (desktop measurements: docs/desktop-support.json)
 
 Props:
@@ -3411,7 +3411,7 @@ import { ErrorMessage } from "@nyc-tron/ui/components/feedback/ErrorMessage";
 
 - Id: `@nyc-tron/ui/components/feedback/ErrorMessage#ErrorMessage`
 - Package: `@nyc-tron/ui`; category: general components
-- Stability: proposed preview; owner confirmation pending, no label approved
+- Stability: preview (owner-confirmed)
 - Platforms: supported (recorded measurement): macos, windows; not verified: ios, android, web, visionos, quest, pico (desktop measurements: docs/desktop-support.json)
 
 Props:
@@ -3452,7 +3452,7 @@ import { LoadingSkeleton } from "@nyc-tron/ui/components/feedback/LoadingSkeleto
 
 - Id: `@nyc-tron/ui/components/feedback/LoadingSkeleton#LoadingSkeleton`
 - Package: `@nyc-tron/ui`; category: general components
-- Stability: proposed preview; owner confirmation pending, no label approved
+- Stability: preview (owner-confirmed)
 - Platforms: not verified: ios, android, web, macos, windows, visionos, quest, pico
 
 Props:
@@ -3490,7 +3490,7 @@ import { NotificationPreview } from "@nyc-tron/ui/components/feedback/Notificati
 
 - Id: `@nyc-tron/ui/components/feedback/NotificationPreview#NotificationPreview`
 - Package: `@nyc-tron/ui`; category: general components
-- Stability: proposed preview; owner confirmation pending, no label approved
+- Stability: preview (owner-confirmed)
 - Platforms: not verified: ios, android, web, macos, windows, visionos, quest, pico
 
 Props:
@@ -3535,7 +3535,7 @@ import { ProgressBar } from "@nyc-tron/ui/components/feedback/ProgressBar";
 
 - Id: `@nyc-tron/ui/components/feedback/ProgressBar#ProgressBar`
 - Package: `@nyc-tron/ui`; category: general components
-- Stability: proposed preview; owner confirmation pending, no label approved
+- Stability: preview (owner-confirmed)
 - Platforms: not verified: ios, android, web, macos, windows, visionos, quest, pico
 
 Props:
@@ -3589,7 +3589,7 @@ import { Spinner } from "@nyc-tron/ui/components/feedback/Spinner";
 
 - Id: `@nyc-tron/ui/components/feedback/Spinner#Spinner`
 - Package: `@nyc-tron/ui`; category: general components
-- Stability: proposed preview; owner confirmation pending, no label approved
+- Stability: preview (owner-confirmed)
 - Platforms: not verified: ios, android, web, macos, windows, visionos, quest, pico
 
 Props:
@@ -3633,7 +3633,7 @@ import { StatusDot } from "@nyc-tron/ui/components/feedback/StatusDot";
 
 - Id: `@nyc-tron/ui/components/feedback/StatusDot#StatusDot`
 - Package: `@nyc-tron/ui`; category: general components
-- Stability: proposed preview; owner confirmation pending, no label approved
+- Stability: preview (owner-confirmed)
 - Platforms: not verified: ios, android, web, macos, windows, visionos, quest, pico
 
 Props:
@@ -3672,7 +3672,7 @@ import { Toast } from "@nyc-tron/ui/components/feedback/Toast";
 
 - Id: `@nyc-tron/ui/components/feedback/Toast#Toast`
 - Package: `@nyc-tron/ui`; category: general components
-- Stability: proposed preview; owner confirmation pending, no label approved
+- Stability: preview (owner-confirmed)
 - Platforms: not verified: ios, android, web, macos, windows, visionos, quest, pico
 
 Props:
@@ -3722,7 +3722,7 @@ import { ToastProvider } from "@nyc-tron/ui/components/feedback/Toast";
 
 - Id: `@nyc-tron/ui/components/feedback/Toast#ToastProvider`
 - Package: `@nyc-tron/ui`; category: general components
-- Stability: proposed preview; owner confirmation pending, no label approved
+- Stability: preview (owner-confirmed)
 - Platforms: not verified: ios, android, web, macos, windows, visionos, quest, pico
 
 Props:
@@ -3766,7 +3766,7 @@ import { ToastViewport } from "@nyc-tron/ui/components/feedback/Toast";
 
 - Id: `@nyc-tron/ui/components/feedback/Toast#ToastViewport`
 - Package: `@nyc-tron/ui`; category: general components
-- Stability: proposed preview; owner confirmation pending, no label approved
+- Stability: preview (owner-confirmed)
 - Platforms: not verified: ios, android, web, macos, windows, visionos, quest, pico
 
 Props:
@@ -3814,7 +3814,7 @@ import { DropZone } from "@nyc-tron/ui/components/files/DropZone";
 
 - Id: `@nyc-tron/ui/components/files/DropZone#DropZone`
 - Package: `@nyc-tron/ui`; category: general components
-- Stability: proposed preview; owner confirmation pending, no label approved
+- Stability: preview (owner-confirmed)
 - Platforms: struck (the lane measurement failed it): macos, windows; not verified: ios, android, web, visionos, quest, pico (desktop measurements: docs/desktop-support.json)
 
 Props:
@@ -3866,7 +3866,7 @@ import { FileImportExportSheet } from "@nyc-tron/ui/components/files/FileImportE
 
 - Id: `@nyc-tron/ui/components/files/FileImportExportSheet#FileImportExportSheet`
 - Package: `@nyc-tron/ui`; category: general components
-- Stability: proposed preview; owner confirmation pending, no label approved
+- Stability: preview (owner-confirmed)
 - Platforms: supported (recorded measurement): macos, windows; not verified: ios, android, web, visionos, quest, pico (desktop measurements: docs/desktop-support.json)
 
 Props:
@@ -3925,7 +3925,7 @@ import { FilePicker } from "@nyc-tron/ui/components/files/FilePicker";
 
 - Id: `@nyc-tron/ui/components/files/FilePicker#FilePicker`
 - Package: `@nyc-tron/ui`; category: general components
-- Stability: proposed preview; owner confirmation pending, no label approved
+- Stability: preview (owner-confirmed)
 - Platforms: supported (recorded measurement): macos, windows; not verified: ios, android, web, visionos, quest, pico (desktop measurements: docs/desktop-support.json)
 
 Props:
@@ -3974,7 +3974,7 @@ import { UploadManager } from "@nyc-tron/ui/components/files/UploadManager";
 
 - Id: `@nyc-tron/ui/components/files/UploadManager#UploadManager`
 - Package: `@nyc-tron/ui`; category: general components
-- Stability: proposed preview; owner confirmation pending, no label approved
+- Stability: preview (owner-confirmed)
 - Platforms: not verified: ios, android, web, macos, windows, visionos, quest, pico
 
 Props:
@@ -4025,7 +4025,7 @@ import { CalendarMonthGrid } from "@nyc-tron/ui/components/forms/CalendarMonthGr
 
 - Id: `@nyc-tron/ui/components/forms/CalendarMonthGrid#CalendarMonthGrid`
 - Package: `@nyc-tron/ui`; category: general components
-- Stability: proposed preview; owner confirmation pending, no label approved
+- Stability: preview (owner-confirmed)
 - Platforms: not verified: ios, android, web, macos, windows, visionos, quest, pico
 
 Props:
@@ -4073,7 +4073,7 @@ import { Checkbox } from "@nyc-tron/ui/components/forms/Checkbox";
 
 - Id: `@nyc-tron/ui/components/forms/Checkbox#Checkbox`
 - Package: `@nyc-tron/ui`; category: general components
-- Stability: proposed preview; owner confirmation pending, no label approved
+- Stability: preview (owner-confirmed)
 - Platforms: not verified: ios, android, web, macos, windows, visionos, quest, pico
 
 Props:
@@ -4127,7 +4127,7 @@ import { CurrencyInput } from "@nyc-tron/ui/components/forms/CurrencyInput";
 
 - Id: `@nyc-tron/ui/components/forms/CurrencyInput#CurrencyInput`
 - Package: `@nyc-tron/ui`; category: general components
-- Stability: proposed preview; owner confirmation pending, no label approved
+- Stability: preview (owner-confirmed)
 - Platforms: not verified: ios, android, web, macos, windows, visionos, quest, pico
 
 Props:
@@ -4183,7 +4183,7 @@ import { Field } from "@nyc-tron/ui/components/forms/Field";
 
 - Id: `@nyc-tron/ui/components/forms/Field#Field`
 - Package: `@nyc-tron/ui`; category: general components
-- Stability: proposed preview; owner confirmation pending, no label approved
+- Stability: preview (owner-confirmed)
 - Platforms: not verified: ios, android, web, macos, windows, visionos, quest, pico
 
 Props:
@@ -4236,7 +4236,7 @@ import { HelperText } from "@nyc-tron/ui/components/forms/Field";
 
 - Id: `@nyc-tron/ui/components/forms/Field#HelperText`
 - Package: `@nyc-tron/ui`; category: general components
-- Stability: proposed preview; owner confirmation pending, no label approved
+- Stability: preview (owner-confirmed)
 - Platforms: not verified: ios, android, web, macos, windows, visionos, quest, pico
 
 Props:
@@ -4278,7 +4278,7 @@ import { Label } from "@nyc-tron/ui/components/forms/Field";
 
 - Id: `@nyc-tron/ui/components/forms/Field#Label`
 - Package: `@nyc-tron/ui`; category: general components
-- Stability: proposed preview; owner confirmation pending, no label approved
+- Stability: preview (owner-confirmed)
 - Platforms: not verified: ios, android, web, macos, windows, visionos, quest, pico
 
 Props:
@@ -4322,7 +4322,7 @@ import { OTPInput } from "@nyc-tron/ui/components/forms/OTPInput";
 
 - Id: `@nyc-tron/ui/components/forms/OTPInput#OTPInput`
 - Package: `@nyc-tron/ui`; category: general components
-- Stability: proposed preview; owner confirmation pending, no label approved
+- Stability: preview (owner-confirmed)
 - Platforms: not verified: ios, android, web, macos, windows, visionos, quest, pico
 
 Props:
@@ -4374,7 +4374,7 @@ import { OptionPicker } from "@nyc-tron/ui/components/forms/OptionPicker";
 
 - Id: `@nyc-tron/ui/components/forms/OptionPicker#OptionPicker`
 - Package: `@nyc-tron/ui`; category: general components
-- Stability: proposed preview; owner confirmation pending, no label approved
+- Stability: preview (owner-confirmed)
 - Platforms: not verified: ios, android, web, macos, windows, visionos, quest, pico
 
 Props:
@@ -4410,7 +4410,7 @@ import { Radio } from "@nyc-tron/ui/components/forms/Radio";
 
 - Id: `@nyc-tron/ui/components/forms/Radio#Radio`
 - Package: `@nyc-tron/ui`; category: general components
-- Stability: proposed preview; owner confirmation pending, no label approved
+- Stability: preview (owner-confirmed)
 - Platforms: not verified: ios, android, web, macos, windows, visionos, quest, pico
 
 Props:
@@ -4458,7 +4458,7 @@ import { RadioGroup } from "@nyc-tron/ui/components/forms/Radio";
 
 - Id: `@nyc-tron/ui/components/forms/Radio#RadioGroup`
 - Package: `@nyc-tron/ui`; category: general components
-- Stability: proposed preview; owner confirmation pending, no label approved
+- Stability: preview (owner-confirmed)
 - Platforms: not verified: ios, android, web, macos, windows, visionos, quest, pico
 
 Props:
@@ -4507,7 +4507,7 @@ import { RadioGroupItem } from "@nyc-tron/ui/components/forms/Radio";
 
 - Id: `@nyc-tron/ui/components/forms/Radio#RadioGroupItem`
 - Package: `@nyc-tron/ui`; category: general components
-- Stability: proposed preview; owner confirmation pending, no label approved
+- Stability: preview (owner-confirmed)
 - Platforms: not verified: ios, android, web, macos, windows, visionos, quest, pico
 
 Props:
@@ -4555,7 +4555,7 @@ import { SearchBar } from "@nyc-tron/ui/components/forms/SearchBar";
 
 - Id: `@nyc-tron/ui/components/forms/SearchBar#SearchBar`
 - Package: `@nyc-tron/ui`; category: general components
-- Stability: proposed preview; owner confirmation pending, no label approved
+- Stability: preview (owner-confirmed)
 - Platforms: not verified: ios, android, web, macos, windows, visionos, quest, pico
 
 Props:
@@ -4604,7 +4604,7 @@ import { SettingSwitch } from "@nyc-tron/ui/components/forms/SettingSwitch";
 
 - Id: `@nyc-tron/ui/components/forms/SettingSwitch#SettingSwitch`
 - Package: `@nyc-tron/ui`; category: general components
-- Stability: proposed preview; owner confirmation pending, no label approved
+- Stability: preview (owner-confirmed)
 - Platforms: not verified: ios, android, web, macos, windows, visionos, quest, pico
 
 Props:
@@ -4649,7 +4649,7 @@ import { Switch } from "@nyc-tron/ui/components/forms/Switch";
 
 - Id: `@nyc-tron/ui/components/forms/Switch#Switch`
 - Package: `@nyc-tron/ui`; category: general components
-- Stability: proposed preview; owner confirmation pending, no label approved
+- Stability: preview (owner-confirmed)
 - Platforms: not verified: ios, android, web, macos, windows, visionos, quest, pico
 
 Props:
@@ -4701,7 +4701,7 @@ import { Textarea } from "@nyc-tron/ui/components/forms/Textarea";
 
 - Id: `@nyc-tron/ui/components/forms/Textarea#Textarea`
 - Package: `@nyc-tron/ui`; category: general components
-- Stability: proposed preview; owner confirmation pending, no label approved
+- Stability: preview (owner-confirmed)
 - Platforms: not verified: ios, android, web, macos, windows, visionos, quest, pico
 
 Props:
@@ -4755,7 +4755,7 @@ import { TimezonePicker } from "@nyc-tron/ui/components/forms/TimezonePicker";
 
 - Id: `@nyc-tron/ui/components/forms/TimezonePicker#TimezonePicker`
 - Package: `@nyc-tron/ui`; category: general components
-- Stability: proposed preview; owner confirmation pending, no label approved
+- Stability: preview (owner-confirmed)
 - Platforms: not verified: ios, android, web, macos, windows, visionos, quest, pico
 
 Props:
@@ -4804,7 +4804,7 @@ import { YearGrid } from "@nyc-tron/ui/components/forms/YearGrid";
 
 - Id: `@nyc-tron/ui/components/forms/YearGrid#YearGrid`
 - Package: `@nyc-tron/ui`; category: general components
-- Stability: proposed preview; owner confirmation pending, no label approved
+- Stability: preview (owner-confirmed)
 - Platforms: not verified: ios, android, web, macos, windows, visionos, quest, pico
 
 Props:
@@ -4858,7 +4858,7 @@ import { GestureHandlerDrag } from "@nyc-tron/ui/components/gestures/GestureHand
 
 - Id: `@nyc-tron/ui/components/gestures/GestureHandlerDrag#GestureHandlerDrag`
 - Package: `@nyc-tron/ui`; category: general components
-- Stability: proposed preview; owner confirmation pending, no label approved
+- Stability: preview (owner-confirmed)
 - Platforms: struck (the lane measurement failed it): macos, windows; not verified: ios, android, web, visionos, quest, pico (desktop measurements: docs/desktop-support.json)
 
 Props:
@@ -4902,7 +4902,7 @@ import { PanResponderDrag } from "@nyc-tron/ui/components/gestures/PanResponderD
 
 - Id: `@nyc-tron/ui/components/gestures/PanResponderDrag#PanResponderDrag`
 - Package: `@nyc-tron/ui`; category: general components
-- Stability: proposed preview; owner confirmation pending, no label approved
+- Stability: preview (owner-confirmed)
 - Platforms: not verified: ios, android, web, macos, windows, visionos, quest, pico (desktop measurements: docs/desktop-support.json)
 
 Props:
@@ -4946,7 +4946,7 @@ import { CanvasGestureRelations } from "@nyc-tron/ui/components/gestures/canvas-
 
 - Id: `@nyc-tron/ui/components/gestures/canvas-gesture-relations#CanvasGestureRelations`
 - Package: `@nyc-tron/ui`; category: general components
-- Stability: proposed preview; owner confirmation pending, no label approved
+- Stability: preview (owner-confirmed)
 - Platforms: not verified: ios, android, web, macos, windows, visionos, quest, pico
 
 Props:
@@ -4982,7 +4982,7 @@ import { EditorInteractionScope } from "@nyc-tron/ui/components/gestures/editor-
 
 - Id: `@nyc-tron/ui/components/gestures/editor-interaction-scope#EditorInteractionScope`
 - Package: `@nyc-tron/ui`; category: general components
-- Stability: proposed preview; owner confirmation pending, no label approved
+- Stability: preview (owner-confirmed)
 - Platforms: not verified: ios, android, web, macos, windows, visionos, quest, pico
 
 Props:
@@ -5024,7 +5024,7 @@ import { AdaptiveColumn } from "@nyc-tron/ui/components/layout/AdaptiveColumns";
 
 - Id: `@nyc-tron/ui/components/layout/AdaptiveColumns#AdaptiveColumn`
 - Package: `@nyc-tron/ui`; category: general components
-- Stability: proposed preview; owner confirmation pending, no label approved
+- Stability: preview (owner-confirmed)
 - Platforms: supported (recorded measurement): macos, windows; not verified: ios, android, web, visionos, quest, pico (desktop measurements: docs/desktop-support.json)
 
 Props:
@@ -5062,7 +5062,7 @@ import { AdaptiveColumns } from "@nyc-tron/ui/components/layout/AdaptiveColumns"
 
 - Id: `@nyc-tron/ui/components/layout/AdaptiveColumns#AdaptiveColumns`
 - Package: `@nyc-tron/ui`; category: general components
-- Stability: proposed preview; owner confirmation pending, no label approved
+- Stability: preview (owner-confirmed)
 - Platforms: supported (recorded measurement): macos, windows; not verified: ios, android, web, visionos, quest, pico (desktop measurements: docs/desktop-support.json)
 
 Props:
@@ -5099,7 +5099,7 @@ import { Collapsible } from "@nyc-tron/ui/components/layout/Collapsible";
 
 - Id: `@nyc-tron/ui/components/layout/Collapsible#Collapsible`
 - Package: `@nyc-tron/ui`; category: general components
-- Stability: proposed preview; owner confirmation pending, no label approved
+- Stability: preview (owner-confirmed)
 - Platforms: not verified: ios, android, web, macos, windows, visionos, quest, pico
 
 Props:
@@ -5145,7 +5145,7 @@ import { ContentFrame } from "@nyc-tron/ui/components/layout/ContentFrame";
 
 - Id: `@nyc-tron/ui/components/layout/ContentFrame#ContentFrame`
 - Package: `@nyc-tron/ui`; category: general components
-- Stability: proposed preview; owner confirmation pending, no label approved
+- Stability: preview (owner-confirmed)
 - Platforms: supported (recorded measurement): macos, windows; not verified: ios, android, web, visionos, quest, pico (desktop measurements: docs/desktop-support.json)
 
 Props:
@@ -5183,7 +5183,7 @@ import { Divider } from "@nyc-tron/ui/components/layout/Divider";
 
 - Id: `@nyc-tron/ui/components/layout/Divider#Divider`
 - Package: `@nyc-tron/ui`; category: general components
-- Stability: proposed preview; owner confirmation pending, no label approved
+- Stability: preview (owner-confirmed)
 - Platforms: not verified: ios, android, web, macos, windows, visionos, quest, pico
 
 Props:
@@ -5221,7 +5221,7 @@ import { SceneFrame } from "@nyc-tron/ui/components/layout/SceneFrame";
 
 - Id: `@nyc-tron/ui/components/layout/SceneFrame#SceneFrame`
 - Package: `@nyc-tron/ui`; category: general components
-- Stability: proposed preview; owner confirmation pending, no label approved
+- Stability: preview (owner-confirmed)
 - Platforms: not verified: ios, android, web, macos, windows, visionos, quest, pico
 
 Props:
@@ -5265,7 +5265,7 @@ import { CollapsibleDrawer } from "@nyc-tron/ui/components/navigation/Collapsibl
 
 - Id: `@nyc-tron/ui/components/navigation/CollapsibleDrawer#CollapsibleDrawer`
 - Package: `@nyc-tron/ui`; category: general components
-- Stability: proposed preview; owner confirmation pending, no label approved
+- Stability: preview (owner-confirmed)
 - Platforms: supported (recorded measurement): macos, windows; not verified: ios, android, web, visionos, quest, pico (desktop measurements: docs/desktop-support.json)
 
 Props:
@@ -5330,7 +5330,7 @@ import { AlertDialog } from "@nyc-tron/ui/components/overlays/AlertDialog";
 
 - Id: `@nyc-tron/ui/components/overlays/AlertDialog#AlertDialog`
 - Package: `@nyc-tron/ui`; category: general components
-- Stability: proposed preview; owner confirmation pending, no label approved
+- Stability: preview (owner-confirmed)
 - Platforms: not verified: ios, android, web, macos, windows, visionos, quest, pico
 
 Props:
@@ -5394,7 +5394,7 @@ import { AnchoredPopover } from "@nyc-tron/ui/components/overlays/AnchoredPopove
 
 - Id: `@nyc-tron/ui/components/overlays/AnchoredPopover#AnchoredPopover`
 - Package: `@nyc-tron/ui`; category: general components
-- Stability: proposed preview; owner confirmation pending, no label approved
+- Stability: preview (owner-confirmed)
 - Platforms: supported (recorded measurement): macos, windows; not verified: ios, android, web, visionos, quest, pico (desktop measurements: docs/desktop-support.json)
 
 Props:
@@ -5445,7 +5445,7 @@ import { CommandPalette } from "@nyc-tron/ui/components/overlays/CommandPalette"
 
 - Id: `@nyc-tron/ui/components/overlays/CommandPalette#CommandPalette`
 - Package: `@nyc-tron/ui`; category: general components
-- Stability: proposed preview; owner confirmation pending, no label approved
+- Stability: preview (owner-confirmed)
 - Platforms: supported (recorded measurement): macos, windows; not verified: ios, android, web, visionos, quest, pico (desktop measurements: docs/desktop-support.json)
 
 Props:
@@ -5501,7 +5501,7 @@ import { CommandPopover } from "@nyc-tron/ui/components/overlays/CommandPopover"
 
 - Id: `@nyc-tron/ui/components/overlays/CommandPopover#CommandPopover`
 - Package: `@nyc-tron/ui`; category: general components
-- Stability: proposed preview; owner confirmation pending, no label approved
+- Stability: preview (owner-confirmed)
 - Platforms: supported (recorded measurement): macos, windows; not verified: ios, android, web, visionos, quest, pico (desktop measurements: docs/desktop-support.json)
 
 Props:
@@ -5559,7 +5559,7 @@ import { Dialog } from "@nyc-tron/ui/components/overlays/Dialog";
 
 - Id: `@nyc-tron/ui/components/overlays/Dialog#Dialog`
 - Package: `@nyc-tron/ui`; category: general components
-- Stability: proposed preview; owner confirmation pending, no label approved
+- Stability: preview (owner-confirmed)
 - Platforms: not verified: ios, android, web, macos, windows, visionos, quest, pico
 
 Props:
@@ -5623,7 +5623,7 @@ import { Lightbox } from "@nyc-tron/ui/components/overlays/Lightbox";
 
 - Id: `@nyc-tron/ui/components/overlays/Lightbox#Lightbox`
 - Package: `@nyc-tron/ui`; category: general components
-- Stability: proposed preview; owner confirmation pending, no label approved
+- Stability: preview (owner-confirmed)
 - Platforms: not verified: ios, android, web, macos, windows, visionos, quest, pico
 
 Props:
@@ -5672,7 +5672,7 @@ import { Portal } from "@nyc-tron/ui/components/overlays/Portal";
 
 - Id: `@nyc-tron/ui/components/overlays/Portal#Portal`
 - Package: `@nyc-tron/ui`; category: general components
-- Stability: proposed preview; owner confirmation pending, no label approved
+- Stability: preview (owner-confirmed)
 - Platforms: not verified: ios, android, web, macos, windows, visionos, quest, pico
 
 Props:
@@ -5708,7 +5708,7 @@ import { PortalHost } from "@nyc-tron/ui/components/overlays/Portal";
 
 - Id: `@nyc-tron/ui/components/overlays/Portal#PortalHost`
 - Package: `@nyc-tron/ui`; category: general components
-- Stability: proposed preview; owner confirmation pending, no label approved
+- Stability: preview (owner-confirmed)
 - Platforms: not verified: ios, android, web, macos, windows, visionos, quest, pico
 
 Props:
@@ -5748,7 +5748,7 @@ import { PortalProvider } from "@nyc-tron/ui/components/overlays/Portal";
 
 - Id: `@nyc-tron/ui/components/overlays/Portal#PortalProvider`
 - Package: `@nyc-tron/ui`; category: general components
-- Stability: proposed preview; owner confirmation pending, no label approved
+- Stability: preview (owner-confirmed)
 - Platforms: not verified: ios, android, web, macos, windows, visionos, quest, pico
 
 Props:
@@ -5784,7 +5784,7 @@ import { Sheet } from "@nyc-tron/ui/components/overlays/Sheet";
 
 - Id: `@nyc-tron/ui/components/overlays/Sheet#Sheet`
 - Package: `@nyc-tron/ui`; category: general components
-- Stability: proposed preview; owner confirmation pending, no label approved
+- Stability: preview (owner-confirmed)
 - Platforms: not verified: ios, android, web, macos, windows, visionos, quest, pico
 
 Props:
@@ -5845,7 +5845,7 @@ import { AdaptiveDock } from "@nyc-tron/ui/components/shell/AdaptiveDock";
 
 - Id: `@nyc-tron/ui/components/shell/AdaptiveDock#AdaptiveDock`
 - Package: `@nyc-tron/ui`; category: general components
-- Stability: proposed preview; owner confirmation pending, no label approved
+- Stability: preview (owner-confirmed)
 - Platforms: supported (recorded measurement): macos, windows; not verified: ios, android, web, visionos, quest, pico (desktop measurements: docs/desktop-support.json)
 
 Props:
@@ -5899,7 +5899,7 @@ import { AssetBrowser } from "@nyc-tron/ui/components/shell/AssetBrowser";
 
 - Id: `@nyc-tron/ui/components/shell/AssetBrowser#AssetBrowser`
 - Package: `@nyc-tron/ui`; category: general components
-- Stability: proposed preview; owner confirmation pending, no label approved
+- Stability: preview (owner-confirmed)
 - Platforms: supported (recorded measurement): macos, windows; not verified: ios, android, web, visionos, quest, pico (desktop measurements: docs/desktop-support.json)
 
 Props:
@@ -5959,7 +5959,7 @@ import { ContextMenu } from "@nyc-tron/ui/components/shell/ContextMenu";
 
 - Id: `@nyc-tron/ui/components/shell/ContextMenu#ContextMenu`
 - Package: `@nyc-tron/ui`; category: general components
-- Stability: proposed preview; owner confirmation pending, no label approved
+- Stability: preview (owner-confirmed)
 - Platforms: supported (recorded measurement): macos, windows; not verified: ios, android, web, visionos, quest, pico (desktop measurements: docs/desktop-support.json)
 
 Props:
@@ -6007,7 +6007,7 @@ import { ContextualToolbar } from "@nyc-tron/ui/components/shell/ContextualToolb
 
 - Id: `@nyc-tron/ui/components/shell/ContextualToolbar#ContextualToolbar`
 - Package: `@nyc-tron/ui`; category: general components
-- Stability: proposed preview; owner confirmation pending, no label approved
+- Stability: preview (owner-confirmed)
 - Platforms: supported (recorded measurement): macos, windows; not verified: ios, android, web, visionos, quest, pico (desktop measurements: docs/desktop-support.json)
 
 Props:
@@ -6057,7 +6057,7 @@ import { DocumentTabBar } from "@nyc-tron/ui/components/shell/DocumentTabBar";
 
 - Id: `@nyc-tron/ui/components/shell/DocumentTabBar#DocumentTabBar`
 - Package: `@nyc-tron/ui`; category: general components
-- Stability: proposed preview; owner confirmation pending, no label approved
+- Stability: preview (owner-confirmed)
 - Platforms: supported (recorded measurement): macos, windows; not verified: ios, android, web, visionos, quest, pico (desktop measurements: docs/desktop-support.json)
 
 Props:
@@ -6108,7 +6108,7 @@ import { FindReplaceContent } from "@nyc-tron/ui/components/shell/FindReplaceCon
 
 - Id: `@nyc-tron/ui/components/shell/FindReplaceContent#FindReplaceContent`
 - Package: `@nyc-tron/ui`; category: general components
-- Stability: proposed preview; owner confirmation pending, no label approved
+- Stability: preview (owner-confirmed)
 - Platforms: supported (recorded measurement): macos, windows; not verified: ios, android, web, visionos, quest, pico (desktop measurements: docs/desktop-support.json)
 
 Props:
@@ -6154,7 +6154,7 @@ import { FindReplacePopover } from "@nyc-tron/ui/components/shell/FindReplacePop
 
 - Id: `@nyc-tron/ui/components/shell/FindReplacePopover#FindReplacePopover`
 - Package: `@nyc-tron/ui`; category: general components
-- Stability: proposed preview; owner confirmation pending, no label approved
+- Stability: preview (owner-confirmed)
 - Platforms: supported (recorded measurement): macos, windows; not verified: ios, android, web, visionos, quest, pico (desktop measurements: docs/desktop-support.json)
 - Also exported as: `@nyc-tron/expo-controls/FindReplacePopover#FindReplacePopover`
 
@@ -6211,7 +6211,7 @@ import { FocusAndA11yLayer } from "@nyc-tron/ui/components/shell/FocusAndA11yLay
 
 - Id: `@nyc-tron/ui/components/shell/FocusAndA11yLayer#FocusAndA11yLayer`
 - Package: `@nyc-tron/ui`; category: general components
-- Stability: proposed preview; owner confirmation pending, no label approved
+- Stability: preview (owner-confirmed)
 - Platforms: supported (recorded measurement): macos, windows; not verified: ios, android, web, visionos, quest, pico (desktop measurements: docs/desktop-support.json)
 
 Props:
@@ -6247,7 +6247,7 @@ import { HistoryPanel } from "@nyc-tron/ui/components/shell/HistoryPanel";
 
 - Id: `@nyc-tron/ui/components/shell/HistoryPanel#HistoryPanel`
 - Package: `@nyc-tron/ui`; category: general components
-- Stability: proposed preview; owner confirmation pending, no label approved
+- Stability: preview (owner-confirmed)
 - Platforms: supported (recorded measurement): macos, windows; not verified: ios, android, web, visionos, quest, pico (desktop measurements: docs/desktop-support.json)
 
 Props:
@@ -6296,7 +6296,7 @@ import { InspectorPanel } from "@nyc-tron/ui/components/shell/InspectorPanel";
 
 - Id: `@nyc-tron/ui/components/shell/InspectorPanel#InspectorPanel`
 - Package: `@nyc-tron/ui`; category: general components
-- Stability: proposed preview; owner confirmation pending, no label approved
+- Stability: preview (owner-confirmed)
 - Platforms: supported (recorded measurement): macos, windows; not verified: ios, android, web, visionos, quest, pico (desktop measurements: docs/desktop-support.json)
 
 Props:
@@ -6341,7 +6341,7 @@ import { InspectorSearch } from "@nyc-tron/ui/components/shell/InspectorSearch";
 
 - Id: `@nyc-tron/ui/components/shell/InspectorSearch#InspectorSearch`
 - Package: `@nyc-tron/ui`; category: general components
-- Stability: proposed preview; owner confirmation pending, no label approved
+- Stability: preview (owner-confirmed)
 - Platforms: supported (recorded measurement): macos, windows; not verified: ios, android, web, visionos, quest, pico (desktop measurements: docs/desktop-support.json)
 
 Props:
@@ -6387,7 +6387,7 @@ import { InspectorSection } from "@nyc-tron/ui/components/shell/InspectorSection
 
 - Id: `@nyc-tron/ui/components/shell/InspectorSection#InspectorSection`
 - Package: `@nyc-tron/ui`; category: general components
-- Stability: proposed preview; owner confirmation pending, no label approved
+- Stability: preview (owner-confirmed)
 - Platforms: supported (recorded measurement): macos, windows; not verified: ios, android, web, visionos, quest, pico (desktop measurements: docs/desktop-support.json)
 
 Props:
@@ -6436,7 +6436,7 @@ import { KeyboardShortcutHUD } from "@nyc-tron/ui/components/shell/KeyboardShort
 
 - Id: `@nyc-tron/ui/components/shell/KeyboardShortcutHUD#KeyboardShortcutHUD`
 - Package: `@nyc-tron/ui`; category: general components
-- Stability: proposed preview; owner confirmation pending, no label approved
+- Stability: preview (owner-confirmed)
 - Platforms: supported (recorded measurement): macos, windows; not verified: ios, android, web, visionos, quest, pico (desktop measurements: docs/desktop-support.json)
 
 Props:
@@ -6485,7 +6485,7 @@ import { MenuButton } from "@nyc-tron/ui/components/shell/MenuButton";
 
 - Id: `@nyc-tron/ui/components/shell/MenuButton#MenuButton`
 - Package: `@nyc-tron/ui`; category: general components
-- Stability: proposed preview; owner confirmation pending, no label approved
+- Stability: preview (owner-confirmed)
 - Platforms: supported (recorded measurement): macos, windows; not verified: ios, android, web, visionos, quest, pico (desktop measurements: docs/desktop-support.json)
 
 Props:
@@ -6536,7 +6536,7 @@ import { NumericScrubField } from "@nyc-tron/ui/components/shell/NumericScrubFie
 
 - Id: `@nyc-tron/ui/components/shell/NumericScrubField#NumericScrubField`
 - Package: `@nyc-tron/ui`; category: general components
-- Stability: proposed preview; owner confirmation pending, no label approved
+- Stability: preview (owner-confirmed)
 - Platforms: not verified: ios, android, web, macos, windows, visionos, quest, pico (desktop measurements: docs/desktop-support.json)
 - Also exported as: `@nyc-tron/ui/components/shell/PrecisionScrubber#PrecisionScrubber`
 
@@ -6599,7 +6599,7 @@ import { PaneSplitter } from "@nyc-tron/ui/components/shell/PaneSplitter";
 
 - Id: `@nyc-tron/ui/components/shell/PaneSplitter#PaneSplitter`
 - Package: `@nyc-tron/ui`; category: general components
-- Stability: proposed preview; owner confirmation pending, no label approved
+- Stability: preview (owner-confirmed)
 - Platforms: supported (recorded measurement): macos, windows; not verified: ios, android, web, visionos, quest, pico (desktop measurements: docs/desktop-support.json)
 
 Props:
@@ -6662,7 +6662,7 @@ import { PrecisionScrubber } from "@nyc-tron/ui/components/shell/PrecisionScrubb
 
 - Id: `@nyc-tron/ui/components/shell/PrecisionScrubber#PrecisionScrubber`
 - Package: `@nyc-tron/ui`; category: general components
-- Stability: proposed preview; owner confirmation pending, no label approved
+- Stability: preview (owner-confirmed)
 - Platforms: not verified: ios, android, web, macos, windows, visionos, quest, pico
 - Also exported as: `@nyc-tron/ui/components/shell/NumericScrubField#NumericScrubField`
 
@@ -6725,7 +6725,7 @@ import { PresetGallery } from "@nyc-tron/ui/components/shell/PresetGallery";
 
 - Id: `@nyc-tron/ui/components/shell/PresetGallery#PresetGallery`
 - Package: `@nyc-tron/ui`; category: general components
-- Stability: proposed preview; owner confirmation pending, no label approved
+- Stability: preview (owner-confirmed)
 - Platforms: supported (recorded measurement): macos, windows; not verified: ios, android, web, visionos, quest, pico (desktop measurements: docs/desktop-support.json)
 
 Props:
@@ -6778,7 +6778,7 @@ import { PropertyRow } from "@nyc-tron/ui/components/shell/PropertyRow";
 
 - Id: `@nyc-tron/ui/components/shell/PropertyRow#PropertyRow`
 - Package: `@nyc-tron/ui`; category: general components
-- Stability: proposed preview; owner confirmation pending, no label approved
+- Stability: preview (owner-confirmed)
 - Platforms: supported (recorded measurement): macos, windows; not verified: ios, android, web, visionos, quest, pico (desktop measurements: docs/desktop-support.json)
 
 Props:
@@ -6825,7 +6825,7 @@ import { RangeSlider } from "@nyc-tron/ui/components/shell/RangeSlider";
 
 - Id: `@nyc-tron/ui/components/shell/RangeSlider#RangeSlider`
 - Package: `@nyc-tron/ui`; category: general components
-- Stability: proposed preview; owner confirmation pending, no label approved
+- Stability: preview (owner-confirmed)
 - Platforms: not verified: ios, android, web, macos, windows, visionos, quest, pico (desktop measurements: docs/desktop-support.json)
 
 Props:
@@ -6886,7 +6886,7 @@ import { RibbonTabs } from "@nyc-tron/ui/components/shell/RibbonTabs";
 
 - Id: `@nyc-tron/ui/components/shell/RibbonTabs#RibbonTabs`
 - Package: `@nyc-tron/ui`; category: general components
-- Stability: proposed preview; owner confirmation pending, no label approved
+- Stability: preview (owner-confirmed)
 - Platforms: not verified: ios, android, web, macos, windows, visionos, quest, pico (desktop measurements: docs/desktop-support.json)
 
 Props:
@@ -6939,7 +6939,7 @@ import { RotaryKnob } from "@nyc-tron/ui/components/shell/RotaryKnob";
 
 - Id: `@nyc-tron/ui/components/shell/RotaryKnob#RotaryKnob`
 - Package: `@nyc-tron/ui`; category: general components
-- Stability: proposed preview; owner confirmation pending, no label approved
+- Stability: preview (owner-confirmed)
 - Platforms: not verified: ios, android, web, macos, windows, visionos, quest, pico (desktop measurements: docs/desktop-support.json)
 
 Props:
@@ -7001,7 +7001,7 @@ import { SliderField } from "@nyc-tron/ui/components/shell/SliderField";
 
 - Id: `@nyc-tron/ui/components/shell/SliderField#SliderField`
 - Package: `@nyc-tron/ui`; category: general components
-- Stability: proposed preview; owner confirmation pending, no label approved
+- Stability: preview (owner-confirmed)
 - Platforms: not verified: ios, android, web, macos, windows, visionos, quest, pico (desktop measurements: docs/desktop-support.json)
 
 Props:
@@ -7061,7 +7061,7 @@ import { SplitButton } from "@nyc-tron/ui/components/shell/SplitButton";
 
 - Id: `@nyc-tron/ui/components/shell/SplitButton#SplitButton`
 - Package: `@nyc-tron/ui`; category: general components
-- Stability: proposed preview; owner confirmation pending, no label approved
+- Stability: preview (owner-confirmed)
 - Platforms: supported (recorded measurement): macos, windows; not verified: ios, android, web, visionos, quest, pico (desktop measurements: docs/desktop-support.json)
 
 Props:
@@ -7113,7 +7113,7 @@ import { StatusBar } from "@nyc-tron/ui/components/shell/StatusBar";
 
 - Id: `@nyc-tron/ui/components/shell/StatusBar#StatusBar`
 - Package: `@nyc-tron/ui`; category: general components
-- Stability: proposed preview; owner confirmation pending, no label approved
+- Stability: preview (owner-confirmed)
 - Platforms: supported (recorded measurement): macos, windows; not verified: ios, android, web, visionos, quest, pico (desktop measurements: docs/desktop-support.json)
 
 Props:
@@ -7160,7 +7160,7 @@ import { ToastAndProgress } from "@nyc-tron/ui/components/shell/ToastAndProgress
 
 - Id: `@nyc-tron/ui/components/shell/ToastAndProgress#ToastAndProgress`
 - Package: `@nyc-tron/ui`; category: general components
-- Stability: proposed preview; owner confirmation pending, no label approved
+- Stability: preview (owner-confirmed)
 - Platforms: not verified: ios, android, web, macos, windows, visionos, quest, pico (desktop measurements: docs/desktop-support.json)
 
 Props:
@@ -7208,7 +7208,7 @@ import { ToolRail } from "@nyc-tron/ui/components/shell/ToolRail";
 
 - Id: `@nyc-tron/ui/components/shell/ToolRail#ToolRail`
 - Package: `@nyc-tron/ui`; category: general components
-- Stability: proposed preview; owner confirmation pending, no label approved
+- Stability: preview (owner-confirmed)
 - Platforms: supported (recorded measurement): macos, windows; not verified: ios, android, web, visionos, quest, pico (desktop measurements: docs/desktop-support.json)
 
 Props:
@@ -7260,7 +7260,7 @@ import { UnitInput } from "@nyc-tron/ui/components/shell/UnitInput";
 
 - Id: `@nyc-tron/ui/components/shell/UnitInput#UnitInput`
 - Package: `@nyc-tron/ui`; category: general components
-- Stability: proposed preview; owner confirmation pending, no label approved
+- Stability: preview (owner-confirmed)
 - Platforms: supported (recorded measurement): macos, windows; not verified: ios, android, web, visionos, quest, pico (desktop measurements: docs/desktop-support.json)
 
 Props:
@@ -7313,7 +7313,7 @@ import { WorkspaceHost } from "@nyc-tron/ui/components/shell/WorkspaceHost";
 
 - Id: `@nyc-tron/ui/components/shell/WorkspaceHost#WorkspaceHost`
 - Package: `@nyc-tron/ui`; category: general components
-- Stability: proposed preview; owner confirmation pending, no label approved
+- Stability: preview (owner-confirmed)
 - Platforms: not verified: ios, android, web, macos, windows, visionos, quest, pico (desktop measurements: docs/desktop-support.json)
 
 Props:
@@ -7378,7 +7378,7 @@ import { WorkspacePresetSwitcher } from "@nyc-tron/ui/components/shell/Workspace
 
 - Id: `@nyc-tron/ui/components/shell/WorkspacePresetSwitcher#WorkspacePresetSwitcher`
 - Package: `@nyc-tron/ui`; category: general components
-- Stability: proposed preview; owner confirmation pending, no label approved
+- Stability: preview (owner-confirmed)
 - Platforms: supported (recorded measurement): macos, windows; not verified: ios, android, web, visionos, quest, pico (desktop measurements: docs/desktop-support.json)
 
 Props:
@@ -7436,7 +7436,7 @@ import { InspectorPanelContext } from "@nyc-tron/ui/components/shell/inspector-c
 
 - Id: `@nyc-tron/ui/components/shell/inspector-context#InspectorPanelContext`
 - Package: `@nyc-tron/ui`; category: general components
-- Stability: proposed preview; owner confirmation pending, no label approved
+- Stability: preview (owner-confirmed)
 - Platforms: not verified: ios, android, web, macos, windows, visionos, quest, pico
 
 Props:
@@ -7471,7 +7471,7 @@ import { InspectorSectionContext } from "@nyc-tron/ui/components/shell/inspector
 
 - Id: `@nyc-tron/ui/components/shell/inspector-context#InspectorSectionContext`
 - Package: `@nyc-tron/ui`; category: general components
-- Stability: proposed preview; owner confirmation pending, no label approved
+- Stability: preview (owner-confirmed)
 - Platforms: not verified: ios, android, web, macos, windows, visionos, quest, pico
 
 Props:
@@ -7513,7 +7513,7 @@ import { NightScope } from "@nyc-tron/ui/components/theme/NightScope";
 
 - Id: `@nyc-tron/ui/components/theme/NightScope#NightScope`
 - Package: `@nyc-tron/ui`; category: general components
-- Stability: proposed preview; owner confirmation pending, no label approved
+- Stability: preview (owner-confirmed)
 - Platforms: struck (the lane measurement failed it): macos, windows; not verified: ios, android, web, visionos, quest, pico (desktop measurements: docs/desktop-support.json)
 
 Props:
@@ -7549,7 +7549,7 @@ import { TronThemeProvider } from "@nyc-tron/ui/components/theme/TronThemeProvid
 
 - Id: `@nyc-tron/ui/components/theme/TronThemeProvider#TronThemeProvider`
 - Package: `@nyc-tron/ui`; category: general components
-- Stability: proposed preview; owner confirmation pending, no label approved
+- Stability: preview (owner-confirmed)
 - Platforms: not verified: ios, android, web, macos, windows, visionos, quest, pico
 
 Props:
@@ -7592,7 +7592,7 @@ import { WindowTitleBar } from "@nyc-tron/ui/components/window/WindowTitleBar";
 
 - Id: `@nyc-tron/ui/components/window/WindowTitleBar#WindowTitleBar`
 - Package: `@nyc-tron/ui`; category: general components
-- Stability: proposed preview; owner confirmation pending, no label approved
+- Stability: preview (owner-confirmed)
 - Platforms: not verified: ios, android, web, macos, windows, visionos, quest, pico
 
 Props:
@@ -7651,7 +7651,7 @@ import { CalendarDatePicker } from "@nyc-tron/expo-controls/CalendarDatePicker";
 
 - Id: `@nyc-tron/expo-controls/CalendarDatePicker#CalendarDatePicker`
 - Package: `@nyc-tron/expo-controls`; category: general components
-- Stability: proposed preview; owner confirmation pending, no label approved
+- Stability: preview (owner-confirmed)
 - Platforms: not verified: ios, android, web, macos, windows, visionos, quest, pico
 
 Props:
@@ -7701,7 +7701,7 @@ import { CalendarTimePicker } from "@nyc-tron/expo-controls/CalendarDatePicker";
 
 - Id: `@nyc-tron/expo-controls/CalendarDatePicker#CalendarTimePicker`
 - Package: `@nyc-tron/expo-controls`; category: general components
-- Stability: proposed preview; owner confirmation pending, no label approved
+- Stability: preview (owner-confirmed)
 - Platforms: not verified: ios, android, web, macos, windows, visionos, quest, pico
 
 Props:
@@ -7747,7 +7747,7 @@ import { CalendarDateRangePicker } from "@nyc-tron/expo-controls/CalendarDateRan
 
 - Id: `@nyc-tron/expo-controls/CalendarDateRangePicker#CalendarDateRangePicker`
 - Package: `@nyc-tron/expo-controls`; category: general components
-- Stability: proposed preview; owner confirmation pending, no label approved
+- Stability: preview (owner-confirmed)
 - Platforms: not verified: ios, android, web, macos, windows, visionos, quest, pico
 
 Props:
@@ -7783,7 +7783,7 @@ import { ContextMenu } from "@nyc-tron/expo-controls/ContextMenu";
 
 - Id: `@nyc-tron/expo-controls/ContextMenu#ContextMenu`
 - Package: `@nyc-tron/expo-controls`; category: general components
-- Stability: proposed preview; owner confirmation pending, no label approved
+- Stability: preview (owner-confirmed)
 - Platforms: not verified: ios, android, web, macos, windows, visionos, quest, pico
 
 Props:
@@ -7828,7 +7828,7 @@ import { FindReplacePopover } from "@nyc-tron/expo-controls/FindReplacePopover";
 
 - Id: `@nyc-tron/expo-controls/FindReplacePopover#FindReplacePopover`
 - Package: `@nyc-tron/expo-controls`; category: general components
-- Stability: proposed preview; owner confirmation pending, no label approved
+- Stability: preview (owner-confirmed)
 - Platforms: not verified: ios, android, web, macos, windows, visionos, quest, pico
 - Also exported as: `@nyc-tron/ui/components/shell/FindReplacePopover#FindReplacePopover`
 
@@ -7885,7 +7885,7 @@ import { NativeActionMenu } from "@nyc-tron/expo-controls/NativeActionMenu";
 
 - Id: `@nyc-tron/expo-controls/NativeActionMenu#NativeActionMenu`
 - Package: `@nyc-tron/expo-controls`; category: general components
-- Stability: proposed preview; owner confirmation pending, no label approved
+- Stability: preview (owner-confirmed)
 - Platforms: not verified: ios, android, web, macos, windows, visionos, quest, pico
 
 Props:
@@ -7932,7 +7932,7 @@ import { NativeDropdown } from "@nyc-tron/expo-controls/NativeDropdown";
 
 - Id: `@nyc-tron/expo-controls/NativeDropdown#NativeDropdown`
 - Package: `@nyc-tron/expo-controls`; category: general components
-- Stability: proposed preview; owner confirmation pending, no label approved
+- Stability: preview (owner-confirmed)
 - Platforms: not verified: ios, android, web, macos, windows, visionos, quest, pico
 - Also exported as: `@nyc-tron/expo-controls#NativeDropdown` (package root barrel; use the subpath import above)
 
@@ -7983,7 +7983,7 @@ import { NativePopover } from "@nyc-tron/expo-controls/NativePopover";
 
 - Id: `@nyc-tron/expo-controls/NativePopover#NativePopover`
 - Package: `@nyc-tron/expo-controls`; category: general components
-- Stability: proposed preview; owner confirmation pending, no label approved
+- Stability: preview (owner-confirmed)
 - Platforms: not verified: ios, android, web, macos, windows, visionos, quest, pico
 
 Props:
@@ -8034,7 +8034,7 @@ import { NativeSliderField } from "@nyc-tron/expo-controls/NativeSliderField";
 
 - Id: `@nyc-tron/expo-controls/NativeSliderField#NativeSliderField`
 - Package: `@nyc-tron/expo-controls`; category: general components
-- Stability: proposed preview; owner confirmation pending, no label approved
+- Stability: preview (owner-confirmed)
 - Platforms: not verified: ios, android, web, macos, windows, visionos, quest, pico
 
 Props:
@@ -8086,7 +8086,7 @@ import { NativeSplitButton } from "@nyc-tron/expo-controls/NativeSplitButton";
 
 - Id: `@nyc-tron/expo-controls/NativeSplitButton#NativeSplitButton`
 - Package: `@nyc-tron/expo-controls`; category: general components
-- Stability: proposed preview; owner confirmation pending, no label approved
+- Stability: preview (owner-confirmed)
 - Platforms: not verified: ios, android, web, macos, windows, visionos, quest, pico
 
 Props:
@@ -8132,7 +8132,7 @@ import { Select } from "@nyc-tron/expo-controls/Select";
 
 - Id: `@nyc-tron/expo-controls/Select#Select`
 - Package: `@nyc-tron/expo-controls`; category: general components
-- Stability: proposed preview; owner confirmation pending, no label approved
+- Stability: preview (owner-confirmed)
 - Platforms: not verified: ios, android, web, macos, windows, visionos, quest, pico
 - Also exported as: `@nyc-tron/ui/components/Select#Select`
 
@@ -8185,7 +8185,7 @@ import { Tooltip } from "@nyc-tron/expo-controls/Tooltip";
 
 - Id: `@nyc-tron/expo-controls/Tooltip#Tooltip`
 - Package: `@nyc-tron/expo-controls`; category: general components
-- Stability: proposed preview; owner confirmation pending, no label approved
+- Stability: preview (owner-confirmed)
 - Platforms: not verified: ios, android, web, macos, windows, visionos, quest, pico
 
 Props:
@@ -8233,7 +8233,7 @@ import { ForgeIcon } from "@nyc-tron/icons/native";
 
 - Id: `@nyc-tron/icons/native#ForgeIcon`
 - Package: `@nyc-tron/icons`; category: general components
-- Stability: proposed preview; owner confirmation pending, no label approved
+- Stability: preview (owner-confirmed)
 - Platforms: not verified: ios, android, web, macos, windows, visionos, quest, pico
 - Also exported as: `@nyc-tron/icons/native#TronIcon`, `@nyc-tron/icons/web#ForgeIcon`, `@nyc-tron/icons/web#TronIcon`
 
@@ -8287,7 +8287,7 @@ import { ForgeIconButton } from "@nyc-tron/icons/native";
 
 - Id: `@nyc-tron/icons/native#ForgeIconButton`
 - Package: `@nyc-tron/icons`; category: general components
-- Stability: proposed preview; owner confirmation pending, no label approved
+- Stability: preview (owner-confirmed)
 - Platforms: not verified: ios, android, web, macos, windows, visionos, quest, pico
 - Also exported as: `@nyc-tron/icons/native#TronIconButton`, `@nyc-tron/icons/web#ForgeIconButton`, `@nyc-tron/icons/web#TronIconButton`
 
@@ -8346,7 +8346,7 @@ import { TronIcon } from "@nyc-tron/icons/native";
 
 - Id: `@nyc-tron/icons/native#TronIcon`
 - Package: `@nyc-tron/icons`; category: general components
-- Stability: proposed preview; owner confirmation pending, no label approved
+- Stability: preview (owner-confirmed)
 - Platforms: not verified: ios, android, web, macos, windows, visionos, quest, pico
 - Also exported as: `@nyc-tron/icons/native#ForgeIcon`, `@nyc-tron/icons/web#ForgeIcon`, `@nyc-tron/icons/web#TronIcon`
 
@@ -8400,7 +8400,7 @@ import { TronIconButton } from "@nyc-tron/icons/native";
 
 - Id: `@nyc-tron/icons/native#TronIconButton`
 - Package: `@nyc-tron/icons`; category: general components
-- Stability: proposed preview; owner confirmation pending, no label approved
+- Stability: preview (owner-confirmed)
 - Platforms: not verified: ios, android, web, macos, windows, visionos, quest, pico
 - Also exported as: `@nyc-tron/icons/native#ForgeIconButton`, `@nyc-tron/icons/web#ForgeIconButton`, `@nyc-tron/icons/web#TronIconButton`
 
@@ -8459,7 +8459,7 @@ import { ForgeIcon } from "@nyc-tron/icons/web";
 
 - Id: `@nyc-tron/icons/web#ForgeIcon`
 - Package: `@nyc-tron/icons`; category: general components
-- Stability: proposed preview; owner confirmation pending, no label approved
+- Stability: preview (owner-confirmed)
 - Platforms: not verified: ios, android, web, macos, windows, visionos, quest, pico
 - Also exported as: `@nyc-tron/icons/native#ForgeIcon`, `@nyc-tron/icons/native#TronIcon`, `@nyc-tron/icons/web#TronIcon`
 
@@ -8513,7 +8513,7 @@ import { ForgeIconButton } from "@nyc-tron/icons/web";
 
 - Id: `@nyc-tron/icons/web#ForgeIconButton`
 - Package: `@nyc-tron/icons`; category: general components
-- Stability: proposed preview; owner confirmation pending, no label approved
+- Stability: preview (owner-confirmed)
 - Platforms: not verified: ios, android, web, macos, windows, visionos, quest, pico
 - Also exported as: `@nyc-tron/icons/native#ForgeIconButton`, `@nyc-tron/icons/native#TronIconButton`, `@nyc-tron/icons/web#TronIconButton`
 
@@ -8572,7 +8572,7 @@ import { TronIcon } from "@nyc-tron/icons/web";
 
 - Id: `@nyc-tron/icons/web#TronIcon`
 - Package: `@nyc-tron/icons`; category: general components
-- Stability: proposed preview; owner confirmation pending, no label approved
+- Stability: preview (owner-confirmed)
 - Platforms: not verified: ios, android, web, macos, windows, visionos, quest, pico
 - Also exported as: `@nyc-tron/icons/native#ForgeIcon`, `@nyc-tron/icons/native#TronIcon`, `@nyc-tron/icons/web#ForgeIcon`
 
@@ -8626,7 +8626,7 @@ import { TronIconButton } from "@nyc-tron/icons/web";
 
 - Id: `@nyc-tron/icons/web#TronIconButton`
 - Package: `@nyc-tron/icons`; category: general components
-- Stability: proposed preview; owner confirmation pending, no label approved
+- Stability: preview (owner-confirmed)
 - Platforms: not verified: ios, android, web, macos, windows, visionos, quest, pico
 - Also exported as: `@nyc-tron/icons/native#ForgeIconButton`, `@nyc-tron/icons/native#TronIconButton`, `@nyc-tron/icons/web#ForgeIconButton`
 
@@ -8691,7 +8691,7 @@ import { AnchoredInspector } from "@nyc-tron/macos-appkit/anchored-inspector";
 
 - Id: `@nyc-tron/macos-appkit/anchored-inspector#AnchoredInspector`
 - Package: `@nyc-tron/macos-appkit`; category: general components
-- Stability: proposed preview; owner confirmation pending, no label approved
+- Stability: preview (owner-confirmed)
 - Platforms: not verified: ios, android, web, macos, windows, visionos, quest, pico
 
 Props:
@@ -8742,7 +8742,7 @@ import { Button } from "@nyc-tron/macos-appkit/button";
 
 - Id: `@nyc-tron/macos-appkit/button#Button`
 - Package: `@nyc-tron/macos-appkit`; category: general components
-- Stability: proposed preview; owner confirmation pending, no label approved
+- Stability: preview (owner-confirmed)
 - Platforms: not verified: ios, android, web, macos, windows, visionos, quest, pico
 
 Props:
@@ -8778,7 +8778,7 @@ import { DragDropView } from "@nyc-tron/macos-appkit/drag-drop";
 
 - Id: `@nyc-tron/macos-appkit/drag-drop#DragDropView`
 - Package: `@nyc-tron/macos-appkit`; category: general components
-- Stability: proposed preview; owner confirmation pending, no label approved
+- Stability: preview (owner-confirmed)
 - Platforms: not verified: ios, android, web, macos, windows, visionos, quest, pico
 
 Props:
@@ -8822,7 +8822,7 @@ import { Popover } from "@nyc-tron/macos-appkit/popover";
 
 - Id: `@nyc-tron/macos-appkit/popover#Popover`
 - Package: `@nyc-tron/macos-appkit`; category: general components
-- Stability: proposed preview; owner confirmation pending, no label approved
+- Stability: preview (owner-confirmed)
 - Platforms: not verified: ios, android, web, macos, windows, visionos, quest, pico
 
 Props:
@@ -8873,7 +8873,7 @@ import { SegmentedControl } from "@nyc-tron/macos-appkit/segmented-control";
 
 - Id: `@nyc-tron/macos-appkit/segmented-control#SegmentedControl`
 - Package: `@nyc-tron/macos-appkit`; category: general components
-- Stability: proposed preview; owner confirmation pending, no label approved
+- Stability: preview (owner-confirmed)
 - Platforms: not verified: ios, android, web, macos, windows, visionos, quest, pico
 
 Props:
@@ -8908,7 +8908,7 @@ import { Select } from "@nyc-tron/macos-appkit/select";
 
 - Id: `@nyc-tron/macos-appkit/select#Select`
 - Package: `@nyc-tron/macos-appkit`; category: general components
-- Stability: proposed preview; owner confirmation pending, no label approved
+- Stability: preview (owner-confirmed)
 - Platforms: not verified: ios, android, web, macos, windows, visionos, quest, pico
 
 Props:
@@ -8944,7 +8944,7 @@ import { Sidebar } from "@nyc-tron/macos-appkit/sidebar";
 
 - Id: `@nyc-tron/macos-appkit/sidebar#Sidebar`
 - Package: `@nyc-tron/macos-appkit`; category: general components
-- Stability: proposed preview; owner confirmation pending, no label approved
+- Stability: preview (owner-confirmed)
 - Platforms: not verified: ios, android, web, macos, windows, visionos, quest, pico
 
 Props:
@@ -8981,7 +8981,7 @@ import { SidebarItem } from "@nyc-tron/macos-appkit/sidebar";
 
 - Id: `@nyc-tron/macos-appkit/sidebar#SidebarItem`
 - Package: `@nyc-tron/macos-appkit`; category: general components
-- Stability: proposed preview; owner confirmation pending, no label approved
+- Stability: preview (owner-confirmed)
 - Platforms: not verified: ios, android, web, macos, windows, visionos, quest, pico
 
 Props:
@@ -9020,7 +9020,7 @@ import { SplitView } from "@nyc-tron/macos-appkit/split-view";
 
 - Id: `@nyc-tron/macos-appkit/split-view#SplitView`
 - Package: `@nyc-tron/macos-appkit`; category: general components
-- Stability: proposed preview; owner confirmation pending, no label approved
+- Stability: preview (owner-confirmed)
 - Platforms: not verified: ios, android, web, macos, windows, visionos, quest, pico
 
 Props:
@@ -9071,7 +9071,7 @@ import { TextField } from "@nyc-tron/macos-appkit/text-field";
 
 - Id: `@nyc-tron/macos-appkit/text-field#TextField`
 - Package: `@nyc-tron/macos-appkit`; category: general components
-- Stability: proposed preview; owner confirmation pending, no label approved
+- Stability: preview (owner-confirmed)
 - Platforms: not verified: ios, android, web, macos, windows, visionos, quest, pico
 
 Props:
@@ -9108,7 +9108,7 @@ import { Tooltip } from "@nyc-tron/macos-appkit/tooltip";
 
 - Id: `@nyc-tron/macos-appkit/tooltip#Tooltip`
 - Package: `@nyc-tron/macos-appkit`; category: general components
-- Stability: proposed preview; owner confirmation pending, no label approved
+- Stability: preview (owner-confirmed)
 - Platforms: not verified: ios, android, web, macos, windows, visionos, quest, pico
 
 Props:
@@ -9151,7 +9151,7 @@ import { NativeChart } from "@nyc-tron/native-charts/NativeChart";
 
 - Id: `@nyc-tron/native-charts/NativeChart#NativeChart`
 - Package: `@nyc-tron/native-charts`; category: general components
-- Stability: proposed preview; owner confirmation pending, no label approved
+- Stability: preview (owner-confirmed)
 - Platforms: not verified: ios, android, web, macos, windows, visionos, quest, pico
 - Also exported as: `@nyc-tron/native-charts#NativeChart` (package root barrel; use the subpath import above)
 
@@ -9201,7 +9201,7 @@ import { ArcKnob } from "@nyc-tron/native-controls/ArcKnob";
 
 - Id: `@nyc-tron/native-controls/ArcKnob#ArcKnob`
 - Package: `@nyc-tron/native-controls`; category: general components
-- Stability: proposed preview; owner confirmation pending, no label approved
+- Stability: preview (owner-confirmed)
 - Platforms: not verified: ios, android, web, macos, windows, visionos, quest, pico
 - Also exported as: `@nyc-tron/native-controls#ArcKnob` (package root barrel; use the subpath import above)
 
@@ -9254,7 +9254,7 @@ import { DisplayP3DiscLayer } from "@nyc-tron/native-controls/DisplayP3DiscLayer
 
 - Id: `@nyc-tron/native-controls/DisplayP3DiscLayer#DisplayP3DiscLayer`
 - Package: `@nyc-tron/native-controls`; category: general components
-- Stability: proposed preview; owner confirmation pending, no label approved
+- Stability: preview (owner-confirmed)
 - Platforms: not verified: ios, android, web, macos, windows, visionos, quest, pico
 - Also exported as: `@nyc-tron/native-controls#DisplayP3DiscLayer` (package root barrel; use the subpath import above)
 
@@ -9292,7 +9292,7 @@ import { NativePointerInput } from "@nyc-tron/native-controls/NativePointerInput
 
 - Id: `@nyc-tron/native-controls/NativePointerInput#NativePointerInput`
 - Package: `@nyc-tron/native-controls`; category: general components
-- Stability: proposed preview; owner confirmation pending, no label approved
+- Stability: preview (owner-confirmed)
 - Platforms: not verified: ios, android, web, macos, windows, visionos, quest, pico
 
 Props:
@@ -9336,7 +9336,7 @@ import { NativeVideoPlayer } from "@nyc-tron/native-controls/NativeVideoPlayer";
 
 - Id: `@nyc-tron/native-controls/NativeVideoPlayer#NativeVideoPlayer`
 - Package: `@nyc-tron/native-controls`; category: general components
-- Stability: proposed preview; owner confirmation pending, no label approved
+- Stability: preview (owner-confirmed)
 - Platforms: not verified: ios, android, web, macos, windows, visionos, quest, pico
 
 Props:
@@ -9388,7 +9388,7 @@ import { XYPad } from "@nyc-tron/native-controls/XYPad";
 
 - Id: `@nyc-tron/native-controls/XYPad#XYPad`
 - Package: `@nyc-tron/native-controls`; category: general components
-- Stability: proposed preview; owner confirmation pending, no label approved
+- Stability: preview (owner-confirmed)
 - Platforms: not verified: ios, android, web, macos, windows, visionos, quest, pico
 - Also exported as: `@nyc-tron/native-controls#XYPad` (package root barrel; use the subpath import above)
 
@@ -9443,7 +9443,7 @@ import { NativeNavigationRail } from "@nyc-tron/native-navigation/NativeNavigati
 
 - Id: `@nyc-tron/native-navigation/NativeNavigationRail#NativeNavigationRail`
 - Package: `@nyc-tron/native-navigation`; category: general components
-- Stability: proposed preview; owner confirmation pending, no label approved
+- Stability: preview (owner-confirmed)
 - Platforms: not verified: ios, android, web, macos, windows, visionos, quest, pico
 
 Props:
@@ -9497,7 +9497,7 @@ import { AdaptivePaneHost } from "@nyc-tron/panes/AdaptivePaneHost";
 
 - Id: `@nyc-tron/panes/AdaptivePaneHost#AdaptivePaneHost`
 - Package: `@nyc-tron/panes`; category: general components
-- Stability: proposed preview; owner confirmation pending, no label approved
+- Stability: preview (owner-confirmed)
 - Platforms: not verified: ios, android, web, macos, windows, visionos, quest, pico
 - Also exported as: `@nyc-tron/panes#AdaptivePaneHost` (package root barrel; use the subpath import above)
 
@@ -9558,7 +9558,7 @@ import { SafeAreaFoldableLayout } from "@nyc-tron/panes/SafeAreaFoldableLayout";
 
 - Id: `@nyc-tron/panes/SafeAreaFoldableLayout#SafeAreaFoldableLayout`
 - Package: `@nyc-tron/panes`; category: general components
-- Stability: proposed preview; owner confirmation pending, no label approved
+- Stability: preview (owner-confirmed)
 - Platforms: not verified: ios, android, web, macos, windows, visionos, quest, pico
 
 Props:
@@ -9628,7 +9628,7 @@ import { ReservedRegionsOverride } from "@nyc-tron/reserved-regions/ReservedRegi
 
 - Id: `@nyc-tron/reserved-regions/ReservedRegionsOverride#ReservedRegionsOverride`
 - Package: `@nyc-tron/reserved-regions`; category: general components
-- Stability: proposed preview; owner confirmation pending, no label approved
+- Stability: preview (owner-confirmed)
 - Platforms: not verified: ios, android, web, macos, windows, visionos, quest, pico
 - Also exported as: `@nyc-tron/reserved-regions#ReservedRegionsOverride` (package root barrel; use the subpath import above)
 
@@ -9671,7 +9671,7 @@ import { SpatialEntry } from "@nyc-tron/spatial/SpatialEntry";
 
 - Id: `@nyc-tron/spatial/SpatialEntry#SpatialEntry`
 - Package: `@nyc-tron/spatial`; category: general components
-- Stability: proposed preview; owner confirmation pending, no label approved
+- Stability: preview (owner-confirmed)
 - Platforms: not verified: ios, android, web, macos, windows, visionos, quest, pico
 
 Props:
@@ -9722,7 +9722,7 @@ import { TronNavigationView } from "@nyc-tron/windows-fluent-fabric";
 
 - Id: `@nyc-tron/windows-fluent-fabric#TronNavigationView`
 - Package: `@nyc-tron/windows-fluent-fabric`; category: general components
-- Stability: proposed preview; owner confirmation pending, no label approved
+- Stability: preview (owner-confirmed)
 - Platforms: not verified: ios, android, web, macos, windows, visionos, quest, pico
 
 Props:
@@ -9773,7 +9773,7 @@ import { WindowsDragSource } from "@nyc-tron/windows-fluent-fabric/drag-drop";
 
 - Id: `@nyc-tron/windows-fluent-fabric/drag-drop#WindowsDragSource`
 - Package: `@nyc-tron/windows-fluent-fabric`; category: general components
-- Stability: proposed preview; owner confirmation pending, no label approved
+- Stability: preview (owner-confirmed)
 - Platforms: not verified: ios, android, web, macos, windows, visionos, quest, pico
 
 Props:
@@ -9830,7 +9830,7 @@ import { WindowsDropTarget } from "@nyc-tron/windows-fluent-fabric/drag-drop";
 
 - Id: `@nyc-tron/windows-fluent-fabric/drag-drop#WindowsDropTarget`
 - Package: `@nyc-tron/windows-fluent-fabric`; category: general components
-- Stability: proposed preview; owner confirmation pending, no label approved
+- Stability: preview (owner-confirmed)
 - Platforms: not verified: ios, android, web, macos, windows, visionos, quest, pico
 
 Props:
@@ -9886,7 +9886,7 @@ import { WindowsNavigationHost } from "@nyc-tron/windows-fluent-fabric/navigatio
 
 - Id: `@nyc-tron/windows-fluent-fabric/navigation-host#WindowsNavigationHost`
 - Package: `@nyc-tron/windows-fluent-fabric`; category: general components
-- Stability: proposed preview; owner confirmation pending, no label approved
+- Stability: preview (owner-confirmed)
 - Platforms: not verified: ios, android, web, macos, windows, visionos, quest, pico
 
 Props:
@@ -9926,7 +9926,7 @@ import { WindowsContextMenu } from "@nyc-tron/windows-fluent-fabric/overlays";
 
 - Id: `@nyc-tron/windows-fluent-fabric/overlays#WindowsContextMenu`
 - Package: `@nyc-tron/windows-fluent-fabric`; category: general components
-- Stability: proposed preview; owner confirmation pending, no label approved
+- Stability: preview (owner-confirmed)
 - Platforms: not verified: ios, android, web, macos, windows, visionos, quest, pico
 
 Props:
@@ -9974,7 +9974,7 @@ import { WindowsInspector } from "@nyc-tron/windows-fluent-fabric/overlays";
 
 - Id: `@nyc-tron/windows-fluent-fabric/overlays#WindowsInspector`
 - Package: `@nyc-tron/windows-fluent-fabric`; category: general components
-- Stability: proposed preview; owner confirmation pending, no label approved
+- Stability: preview (owner-confirmed)
 - Platforms: not verified: ios, android, web, macos, windows, visionos, quest, pico
 
 Props:
@@ -10027,7 +10027,7 @@ import { WindowsMenuButton } from "@nyc-tron/windows-fluent-fabric/overlays";
 
 - Id: `@nyc-tron/windows-fluent-fabric/overlays#WindowsMenuButton`
 - Package: `@nyc-tron/windows-fluent-fabric`; category: general components
-- Stability: proposed preview; owner confirmation pending, no label approved
+- Stability: preview (owner-confirmed)
 - Platforms: not verified: ios, android, web, macos, windows, visionos, quest, pico
 
 Props:
@@ -10075,7 +10075,7 @@ import { WindowsPopover } from "@nyc-tron/windows-fluent-fabric/overlays";
 
 - Id: `@nyc-tron/windows-fluent-fabric/overlays#WindowsPopover`
 - Package: `@nyc-tron/windows-fluent-fabric`; category: general components
-- Stability: proposed preview; owner confirmation pending, no label approved
+- Stability: preview (owner-confirmed)
 - Platforms: not verified: ios, android, web, macos, windows, visionos, quest, pico
 
 Props:
@@ -10128,7 +10128,7 @@ import { WindowsTooltip } from "@nyc-tron/windows-fluent-fabric/overlays";
 
 - Id: `@nyc-tron/windows-fluent-fabric/overlays#WindowsTooltip`
 - Package: `@nyc-tron/windows-fluent-fabric`; category: general components
-- Stability: proposed preview; owner confirmation pending, no label approved
+- Stability: preview (owner-confirmed)
 - Platforms: not verified: ios, android, web, macos, windows, visionos, quest, pico
 
 Props:

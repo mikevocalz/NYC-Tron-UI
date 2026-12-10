@@ -50,11 +50,26 @@ test('bootstatus failure remains fatal', () => {
 });
 
 test('a timed-out simulator install is retried once; other failures are not', async () => {
-  const { installKitchenIosApp } = await import('./prepare-ios.mjs');
+  const { installKitchenIosApp, KITCHEN_IOS_INSTALL_TIMEOUT_MS } = await import('./prepare-ios.mjs');
   const selected = { udid: 'U' };
-  const attempt = outcomes => { const calls = []; return { calls, run: (args, label) => { calls.push(label); const next = outcomes.shift(); if (next) throw new Error('Pinned iOS setup failed at ' + label + ': ' + next); return 'ok'; } }; };
+  const attempt = outcomes => { const calls = []; return { calls, run: (args, label, timeout) => { assert.deepEqual(args, ['simctl', 'install', 'U', '/x.app']); assert.equal(timeout, KITCHEN_IOS_INSTALL_TIMEOUT_MS); calls.push(label); const next = outcomes.shift(); if (next) throw new Error('Pinned iOS setup failed at ' + label + ': ' + next); return 'ok'; } }; };
   let a = attempt(['ETIMEDOUT', null]); assert.equal(installKitchenIosApp(selected, '/x.app', a.run), 'ok'); assert.deepEqual(a.calls, ['install', 'install-retry']);
   a = attempt(['ETIMEDOUT', 'ETIMEDOUT']); assert.throws(() => installKitchenIosApp(selected, '/x.app', a.run), /install-retry: ETIMEDOUT/); assert.equal(a.calls.length, 2);
   a = attempt(['1']); assert.throws(() => installKitchenIosApp(selected, '/x.app', a.run), /install: 1/); assert.deepEqual(a.calls, ['install']);
   a = attempt([null]); installKitchenIosApp(selected, '/x.app', a.run); assert.deepEqual(a.calls, ['install']);
+});
+
+test('the post-boot settle wait is bounded, needs consecutive calm samples and never fails by itself', async () => {
+  const { waitForHostToSettle, KITCHEN_IOS_SETTLE } = await import('./prepare-ios.mjs');
+  const clock = { t: 0 }, sleep = ms => { clock.t += ms; }, now = () => clock.t;
+  const loads = [30, 12, 3, 9, 3, 2, 1];
+  const settled = waitForHostToSettle({ load: () => loads.shift() ?? 1, cores: 4, sleep, now });
+  assert.equal(settled.settled, true);
+  assert.deepEqual(settled.samples.map(s => s.load), [30, 12, 3, 9, 3, 2, 1], 'one calm sample between busy ones does not count');
+  assert.equal(settled.elapsedMs, 6 * KITCHEN_IOS_SETTLE.intervalMs);
+  clock.t = 0;
+  const busy = waitForHostToSettle({ load: () => 40, cores: 4, sleep, now });
+  assert.equal(busy.settled, false);
+  assert.equal(busy.elapsedMs, KITCHEN_IOS_SETTLE.timeoutMs);
+  assert.equal(busy.samples.length, KITCHEN_IOS_SETTLE.timeoutMs / KITCHEN_IOS_SETTLE.intervalMs + 1);
 });

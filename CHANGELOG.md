@@ -26,12 +26,22 @@ version per tag.
   `components/gestures/{canvas-gesture-relations,adjust-keys,canvas-responder,coordinate-admission,editor-interaction-scope,local-pointer,measured-drop-owner,useEditorPan,useLocalPointer,value-gesture}`,
   `components/shell/{precision,precision-scrubber-model,PrecisionScrubber,useOwnedAction}`,
   `components/local-store`, `components/styles` and `components/useLocalStore`.
-- The library manifest now lists 163 general component exports and no
+- The library manifest now lists 164 general component exports and no
   `professional controls` category. `@nyc-tron/core`'s `advancedNativeCatalog`
   drops the InstrumentKnob, InstrumentXYPad, PatchGraph and ImageCropOverlay
   prototypes, whose sources moved.
 - v1.0.0-rc.2 still contains the removed subpaths. Dated evidence
   (`docs/desktop-support.json`, `docs/qt/`, `docs/completion/`) is unchanged.
+
+### Stability labels
+
+- The owner confirmed the stable/preview labels for all 164 component exports
+  (`docs/library/stability-review.json`). Stable: `Button`, `Card` and
+  `TextField` in `@nyc-tron/ui`, by root and direct import (6 exports).
+  Preview: the other 158, including `NavigationRail` and `NavigationShell`,
+  which the proposal had listed as stable. Reasons and the limits of the stable
+  promise are in [docs/library/README.md](docs/library/README.md#owner-confirmed-labels).
+- No component source, public import or prop signature changes with the labels.
 
 ### Agent documentation
 

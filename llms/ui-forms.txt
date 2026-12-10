@@ -12,7 +12,7 @@ import { CalendarMonthGrid } from "@nyc-tron/ui/components/forms/CalendarMonthGr
 
 - Id: `@nyc-tron/ui/components/forms/CalendarMonthGrid#CalendarMonthGrid`
 - Package: `@nyc-tron/ui`; category: general components
-- Stability: proposed preview; owner confirmation pending, no label approved
+- Stability: preview (owner-confirmed)
 - Platforms: not verified: ios, android, web, macos, windows, visionos, quest, pico
 
 Props:
@@ -60,7 +60,7 @@ import { Checkbox } from "@nyc-tron/ui/components/forms/Checkbox";
 
 - Id: `@nyc-tron/ui/components/forms/Checkbox#Checkbox`
 - Package: `@nyc-tron/ui`; category: general components
-- Stability: proposed preview; owner confirmation pending, no label approved
+- Stability: preview (owner-confirmed)
 - Platforms: not verified: ios, android, web, macos, windows, visionos, quest, pico
 
 Props:
@@ -114,7 +114,7 @@ import { CurrencyInput } from "@nyc-tron/ui/components/forms/CurrencyInput";
 
 - Id: `@nyc-tron/ui/components/forms/CurrencyInput#CurrencyInput`
 - Package: `@nyc-tron/ui`; category: general components
-- Stability: proposed preview; owner confirmation pending, no label approved
+- Stability: preview (owner-confirmed)
 - Platforms: not verified: ios, android, web, macos, windows, visionos, quest, pico
 
 Props:
@@ -170,7 +170,7 @@ import { Field } from "@nyc-tron/ui/components/forms/Field";
 
 - Id: `@nyc-tron/ui/components/forms/Field#Field`
 - Package: `@nyc-tron/ui`; category: general components
-- Stability: proposed preview; owner confirmation pending, no label approved
+- Stability: preview (owner-confirmed)
 - Platforms: not verified: ios, android, web, macos, windows, visionos, quest, pico
 
 Props:
@@ -223,7 +223,7 @@ import { HelperText } from "@nyc-tron/ui/components/forms/Field";
 
 - Id: `@nyc-tron/ui/components/forms/Field#HelperText`
 - Package: `@nyc-tron/ui`; category: general components
-- Stability: proposed preview; owner confirmation pending, no label approved
+- Stability: preview (owner-confirmed)
 - Platforms: not verified: ios, android, web, macos, windows, visionos, quest, pico
 
 Props:
@@ -265,7 +265,7 @@ import { Label } from "@nyc-tron/ui/components/forms/Field";
 
 - Id: `@nyc-tron/ui/components/forms/Field#Label`
 - Package: `@nyc-tron/ui`; category: general components
-- Stability: proposed preview; owner confirmation pending, no label approved
+- Stability: preview (owner-confirmed)
 - Platforms: not verified: ios, android, web, macos, windows, visionos, quest, pico
 
 Props:
@@ -309,7 +309,7 @@ import { OTPInput } from "@nyc-tron/ui/components/forms/OTPInput";
 
 - Id: `@nyc-tron/ui/components/forms/OTPInput#OTPInput`
 - Package: `@nyc-tron/ui`; category: general components
-- Stability: proposed preview; owner confirmation pending, no label approved
+- Stability: preview (owner-confirmed)
 - Platforms: not verified: ios, android, web, macos, windows, visionos, quest, pico
 
 Props:
@@ -361,7 +361,7 @@ import { OptionPicker } from "@nyc-tron/ui/components/forms/OptionPicker";
 
 - Id: `@nyc-tron/ui/components/forms/OptionPicker#OptionPicker`
 - Package: `@nyc-tron/ui`; category: general components
-- Stability: proposed preview; owner confirmation pending, no label approved
+- Stability: preview (owner-confirmed)
 - Platforms: not verified: ios, android, web, macos, windows, visionos, quest, pico
 
 Props:
@@ -397,7 +397,7 @@ import { Radio } from "@nyc-tron/ui/components/forms/Radio";
 
 - Id: `@nyc-tron/ui/components/forms/Radio#Radio`
 - Package: `@nyc-tron/ui`; category: general components
-- Stability: proposed preview; owner confirmation pending, no label approved
+- Stability: preview (owner-confirmed)
 - Platforms: not verified: ios, android, web, macos, windows, visionos, quest, pico
 
 Props:
@@ -445,7 +445,7 @@ import { RadioGroup } from "@nyc-tron/ui/components/forms/Radio";
 
 - Id: `@nyc-tron/ui/components/forms/Radio#RadioGroup`
 - Package: `@nyc-tron/ui`; category: general components
-- Stability: proposed preview; owner confirmation pending, no label approved
+- Stability: preview (owner-confirmed)
 - Platforms: not verified: ios, android, web, macos, windows, visionos, quest, pico
 
 Props:
@@ -494,7 +494,7 @@ import { RadioGroupItem } from "@nyc-tron/ui/components/forms/Radio";
 
 - Id: `@nyc-tron/ui/components/forms/Radio#RadioGroupItem`
 - Package: `@nyc-tron/ui`; category: general components
-- Stability: proposed preview; owner confirmation pending, no label approved
+- Stability: preview (owner-confirmed)
 - Platforms: not verified: ios, android, web, macos, windows, visionos, quest, pico
 
 Props:
@@ -542,7 +542,7 @@ import { SearchBar } from "@nyc-tron/ui/components/forms/SearchBar";
 
 - Id: `@nyc-tron/ui/components/forms/SearchBar#SearchBar`
 - Package: `@nyc-tron/ui`; category: general components
-- Stability: proposed preview; owner confirmation pending, no label approved
+- Stability: preview (owner-confirmed)
 - Platforms: not verified: ios, android, web, macos, windows, visionos, quest, pico
 
 Props:
@@ -591,7 +591,7 @@ import { SettingSwitch } from "@nyc-tron/ui/components/forms/SettingSwitch";
 
 - Id: `@nyc-tron/ui/components/forms/SettingSwitch#SettingSwitch`
 - Package: `@nyc-tron/ui`; category: general components
-- Stability: proposed preview; owner confirmation pending, no label approved
+- Stability: preview (owner-confirmed)
 - Platforms: not verified: ios, android, web, macos, windows, visionos, quest, pico
 
 Props:
@@ -636,7 +636,7 @@ import { Switch } from "@nyc-tron/ui/components/forms/Switch";
 
 - Id: `@nyc-tron/ui/components/forms/Switch#Switch`
 - Package: `@nyc-tron/ui`; category: general components
-- Stability: proposed preview; owner confirmation pending, no label approved
+- Stability: preview (owner-confirmed)
 - Platforms: not verified: ios, android, web, macos, windows, visionos, quest, pico
 
 Props:
@@ -688,7 +688,7 @@ import { Textarea } from "@nyc-tron/ui/components/forms/Textarea";
 
 - Id: `@nyc-tron/ui/components/forms/Textarea#Textarea`
 - Package: `@nyc-tron/ui`; category: general components
-- Stability: proposed preview; owner confirmation pending, no label approved
+- Stability: preview (owner-confirmed)
 - Platforms: not verified: ios, android, web, macos, windows, visionos, quest, pico
 
 Props:
@@ -742,7 +742,7 @@ import { TimezonePicker } from "@nyc-tron/ui/components/forms/TimezonePicker";
 
 - Id: `@nyc-tron/ui/components/forms/TimezonePicker#TimezonePicker`
 - Package: `@nyc-tron/ui`; category: general components
-- Stability: proposed preview; owner confirmation pending, no label approved
+- Stability: preview (owner-confirmed)
 - Platforms: not verified: ios, android, web, macos, windows, visionos, quest, pico
 
 Props:
@@ -791,7 +791,7 @@ import { YearGrid } from "@nyc-tron/ui/components/forms/YearGrid";
 
 - Id: `@nyc-tron/ui/components/forms/YearGrid#YearGrid`
 - Package: `@nyc-tron/ui`; category: general components
-- Stability: proposed preview; owner confirmation pending, no label approved
+- Stability: preview (owner-confirmed)
 - Platforms: not verified: ios, android, web, macos, windows, visionos, quest, pico
 
 Props:

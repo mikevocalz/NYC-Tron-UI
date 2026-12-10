@@ -1,13 +1,13 @@
-# Proposed library inventory
+# Library inventory
 
-[components.json](components.json) is generated from all sixteen package export
+[components.json](components.json) is generated from 21 package export
 maps, the workspace API surface and the three reviewed declaration snapshots.
 Each component entry represents one public import path and exported symbol.
 `declarationIdentities` and `aliases` link shared implementations without hiding
 public imports. Conditional declaration targets are variants of the same entry.
 Every other public symbol has an explicit exclusion and reason.
 
-The manifest currently proposes 163 component exports with 142 declaration
+The manifest currently lists 214 component exports with 193 declaration
 identities, all in the one `general components` category. Before
 [D10](../V1_DECISIONS.md#d10-editor-controls-move-to-nitro-forge) it also
 listed the editor controls under `components/forge/*` as `professional
@@ -16,18 +16,56 @@ now fails if a `components/forge/*` export comes back. This includes two exporte
 older desktop inventory did not measure. File counts and export-subpath counts
 include helpers and types and are not component counts.
 
-## Owner confirmation required
+## Owner-confirmed labels
 
-No stability label is approved. `stability` remains `null`,
-`ownerConfirmation` is `pending`, and `proposedStability` contains the complete
-proposed list. These proposals are not evidence that a component passes T3.
+[stability-review.json](stability-review.json) records the owner's label
+decision for 164 rc.3 exports. The v2 completion brief assigns preview to the
+50 additional v2 exports. The file binds those exports to the v2 inventory
+digest separately from the original rc.3 decision.
 
-The initial stable proposal consists of `Button`, `Card`, `NavigationRail`,
-`NavigationShell` and `TextField` in `@nyc-tron/ui`. Their five root imports and
-five direct imports account for ten public exports. The other 153 exports are
-proposed as preview pending evidence and owner confirmation. The root controls
-cover the initial install, form and adaptive-navigation tasks; this proposal
-does not reduce the evidence required for any stable component.
+**Stable (6 exports):** `Button`, `Card` and `TextField` in `@nyc-tron/ui`,
+each by its root import and its direct import
+(`@nyc-tron/ui/components/<Name>`).
+
+**Preview (208 exports):** everything else, including `NavigationRail` and
+`NavigationShell`.
+
+The generated proposal listed five controls (ten exports) as stable.
+`proposedStability` and `stabilityReason` still show that proposal; `stability`
+is the decision. The owner delegated the readiness judgement, and an
+independent review of the five at revision `f3cf985` reached these verdicts:
+
+| Component | Verdict | Label |
+| --- | --- | --- |
+| `Button` | Ready, with the note below | stable |
+| `Card` | Ready | stable |
+| `TextField` | Ready, with the note below | stable |
+| `NavigationRail` | Not ready | preview |
+| `NavigationShell` | Not ready | preview |
+
+`NavigationRail` stays preview because its web output uses `tablist`/`tab`
+roles without roving focus or an orientation, which is likely to change; its
+widths cannot be overridden; and a collapsed item without an icon renders
+blank. `NavigationShell` stays preview because `isRTL` defaults to forcing
+left-to-right content and is likely to be replaced by a `direction` prop, and
+`edge` is declared on both the shell and the rail.
+
+### What the stable promise does not cover
+
+- **Button:** a `targetSize` below 44 throws a `RangeError` in production
+  builds today; this may be relaxed to a warning and a clamp. `unstyled` does
+  not remove every default. The order in which conflicting classes resolve is
+  not part of the promise.
+- **TextField:** `label` and helper text override a caller's
+  `accessibilityLabel` and `accessibilityHint`. `className` targets the root
+  element, while `style` and `testID` target the input.
+- **All three:** props inherited from React Native follow the installed
+  `react-native` peer, not Tron's version.
+
+A stable label is a semver promise for the declared contract. It is not runtime
+evidence: each stable import still needs the receipts described under
+[Standalone release gate](#standalone-release-gate), and those come from the
+release workflow for the exact candidate archives.
 
 Platform status is separate from stability. Tier 1 entries remain not verified
 by the new T3 packet. The D5 desktop support lists retain their measured
@@ -90,8 +128,9 @@ readiness. The former Forge program and Qt correspondence do not determine
 this result. `pnpm verify:qt` remains an optional historical case-study check.
 The original frozen program files retain their exact bytes in the dated archive.
 
-The current result is blocked. Labels await the owner's decision; proposals
-are planning targets, never final stable labels. A prerelease may be packaged
+The stable 1.0.0 result is blocked on candidate evidence and the owner's
+distribution review. Labels are confirmed (above); a proposal that the owner
+did not confirm is not a stable label. A prerelease may be packaged
 for testing, but its report retains every stable blocker and cannot claim
 stable acceptance or distribution approval.
 
