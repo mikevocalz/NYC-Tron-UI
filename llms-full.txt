@@ -3138,9 +3138,11 @@ Props:
 - `className?: string | undefined`
 - `empty?: React.ReactNode`
 - `extraData?: unknown`
+- `fixedRowHeight?: number | undefined`
 - `getKey: (item: Item) => string` (required)
 - `items: readonly Item[]` (required)
 - `label: string` (required)
+- `ref?: React.Ref<VirtualListHandle> | undefined`
 - `renderItem: (item: Item, index: number) => ReactNode` (required)
 - `style?: StyleProp<ViewStyle> | undefined`
 - `testID?: string | undefined`

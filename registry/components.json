@@ -14,7 +14,7 @@
   "inputs": [
     {
       "path": "docs/library/components.json",
-      "sha256": "06017774a3dfd7c59b19d7027fecfc8021bd356dc1ecb5250af4ec3fa94de41f"
+      "sha256": "6d8e433954bd302bb2dd9083e87c7b482d3a4388b09fba9bfa74fd89ae72cbc5"
     }
   ],
   "ownerConfirmation": "confirmed",
@@ -10788,6 +10788,11 @@
           "required": false
         },
         {
+          "name": "fixedRowHeight",
+          "type": "number | undefined",
+          "required": false
+        },
+        {
           "name": "getKey",
           "type": "(item: Item) => string",
           "required": true
@@ -10801,6 +10806,11 @@
           "name": "label",
           "type": "string",
           "required": true
+        },
+        {
+          "name": "ref",
+          "type": "React.Ref<VirtualListHandle> | undefined",
+          "required": false
         },
         {
           "name": "renderItem",
@@ -10826,7 +10836,7 @@
       },
       "otherContracts": [],
       "signatures": [
-        "export declare function VirtualList<Item>({ items, getKey, renderItem, label, style, className, empty, extraData, testID }: VirtualListProps<Item>): import(\"react\").JSX.Element;"
+        "export declare function VirtualList<Item>({ items, getKey, renderItem, label, style, className, empty, extraData, fixedRowHeight, testID, ref }: VirtualListProps<Item>): import(\"react\").JSX.Element;"
       ],
       "example": {
         "status": "platform example; runtime verification pending",
