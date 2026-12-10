@@ -127,6 +127,15 @@ import { Dialog } from "@nyc-tron/ui/components/overlays/Dialog";
 - Native adapters (SwiftUI, Jetpack Compose, WinUI, AppKit) need a
   development build of the host app; Expo Go does not include them.
 
+## v2 completion work
+
+Use the [v2 status](../../docs/v2/component-completion.md) to distinguish
+changes in draft PRs from APIs on the branch you installed. The
+[completeness audit](../../docs/library/completeness.json) lists each export
+and its open checks. The [Expo UI coverage report](../../docs/library/expo-ui-coverage.json)
+identifies existing semantic owners before you add a wrapper. Coverage does
+not imply matching native and web behavior or tested accessibility.
+
 ## Do not
 
 - Import a package-root barrel when a subpath exists.
