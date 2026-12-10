@@ -73,6 +73,19 @@ test('native collector rejects a different version containing the expected versi
     assert.equal(diagnostics.stdout.trim(), '2.12.10');
   } finally { rmSync(directory, { recursive: true, force: true }); }
 });
+test('hosted iOS preparation cannot run before the actual exact-version probe', () => {
+  const directory = mkdtempSync(join(tmpdir(), 'tron-kitchen-ios-preboot-version-'));
+  try {
+    const { device: _, ...options } = nativeHarness(directory, { version: '2.12.10' });
+    const app = join(directory, 'never-installed.app');
+    assert.throws(() => proveNative({ ...options, platform: 'ios', app }), /exact pinned/);
+    assert.equal(existsSync(join(options.output, 'ios.json')), false);
+    const diagnostics = JSON.parse(readFileSync(join(options.output, 'maestro-version.json'), 'utf8'));
+    assert.equal(diagnostics.stdout.trim(), '2.12.10');
+    assert.throws(() => proveNative({ ...options, platform: 'android', app }), /either an explicit device or a hosted iOS build/);
+    assert.throws(() => proveNative({ ...options, platform: 'ios', device: 'simulator', app }), /either an explicit device or a hosted iOS build/);
+  } finally { rmSync(directory, { recursive: true, force: true }); }
+});
 test('native collector refuses an existing output containing prior screenshots', () => {
   const directory = mkdtempSync(join(tmpdir(), 'tron-kitchen-native-stale-'));
   try {

@@ -17,6 +17,8 @@ on:
       - 'licenses/**'
       - '.github/workflows/macos-appkit.yml'
       - 'pnpm-lock.yaml'
+      # The desktop host results doc (#101) records this workflow's run.
+      - 'docs/v2/desktop-embedded.md'
   workflow_dispatch:
   workflow_call:
 
@@ -247,7 +249,7 @@ jobs:
   ui-coverage-inputs:
     name: UI desktop coverage inputs and web reference
     if: github.workflow != 'NYC-Tron release tarballs'
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 25
     steps:
       - uses: actions/checkout@v4

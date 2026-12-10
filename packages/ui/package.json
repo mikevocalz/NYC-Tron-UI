@@ -265,6 +265,16 @@
       "react-native": "./dist/components/useLocalStore.js",
       "default": "./dist/components/useLocalStore.js"
     },
+    "./components/data/StatCard": {
+      "types": "./dist/components/data/StatCard.d.ts",
+      "react-native": "./dist/components/data/StatCard.js",
+      "default": "./dist/components/data/StatCard.js"
+    },
+    "./components/data/DaySchedule": {
+      "types": "./dist/components/data/DaySchedule.d.ts",
+      "react-native": "./dist/components/data/DaySchedule.js",
+      "default": "./dist/components/data/DaySchedule.js"
+    },
     "./components/data/DataTable": {
       "types": "./dist/components/data/DataTable.d.ts",
       "react-native": "./dist/components/data/DataTable.js",
@@ -374,6 +384,32 @@
       "react-native": "./dist/components/forms/Checkbox.native.js",
       "default": "./dist/components/forms/Checkbox.js"
     },
+    "./components/forms/OptionPicker": {
+      "types": "./dist/components/forms/OptionPicker.web.d.ts",
+      "browser": "./dist/components/forms/OptionPicker.web.js",
+      "react-native": "./dist/components/forms/OptionPicker.native.js",
+      "default": "./dist/components/forms/OptionPicker.web.js"
+    },
+    "./components/feedback/StatusDot": {
+      "types": "./dist/components/feedback/StatusDot.d.ts",
+      "react-native": "./dist/components/feedback/StatusDot.js",
+      "default": "./dist/components/feedback/StatusDot.js"
+    },
+    "./components/feedback/LoadingSkeleton": {
+      "types": "./dist/components/feedback/LoadingSkeleton.d.ts",
+      "react-native": "./dist/components/feedback/LoadingSkeleton.js",
+      "default": "./dist/components/feedback/LoadingSkeleton.js"
+    },
+    "./components/layout/Divider": {
+      "types": "./dist/components/layout/Divider.d.ts",
+      "react-native": "./dist/components/layout/Divider.js",
+      "default": "./dist/components/layout/Divider.js"
+    },
+    "./components/layout/SceneFrame": {
+      "types": "./dist/components/layout/SceneFrame.d.ts",
+      "react-native": "./dist/components/layout/SceneFrame.js",
+      "default": "./dist/components/layout/SceneFrame.js"
+    },
     "./components/forms/Radio": {
       "types": "./dist/components/forms/Radio.web.d.ts",
       "browser": "./dist/components/forms/Radio.web.js",
@@ -387,6 +423,12 @@
       "browser": "./dist/components/forms/Textarea.js",
       "react-native": "./dist/components/forms/Textarea.native.js",
       "default": "./dist/components/forms/Textarea.js"
+    },
+    "./components/overlays/Lightbox": {
+      "types": "./dist/components/overlays/Lightbox.web.d.ts",
+      "browser": "./dist/components/overlays/Lightbox.web.js",
+      "react-native": "./dist/components/overlays/Lightbox.native.js",
+      "default": "./dist/components/overlays/Lightbox.web.js"
     },
     "./components/overlays/Dialog": {
       "types": "./dist/components/overlays/Dialog.web.d.ts",
@@ -714,6 +756,138 @@
       "types": "./dist/components/window/WindowTitleBar.d.ts",
       "react-native": "./dist/components/window/WindowTitleBar.js",
       "default": "./dist/components/window/WindowTitleBar.js"
+    },
+    "./components/content/Avatar": {
+      "types": "./dist/components/content/Avatar.d.ts",
+      "react-native": "./dist/components/content/Avatar.js",
+      "default": "./dist/components/content/Avatar.js"
+    },
+    "./components/forms/CurrencyInput": {
+      "types": "./dist/components/forms/CurrencyInput.d.ts",
+      "react-native": "./dist/components/forms/CurrencyInput.js",
+      "default": "./dist/components/forms/CurrencyInput.js"
+    },
+    "./components/forms/OTPInput": {
+      "types": "./dist/components/forms/OTPInput.d.ts",
+      "react-native": "./dist/components/forms/OTPInput.js",
+      "default": "./dist/components/forms/OTPInput.js"
+    },
+    "./components/forms/SearchBar": {
+      "types": "./dist/components/forms/SearchBar.d.ts",
+      "react-native": "./dist/components/forms/SearchBar.js",
+      "default": "./dist/components/forms/SearchBar.js"
+    },
+    "./components/forms/TimezonePicker": {
+      "types": "./dist/components/forms/TimezonePicker.d.ts",
+      "react-native": "./dist/components/forms/TimezonePicker.js",
+      "default": "./dist/components/forms/TimezonePicker.js"
+    },
+    "./components/data/RelationshipPicker": {
+      "types": "./dist/components/data/RelationshipPicker.d.ts",
+      "react-native": "./dist/components/data/RelationshipPicker.js",
+      "default": "./dist/components/data/RelationshipPicker.js"
+    },
+    "./components/data/SortableList": {
+      "types": "./dist/components/data/SortableList.d.ts",
+      "react-native": "./dist/components/data/SortableList.js",
+      "default": "./dist/components/data/SortableList.js"
+    },
+    "./components/files/UploadManager": {
+      "types": "./dist/components/files/UploadManager.d.ts",
+      "react-native": "./dist/components/files/UploadManager.js",
+      "default": "./dist/components/files/UploadManager.js"
+    },
+    "./components/LinkButton": {
+      "types": "./dist/components/LinkButton.web.d.ts",
+      "browser": "./dist/components/LinkButton.web.js",
+      "react-native": "./dist/components/LinkButton.native.js",
+      "default": "./dist/components/LinkButton.web.js"
+    },
+    "./components/data/Pagination": {
+      "types": "./dist/components/data/Pagination.d.ts",
+      "react-native": "./dist/components/data/Pagination.js",
+      "default": "./dist/components/data/Pagination.js"
+    },
+    "./components/data/FilterBar": {
+      "types": "./dist/components/data/FilterBar.d.ts",
+      "react-native": "./dist/components/data/FilterBar.js",
+      "default": "./dist/components/data/FilterBar.js"
+    },
+    "./components/forms/CalendarMonthGrid": {
+      "types": "./dist/components/forms/CalendarMonthGrid.d.ts",
+      "react-native": "./dist/components/forms/CalendarMonthGrid.js",
+      "default": "./dist/components/forms/CalendarMonthGrid.js"
+    },
+    "./components/layout/Collapsible": {
+      "types": "./dist/components/layout/Collapsible.d.ts",
+      "react-native": "./dist/components/layout/Collapsible.js",
+      "default": "./dist/components/layout/Collapsible.js"
+    },
+    "./components/content/Timestamp": {
+      "types": "./dist/components/content/Timestamp.d.ts",
+      "react-native": "./dist/components/content/Timestamp.js",
+      "default": "./dist/components/content/Timestamp.js"
+    },
+    "./components/content/MaskedValue": {
+      "types": "./dist/components/content/MaskedValue.d.ts",
+      "react-native": "./dist/components/content/MaskedValue.js",
+      "default": "./dist/components/content/MaskedValue.js"
+    },
+    "./components/data/VirtualList": {
+      "types": "./dist/components/data/VirtualList.d.ts",
+      "react-native": "./dist/components/data/VirtualList.js",
+      "default": "./dist/components/data/VirtualList.js"
+    },
+    "./components/data/Checklist": {
+      "types": "./dist/components/data/Checklist.d.ts",
+      "react-native": "./dist/components/data/Checklist.js",
+      "default": "./dist/components/data/Checklist.js"
+    },
+    "./components/data/Timeline": {
+      "types": "./dist/components/data/Timeline.d.ts",
+      "react-native": "./dist/components/data/Timeline.js",
+      "default": "./dist/components/data/Timeline.js"
+    },
+    "./components/feedback/CircularProgress": {
+      "types": "./dist/components/feedback/CircularProgress.web.d.ts",
+      "qnx": "./dist/components/feedback/CircularProgress.kit.js",
+      "marathon": "./dist/components/feedback/CircularProgress.kit.js",
+      "browser": "./dist/components/feedback/CircularProgress.web.js",
+      "react-native": "./dist/components/feedback/CircularProgress.native.js",
+      "default": "./dist/components/feedback/CircularProgress.web.js"
+    },
+    "./components/content/Image": {
+      "types": "./dist/components/content/Image.d.ts",
+      "react-native": "./dist/components/content/Image.js",
+      "default": "./dist/components/content/Image.js"
+    },
+    "./components/content/Photo": {
+      "types": "./dist/components/content/Photo.d.ts",
+      "react-native": "./dist/components/content/Photo.js",
+      "default": "./dist/components/content/Photo.js"
+    },
+    "./components/feedback/NotificationPreview": {
+      "types": "./dist/components/feedback/NotificationPreview.d.ts",
+      "react-native": "./dist/components/feedback/NotificationPreview.js",
+      "default": "./dist/components/feedback/NotificationPreview.js"
+    },
+    "./components/forms/YearGrid": {
+      "types": "./dist/components/forms/YearGrid.d.ts",
+      "react-native": "./dist/components/forms/YearGrid.js",
+      "default": "./dist/components/forms/YearGrid.js"
+    },
+    "./components/feedback/CopyButton": {
+      "types": "./dist/components/feedback/CopyButton.d.ts",
+      "react-native": "./dist/components/feedback/CopyButton.js",
+      "default": "./dist/components/feedback/CopyButton.js"
+    },
+    "./components/forms/app-form": {
+      "types": "./dist/components/forms/app-form.web.d.ts",
+      "qnx": "./dist/components/forms/app-form.kit.js",
+      "marathon": "./dist/components/forms/app-form.kit.js",
+      "browser": "./dist/components/forms/app-form.web.js",
+      "react-native": "./dist/components/forms/app-form.native.js",
+      "default": "./dist/components/forms/app-form.web.js"
     }
   },
   "scripts": {
@@ -730,7 +904,8 @@
     "react-native": ">=0.88.0",
     "react-native-gesture-handler": ">=3.3.0 <4",
     "uniwind": ">=1.12.2 <2",
-    "zustand": "^5.0.0"
+    "zustand": "^5.0.0",
+    "@tanstack/react-form": "^1.33.6"
   },
   "peerDependenciesMeta": {
     "@nyc-tron/core": {
@@ -753,6 +928,9 @@
     },
     "uniwind": {
       "optional": true
+    },
+    "@tanstack/react-form": {
+      "optional": true
     }
   },
   "devDependencies": {
@@ -771,7 +949,8 @@
     "react-native-skia": "3.10.0",
     "typescript": "7.0.2",
     "uniwind": "1.13.2",
-    "zustand": "5.1.0"
+    "zustand": "5.1.0",
+    "@tanstack/react-form": "1.33.6"
   },
   "main": "./dist/index.js",
   "types": "./dist/index.d.ts",

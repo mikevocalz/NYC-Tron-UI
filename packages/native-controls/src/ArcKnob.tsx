@@ -2,21 +2,8 @@ import { Host } from "@expo/ui";
 import { requireNativeView } from "expo";
 import type { NativeSyntheticEvent } from "react-native";
 
-export interface ArcKnobProps {
-  label: string;
-  value: number;
-  minimum: number;
-  maximum: number;
-  step: number;
-  size?: number;
-  enabled?: boolean;
-  accentColor?: string;
-  textColor?: string;
-  onPreview?: (value: number) => void;
-  /** One native commit per completed gesture; the engine owns persisted state. */
-  onCommit: (value: number) => void | Promise<unknown>;
-  onError?: (error: unknown) => void;
-}
+import type { ArcKnobProps } from "./ArcKnob.types.ts";
+export type { ArcKnobProps } from "./ArcKnob.types.ts";
 type ValueEvent = NativeSyntheticEvent<{ value: number }>;
 type NativeArcProps = Pick<ArcKnobProps, "label"|"value"|"minimum"|"maximum"|"step"|"enabled"|"accentColor"|"textColor"> & {
   onPreview?: (event: ValueEvent) => void;

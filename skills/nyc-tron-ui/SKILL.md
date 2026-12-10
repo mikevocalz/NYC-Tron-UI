@@ -117,14 +117,24 @@ import { Dialog } from "@nyc-tron/ui/components/overlays/Dialog";
 
 ## Platforms and stability: report only what is recorded
 
-- `stability.label` is `null` and `ownerConfirmation` is `pending` until the
-  owner confirms labels. `stability.proposed` is a proposal, not a promise.
+- `stability.label` is the owner-confirmed label when `ownerConfirmation` is
+  `confirmed`; it is `null` while confirmation is `pending`.
+  `stability.proposed` is a proposal, not a promise.
 - A platform status of `supported` or `struck` cites a recorded measurement
   (`platformEvidence`). `not verified` means no measurement. Do not describe a
   component as tested on a device, screen reader or headset unless you ran
   that test yourself, and report source checks separately from device runs.
 - Native adapters (SwiftUI, Jetpack Compose, WinUI, AppKit) need a
   development build of the host app; Expo Go does not include them.
+
+## v2 completion work
+
+Use the [v2 status](../../docs/v2/component-completion.md) to distinguish
+changes in draft PRs from APIs on the branch you installed. The
+[completeness audit](../../docs/library/completeness.json) lists each export
+and its open checks. The [Expo UI coverage report](../../docs/library/expo-ui-coverage.json)
+identifies existing semantic owners before you add a wrapper. Coverage does
+not imply matching native and web behavior or tested accessibility.
 
 ## Do not
 

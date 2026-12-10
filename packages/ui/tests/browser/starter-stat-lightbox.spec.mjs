@@ -1,0 +1,38 @@
+import {test,expect} from "playwright/test";
+
+test("stat content and chart slot remain readable; gallery owns focus, arrow navigation and dismissal",async({page})=>{
+  await page.setViewportSize({width:390,height:700});
+  await page.goto("/starter-stat-lightbox");
+  await expect(page.getByText("Completed sessions")).toBeVisible();
+  await expect(page.getByText("0 sessions")).toBeVisible();
+  await expect(page.getByLabel("Decreasing: -2")).toBeVisible();
+  await expect(page.getByText("this week")).toBeVisible();
+  await expect(page.getByText("Weekly sparkline")).toBeVisible();
+  const opener=page.getByRole("button",{name:"Open gallery"});
+  await opener.click();
+  const dialog=page.getByRole("dialog",{name:"Gallery"});
+  await expect(dialog).toBeVisible();
+  await expect(dialog.getByRole("button",{name:"Close image"})).toBeFocused();
+  await expect(dialog.getByRole("img",{name:"Landscape photograph"})).toBeVisible();
+  await expect(dialog.getByRole("button",{name:"Previous image"})).toBeDisabled();
+  await page.keyboard.press("ArrowRight");
+  await expect(dialog.getByText("Image 2 of 2")).toBeVisible();
+  const portrait=dialog.getByRole("img",{name:"Portrait photograph"});
+  await expect(portrait).toBeVisible();
+  const frame=await portrait.boundingBox();
+  expect(frame?.width/frame?.height).toBeCloseTo(90/140,2);
+  await expect(dialog.getByRole("button",{name:"Next image"})).toBeDisabled();
+  await page.keyboard.press("ArrowRight");
+  await expect(dialog.getByText("Image 2 of 2")).toBeVisible();
+  await page.keyboard.press("Escape");
+  await expect(dialog).toHaveCount(0);
+  await expect(opener).toBeFocused();
+  await expect(page.getByText("Closes: 1")).toBeVisible();
+  await page.getByRole("button",{name:"Open portrait"}).click();
+  await expect(dialog.getByText("Image 2 of 2")).toBeVisible();
+  await dialog.getByRole("button",{name:"Previous image"}).click();
+  await expect(dialog.getByText("Image 1 of 2")).toBeVisible();
+  await dialog.getByRole("button",{name:"Close image"}).click();
+  await expect(dialog).toHaveCount(0);
+  await expect(page.getByText("Closes: 2")).toBeVisible();
+});

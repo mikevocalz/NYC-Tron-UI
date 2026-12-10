@@ -20,26 +20,31 @@
   "exports": {
     ".": {
       "types": "./dist/index.d.ts",
+      "browser": "./dist/index.web.js",
       "react-native": "./dist/index.js",
       "default": "./dist/index.js"
     },
     "./ArcKnob": {
       "types": "./dist/ArcKnob.d.ts",
+      "browser": "./dist/ArcKnob.web.js",
       "react-native": "./dist/ArcKnob.js",
       "default": "./dist/ArcKnob.js"
     },
     "./XYPad": {
       "types": "./dist/XYPad.d.ts",
+      "browser": "./dist/XYPad.web.js",
       "react-native": "./dist/XYPad.js",
       "default": "./dist/XYPad.js"
     },
     "./DisplayP3DiscLayer": {
       "types": "./dist/DisplayP3DiscLayer.d.ts",
+      "browser": "./dist/DisplayP3DiscLayer.web.js",
       "react-native": "./dist/DisplayP3DiscLayer.js",
       "default": "./dist/DisplayP3DiscLayer.js"
     },
     "./NativeVideoPlayer": {
       "types": "./dist/NativeVideoPlayer.d.ts",
+      "browser": "./dist/NativeVideoPlayer.web.js",
       "react-native": "./dist/NativeVideoPlayer.js",
       "default": "./dist/NativeVideoPlayer.js"
     },
@@ -65,7 +70,9 @@
     "@expo/ui": "^58.0.0",
     "expo": ">=58.0.21",
     "react": ">=19.0.0",
-    "react-native": ">=0.88.0"
+    "react-native": ">=0.88.0",
+    "@nyc-tron/ui": "workspace:^",
+    "zustand": "^5.0.0"
   },
   "devDependencies": {
     "@expo/ui": "58.0.28",
@@ -75,7 +82,9 @@
     "react": "19.3.0",
     "react-dom": "19.3.0",
     "react-native": "0.88.1",
-    "typescript": "7.0.2"
+    "typescript": "7.0.2",
+    "@nyc-tron/ui": "workspace:*",
+    "zustand": "5.1.0"
   },
   "files": [
     "dist",
@@ -87,5 +96,13 @@
     "THIRD_PARTY_NOTICES.md",
     "licenses",
     "Package.swift"
-  ]
+  ],
+  "peerDependenciesMeta": {
+    "@nyc-tron/ui": {
+      "optional": true
+    },
+    "zustand": {
+      "optional": true
+    }
+  }
 }

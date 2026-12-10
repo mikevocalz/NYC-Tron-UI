@@ -1,0 +1,206 @@
+{
+  "status": "passed",
+  "platform": "web",
+  "mode": "direct",
+  "candidate": {
+    "schemaVersion": 1,
+    "sourceCommit": "fcd019df2fefe14d260c7c810a7d7c5250705745",
+    "sourceDirty": false,
+    "version": "1.0.0-rc.3",
+    "archives": [
+      {
+        "package": "@nyc-tron/core",
+        "filename": "nyc-tron-core-1.0.0-rc.3.tgz",
+        "version": "1.0.0-rc.3",
+        "sha256": "6871303beee3056eeff37b03d669a712a6bf116eceda2deb9dc8d50d5401ad81",
+        "integrity": "sha512-98OpDq/fBnGPNy/Mip/cLL8dUYOkxI4aNGEHLzCzztpZKOGXQbIGUCHXMToMk9O0FisVFUnA7UdDIFZhEvcIsQ=="
+      },
+      {
+        "package": "@nyc-tron/ui",
+        "filename": "nyc-tron-ui-1.0.0-rc.3.tgz",
+        "version": "1.0.0-rc.3",
+        "sha256": "f160f95e8b2a930d36b8b874ac8e63ecdc2ae5d5e4ee3f750712e772f64cdc09",
+        "integrity": "sha512-J8uo9jbN8FkhuCpD3lsOUefx2O2L3Rirw2V8UeyYiilH8Cse0DSC3XNxd0RM7AZMVMI6NsxbV4keEQG53FpYYQ=="
+      }
+    ],
+    "installCommand": [
+      "npm",
+      "install",
+      "--allow-remote=all",
+      "--no-audit",
+      "--no-fund"
+    ]
+  },
+  "fixtureSha256": "d92a577e11b8ad035febf080cd821b31fec46780ddb5942e7726e20a73838b3a",
+  "sourceSha256": "a7c45c8a4fed75760f8a092b2032f742d7ce0864bdfac6d7c233cb23a81a402a",
+  "browser": "158.0.8127.18",
+  "assertions": {
+    "passed": 23,
+    "failed": 0
+  },
+  "cases": [
+    {
+      "component": "Sheet",
+      "specifier": "@nyc-tron/ui/components/overlays/Sheet",
+      "passed": true,
+      "measurements": {
+        "half": 400,
+        "full": 800,
+        "collapsed": 400,
+        "keyboardHeight": 235,
+        "openedFull": 800,
+        "simulatedKeyboardViewportHeight": 470,
+        "panelBottom": 470,
+        "activeBottom": 470,
+        "activeTop": 426
+      }
+    },
+    {
+      "component": "Dialog",
+      "specifier": "@nyc-tron/ui/components/overlays/Dialog",
+      "passed": true
+    },
+    {
+      "component": "AlertDialog",
+      "specifier": "@nyc-tron/ui/components/overlays/AlertDialog",
+      "passed": true
+    }
+  ],
+  "checks": [
+    {
+      "phase": "Sheet / direct",
+      "name": "Overlay import scope is explicitly direct-only",
+      "result": "passed"
+    },
+    {
+      "phase": "Sheet / direct",
+      "name": "Controller opens the named sheet at half height",
+      "result": "passed"
+    },
+    {
+      "phase": "Sheet / direct",
+      "name": "Controller changes the rendered detent to full height",
+      "result": "passed"
+    },
+    {
+      "phase": "Sheet / direct",
+      "name": "Draft inputs survive a snap",
+      "result": "passed"
+    },
+    {
+      "phase": "Sheet / direct",
+      "name": "Controller returns the sheet to half height",
+      "result": "passed"
+    },
+    {
+      "phase": "Sheet / direct",
+      "name": "Half-height detent recalculates against a simulated visual viewport",
+      "result": "passed"
+    },
+    {
+      "phase": "Sheet / direct",
+      "name": "Panel stays above simulated keyboard",
+      "result": "passed"
+    },
+    {
+      "phase": "Sheet / direct",
+      "name": "Focused input stays in the visible sheet",
+      "result": "passed"
+    },
+    {
+      "phase": "Sheet / direct",
+      "name": "Explicit controller dismiss closes the named sheet",
+      "result": "passed"
+    },
+    {
+      "phase": "Sheet / direct",
+      "name": "Close callback updates the fixture",
+      "result": "passed"
+    },
+    {
+      "phase": "Sheet / direct",
+      "name": "Focus returns to the initiating action",
+      "result": "passed"
+    },
+    {
+      "phase": "Sheet / direct",
+      "name": "Controller can present directly to full height",
+      "result": "passed"
+    },
+    {
+      "phase": "Sheet / direct",
+      "name": "Save reads the draft and dismisses from the installed sheet",
+      "result": "passed"
+    },
+    {
+      "phase": "Dialog / direct",
+      "name": "Titleless dialog exposes the name without a visible matching heading",
+      "result": "passed"
+    },
+    {
+      "phase": "Dialog / direct",
+      "name": "Rendered panel shows the route saved from Sheet",
+      "result": "passed"
+    },
+    {
+      "phase": "Dialog / direct",
+      "name": "Explicit close emits the action reason",
+      "result": "passed"
+    },
+    {
+      "phase": "Dialog / direct",
+      "name": "Titleless dialog restores focus to its trigger",
+      "result": "passed"
+    },
+    {
+      "phase": "AlertDialog in full-screen route / direct",
+      "name": "Discard is disabled until there is a draft",
+      "result": "passed"
+    },
+    {
+      "phase": "AlertDialog in full-screen route / direct",
+      "name": "App-requested alert presents while the full-screen route is still mounted",
+      "result": "passed"
+    },
+    {
+      "phase": "AlertDialog in full-screen route / direct",
+      "name": "Cancel leaves the editor and its draft open",
+      "result": "passed"
+    },
+    {
+      "phase": "AlertDialog in full-screen route / direct",
+      "name": "Confirm clears only the draft without dismissing the route",
+      "result": "passed"
+    },
+    {
+      "phase": "AlertDialog in full-screen route / direct",
+      "name": "Route itself closes through its own close action",
+      "result": "passed"
+    },
+    {
+      "phase": "AlertDialog in full-screen route / direct",
+      "name": "No browser page errors occurred",
+      "result": "passed"
+    }
+  ],
+  "captures": [
+    {
+      "file": "sheet-visual-viewport.png",
+      "sha256": "9bfac02596d7378fcba05c1878cec4ceea3c0c77bf4f49f680b32faf3b0afdd1"
+    },
+    {
+      "file": "titleless-dialog.png",
+      "sha256": "725f13a36bcc33f2a18e1595b59f76e774a95ab1989d6eefe2644b1b2528e0bb"
+    },
+    {
+      "file": "route-alert.png",
+      "sha256": "7602364e367918ac5d116bb86510d3bca8d6d34ff7f090172ccd53b1a4cc3958"
+    }
+  ],
+  "limits": [
+    "Overlay fixture results are separate from the release-readiness receipts.",
+    "Keyboard viewport was simulated in Chromium.",
+    "No iOS or Android native execution, physical keyboard, or screen reader tested.",
+    "No assertions about the original five contracts or root import mode."
+  ]
+}

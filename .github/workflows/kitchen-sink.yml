@@ -38,7 +38,7 @@ jobs:
           if-no-files-found: error
   web:
     needs: candidate
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -179,22 +179,21 @@ jobs:
         env:
           CI: '1'
           EXPO_NO_TELEMETRY: '1'
-      - name: Prepare the explicitly selected iPhone simulator
-        run: node tooling/kitchen-sink/prepare-ios.mjs
-      - name: Execute both installed import paths on the runner simulator
+      - name: Verify Maestro, boot the pinned iPhone, and execute both installed import paths
         shell: bash
         run: |
           set -euo pipefail
           app=$(find "$RUNNER_TEMP/derived/Build/Products/Release-iphonesimulator" -maxdepth 1 -name '*.app' -print -quit)
           test -n "$app"
-          xcrun simctl install "$NYC_TRON_IOS_UDID" "$app"
-          node tooling/kitchen-sink/native-proof.mjs --consumer "$RUNNER_TEMP/consumer" --platform ios --device "$NYC_TRON_IOS_UDID" --maestro "$RUNNER_TEMP/maestro/maestro/bin/maestro" --output "$RUNNER_TEMP/proof"
+          node tooling/kitchen-sink/native-proof.mjs --consumer "$RUNNER_TEMP/consumer" --platform ios --app "$app" --maestro "$RUNNER_TEMP/maestro/maestro/bin/maestro" --output "$RUNNER_TEMP/proof"
       - uses: actions/upload-artifact@v4
         if: always()
         with:
           name: kitchen-proof-ios
           path: ${{ runner.temp }}/proof/
           if-no-files-found: error
+          # Maestro writes its per-session debug log under a hidden .maestro folder.
+          include-hidden-files: true
       - uses: actions/upload-artifact@v4
         if: always()
         with:
