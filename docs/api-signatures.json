@@ -13298,7 +13298,7 @@
     },
     "@nyc-tron/ui/dist/components/NavigationRail.d.ts#NavigationRail": {
       "signatures": [
-        "export declare function NavigationRail({ items, selectedId, onSelectionChange, collapsed, edge, className, unstyled, itemClassName, selectedItemClassName, labelClassName, style, ...rest }: NavigationRailProps): import(\"react\").JSX.Element;"
+        "export declare function NavigationRail({ items, selectedId, defaultSelectedId, onSelectionChange, collapsed, edge, className, unstyled, itemClassName, selectedItemClassName, labelClassName, style, ref, onBlur, ...rest }: NavigationRailProps): import(\"react\").JSX.Element;"
       ],
       "references": [
         "@nyc-tron/ui/dist/components/NavigationRail.d.ts#NavigationRailProps",
@@ -13309,17 +13309,21 @@
     },
     "@nyc-tron/ui/dist/components/NavigationRail.d.ts#NavigationRailProps": {
       "signatures": [
-        "export interface NavigationRailProps extends Omit<ViewProps, \"children\"> {\n    items: readonly NavigationItem[];\n    selectedId: string | null;\n    onSelectionChange: (id: string) => void;\n    collapsed?: boolean;\n    className?: string;\n    unstyled?: boolean;\n    itemClassName?: string;\n    selectedItemClassName?: string;\n    labelClassName?: string;\n    edge: \"left\" | \"right\";\n}"
+        "export interface NavigationRailProps extends Omit<ViewProps, \"children\"> {\n    items: readonly NavigationItem[];\n    selectedId?: string | null;\n    defaultSelectedId?: string | null;\n    onSelectionChange?: (id: string) => void;\n    collapsed?: boolean;\n    className?: string;\n    unstyled?: boolean;\n    itemClassName?: string;\n    selectedItemClassName?: string;\n    labelClassName?: string;\n    edge?: RailEdge;\n    ref?: Ref<ComponentRef<typeof View>>;\n}"
       ],
       "references": [
         "@nyc-tron/ui/dist/components/NavigationRail.d.ts#NavigationItem",
+        "@nyc-tron/ui/dist/components/NavigationRail.d.ts#RailEdge",
+        "@types/react@19.3.0/index.d.ts#React.ComponentRef",
+        "@types/react@19.3.0/index.d.ts#React.Ref",
+        "react-native@0.88.1/types_generated/Libraries/Components/View/View.d.ts#$$View",
         "react-native@0.88.1/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#ViewProps",
         "typescript@6.0.3/lib/lib.es5.d.ts#Omit"
       ]
     },
     "@nyc-tron/ui/dist/components/NavigationRail.d.ts#NavigationShell": {
       "signatures": [
-        "export declare function NavigationShell({ children, rail, edge, className, contentClassName, isRTL, style, ...props }: NavigationShellProps): import(\"react\").JSX.Element;"
+        "export declare function NavigationShell({ children, rail, edge, className, contentClassName, isRTL, style, ref, ...props }: NavigationShellProps): import(\"react\").JSX.Element;"
       ],
       "references": [
         "@nyc-tron/ui/dist/components/NavigationRail.d.ts#NavigationShellProps",
@@ -13330,13 +13334,23 @@
     },
     "@nyc-tron/ui/dist/components/NavigationRail.d.ts#NavigationShellProps": {
       "signatures": [
-        "export interface NavigationShellProps extends Omit<ViewProps, \"children\"> {\n    children: ReactNode;\n    rail: ReactNode;\n    edge: \"left\" | \"right\";\n    className?: string;\n    contentClassName?: string;\n    isRTL?: boolean;\n}"
+        "export interface NavigationShellProps extends Omit<ViewProps, \"children\"> {\n    children: ReactNode;\n    rail: ReactNode;\n    edge: RailEdge;\n    className?: string;\n    contentClassName?: string;\n    isRTL?: boolean;\n    ref?: Ref<ComponentRef<typeof View>>;\n}"
       ],
       "references": [
+        "@nyc-tron/ui/dist/components/NavigationRail.d.ts#RailEdge",
+        "@types/react@19.3.0/index.d.ts#React.ComponentRef",
         "@types/react@19.3.0/index.d.ts#React.ReactNode",
+        "@types/react@19.3.0/index.d.ts#React.Ref",
+        "react-native@0.88.1/types_generated/Libraries/Components/View/View.d.ts#$$View",
         "react-native@0.88.1/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#ViewProps",
         "typescript@6.0.3/lib/lib.es5.d.ts#Omit"
       ]
+    },
+    "@nyc-tron/ui/dist/components/NavigationRail.d.ts#RailEdge": {
+      "signatures": [
+        "type RailEdge = \"left\" | \"right\";"
+      ],
+      "references": []
     },
     "@nyc-tron/ui/dist/components/SegmentedControl.d.ts#SegmentedControl": {
       "signatures": [
