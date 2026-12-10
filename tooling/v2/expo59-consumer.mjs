@@ -1,10 +1,12 @@
 import { spawnSync } from 'node:child_process';
-import { readFileSync, writeFileSync } from 'node:fs';
+import { copyFileSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
+import { fileURLToPath } from 'node:url';
 import { isMainModule } from '../library-components.mjs';
 import { prepareConsumer, verifyInstalledConsumer } from '../kitchen-sink/prepare-consumer.mjs';
 
 const nitro = '1.0.0-nightly.141.gd8c0fd3b1c0d';
+const typescript = '6.0.3';
 const pins = Object.freeze({
   expo: '59.0.0',
   '@expo/ui': '59.0.0',
@@ -22,7 +24,7 @@ export function expo59Manifest(manifest) {
   return {
     ...manifest,
     dependencies: { ...manifest.dependencies, ...pins },
-    devDependencies: { ...manifest.devDependencies, nitrogen: nitro },
+    devDependencies: { ...manifest.devDependencies, nitrogen: nitro, typescript },
     overrides: {
       ...manifest.overrides,
       // Qualify the live ABI without rewriting the packed library's Expo 58
@@ -45,7 +47,7 @@ export function expo59Manifest(manifest) {
 }
 
 export function verifyPinnedGraph(lock) {
-  const allPins = { ...pins, nitrogen: nitro };
+  const allPins = { ...pins, nitrogen: nitro, typescript };
   for (const [name, version] of Object.entries(allPins)) {
     const module = 'node_modules/' + name;
     const entries = Object.entries(lock.packages).filter(([path]) =>
@@ -61,6 +63,12 @@ if (isMainModule(import.meta.url)) {
   if (!packs || !output || extra.length) throw new Error('Usage: expo59-consumer.mjs <candidate-packs> <new-consumer>');
   const { destination } = prepareConsumer({ packs, destination: output, install: false });
   const json = name => JSON.parse(readFileSync(join(destination, name), 'utf8'));
+  const fixture = new URL('../consumer-fixtures/native/', import.meta.url);
+  mkdirSync(join(destination, 'plugins'));
+  copyFileSync(new URL('plugins/withNitroV1Pods.js', fixture), join(destination, 'plugins/withNitroV1Pods.js'));
+  const app = json('app.json');
+  app.expo.plugins = [...(app.expo.plugins ?? []), './plugins/withNitroV1Pods.js'];
+  writeFileSync(join(destination, 'app.json'), JSON.stringify(app, null, 2) + '\n');
   const packageFile = join(destination, 'package.json');
   writeFileSync(packageFile, JSON.stringify(expo59Manifest(json('package.json')), null, 2) + '\n');
   const candidate = json('candidate.json');
@@ -71,5 +79,14 @@ if (isMainModule(import.meta.url)) {
   if (install.error || install.status !== 0) throw new Error('Expo 59 consumer install failed: ' + (install.error?.message ?? install.status));
   verifyInstalledConsumer(destination);
   verifyPinnedGraph(json('package-lock.json'));
+  if (process.platform === 'darwin') {
+    const podPatch = new URL('patches/react-native-nitro-modules+1.0.0-alpha.nightly.138.g43e09c161101.patch', fixture);
+    // The nightly still ships an empty podspec. Reuse the existing CocoaPods
+    // adapter only; .141 already handles removed props in ReactProp.hpp.
+    const patch = spawnSync('git', ['apply', '--exclude=*ReactProp.hpp', fileURLToPath(podPatch)], {
+      cwd: destination, stdio: 'inherit',
+    });
+    if (patch.error || patch.status !== 0) throw new Error('Could not apply the checked Nitro CocoaPods adapter');
+  }
   console.log('Expo 59 consumer: archives, strict peers, and pinned runtime graph verified.');
 }

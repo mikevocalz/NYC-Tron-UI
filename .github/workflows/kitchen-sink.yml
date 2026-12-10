@@ -6,14 +6,23 @@ on:
       - 'packages/core/**'
       - 'packages/ui/**'
       - 'tooling/kitchen-sink/**'
+      - 'tooling/v2/expo59-consumer.mjs'
       - 'docs/library/components.json'
       - 'pnpm-lock.yaml'
       - '.github/workflows/kitchen-sink.yml'
   workflow_dispatch:
+    inputs:
+      qualification:
+        type: boolean
+        description: Test the packed candidate on Expo 59 without changing its peer ranges
+        default: false
   workflow_call:
 
 permissions:
   contents: read
+
+env:
+  KITCHEN_QUALIFY_EXPO_59: ${{ github.head_ref == 'v2/expo-59-qualification' || inputs.qualification == true }}
 
 jobs:
   candidate:
@@ -48,7 +57,13 @@ jobs:
         with:
           name: kitchen-candidate-archives
           path: ${{ runner.temp }}/packs
-      - run: node tooling/kitchen-sink/prepare-consumer.mjs --packs "$RUNNER_TEMP/packs" --destination "$RUNNER_TEMP/consumer"
+      - name: Install the exact candidate archives
+        run: |
+          if [ "$KITCHEN_QUALIFY_EXPO_59" = true ]; then
+            node tooling/v2/expo59-consumer.mjs "$RUNNER_TEMP/packs" "$RUNNER_TEMP/consumer"
+          else
+            node tooling/kitchen-sink/prepare-consumer.mjs --packs "$RUNNER_TEMP/packs" --destination "$RUNNER_TEMP/consumer"
+          fi
       - name: Install isolated browser proof tools
         run: |
           mkdir -p "$RUNNER_TEMP/tools"
@@ -87,7 +102,13 @@ jobs:
         with:
           name: kitchen-candidate-archives
           path: ${{ runner.temp }}/packs
-      - run: node tooling/kitchen-sink/prepare-consumer.mjs --packs "$RUNNER_TEMP/packs" --destination "$RUNNER_TEMP/consumer"
+      - name: Install the exact candidate archives
+        run: |
+          if [ "$KITCHEN_QUALIFY_EXPO_59" = true ]; then
+            node tooling/v2/expo59-consumer.mjs "$RUNNER_TEMP/packs" "$RUNNER_TEMP/consumer"
+          else
+            node tooling/kitchen-sink/prepare-consumer.mjs --packs "$RUNNER_TEMP/packs" --destination "$RUNNER_TEMP/consumer"
+          fi
       - name: Generate and compile the installed archive Android app
         working-directory: ${{ runner.temp }}/consumer
         run: |
@@ -161,7 +182,13 @@ jobs:
         with:
           name: kitchen-candidate-archives
           path: ${{ runner.temp }}/packs
-      - run: node tooling/kitchen-sink/prepare-consumer.mjs --packs "$RUNNER_TEMP/packs" --destination "$RUNNER_TEMP/consumer"
+      - name: Install the exact candidate archives
+        run: |
+          if [ "$KITCHEN_QUALIFY_EXPO_59" = true ]; then
+            node tooling/v2/expo59-consumer.mjs "$RUNNER_TEMP/packs" "$RUNNER_TEMP/consumer"
+          else
+            node tooling/kitchen-sink/prepare-consumer.mjs --packs "$RUNNER_TEMP/packs" --destination "$RUNNER_TEMP/consumer"
+          fi
       - run: node tooling/native/install-maestro.mjs "$RUNNER_TEMP/maestro"
       - name: Verify pinned Maestro before compiling or booting
         run: node tooling/kitchen-sink/maestro-preflight.mjs --verify "$RUNNER_TEMP/kitchen-maestro-preflight" "$RUNNER_TEMP/maestro/maestro/bin/maestro"
