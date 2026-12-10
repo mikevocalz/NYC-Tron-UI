@@ -1,5 +1,87 @@
 {
   "schemaVersion": 1,
   "receipts": [],
-  "note": "NOT RUN: no release candidate receipts are approved by this index. Add exact checksum-bound collector outputs after actual execution. Missing checks remain release blockers."
+  "note": "No exact release candidate receipts are indexed. Historical runs do not satisfy the release gate.",
+  "historicalRuns": [
+    {
+      "sourceCommit": "7f3205721196fa4ff7ceb1cbdc575ae9be0da19a",
+      "execution": "browser",
+      "surface": "installed kitchen sink",
+      "importModes": [
+        "root",
+        "direct"
+      ],
+      "assertions": 124,
+      "artifacts": [
+        {
+          "path": "evidence/v2-baseline-web/kitchen-direct-dark-320.png",
+          "sha256": "ad62811fcc882e93ca5c8a70f95dd2cf5282eae9e99f86e52454d7c7a7dd0b2c"
+        },
+        {
+          "path": "evidence/v2-baseline-web/kitchen-direct-light-320.png",
+          "sha256": "6da529af3b9c3977eed4f0f118c9c38a65aa06105e9bf5d1be50577bfd22c63c"
+        },
+        {
+          "path": "evidence/v2-baseline-web/kitchen-direct-rail-expanded-320.png",
+          "sha256": "816e75db36a2d704129442077703df3ff0180831d4a04eb911b2d45fe2f933d9"
+        },
+        {
+          "path": "evidence/v2-baseline-web/kitchen-root-dark-320.png",
+          "sha256": "17488b6b3affd1e5e63533143018a95b8a97f5af32bc254a847ccb7ccc96cd54"
+        },
+        {
+          "path": "evidence/v2-baseline-web/kitchen-root-light-320.png",
+          "sha256": "6cca3e72af689bfdd2e585429c6c02f2c9b613947b243f3595a98af93715c6c2"
+        },
+        {
+          "path": "evidence/v2-baseline-web/kitchen-root-rail-expanded-320.png",
+          "sha256": "816e75db36a2d704129442077703df3ff0180831d4a04eb911b2d45fe2f933d9"
+        },
+        {
+          "path": "evidence/v2-baseline-web/unit-declarations-results.json",
+          "sha256": "30ffc680b6d077d8d5bdfaf5fc70b45e4d91dc1e3305248fe0007973da8e8d84"
+        },
+        {
+          "path": "evidence/v2-baseline-web/unit-declarations.json",
+          "sha256": "6da5e2ced693e11596c383e337ddda48967730e90f316acc4cc36ebcae0a9a23"
+        },
+        {
+          "path": "evidence/v2-baseline-web/unit-declarations.log",
+          "sha256": "7d1f29c33554f1f3d9e2bcc75251dbd09efefa887e9bb2ddf9fa97b30835df8d"
+        },
+        {
+          "path": "evidence/v2-baseline-web/unit-exports.json",
+          "sha256": "3e23ca0f2ce0d84228369ede6f2e2976e7e7e99a4aead623343725af1781a924"
+        },
+        {
+          "path": "evidence/v2-baseline-web/unit-results.json",
+          "sha256": "e391a6f4040b943c864a5ce7d4bf399afaf743eb2bdc89f7a7dc1ad27af9471e"
+        },
+        {
+          "path": "evidence/v2-baseline-web/unit.json",
+          "sha256": "cef30600261f121c4184ba8cb465ae7395d005e74b4ff9c11476bc5fb15ecc0b"
+        },
+        {
+          "path": "evidence/v2-baseline-web/unit.log",
+          "sha256": "e249c5855848acd6d0ce83de116475a35e40f1f69b3be9f16a199097643f101b"
+        },
+        {
+          "path": "evidence/v2-baseline-web/web-accessibility.json",
+          "sha256": "99e4f7fc3216d6f880a6ae1f966fc4837160dbd4056b62c9d9034e4e20b51229"
+        },
+        {
+          "path": "evidence/v2-baseline-web/web-results.json",
+          "sha256": "56e32b8d96883e4cc16e29a9bba768dfdad1e91a01e1adc1fc7dd645033a2256"
+        },
+        {
+          "path": "evidence/v2-baseline-web/web.json",
+          "sha256": "b4c7f43ba292698c0240a875e72346d8512a069f983ee31a58ff33e5fdb54495"
+        },
+        {
+          "path": "evidence/v2-baseline-web/web.log",
+          "sha256": "c16c1d7df236fc517095027b971f480f3c80512ca00ce3eaf14fc7ad3cfe9c89"
+        }
+      ]
+    }
+  ]
 }

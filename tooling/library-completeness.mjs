@@ -7,6 +7,7 @@ const contract = [
 ];
 const statuses = new Set(['met', 'open', 'exception', 'not-applicable']);
 const sha = /^[0-9a-f]{40}$/u;
+const mandatory = new Set(['docs', 'kitchenSink', 'evidence']);
 const fail = message => { throw new Error('Library completeness: ' + message); };
 const nonblank = value => typeof value === 'string' && value.trim().length > 0;
 
@@ -34,6 +35,9 @@ export function generateCompleteness(manifest, audit) {
       }
       if (check.evidence !== undefined && (!Array.isArray(check.evidence) || check.evidence.some(value => !nonblank(value)))) {
         fail(label + ' has invalid evidence references');
+      }
+      if (mandatory.has(area) && (check.status === 'exception' || check.status === 'not-applicable')) {
+        fail(label + ' is mandatory; document absent evidence as open');
       }
       if (check.status === 'open') openChecks++;
       if (check.status === 'met' && !check.evidence?.length) fail(label + ' is met without evidence');
