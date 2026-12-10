@@ -1,20 +1,28 @@
 import {test,expect} from "playwright/test";
 
 test("controlled search echoes instantly and submits/clears without a stale request",async({page})=>{
+  await page.clock.install({time:new Date(0)});
   await page.goto("/search-timezone");
+  // Keep runner delays between browser actions out of the debounce interval.
+  await page.clock.pauseAt(new Date(600_000));
   const field=page.getByRole("searchbox",{name:"Catalog search"});
   const events=page.getByTestId("search-events");
   await field.fill("obsolete");
+  await page.clock.runFor(249);
+  await expect(events).toHaveText("No requests");
   await field.fill("sofa");
   await expect(field).toHaveValue("sofa");
   await field.press("Enter");
   await expect(events).toHaveText("sofa | submit sofa");
+  await page.clock.runFor(300);
+  await expect(events).toHaveText("sofa | submit sofa");
   await field.fill("cancel me");
+  await page.clock.runFor(249);
   await page.getByRole("button",{name:"Clear search"}).click();
   await expect(field).toHaveValue("");
   await expect(field).toBeFocused();
   await expect(events).toHaveText("sofa | submit sofa | clear");
-  await page.waitForTimeout(300);
+  await page.clock.runFor(300);
   await expect(events).toHaveText("sofa | submit sofa | clear");
 });
 

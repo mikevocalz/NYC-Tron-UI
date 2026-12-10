@@ -40,7 +40,7 @@ env:
 jobs:
   browser:
     name: ui on gesture handler 3.3.x (typecheck, pan validator, browser suite)
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 35
     steps:
       - uses: actions/checkout@v4
@@ -93,7 +93,7 @@ jobs:
 
   installed-tarball:
     name: Existing Expo 58 app with its own gesture handler 3.3.x
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 35
     steps:
       - uses: actions/checkout@v4

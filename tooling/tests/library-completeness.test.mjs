@@ -27,6 +27,7 @@ test('the gate rejects silent gaps, invented exports and unsupported pass claims
   reject(rows => rows.push({ ...rows[0], id: 'made-up#Export' }), /unexpected export/);
   reject(rows => delete rows[0].checks.api, /all contract checks/);
   reject(rows => { rows[0].checks.api = { status: 'open', reason: ' ' }; }, /unexplained result/);
+  reject(rows => { rows[0].checks.evidence = { status: 'not-applicable', reason: 'Skipped' }; }, /mandatory/);
   reject(rows => { rows[0].checks.platforms = { status: 'met', reason: 'Supports both' }; }, /without evidence/);
   reject(rows => {
     rows[0].checks.evidence = { status: 'met', reason: 'A test passed', evidence: ['report.json'] };
