@@ -13,6 +13,7 @@ import { joinClasses } from "../styles.ts";
 import { applyIndeterminate, ariaValue, expoUiWebHostStyle, findAriaTarget } from "../expo-ui-web-model.ts";
 import { useWebAriaPatch } from "../useWebAriaPatch.ts";
 import { nextCheckedState, requireName } from "./toggle-model.ts";
+import { WebToggleTarget, focusWebToggle } from "./WebToggleTarget.tsx";
 import type { CheckboxProps } from "./Checkbox.types.ts";
 
 export type { CheckboxProps, CheckedState } from "./Checkbox.types.ts";
@@ -58,13 +59,18 @@ export function Checkbox({
   useLayoutEffect(()=>{
     if(Platform.OS==="web")applyIndeterminate(findAriaTarget(control.current,'input[type="checkbox"]'),mixed);
   });
-  const toggle=()=>{if(!disabled)onCheckedChange(nextCheckedState(checked));};
+  const toggle=()=>{
+    if(disabled)return;
+    if(Platform.OS==="web")focusWebToggle(control.current,'input[type="checkbox"]');
+    onCheckedChange(nextCheckedState(checked));
+  };
   return (
     <View ref={ref} style={style} {...{className:joinClasses(styled&&"gap-1",className)}}>
       <View style={{flexDirection:"row",alignItems:"flex-start"}}
         {...{className:joinClasses("flex-row items-start",styled&&"gap-3",rowClassName)}}>
         <View ref={control} style={{minHeight:44,minWidth:44,justifyContent:"center",alignItems:"center",flexShrink:0}}
           {...{className:joinClasses(styled&&"rounded-control has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-focus")}}>
+          {Platform.OS==="web"&&!disabled?<WebToggleTarget onPress={toggle}/>:null}
           <Host matchContents colorScheme={colorScheme} seedColor={color} ignoreSafeArea="all"
             style={Platform.OS==="web"?expoUiWebHostStyle(color!==undefined) as ViewStyle:undefined}>
             <UniversalCheckbox value={checked===true} disabled={disabled} testID={testID}
