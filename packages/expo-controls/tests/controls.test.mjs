@@ -112,9 +112,9 @@ test("tooltip: Compose TooltipBox on Android, accessibilityHint only on iOS, del
  assert.match(native,/<TooltipBox enableUserInput=\{!disabled\}/);
  assert.match(native,/if\(Platform\.OS!=="android"\)return <>\{anchor\}<\/>;/);
  assert.match(types,/iOS: there is no touch tooltip/);
- assert.match(web,/onPointerEnter=\{show\}/);
- assert.match(web,/onFocus=\{show\}/);
- assert.match(web,/key==="Escape"/);
+ assert.match(web,/onPointerEnter=.*enter\("hover"\)/);
+ assert.match(web,/onFocus=.*enter\("focus"\)/);
+ assert.match(web,/addEventListener\("keydown",onKeyDown,true\)/);
  assert.match(web,/role="tooltip"/);
  const {validateTooltipLabel}=await import("../src/components/Tooltip.types.ts");
  assert.equal(validateTooltipLabel("  Save  "),"Save");

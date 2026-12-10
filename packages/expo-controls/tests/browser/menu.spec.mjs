@@ -161,18 +161,94 @@ test("CommandPalette keeps Tab inside, never activates disabled commands and Esc
   await expect(page.getByTestId("selection")).toHaveText("none");
 });
 
-test("tooltip appears after the focus delay, describes the control and hides on Escape and blur",async({page})=>{
+test("tooltip augments a keyboard-focused control's description and Escape restores the caller references",async({page})=>{
   const save=page.getByRole("button",{name:"Save",exact:true});
+  await expect(save).toHaveAttribute("aria-describedby","save-shortcut save-status");
   await save.focus();
   const tip=page.getByRole("tooltip");
   await expect(tip).toHaveText("Writes the document to disk");
-  await expect(save).toHaveAttribute("aria-describedby",await tip.getAttribute("id"));
+  await expect(save).toHaveAttribute("aria-describedby","save-shortcut save-status "+await tip.getAttribute("id"));
+  await expect(save).toHaveAccessibleDescription("Keyboard shortcut Ctrl+S. Local copy. Writes the document to disk");
   await page.keyboard.press("Escape");
   await expect(tip).toHaveCount(0);
+  await expect(save).toBeFocused();
+  await expect(save).toHaveAccessibleDescription("Keyboard shortcut Ctrl+S. Local copy.");
+  await page.getByRole("button",{name:"Toggle save tooltip"}).focus();
+  await save.focus();
+  await expect(tip).toBeVisible();
+  await save.hover();
+  await page.mouse.move(600,600);
+  await expect(tip).toBeVisible();
+  await page.keyboard.press("Tab");
+  await expect(page.getByRole("button",{name:"Toggle save tooltip"})).toBeFocused();
+  await expect(tip).toHaveCount(0);
+});
+
+test("Escape dismisses a focused tooltip before closing its containing modal",async({page})=>{
+  await page.getByRole("button",{name:"Open tooltip modal"}).click();
+  const anchor=page.getByRole("button",{name:"Save copy",exact:true});
+  await anchor.focus();
+  const tip=page.getByRole("tooltip");
+  await expect(tip).toBeVisible();
+  await page.keyboard.press("Escape");
+  await expect(tip).toHaveCount(0);
+  await expect(page.getByText("Tooltip modal open")).toBeVisible();
+  await expect(anchor).toBeFocused();
+  await page.keyboard.press("Escape");
+  await expect(page.getByText("Tooltip modal open")).toHaveCount(0);
+});
+
+test("tooltip remains over the bubble and Escape can dismiss a hovered tooltip without focus",async({page})=>{
+  const save=page.getByRole("button",{name:"Save",exact:true});
+  const tip=page.getByRole("tooltip");
+  await save.hover();
+  await expect(tip).toBeVisible();
+  const anchor=await save.boundingBox(), bubble=await tip.boundingBox();
+  const x=Math.max(anchor.x,bubble.x)+6;
+  await page.mouse.move(x,anchor.y+anchor.height-2);
+  await page.mouse.move(x,bubble.y+4,{steps:8});
+  await expect(tip).toBeVisible();
+  await expect(save).not.toBeFocused();
+  await page.keyboard.press("Escape");
+  await expect(tip).toHaveCount(0);
+  await page.mouse.move(600,600);
   await save.hover();
   await expect(tip).toBeVisible();
   await page.mouse.move(600,600);
   await expect(tip).toHaveCount(0);
+});
+
+test("tooltip retains an inline hover bridge without the browser Popover API",async({page})=>{
+  await page.addInitScript(()=>Object.defineProperty(HTMLElement.prototype,"showPopover",{value:undefined,configurable:true}));
+  await page.goto("/");
+  await page.getByRole("button",{name:"Open tooltip modal"}).click();
+  const anchor=page.getByRole("button",{name:"Save copy",exact:true});
+  await anchor.hover();
+  await anchor.evaluate(node=>node.blur());
+  await expect(anchor).not.toBeFocused();
+  const tip=page.getByRole("tooltip");
+  await expect(tip).toBeVisible();
+  await expect(tip.locator("..")).toHaveCSS("position","absolute");
+  const button=await anchor.boundingBox(),bubble=await tip.boundingBox();
+  await page.mouse.move(button.x+4,bubble.y+4,{steps:8});
+  await expect(tip).toBeVisible();
+});
+
+test("leaving before the tooltip delay and disabling a visible tooltip cancel its presentation",async({page})=>{
+  const save=page.getByRole("button",{name:"Save",exact:true});
+  const toggle=page.getByRole("button",{name:"Toggle save tooltip"});
+  const tip=page.getByRole("tooltip");
+  await page.clock.install();
+  await save.focus();
+  await toggle.focus();
+  await page.clock.runFor(200);
+  await expect(tip).toHaveCount(0);
+  await save.focus();
+  await page.clock.runFor(200);
+  await expect(tip).toBeVisible();
+  await toggle.evaluate(node=>node.click());
+  await expect(tip).toHaveCount(0);
+  await expect(save).toHaveAttribute("aria-describedby","save-shortcut save-status");
 });
 
 test("trigger-form popover anchors to its measured trigger and hands focus back",async({page})=>{

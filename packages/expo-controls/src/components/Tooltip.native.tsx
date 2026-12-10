@@ -13,7 +13,7 @@ export type { TooltipProps } from "./Tooltip.types.ts";
  */
 export function Tooltip({label,children,disabled=false,testID,colorScheme}:TooltipProps){
   const text=validateTooltipLabel(label);
-  const anchor=withAccessibilityHint(children,text);
+  const anchor=disabled?children:withAccessibilityHint(children,text);
   if(Platform.OS!=="android")return <>{anchor}</>;
   return <Host colorScheme={colorScheme} matchContents>
     <TooltipBox enableUserInput={!disabled}

@@ -10,8 +10,8 @@ import type { NativeAppearanceProps } from "./native-appearance.ts";
  *   The text becomes the anchor's `accessibilityHint`, which VoiceOver reads
  *   after the label. Never put information only here that sighted touch
  *   users need.
- * - Web: shown after a hover or keyboard-focus delay, hidden on leave, blur
- *   or Escape, and linked to the anchor with `aria-describedby`.
+ * - Web: shown after a hover or keyboard-focus delay. The bubble is hoverable
+ *   and adds to the anchor's `aria-describedby`. Escape dismisses it.
  * - QNX/Marathon: a measured RN tooltip after hover, keyboard focus or a
  *   stationary touch delay. Escape, leaving the anchor or moving the touch
  *   dismisses it. The full text also becomes the anchor's accessibility hint.
