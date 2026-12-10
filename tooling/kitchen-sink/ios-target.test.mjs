@@ -28,7 +28,10 @@ test('each iOS mode uses fresh default driver installation while Android behavio
 });
 test('the kitchen workflow invokes and retains its exact target preparation', () => {
   const workflow=readFileSync(new URL('../../.github/workflows/kitchen-sink.yml',import.meta.url),'utf8').replace(/\r\n/g,'\n');
-  assert.match(workflow,/run: node tooling\/kitchen-sink\/prepare-ios\.mjs/);
+  assert.match(workflow,/native-proof\.mjs[^\n]+--platform ios --app "\$app"/);
+  const collector=readFileSync(new URL('./native-proof.mjs',import.meta.url),'utf8');
+  assert.match(collector,/prepareKitchenIos\(\{ app \}\)\.udid/);
+  assert.match(collector,/requireKitchenIosExecutionTarget\(junitText, device\)/);
   assert.doesNotMatch(workflow,/run: node tooling\/native\/prewarm-ios\.mjs/);
   assert.match(workflow,/name: kitchen-ios-target/);
   assert.match(workflow,/path: \$\{\{ runner.temp \}\}\/kitchen-ios-target\//);
@@ -44,4 +47,19 @@ test('preparation requires bootstatus only and defers identity to actual executi
 });
 test('bootstatus failure remains fatal', () => {
   assert.throws(()=>verifyKitchenIosReady(device('iPhone Duo','selected'),()=>{throw new Error('boot failed');}),/boot failed/);
+});
+
+test('the post-boot settle wait is bounded, needs consecutive calm samples and never fails by itself', async () => {
+  const { waitForHostToSettle, KITCHEN_IOS_SETTLE } = await import('./prepare-ios.mjs');
+  const clock = { t: 0 }, sleep = ms => { clock.t += ms; }, now = () => clock.t;
+  const loads = [30, 12, 3, 9, 3, 2, 1];
+  const settled = waitForHostToSettle({ load: () => loads.shift() ?? 1, cores: 4, sleep, now });
+  assert.equal(settled.settled, true);
+  assert.deepEqual(settled.samples.map(s => s.load), [30, 12, 3, 9, 3, 2, 1], 'one calm sample between busy ones does not count');
+  assert.equal(settled.elapsedMs, 6 * KITCHEN_IOS_SETTLE.intervalMs);
+  clock.t = 0;
+  const busy = waitForHostToSettle({ load: () => 40, cores: 4, sleep, now });
+  assert.equal(busy.settled, false);
+  assert.equal(busy.elapsedMs, KITCHEN_IOS_SETTLE.timeoutMs);
+  assert.equal(busy.samples.length, KITCHEN_IOS_SETTLE.timeoutMs / KITCHEN_IOS_SETTLE.intervalMs + 1);
 });

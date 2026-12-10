@@ -32,7 +32,7 @@ function KitchenScreen({ store }: { store: KitchenStore }) {
         <View {...classes('gap-3')}>
           <Text accessibilityRole="header" {...classes('text-3xl font-semibold text-text')}>NYC-Tron component lab</Text>
           <Text {...classes('text-base leading-6 text-text-muted')}>Try the controls, compare their states, and keep your draft while the layout changes.</Text>
-          <Text testID="stability-note" {...classes('text-sm leading-5 text-text-muted')}>Stability proposal pending owner confirmation. These fixtures are evidence targets, not a stable-release approval.</Text>
+          <Text testID="stability-note" {...classes('text-sm leading-5 text-text-muted')}>Button, Card and TextField are owner-confirmed stable. NavigationRail and NavigationShell are preview. These fixtures are evidence targets, not a stable-release approval.</Text>
           <Text testID="alias-result" {...classes('text-sm text-text-muted')}>{ALIASES_MATCH ? '10 public imports resolve to 5 component identities.' : 'Import alias mismatch: validation failed.'}</Text>
           <View {...classes('flex-row flex-wrap gap-3')}>
             {(['direct', 'root'] as const).map(mode => <Button key={mode} title={mode === 'direct' ? 'Direct imports' : 'Root imports'} testID={`imports-${mode}`} variant={importMode === mode ? 'primary' : 'secondary'} onPress={() => store.getState().setImportMode(mode)} />)}

@@ -5,17 +5,20 @@ import { chmodSync, existsSync, mkdtempSync, readFileSync, rmSync, writeFileSync
 import { join } from 'node:path';
 import { tmpdir } from 'node:os';
 import { collectStartupDiagnostics, preflight, PREFLIGHT_DIAGNOSTIC_DELAY_MS } from './maestro-preflight.mjs';
-import { maestroEnvironment, verifyMaestroVersion, diagnosticWatchdogAllowed, stopDiagnosticWatchdog } from './maestro-version.mjs';
+import { KITCHEN_DRIVER_STARTUP_MS, KITCHEN_FLOW_TIMEOUT_MS, maestroEnvironment, verifyMaestroVersion, diagnosticWatchdogAllowed, stopDiagnosticWatchdog } from './maestro-version.mjs';
 import { maestroSessionLimits } from '../native/ui-transport.mjs';
 
-test('shared bounded driver startup setting is used and recorded by exact version verification', () => {
+test('kitchen bounded driver startup setting is used and recorded by exact version verification', () => {
   const output=mkdtempSync(join(tmpdir(),'tron-startup-env-'));
   const maestro=join(output,'cli');
-  writeFileSync(maestro,`#!${process.execPath}\nif(process.env.MAESTRO_DRIVER_STARTUP_TIMEOUT!=='180000')process.exit(8);console.log('2.12.1');`);chmodSync(maestro,0o755);
+  writeFileSync(maestro,`#!${process.execPath}\nif(process.env.MAESTRO_DRIVER_STARTUP_TIMEOUT!=='360000')process.exit(8);console.log('2.12.1');`);chmodSync(maestro,0o755);
   try {
-    assert.equal(maestroEnvironment().MAESTRO_DRIVER_STARTUP_TIMEOUT,String(maestroSessionLimits.driverStartupMs));
+    assert.equal(KITCHEN_DRIVER_STARTUP_MS,360000);
+    assert.ok(KITCHEN_DRIVER_STARTUP_MS>=maestroSessionLimits.driverStartupMs,'the kitchen budget never undercuts the shared driver budget');
+    assert.ok(KITCHEN_FLOW_TIMEOUT_MS>=KITCHEN_DRIVER_STARTUP_MS+420000,'a flow keeps its run time after a full driver wait');
+    assert.equal(maestroEnvironment().MAESTRO_DRIVER_STARTUP_TIMEOUT,String(KITCHEN_DRIVER_STARTUP_MS));
     verifyMaestroVersion({maestro,output});
-    assert.equal(JSON.parse(readFileSync(join(output,'maestro-version.json'))).settings.MAESTRO_DRIVER_STARTUP_TIMEOUT,'180000');
+    assert.equal(JSON.parse(readFileSync(join(output,'maestro-version.json'))).settings.MAESTRO_DRIVER_STARTUP_TIMEOUT,'360000');
   } finally {rmSync(output,{recursive:true,force:true});}
 });
 
@@ -69,14 +72,15 @@ test('workflow preflight precedes expensive build and boot while native-proof re
   const workflow=readFileSync(new URL('../../.github/workflows/kitchen-sink.yml',import.meta.url),'utf8').replace(/\r\n/g,'\n').split('\n  ios:')[1];
   assert.ok(workflow.indexOf('install-maestro.mjs')<workflow.indexOf('maestro-preflight.mjs'));
   assert.ok(workflow.indexOf('maestro-preflight.mjs')<workflow.indexOf('Generate and compile'));
-  assert.ok(workflow.indexOf('maestro-preflight.mjs')<workflow.indexOf('prepare-ios.mjs'));
+  assert.ok(workflow.indexOf('Generate and compile')<workflow.indexOf('native-proof.mjs'));
+  assert.match(workflow,/native-proof\.mjs[^\n]+--platform ios --app "\$app"/);
   assert.match(workflow,/if: always\(\)\n        with:\n          name: kitchen-maestro-preflight/);
   const native=readFileSync(new URL('./native-proof.mjs',import.meta.url),'utf8');
-  assert.match(native,/verifyMaestroVersion\(\{ maestro, output \}\)/);
-  assert.match(native,/timeout: 600000/);
+  assert.match(native,/verifyMaestroVersion\(\{ maestro, output \}\);\n  if \(app\) device = prepareKitchenIos\(\{ app \}\).udid;/);
+  assert.match(native,/timeout: KITCHEN_FLOW_TIMEOUT_MS/);
 });
 
-test('both early and postboot probes share one guarded watcher and unchanged strict cap', () => {
+test('both early and pre-device proofs share one guarded watcher and unchanged strict cap', () => {
  const allowed={output:'/owned/proof',platform:'darwin',env:{GITHUB_ACTIONS:'true',RUNNER_TEMP:'/owned',JAVA_HOME:'/pinned'}};
  assert.equal(diagnosticWatchdogAllowed(allowed),true);
  for(const changed of [{platform:'linux'},{output:'/owned-foreign/proof'},{env:{...allowed.env,GITHUB_ACTIONS:'false'}},{env:{...allowed.env,JAVA_HOME:''}}]) assert.equal(diagnosticWatchdogAllowed({...allowed,...changed}),false);

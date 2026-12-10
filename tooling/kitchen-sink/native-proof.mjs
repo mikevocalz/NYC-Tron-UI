@@ -7,8 +7,9 @@ import { MAESTRO, requirePassedFlow } from '../native/ui-evidence.mjs';
 import { requireKitchenIosExecutionTarget } from './ios-execution-target.mjs';
 import { COMPONENT_CONTRACTS, MODES, importFor } from './contracts.mjs';
 import { nativeFlow } from './native-flow.mjs';
+import { prepareKitchenIos } from './prepare-ios.mjs';
 import { sha256, verifyInstalledConsumer } from './prepare-consumer.mjs';
-import { maestroEnvironment, verifyMaestroVersion } from './maestro-version.mjs';
+import { KITCHEN_FLOW_TIMEOUT_MS, maestroEnvironment, verifyMaestroVersion } from './maestro-version.mjs';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '../..');
 const files = directory => readdirSync(directory, { withFileTypes: true }).flatMap(entry => entry.isDirectory() ? files(join(directory, entry.name)) : [join(directory, entry.name)]);
@@ -42,23 +43,28 @@ export function printFlowFailure({ label, junit, debug }, write = text => proces
   if (!logs.length) section('debug output', found.length ? 'no maestro.log; files: ' + found.map(file => relative(debug, file)).slice(0, 30).join(', ') : 'no debug files');
   for (const path of logs) section(`debug ${relative(debug, path)} (last 80 lines)`, readFileSync(path, 'utf8').split('\n').slice(-80).join('\n'));
 }
-/** Runs against an already installed release app. CI owns its ephemeral device lifecycle;
- * local device installation/launch and interactive QA use Argent. */
-export function proveNative({ consumer, platform, device, maestro, output }) {
-  if (!['ios', 'android'].includes(platform) || !device || !maestro) throw new Error('Native proof needs explicit platform, device and Maestro executable');
+/** Creates the disposable CI iOS target or uses an already installed release app.
+ * Local device installation/launch and interactive QA use Argent. */
+export function proveNative({ consumer, platform, device, app, maestro, output }) {
+  if (!['ios', 'android'].includes(platform) || !maestro || (app ? platform !== 'ios' || device : !device)) {
+    throw new Error('Native proof needs a platform, a Maestro executable and either an explicit device or a hosted iOS build');
+  }
   consumer = resolve(consumer); output = resolve(output);
   const candidate = verifyInstalledConsumer(consumer), stages = [];
   // Never reuse a completed or failed run's files. Each invocation owns a new
   // output directory, and each flow can supply artifacts only from its stage.
   mkdirSync(dirname(output), { recursive: true });
   mkdirSync(output);
+  // Check the actual pinned CLI immediately before the expensive iOS boot;
+  // neither the early build preflight nor a cached record can satisfy this gate.
   verifyMaestroVersion({ maestro, output });
+  if (app) device = prepareKitchenIos({ app }).udid;
   for (const mode of MODES) {
     const directory = join(output, mode); mkdirSync(directory);
     const flow = join(directory, 'flow.yaml'), junit = join(directory, 'report.xml');
     writeFileSync(flow, nativeFlow(mode));
     const command = maestroFlowArguments({ device, platform, junit, directory, flow });
-    const result = spawnSync(maestro, command, { cwd: directory, encoding: 'utf8', timeout: 600000, maxBuffer: 32 * 1024 * 1024, env: maestroEnvironment() });
+    const result = spawnSync(maestro, command, { cwd: directory, encoding: 'utf8', timeout: KITCHEN_FLOW_TIMEOUT_MS, maxBuffer: 32 * 1024 * 1024, env: maestroEnvironment() });
     const maestroLog = (result.stdout ?? '') + (result.stderr ?? '') + `\nExit code: ${result.status}\n`;
     writeFileSync(join(directory, 'maestro.log'), maestroLog);
     if (result.error || result.status !== 0) {
@@ -86,7 +92,7 @@ export function proveNative({ consumer, platform, device, maestro, output }) {
   const testSource = 'tooling/kitchen-sink/native-flow.mjs';
   const receipt = { schemaVersion: 1, kind: 'nyc-tron-library-render-evidence', platform, status: 'passed', candidate,
     manifestSha256: sourceFingerprint(readFileSync(join(root, 'docs/library/components.json'))), assertions, components,
-    runner: { name: 'maestro', version: MAESTRO.version, command: 'node tooling/kitchen-sink/native-proof.mjs --consumer <installed-consumer> --platform ' + platform + ' --device <ephemeral-device> --maestro <pinned-maestro> --output <evidence-directory>',
+    runner: { name: 'maestro', version: MAESTRO.version, command: 'node tooling/kitchen-sink/native-proof.mjs --consumer <installed-consumer> --platform ' + platform + (app ? ' --app <runner-simulator-build>' : ' --device <ephemeral-device>') + ' --maestro <pinned-maestro> --output <evidence-directory>',
       testSource, testSha256: sha256(readFileSync(join(root, testSource))), exitCode: 0, log: artifact(log), screenshots: stages.map(stage => artifact(stage.screenshot)) },
     artifacts: [artifact(summaryPath), artifact('maestro-version.json'), ...stages.flatMap(stage => [artifact(stage.report), artifact(stage.flow), artifact(`${stage.importMode}/maestro.log`)])],
     limits: ['JUnit counts are full executed flow cases; manual screen-reader speech and pixel contrast are separate reviews.', 'Dirty source is not release-candidate evidence.'] };
@@ -98,7 +104,7 @@ if (isMainModule(import.meta.url)) {
   const args = process.argv.slice(2), options = {};
   for (let index = 0; index < args.length; index += 2) {
     const key = args[index]?.replace(/^--/, '');
-    if (!['consumer', 'platform', 'device', 'maestro', 'output'].includes(key) || !args[index + 1] || options[key]) throw new Error('Usage: --consumer <dir> --platform ios|android --device <id> --maestro <executable> --output <dir>');
+    if (!['consumer', 'platform', 'device', 'app', 'maestro', 'output'].includes(key) || !args[index + 1] || options[key]) throw new Error('Usage: --consumer <dir> --platform ios|android (--device <id> | --app <hosted-ios-build>) --maestro <executable> --output <dir>');
     options[key] = args[index + 1];
   }
   proveNative(options);
