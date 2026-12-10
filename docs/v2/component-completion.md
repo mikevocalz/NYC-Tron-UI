@@ -44,7 +44,7 @@ A mapping identifies an owner for the core task. It does not certify parity.
 | Button #115 | [Source and types](https://github.com/mikevocalz/NYC-Tron-UI/actions/runs/48554332956) | [Kitchen sink](https://github.com/mikevocalz/NYC-Tron-UI/actions/runs/48554333048) |
 | Overlays #116 | [Source and types](https://github.com/mikevocalz/NYC-Tron-UI/actions/runs/48554597380) | [Kitchen sink and route alert](https://github.com/mikevocalz/NYC-Tron-UI/actions/runs/48554597967) |
 
-TextField, Button and Overlays passed the full local package gate on their draft heads.
+TextField, Button, Navigation and Overlays passed the full local package gate on their draft heads.
 The release changes passed 75 archive and release-readiness fixtures. That
 does not establish the checksums or tested evidence of an assembled alpha.
 Navigation's revised branch passes the root optional-peer check and all 16
@@ -65,12 +65,16 @@ The [Expo 59 hosted kitchen sink](https://github.com/mikevocalz/NYC-Tron-UI/acti
 supplies the missing native qualification evidence when its jobs run. Local
 SDK checks, strict install, typecheck, Android prebuild, web export and 124
 installed Chromium assertions passed. The hosted web job also passed. The
-iOS and Android runtime gates remain open. Prebuild does not compile or run the
-Android app.
+iOS and Android runtime gates remain open. The first
+[Android attempt](https://github.com/mikevocalz/NYC-Tron-UI/actions/runs/48552037268/job/149172889491)
+failed before the emulator. The Nitro build did not apply React Native 0.89.0's
+Folly compile options. The draft now imports those options from the installed
+SDK 59 runtime for the Android qualification build only. The native rerun has
+not passed yet. Android prebuild alone does not qualify the app.
 
-The local assembly smoke passed 147 installed Chromium assertions on clean
-commit `ccfe2b2a`: 124 original direct/root assertions and 23 supplemental
-direct overlay assertions. This commit preceded the root optional-peer fix.
+The local assembly at clean commit `fcd019df` passed `pnpm verify` with 1,101
+tests passing and two skipped. Packed Chromium passed 147 assertions: 124
+original direct/root assertions and 23 supplemental direct overlay assertions.
 It is not a rollup merge, native proof, or a release receipt.
 
 ## Work still needed
