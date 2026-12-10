@@ -12,6 +12,7 @@ import { joinClasses } from "../styles.ts";
 import { expoUiWebHostStyle } from "../expo-ui-web-model.ts";
 import { useWebAriaPatch } from "../useWebAriaPatch.ts";
 import { requireName, switchGeometry, validateDuration } from "./toggle-model.ts";
+import { WebToggleTarget, focusWebToggle } from "./WebToggleTarget.tsx";
 import type { SwitchProps } from "./Switch.types.ts";
 
 export type { SwitchProps, SwitchSize } from "./Switch.types.ts";
@@ -44,7 +45,11 @@ export function Switch({
   const styled=!unstyled;
   const control=useRef<ComponentRef<typeof View>>(null);
   useWebAriaPatch(control,'input[role="switch"]',{"aria-label":name});
-  const toggle=()=>{if(!disabled)onValueChange(!value);};
+  const toggle=()=>{
+    if(disabled)return;
+    if(Platform.OS==="web")focusWebToggle(control.current,'input[role="switch"]');
+    onValueChange(!value);
+  };
   return (
     <View ref={ref} style={[{minHeight:44,minWidth:44,flexDirection:"row",alignItems:"center"},style]}
       {...{className:joinClasses("flex-row items-center",styled&&"gap-3",className)}}>
@@ -58,6 +63,7 @@ export function Switch({
       ) : null}
       <View ref={control} style={{minHeight:44,minWidth:44,justifyContent:"center",alignItems:"center",flexShrink:0}}
         {...{className:joinClasses(styled&&"rounded-control has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-focus")}}>
+        {Platform.OS==="web"&&!disabled?<WebToggleTarget onPress={toggle}/>:null}
         <Host matchContents colorScheme={colorScheme} seedColor={color} ignoreSafeArea="all"
           style={Platform.OS==="web"?expoUiWebHostStyle(color!==undefined) as ViewStyle:undefined}>
           <UniversalSwitch value={value} disabled={disabled} testID={testID}

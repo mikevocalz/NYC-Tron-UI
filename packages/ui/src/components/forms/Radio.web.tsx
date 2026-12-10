@@ -31,7 +31,8 @@ export function RadioGroup({
   ref,value,onValueChange,label,orientation="vertical",disabled=false,colorScheme:_colorScheme,children,
   className,labelClassName,itemsClassName,unstyled=false,style,...rest
 }:RadioGroupProps){
-  const name=requireName("RadioGroup",label,rest.accessibilityLabel);
+  const explicitName=rest["aria-label"]?.trim()||rest.accessibilityLabel?.trim();
+  const name=requireName("RadioGroup",label,explicitName);
   const styled=!unstyled;
   const labelId=useId()+"-label";
   const items=useRef(new Map<string,Registered>());
@@ -59,7 +60,10 @@ export function RadioGroup({
   },[]);
   const ctx=useMemo<GroupContext>(()=>({value,disabled,unstyled,tabStop,select,register,ordered}),
     [value,disabled,unstyled,tabStop,select,register,ordered]);
-  const web=Platform.OS==="web"&&label?{"aria-labelledby":labelId}:{};
+  const web=Platform.OS==="web"?{
+    "aria-label":name,
+    "aria-labelledby":rest["aria-labelledby"]??(!explicitName&&label?labelId:undefined),
+  }:{};
   return (
     <View {...rest} ref={ref} {...web}
       accessibilityRole="radiogroup"
