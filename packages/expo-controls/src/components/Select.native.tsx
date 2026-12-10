@@ -21,22 +21,23 @@ export function Select(props:SelectProps){
   const {
     label,value,onValueChange,disabled,hint,errorText,testID,className,labelClassName,
     groups,options:_options,placeholder:_placeholder,unstyled,triggerClassName,
-    accessibilityHint,accessibilityLabel,...layout
+    accessibilityHint,accessibilityLabel,"aria-label":ariaLabel,...layout
   }=props;
   const options=selectOptions(props);
   const declared=options.some(o=>o.value===value);
   const lockedRow=options.some(o=>o.disabled&&o.value!==value);
   if(!declared||lockedRow||unstyled||triggerClassName!==undefined)return <TokenSelect {...props}/>;
   const message=errorText??hint;
+  const pickerLabel=ariaLabel??accessibilityLabel;
   const pickerHint=[accessibilityHint,message].filter((part,index,parts)=>part&&parts.indexOf(part)===index).join(". ")||undefined;
   return <View {...layout} {...{className:["w-full min-w-0 gap-1",className].filter(Boolean).join(" ")}}>
     {groups===undefined
       ? <NativeDropdown label={label} value={value} disabled={disabled} testID={testID} labelClassName={labelClassName}
-          accessibilityLabel={accessibilityLabel} accessibilityHint={pickerHint}
+          accessibilityLabel={pickerLabel} accessibilityHint={pickerHint}
           options={options.map(o=>({value:o.value,label:o.label??o.value}))}
           onValueChange={onValueChange}/>
       : <NativeDropdown label={label} value={value} disabled={disabled} testID={testID} labelClassName={labelClassName}
-          accessibilityLabel={accessibilityLabel} accessibilityHint={pickerHint}
+          accessibilityLabel={pickerLabel} accessibilityHint={pickerHint}
           groups={groups.map(g=>({heading:g.heading,options:g.options.map(o=>({value:o.value,label:o.label??o.value}))}))}
           onValueChange={onValueChange}/>}
     {message?<Text

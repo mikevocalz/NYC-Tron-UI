@@ -74,6 +74,14 @@ test('grouped picker preserves headings and does not announce identical help twi
   assert.equal(picker.props.accessibilityHint, 'Choose one');
 });
 
+test('the aria-label alias names the platform picker, not its layout view', () => {
+  const view = Select({ ...props, 'aria-label': 'Transport', accessibilityLabel: 'Travel mode' });
+  const picker = view.props.children[0];
+  assert.equal(view.props['aria-label'], undefined);
+  assert.equal(picker.props.label, 'Mode');
+  assert.equal(picker.props.accessibilityLabel, 'Transport');
+});
+
 test('verified Expo modifiers attach help to the iOS and Android interactive elements', () => {
   const Platform = { OS: 'ios' };
   const modifier = name => value => ({ name, value });
