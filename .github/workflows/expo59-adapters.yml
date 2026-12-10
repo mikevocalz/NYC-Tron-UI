@@ -1,0 +1,158 @@
+name: Expo SDK 59 packed native adapters
+on:
+  push:
+    branches: [v2/expo-59-adapter-qualification]
+  pull_request:
+    paths:
+      - '.github/workflows/expo59-adapters.yml'
+      - 'tooling/v2/expo59-adapters-*.mjs'
+      - 'tooling/v2/expo59-adapters-app.tsx'
+      - 'tooling/v2/tests/expo59-adapters.test.mjs'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  candidate:
+    runs-on: ubuntu-24.04
+    outputs:
+      manifest_sha256: ${{ steps.record.outputs.manifest_sha256 }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24.19.0'
+      - run: corepack enable
+      - run: corepack pnpm install --frozen-lockfile
+      - run: node --test tooling/v2/tests/expo59-adapters.test.mjs
+      - run: pnpm --filter @nyc-tron/core --filter @nyc-tron/ui --filter @nyc-tron/expo-controls --filter @nyc-tron/native-navigation --filter @nyc-tron/native-controls --filter @nyc-tron/native-charts build
+      - run: node tooling/pack-release.mjs "$RUNNER_TEMP/adapter-packs" --packages core,ui,expo-controls,native-navigation,native-controls,native-charts
+      - id: record
+        run: node tooling/v2/expo59-adapters-consumer.mjs record "$RUNNER_TEMP/adapter-packs"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: expo59-candidate-adapters
+          path: ${{ runner.temp }}/adapter-packs/
+          if-no-files-found: error
+
+  android:
+    needs: candidate
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    env:
+      ADAPTER_MANIFEST_SHA256: ${{ needs.candidate.outputs.manifest_sha256 }}
+      EXPO_NO_TELEMETRY: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24.19.0'
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: actions/download-artifact@v4
+        with:
+          name: expo59-candidate-adapters
+          path: ${{ runner.temp }}/adapter-packs
+      - run: node tooling/v2/expo59-adapters-consumer.mjs prepare "$RUNNER_TEMP/adapter-packs" "$RUNNER_TEMP/adapter-app" "$ADAPTER_MANIFEST_SHA256" android
+      - name: Compile the exact adapter app on Android
+        working-directory: ${{ runner.temp }}/adapter-app
+        run: |
+          npm run typecheck
+          npx --no-install expo prebuild --platform android --no-install
+          cd android
+          ./gradlew assembleRelease --no-daemon --max-workers=4 -PreactNativeArchitectures=x86_64
+      - run: node tooling/native/install-maestro.mjs "$RUNNER_TEMP/adapter-maestro"
+      - name: Require writable KVM acceleration
+        shell: bash
+        run: |
+          set -euxo pipefail
+          test -c /dev/kvm
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+          sudo udevadm settle --timeout=10
+          sudo chmod 0666 /dev/kvm
+          test -r /dev/kvm
+          test -w /dev/kvm
+      - name: Run installed adapter probes on the Android emulator
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 35
+          arch: x86_64
+          target: google_apis
+          disable-animations: true
+          disable-linux-hw-accel: 'false'
+          emulator-options: -no-window -no-snapshot -noaudio -no-boot-anim -gpu swiftshader_indirect -camera-back none -accel on
+          pre-emulator-launch-script: '"$ANDROID_HOME/emulator/emulator" -accel-check'
+          script: |
+            adb -s emulator-5554 install -r "$RUNNER_TEMP/adapter-app/android/app/build/outputs/apk/release/app-release.apk"
+            node tooling/v2/expo59-adapters-proof.mjs --consumer "$RUNNER_TEMP/adapter-app" --manifest-sha256 "$ADAPTER_MANIFEST_SHA256" --platform android --device emulator-5554 --maestro "$RUNNER_TEMP/adapter-maestro/maestro/bin/maestro" --output "$RUNNER_TEMP/adapter-proof"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: expo59-adapter-proof-android
+          path: |
+            ${{ runner.temp }}/adapter-proof/
+            ${{ runner.temp }}/adapter-app/package-lock.json
+          if-no-files-found: warn
+          include-hidden-files: true
+
+  ios:
+    needs: candidate
+    runs-on: xcode-27
+    timeout-minutes: 90
+    env:
+      ADAPTER_MANIFEST_SHA256: ${{ needs.candidate.outputs.manifest_sha256 }}
+      DEVELOPER_DIR: /Applications/Xcode_27.1.app/Contents/Developer
+      EXPO_NO_TELEMETRY: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24.19.0'
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: actions/download-artifact@v4
+        with:
+          name: expo59-candidate-adapters
+          path: ${{ runner.temp }}/adapter-packs
+      - run: xcodebuild -version | grep -Fx 'Build version 27A9275'
+      - run: node tooling/v2/expo59-adapters-consumer.mjs prepare "$RUNNER_TEMP/adapter-packs" "$RUNNER_TEMP/adapter-app" "$ADAPTER_MANIFEST_SHA256" ios
+      - run: node tooling/native/install-maestro.mjs "$RUNNER_TEMP/adapter-maestro"
+      - run: node tooling/kitchen-sink/maestro-preflight.mjs --verify "$RUNNER_TEMP/adapter-maestro-preflight" "$RUNNER_TEMP/adapter-maestro/maestro/bin/maestro"
+      - name: Compile the exact adapter app for the iOS simulator
+        working-directory: ${{ runner.temp }}/adapter-app
+        shell: bash
+        run: |
+          set -euo pipefail
+          npm run typecheck
+          npx --no-install expo prebuild --platform ios --no-install
+          cd ios
+          pod install
+          workspace=$(find . -maxdepth 1 -name '*.xcworkspace' -print -quit)
+          test -n "$workspace"
+          xcodebuild -workspace "$workspace" -scheme "$(basename "$workspace" .xcworkspace)" -configuration Release -sdk iphonesimulator -derivedDataPath "$RUNNER_TEMP/derived" -destination 'generic/platform=iOS Simulator' CODE_SIGNING_ALLOWED=NO build
+      - name: Run installed adapter probes on the pinned iOS simulator
+        shell: bash
+        run: |
+          set -euo pipefail
+          app=$(find "$RUNNER_TEMP/derived/Build/Products/Release-iphonesimulator" -maxdepth 1 -name '*.app' -print -quit)
+          test -n "$app"
+          node tooling/v2/expo59-adapters-proof.mjs --consumer "$RUNNER_TEMP/adapter-app" --manifest-sha256 "$ADAPTER_MANIFEST_SHA256" --platform ios --app "$app" --maestro "$RUNNER_TEMP/adapter-maestro/maestro/bin/maestro" --output "$RUNNER_TEMP/adapter-proof"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: expo59-adapter-proof-ios
+          path: |
+            ${{ runner.temp }}/adapter-proof/
+            ${{ runner.temp }}/adapter-app/package-lock.json
+            ${{ runner.temp }}/adapter-app/ios/Podfile.lock
+            ${{ runner.temp }}/adapter-maestro-preflight/
+            ${{ runner.temp }}/kitchen-ios-target/
+          if-no-files-found: warn
+          include-hidden-files: true
