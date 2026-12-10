@@ -6,6 +6,23 @@ The original rc.2 snapshot bytes are preserved here as `api-signatures-windows-r
 
 `node tooling/desktop-provenance.mjs` checks the complete original byte sequence after reversing only internal graph identity locations for @nyc-tron/core and @nyc-tron/windows-fluent. Reversal changes dependency identity keys, symbol/reference IDs and corresponding external record version metadata. It never changes signature text, export conditions, external package versions, compiler version or other fields. Identity-key collisions fail closed. The proof is a release-specific audit and is not called by the live API signature checker, which remains unchanged and exact.
 
+The rc.3 inputs are now frozen here as `api-signatures-windows-rc3.json` and
+`api-signatures-macos-rc3.json`. They are byte-for-byte copies from the
+published `v1.0.0-rc.3` tag at `f91bd072eb5385efdd720b36097249778141cc95`.
+The proof checks those files against the published SHA-256 values before
+reversing the dependency identities. The `candidate` paths in `proof.json`
+refer to the tagged tree. Changing a live API snapshot does not change this
+historical proof.
+
+To compare the frozen copies with the tag directly in a checkout that has it:
+
+```sh
+for lane in windows macos; do
+  git show "v1.0.0-rc.3:docs/api-signatures-$lane.json" |
+    cmp - "docs/completion/reports/standalone-v1-2026-11-23-desktop-provenance/api-signatures-$lane-rc3.json"
+done
+```
+
 ## Reproduction and outcomes
 
 The Windows fixture used TypeScript 5.9.3, React 19.2.3, React Native 0.85.3, React Native Windows 0.85.0 and @types/react 19.3.0. The package's existing ^19.2.0 range permits that reviewed-baseline version. An initial local fixture had @types/react 19.2.0 and emitted different JSX references; that candidate was rejected. Only the isolated fixture's React types resolution was corrected before generating the accepted candidate. No package/dependency declaration or API checker was changed.
