@@ -34,7 +34,7 @@ jobs:
         run: corepack enable && corepack pnpm install --frozen-lockfile --ignore-scripts && corepack pnpm build
       - name: Install browser harness and Chromium
         working-directory: packages/ui/tests/browser
-        run: npm ci --ignore-scripts --no-audit --no-fund && npx --no-install playwright install --with-deps chromium
+        run: npm ci --ignore-scripts --no-audit --no-fund && bash "$GITHUB_WORKSPACE/packages/ui/tests/browser/install-chromium.sh"
       - name: Verify reference async state ownership
         run: node --test examples/native-feel/tests/reference-model.test.mjs
       - name: Exercise the reference screen and capture desktop and phone layouts

@@ -75,7 +75,7 @@ jobs:
         working-directory: packages/ui/tests/browser
         run: |
           npm ci --ignore-scripts --no-audit --no-fund
-          npx --no-install playwright install --with-deps chromium
+          bash "$GITHUB_WORKSPACE/packages/ui/tests/browser/install-chromium.sh"
       - name: Run the browser suite with 3.3.x bundled
         working-directory: packages/ui/tests/browser
         run: |
@@ -121,7 +121,7 @@ jobs:
           mkdir -p "$RUNNER_TEMP/web-tools" && cd "$RUNNER_TEMP/web-tools"
           npm init -y >/dev/null
           npm install --no-audit --no-fund playwright@1.65.0 serve-handler@6.1.6
-          npx --no-install playwright install --with-deps chromium
+          bash "$GITHUB_WORKSPACE/packages/ui/tests/browser/install-chromium.sh"
           cd "$GITHUB_WORKSPACE"
           web="$RUNNER_TEMP/ip/web"; [ -d "$web/client" ] && web="$web/client"
           T4_WEB_TOOLS="$RUNNER_TEMP/web-tools" node tooling/install-paths/web-check.mjs "$web" "$RUNNER_TEMP/ip/web-button.png" /tron | tee "$RUNNER_TEMP/ip/web-check-button.json"

@@ -104,7 +104,7 @@ jobs:
           mkdir -p "$RUNNER_TEMP/web-tools" && cd "$RUNNER_TEMP/web-tools"
           npm init -y >/dev/null
           npm install --no-audit --no-fund playwright@1.65.0 serve-handler@6.1.6
-          npx --no-install playwright install --with-deps chromium
+          bash "$GITHUB_WORKSPACE/packages/ui/tests/browser/install-chromium.sh"
           cd "$GITHUB_WORKSPACE"
           web="$RUNNER_TEMP/ip/web"; [ -d "$web/client" ] && web="$web/client"
           route=/; [ "${{ matrix.path }}" = existing ] && route=/tron

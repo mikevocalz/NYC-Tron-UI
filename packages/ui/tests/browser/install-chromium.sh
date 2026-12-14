@@ -1,5 +1,6 @@
 #!/usr/bin/env bash
 set -euo pipefail
+cd "${1:-.}"
 # Hosted Ubuntu images often already have the libraries Chromium needs.
 # Probe the pinned browser before updating unrelated system package indexes.
 npx --no-install playwright install chromium

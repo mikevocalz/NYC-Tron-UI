@@ -18,7 +18,7 @@ test("Chromium jobs install dependency packages on a supported Ubuntu image", ()
   for (const filename of readdirSync(workflows).filter(name => /\.ya?ml$/.test(name))) {
     const source = readFileSync(new URL(filename, workflows), "utf8").replace(/\r\n/g, "\n");
     for (const { id, body } of workflowJobs(source)) {
-      if (!/\binstall\s+--with-deps\s+chromium\b/.test(body)) continue;
+      if (!/\b(?:install\s+--with-deps\s+chromium|install-chromium\.sh)\b/.test(body)) continue;
       // Non-Linux Playwright jobs have their own dependency contracts.
       if (!/^    runs-on:[^\n]*ubuntu-/m.test(body)) continue;
       const job = filename + "#" + id;
@@ -29,6 +29,7 @@ test("Chromium jobs install dependency packages on a supported Ubuntu image", ()
 
   // Keep both the public consumer gate and the release documentation check
   // in the test even if workflow syntax changes or one installer is removed.
+  assert.ok(consumers.includes("ui-browser.yml#packed-candidate"));
   assert.ok(consumers.includes("release-consumer.yml#consumer"));
   assert.ok(consumers.includes("release.yml#release"));
 });

@@ -266,7 +266,7 @@ jobs:
           cp "$RUNNER_TEMP/ui-coverage-props.json" "$RUNNER_TEMP/ui-coverage-packs/props.json"
       - name: Run the same harness on React Native Web for attribution
         run: |
-          (cd packages/ui/tests/browser && npm ci --ignore-scripts --no-audit --no-fund && npx --no-install playwright install --with-deps chromium)
+          (cd packages/ui/tests/browser && npm ci --ignore-scripts --no-audit --no-fund && bash "$GITHUB_WORKSPACE/packages/ui/tests/browser/install-chromium.sh")
           node tooling/desktop-lane/reference-web.mjs "$RUNNER_TEMP/ui-coverage-packs" "$RUNNER_TEMP/ui-coverage-web" "$RUNNER_TEMP/ui-coverage-props.json"
       - uses: actions/upload-artifact@v4
         with:
