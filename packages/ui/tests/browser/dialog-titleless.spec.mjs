@@ -160,3 +160,25 @@ test("one Escape dismisses a nested popover without closing the underlying dialo
   await page.keyboard.press("Escape");
   await expect(trigger).toHaveCount(0);
 });
+
+test("danger confirmations recover when the previous focus trap intercepts Cancel once",async({page})=>{
+  await page.goto("/dialog-titleless");
+  await page.getByRole("button",{name:"Open modal route"}).click();
+  const opener=page.getByRole("button",{name:"Request delete"});
+  await opener.evaluate(trigger=>{
+    const focus=HTMLElement.prototype.focus;
+    HTMLElement.prototype.focus=function(options){
+      if(this.getAttribute("aria-label")==="Cancel"){
+        HTMLElement.prototype.focus=focus;
+        trigger.setAttribute("data-intercepted","true");
+        return focus.call(trigger,options);
+      }
+      return focus.call(this,options);
+    };
+  });
+  await opener.click();
+  await expect(opener).toHaveAttribute("data-intercepted","true");
+  await expect(page.getByRole("alertdialog").getByRole("button",{name:"Cancel"})).toBeFocused();
+  await page.keyboard.press("Enter");
+  await expect(opener).toBeFocused();
+});

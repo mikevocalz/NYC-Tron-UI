@@ -114,13 +114,24 @@ export function Dialog({
     }
     const enqueueFocus=()=>{
       if(focusFrame.current!==null)cancelAnimationFrame(focusFrame.current);
-      focusFrame.current=requestAnimationFrame(()=>{
+      const focusPanel=(retry:boolean)=>{
         focusFrame.current=null;
-        if(!latest.current.open)return;
+        const root=node();
+        if(!root||!latest.current.open)return;
+        if(host?.getAttribute&&host.getAttribute("role")!=="dialog")return;
+        const active=root.ownerDocument.activeElement;
+        if(retry&&active!==root&&root.contains(active))return;
         const preferred=initialFocusRef?.current;
-        if(preferred&&typeof preferred.focus==="function"){preferred.focus();return;}
-        (stops()[0]??node())?.focus?.();
-      });
+        if(preferred&&typeof preferred.focus==="function")preferred.focus();
+        else (stops()[0]??root).focus();
+        // The outgoing modal can intercept focus until React runs its
+        // passive cleanup. Retry once, only while this dialog is active.
+        const focused=root.ownerDocument.activeElement;
+        if(!retry&&(focused===root||!root.contains(focused))){
+          focusFrame.current=requestAnimationFrame(()=>focusPanel(true));
+        }
+      };
+      focusFrame.current=requestAnimationFrame(()=>focusPanel(false));
     };
     // RN Web runs onShow before switching its active modal. The previous
     // modal still intercepts focus until the new wrapper gets its dialog role.

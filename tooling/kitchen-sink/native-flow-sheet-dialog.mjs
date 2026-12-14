@@ -40,6 +40,7 @@ export function sheetDialogNativeFlow(platform = 'ios') {
   const sheet = 'kitchen-route-sheet', save = 'kitchen-sheet-save';
   const result = 'Route added: ' + SHEET_DRAFT.departure + ' to ' + SHEET_DRAFT.destination + '.';
 
+  tap('jump-sheets');
   scrollTap('kitchen-sheet-open-half');
   text('assertVisible', 'Plan a route');
   waitValue('kitchen-sheet-height-request', exact('Requested height: Half height'));

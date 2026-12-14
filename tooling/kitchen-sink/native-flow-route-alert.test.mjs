@@ -126,9 +126,12 @@ test('the iOS supplemental run can only reuse both checksum-bound reports from t
   assert.throws(() => priorKitchenIosDevice(path, candidate), /different devices/);
 });
 
-test('the last route trigger must be fully visible without forcing it past the scroll limit', () => {
+test('the alert shortcut must expose an enabled route trigger before tapping it', () => {
+  const app = read('../../examples/kitchen-sink/App.tsx');
+  assert.match(app, /testID="jump-alerts"\s+onPress=\{.*scrollToEnd/);
   for (const platform of ['android', 'ios']) {
     const flow = routeAlertNativeFlow(platform);
-    assert.match(flow, /id: kitchen-alert-route-open\n    direction: DOWN\n    timeout: 30000\n    visibilityPercentage: 100\n    centerElement: false\n- tapOn:\n    id: kitchen-alert-route-open/);
+    assert.ok(flow.includes([tapId('jump-alerts'), visibleId('kitchen-alert-route-open'),
+      '    enabled: true', tapId('kitchen-alert-route-open')].join('\n')));
   }
 });

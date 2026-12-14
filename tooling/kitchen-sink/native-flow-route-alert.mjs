@@ -17,9 +17,8 @@ export function routeAlertNativeFlow(platform = 'ios') {
   const flow = [`appId: ${APP_ID}`, `name: Kitchen sink ${platform} route confirmation`, '---',
     '- launchApp:', '    clearState: true',
     '- extendedWaitUntil:', '    visible:', '      id: alias-result', '    timeout: 90000',
-    '- scrollUntilVisible:', '    element:', '      id: kitchen-alert-route-open', '    direction: DOWN',
-    // The last button cannot reach the center at the bottom scroll limit.
-    '    timeout: 30000', '    visibilityPercentage: 100', '    centerElement: false',
+    '- tapOn:', '    id: jump-alerts',
+    '- assertVisible:', '    id: kitchen-alert-route-open', '    enabled: true',
     '- tapOn:', '    id: kitchen-alert-route-open'];
   const visibleId = (id, text, extra = []) => flow.push('- assertVisible:', `    id: ${id}`,
     ...(text ? [`    text: ${exact(text)}`] : []), ...extra.map(value => '    ' + value));
