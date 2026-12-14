@@ -213,6 +213,7 @@ jobs:
       - name: Native Kotlin / Compose debug build (instruments + Vico charts)
         working-directory: ${{ runner.temp }}/nyc-tron-native-consumer/app/android
         run: |
+          node "$GITHUB_WORKSPACE/tooling/native/android-debug-metro.mjs"
           chmod +x ./gradlew
           ./gradlew assembleDebug --no-daemon --stacktrace
       - name: Native pointer capture and video owner are in the APK
