@@ -1,3 +1,4 @@
+import { launchKitchen } from './native-launch.mjs';
 import { isMainModule } from '../library-components.mjs';
 import { APP_ID } from './contracts.mjs';
 
@@ -12,8 +13,7 @@ const quote = JSON.stringify;
 export function sheetDialogNativeFlow(platform = 'ios') {
   if (platform !== 'ios' && platform !== 'android') throw new Error('Sheet and Dialog flow requires iOS or Android');
   const flow = [`appId: ${APP_ID}`, `name: Kitchen sink ${platform} Sheet and Dialog`, '---',
-    '- launchApp:', '    clearState: true',
-    '- extendedWaitUntil:', '    visible:', '      id: alias-result', '    timeout: 90000'];
+    ...launchKitchen];
   const add = (...lines) => flow.push(...lines);
   const tap = id => add('- tapOn:', `    id: ${id}`);
   const id = (command, target) => add(`- ${command}:`, `    id: ${quote(target)}`);

@@ -1,3 +1,4 @@
+import { launchKitchen } from './native-launch.mjs';
 import { isMainModule } from '../library-components.mjs';
 import { APP_ID } from './contracts.mjs';
 
@@ -15,8 +16,7 @@ const result = 'kitchen-alert-result';
 export function routeAlertNativeFlow(platform = 'ios') {
   if (platform !== 'ios' && platform !== 'android') throw new Error('Route alert flow requires iOS or Android');
   const flow = [`appId: ${APP_ID}`, `name: Kitchen sink ${platform} route confirmation`, '---',
-    '- launchApp:', '    clearState: true',
-    '- extendedWaitUntil:', '    visible:', '      id: alias-result', '    timeout: 90000',
+    ...launchKitchen,
     '- tapOn:', '    id: jump-alerts',
     '- assertVisible:', '    id: kitchen-alert-route-open', '    enabled: true',
     '- tapOn:', '    id: kitchen-alert-route-open'];
