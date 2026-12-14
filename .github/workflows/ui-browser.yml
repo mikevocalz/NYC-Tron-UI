@@ -31,7 +31,7 @@ jobs:
       - name: Install isolated browser test dependencies
         run: npm ci --ignore-scripts --no-audit --no-fund
       - name: Install Chromium
-        run: npx --no-install playwright install --with-deps chromium
+        run: bash install-chromium.sh
       # The editor controls and their pages moved to Nitro Forge with the controls
       # (packages/editor-controls/tests/browser there).
       - name: Exercise PrecisionScrubber, DragGrabHandle, content, form and navigation primitives, the studio shell, workspace, overlays, window chrome, media decoding and the reference app in React Native Web
@@ -61,7 +61,7 @@ jobs:
         run: node tooling/v2/browser-consumer.mjs --packs "$RUNNER_TEMP/packs" --destination "$RUNNER_TEMP/consumer"
       - name: Install isolated browser test dependencies
         working-directory: packages/ui/tests/browser
-        run: npm ci --ignore-scripts --no-audit --no-fund && npx --no-install playwright install --with-deps chromium
+        run: npm ci --ignore-scripts --no-audit --no-fund && bash install-chromium.sh
       - name: Run every rendered page against the installed archives
         working-directory: packages/ui/tests/browser
         env:
