@@ -123,14 +123,14 @@ export async function validateReleaseReadiness({ version, manifest, review, arti
 } = {}) {
   const channel = releaseChannel(version);
   validateDistributionRecord(review);
-  const v2Prerelease = usesV2ReleaseInventory(version);
-  const verify = v2Prerelease ? verifyV2ReleaseArchiveSet : verifyReleaseInventory;
+  const v2Inventory = usesV2ReleaseInventory(version);
+  const verify = v2Inventory ? verifyV2ReleaseArchiveSet : verifyReleaseInventory;
   const inventory = artifacts ? verify(artifacts, version, { rootDir }) : undefined;
   const hashes = artifacts ? [...releaseChecksums(readFileSync(join(artifacts, "SHA256SUMS"), "utf8"))] : [];
   const library = validateLibraryReadiness({ manifest, evidence, documentation, version, artifacts: { hashes } }, { rootDir, ...libraryOptions });
   if (channel === "prerelease") {
     const blockers = [...library.blockers];
-    if (!inventory) blockers.push((v2Prerelease ? "the twenty-one" : "the sixteen") + " actual release archives and SHA256SUMS are required");
+    if (!inventory) blockers.push((v2Inventory ? "the twenty-one" : "the sixteen") + " actual release archives and SHA256SUMS are required");
     if (requireLibrary && blockers.length) {
       const error = new Error("Release readiness: required library publication checks blocked: " + blockers.join("; "));
       error.report = {status:"blocked",channel,version,requireLibrary,library,inventory,blockers};
@@ -141,7 +141,7 @@ export async function validateReleaseReadiness({ version, manifest, review, arti
   }
   const blockers = [...library.blockers];
   if (review.status !== "approved") blockers.push("owner distribution review is pending");
-  if (!inventory) blockers.push("the sixteen actual release archives and SHA256SUMS are required");
+  if (!inventory) blockers.push((v2Inventory ? "the twenty-one" : "the sixteen") + " actual release archives and SHA256SUMS are required");
   if (blockers.length) {
     const error = new Error("Release readiness: stable publication blocked: " + blockers.join("; "));
     error.report = { status: "blocked", channel, version, library, inventory, blockers };

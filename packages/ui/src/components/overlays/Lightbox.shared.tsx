@@ -27,8 +27,9 @@ export interface LightboxLabels {
 }
 
 export interface LightboxProps extends Pick<DialogProps,
-  "title"|"safeAreaInsets"|"colorScheme"|"reduceMotion"|"size"|"testID"|"contentClassName"
+  "safeAreaInsets"|"colorScheme"|"reduceMotion"|"size"|"testID"|"contentClassName"
 > {
+  title:string;
   images:readonly (string|LightboxImage)[];
   /** A zero-based image index. Bounded on every open and when the list shrinks. */
   initialIndex?:number;

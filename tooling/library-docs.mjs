@@ -74,6 +74,28 @@ function example(c,v){const snapshot=snapshots.get(v?.snapshot);const required=(
  if(c.package==='@nyc-tron/ui'&&c.symbol==='Button')code=`import { Button } from ${JSON.stringify(c.importPath)};\n\nexport default function Example() {\n  return <Button title="Hello" onPress={() => {}} />;\n}\n`;
  if(c.package==='@nyc-tron/ui'&&c.symbol==='Card')code=`import { Text } from "react-native";\nimport { Card } from ${JSON.stringify(c.importPath)};\n\nexport default function Example() {\n  return <Card><Text>App-owned content</Text></Card>;\n}\n`;
  if(c.package==='@nyc-tron/ui'&&c.symbol==='TextField')code=`import { create } from "zustand";\nimport { TextField } from ${JSON.stringify(c.importPath)};\n\nconst useDraft = create<{ value: string; setValue: (value: string) => void }>((set) => ({ value: "", setValue: (value) => set({value}) }));\nexport default function Example() {\n  const value = useDraft(s => s.value);\n  const setValue = useDraft(s => s.setValue);\n  return <TextField id="name" label="Project name" value={value} onChangeText={setValue} />;\n}\n`;
+ if(c.package==='@nyc-tron/ui'&&c.symbol==='Dialog')code=`import { Text } from "react-native";
+import { create } from "zustand";
+import { Button } from "@nyc-tron/ui/components/Button";
+import { Dialog } from ${JSON.stringify(c.importPath)};
+
+const useReview = create<{ open: boolean; setOpen: (open: boolean) => void }>(set => ({
+  open: false,
+  setOpen: open => set({open}),
+}));
+
+export default function Example() {
+  const open = useReview(state => state.open);
+  const setOpen = useReview(state => state.setOpen);
+  return <>
+    <Button title="Review export settings" onPress={() => setOpen(true)} />
+    <Dialog open={open} onOpenChange={setOpen} accessibilityLabel="Export settings"
+      showCloseButton closeButtonLabel="Close export settings">
+      <Text>Exports include visible layers only.</Text>
+    </Dialog>
+  </>;
+}
+`;
  if(c.package==='@nyc-tron/ui'&&['NavigationRail','NavigationShell'].includes(c.symbol))code=`import { Text } from "react-native";\nimport { create } from "zustand";\nimport { NavigationRail${c.symbol==='NavigationShell'?', NavigationShell':''} } from ${JSON.stringify(c.importPath)};\n\nconst useSelection = create<{selected: string; select: (id:string) => void}>(set => ({selected: "overview", select: selected => set({selected})}));\nexport default function Example() {\n  const selected = useSelection(s => s.selected);\n  const select = useSelection(s => s.select);\n  const rail = <NavigationRail edge="left" items={[{id:"overview",label:"Overview"},{id:"details",label:"Details"}]} selectedId={selected} onSelectionChange={select} />;\n  return ${c.symbol==='NavigationShell'?'<NavigationShell edge="left" rail={rail}><Text>{selected}</Text></NavigationShell>':'rail'};\n}\n`;
 
  if(c.symbol==='WindowsNavigationHost')code=`import * as React from "react";\nimport { WindowsNavigationHost } from ${JSON.stringify(c.importPath)};\nimport { createWindowsNavigationBinding } from "@nyc-tron/windows-fluent-fabric/navigation-binding";\n\n// Requires the real RNW 0.85 Fabric native host.\nexport default function Example() {\n  const binding = React.useRef<ReturnType<typeof createWindowsNavigationBinding> | null>(null);\n  if (!binding.current) {\n    binding.current = createWindowsNavigationBinding();\n    binding.current.transport.setDestinations([{id:"overview",label:"Overview"}], []);\n    binding.current.transport.setSelectedId("overview");\n  }\n  React.useEffect(() => () => binding.current?.dispose(), []);\n  return <WindowsNavigationHost binding={binding.current} style={{width:300,height:420}} />;\n}\n`;

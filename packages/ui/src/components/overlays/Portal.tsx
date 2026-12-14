@@ -1,6 +1,6 @@
 import {Fragment,createContext,useContext,useId,useLayoutEffect,useRef,useSyncExternalStore,
   type ComponentRef,type ReactNode,type Ref} from "react";
-import {View,type ViewProps} from "react-native";
+import {StyleSheet,View,type ViewProps} from "react-native";
 import {createPortalStore,type PortalStore} from "./portal-store.ts";
 import {joinClasses} from "../styles.ts";
 export {createPortalStore,type PortalStore,type PortalEntry} from "./portal-store.ts";
@@ -59,7 +59,11 @@ export interface PortalHostProps extends Omit<ViewProps,"children"> {
   unstyled?:boolean;
 }
 
-const FILL={position:"absolute",top:0,right:0,bottom:0,left:0} as const;
+const portalStyles = StyleSheet.create({
+  fill: { position: "absolute", top: 0, right: 0, bottom: 0, left: 0 },
+  // RN Web compiles the parent and child pointer rules only for static styles.
+  passThrough: { pointerEvents: "box-none" },
+});
 
 /**
  * Draws every `Portal` that targets `name`, in the order they first mounted.
@@ -77,7 +81,7 @@ export function PortalHost({ref,name="root",fill=true,className,unstyled:_unstyl
   return (
     <View {...rest} ref={ref}
       // box-none: the layer itself never takes a touch; its children do.
-      style={[fill?FILL:undefined,{pointerEvents:"box-none"},style]}
+      style={[fill ? portalStyles.fill : undefined, portalStyles.passThrough, style]}
       {...{className:joinClasses(className)}}>
       {active?entries.map(entry=><Fragment key={entry.key}>{entry.node}</Fragment>):null}
     </View>

@@ -33,8 +33,9 @@ const desktopPackages = new Map([
 ]);
 const testedWorkspacePackages = new Set(["@nyc-tron/core", "@nyc-tron/ui"]);
 
-/** The v2 archive layout is authorized for the 2.0.0 prerelease line only. */
+/** The v2 archive layout is shared by 2.0.0 and its prereleases. */
 export function usesV2ReleaseInventory(version) {
+  if (version === "2.0.0") return true;
   const match = /^2\.0\.0-([0-9A-Za-z-]+(?:\.[0-9A-Za-z-]+)*)$/.exec(version);
   return Boolean(match && !match[1].split(".").some(part => /^0[0-9]+$/.test(part)));
 }
@@ -84,7 +85,7 @@ function packageInventory(rootDir, version, { release = false } = {}) {
         if (!inventory.has(name)) fail("missing required v2 workspace package: " + name);
       }
     } else if (inventory.size !== v1Names.size) {
-      fail("assembled v1 release cannot include v2 spatial provider archives; only 2.0.0 prereleases can include them");
+      fail("assembled v1 release cannot include v2 spatial provider archives; only 2.0.0 and its prereleases can include them");
     }
   }
   return { inventory, version: expectedVersion };
@@ -145,7 +146,7 @@ function addDesktopInventory(inventory, rootDir, version) {
 
 /** Verify v2 archive identities and exact hashes, including the isolated hosts. */
 export function verifyV2ReleaseArchiveSet(artifacts, version, { rootDir = root } = {}) {
-  if (!usesV2ReleaseInventory(version)) fail("the v2 archive inventory requires a 2.0.0 prerelease version");
+  if (!usesV2ReleaseInventory(version)) fail("the v2 archive inventory requires 2.0.0 or a prerelease of it");
   const { inventory } = packageInventory(rootDir, version, { release: true });
   const expected = addDesktopInventory(inventory, rootDir, version);
   const { records, checksumBytes } = inspectArchives(realpathSync(resolve(artifacts)), expected, { release: true, complete: true });

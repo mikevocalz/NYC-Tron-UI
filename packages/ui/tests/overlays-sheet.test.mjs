@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { requireCloseLabel, requireSheetTitle, resolveSnapPoints } from "../src/components/overlays/sheet-model.ts";
+import { adjacentSheetSnap, androidSheetSnap, isSheetSnapIndex, nearestSheetSnap, requireCloseLabel, requireSheetTitle, resolveSnapPoints, sheetPresentation, sheetSnapHeight, sheetViewport, visibleSheetSnapHeight } from "../src/components/overlays/sheet-model.ts";
 
 const pkg=JSON.parse(readFileSync(new URL("../package.json",import.meta.url),"utf8"));
 const src=p=>readFileSync(new URL("../src/components/overlays/"+p,import.meta.url),"utf8").replace(/\r\n/g,"\n");
@@ -31,50 +31,76 @@ test("title and close label are required, trimmed text",()=>{
   }
 });
 
-test("Sheet wraps the universal BottomSheet on every platform with token-styled content",()=>{
-  const t=src("Sheet.tsx");
-  assert.match(t,/import \{BottomSheet,Host,RNHostView,type BottomSheetProps\} from "@expo\/ui";/);
-  assert.doesNotMatch(t,/from ["']@expo\/ui\/(?:swift-ui|jetpack-compose)/,"one file for web and native: no native-only module");
-  assert.doesNotMatch(t,/vaul/);
-  for(const needle of [
-    "isPresented={open&&!held}","snapPoints={snaps}","contentPadding={0}","showDragIndicator={dismissible}",
-    "shouldDismissOnBackPress={dismissible}","shouldDismissOnClickOutside={dismissible}",
-    'containerColor={web?"var(--color-surface-raised)":undefined}',
-    '{$type:"interactiveDismissDisabled",isDisabled:true}',"modifiers={ios&&!dismissible?HOLD_OPEN_IOS:undefined}",
-    'useWebAriaPatch(root,"dialog",{"aria-label":name},"ancestor")',
-    'accessibilityRole="header"',"aria-level={2}",'accessibilityRole="button"',"accessibilityLabel={close}",
-    "minWidth:44,minHeight:44","bg-surface-raised","text-text","pe-2 ps-4","focus-visible:ring-focus",
-    "motion-reduce:transition-none",'keyboardShouldPersistTaps="handled"',
-    "requireSheetTitle(title)","requireCloseLabel(closeLabel)","resolveSnapPoints(snapPoints)",
-  ])assert.ok(t.includes(needle),needle);
-  assert.match(t,/if\(now\.dismissible\)\{now\.onOpenChange\(false\);return;\}/,"system closes only when dismissible");
-  assert.match(t,/onPress=\{\(\)=>latest\.current\.onOpenChange\(false\)\}/,"the close button always closes");
-  assert.doesNotMatch(t,/stopPropagation|preventDefault/,"the web drag tracker only listens");
-  assert.match(t,/const setRoot=useCallback\(\(next:ComponentRef<typeof View>\|null\)=>\{root\.current=next;setNode\(next\);\},\[\]\);/,
-    "the late-mounted web dialog content re-renders Sheet through the callback ref");
-  assert.match(t,/useImperativeHandle\(ref,\(\)=>node as ComponentRef<typeof View>,\[node\]\)/,"the app ref follows the content node");
-  assert.match(t,/useWebDrag\(node,open&&web&&!dismissible\)/,"drag listeners attach once the node exists");
-  assert.match(t,/\},\[active,node\]\);/);
-  for(const ev of ["pointerdown","pointermove","pointerup","pointercancel"])
-    assert.ok(t.includes(`addEventListener("${ev}"`)&&t.includes(`removeEventListener?.("${ev}"`),ev+" attached and removed");
-  assert.match(t,/const up=\(\)=>\{\n\s*if\(start===null\)return;\n\s*start=null;/,"a release ends the press, so hovering is not a drag");
-  assert.match(t,/clear=setTimeout\(\(\)=>\{clear=undefined;dragged\.current=false;\},0\)/,"the flag outlives the sheet's own pointerup only");
-  assert.doesNotMatch(t,/["'`]#[0-9A-Fa-f]{3,8}["'`]/,"no hardcoded color");
-  assert.doesNotMatch(t,/\b(pl|pr|ml|mr)-\d/,"logical spacing only");
-  assert.doesNotMatch(t,/from\s+["'](?:@nitro-forge\/|\.\.\/forge\/)/,"Forge free");
-  assert.doesNotMatch(t,/tailwind-variants|NightScope|district|\.\/tw["']/,"NYC-MON styling dropped");
-  for(const f of ["Sheet.tsx","Sheet.types.ts","sheet-model.ts"])assert.match(header(src(f)),PROVENANCE,f+" provenance");
-  const types=src("Sheet.types.ts");
-  for(const prop of ["open:boolean","onOpenChange:(open:boolean)=>void","title:string","children?:ReactNode",
-    "snapPoints?:readonly SheetSnapPoint[]","dismissible?:boolean","closeLabel:string"])assert.ok(types.includes(prop),prop);
+test("snap indices are explicit and navigation uses visual heights",()=>{
+  for(const index of [-1,1.1,NaN,Infinity,3])assert.equal(isSheetSnapIndex(index,3),false);
+  assert.equal(isSheetSnapIndex(0,0),false);
+  assert.equal(isSheetSnapIndex(2,3),true);
+  const heights=[760,380,520];
+  assert.equal(adjacentSheetSnap(heights,1,"ArrowUp"),2);
+  assert.equal(adjacentSheetSnap(heights,2,"ArrowDown"),1);
+  assert.equal(adjacentSheetSnap(heights,0,"Home"),1);
+  assert.equal(adjacentSheetSnap(heights,1,"End"),0);
+  assert.equal(adjacentSheetSnap(heights,1,"Escape"),1);
+  assert.equal(nearestSheetSnap(heights,450,1),1,"equal distances retain the current height");
+  assert.equal(nearestSheetSnap(heights,480,1),2);
 });
 
-test("package.json exports Sheet as one file for every platform",()=>{
+test("keyboard geometry fits the visible web viewport; Android uses its two anchors",()=>{
+  assert.deepEqual(sheetViewport(800,490,10),{height:490,bottom:300});
+  assert.deepEqual(sheetViewport(800,1000,-5),{height:800,bottom:0});
+  assert.deepEqual(sheetViewport(800,200,900),{height:0,bottom:0});
+  assert.equal(sheetSnapHeight("half",490),245);
+  assert.equal(sheetSnapHeight({height:600},490),490);
+  assert.equal(sheetSnapHeight({fraction:0.6},490),294);
+  assert.equal(androidSheetSnap("half",800),"partial");
+  assert.equal(androidSheetSnap("full",800),"expanded");
+  assert.equal(androidSheetSnap({height:450},800),"partial");
+  assert.equal(androidSheetSnap({fraction:0.75},800),"expanded");
+});
+
+test("an owner that rejects a native dismissal gets a fresh presentation",()=>{
+  const presented={phase:"presented",generation:3};
+  const closing=sheetPresentation(presented,{type:"closing",generation:3});
+  assert.deepEqual(closing,{phase:"dismissing",generation:3});
+  assert.equal(sheetPresentation(closing,{type:"sync",open:true}),closing,"wait for the native close to finish");
+  const closed=sheetPresentation(closing,{type:"closed",generation:3});
+  const reopened=sheetPresentation(closed,{type:"sync",open:true});
+  assert.deepEqual(reopened,{phase:"presented",generation:4});
+  assert.equal(sheetPresentation(reopened,{type:"closed",generation:3}),reopened,"late event cannot dismiss the fresh sheet");
+  assert.deepEqual(sheetPresentation(closed,{type:"sync",open:false}),{phase:"hidden",generation:4});
+});
+
+test("reopening during a programmatic native dismissal waits then honors the latest owner",()=>{
+  const presented={phase:"presented",generation:8};
+  const closing=sheetPresentation(presented,{type:"sync",open:false});
+  assert.deepEqual(closing,{phase:"dismissing",generation:8});
+  assert.equal(sheetPresentation(closing,{type:"sync",open:true}),closing);
+  const closed=sheetPresentation(closing,{type:"closed",generation:8});
+  assert.deepEqual(sheetPresentation(closed,{type:"sync",open:true}),{phase:"presented",generation:9});
+  assert.deepEqual(sheetPresentation(closed,{type:"sync",open:false}),{phase:"hidden",generation:9});
+});
+
+test("small web detents reserve the accessible chrome",()=>{
+  assert.equal(visibleSheetSnapHeight({height:1},800,52),52);
+  assert.equal(visibleSheetSnapHeight({fraction:0.001},800,96),96);
+  assert.equal(visibleSheetSnapHeight({height:1},40,52),40,"never exceeds the available viewport");
+});
+
+test("Sheet keeps independent, type-compatible platform entry points",()=>{
   const e=pkg.exports["./components/overlays/Sheet"];
   assert.deepEqual(e,{
     types:"./dist/components/overlays/Sheet.d.ts",
-    "react-native":"./dist/components/overlays/Sheet.js",
+    browser:"./dist/components/overlays/Sheet.js",
+    "react-native":"./dist/components/overlays/Sheet.native.js",
     default:"./dist/components/overlays/Sheet.js",
   });
-  assert.ok(!("vaul" in {...pkg.dependencies,...pkg.peerDependencies,...pkg.devDependencies}),"no vaul: the universal web sheet is a <dialog>");
+  const web=src("Sheet.tsx"),shared=src("Sheet.shared.tsx"),ios=src("Sheet.ios.tsx"),android=src("Sheet.android.tsx");
+  assert.doesNotMatch(web+shared,/from ["']@expo\/ui\/(?:swift-ui|jetpack-compose)/,"web is not linked to a native UI module");
+  assert.match(ios,/presentationDetents\(detents,\{selection:detents\[index\]/);
+  assert.match(android,/current\.expand\(\):current\.partialExpand\(\)/);
+  assert.match(android,/sheetGesturesEnabled=\{dismissible\}/);
+  assert.match(shared,/automaticallyAdjustKeyboardInsets=\{Platform\.OS==="ios"\}/);
+  assert.match(shared,/bodyMode==="custom"\?/);
+  assert.doesNotMatch(web+shared+ios+android,/\buseState\b|from\s+["']@nitro-forge/);
+  for(const f of ["Sheet.tsx","Sheet.types.ts","sheet-model.ts"])assert.match(header(src(f)),PROVENANCE,f+" provenance");
 });

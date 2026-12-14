@@ -1,0 +1,59 @@
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import test from 'node:test';
+import { ADAPTER_NAMES, adapterManifest } from '../expo59-adapters-consumer.mjs';
+import { adapterFlow } from '../expo59-adapters-proof.mjs';
+
+test('native adapter qualification keeps the instrument Expo range and overrides only the archived consumer peers', () => {
+  const manifest = adapterManifest({ dependencies: { react: '19.3.0' } });
+  assert.equal(manifest.dependencies.expo, '59.0.0');
+  assert.equal(manifest.dependencies['@expo/ui'], '59.0.0');
+  assert.equal(manifest.dependencies['react-native'], '0.89.0');
+  assert.equal(manifest.dependencies['react-native-nitro-modules'], '1.0.0-nightly.141.gd8c0fd3b1c0d');
+  assert.deepEqual(manifest.overrides['@nyc-tron/expo-controls'], { expo: '$expo', '@expo/ui': '$@expo/ui' });
+  for (const name of ['native-navigation', 'native-controls', 'native-charts']) {
+    assert.deepEqual(manifest.overrides['@nyc-tron/' + name], { '@expo/ui': '$@expo/ui' });
+  }
+  assert.equal(manifest.overrides['@nyc-tron/reserved-regions'], undefined);
+});
+
+test('native adapter fixture imports all four scoped adapter families and checks native results', () => {
+  const source = readFileSync(new URL('../expo59-adapters-app.tsx', import.meta.url), 'utf8');
+  const imports = new Set([...source.matchAll(/from '@nyc-tron\/([^/']+)/g)].map(match => match[1]));
+  assert.deepEqual([...imports].sort(), [...ADAPTER_NAMES].sort());
+  const flow = adapterFlow();
+  for (const expected of ['Quality: full', 'Menu action: flag', 'Destination: reports', 'Archive gain', 'Filter committed', 'Line chart', 'Column chart']) {
+    assert.ok(flow.includes(expected), expected);
+  }
+  assert.equal([...flow.matchAll(/- takeScreenshot:/g)].length, 4);
+});
+
+test('the filter probe requires XY coordinates to move, not just a commit callback', () => {
+  const source = readFileSync(new URL('../expo59-adapters-app.tsx', import.meta.url), 'utf8');
+  assert.match(source, /initialPoint = \{ x: 0\.05, y: 0\.05 \}/);
+  const predicate = source.match(/const filterChanged = (.+);/)?.[1];
+  assert.ok(predicate);
+  const moved = new Function('state', 'initialPoint', 'return (' + predicate + ');');
+  const initial = { x: 0.05, y: 0.05 };
+  assert.equal(moved(initial, initial), false);
+  assert.equal(moved({ x: 0.050001, y: 0.05 }, initial), false);
+  assert.equal(moved({ x: 0.15, y: 0.05 }, initial), true);
+  assert.equal(moved({ x: 0.05, y: 0.15 }, initial), true);
+  assert.match(source, /filterChanged \? 'Filter committed' : 'Filter waiting'/);
+  assert.match(adapterFlow(), /Filter waiting[\s\S]*?Archive filter[\s\S]*?Filter committed/);
+});
+
+test('the dedicated workflow runs both native hosts using producer-bound archives', () => {
+  const yaml = readFileSync(new URL('../../../.github/workflows/expo59-adapters.yml', import.meta.url), 'utf8');
+  const emulator = yaml.match(/android-emulator-runner@v2[\s\S]*?script: \|\r?\n((?: {12}[^\r\n]+\r?\n)+)/)?.[1];
+  assert.ok(emulator);
+  assert.equal(emulator.trim().split(/\r?\n/).length, 2);
+  for (const platform of ['android', 'ios']) {
+    assert.match(yaml, new RegExp('expo59-adapters-proof\\.mjs[^\\n]+ --platform ' + platform));
+  }
+  assert.match(yaml, /needs\.candidate\.outputs\.manifest_sha256/);
+  assert.match(yaml, /push:\n    branches: \[v2\/expo-59-adapter-qualification\]/);
+  assert.match(yaml, /assembleRelease/);
+  assert.match(yaml, /xcodebuild -workspace/);
+  assert.doesNotMatch(yaml, /continue-on-error/);
+});

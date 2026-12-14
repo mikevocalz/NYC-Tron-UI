@@ -6,7 +6,7 @@
     "exports": 214,
     "complete": 0,
     "open": 214,
-    "openChecks": 2456
+    "openChecks": 2455
   },
   "components": [
     {
@@ -8212,16 +8212,18 @@
       "checks": {
         "platforms": {
           "status": "open",
-          "reason": "Shared export target on web and native; source does not expose separate .native/.web targets at this public subpath. Need an applicability decision and Expo UI equivalent check.",
+          "reason": "Shared React Native FlatList owns virtualization and the viewport. Expo lazy-stack adapters offer separate host and recycling contracts. Chromium behavior is verified; native runtime evidence is still required.",
           "evidence": [
-            "packages/ui/src/components/data/VirtualList.tsx"
+            "packages/ui/src/components/data/VirtualList.tsx",
+            "docs/v2/virtual-list.md"
           ]
         },
         "api": {
           "status": "open",
-          "reason": "Review this export's declared control modes and ref; verify className/style/testID placement on the actual root. Source hits are file-level and may belong to companion exports.",
+          "reason": "Chromium verifies className, style and testID on the named viewport and exercises the nonanimated scrollToOffset ref with declared row geometry. Native ref and styling placement are not yet runtime verified.",
           "evidence": [
-            "packages/ui/src/components/data/VirtualList.tsx"
+            "packages/ui/src/components/data/VirtualList.tsx",
+            "packages/ui/tests/browser/virtual-list.spec.mjs"
           ]
         },
         "states": {
@@ -8241,31 +8243,36 @@
         },
         "accessibility": {
           "status": "open",
-          "reason": "Verify role/name/state/value and applicable keyboard, target size, focus, reduced-motion and RTL behavior. ARIA source occurrences are not an accessibility pass.",
+          "reason": "Chromium asserts list naming, row position and set size, visible focus, and Home/End. Need forced-colors, RTL and device screen-reader evidence.",
           "evidence": [
-            "packages/ui/src/components/data/VirtualList.tsx:31",
-            "packages/ui/src/components/data/VirtualList.tsx:37"
+            "packages/ui/tests/browser/virtual-list.spec.mjs"
           ]
         },
         "composition": {
           "status": "open",
-          "reason": "No known overlay or scroll-container contract from the export role; confirm applicability rather than treating no evidence as a pass."
+          "reason": "Fixed rows support distant nonanimated offset jumps in a bounded viewport. Variable rows still use measured offsets and may clamp distant jumps. Need nested scrolling and native keyboard-inset evidence.",
+          "evidence": [
+            "docs/v2/virtual-list.md"
+          ]
         },
         "spatial": {
           "status": "open",
           "reason": "No exact-revision run with this public import under a v2 spatial provider, and no per-export flat-only rationale found. Need spatial mount evidence or a scoped fallback reason."
         },
         "tests": {
-          "status": "open",
-          "reason": "Exact public import appears on a browser fixture route visited by a Playwright spec. No exact model test mapped; add behavior assertions or document why a model is inapplicable. No tests executed by this audit.",
+          "status": "met",
+          "reason": "Model assertions cover fixed offsets and invalid inputs. Chromium covers distant ref and keyboard scrolling in a windowed list, measured mixed-height rows, geometry changes, and the empty state.",
           "evidence": [
+            "packages/ui/tests/virtual-list-model.test.mjs",
+            "packages/ui/tests/browser/virtual-list.spec.mjs",
             "packages/ui/tests/browser/v2-starter-ports.spec.mjs"
           ]
         },
         "docs": {
           "status": "open",
-          "reason": "Generated route /components/ui-virtuallist-ee22c68d55/ and declaration-derived props metadata are indexed. Example status: platform example; runtime verification pending. Verify the example runs; skill points to the per-export registry rather than repeating every entry.",
+          "reason": "The scroll usage page shows the ref and explains fixed and variable rows. Generated props and agent index are present; the exact generated example still needs runtime verification.",
           "evidence": [
+            "docs/v2/virtual-list.md",
             "docs/library/documentation.json",
             "docs/api-signatures.json",
             "llms/ui-data.txt",

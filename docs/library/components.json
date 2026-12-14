@@ -50,15 +50,15 @@
   "inputs": [
     {
       "path": "docs/api-signatures.json",
-      "sha256": "184682ddbcff4d9177908589b08b5f78d8d436ad08b22cc8c48cbb49851e7b23"
+      "sha256": "b45f117380685157316e2a9106bd62d9bbee8bc9d52cfccce62910f6fe074308"
     },
     {
       "path": "docs/api-signatures-windows.json",
-      "sha256": "bc2b17af08ce181012e79b0941b9ba2e767585721c68ece1d4d5f3b1eaa2c8c3"
+      "sha256": "bd2fdb04a9ca67710209db5378c5ee97f2370cc0dc967446b50aaf1311184f73"
     },
     {
       "path": "docs/api-signatures-macos.json",
-      "sha256": "b3fa3e331b2650dcf85c15d638971b1742edd1d152f8f0b03dd6fe93d2ff5cb5"
+      "sha256": "f1133d0c0f51e23bc16051b0ea7560f744ffcbd7e94663cc85e040aca0d47051"
     },
     {
       "path": "docs/api-surface.json",
@@ -71,7 +71,7 @@
   ],
   "summary": {
     "packageCount": 21,
-    "publicSymbolExportCount": 1883,
+    "publicSymbolExportCount": 1885,
     "componentCount": 214,
     "declarationIdentityCount": 193,
     "proposedStable": 10,
@@ -15472,7 +15472,7 @@
       ]
     },
     {
-      "declarationIdentity": "@nyc-tron/core@1.0.0-rc.3/dist/overlays.d.ts#CommandMenuItem",
+      "declarationIdentity": "@nyc-tron/core@2.0.0-rc.1/dist/overlays.d.ts#CommandMenuItem",
       "reason": "external type-only declaration; not a React component value",
       "exports": [
         "@nyc-tron/windows-fluent-fabric/overlays#CommandMenuItem"
@@ -18759,6 +18759,13 @@
       ]
     },
     {
+      "declarationIdentity": "@nyc-tron/ui/dist/components/data/VirtualList.d.ts#VirtualListHandle",
+      "reason": "type-only declaration",
+      "exports": [
+        "@nyc-tron/ui/components/data/VirtualList#VirtualListHandle"
+      ]
+    },
+    {
       "declarationIdentity": "@nyc-tron/ui/dist/components/data/VirtualList.d.ts#VirtualListProps",
       "reason": "type-only declaration",
       "exports": [
@@ -20304,6 +20311,13 @@
       "reason": "type-only declaration",
       "exports": [
         "@nyc-tron/ui/components/overlays/Portal#PortalProviderProps"
+      ]
+    },
+    {
+      "declarationIdentity": "@nyc-tron/ui/dist/components/overlays/Sheet.types.d.ts#SheetController",
+      "reason": "type-only declaration",
+      "exports": [
+        "@nyc-tron/ui/components/overlays/Sheet#SheetController"
       ]
     },
     {

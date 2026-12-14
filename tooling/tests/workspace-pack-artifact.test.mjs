@@ -197,7 +197,7 @@ test("versioned prerelease assembly requires 19 exact workspace archives and bot
   assert.throws(() => f.verify({ release: true }), /archive package identity.*version differs/);
 });
 
-test("fresh release packing keeps tested archives out and limits spatial providers to the 2.0.0 prerelease line", t => {
+test("fresh release packing keeps tested archives out and limits spatial providers to the 2.0.0 release line", t => {
   const v1 = fixture(t, { spatial: [], version: "1.0.0-rc.3" });
   const v2 = fixture(t, { spatial: spatialPackages, version: "2.0.0-alpha.1" });
   const incomplete = fixture(t, { spatial: spatialPackages.slice(1), version: "2.0.0-alpha.1" });
@@ -211,9 +211,10 @@ test("fresh release packing keeps tested archives out and limits spatial provide
     assert.equal(fresh(v2).includes(excluded), false);
   }
   assert.throws(() => fresh(incomplete), /missing required v2 workspace package/);
-  assert.throws(() => fresh(stable), /only 2\.0\.0 prereleases/);
+  assert.deepEqual(fresh(stable), fresh(v2));
+  assert.equal(usesV2ReleaseInventory("2.0.0"), true);
   assert.equal(usesV2ReleaseInventory("2.0.0-alpha.1"), true);
-  for (const invalid of ["2.0.0", "2.0.0-alpha.01", "2.0.1-alpha.1", "1.0.0-rc.3", "2.0.0-alpha..1"]) {
+  for (const invalid of ["2.0.0-alpha.01", "2.0.1-alpha.1", "1.0.0-rc.3", "2.0.0-alpha..1"]) {
     assert.equal(usesV2ReleaseInventory(invalid), false);
   }
 });

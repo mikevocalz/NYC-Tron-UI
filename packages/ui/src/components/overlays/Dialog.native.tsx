@@ -11,9 +11,10 @@ import {Platform,ScrollView,Text,View,useWindowDimensions} from "react-native";
 import {BottomSheet,Host,RNHostView} from "@expo/ui";
 import {interactiveDismissDisabled} from "@expo/ui/swift-ui/modifiers";
 import {BasicAlertDialog,RNHostView as ComposeHostView} from "@expo/ui/jetpack-compose";
-import {canDismiss,composeDialogProperties,dialogMaxWidth,type DialogDismissReason} from "./dialog-model.ts";
+import {canDismiss,composeDialogProperties,dialogMaxWidth,dialogNaming,type DialogDismissReason} from "./dialog-model.ts";
 import type {DialogProps} from "./Dialog.types.ts";
 import {Dialog as KitDialog} from "./Dialog.web.tsx";
+import {Button} from "../Button.tsx";
 import {joinClasses} from "../styles.ts";
 export type {DialogProps,DialogDismissReason,DialogInsets,DialogSize} from "./Dialog.types.ts";
 
@@ -48,9 +49,11 @@ export function Dialog(props:DialogProps){
 }
 
 function SystemDialog({
-  ref,open,onOpenChange,title,description,children,footer,dismissible=true,closeOnBackdrop,busy=false,size="md",
+  ref,open,onOpenChange,title,accessibilityLabel,showCloseButton=false,closeButtonLabel="Close",description,children,footer,
+  dismissible=true,closeOnBackdrop,busy=false,size="md",
   onDismiss,testID,contentClassName,titleClassName,descriptionClassName,bodyClassName,footerClassName,unstyled=false,colorScheme,
 }:DialogProps){
+  const name=dialogNaming(title,accessibilityLabel,open);
   const maxWidth=dialogMaxWidth(size);
   const screen=useWindowDimensions();
   const styled=!unstyled;
@@ -68,15 +71,25 @@ function SystemDialog({
   const width=ios?Math.min(screen.width,maxWidth+2*GUTTER):Math.max(1,Math.min(maxWidth,screen.width-2*GUTTER));
   const panel=(
     <View ref={ref} testID={testID} accessibilityState={{busy}}
+      accessibilityViewIsModal onAccessibilityEscape={()=>request("escape")}
       style={{width,maxHeight:Math.max(1,screen.height-2*GUTTER)}}
       {...{className:joinClasses(styled&&"bg-surface-raised",styled&&!ios&&"rounded-card border border-border",contentClassName)}}>
-      <View {...{className:joinClasses(styled&&"gap-2 px-6 pt-6",styled&&!children&&!footer&&"pb-6")}}>
-        <Text accessibilityRole="header"
-          {...{className:joinClasses(styled&&"text-lg font-semibold leading-6 text-text",titleClassName)}}>{title}</Text>
-        {description?(
-          <Text {...{className:joinClasses(styled&&"text-sm leading-5 text-text-muted",descriptionClassName)}}>{description}</Text>
-        ):null}
-      </View>
+      {/* Name a separate accessibility element so the panel's actions remain reachable. */}
+      {!name.heading&&name.label?<View accessible collapsable={false} accessibilityRole="header"
+        accessibilityLabel={name.label} style={{position:"absolute",top:0,start:0,width:1,height:1}}/>:null}
+      {name.heading||description||showCloseButton?(
+        <View {...{className:joinClasses(styled&&"gap-2 px-6 pt-6",styled&&!children&&!footer&&"pb-6")}}>
+          {name.heading||showCloseButton?(
+            <View {...{className:joinClasses("flex-row flex-wrap items-center justify-end",styled&&"gap-2")}}>
+              {name.heading?<Text accessible accessibilityRole="header" accessibilityLabel={name.label}
+                {...{className:joinClasses("grow shrink basis-0",styled&&"text-lg font-semibold leading-6 text-text",titleClassName)}}>{name.heading}</Text>:null}
+              {showCloseButton?<Button title={closeButtonLabel} variant="secondary" targetSize={44}
+                unstyled={unstyled} disabled={busy} onPress={()=>request("action")}/>:null}
+            </View>
+          ):null}
+          {description?<Text {...{className:joinClasses(styled&&"text-sm leading-5 text-text-muted",descriptionClassName)}}>{description}</Text>:null}
+        </View>
+      ):null}
       {children?(
         <ScrollView style={{flexGrow:0,flexShrink:1}} keyboardShouldPersistTaps="handled"
           {...{contentContainerClassName:joinClasses(styled&&"px-6 pt-4",styled&&!footer&&"pb-6",bodyClassName)}}>

@@ -1,6 +1,6 @@
 {
   "name": "@nyc-tron/ui",
-  "version": "1.0.0-rc.3",
+  "version": "2.0.0-rc.1",
   "private": true,
   "license": "MIT",
   "repository": {
@@ -438,7 +438,8 @@
     },
     "./components/overlays/Sheet": {
       "types": "./dist/components/overlays/Sheet.d.ts",
-      "react-native": "./dist/components/overlays/Sheet.js",
+      "browser": "./dist/components/overlays/Sheet.js",
+      "react-native": "./dist/components/overlays/Sheet.native.js",
       "default": "./dist/components/overlays/Sheet.js"
     },
     "./components/overlays/AlertDialog": {
