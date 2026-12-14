@@ -2,6 +2,9 @@ import { isMainModule } from '../library-components.mjs';
 import { APP_ID } from './contracts.mjs';
 
 export const SHEET_DIALOG_SCREENSHOTS = Object.freeze(['sheet-half', 'sheet-full', 'sheet-keyboard-action', 'titleless-dialog']);
+export const androidSheetFrames = ['sheet-half', 'sheet-full', 'sheet-half-repeat', 'sheet-full-repeat'];
+export const sheetScreenshots = platform => platform === 'android'
+  ? [...androidSheetFrames, ...SHEET_DIALOG_SCREENSHOTS.slice(2)] : SHEET_DIALOG_SCREENSHOTS;
 export const SHEET_DRAFT = Object.freeze({ departure: 'Oak Square', destination: 'Town Hall' });
 const exact = text => '^' + text.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '$';
 const quote = JSON.stringify;
@@ -48,13 +51,14 @@ export function sheetDialogNativeFlow(platform = 'ios') {
   capture(SHEET_DIALOG_SCREENSHOTS[0]);
   snap('full', 'Full height');
   frame(2, 'full');
-  // An expanded sheet either moves its top edge up or exposes a taller content
-  // root. React Native can report origin relative to a separate modal window.
+  // The Compose content root stays at window-local zero. native-proof verifies
+  // all four Android positions directly from the captured drag handles.
   capture(SHEET_DIALOG_SCREENSHOTS[1]);
-  confirm('output.half[0] - output.full[0] >= 40 || output.full[1] - output.half[1] >= 40');
+  if (platform === 'ios') confirm('output.half[0] - output.full[0] >= 40 || output.full[1] - output.half[1] >= 40');
   snap('half', 'Half height');
   frame(3, 'halfAgain');
-  confirm('Math.abs(output.half[0] - output.halfAgain[0]) <= 12 && Math.abs(output.half[1] - output.halfAgain[1]) <= 12');
+  if (platform === 'android') capture(androidSheetFrames[2]);
+  else confirm('Math.abs(output.half[0] - output.halfAgain[0]) <= 12 && Math.abs(output.half[1] - output.halfAgain[1]) <= 12');
   snap('full', 'Full height');
   add('- waitForAnimationToEnd:', '    timeout: 10000');
   scrollTap('kitchen-sheet-dismiss');
@@ -64,7 +68,8 @@ export function sheetDialogNativeFlow(platform = 'ios') {
 
   scrollTap('kitchen-sheet-open-full', 'UP');
   frame(4, 'fullAgain');
-  confirm('Math.abs(output.full[0] - output.fullAgain[0]) <= 12 && Math.abs(output.full[1] - output.fullAgain[1]) <= 12');
+  if (platform === 'android') capture(androidSheetFrames[3]);
+  else confirm('Math.abs(output.full[0] - output.fullAgain[0]) <= 12 && Math.abs(output.full[1] - output.fullAgain[1]) <= 12');
   id('assertNotVisible', keyboard);
   scrollTap('kitchen-sheet-departure');
   id('assertVisible', keyboard);

@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import { readFileSync } from 'node:fs';
-import { SHEET_DIALOG_SCREENSHOTS, SHEET_DRAFT, sheetDialogNativeFlow } from './native-flow-sheet-dialog.mjs';
+import { sheetScreenshots, SHEET_DRAFT, sheetDialogNativeFlow } from './native-flow-sheet-dialog.mjs';
 
 const read = path => readFileSync(new URL(path, import.meta.url), 'utf8');
 const steps = platform => sheetDialogNativeFlow(platform).split(/\n(?=- )/).slice(1).map(step => step.trimEnd());
@@ -26,9 +26,15 @@ for (const [platform, keyboard] of [
       assert.match(flow[sampleIndex - 2], new RegExp(`Sheet frame ${index + 1}: `));
       assert.equal(flow[sampleIndex - 1], '- copyTextFrom:\n    id: kitchen-sheet-frame');
     }
-    assert.ok(flow.some(step => step.startsWith('- assertTrue:') && step.includes('output.full[1] - output.half[1] >= 40')));
-    assert.ok(flow.some(step => step.startsWith('- assertTrue:') && step.includes('output.halfAgain[1]')));
-    assert.ok(flow.some(step => step.startsWith('- assertTrue:') && step.includes('output.fullAgain[1]')));
+    if (platform === 'android') {
+      assert.equal(flow[halfAgain + 1], '- takeScreenshot: sheet-half-repeat');
+      assert.equal(flow[fullAgain + 1], '- takeScreenshot: sheet-full-repeat');
+      assert.match(read('./native-proof.mjs'), /handlePositions: verifySheetPositions/);
+    } else {
+      assert.ok(flow.some(step => step.startsWith('- assertTrue:') && step.includes('output.full[1] - output.half[1] >= 40')));
+      assert.ok(flow.some(step => step.startsWith('- assertTrue:') && step.includes('output.halfAgain[1]')));
+      assert.ok(flow.some(step => step.startsWith('- assertTrue:') && step.includes('output.fullAgain[1]')));
+    }
     const dismiss = flow.indexOf(tap('kitchen-sheet-dismiss'));
     assert.ok(dismiss > halfAgain && dismiss < fullAgain);
     assert.equal(flow[dismiss + 1], byId('assertNotVisible', 'kitchen-route-sheet'));
@@ -71,7 +77,7 @@ for (const [platform, keyboard] of [
       byId('assertNotVisible', 'kitchen-titleless-dialog'),
     ]);
     assert.match(flow.at(-1), /id: kitchen-dialog-result\n    text: "\^Review closed with Close review/);
-    assert.deepEqual(flow.filter(step => step.startsWith('- takeScreenshot: ')), SHEET_DIALOG_SCREENSHOTS.map(name => '- takeScreenshot: ' + name));
+    assert.deepEqual(flow.filter(step => step.startsWith('- takeScreenshot: ')), sheetScreenshots(platform).map(name => '- takeScreenshot: ' + name));
   });
 }
 
@@ -96,4 +102,18 @@ test('all supplemental outputs remain separate from the import contract receipts
   const writer = proof.slice(proof.indexOf('function proveSheetDialog'), proof.indexOf('export function proveNative'));
   assert.match(writer, /'sheet-dialog-results\.json'/);
   assert.doesNotMatch(writer, /'ios\.json'|'android\.json'|COMPONENT_CONTRACTS/);
+});
+
+import { verifySheetPositions } from './android-sheet-geometry.mjs';
+test('Compose handle proof rejects unchanged, reversed, drifting and missing positions', () => {
+  function image(top) {
+    const width = 320, height = 640, data = new Uint8ClampedArray(width * height * 4);
+    for (let y = top; y < top + 4; y++) data.fill(200, (width*y+144)*4, (width*y+176)*4);
+    return { width, height, data };
+  }
+  const verify = (...rows) => verifySheetPositions(rows.map(image));
+  assert.deepEqual(verify(342,46,343,45), {half:342,full:46,halfAgain:343,fullAgain:45});
+  for (const rows of [[342,342,342,342],[46,342,46,342],[342,46,310,46],[342,46,342,0]]) {
+    assert.throws(() => verify(...rows), /Android sheet/);
+  }
 });
