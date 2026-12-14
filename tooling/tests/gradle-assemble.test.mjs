@@ -17,6 +17,7 @@ function reactNativeSettings() {
 
 for (const [scenario, expected, calls] of [
   ['local', 0, 2], ['compiler-error', 17, 1], ['failed-rebuild', 37, 2],
+  ['kotlin-retry', 0, 3], ['kotlin-down', 41, 4], ['kotlin-first', 0, 2],
   ['unknown-settings', 0, 2], ['other-jdk', 0, 2],
 ]) {
   test('Android Gradle recovery: ' + scenario, { skip: process.platform !== 'linux' }, t => {
@@ -35,10 +36,18 @@ for (const [scenario, expected, calls] of [
 echo "$*" >> calls
 [[ "$1" == assembleRelease && "$2" == --no-daemon ]]
 if [[ "$SCENARIO" == compiler-error ]]; then exit 17; fi
-if [[ $# == 2 ]]; then
+attempt=$(wc -l < calls)
+if [[ "$SCENARIO" == kotlin-first ]]; then
+  grep -q foojay "$SETTINGS"
+  if [[ "$attempt" == 2 ]]; then exit 0; fi
+elif [[ $# == 2 ]]; then
   echo "Settings file '$SETTINGS' line: 16"
   echo "could not resolve plugin artifact 'org.gradle.toolchains.foojay-resolver-convention:org.gradle.toolchains.foojay-resolver-convention.gradle.plugin:1.0.0'"
   exit 1
+fi
+if [[ "$SCENARIO" == kotlin-down || "$SCENARIO" == kotlin-first || ( "$SCENARIO" == kotlin-retry && "$attempt" == 2 ) ]]; then
+  echo "could not resolve plugin artifact 'org.jetbrains.kotlin.jvm:org.jetbrains.kotlin.jvm.gradle.plugin:2.3.21'"
+  exit 41
 fi
 if [[ "$SCENARIO" == other-jdk || "$SCENARIO" == unknown-settings ]]; then
   [[ "$3" == --refresh-dependencies ]]

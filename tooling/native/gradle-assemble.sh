@@ -9,7 +9,26 @@ cleanup() {
   rm -rf "$tmp"
 }
 trap cleanup EXIT
-if ./gradlew "$@" 2>&1 | tee "$tmp/log"; then
+# Maven Central can temporarily fail to serve the Kotlin plugin marker.
+# Retry only that resolution error, preserving the pinned version, repositories
+# and command arguments. A compiler or task failure must return immediately.
+assemble() {
+  local delay status
+  for delay in 0 20 60; do
+    if (( delay )); then
+      echo "Kotlin plugin resolution failed. Retrying in ${delay}s." >&2
+      sleep "$delay"
+    fi
+    if ./gradlew "$@" 2>&1 | tee "$tmp/log"; then
+      return 0
+    else
+      status=$?
+    fi
+    grep -Fq "could not resolve plugin artifact 'org.jetbrains.kotlin.jvm:org.jetbrains.kotlin.jvm.gradle.plugin:2.3.21'" "$tmp/log" || return "$status"
+  done
+  return "$status"
+}
+if assemble "$@"; then
   exit 0
 else
   status=$?
@@ -32,9 +51,9 @@ if [[ -n "${RUNNER_TEMP:-}" && "$settings" == "$RUNNER_TEMP/"* &&
   cp "$settings" "$tmp/settings"
   restore=true
   sed '/^plugins { id("org\.gradle\.toolchains\.foojay-resolver-convention")/d' "$tmp/settings" > "$settings"
-  ./gradlew "$@" -Porg.gradle.java.installations.auto-download=false
+  assemble "$@" -Porg.gradle.java.installations.auto-download=false
 else
   echo 'Retrying Gradle after Foojay plugin resolution failed.' >&2
   sleep 15
-  ./gradlew "$@" --refresh-dependencies
+  assemble "$@" --refresh-dependencies
 fi
