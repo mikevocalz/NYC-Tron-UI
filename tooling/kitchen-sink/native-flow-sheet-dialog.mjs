@@ -77,7 +77,9 @@ export function sheetDialogNativeFlow(platform = 'ios') {
   // The action must start out of view. A scroll followed by an already-visible
   // button would not establish that the keyboard stayed up during scrolling.
   id('assertNotVisible', save);
-  scroll(save);
+  // On iOS the accessibility tree includes buttons covered by the software keyboard.
+  // Center the target in the upper, unobscured part of the pinned simulator.
+  scroll(save, 'DOWN', platform === 'ios');
   id('assertVisible', keyboard);
   id('assertVisible', save);
   capture(SHEET_DIALOG_SCREENSHOTS[2]);

@@ -109,7 +109,7 @@ function touchingRecapCancels(lines, appId) {
  * The one Recap digitizer in the window that backboardd refused, then removed
  * with no contact, before XCTest confirmed the touch. Null on any ambiguity.
  */
-function droppedRecapTap(lines) {
+function droppedRecapTap(lines, trailing = []) {
   const added = lines.filter(line => /backboardd.*Service added: IOHIDService.*transport:Recap/.test(line.text));
   if (added.length !== 1) return null;
   const [recap] = added, sender = recap.text.match(/\bid:0x([\da-f]+)\s/i)?.[1]?.toLowerCase();
@@ -121,11 +121,23 @@ function droppedRecapTap(lines) {
   const ignored = lines.find(line => line.at >= unknown.at &&
     /backboardd.*ignoring digitizer event for display <main> from unsupported service:/.test(line.text) &&
     serviceId.test(line.text) && senderId.test(line.text));
-  const cancels = lines.filter(line => line.at >= recap.at && /backboardd.*cancel -- digitizer did disappear:/.test(line.text) && senderId.test(line.text));
+  // Under load backboardd can log removal during the assertion. Only accept
+  // delayed cleanup if the tap itself contains the refusal AND XCTest timeout.
+  const cancels = [...lines, ...trailing].filter(line => line.at >= recap.at && /backboardd.*cancel -- digitizer did disappear:/.test(line.text) && senderId.test(line.text));
   // A cancelled contact means the touch reached a destination: that is the other rule, never this one.
   if (!ignored || cancels.length !== 1 || !/contacts: contacts: \[\]; destinations: \[\];/.test(cancels[0].text)) return null;
   const [cancelled] = cancels;
-  if (cancelled.at < ignored.at || cancelled.at - recap.at > recapConfirmationIntervalMs) return null;
+  if (cancelled.at < ignored.at) return null;
+  if (cancelled.at - recap.at > recapConfirmationIntervalMs) {
+    const removed = trailing.find(line => line.at <= cancelled.at && cancelled.at - line.at <= 250 &&
+      /backboardd.*Service removed: IOHIDService.*transport:Recap/.test(line.text) && serviceId.test(line.text));
+    const timeout = lines.find(line => line.at >= ignored.at &&
+      /testmanagerd.*Timed out after waiting 5\.0s for TouchEventsCompleted/.test(line.text));
+    if (!removed || !timeout || ignored.at - recap.at > recapConfirmationIntervalMs ||
+        trailing.some(line => /Service added: IOHIDService.*transport:Recap/.test(line.text))) return null;
+    return { senderId: "0x" + sender, createdToCancelledMs: cancelled.at - recap.at,
+      evidence: { recap, unknown, ignored, cancelled, removed, unconfirmed: timeout } };
+  }
   const unconfirmed = lines.find(line => line.at >= cancelled.at &&
     /testmanagerd.*Timed out after waiting 5\.0s for TouchEventsCompleted/.test(line.text));
   if (!unconfirmed) return null;
@@ -152,7 +164,7 @@ export function classifyInitialUiTransportFailure({ platform, flow, commands, si
       !/^[A-Za-z][A-Za-z0-9_]*(?:\.[A-Za-z0-9_]+)+$/.test(appId ?? "")) return null;
   const execution = executed(commands);
   if (platform === "android") {
-    if (flow !== "settings" || execution.length !== 1 || !isLaunch(execution[0], appId, "FAILED") ||
+    if (!["settings", "editor"].includes(flow) || execution.length !== 1 || !isLaunch(execution[0], appId, "FAILED") ||
         !/^emulator-\d+$/.test(deviceId ?? "")) return null;
     const expected = "Command failed (host:transport:" + deviceId + "): device offline";
     if (execution[0].metadata.error?.message !== expected) return null;
@@ -181,7 +193,10 @@ export function classifyInitialUiTransportFailure({ platform, flow, commands, si
   // No contact reached the app. Recover only when backboardd refused the one
   // Recap digitizer and the app's own tree proves it never left the pre-tap route.
   if (!spec.preTapPanel) return null;
-  const dropped = droppedRecapTap(lines), shown = screen(failureHierarchy, assertion);
+  const { timestamp, duration } = assertion.metadata;
+  const trailing = Number.isSafeInteger(duration) && duration > 0 && duration <= 30000
+    ? timedLines(simulatorLog, Math.max(window.end + 1, timestamp), timestamp + duration) : [];
+  const dropped = droppedRecapTap(lines, trailing), shown = screen(failureHierarchy, assertion);
   if (!dropped || !shown) return null;
   const panels = shown.ids.filter(id => id.startsWith("reference-panel-"));
   if (panels.length !== 1 || panels[0] !== spec.preTapPanel || shown.labels.has(spec.destination) || !shown.labels.has(spec.tap)) return null;

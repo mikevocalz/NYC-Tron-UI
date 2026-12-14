@@ -161,7 +161,7 @@ try {
     run(adb, [...args, "install", "-r", artifact], { timeout: 120000, log: "install.log" });
     stopApp = () => { run(adb, [...args, "shell", "am", "force-stop", bundle], { optional: true }); };
     launch = () => { stopApp(); run(adb, [...args, "shell", "am", "start", "-n", bundle + "/.MainActivity"]); };
-    recoverAndroidTransport = async () => {
+    recoverAndroidTransport = async name => {
       await waitFor(() => run(adb, [...args, "get-state"], { optional: true, timeout: 5000 }).trim() === "device" &&
         run(adb, [...args, "shell", "getprop", "sys.boot_completed"], { optional: true, timeout: 5000 }).trim() === "1",
       "the same Android emulator's actual ADB transport", 60000);
@@ -178,7 +178,7 @@ try {
         return /^\d+(?:\s+\d+)*$/.test(pid) && activity.split(/\r?\n/).some(line =>
           /(?:topResumedActivity|mResumedActivity)/.test(line) && line.includes(bundle + "/.MainActivity"));
       }, "the same Android candidate's resumed Activity", 30000);
-      const file = "android-transport-recovery-ready.json";
+      const file = (name === "settings" ? "" : name + "-") + "android-transport-recovery-ready.json";
       writeFileSync(join(output, file), JSON.stringify({ platform, deviceId, appId: bundle, pid, reverse,
         resumedActivity: activity.split(/\r?\n/).filter(line => /(?:topResumedActivity|mResumedActivity)/.test(line)),
         observedAt: new Date().toISOString() }, null, 2) + "\n");
@@ -228,7 +228,7 @@ try {
       classify: () => initialTransportFailure(name),
       recover: async (eligibility, error) => {
         recoveryReceipt = retainInitialUiTransportFailure({ output, flow: name, eligibility, error, sourceCommit: revision, nativeArtifact });
-        if (platform === "android") recoveryReceipt.readiness = await recoverAndroidTransport();
+        if (platform === "android") recoveryReceipt.readiness = await recoverAndroidTransport(name);
         // The app counted the OS-cancelled stroke; its counters only reset with a
         // fresh process. Same installed binary and Metro session, no data reset.
         if (name === "pointer") { launch(); recoveryReceipt.relaunch = "simctl launch --terminate-running-process"; }

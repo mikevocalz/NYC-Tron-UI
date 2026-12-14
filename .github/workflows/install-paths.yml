@@ -259,7 +259,7 @@ jobs:
           disable-animations: true
           script: |
             adb install -r "$(find $RUNNER_TEMP/ip/app/android/app/build/outputs/apk/release -name '*.apk' | head -1)"
-            cd $RUNNER_TEMP/ip && $RUNNER_TEMP/maestro/maestro/bin/maestro test $RUNNER_TEMP/ip/flow.yaml --test-output-dir $RUNNER_TEMP/ip/maestro
+            cd "$RUNNER_TEMP/ip" && node "$GITHUB_WORKSPACE/tooling/install-paths/android-launch.mjs" "$RUNNER_TEMP/maestro/maestro/bin/maestro"
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -271,6 +271,7 @@ jobs:
             ${{ runner.temp }}/ip/*.log
             ${{ runner.temp }}/ip/flow.yaml
             ${{ runner.temp }}/ip/*.png
+            ${{ runner.temp }}/ip/maestro-initial-offline/
             ${{ runner.temp }}/ip/maestro/
             ${{ runner.temp }}/ip/app/package.json
             ${{ runner.temp }}/ip/app/package-lock.json

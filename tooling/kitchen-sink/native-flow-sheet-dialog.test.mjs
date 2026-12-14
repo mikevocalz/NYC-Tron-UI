@@ -45,7 +45,8 @@ for (const [platform, keyboard] of [
     const hiddenAction = flow.indexOf(byId('assertNotVisible', save));
     assert.ok(hiddenAction > first);
     assert.equal(flow[hiddenAction - 1], sawKeyboard);
-    assert.match(flow[hiddenAction + 1], /- scrollUntilVisible:\n    element:\n      id: kitchen-sheet-save[\s\S]*visibilityPercentage: 100\n    centerElement: false$/);
+    assert.match(flow[hiddenAction + 1], /- scrollUntilVisible:\n    element:\n      id: kitchen-sheet-save[\s\S]*visibilityPercentage: 100\n    centerElement: (true|false)$/);
+    assert.ok(flow[hiddenAction + 1].endsWith('centerElement: ' + (platform === 'ios')));
     assert.deepEqual(flow.slice(hiddenAction + 2, hiddenAction + 9), [
       sawKeyboard,
       byId('assertVisible', save),

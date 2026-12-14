@@ -145,7 +145,9 @@ export function OverlayFixtures() {
           placeholder="Enter starting point" value={state.departure} onChangeText={departure => store.setState({ departure })} />
         <TextField id="overlays-destination" testID="kitchen-sheet-destination" label="Destination"
           placeholder="Enter destination" value={state.destination} onChangeText={destination => store.setState({ destination })} />
-        {native && <View style={{ minHeight: viewportHeight * 0.45 }} {...classes('gap-3')}>
+        {/* XCTest reports controls behind the keyboard as visible. Keep Add route
+            beyond the entire display until the user scrolls the long form. */}
+        {native && <View style={{ minHeight: viewportHeight * (Platform.OS === 'ios' ? 0.85 : 0.45) }} {...classes('gap-3')}>
           <Text accessibilityRole="header" {...classes('text-base font-semibold text-text')}>Prepare the visit</Text>
           <Text {...classes('text-base leading-6 text-text-muted')}>Check the entrance and opening hours before leaving. Note the closest accessible door, lifts and places to take a break.</Text>
           <Text {...classes('text-base leading-6 text-text-muted')}>If the main entrance is closed, record the alternative route and tell the group where to meet.</Text>

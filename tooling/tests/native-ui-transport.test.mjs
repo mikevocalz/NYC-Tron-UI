@@ -42,6 +42,7 @@ const editorLog = [
 const editor = () => ({ platform: "ios", flow: "editor", appId, deviceId: "FCC5F673-7BEC-4A7D-8F2A-4DC35E2668EC", commands: editorCommands(), simulatorLog: editorLog });
 
 test("Android recovery requires the exact initial launch transport failure before any app assertion", () => {
+  assert.equal(classify({ ...android(), flow: "editor" }).kind, "android-initial-launch-device-offline");
   assert.equal(classify(android()).kind, "android-initial-launch-device-offline");
   for (const change of [
     input => { input.commands.unshift(visible("Library")); },
@@ -50,7 +51,7 @@ test("Android recovery requires the exact initial launch transport failure befor
     input => { input.commands[0].command.launchAppCommand.appId = "com.other.app"; },
     input => { input.commands[0].command.launchAppCommand.clearState = true; },
     input => { input.deviceId = "emulator-5556"; },
-    input => { input.flow = "editor"; },
+    input => { input.flow = "pointer"; },
   ]) { const input = android(); change(input); assert.equal(classify(input), null); }
 });
 
@@ -468,4 +469,23 @@ test("the hierarchy capture outlives Maestro's own pinned driver startup budget"
   // JVM start, runner install and the dump itself took up to 55 s before the driver budget began.
   assert.ok(maestroSessionLimits.hierarchyTimeoutMs >= maestroSessionLimits.driverStartupMs + 60000);
   assert.deepEqual(recoverableUiFlows, ["settings", "editor", "pointer"]);
+});
+
+test("a refused Settings tap can detach during the assertion only with matching removal and timeout", () => {
+  const lines = [
+    "05.987300 backboardd Service added: IOHIDService id:0x1053690000000 transport:Recap",
+    "07.032931 backboardd unknown senderID: 0x1053690000000",
+    "07.035976 backboardd ignoring digitizer event for display <main> from unsupported service: id:0x1053690000000 senderID: 0x1053690000000;",
+    "11.335749 testmanagerd Timed out after waiting 5.0s for TouchEventsCompleted",
+    "30.731519 backboardd Service removed: IOHIDService id:0x1053690000000 transport:Recap",
+    "30.731667 backboardd cancel -- digitizer did disappear: senderID: 0x1053690000000; contacts: contacts: []; destinations: [];",
+  ].map(text => "2026-12-14 11:28:" + text.replace(" ", "+0000 "));
+  const check = rows => classify(dropped(rows.join("\n"), {
+    tap: { timestamp:1797247674554, duration:21111 }, assertion:{ timestamp:1797247695666, duration:17888 },
+  }));
+  assert.equal(check(lines).kind, "ios-initial-navigation-recap-dropped");
+  for (const row of lines) assert.equal(check(lines.filter(line => line !== row)), null);
+  for (const [original, replacement] of [["contacts: []","contacts: [touching]"],["30.731519","28.731519"],["30.731667","38.731667"]]) {
+    assert.equal(check(lines.map(line => line.replace(original,replacement))), null);
+  }
 });
