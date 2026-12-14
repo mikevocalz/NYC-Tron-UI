@@ -10,6 +10,17 @@ import { domIsRTL,isModified,nextChoiceIndex,rovingStop,webKey } from "./forms/c
 import { joinClasses } from "./styles.ts";
 import type { LocalStore } from "./local-store.ts";
 
+let graphemes:Intl.Segmenter|undefined;
+function collapsedInitial(label:string){
+  const text=label.trim();
+  // A single visible character can span several code points.
+  if(typeof Intl!=="undefined"&&typeof Intl.Segmenter==="function"){
+    graphemes??=new Intl.Segmenter(undefined,{granularity:"grapheme"});
+    return graphemes.segment(text).containing(0)?.segment;
+  }
+  return Array.from(text)[0];
+}
+
 type RailEdge = "left"|"right";
 const RailPlacement = createContext<{edge:RailEdge;rtl:boolean}|undefined>(undefined);
 
@@ -123,6 +134,9 @@ export function NavigationRail({
     onSelectionChange?.(id);
   };
   const onKeyDown=(index:number)=>(event:unknown)=>{
+    // Let the IME move through and commit candidates without changing routes.
+    const native=(event as {nativeEvent?:KeyboardEvent}).nativeEvent;
+    if(native?.isComposing||native?.keyCode===229)return;
     const key=webKey(event);
     if(disabled[index]||isModified(key)||key.shiftKey)return;
     // Judge activation modifiers at keydown, before any modifier is released.
@@ -198,7 +212,7 @@ export function NavigationRail({
                 !unstyled&&collapsed&&"font-medium",
                 !unstyled&&(active?"text-on-primary":"text-text"),labelClassName
               )}}
-            >{collapsed?Array.from(item.label.trim())[0]:item.label}</Text> : null}
+            >{collapsed?collapsedInitial(item.label):item.label}</Text> : null}
         </Pressable>;
       })}
     </View>

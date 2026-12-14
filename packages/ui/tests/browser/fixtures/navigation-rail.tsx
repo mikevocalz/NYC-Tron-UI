@@ -6,7 +6,7 @@ import { NavigationRail, NavigationShell } from "../../../src/components/Navigat
 const items = [
   {id:"alpha", label:"Alpha", icon:<Text testID="rail-decorative-icon">A</Text>},
   {id:"blocked", label:"Blocked", disabled:true},
-  {id:"settings", label:"Settings"},
+  {id:"settings", label:new URLSearchParams(location.search).get("settingsLabel") ?? "Settings"},
   {id:"help", label:"Help"},
 ];
 type Fixture = {

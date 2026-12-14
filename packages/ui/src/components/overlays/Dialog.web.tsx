@@ -7,6 +7,7 @@
  */
 import {useId,useLayoutEffect,useRef,useSyncExternalStore,type ComponentRef} from "react";
 import {AccessibilityInfo,Modal,Platform,Pressable,ScrollView,Text,View,type ViewProps} from "react-native";
+import {overlayStops} from "./overlay-stops.ts";
 import {cycleFocusIndex} from "./focus-cycle.ts";
 import {useRestoreFocus} from "./focus-restore.ts";
 import {TABBABLE_SELECTOR,canDismiss,dialogAnimation,dialogFramePadding,dialogMaxWidth,dialogNaming,
@@ -17,7 +18,6 @@ import {joinClasses} from "../styles.ts";
 export type {DialogProps,DialogDismissReason,DialogInsets,DialogSize} from "./Dialog.types.ts";
 
 type KeyEvent=Parameters<NonNullable<ViewProps["onKeyDown"]>>[0];
-type FocusNode={focus:()=>void;contains:(target:unknown)=>boolean;querySelectorAll:(selector:string)=>ArrayLike<FocusNode>;getAttribute:(name:string)=>string|null};
 
 // System reduce-motion setting, read once and kept current for every dialog.
 let reduceMotionValue=false,reduceMotionStarted=false;
@@ -102,12 +102,8 @@ export function Dialog({
   const onRequestClose=()=>request(Platform.OS==="web"?"escape":"back");
   const backdropCloses=canDismiss("backdrop",{dismissible,closeOnBackdrop,busy});
 
-  const node=()=>panel.current as unknown as FocusNode|null;
-  const stops=()=>{
-    const root=node();
-    if(!root||typeof root.querySelectorAll!=="function")return [];
-    return Array.from(root.querySelectorAll(TABBABLE_SELECTOR)).filter(element=>element.getAttribute("aria-disabled")!=="true");
-  };
+  const node=()=>panel.current as unknown as HTMLElement|null;
+  const stops=()=>overlayStops(node(),TABBABLE_SELECTOR);
   const focusInitial=()=>{
     if(!latest.current.open)return;
     if(Platform.OS!=="web"){
@@ -156,7 +152,7 @@ export function Dialog({
     const root=node();
     // React events bubble from a portal through its JSX ancestors, not its
     // DOM ancestors. Do not trap keys from a child dialog in this panel.
-    if(!root?.contains(event.target))return;
+    if(!root?.contains(event.target as unknown as Node))return;
     if(data.key==="Escape"){
       event.preventDefault?.();event.stopPropagation?.();
       // RN Web dispatches one keyup to the active Modal. Closing on keydown

@@ -7,6 +7,7 @@ import { adapterFlow } from '../expo59-adapters-proof.mjs';
 test('native adapter qualification keeps the instrument Expo range and overrides only the archived consumer peers', () => {
   const manifest = adapterManifest({ dependencies: { react: '19.3.0' } });
   assert.equal(manifest.dependencies.expo, '59.0.0');
+  assert.equal(manifest.overrides["expo-router"], "59.0.0");
   assert.equal(manifest.dependencies['@expo/ui'], '59.0.0');
   assert.equal(manifest.dependencies['react-native'], '0.89.0');
   assert.equal(manifest.dependencies['react-native-nitro-modules'], '1.0.0-nightly.141.gd8c0fd3b1c0d');
@@ -52,8 +53,15 @@ test('the dedicated workflow runs both native hosts using producer-bound archive
     assert.match(yaml, new RegExp('expo59-adapters-proof\\.mjs[^\\n]+ --platform ' + platform));
   }
   assert.match(yaml, /needs\.candidate\.outputs\.manifest_sha256/);
-  assert.match(yaml, /push:\n    branches: \[v2\/expo-59-adapter-qualification\]/);
+  assert.match(yaml, /push:\r?\n    branches: \[v2\/expo-59-adapter-qualification\]/);
   assert.match(yaml, /assembleRelease/);
   assert.match(yaml, /xcodebuild -workspace/);
   assert.doesNotMatch(yaml, /continue-on-error/);
+});
+
+test('Android builds use the same bounded plugin retry for both installed consumers', () => {
+  for (const workflow of ['expo59-adapters', 'kitchen-sink']) {
+    const yaml = readFileSync(new URL('../../../.github/workflows/' + workflow + '.yml', import.meta.url), 'utf8');
+    assert.ok(yaml.includes('bash "$GITHUB_WORKSPACE/tooling/native/gradle-assemble.sh" assembleRelease'));
+  }
 });

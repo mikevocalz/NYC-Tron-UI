@@ -114,3 +114,49 @@ test("a nested dialog owns Tab and only the active modal consumes one Escape pre
   await expect(parent).toHaveCount(0);
   await expect(parentOpener).toBeFocused();
 });
+
+test("Tab bypasses hidden, inert, disabled and programmatic-only controls as panels change",async({page})=>{
+  await page.goto("/dialog-titleless");
+  await page.getByRole("button",{name:"Open titleless"}).click();
+  const panel=page.getByRole("dialog",{name:"Document settings"});
+  const close=panel.getByRole("button",{name:"Close settings"});
+  const reset=panel.getByRole("button",{name:"Reset settings"});
+  await expect(close).toBeFocused();
+  // Model arbitrary app-provided descendants, including native HTML controls.
+  await panel.evaluate(root=>{
+    const group=document.createElement("div");
+    group.innerHTML=`<button tabindex="-1">Programmatic</button>
+      <fieldset disabled><button>Disabled field</button></fieldset>
+      <button disabled tabindex="0">Waiting</button>
+      <div aria-hidden="true"><button>Decorative</button></div>
+      <div inert><button>Inactive</button></div>
+      <button style="visibility:hidden">Invisible</button>
+      <button style="display:none">Collapsed</button>
+      <button hidden data-extra>Expanded</button>`;
+    root.append(group);
+  });
+  await page.keyboard.press("Shift+Tab");
+  await expect(reset).toBeFocused();
+  await page.keyboard.press("Tab");
+  await expect(close).toBeFocused();
+  await panel.locator("[data-extra]").evaluate(el=>{el.hidden=false;});
+  await page.keyboard.press("Shift+Tab");
+  await expect(panel.getByRole("button",{name:"Expanded"})).toBeFocused();
+});
+
+test("one Escape dismisses a nested popover without closing the underlying dialog",async({page})=>{
+  await page.goto("/dialog-titleless");
+  await page.getByRole("button",{name:"Open document",exact:true}).click();
+  const trigger=page.getByRole("button",{name:"Open options"});
+  await trigger.click();
+  const popover=page.getByRole("dialog",{name:"Document options"});
+  const copy=popover.getByRole("button",{name:"Copy link"});
+  await copy.focus();
+  await page.keyboard.press("Tab");
+  await expect(popover.getByRole("button",{name:"Share document"})).toBeFocused();
+  await page.keyboard.press("Escape");
+  await expect(popover).toHaveCount(0);
+  await expect(trigger).toBeFocused();
+  await page.keyboard.press("Escape");
+  await expect(trigger).toHaveCount(0);
+});

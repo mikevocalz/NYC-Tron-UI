@@ -218,3 +218,28 @@ test("the selected destination retains a visible outline in forced-colors mode",
   expect(color).not.toBe(await selected.evaluate(node=>getComputedStyle(node).backgroundColor));
   await expect(selected).toHaveCSS("transition-duration","0s");
 });
+
+test("composition keys leave focus and selection with the input method", async ({page}) => {
+  await page.goto("/navigation-rail");
+  const settings = tab(page,"Settings");
+  await settings.focus();
+  for (const key of ["Enter"," ","ArrowDown","Home"]) {
+    const ignored = await settings.evaluate((node,key) =>
+      node.dispatchEvent(new KeyboardEvent("keydown",{bubbles:true,cancelable:true,isComposing:true,key})),key);
+    expect(ignored).toBe(true);
+    await expect(settings).toBeFocused();
+  }
+  await expect(page.getByTestId("rail-request-count")).toHaveText("0");
+  await page.keyboard.press("Enter");
+  await expect(page.getByTestId("rail-request-count")).toHaveText("1");
+});
+
+test("collapsed initials preserve combining marks and joined emoji", async ({page}) => {
+  for (const initial of ["E\u0301", "👩🏽‍💻"]) {
+    const label=initial+"quipe";
+    await page.goto("/navigation-rail?settingsLabel="+encodeURIComponent(label));
+    const destination=tab(page,label);
+    await expect(destination).toHaveText(initial);
+    await expect(destination).toHaveAccessibleName(label);
+  }
+});

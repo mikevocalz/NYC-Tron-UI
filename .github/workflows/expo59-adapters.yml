@@ -63,7 +63,7 @@ jobs:
           npm run typecheck
           npx --no-install expo prebuild --platform android --no-install
           cd android
-          ./gradlew assembleRelease --no-daemon --max-workers=4 -PreactNativeArchitectures=x86_64
+          bash "$GITHUB_WORKSPACE/tooling/native/gradle-assemble.sh" assembleRelease --no-daemon --max-workers=4 -PreactNativeArchitectures=x86_64
       - run: node tooling/native/install-maestro.mjs "$RUNNER_TEMP/adapter-maestro"
       - name: Require writable KVM acceleration
         shell: bash

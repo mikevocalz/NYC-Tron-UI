@@ -39,6 +39,8 @@ export function expo59Manifest(manifest) {
       // Expo CLI's optional router graph otherwise selects 19.3.1, whose
       // React peer cannot use Expo 59's bundled React 19.3.0.
       'react-server-dom-webpack': manifest.dependencies.react,
+      // Keep optional Router peers on the same SDK as the qualification app.
+      'expo-router': '59.0.0',
       'uniwind@1.13.2': {
         'react-native': '$react-native',
         'react-native-web': '$react-native-web',

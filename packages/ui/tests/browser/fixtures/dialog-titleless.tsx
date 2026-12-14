@@ -2,11 +2,12 @@ import {createRoot} from "react-dom/client";
 import {Modal,Text,View} from "react-native";
 import {Button} from "../../../src/components/Button.tsx";
 import {AlertDialog} from "../../../src/components/overlays/AlertDialog.web.tsx";
+import {AnchoredPopover} from "../../../src/components/overlays/AnchoredPopover.tsx";
 import {Dialog} from "../../../src/components/overlays/Dialog.web.tsx";
 import {useStore} from "zustand";
 import {createStore} from "zustand/vanilla";
 
-const store=createStore(()=>({open:false,busy:false,title:false,reason:"",route:false,confirmOpen:false,cancelCount:0,legacyOpen:false,parentOpen:false,childOpen:false}));
+const store=createStore(()=>({open:false,busy:false,title:false,reason:"",route:false,confirmOpen:false,cancelCount:0,legacyOpen:false,parentOpen:false,childOpen:false,popoverOpen:false,menuOpen:false}));
 
 function App(){
   const state=useStore(store);
@@ -26,6 +27,16 @@ function App(){
           showCloseButton closeButtonLabel="Close child">
           <Button title="Child action"/>
         </Dialog>
+      </Dialog>
+      <Button title="Open document" onPress={()=>store.setState({menuOpen:true})}/>
+      <Dialog open={state.menuOpen} title="Document" onOpenChange={menuOpen=>store.setState({menuOpen})}>
+        <Button title="Open options" onPress={()=>store.setState({popoverOpen:true})}/>
+        <AnchoredPopover open={state.popoverOpen} onOpenChange={popoverOpen=>store.setState({popoverOpen})}
+          anchor={{x:80,y:80,width:120,height:44}} usableRegions={[{x:0,y:0,width:400,height:600}]}
+          accessibilityLabel="Document options">
+          <Button title="Copy link"/>
+          <Button title="Share document"/>
+        </AnchoredPopover>
       </Dialog>
       <Button title="Open modal route" onPress={()=>store.setState({route:true})}/>
       <Text testID="dismiss-reason">{state.reason}</Text>
