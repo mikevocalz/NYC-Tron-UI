@@ -1,17 +1,40 @@
 #!/usr/bin/env bash
-# A plugin portal outage during settings evaluation can stop the build
-# before any Android task starts. Retry that resolution failure once.
+# Foojay only provisions JVM toolchains. Both Android workflows already install
+# the JDK 17 requested by React Native's included Gradle build.
 set -euo pipefail
-log=$(mktemp)
-trap 'rm -f "$log"' EXIT
-if ./gradlew "$@" 2>&1 | tee "$log"; then
+tmp=$(mktemp -d)
+restore=false
+cleanup() {
+  if "$restore"; then cp "$tmp/settings" "$settings"; fi
+  rm -rf "$tmp"
+}
+trap cleanup EXIT
+if ./gradlew "$@" 2>&1 | tee "$tmp/log"; then
   exit 0
 else
   status=$?
 fi
-if ! grep -Fq "could not resolve plugin artifact 'org.gradle.toolchains.foojay-resolver-convention:" "$log"; then
+plugin=org.gradle.toolchains.foojay-resolver-convention
+if ! grep -Fq "could not resolve plugin artifact '$plugin:$plugin.gradle.plugin:1.0.0'" "$tmp/log"; then
   exit "$status"
 fi
-echo 'Retrying Gradle after Foojay plugin resolution failed.' >&2
-sleep 15
-./gradlew "$@" --refresh-dependencies
+
+# Limit the fallback to the exact RN 0.88.1 / 0.89.0 settings in disposable
+# consumers. Keep the tested archives, repositories and toolchain checks intact.
+settings="$(cd .. && pwd -P)/node_modules/@react-native/gradle-plugin/settings.gradle.kts"
+if [[ -n "${RUNNER_TEMP:-}" && "$settings" == "$RUNNER_TEMP/"* &&
+      -f "$settings" && -n "${JAVA_HOME:-}" ]] &&
+   [[ "$(realpath "$settings")" == "$settings" ]] &&
+   grep -Fq "Settings file '$settings' line: 16" "$tmp/log" &&
+   [[ "$(sha256sum "$settings" | cut -d' ' -f1)" == 819ba27b5bc1d5db25b8fcb44f0b5361a8946fbba601cd9ca3a8026723719c1e ]] &&
+   "$JAVA_HOME/bin/javac" -version 2>&1 | grep -Eq '^javac 17([.]|$)'; then
+  echo 'Foojay unavailable. Retrying with the installed JDK 17 and no toolchain downloads.' >&2
+  cp "$settings" "$tmp/settings"
+  restore=true
+  sed '/^plugins { id("org\.gradle\.toolchains\.foojay-resolver-convention")/d' "$tmp/settings" > "$settings"
+  ./gradlew "$@" -Porg.gradle.java.installations.auto-download=false
+else
+  echo 'Retrying Gradle after Foojay plugin resolution failed.' >&2
+  sleep 15
+  ./gradlew "$@" --refresh-dependencies
+fi

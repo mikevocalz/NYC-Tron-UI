@@ -17,7 +17,7 @@ The initial `node tooling/v2/web-parity.mjs` enumerates all exposures and report
 ## Running the browser lane against packed archives
 
 ```sh
-node tooling/pack-release.mjs "$PACKS" --packages core,ui,expo-controls,icons,native-charts,native-controls,native-navigation,panes,reserved-regions
+node tooling/pack-release.mjs "$PACKS" --packages core,ui,expo-controls,icons,native-charts,native-controls,native-navigation,panes,reserved-regions,spatial
 node tooling/v2/browser-consumer.mjs --packs "$PACKS" --destination "$CONSUMER"
 UI_ACCEPTANCE_CONSUMER="$CONSUMER" npm --prefix packages/ui/tests/browser test
 node tooling/v2/browser-coverage.mjs --json coverage.json

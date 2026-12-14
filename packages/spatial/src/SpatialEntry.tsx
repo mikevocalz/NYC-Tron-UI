@@ -6,7 +6,7 @@
  * they were looking at. The component adds one button (enter or exit) and a
  * polite live status line; it never navigates and owns no product state.
  */
-import { useEffect, useRef, type ReactNode } from "react";
+import { useEffect, useLayoutEffect, useRef, type ReactNode } from "react";
 import { AppState, Text, View } from "react-native";
 import { createStore, type StoreApi } from "zustand/vanilla";
 import { useStore } from "zustand";
@@ -74,22 +74,35 @@ export function SpatialEntry({ providers, request, labels, children, onSessionCh
   // Detect on mount and each time the app returns to the foreground:
   // headsets connect, permissions change and runtimes restart meanwhile.
   useEffect(() => {
-    let cancelled = false;
+    let generation = 0;
     const detect = () => {
-      chooseSpatialProvider(providers, request.mode).then(choice => { if (!cancelled) store.setState({ choice }); },
-        () => { if (!cancelled) store.setState({ choice: { provider: null, capabilities: [], fallbackReason: "unknown" } }); });
+      const probe = ++generation;
+      chooseSpatialProvider(providers, request.mode).then(choice => { if (probe === generation) store.setState({ choice }); },
+        () => { if (probe === generation) store.setState({ choice: { provider: null, capabilities: [], fallbackReason: "unknown" } }); });
     };
     detect();
     const sub = AppState.addEventListener("change", next => { if (next === "active") detect(); });
-    return () => { cancelled = true; sub.remove(); };
+    return () => { generation++; sub.remove(); };
   }, [providers, request.mode, store]);
 
-  // End a running session when the entry unmounts; the app owns any other lifetime.
-  useEffect(() => () => { void store.getState().session?.end(); }, [store]);
+  // A permission prompt may finish after this screen has disappeared.
+  // Detach first because end() can synchronously emit a final snapshot.
+  const lifetime = useRef(0);
+  const detach = useRef<(() => void) | null>(null);
+  useLayoutEffect(() => () => {
+    lifetime.current++;
+    detach.current?.();
+    detach.current = null;
+    const { session } = store.getState();
+    store.setState({ pending: false, session: null, snapshot: null });
+    if (session) void session.end().catch(() => {});
+  }, [store]);
 
   const start = async () => {
-    const provider = store.getState().choice?.provider;
-    if (!provider || store.getState().pending) return;
+    const current = store.getState();
+    const provider = current.choice?.provider;
+    if (!provider || current.pending || current.session) return;
+    const owner = lifetime.current;
     store.setState({ pending: true, notice: null });
     let result: SpatialStartResult;
     try {
@@ -97,36 +110,60 @@ export function SpatialEntry({ providers, request, labels, children, onSessionCh
     } catch (error) {
       result = { kind: "fallback", reason: "start-failed", message: error instanceof Error ? error.message : String(error) };
     }
+    if (owner !== lifetime.current) {
+      if (result.kind === "started") await result.session.end().catch(() => {});
+      return;
+    }
     if (result.kind === "fallback") {
       store.setState({ pending: false, notice: text.refused(result.reason) });
       return;
     }
     const session = result.session;
-    const unsubscribe = session.subscribe(snapshot => {
-      const ended = snapshot.state === "ended" || snapshot.state === "lost";
-      const systemEnded = snapshot.state === "lost" || (snapshot.state === "ended" && snapshot.reason === "user");
+    let finished = false;
+    let received = false;
+    const update = (snapshot: SpatialSessionSnapshot) => {
+      if (finished || owner !== lifetime.current) return;
+      received = true;
+      finished = snapshot.state === "ended" || snapshot.state === "lost";
+      if (finished) {
+        detach.current?.();
+        detach.current = null;
+      }
+      const lost = snapshot.state === "lost" || (snapshot.state === "ended" && snapshot.reason === "user");
       store.setState({
-        snapshot: ended ? null : snapshot,
-        session: ended ? null : session,
-        notice: ended && systemEnded ? text.lost : null,
+        pending: false, snapshot: finished ? null : snapshot,
+        session: finished ? null : session, notice: lost ? text.lost : null,
       });
-      onChangeRef.current?.(ended ? null : snapshot);
-      if (ended) unsubscribe();
-    });
-    const snapshot = session.snapshot();
-    store.setState({ pending: false, session, snapshot });
-    onChangeRef.current?.(snapshot);
+      onChangeRef.current?.(finished ? null : snapshot);
+    };
+    const unsubscribe = session.subscribe(update);
+    // Some hosts synchronously replay the most recent state on subscribe.
+    if (finished || owner !== lifetime.current) {
+      unsubscribe();
+      return;
+    }
+    detach.current = unsubscribe;
+    if (!received) update(session.snapshot());
   };
 
-  const stop = () => { void store.getState().session?.end(); };
+  const stop = () => {
+    const { session } = store.getState();
+    if (!session) return;
+    void session.end().catch(() => {
+      if (store.getState().session === session) {
+        store.setState({ notice: "Could not exit the session. Try again." });
+      }
+    });
+  };
 
   const { choice, snapshot, pending, notice } = state;
   const supported = choice?.provider != null;
   const status = !choice ? text.checking
     : pending ? text.starting
+    : notice ? notice
     : snapshot?.state === "active" ? text.active
     : snapshot?.state === "paused" ? text.paused
-    : notice ?? (supported ? null : labels.unavailable ?? null);
+    : supported ? null : labels.unavailable ?? null;
 
   return (
     <View testID={testID} {...{ className }} style={{ flex: 1 }}>

@@ -50,7 +50,7 @@ const bundleOf=entry=>build({
     }
     builder.onResolve({filter:/^@nyc-tron\/ui(?:\/|$)/},args=>({path:uiRequire.resolve(args.path)}));
     builder.onResolve({filter:/^@nyc-tron\/expo-controls(?:\/|$)/},args=>({path:expoControlsRequire.resolve(args.path)}));
-    builder.onResolve({filter:/^@nyc-tron\/(?:native-controls|native-charts|native-navigation|panes|reserved-regions|icons|core)(?:\/|$)/},args=>({path:workspaceResolve(args.path)}));
+    builder.onResolve({filter:/^@nyc-tron\/(?:native-controls|native-charts|native-navigation|panes|reserved-regions|icons|spatial|core)(?:\/|$)/},args=>({path:workspaceResolve(args.path)}));
   }}],entryPoints:[entry],bundle:true,write:false,
   format:"iife",jsx:"automatic",platform:"browser",
   // Match web-aware consumers when a package ships platform file siblings.

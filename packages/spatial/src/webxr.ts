@@ -79,6 +79,7 @@ export function createWebXRProvider(options: WebXRProviderOptions): SpatialProvi
   const resolveXR = (): WebXRSystemLike | null =>
     options.xr !== undefined ? options.xr : ((globalThis as { navigator?: { xr?: WebXRSystemLike } }).navigator?.xr ?? null);
   const secure = () => options.isSecureContext ?? (globalThis as { isSecureContext?: boolean }).isSecureContext === true;
+  let starting = false;
   let active: ReturnType<typeof createSpatialSession> | null = null;
 
   async function detect(): Promise<SpatialCapabilities> {
@@ -134,7 +135,16 @@ export function createWebXRProvider(options: WebXRProviderOptions): SpatialProvi
     let detach: (() => void) | null = null;
     const session = createSpatialSession({
       id: "webxr-" + ++nextId, platform: "webxr", mode,
-      endNative: async () => { endingByApp = true; cleanup(); await xrSession.end().catch(() => undefined); },
+      endNative: async () => {
+        endingByApp = true;
+        try {
+          await xrSession.end();
+        } catch (error) {
+          endingByApp = false;
+          throw error;
+        }
+        cleanup();
+      },
     });
     const onVisibility = () => {
       if (xrSession.visibilityState === "hidden") session.emit({ type: "paused", reason: "hidden" });
@@ -160,6 +170,11 @@ export function createWebXRProvider(options: WebXRProviderOptions): SpatialProvi
       await xrSession.end().catch(() => undefined);
       return { kind: "fallback", reason: "start-failed", message: error instanceof Error ? error.message : String(error) };
     }
+    if (session.snapshot().state === "ended") {
+      // The user may leave while the renderer is attaching asynchronously.
+      cleanup();
+      return { kind: "fallback", reason: "start-failed" };
+    }
     active = session;
     session.emit({ type: "started" });
     if (xrSession.visibilityState === "hidden") session.emit({ type: "paused", reason: "hidden" });
@@ -177,6 +192,14 @@ export function createWebXRProvider(options: WebXRProviderOptions): SpatialProvi
       for (const p of permissions) result[p] = caps.available && webxrFeatureFor[p] !== undefined ? "prompt" : "unsupported";
       return result;
     },
-    start,
+    async start(request) {
+      if (starting) return { kind: "fallback", reason: "busy" };
+      starting = true;
+      try {
+        return await start(request);
+      } finally {
+        starting = false;
+      }
+    },
   };
 }

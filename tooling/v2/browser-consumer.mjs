@@ -16,7 +16,7 @@ const json = file => JSON.parse(readFileSync(file, "utf8"));
 const digest = (algorithm, bytes, encoding) => createHash(algorithm).update(bytes).digest(encoding);
 
 /** The browser-installable packages. Desktop lanes (AppKit, RNW 0.85) cannot share an app with RN 0.88. */
-export const BROWSER_PACKAGES = ["core", "ui", "expo-controls", "icons", "native-charts", "native-controls", "native-navigation", "panes", "reserved-regions"];
+export const BROWSER_PACKAGES = ["core", "ui", "expo-controls", "icons", "native-charts", "native-controls", "native-navigation", "panes", "reserved-regions", "spatial"];
 
 /** Exact versions of the runtime peers the rendered lane needs, read from the workspace manifests. */
 export function runtimeDependencies(sourceRoot = root) {

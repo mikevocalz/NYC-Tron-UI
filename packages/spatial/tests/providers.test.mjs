@@ -115,3 +115,58 @@ test("Viro sessions follow the host's exit and visibility signals", async () => 
   const missing = createViroProvider({ viro: { isXRHeadset: true, isVisionOS: false, hasOpenXRSupport: false }, host: viroHost });
   assert.equal((await missing.detect()).reason, "runtime-missing");
 });
+
+test("WebXR serializes permission requests and detaches if the system exits during attachment", async () => {
+  const xr = fakeXR();
+  let detached = 0;
+  const provider = createWebXRProvider({ xr, isSecureContext: true, host: {
+    async attach(session) {
+      session.fire("end");
+      return () => { detached++; };
+    },
+  } });
+  const first = provider.start({ mode: "immersive-vr" });
+  const second = provider.start({ mode: "immersive-vr" });
+  assert.equal((await second).reason, "busy");
+  assert.equal((await first).reason, "start-failed");
+  assert.equal(xr.calls.length, 1);
+  assert.equal(detached, 1);
+  assert.equal(xr.last.listeners.end.size, 0);
+});
+
+test("Viro rejects overlapping presentations and lets the user retry a failed exit", async () => {
+  let exits = 0, presentations = 0, onExit;
+  const provider = createViroProvider({
+    viro: { isXRHeadset: true, isVisionOS: false },
+    host: {
+      async enter() { presentations++; },
+      async exit() { if (++exits === 1) throw new Error("host busy"); },
+      onExit(handler) { onExit = handler; return () => { onExit = null; }; },
+    },
+  });
+  const [first, second] = await Promise.all([1, 2].map(() => provider.start({ mode: "immersive-vr" })));
+  assert.equal(second.reason, "busy");
+  assert.equal(presentations, 1);
+  await assert.rejects(first.session.end(), /host busy/);
+  assert.equal(typeof onExit, "function");
+  assert.equal(first.session.snapshot().state, "active");
+  await first.session.end();
+  assert.equal(exits, 2);
+  assert.equal(first.session.snapshot().state, "ended");
+  assert.equal(onExit, null);
+});
+
+test("a refused WebXR exit keeps the renderer and listeners until exit succeeds", async () => {
+  const xr = fakeXR(), renderer = host();
+  const provider = createWebXRProvider({ xr, host: renderer, isSecureContext: true });
+  const {session} = await provider.start({mode:"immersive-vr"});
+  const end = xr.last.end.bind(xr.last);
+  xr.last.end = async () => { throw new Error("runtime busy"); };
+  await assert.rejects(session.end(), /runtime busy/);
+  assert.equal(renderer.detached, 0);
+  assert.equal(xr.last.listeners.end.size, 1);
+  xr.last.end = end;
+  await session.end();
+  assert.equal(renderer.detached, 1);
+  assert.equal(session.snapshot().reason, "app");
+});

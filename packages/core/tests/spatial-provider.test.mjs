@@ -61,6 +61,7 @@ test("sessions publish each transition once and end the native session once", as
   off();
   session.emit({ type: "lost", reason: "late" });
   assert.equal(session.snapshot().state, "ended");
+  assert.equal(session.snapshot().reason, "app");
 });
 
 test("a lost session reports its reason and is not ended again", async () => {

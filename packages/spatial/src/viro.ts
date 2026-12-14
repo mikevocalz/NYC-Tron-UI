@@ -91,7 +91,16 @@ export function createViroProvider(options: ViroProviderOptions): SpatialProvide
       const release = () => { for (const off of offs.splice(0)) off(); };
       const session = createSpatialSession({
         id: "viro-" + ++nextId, platform: "viro", mode,
-        endNative: async () => { leaving = true; release(); await options.host.exit(); },
+        endNative: async () => {
+          leaving = true;
+          try {
+            await options.host.exit();
+            release();
+          } catch (error) {
+            leaving = false;
+            throw error;
+          }
+        },
       });
       offs.push(options.host.onExit(() => {
         if (leaving) return;
@@ -102,13 +111,15 @@ export function createViroProvider(options: ViroProviderOptions): SpatialProvide
         offs.push(options.host.onVisibility(visible =>
           session.emit(visible ? { type: "resumed" } : { type: "paused", reason: "app-background" })));
       }
+      active = session;
       try {
         await options.host.enter(mode);
       } catch (error) {
+        if (active === session) active = null;
         release();
         return { kind: "fallback", reason: "start-failed", message: error instanceof Error ? error.message : String(error) };
       }
-      active = session;
+      if (session.snapshot().state === "ended") return { kind: "fallback", reason: "start-failed" };
       session.emit({ type: "started" });
       return { kind: "started", session };
     },

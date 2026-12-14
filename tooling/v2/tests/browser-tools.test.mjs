@@ -42,3 +42,14 @@ test("the inventory lists every export once and names desktop equivalents", () =
   assert.match(button.browser, /@nyc-tron\/ui\/components\/Button/);
   assert.match(inventoryMarkdown(rows), /^\| Export \| Components \| Native implementation \| Browser equivalent \| Status \|/);
 });
+
+test("every browser-capable export is mapped to a visited fixture and its package is installed", async () => {
+  const { browserCoverage } = await import("../browser-coverage.mjs");
+  const { components } = JSON.parse(readFileSync(new URL("../../../docs/library/components.json", import.meta.url), "utf8"));
+  const desktop = new Set(["@nyc-tron/windows-fluent-fabric", "@nyc-tron/macos-appkit"]);
+  const portable = components.filter(row => !desktop.has(row.package));
+  assert.ok(portable.some(row => row.id === "@nyc-tron/spatial/SpatialEntry#SpatialEntry"));
+  const packages = new Set(BROWSER_PACKAGES.map(name => "@nyc-tron/" + name));
+  assert.deepEqual(portable.filter(row => !packages.has(row.package)).map(row => row.id), []);
+  assert.deepEqual(browserCoverage(portable).filter(row => !row.specs.length).map(row => row.id), []);
+});

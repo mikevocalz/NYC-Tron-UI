@@ -141,6 +141,7 @@ export function createSpatialSession(options: {
   const listeners = new Set<(s: SpatialSessionSnapshot) => void>();
   let ending: Promise<void> | null = null;
   const emit = (event: SpatialSessionEvent) => {
+    if (snapshot.state === "ended" || snapshot.state === "lost") return;
     const state = nextSpatialSessionState(snapshot.state, event);
     const reason = "reason" in event ? event.reason : undefined;
     if (state === snapshot.state && reason === snapshot.reason) return;
@@ -159,7 +160,14 @@ export function createSpatialSession(options: {
     emit,
     end() {
       if (snapshot.state === "ended" || snapshot.state === "lost") return Promise.resolve();
-      ending ??= Promise.resolve().then(() => options.endNative()).then(() => emit({ type: "ended", reason: "app" }));
+      ending ??= Promise.resolve().then(() => options.endNative()).then(
+        () => emit({ type: "ended", reason: "app" }),
+        error => {
+          // Concurrent callers share one attempt. A failed exit can be retried.
+          ending = null;
+          throw error;
+        },
+      );
       return ending;
     },
   };

@@ -56,7 +56,7 @@ jobs:
       - name: Install and build the workspace
         run: corepack enable && corepack pnpm install --frozen-lockfile && corepack pnpm build
       - name: Pack the browser-installable packages
-        run: node tooling/pack-release.mjs "$RUNNER_TEMP/packs" --packages core,ui,expo-controls,icons,native-charts,native-controls,native-navigation,panes,reserved-regions
+        run: node tooling/pack-release.mjs "$RUNNER_TEMP/packs" --packages core,ui,expo-controls,icons,native-charts,native-controls,native-navigation,panes,reserved-regions,spatial
       - name: Install the archives into a clean consumer
         run: node tooling/v2/browser-consumer.mjs --packs "$RUNNER_TEMP/packs" --destination "$RUNNER_TEMP/consumer"
       - name: Install isolated browser test dependencies
