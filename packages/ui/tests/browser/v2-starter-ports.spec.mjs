@@ -285,3 +285,23 @@ test("YearGrid keyboard selection respects both bounds without implicitly choosi
   await page.keyboard.press("Enter");
   await expect(page.getByTestId("selected-year")).toHaveText("1999");
 });
+
+test("CalendarMonthGrid keeps a single enabled tab stop as bounds tighten and reopen", async ({page}) => {
+  await page.goto("/v2-starter-ports");
+  const grid = page.getByTestId("month");
+  const stop = grid.locator('[role="gridcell"][tabindex="0"]');
+  await expect(stop).toHaveAccessibleName(/December 3, 2026/);
+  await page.evaluate(() => window.setCalendarBounds("2026-12-10", "2027-02-10"));
+  await expect(stop).toHaveAccessibleName(/December 10, 2026/);
+  await page.getByRole("button", { name: "Next month" }).focus();
+  await page.keyboard.press("Tab");
+  await expect(stop).toBeFocused();
+  await page.keyboard.press("Enter");
+  await expect(page.getByTestId("date-result")).toHaveText("Chosen: 2026-12-10");
+  await page.evaluate(() => window.setCalendarBounds("2026-11-01", "2026-11-25"));
+  await expect(stop).toHaveAccessibleName(/November 25, 2026/);
+  await expect(stop).toBeEnabled();
+  await page.evaluate(() => window.setCalendarBounds("2026-11-01", "2027-02-10"));
+  await expect(stop).toHaveAccessibleName(/November 25, 2026/);
+  await expect(page.getByTestId("date-result")).toHaveText("Chosen: 2026-12-10");
+});

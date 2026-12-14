@@ -5,6 +5,7 @@ import { fileURLToPath } from 'node:url';
 import { isMainModule, sourceFingerprint } from '../library-components.mjs';
 import { MAESTRO, requirePassedFlow } from '../native/ui-evidence.mjs';
 import { isInitialKitchenAndroidOffline, isKitchenAndroidFieldTapOffline, kitchenAndroidTransport } from './android-transport.mjs';
+import { isInitialXCTestDisconnect } from './ios-transport.mjs';
 import { requireKitchenIosExecutionTarget } from './ios-execution-target.mjs';
 import { COMPONENT_CONTRACTS, MODES, importFor } from './contracts.mjs';
 import { nativeFlow } from './native-flow.mjs';
@@ -91,7 +92,26 @@ export function runMaestroFlow({ device, platform, directory, maestro, source, l
     return { flow: attempt.flow, junit: attempt.junit, log: attempt.log, verdict, executionTarget };
   };
   const initial = attempt();
-  if (platform !== 'android' || !transport || !failed(initial)) return finish(initial);
+  if (!failed(initial)) return finish(initial);
+  if (platform === 'ios') {
+    let disconnected = false;
+    try {
+      const logs = files(initial.debug).filter(path => basename(path) === 'maestro.log');
+      disconnected = logs.length === 1 && isInitialXCTestDisconnect({
+        device, result: initial.result, junit: readFileSync(initial.junit, 'utf8'), debug: readFileSync(logs[0], 'utf8'),
+      });
+    } catch {} // Incomplete evidence cannot authorize a retry.
+    if (!disconnected) return finish(initial);
+    report(initial);
+    const original = directory + '-initial-xctest-disconnect';
+    renameSync(directory, original);
+    const transportRecovery = directory + '-ios-transport.json';
+    json(transportRecovery, { device, reason: 'xctest-disconnected-before-launch', initial: evidenceFiles(dirname(directory), original) });
+    // A fresh Maestro process reinstalls its XCTest driver on the same UDID.
+    // finish validates the complete, independent second result, with no loop.
+    return { ...finish(attempt()), transportRecovery };
+  }
+  if (platform !== 'android' || !transport) return finish(initial);
 
   let reason;
   try {

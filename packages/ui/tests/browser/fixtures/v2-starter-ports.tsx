@@ -24,12 +24,13 @@ import { TextField } from "@nyc-tron/ui/components/TextField";
 
 type Filter = { label: string; value: string };
 const useFixture = create<{
-  date?: string; page: number; pageSize: number; filters: Filter[]; added: number; open: boolean;
+  date?: string; min?: string; max?: string; page: number; pageSize: number; filters: Filter[]; added: number; open: boolean;
   revealed: boolean; note: string; linkPresses: number; submitCount: number; year: number|null; yearStep: YearGridStep;
 }>(() => ({
   page: 1, pageSize: 25, added: 0, open: false, revealed: false, note: "", linkPresses: 0, submitCount: 0, year: null, yearStep: "decade",
   filters: [{ label: "Status", value: "Pending" }, { label: "Region", value: "Brooklyn" }],
 }));
+Object.assign(window, { setCalendarBounds: (min: string, max: string) => useFixture.setState({ min, max }) });
 const IMAGE = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVQIW2P8z8DwHwAFgAI/ScLbtAAAAABJRU5ErkJggg==";
 const NOW = Date.UTC(2026, 11, 3, 15, 0);
 const records = Array.from({ length: 1000 }, (_, index) => ({ id: String(index + 1), label: `Record ${index + 1}` }));
@@ -39,7 +40,7 @@ function Fixture() {
   const query = new URLSearchParams(location.search);
   return <ScrollView style={{ width: "100%" }} contentContainerStyle={{ maxWidth: 720, padding: 16, gap: 24 }}>
     <CalendarMonthGrid label="Delivery date" value={s.date} today="2026-12-03"
-      minimumDate="2026-11-15" maximumDate="2027-02-10" weekStartsOn={query.has("monday") ? 1 : 0}
+      minimumDate={s.min ?? "2026-11-15"} maximumDate={s.max ?? "2027-02-10"} weekStartsOn={query.has("monday") ? 1 : 0}
       onValueChange={date => useFixture.setState({ date })} testID="month"/>
     <Text testID="date-result" {...{className:"text-text"}}>{s.date ? `Chosen: ${s.date}` : "No date chosen"}</Text>
 

@@ -28,10 +28,15 @@ import com.margelo.nitro.renderer.AndroidHost
 @DoNotStrip
 class HybridReservedRegions : HybridReservedRegionsSpec(), ActivityAttachment {
   private val listeners = RegionListeners()
-  private var observed: FragmentActivity? = null
-  private val consumer = Consumer<WindowLayoutInfo> { info ->
-    val activity = observed ?: return@Consumer
-    listeners.emit(info.toReservedRegionRecords(activity))
+  private var observation: Observation? = null
+
+  // AndroidX owns registrations per adapter. Give every attachment its own
+  // callback so a queued delivery cannot reach a replacement Activity.
+  private inner class Observation(val activity: FragmentActivity) {
+    val adapter = WindowInfoTrackerCallbackAdapter(WindowInfoTracker.getOrCreate(activity))
+    val consumer = Consumer<WindowLayoutInfo> { info ->
+      if (observation === this) listeners.emit(info.toReservedRegionRecords(activity))
+    }
   }
 
   init {
@@ -69,18 +74,17 @@ class HybridReservedRegions : HybridReservedRegionsSpec(), ActivityAttachment {
   }
 
   private fun observe(activity: FragmentActivity) {
-    if (observed === activity) return
+    if (observation?.activity === activity) return
     stopObserving()
-    observed = activity
-    WindowInfoTrackerCallbackAdapter(WindowInfoTracker.getOrCreate(activity))
-      .addWindowLayoutInfoListener(activity, activity.mainExecutor, consumer)
+    val next = Observation(activity)
+    observation = next
+    next.adapter.addWindowLayoutInfoListener(activity, activity.mainExecutor, next.consumer)
   }
 
   private fun stopObserving() {
-    val activity = observed ?: return
-    WindowInfoTrackerCallbackAdapter(WindowInfoTracker.getOrCreate(activity))
-      .removeWindowLayoutInfoListener(consumer)
-    observed = null
+    val previous = observation ?: return
+    observation = null
+    previous.adapter.removeWindowLayoutInfoListener(previous.consumer)
   }
 
   companion object : HybridReservedRegionsSpec.Companion {

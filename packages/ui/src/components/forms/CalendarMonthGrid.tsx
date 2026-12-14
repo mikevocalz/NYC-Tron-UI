@@ -69,14 +69,14 @@ export function CalendarMonthGrid({
   if(!isCivilDay(today))throw new RangeError("CalendarMonthGrid needs a civil `today`");
   const selected=value&&isCivilDay(value)?value:undefined;
   const [state,store]=useLocalStore(()=>({focused:initialFocus(selected,today,bounds),forValue:selected,moveFocus:false}));
-  // A new value from the app moves the tab stop to it.
-  const focused=state.forValue===selected?state.focused:initialFocus(selected,today,bounds);
+  // Reconcile the roving tab stop even when only the allowed range changes.
+  const focused=initialFocus(state.forValue===selected?state.focused:selected,today,bounds);
   const days=useRef(new Map<string,DayRef>());
   useLayoutEffect(()=>{
-    if(!state.moveFocus)return;
-    (days.current.get(state.focused) as {focus?:()=>void}|undefined)?.focus?.();
-    store.set(previous=>({...previous,moveFocus:false}));
-  },[state.moveFocus,state.focused,store]);
+    if(!state.moveFocus&&state.focused===focused&&state.forValue===selected)return;
+    store.set({focused,forValue:selected,moveFocus:false});
+    if(state.moveFocus&&!disabled)(days.current.get(focused) as {focus?:()=>void}|undefined)?.focus?.();
+  },[state,focused,selected,disabled,store]);
   const titleId=useId();
   const month=firstOfMonth(focused);
   const move=(date:string,moveFocus:boolean)=>store.set({focused:date,forValue:selected,moveFocus});
@@ -141,7 +141,7 @@ export function CalendarMonthGrid({
               const name=dayName.format(MONTH_DATE(date));
               const web=Platform.OS==="web"
                 // RN Web renders any ARIA role; RN's Role type lists `cell` but not `gridcell`.
-                ?{role:"gridcell" as unknown as Role,tabIndex:(date===focused&&!disabled?0:-1) as 0|-1,"aria-selected":isSelected,onKeyDown:onKeyDown(date)}
+                ?{role:"gridcell" as unknown as Role,tabIndex:(date===focused&&enabled?0:-1) as 0|-1,"aria-selected":isSelected,onKeyDown:onKeyDown(date)}
                 :{accessibilityRole:"button" as const};
               return (
                 <Pressable key={date} {...web}

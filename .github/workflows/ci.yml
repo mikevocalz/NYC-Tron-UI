@@ -7,6 +7,11 @@ on:
   # release.yml calls this workflow so a tag cannot ship without these gates.
   workflow_call:
 
+# Supersede only older revisions of this PR. Keep manual and release runs independent.
+concurrency:
+  group: tron-source-${{ github.event_name == 'pull_request' && github.event.pull_request.number || github.run_id }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
 permissions:
   contents: read
 

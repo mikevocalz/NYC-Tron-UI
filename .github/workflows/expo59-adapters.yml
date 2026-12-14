@@ -10,6 +10,11 @@ on:
       - 'tooling/v2/tests/expo59-adapters.test.mjs'
   workflow_dispatch:
 
+# Supersede only older revisions of this PR. Keep manual and release runs independent.
+concurrency:
+  group: tron-expo59-adapters-${{ github.event_name == 'pull_request' && github.event.pull_request.number || github.run_id }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
 permissions:
   contents: read
 
