@@ -12,7 +12,7 @@ import { nativeFlow } from './native-flow.mjs';
 import { ROUTE_ALERT_SCREENSHOTS, routeAlertNativeFlow } from './native-flow-route-alert.mjs';
 import { decodePng } from '../app-identity/png.mjs';
 import { verifySheetPositions } from './android-sheet-geometry.mjs';
-import { androidSheetFrames, sheetScreenshots, sheetDialogNativeFlow } from './native-flow-sheet-dialog.mjs';
+import { sheetFrames, sheetScreenshots, sheetDialogNativeFlow } from './native-flow-sheet-dialog.mjs';
 import { prepareKitchenIos } from './prepare-ios.mjs';
 import { sha256, verifyInstalledConsumer } from './prepare-consumer.mjs';
 import { KITCHEN_FLOW_TIMEOUT_MS, maestroEnvironment, verifyMaestroVersion } from './maestro-version.mjs';
@@ -215,8 +215,8 @@ function proveSheetDialog({ device, platform, maestro, output, candidate, transp
     ...(run.executionTarget ? { executionTarget: run.executionTarget } : { device }), executedFlows: run.verdict.executed,
     artifacts: [artifact(run.flow), artifact(run.junit), artifact(run.log), artifact(join(output, 'maestro-version.json')),
       ...(run.transportRecovery ? [artifact(run.transportRecovery)] : [])],
-    ...(platform === 'android' ? { handlePositions: verifySheetPositions(
-      androidSheetFrames.map(name => decodePng(readFileSync(screenshot(directory, name))))) } : {}),
+    handlePositions: verifySheetPositions(
+      sheetFrames.map(name => decodePng(readFileSync(screenshot(directory, name)))), platform),
     screenshots: sheetScreenshots(platform).map(name => artifact(screenshot(directory, name))),
     limits: ['Hosted simulator or emulator only. Native screen-reader speech and physical hardware are not tested.'] };
   writeFileSync(join(output, 'sheet-dialog-results.json'), JSON.stringify(summary, null, 2) + '\n');

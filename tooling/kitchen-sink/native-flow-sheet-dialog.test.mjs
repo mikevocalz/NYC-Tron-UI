@@ -14,27 +14,21 @@ for (const [platform, keyboard] of [
 ]) {
   test(`${platform} Sheet proof checks measured geometry before and after imperative commands`, () => {
     const flow = steps(platform);
-    const sample = variable => flow.indexOf('- evalScript: ' + JSON.stringify('${output.' + variable + ' = maestro.copiedText.split(": ")[1].split(",").map(Number)}'));
-    const half = sample('half'), full = sample('full'), halfAgain = sample('halfAgain'), fullAgain = sample('fullAgain');
+    const [half, full, halfAgain, fullAgain] = [1, 2, 3, 4].map(sequence =>
+      flow.findIndex(step => step.startsWith('- extendedWaitUntil:') && step.includes('Sheet frame ' + sequence + ':')));
     assert.ok(half > flow.indexOf(tap('kitchen-sheet-open-half')));
     assert.ok(full > half && full > flow.indexOf(tap('kitchen-sheet-snap-full')));
     assert.ok(halfAgain > full && halfAgain > flow.indexOf(tap('kitchen-sheet-snap-half')));
     assert.ok(fullAgain > halfAgain && fullAgain > flow.indexOf(tap('kitchen-sheet-open-full')));
     for (const [index, sampleIndex] of [half, full, halfAgain, fullAgain].entries()) {
-      assert.equal(flow[sampleIndex - 4], '- waitForAnimationToEnd:\n    timeout: 10000');
-      assert.equal(flow[sampleIndex - 3], tap('kitchen-sheet-measure'));
-      assert.match(flow[sampleIndex - 2], new RegExp(`Sheet frame ${index + 1}: `));
-      assert.equal(flow[sampleIndex - 1], '- copyTextFrom:\n    id: kitchen-sheet-frame');
+      assert.equal(flow[sampleIndex - 2], '- waitForAnimationToEnd:\n    timeout: 10000');
+      assert.equal(flow[sampleIndex - 1], tap('kitchen-sheet-measure'));
+      assert.match(flow[sampleIndex], new RegExp(`Sheet frame ${index + 1}: `));
     }
-    if (platform === 'android') {
-      assert.equal(flow[halfAgain + 1], '- takeScreenshot: sheet-half-repeat');
-      assert.equal(flow[fullAgain + 1], '- takeScreenshot: sheet-full-repeat');
-      assert.match(read('./native-proof.mjs'), /handlePositions: verifySheetPositions/);
-    } else {
-      assert.ok(flow.some(step => step.startsWith('- assertTrue:') && step.includes('output.full[1] - output.half[1] >= 40')));
-      assert.ok(flow.some(step => step.startsWith('- assertTrue:') && step.includes('output.halfAgain[1]')));
-      assert.ok(flow.some(step => step.startsWith('- assertTrue:') && step.includes('output.fullAgain[1]')));
+    for (const [index, name] of [[half, 'half'], [full, 'full'], [halfAgain, 'half-repeat'], [fullAgain, 'full-repeat']]) {
+      assert.equal(flow[index + 1], '- takeScreenshot: sheet-' + name);
     }
+    assert.match(read('./native-proof.mjs'), /handlePositions: verifySheetPositions/);
     const dismiss = flow.indexOf(tap('kitchen-sheet-dismiss'));
     assert.ok(dismiss > halfAgain && dismiss < fullAgain);
     assert.equal(flow[dismiss + 1], byId('assertNotVisible', 'kitchen-route-sheet'));
@@ -114,6 +108,23 @@ test('Compose handle proof rejects unchanged, reversed, drifting and missing pos
   const verify = (...rows) => verifySheetPositions(rows.map(image));
   assert.deepEqual(verify(342,46,343,45), {half:342,full:46,halfAgain:343,fullAgain:45});
   for (const rows of [[342,342,342,342],[46,342,46,342],[342,46,310,46],[342,46,342,0]]) {
-    assert.throws(() => verify(...rows), /Android sheet/);
+    assert.throws(() => verify(...rows), /android sheet/i);
   }
+});
+
+test('iOS measures the wider system grip even at the top, rejecting ambiguous or static captures', () => {
+  function image(...rows) {
+    const width = 466, height = 678, data = new Uint8ClampedArray(width * height * 4).fill(255);
+    for (const top of rows) {
+      for (let y = top; y < top + 4; y++) data.fill(198, (width * y + 203) * 4, (width * y + 263) * 4);
+    }
+    return { width, height, data };
+  }
+  const verify = (...images) => verifySheetPositions(images, 'ios');
+  const half = image(286), full = image(14);
+  assert.deepEqual(verify(half, full, half, full), {half:286,full:14,halfAgain:286,fullAgain:14});
+  for (const invalid of [image(), image(14, 286), half, image(80)]) {
+    assert.throws(() => verify(half, full, half, invalid), /ios sheet/);
+  }
+  assert.throws(() => verify(full, full, full, full), /ios sheet/);
 });

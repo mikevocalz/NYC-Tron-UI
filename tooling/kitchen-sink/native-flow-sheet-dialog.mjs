@@ -3,9 +3,8 @@ import { isMainModule } from '../library-components.mjs';
 import { APP_ID } from './contracts.mjs';
 
 export const SHEET_DIALOG_SCREENSHOTS = Object.freeze(['sheet-half', 'sheet-full', 'sheet-keyboard-action', 'titleless-dialog']);
-export const androidSheetFrames = ['sheet-half', 'sheet-full', 'sheet-half-repeat', 'sheet-full-repeat'];
-export const sheetScreenshots = platform => platform === 'android'
-  ? [...androidSheetFrames, ...SHEET_DIALOG_SCREENSHOTS.slice(2)] : SHEET_DIALOG_SCREENSHOTS;
+export const sheetFrames = ['sheet-half', 'sheet-full', 'sheet-half-repeat', 'sheet-full-repeat'];
+export const sheetScreenshots = () => [...sheetFrames, ...SHEET_DIALOG_SCREENSHOTS.slice(2)];
 export const SHEET_DRAFT = Object.freeze({ departure: 'Oak Square', destination: 'Town Hall' });
 const exact = text => '^' + text.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '$';
 const quote = JSON.stringify;
@@ -28,14 +27,11 @@ export function sheetDialogNativeFlow(platform = 'ios') {
     tap(`kitchen-sheet-snap-${index}`);
     waitValue('kitchen-sheet-height-request', exact('Requested height: ' + requested));
   };
-  const frame = (sequence, variable) => {
+  const frame = sequence => {
     add('- waitForAnimationToEnd:', '    timeout: 10000');
     tap('kitchen-sheet-measure');
     waitValue('kitchen-sheet-frame', `^Sheet frame ${sequence}: -?[0-9]+,[1-9][0-9]*$`);
-    add('- copyTextFrom:', '    id: kitchen-sheet-frame',
-      `- evalScript: ${quote('${output.' + variable + ' = maestro.copiedText.split(": ")[1].split(",").map(Number)}')}`);
   };
-  const confirm = condition => add(`- assertTrue: ${quote('${' + condition + '}')}`);
   const capture = name => add(`- takeScreenshot: ${name}`);
   // AndroidDriver.isKeyboardVisible uses this Google IME resource prefix.
   // iOS uses the same Return key targeted by the baseline installed flow.
@@ -47,18 +43,16 @@ export function sheetDialogNativeFlow(platform = 'ios') {
   scrollTap('kitchen-sheet-open-half');
   text('assertVisible', 'Plan a route');
   waitValue('kitchen-sheet-height-request', exact('Requested height: Half height'));
-  frame(1, 'half');
+  frame(1);
   capture(SHEET_DIALOG_SCREENSHOTS[0]);
   snap('full', 'Full height');
-  frame(2, 'full');
-  // The Compose content root stays at window-local zero. native-proof verifies
-  // all four Android positions directly from the captured drag handles.
+  frame(2);
+  // The content root can stay at window-local zero. native-proof verifies
+  // all four native positions directly from the captured drag handles.
   capture(SHEET_DIALOG_SCREENSHOTS[1]);
-  if (platform === 'ios') confirm('output.half[0] - output.full[0] >= 40 || output.full[1] - output.half[1] >= 40');
   snap('half', 'Half height');
-  frame(3, 'halfAgain');
-  if (platform === 'android') capture(androidSheetFrames[2]);
-  else confirm('Math.abs(output.half[0] - output.halfAgain[0]) <= 12 && Math.abs(output.half[1] - output.halfAgain[1]) <= 12');
+  frame(3);
+  capture(sheetFrames[2]);
   snap('full', 'Full height');
   add('- waitForAnimationToEnd:', '    timeout: 10000');
   scrollTap('kitchen-sheet-dismiss');
@@ -67,9 +61,8 @@ export function sheetDialogNativeFlow(platform = 'ios') {
   value('kitchen-sheet-result', 'Route sheet is closed. No route added.');
 
   scrollTap('kitchen-sheet-open-full', 'UP');
-  frame(4, 'fullAgain');
-  if (platform === 'android') capture(androidSheetFrames[3]);
-  else confirm('Math.abs(output.full[0] - output.fullAgain[0]) <= 12 && Math.abs(output.full[1] - output.fullAgain[1]) <= 12');
+  frame(4);
+  capture(sheetFrames[3]);
   id('assertNotVisible', keyboard);
   scrollTap('kitchen-sheet-departure');
   id('assertVisible', keyboard);
