@@ -163,6 +163,13 @@ export function classifyInitialUiTransportFailure({ platform, flow, commands, si
   if (!retainedFlows.includes(flow) || !Array.isArray(commands) || !commands.length ||
       !/^[A-Za-z][A-Za-z0-9_]*(?:\.[A-Za-z0-9_]+)+$/.test(appId ?? "")) return null;
   const execution = executed(commands);
+  // A skipped Android-only notice check performs no action on the iOS simulator.
+  const notice = execution[1];
+  if (platform === "ios" && flow === "editor" && commandIs(notice, "runFlowCommand", "SKIPPED") &&
+      notice.command.runFlowCommand.condition?.platform === "ANDROID" &&
+      isText(notice.command.runFlowCommand.condition.visible, "^!, Open debugger to view warnings[.]$")) {
+    execution.splice(1, 1);
+  }
   if (platform === "android") {
     if (!["settings", "editor"].includes(flow) || execution.length !== 1 || !isLaunch(execution[0], appId, "FAILED") ||
         !/^emulator-\d+$/.test(deviceId ?? "")) return null;

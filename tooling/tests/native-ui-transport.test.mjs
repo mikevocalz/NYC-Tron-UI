@@ -489,3 +489,16 @@ test("a refused Settings tap can detach during the assertion only with matching 
     assert.equal(check(lines.map(line => line.replace(original,replacement))), null);
   }
 });
+
+test("only the skipped Android debugger notice guard preserves the iOS Editor command sequence", () => {
+  const input = editor();
+  const guard = { command: { runFlowCommand: { condition: { platform: "ANDROID",
+    visible: { textRegex: "^!, Open debugger to view warnings[.]$", optional: false } } } }, metadata: { status: "SKIPPED" } };
+  input.commands.splice(1, 0, guard);
+  assert.equal(classify(input).kind, "ios-initial-navigation-recap-cancelled");
+  guard.metadata.status = "COMPLETED";
+  assert.equal(classify(input), null);
+  guard.metadata.status = "SKIPPED";
+  guard.command.runFlowCommand.condition.platform = "IOS";
+  assert.equal(classify(input), null);
+});
