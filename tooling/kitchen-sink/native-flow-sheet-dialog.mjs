@@ -20,7 +20,7 @@ export function sheetDialogNativeFlow(platform = 'ios') {
     `      text: ${quote(regex)}`, '    timeout: 15000');
   const scroll = (target, direction = 'DOWN', center = false) => add('- scrollUntilVisible:', '    element:',
     `      id: ${target}`, `    direction: ${direction}`, '    timeout: 30000', '    visibilityPercentage: 100', `    centerElement: ${center}`);
-  const scrollTap = (target, direction) => { scroll(target, direction, true); tap(target); };
+  const scrollTap = (target, direction) => { scroll(target, direction, false); tap(target); };
   const snap = (index, requested) => {
     tap(`kitchen-sheet-snap-${index}`);
     waitValue('kitchen-sheet-height-request', exact('Requested height: ' + requested));

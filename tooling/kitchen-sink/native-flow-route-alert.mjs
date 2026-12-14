@@ -18,7 +18,8 @@ export function routeAlertNativeFlow(platform = 'ios') {
     '- launchApp:', '    clearState: true',
     '- extendedWaitUntil:', '    visible:', '      id: alias-result', '    timeout: 90000',
     '- scrollUntilVisible:', '    element:', '      id: kitchen-alert-route-open', '    direction: DOWN',
-    '    timeout: 30000', '    visibilityPercentage: 100', '    centerElement: true',
+    // The last button cannot reach the center at the bottom scroll limit.
+    '    timeout: 30000', '    visibilityPercentage: 100', '    centerElement: false',
     '- tapOn:', '    id: kitchen-alert-route-open'];
   const visibleId = (id, text, extra = []) => flow.push('- assertVisible:', `    id: ${id}`,
     ...(text ? [`    text: ${exact(text)}`] : []), ...extra.map(value => '    ' + value));

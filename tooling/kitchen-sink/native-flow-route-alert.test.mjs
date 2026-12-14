@@ -125,3 +125,10 @@ test('the iOS supplemental run can only reuse both checksum-bound reports from t
   save('A898E3E4-5033-4085-B886-963EE2D0C478');
   assert.throws(() => priorKitchenIosDevice(path, candidate), /different devices/);
 });
+
+test('the last route trigger must be fully visible without forcing it past the scroll limit', () => {
+  for (const platform of ['android', 'ios']) {
+    const flow = routeAlertNativeFlow(platform);
+    assert.match(flow, /id: kitchen-alert-route-open\n    direction: DOWN\n    timeout: 30000\n    visibilityPercentage: 100\n    centerElement: false\n- tapOn:\n    id: kitchen-alert-route-open/);
+  }
+});

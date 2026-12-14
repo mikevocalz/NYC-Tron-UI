@@ -153,3 +153,11 @@ test("example app renders a native chart so the compile lanes build it", () => {
   const example = JSON.parse(read("../../examples/native-instruments/app.json")).expo;
   assert.ok(!example.android.package.startsWith(ns + ".") && example.android.package !== ns);
 });
+
+test("Android switches the model producer and Vico host together across incompatible layers", () => {
+  const source = read(kt + "TronChartView.kt");
+  const keyed = source.match(/key\(kind == TronChartKind\.Column\) \{([\s\S]+?)\n  \}/);
+  assert.ok(keyed);
+  assert.match(keyed[1], /remember \{ CartesianChartModelProducer\(\) \}/);
+  assert.match(keyed[1], /CartesianChartHost\([\s\S]*modelProducer = modelProducer/);
+});
