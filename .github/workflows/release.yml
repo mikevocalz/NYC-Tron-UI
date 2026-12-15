@@ -209,6 +209,28 @@ jobs:
           node tooling/merge-tested-package.mjs "$RUNNER_TEMP/tested-windows" "$RUNNER_TEMP/release" @nyc-tron/windows-fluent-fabric "$VERSION" "$GITHUB_SHA"
           node tooling/merge-tested-package.mjs "$RUNNER_TEMP/tested-macos" "$RUNNER_TEMP/release" @nyc-tron/macos-appkit "$VERSION" "$GITHUB_SHA"
 
+      - name: Download the native producer manifest and checksums
+        uses: actions/download-artifact@v4
+        with:
+          name: native-workspace-packages
+          path: ${{ runner.temp }}/native-workspace
+      - name: Match all assembled workspace archives to the native build
+        env:
+          VERSION: ${{ steps.version.outputs.version }}
+          WORKSPACE_MANIFEST_SHA256: ${{ needs.native-controls.outputs.workspace_manifest_sha256 }}
+        run: |
+          cp "$RUNNER_TEMP/native-workspace/workspace-packages.json" "$RUNNER_TEMP/release/"
+          cp "$RUNNER_TEMP/native-workspace/SHA256SUMS" "$RUNNER_TEMP/release/workspace-SHA256SUMS"
+          node tooling/workspace-pack-artifact.mjs verify "$RUNNER_TEMP/release" "$WORKSPACE_MANIFEST_SHA256" --expect-version "$VERSION" --release
+          cd "$RUNNER_TEMP/release"
+          {
+            echo "### Archive review for $VERSION"
+            echo "Revision \`$GITHUB_SHA\`"
+            echo '~~~'
+            sha256sum SHA256SUMS
+            echo '~~~'
+          } >> "$GITHUB_STEP_SUMMARY"
+
       # Preserve the concrete candidate archives before D2/D3 can block
       # stable publication. The owner reviews these exact checksums, not a
       # hypothetical package inventory. This action does not create a release.
@@ -221,6 +243,8 @@ jobs:
             ${{ runner.temp }}/release/SHA256SUMS
             ${{ runner.temp }}/release/*-tested-package.json
             ${{ runner.temp }}/release/library-tested-candidate.json
+            ${{ runner.temp }}/release/workspace-packages.json
+            ${{ runner.temp }}/release/workspace-SHA256SUMS
           if-no-files-found: error
           retention-days: 30
       - name: Require actual stable-release acceptance and owner distribution review

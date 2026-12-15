@@ -10,6 +10,8 @@ Both `2.0.0` and its prereleases use 21 release archives. It keeps the 16 v1 ide
 
 The release packer selects the exact workspace names for the version. It freshly packs 12 workspace archives for v1 or 17 for v2. The kitchen-sink job supplies the exact installed core and UI archives. The Windows and AppKit jobs supply their isolated, accepted desktop archives. Existing merge checks still bind those four archives to the tested version and commit. The two desktop merges also bind the shared dependency bytes from native acceptance.
 
+Before retaining the candidate, the workflow verifies all 19 assembled workspace archives against the manifest hash supplied by the native build job. It retains that manifest and the original workspace checksums alongside the combined 21-archive `SHA256SUMS`. The run summary prints the SHA-256 of the combined file for owner review. A checksum for rc.1 cannot authorize 2.0.0.
+
 The v2 readiness check requires exactly that archive set, verifies each SHA-256, and checks each archive's package name, version and private flag against its checkout manifest. An additional archive, a missing provider, or a provider with a changed version blocks the candidate. The existing library evidence gate still runs for prereleases, and stable distribution approval remains bound to the existing checksum and owner review checks.
 
 NitroUI stays a separate host per [the v2 foundation](nitro-foundation.md). The nested `packages/nitro-ui/layouts` package is outside this release archive inventory. Including it would require an explicit packaging and verification change for the separate host.

@@ -86,3 +86,18 @@ test('candidate branch pushes assemble the workspace version without publishing'
   const publish = step('Create release and upload tarballs').text;
   assert.ok(publish.includes("if: github.event_name == 'workflow_dispatch' || startsWith(github.ref, 'refs/tags/v')\n"));
 });
+
+test('the assembled release matches the native producer before review', () => {
+  const download = step('Download the native producer manifest and checksums');
+  const verify = step('Match all assembled workspace archives to the native build');
+  const review = step('Retain the candidate archives and checksums for distribution review');
+  assert.ok(step('Verify and retain the exact tested desktop archives').start < download.start);
+  assert.ok(download.start < verify.start && verify.start < review.start);
+  assert.ok(download.text.includes('name: native-workspace-packages'));
+  assert.ok(verify.text.includes('needs.native-controls.outputs.workspace_manifest_sha256'));
+  assert.ok(verify.text.includes('node tooling/workspace-pack-artifact.mjs verify "$RUNNER_TEMP/release" "$WORKSPACE_MANIFEST_SHA256" --expect-version "$VERSION" --release'));
+  assert.doesNotMatch(verify.text, /continue-on-error|if:|\|\|/);
+  for (const file of ['workspace-packages.json', 'workspace-SHA256SUMS']) {
+    assert.ok(review.text.includes('/release/' + file));
+  }
+});
