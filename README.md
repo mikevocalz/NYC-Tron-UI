@@ -7,7 +7,8 @@ independent layout work in NYC-MON, Moyo Learn, the universal spatial starter an
 Nitro Forge. **The app owns the theme; NYC-Tron owns accessible component behavior
 and documented platform contracts.** No NYC-MON palette is imposed on consumers.
 
-> **Source version 2.0.0-rc.1** is a release candidate under verification.
+> **Source version 2.0.0** is pending archive verification and owner approval.
+> Check [GitHub Releases](https://github.com/mikevocalz/NYC-Tron-UI/releases) for published downloads.
 > The latest v1 tag is [v1.0.0-rc.3](https://github.com/mikevocalz/NYC-Tron-UI/tree/v1.0.0-rc.3).
 > The [v2 release](docs/v2/release-archives.md) requires 21 verified archives
 > and SHA256SUMS. Packages ship through GitHub Releases and remain private on npm.
