@@ -280,9 +280,19 @@ export function applyStabilityReview(manifest, review) {
   }
   const approval = review.approval;
   if (!approval || approval.reviewer !== 'mikevocalz' || typeof approval.decision !== 'string' || !approval.decision.trim()) fail('confirmed stability review needs the owner and an explicit decision reference');
-  if (approval.proposalSha256 !== stabilityProposalDigest(manifest)) fail('stability review is for a different export/proposal list');
-  const labels = approval.labels;
-  if (!labels || typeof labels !== 'object' || Array.isArray(labels) || Object.keys(labels).length !== manifest.components.length ||
+  const digest = stabilityProposalDigest(manifest);
+  const scope = review.v2PreviewScope;
+  if ((scope?.proposalSha256 ?? approval.proposalSha256) !== digest) fail('stability review is for a different export/proposal list');
+  if (!approval.labels || typeof approval.labels !== 'object' || Array.isArray(approval.labels)) fail('invalid stability labels');
+  const labels = { ...approval.labels };
+  if (scope) {
+    if (!Array.isArray(scope.exports) || scope.exports.length === 0) fail('v2 stability scope needs explicit preview exports');
+    for (const id of scope.exports) {
+      if (typeof id !== 'string' || Object.hasOwn(labels, id)) fail('v2 stability scope cannot replace an owner-confirmed label or repeat an export');
+      Object.defineProperty(labels, id, { value: 'preview', enumerable: true });
+    }
+  }
+  if (Object.keys(labels).length !== manifest.components.length ||
       manifest.components.some(c => !Object.hasOwn(labels, c.id) || !['stable', 'preview'].includes(labels[c.id])) ||
       Object.keys(labels).some(id => !manifest.components.some(c => c.id === id))) fail('stability review must label every component export exactly once');
   if (!Object.values(labels).includes('stable')) fail('confirmed inventory must retain an explicit stable target; an all-preview label map cannot bypass the stable gate');
@@ -293,8 +303,10 @@ export function applyStabilityReview(manifest, review) {
     identities.set(identity, labels[c.id]);
   }
   return { ...manifest, ownerConfirmation: 'confirmed', status: 'owner-confirmed component inventory; runtime release evidence is separate',
-    stabilityReview: { reviewer: approval.reviewer, decision: approval.decision, proposalSha256: approval.proposalSha256 },
-    components: manifest.components.map(c => ({ ...c, stability: labels[c.id], ownerConfirmation: 'confirmed' })) };
+    stabilityReview: { reviewer: approval.reviewer, decision: approval.decision, proposalSha256: digest,
+      ...(scope ? { inheritedProposalSha256: approval.proposalSha256 } : {}) },
+    components: manifest.components.map(c => ({ ...c, stability: labels[c.id], ownerConfirmation: 'confirmed',
+      ...(scope && !Object.hasOwn(approval.labels, c.id) ? { stabilityReason: 'v2-only export starts in preview under the v2 completion brief.' } : {}) })) };
 }
 
 export function declarationTargets(value) {

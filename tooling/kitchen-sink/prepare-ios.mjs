@@ -7,6 +7,7 @@ import { isMainModule } from '../library-components.mjs';
 export const KITCHEN_IOS_RUNTIME = 'com.apple.CoreSimulator.SimRuntime.iOS-27-2-iPhone19-4';
 export const KITCHEN_IOS_VERSION = '27.2';
 export const KITCHEN_IOS_DEVICE = 'iPhone Duo';
+const KITCHEN_IOS_BOOTSTATUS_TIMEOUT_MS = 420000;
 export const KITCHEN_IOS_INSTALL_TIMEOUT_MS = 420000;
 // bootstatus reports the simulator booted while the hosted runner is still
 // saturated by it. Run 48476959618: install took 148 s, the next Maestro JVM
@@ -36,8 +37,29 @@ export function selectKitchenIosDevice(inventory) {
   return { ...candidates[0], runtime: KITCHEN_IOS_RUNTIME };
 }
 export function verifyKitchenIosReady(selected, run) {
-  run(['simctl', 'bootstatus', selected.udid, '-b'], 'bootstatus', 420000);
+  const args = ['simctl', 'bootstatus', selected.udid, '-b'];
+  try {
+    run(args, 'bootstatus', KITCHEN_IOS_BOOTSTATUS_TIMEOUT_MS);
+  } catch (error) {
+    // A timed-out waiter does not prove the simulator is ready or has stopped.
+    // Wait once more for the same target, retaining a separate attempt log.
+    if (error?.cause?.code !== 'ETIMEDOUT') throw error;
+    run(args, 'bootstatus-retry', KITCHEN_IOS_BOOTSTATUS_TIMEOUT_MS);
+  }
   return { ...selected, state: 'Booted', verification: { method: 'required bootstatus; actual identity required from each Maestro JUnit flow' } };
+}
+
+/**
+ * Installs the app, retrying once when `simctl install` times out. Hosted
+ * runners can stall during simulator install. Fail on any non-timeout error
+ * or on a second timeout, and keep one log per attempt.
+ */
+export function installKitchenIosApp(selected, app, run) {
+  try { return run(['simctl', 'install', selected.udid, app], 'install', KITCHEN_IOS_INSTALL_TIMEOUT_MS); }
+  catch (error) {
+    if (!/: ETIMEDOUT$/.test(String(error?.message))) throw error;
+    return run(['simctl', 'install', selected.udid, app], 'install-retry', KITCHEN_IOS_INSTALL_TIMEOUT_MS);
+  }
 }
 
 // This is exclusively for the disposable hosted CI runner. Local simulator
@@ -52,8 +74,11 @@ export function prepareKitchenIos({ app } = {}) {
   const output = resolve(process.env.RUNNER_TEMP, 'kitchen-ios-target'); mkdirSync(output);
   const run = (args, label, timeout) => {
     const result = spawnSync('xcrun', args, { encoding: 'utf8', timeout, maxBuffer: 4 * 1024 * 1024 });
-    writeFileSync(join(output, label + '.log'), (result.stdout ?? '') + (result.stderr ?? '') + `\nExit code: ${result.status}\n`);
-    if (result.error || result.status !== 0) throw new Error('Pinned iOS setup failed at ' + label + ': ' + (result.error?.code ?? result.status));
+    const diagnostic = result.error ? 'Spawn error: ' + result.error.code + '\n' : '';
+    writeFileSync(join(output, label + '.log'), (result.stdout ?? '') + (result.stderr ?? '') + `\nExit code: ${result.status}\n` + diagnostic);
+    if (result.error || result.status !== 0) {
+      throw new Error('Pinned iOS setup failed at ' + label + ': ' + (result.error?.code ?? result.status), { cause: result.error });
+    }
     return result.stdout;
   };
   try {
@@ -61,11 +86,7 @@ export function prepareKitchenIos({ app } = {}) {
     if (selected.state !== 'Booted') run(['simctl', 'boot', selected.udid], 'boot', 90000);
     const verified = verifyKitchenIosReady(selected, run);
     writeFileSync(join(output, 'selection.json'), JSON.stringify({ ...verified, runtime: KITCHEN_IOS_RUNTIME }, null, 2) + '\n');
-    // bootstatus returns while the hosted simulator is still settling. Run
-    // 48474649754 booted in 206 s and then spent more than 120 s in install,
-    // which an earlier run finished in about 75 s. Installation gets the same
-    // bound as the boot wait; it still has to exit 0.
-    if (app) run(['simctl', 'install', selected.udid, app], 'install', KITCHEN_IOS_INSTALL_TIMEOUT_MS);
+    if (app) installKitchenIosApp(selected, app, run);
     else appendFileSync(process.env.GITHUB_ENV, 'NYC_TRON_IOS_UDID=' + selected.udid + '\n');
     const settle = waitForHostToSettle();
     writeFileSync(join(output, 'settle.json'), JSON.stringify(settle, null, 2) + '\n');

@@ -31,3 +31,12 @@ export function tableContentWidth(
   }
   return Math.max(containerWidth ?? 0, columnCount * minColumnWidth);
 }
+
+export type DataTableColumnPriority = 1 | 2 | 3 | 4;
+const priorityMinWidth: Readonly<Record<DataTableColumnPriority, number>> = {
+  1: 0, 2: 640, 3: 760, 4: 880,
+};
+/** Always show priority 1. Unknown measured width keeps data in a forced table. */
+export function isPriorityColumnVisible(priority: DataTableColumnPriority, width: number | null): boolean {
+  return width === null || width >= priorityMinWidth[priority];
+}

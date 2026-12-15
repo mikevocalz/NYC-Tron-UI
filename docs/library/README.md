@@ -1,13 +1,13 @@
 # Library inventory
 
-[components.json](components.json) is generated from all sixteen package export
+[components.json](components.json) is generated from 21 package export
 maps, the workspace API surface and the three reviewed declaration snapshots.
 Each component entry represents one public import path and exported symbol.
 `declarationIdentities` and `aliases` link shared implementations without hiding
 public imports. Conditional declaration targets are variants of the same entry.
 Every other public symbol has an explicit exclusion and reason.
 
-The manifest currently lists 164 component exports with 143 declaration
+The manifest currently lists 214 component exports with 193 declaration
 identities, all in the one `general components` category. Before
 [D10](../V1_DECISIONS.md#d10-editor-controls-move-to-nitro-forge) it also
 listed the editor controls under `components/forge/*` as `professional
@@ -19,14 +19,15 @@ include helpers and types and are not component counts.
 ## Owner-confirmed labels
 
 [stability-review.json](stability-review.json) records the owner's label
-decision of 2026-12-09 for all 164 component exports. `ownerConfirmation` is
-`confirmed` and every entry carries a `stability` value.
+decision for 164 rc.3 exports. The v2 completion brief assigns preview to the
+50 additional v2 exports. The file binds those exports to the v2 inventory
+digest separately from the original rc.3 decision.
 
 **Stable (6 exports):** `Button`, `Card` and `TextField` in `@nyc-tron/ui`,
 each by its root import and its direct import
 (`@nyc-tron/ui/components/<Name>`).
 
-**Preview (158 exports):** everything else, including `NavigationRail` and
+**Preview (208 exports):** everything else, including `NavigationRail` and
 `NavigationShell`.
 
 The generated proposal listed five controls (ten exports) as stable.
@@ -96,6 +97,31 @@ JSON checks apply the same line-ending normalization; changed values still fail
 the drift check. These are source-text fingerprints, not release-archive
 checksums or Git blob identifiers. Archive checksums continue to cover exact
 archive bytes.
+
+## v2 completeness audit
+
+[completeness.json](completeness.json) reports all 12 checks for each public
+import. The source audit records the inspected commit, the evidence checked,
+and what is still needed. A documented platform exception is distinct from a
+missing implementation or test. An open row is not an acceptance result.
+
+Update [completeness-audit.json](completeness-audit.json) after reviewing the
+source or evidence, then run `node tooling/library-completeness.mjs --write`.
+`pnpm verify` rejects missing exports, unexplained checks, unsupported pass
+claims, and changes not reflected in the generated report.
+
+## Expo UI coverage
+
+[expo-ui-coverage.json](expo-ui-coverage.json) tracks named component exports in
+the SwiftUI, Compose, community and universal entrypoints. A mapped Tron export
+covers the control's core task. Its behavior and platform evidence remain in
+the separate completeness audit.
+
+Run `node tooling/expo-ui-coverage.mjs` to check the installed SDK 58 source and
+the pinned SDK 59 reference. To re-read the SDK 59 source itself, unpack the exact
+`@expo/ui@59.0.0` package and pass `--sdk59 <package-directory>`. Change the
+[decision table](expo-ui-coverage-decisions.tsv) before regenerating with
+`--write`.
 
 ## Forge lookup
 

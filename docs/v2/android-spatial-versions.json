@@ -1,0 +1,39 @@
+{
+  "checked": "2026-12-03",
+  "source": "Google Maven metadata, https://dl.google.com/dl/android/maven2/androidx/xr/<group>/<artifact>/maven-metadata.xml",
+  "resolved": {
+    "androidx.xr.runtime:runtime": {
+      "version": "1.0.0",
+      "status": "stable",
+      "metadata": "https://dl.google.com/dl/android/maven2/androidx/xr/runtime/runtime/maven-metadata.xml",
+      "aar": "https://dl.google.com/dl/android/maven2/androidx/xr/runtime/runtime/1.0.0/runtime-1.0.0.aar",
+      "sha256": "826532a23194d79d72a2780d743bb4e0426d87ec8a47dfdfeb854634ee260459",
+      "used": "Session.create(Context, CoroutineContext, LifecycleOwner), SessionCreateResult variants"
+    },
+    "androidx.xr.scenecore:scenecore": {
+      "version": "1.0.0",
+      "status": "stable",
+      "metadata": "https://dl.google.com/dl/android/maven2/androidx/xr/scenecore/scenecore/maven-metadata.xml",
+      "aar": "https://dl.google.com/dl/android/maven2/androidx/xr/scenecore/scenecore/1.0.0/scenecore-1.0.0.aar",
+      "sha256": "e0ec2b0859a29e0f6d1267344819972fc4ad69c77661ef073435e30125d5e06b",
+      "used": "Session.scene, Scene.spatialCapabilities and its change listener, requestFullSpace/requestHomeSpace, SpatialEnvironment.preferredPassthroughOpacity, MainPanelEntity.size"
+    },
+    "androidx.xr.runtime:runtime-manifest": {
+      "version": "1.0.0",
+      "status": "stable, transitive",
+      "aar": "https://dl.google.com/dl/android/maven2/androidx/xr/runtime/runtime-manifest/1.0.0/runtime-manifest-1.0.0.aar",
+      "sha256": "1e3cde37f0427a386deb6d28c5f1d38ab27338331eccab3a3e5b1d191c4fedf5",
+      "used": "Source of the feature and permission strings (ManifestFeature, ManifestPermission), read with javap"
+    }
+  },
+  "latestPreviewsNotUsed": {
+    "androidx.xr.runtime:runtime": "1.1.0-alpha03",
+    "androidx.xr.scenecore:scenecore": "1.1.0-alpha02",
+    "androidx.xr.arcore:arcore": "1.1.0-alpha02",
+    "androidx.xr.compose:compose": "1.0.0-rc01",
+    "androidx.xr.compose.material3:material3": "1.0.0-alpha18",
+    "androidx.xr.glimmer:glimmer": "1.0.0-alpha23",
+    "androidx.xr.projected:projected": "1.0.0-alpha15"
+  },
+  "note": "Every API the provider calls exists in the stable 1.0.0 Runtime and SceneCore AARs (checked with javap on classes.jar). No preview artifact is needed. The resolved Gradle graph of the packaged consumer is in the evidence directory named in docs/v2/android-spatial.md."
+}

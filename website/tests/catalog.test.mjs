@@ -5,3 +5,11 @@ test('props are derived from callable compound and inherited declaration contrac
 test('proposal and measurement claims stay separate, and guides are built',()=>{assert.equal(metadata.ownerConfirmation,manifest.ownerConfirmation);assert.ok(catalog.components.every(c=>c.stability===manifest.components.find(m=>m.id===c.id).stability));for(const g of catalog.guides)assert.ok(existsSync(join(here,'dist/guides',g,'index.html')),g);assert.equal(catalog.guides.length,9);});
 
 test('guide copy derives confirmed labels without mutating owner records',async()=>{const {resolveGuides}=await import('../guides.mjs');const pending=resolveGuides('pending'),confirmed=resolveGuides('confirmed');assert.match(pending.find(g=>g.slug==='getting-started').sections[0].paragraphs.join(' '),/awaiting owner confirmation/);assert.doesNotMatch(confirmed.find(g=>g.slug==='getting-started').sections[0].paragraphs.join(' '),/awaiting owner confirmation/);assert.equal(JSON.parse(readFileSync(join(root,'docs/library/components.json'))).ownerConfirmation,manifest.ownerConfirmation);});
+
+test('the Dialog usage shows a named titleless panel with a working close path',()=>{
+  const dialog=catalog.components.find(c=>c.id==='@nyc-tron/ui/components/overlays/Dialog#Dialog');
+  assert.ok(dialog);
+  assert.match(dialog.example.code,/<Dialog open=\{open\} onOpenChange=\{setOpen\} accessibilityLabel="Export settings"/);
+  assert.match(dialog.example.code,/showCloseButton closeButtonLabel="Close export settings"/);
+  assert.match(dialog.example.code,/onPress=\{\(\) => setOpen\(true\)\}/);
+});

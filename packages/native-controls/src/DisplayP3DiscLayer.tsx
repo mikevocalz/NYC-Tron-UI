@@ -2,12 +2,8 @@ import {Host} from "@expo/ui";
 import {requireNativeView} from "expo";
 import {View} from "react-native";
 
-export interface DisplayP3DiscLayerProps {
-  /** Disc diameter in layout units. */
-  size:number;
-  /** HSV brightness within Display P3 primaries, not an sRGB conversion. */
-  value:number;
-}
+import type {DisplayP3DiscLayerProps} from "./DisplayP3DiscLayer.types.ts";
+export type {DisplayP3DiscLayerProps} from "./DisplayP3DiscLayer.types.ts";
 const NativeDisc=requireNativeView<{value:number}>("NYCTronInstruments","TronDisplayP3DiscView");
 /** Input-free Display P3 background for ColorDiscPicker.renderDisc. Native color
  * management maps to the output display. Android hosts must opt their activity

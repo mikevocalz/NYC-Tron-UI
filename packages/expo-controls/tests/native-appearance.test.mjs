@@ -172,3 +172,11 @@ test("iOS tooltip remains an accessibility hint without creating a themed native
   assert.equal(find(tree,node=>node.type==="Host"),undefined);
   assert.equal(find(tree,node=>node.type==="Pressable").props.accessibilityHint,"Keyboard shortcut. Save changes");
 });
+
+test("a disabled native tooltip preserves the app's original accessibility hint",()=>{
+  for(const os of ["ios","android"]){
+    const tree=harness("Tooltip.native.tsx",os).render({...tooltip,disabled:true});
+    assert.equal(find(tree,node=>node.type==="Pressable").props.accessibilityHint,"Keyboard shortcut");
+    if(os==="android")assert.equal(find(tree,node=>node.type.name==="TooltipBox").props.enableUserInput,false);
+  }
+});
