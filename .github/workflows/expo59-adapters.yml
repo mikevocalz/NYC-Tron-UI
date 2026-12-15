@@ -4,6 +4,21 @@ on:
     branches: [v2/expo-59-adapter-qualification]
   pull_request:
     paths:
+      - 'packages/core/**'
+      - 'packages/ui/**'
+      - 'packages/expo-controls/**'
+      - 'packages/native-navigation/**'
+      - 'packages/native-controls/**'
+      - 'packages/native-charts/**'
+      - 'pnpm-lock.yaml'
+      - 'tooling/v2/patches/**'
+      - 'tooling/v2/expo59-ui-*'
+      - 'tooling/v2/expo59-consumer.mjs'
+      - 'tooling/kitchen-sink/**'
+      - 'examples/kitchen-sink/**'
+      - '.github/workflows/kitchen-sink.yml'
+      - 'tooling/native/**'
+      - 'tooling/pack-release.mjs'
       - '.github/workflows/expo59-adapters.yml'
       - 'tooling/v2/expo59-adapters-*.mjs'
       - 'tooling/v2/expo59-adapters-app.tsx'
@@ -19,6 +34,11 @@ permissions:
   contents: read
 
 jobs:
+  installed-ui:
+    uses: ./.github/workflows/kitchen-sink.yml
+    with:
+      qualification: true
+
   candidate:
     runs-on: ubuntu-24.04
     outputs:

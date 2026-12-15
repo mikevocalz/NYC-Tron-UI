@@ -6,7 +6,8 @@
 // every export subpath under node. This proves the packed exports map resolves
 // the way a consumer's install does, which the in-repo checks cannot.
 import { execFileSync } from "node:child_process";
-import { mkdtempSync, readdirSync, rmSync, writeFileSync } from "node:fs";
+import { V1_WORKSPACE_PACKAGE_NAMES, V2_WORKSPACE_PACKAGE_NAMES, usesV2ReleaseInventory } from "./workspace-pack-artifact.mjs";
+import { copyFileSync, mkdtempSync, readdirSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
 
@@ -17,9 +18,14 @@ const tarballs = readdirSync(releaseDir).filter((f) => f.endsWith(".tgz")).sort(
 if (tarballs.length === 0) throw new Error("consumer-smoke: no .tgz files in " + releaseDir + "; run pack-release first");
 
 const candidates = [];
+const spatialNames = V2_WORKSPACE_PACKAGE_NAMES.filter(name => !V1_WORKSPACE_PACKAGE_NAMES.includes(name));
+const spatial = [];
+let v2 = false;
 for (const file of tarballs) {
   const path = join(releaseDir, file);
   const manifest = JSON.parse(execFileSync("tar", ["-xzOf", path, "package/package.json"], { encoding: "utf8" }));
+  if (usesV2ReleaseInventory(manifest.version)) v2 = true;
+  if (spatialNames.includes(manifest.name)) spatial.push({ path, manifest });
   // Optional peers still break subpath imports (icons/native needs react), so
   // any declared dependency or peer disqualifies a package from this smoke test.
   const required = [...Object.keys(manifest.dependencies ?? {}), ...Object.keys(manifest.peerDependencies ?? {})];
@@ -51,6 +57,20 @@ try {
     "console.log('Imported ' + specs.length + ' export subpaths from ' + " + JSON.stringify(candidates.map((c) => c.manifest.name).join(", ")) + ");",
   ].join("\n"));
   execFileSync(process.execPath, ["smoke.mjs"], { cwd: dir, stdio: "inherit" });
+
+  if (v2 || spatial.length) {
+    if (spatial.length !== spatialNames.length || !spatialNames.every(name => spatial.some(c => c.manifest.name === name))) {
+      throw new Error("consumer-smoke: expected exactly one archive for each spatial package");
+    }
+    // Only test resolution here. Native peers and runtime behavior have separate host tests.
+    execFileSync("npm", ["install", "--offline", "--legacy-peer-deps", "--no-audit", "--no-fund", "--ignore-scripts",
+      ...spatial.map(c => c.path)], { cwd: dir, stdio: "inherit", shell });
+    writeFileSync(join(dir, "spatial.json"), JSON.stringify(spatial.map(c => c.manifest)));
+    copyFileSync(new URL("./spatial-resolution.mjs", import.meta.url), join(dir, "spatial-resolution.mjs"));
+    for (const condition of ["default", "browser", "react-native", "types"]) {
+      execFileSync(process.execPath, ["--conditions=" + condition, "spatial-resolution.mjs", condition], { cwd: dir, stdio: "inherit" });
+    }
+  }
 } catch (error) {
   failed = true;
   console.error(String(error && error.message ? error.message : error));

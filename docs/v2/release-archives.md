@@ -15,3 +15,9 @@ The v2 readiness check requires exactly that archive set, verifies each SHA-256,
 NitroUI stays a separate host per [the v2 foundation](nitro-foundation.md). The nested `packages/nitro-ui/layouts` package is outside this release archive inventory. Including it would require an explicit packaging and verification change for the separate host.
 
 Listing a package in the v2 archive set does not establish acceptance. The release workflow still needs its installed consumer and platform evidence from the candidate commit. The archive inventory gate is not an Expo 59 qualification, device test or authorization to publish.
+
+## Verify a candidate without publishing
+
+Push the proposed commit to the dedicated `v2/verify-candidate` branch. The release workflow reads the UI package version, runs the release checks including spatial Chromium, and retains the assembled archives before readiness review. A branch push skips tag creation and publication. Inspect the candidate and readiness artifacts from the same run. Dispatching the release workflow manually still requests publication.
+
+The fresh consumer resolves installed spatial exports under default, browser, React Native and TypeScript conditions. It checks target paths and file presence. Runtime coverage comes from the separate platform tests.

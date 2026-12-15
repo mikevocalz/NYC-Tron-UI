@@ -22,7 +22,12 @@ test('publication requires the reusable installed-library producer with all nati
   const header = release.slice(release.indexOf('\n  release:\n'), release.indexOf('\n    steps:', release.indexOf('\n  release:\n')));
   const needs = header.match(/needs: \[([^\]]+)\]/)?.[1].split(',').map(value => value.trim());
   assert.ok(needs?.includes('kitchen-sink'));
-  assert.equal(needs.length, 9);
+  assert.deepEqual(needs?.sort(), [
+    'ci', 'kitchen-sink', 'macos-appkit', 'menu-browser', 'native-controls', 'native-feel',
+    'release-consumers', 'spatial-browser', 'ui-browser', 'windows-native',
+  ]);
+  assert.match(release, /spatial-browser:\n +name: spatial entry and WebXR\n +uses: \.\/\.github\/workflows\/spatial-browser\.yml/);
+  assert.match(read('.github/workflows/spatial-browser.yml'), /^  workflow_call:/m);
   assert.doesNotMatch(header, /\n\s+(?:if|continue-on-error):/);
   assert.match(kitchen, /^  workflow_call:\s*$/m);
   for (const job of ['candidate', 'web', 'android', 'ios']) assert.match(kitchen, new RegExp('^  ' + job + ':$', 'm'));
@@ -71,4 +76,13 @@ test('prereleases and stable releases both require the nonoptional library gate 
   assert.ok(gate.start < publish.start);
   assert.ok(publish.text.includes('gh release create'));
   assert.ok(step('Retain the candidate archives and checksums for distribution review').start < gate.start);
+});
+
+test('candidate branch pushes assemble the workspace version without publishing', () => {
+  assert.ok(release.includes('branches: ["v2/verify-candidate"]'));
+  const version = step('Resolve release version and tag').text;
+  assert.ok(version.includes('refs/heads/v2/verify-candidate'));
+  assert.ok(version.includes("require('./packages/ui/package.json').version"));
+  const publish = step('Create release and upload tarballs').text;
+  assert.ok(publish.includes("if: github.event_name == 'workflow_dispatch' || startsWith(github.ref, 'refs/tags/v')\n"));
 });

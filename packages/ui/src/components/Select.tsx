@@ -54,6 +54,13 @@ export function selectOptions(props:SelectOptionsChoice|SelectGroupsChoice):read
   return props.options;
 }
 type OpenState={open:boolean;active:number};
+// aria-activedescendant leaves focus on the trigger. Reveal the row when it
+// mounts or becomes active, including an initially selected row below the fold.
+function revealActiveOption(node:unknown){
+  if(typeof HTMLElement!=="undefined"&&node instanceof HTMLElement){
+    node.scrollIntoView({block:"nearest",inline:"nearest"});
+  }
+}
 const optionLabel=(o:SelectOption)=>o.label??o.value;
 
 /**
@@ -144,6 +151,7 @@ export function Select(props:SelectProps){
   const renderOption=(o:SelectOption,i:number)=>{
     const isSelected=i===selectedIndex,isActive=i===active;
     return <Pressable key={o.value+":"+i} role="option" nativeID={optionId(i)}
+      ref={web&&isActive?revealActiveOption:undefined}
       aria-selected={isSelected} aria-disabled={o.disabled||undefined} disabled={o.disabled}
       accessibilityState={{selected:isSelected,disabled:!!o.disabled}}
       onPress={()=>pick(i)}

@@ -20,10 +20,14 @@ on:
         description: Test the packed candidate on Expo 59 without changing its peer ranges
         default: false
   workflow_call:
+    inputs:
+      qualification:
+        type: boolean
+        default: false
 
 # Supersede only older revisions of this PR. Keep manual and release runs independent.
 concurrency:
-  group: tron-kitchen-sink-${{ github.event_name == 'pull_request' && github.event.pull_request.number || github.run_id }}
+  group: tron-kitchen-sink-${{ inputs.qualification && 'sdk59' || 'default' }}-${{ github.event_name == 'pull_request' && github.event.pull_request.number || github.run_id }}
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 permissions:

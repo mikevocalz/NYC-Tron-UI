@@ -8,6 +8,7 @@ name: NYC-Tron release tarballs
 on:
   push:
     tags: ["v*"]
+    branches: ["v2/verify-candidate"]
   workflow_dispatch:
     inputs:
       version:
@@ -77,9 +78,15 @@ jobs:
     permissions:
       contents: read
 
+  spatial-browser:
+    name: spatial entry and WebXR
+    uses: ./.github/workflows/spatial-browser.yml
+    permissions:
+      contents: read
+
   release:
     name: build, test, pack and upload
-    needs: [ci, ui-browser, menu-browser, native-controls, release-consumers, windows-native, macos-appkit, native-feel, kitchen-sink]
+    needs: [ci, ui-browser, menu-browser, native-controls, release-consumers, windows-native, macos-appkit, native-feel, kitchen-sink, spatial-browser]
     runs-on: ubuntu-24.04
     timeout-minutes: 30
     steps:
@@ -99,6 +106,8 @@ jobs:
         run: |
           if [ "$EVENT" = "workflow_dispatch" ]; then
             version="$INPUT_VERSION"
+          elif [ "$GITHUB_REF" = refs/heads/v2/verify-candidate ]; then
+            version="$(node -p "require('./packages/ui/package.json').version")"
           else
             version="${REF_NAME#v}"
           fi
@@ -229,6 +238,7 @@ jobs:
           retention-days: 30
 
       - name: Create release and upload tarballs
+        if: github.event_name == 'workflow_dispatch' || startsWith(github.ref, 'refs/tags/v')
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           TAG: ${{ steps.version.outputs.tag }}

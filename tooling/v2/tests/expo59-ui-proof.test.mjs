@@ -46,3 +46,10 @@ test('native probes exercise both root/direct mode labels and actual leaf intera
   }
   assert.throws(() => expo59NativeFlow('unknown'), /Unknown/);
 });
+
+test('Expo 59 exercises the installed UI alongside the default SDK without cancelling it', () => {
+  const adapters = readFileSync(new URL('../../../.github/workflows/expo59-adapters.yml', import.meta.url), 'utf8');
+  assert.match(adapters, /installed-ui:\s+uses: .*kitchen-sink\.yml\s+with:\s+qualification: true/);
+  assert.match(workflow, /workflow_call:\s+inputs:\s+qualification:\s+type: boolean\s+default: false/);
+  assert.match(workflow, /group: tron-kitchen-sink-.*inputs\.qualification/);
+});

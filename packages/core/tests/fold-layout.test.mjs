@@ -372,3 +372,12 @@ test('posture comes only from a separating half-opened fold', async () => {
   assert.equal(foldPostureFromRegions([{ ...base, state: 'flat' }]), 'flat');
   assert.equal(foldPostureFromRegions([{ ...base, state: 'halfOpened', separating: false }]), 'flat');
 });
+
+test('inspector clears the outer boundary of nested separators in either direction', () => {
+  const folds = [{ ...verticalFold, x: 150, width: 40 }, { ...verticalFold, x: 160, width: 5 }];
+  const input = { folds, rowWidth: 400, preferredWidth: 300 };
+  assert.deepEqual(resolveTrailingInspectorLayout({ ...input, isRTL: false }),
+    { width: 210, edge: 'right', closedX: 230 });
+  assert.deepEqual(resolveTrailingInspectorLayout({ ...input, isRTL: true }),
+    { width: 150, edge: 'left', closedX: -170 });
+});

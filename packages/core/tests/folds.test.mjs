@@ -62,3 +62,24 @@ test("invalid container rejected; invalid feature ignored",()=>{
     separating:true,occlusion:"full"
   }]}),[{x:0,y:0,width:900,height:700}]);
 });
+
+test("separating bands crossing an offset host's left and top edges reserve only their local extent",()=>{
+  const features=[
+    {bounds:{x:50,y:30,width:26,height:700},orientation:"vertical",separating:true,occlusion:"none"},
+    {bounds:{x:60,y:30,width:900,height:8},orientation:"horizontal",separating:true,occlusion:"none"}
+  ];
+  assert.deepEqual(resolveUsableRegions({container:screen,features}),[
+    {x:16,y:8,width:884,height:692}
+  ]);
+});
+
+test("overlapping separating bands reserve their union regardless of reporting order",()=>{
+  const features=[400,410].map(x=>({
+    bounds:{x,y:30,width:20,height:700},orientation:"vertical",separating:true,occlusion:"none"
+  }));
+  for(const order of [features,[...features].reverse()]){
+    assert.deepEqual(resolveUsableRegions({container:screen,features:order}),[
+      {x:0,y:0,width:340,height:700},{x:370,y:0,width:530,height:700}
+    ]);
+  }
+});
