@@ -58,6 +58,9 @@ export function expo59NativeFlow(mode) {
   reach('id', 'ui59-note');
   tap('id', 'ui59-note');
   flow.push('- inputText: ' + JSON.stringify(input));
+  // Compose leaves the covered button in the accessibility tree. A tap on
+  // its reported center can otherwise press the Android space bar.
+  flow.push('- runFlow:', '    when:', '      platform: Android', '    commands:', '      - hideKeyboard');
   reach('id', 'ui59-finish-note');
   tap('id', 'ui59-finish-note');
   reach('id', 'ui59-note-result');

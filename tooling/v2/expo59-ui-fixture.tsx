@@ -1,4 +1,4 @@
-import type { ComponentType } from 'react';
+import { useRef, type ComponentType, type ComponentRef } from 'react';
 import { Keyboard, Pressable, ScrollView, Text, View } from 'react-native';
 import { SafeAreaProvider, SafeAreaView } from 'react-native-safe-area-context';
 import { Button as RootButton } from '@nyc-tron/ui';
@@ -43,6 +43,7 @@ function Result({ id, text }: { id: string; text: string }) {
 
 function Choices({ Button }: { Button: typeof DirectButton }) {
   const [value, store] = useLocalStore(() => ({ sync: false, receipts: false, period: 'week', format: 'text', note: '' }));
+  const noteRef = useRef<ComponentRef<typeof Textarea>>(null);
   const update = (patch: Partial<typeof value>) => store.set(previous => ({ ...previous, ...patch }));
   return <>
     <Switch accessibilityLabel="Sync this copy" testID="ui59-switch" value={value.sync} onValueChange={sync => update({ sync })} />
@@ -57,9 +58,9 @@ function Choices({ Button }: { Button: typeof DirectButton }) {
     <OptionPicker label="Export format" value={value.format} onValueChange={format => update({ format })}
       options={[{ value: 'text', label: 'Plain text' }, { value: 'json', label: 'JSON format' }]} />
     <Result id="ui59-picker-result" text={value.format === 'json' ? 'Format JSON' : 'Format text'} />
-    <Textarea accessibilityLabel="Archive note" testID="ui59-note" value={value.note} rows={2}
+    <Textarea ref={noteRef} accessibilityLabel="Archive note" testID="ui59-note" value={value.note} rows={2}
       placeholder="Archive note" maxLength={20} onChangeText={note => update({ note })} />
-    <Button title="Finish note" testID="ui59-finish-note" onPress={() => Keyboard.dismiss()} />
+    <Button title="Finish note" testID="ui59-finish-note" onPress={() => { noteRef.current?.blur(); Keyboard.dismiss(); }} />
     <Result id="ui59-note-result" text={`Note: ${value.note || 'empty'}`} />
   </>;
 }

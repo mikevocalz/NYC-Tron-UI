@@ -67,3 +67,15 @@ test('short native viewports reach the picker and its result in both import mode
   }
   assert.ok(fixture.includes('<ScrollView key={group}'));
 });
+
+test('Android dismisses the IME before locating Finish note and retains the exact text check', () => {
+  for (const mode of ['direct', 'root']) {
+    const flow = expo59NativeFlow(mode);
+    const input = flow.indexOf('- inputText: "Expo59 archive"');
+    const dismiss = flow.indexOf('platform: Android\n    commands:\n      - hideKeyboard', input);
+    const finish = flow.indexOf('id: "ui59-finish-note"');
+    assert.ok(input >= 0 && input < dismiss && dismiss < finish);
+    assert.ok(flow.includes('text: "^Note: Expo59 archive$"', finish));
+  }
+  assert.ok(fixture.includes('noteRef.current?.blur()'));
+});

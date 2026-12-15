@@ -7,7 +7,7 @@ import { fileURLToPath } from "node:url";
 import { MAESTRO, nativeElementCenter, parseHierarchy, requirePassedFlow, requireReferenceHostBounds, requireSemanticLabels } from "./ui-evidence.mjs";
 import { recordNativeArtifact } from "./native-artifact.mjs";
 import { warmNativeBundle } from "./metro-warmup.mjs";
-import { classifyInitialUiTransportFailure, androidSessionLimits, maestroSessionLimits, retainInitialUiTransportFailure, withInitialUiTransportRecovery } from "./ui-transport.mjs";
+import { androidActivityProbe, classifyInitialUiTransportFailure, androidSessionLimits, maestroSessionLimits, retainInitialUiTransportFailure, withInitialUiTransportRecovery } from "./ui-transport.mjs";
 
 const [platform, artifactInput, consumerInput] = process.argv.slice(2);
 if (!["ios", "android"].includes(platform) || !artifactInput || !consumerInput) {
@@ -149,7 +149,7 @@ try {
   run(process.execPath, [join(repo, "tooling/consumer-release.mjs"), "check-install", consumer]);
   const version = run(maestro, ["--version"], { timeout: 60000, log: "maestro-version.log" }).trim().split(/\r?\n/).at(-1);
   if (version !== MAESTRO.version) throw new Error("Native UI acceptance must use Maestro " + MAESTRO.version);
-  let launch;
+  let launch, awaitAndroidActivity;
   if (platform === "android") {
     const sdk = process.env.ANDROID_HOME ?? process.env.ANDROID_SDK_ROOT;
     if (!sdk) throw new Error("ANDROID_HOME must point to the candidate's SDK");
@@ -162,6 +162,9 @@ try {
     run(adb, [...args, "install", "-r", artifact], { timeout: 120000, log: "install.log" });
     stopApp = () => { run(adb, [...args, "shell", "am", "force-stop", bundle], { optional: true }); };
     launch = () => { stopApp(); run(adb, [...args, "shell", "am", "start", "-n", bundle + "/.MainActivity"]); };
+    awaitAndroidActivity = () => waitFor(androidActivityProbe({
+      deviceId, bundle, adb: command => run(adb, command, { optional: true, timeout: 5000 }),
+    }), "stable Android activity and Metro connection", 60000);
     recoverAndroidTransport = async name => {
       await waitFor(() => run(adb, [...args, "get-state"], { optional: true, timeout: 5000 }).trim() === "device" &&
         run(adb, [...args, "shell", "getprop", "sys.boot_completed"], { optional: true, timeout: 5000 }).trim() === "1",
@@ -172,6 +175,7 @@ try {
       // No force-stop, reinstall or data reset: the first flow never reached an
       // app assertion. Resume the same installed candidate before the full rerun.
       run(adb, [...args, "shell", "am", "start", "-n", bundle + "/.MainActivity"]);
+      await awaitAndroidActivity();
       let pid, activity;
       await waitFor(() => {
         pid = run(adb, [...args, "shell", "pidof", bundle], { optional: true, timeout: 5000 }).trim();
@@ -220,6 +224,7 @@ try {
     capture = () => { run("xcrun", ["simctl", "io", deviceId, "screenshot", join(output, "final.png")], { optional: true }); };
   }
   await startMetro("reference"); launch();
+  if (platform === "android") await awaitAndroidActivity();
   // At most one evidence-bound recovery per flow, each limited to that flow's
   // first tab tap or single stroke (see ui-transport.mjs). Any other failure is final.
   const recoverable = async (name, labels, screenshots) => {
@@ -242,6 +247,7 @@ try {
   await recoverable("editor", ["Cover headline"], ["editor-draft", "editor-saved"]);
   stopApp(); await stopMetro();
   await startMetro("pointer"); launch();
+  if (platform === "android") await awaitAndroidActivity();
   const pointer = await recoverable("pointer", ["Input drawing surface", "Input source: touch. Last event: up."], ["pointer-touch"]);
   if (platform === "android") {
     host.cancelPointer(pointer);

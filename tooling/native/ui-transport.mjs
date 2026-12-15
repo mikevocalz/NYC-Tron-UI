@@ -285,3 +285,27 @@ export function retainInitialUiTransportFailure({ output, flow = "settings", eli
   writeFileSync(receipt, JSON.stringify(record, null, 2) + "\n", { flag: "wx" });
   return { file: path(receipt), sha256: digest(receipt), kind: eligibility.kind, retainedDirectory: path(retained) };
 }
+
+// ADB can briefly reconnect and drop again while the emulator is booting.
+// Require consecutive responses from the same app process before handing it
+// to Maestro. This only probes readiness and never replays user input.
+export function androidActivityProbe({ deviceId, bundle, adb }) {
+  let previousPid, samples = 0;
+  return () => {
+    const read = (...args) => adb(["-s", deviceId, ...args]).trim();
+    const reset = () => { samples = 0; previousPid = undefined; return false; };
+    if (read("get-state") !== "device" || read("shell", "getprop", "sys.boot_completed") !== "1") return reset();
+    const pid = read("shell", "pidof", bundle);
+    if (!/^\d+(?:\s+\d+)*$/.test(pid)) return reset();
+    const activity = read("shell", "dumpsys", "activity", "activities");
+    if (!activity.split(/\r?\n/).some(line =>
+      /(?:topResumedActivity|mResumedActivity)/.test(line) && line.includes(bundle + "/.MainActivity"))) return reset();
+    if (!/(?:^|\s)tcp:8081\s+tcp:8081(?:\s|$)/.test(read("reverse", "--list"))) {
+      read("reverse", "tcp:8081", "tcp:8081");
+      return reset();
+    }
+    samples = pid === previousPid ? samples + 1 : 1;
+    previousPid = pid;
+    return samples >= 3;
+  };
+}

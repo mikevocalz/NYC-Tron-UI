@@ -4,7 +4,7 @@ import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "nod
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import test from "node:test";
-import { classifyInitialUiTransportFailure as classify, androidSessionLimits, maestroSessionLimits, recapConfirmationIntervalMs, recoverableUiFlows,
+import { androidActivityProbe, classifyInitialUiTransportFailure as classify, androidSessionLimits, maestroSessionLimits, recapConfirmationIntervalMs, recoverableUiFlows,
   retainInitialUiTransportFailure as retain, withInitialUiTransportRecovery as retry } from "../native/ui-transport.mjs";
 
 const appId = "com.nyctron.instruments.example", deviceId = "emulator-5554";
@@ -505,4 +505,29 @@ test("only the skipped Android debugger notice guard preserves the iOS Editor co
   guard.metadata.status = "SKIPPED";
   guard.command.runFlowCommand.condition.platform = "IOS";
   assert.equal(classify(input), null);
+});
+
+test("Android readiness resets on offline transport, process change and missing reverse", () => {
+  const deviceId = "emulator-5554", bundle = "com.example.tron";
+  let online = true, resumed = true, mapped = true, pid = "417";
+  const probe = androidActivityProbe({ deviceId, bundle, adb: args => {
+    assert.deepEqual(args.slice(0, 2), ["-s", deviceId]);
+    switch (args.slice(2).join(" ")) {
+      case "get-state": return online ? "device" : "offline";
+      case "shell getprop sys.boot_completed": return "1";
+      case "shell pidof " + bundle: return pid;
+      case "shell dumpsys activity activities": return resumed ? "topResumedActivity " + bundle + "/.MainActivity" : "";
+      case "reverse --list": return mapped ? "host tcp:8081 tcp:8081" : "";
+      case "reverse tcp:8081 tcp:8081": mapped = true; return "";
+      default: assert.fail("unexpected probe " + args);
+    }
+  }});
+  assert.equal(probe(), false); assert.equal(probe(), false);
+  online = false; assert.equal(probe(), false);
+  online = true; assert.equal(probe(), false); assert.equal(probe(), false);
+  pid = "101"; assert.equal(probe(), false); assert.equal(probe(), false);
+  resumed = false; assert.equal(probe(), false);
+  resumed = true; assert.equal(probe(), false); assert.equal(probe(), false);
+  mapped = false; assert.equal(probe(), false); assert.ok(mapped);
+  assert.equal(probe(), false); assert.equal(probe(), false); assert.equal(probe(), true);
 });
