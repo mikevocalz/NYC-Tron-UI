@@ -17,7 +17,7 @@ function reactNativeSettings() {
 
 for (const [scenario, expected, calls] of [
   ['local', 0, 2], ['compiler-error', 17, 1], ['failed-rebuild', 37, 2],
-  ['kotlin-retry', 0, 3], ['kotlin-down', 41, 4], ['kotlin-first', 0, 2],
+  ['kotlin-retry', 0, 3], ['kotlin-down', 41, 4], ['kotlin-first', 0, 2], ['kotlin-220', 0, 2], ['kotlin-unknown', 41, 1],
   ['unknown-settings', 0, 2], ['other-jdk', 0, 2],
 ]) {
   test('Android Gradle recovery: ' + scenario, { skip: process.platform !== 'linux' }, t => {
@@ -37,6 +37,13 @@ echo "$*" >> calls
 [[ "$1" == assembleRelease && "$2" == --no-daemon ]]
 if [[ "$SCENARIO" == compiler-error ]]; then exit 17; fi
 attempt=$(wc -l < calls)
+if [[ "$SCENARIO" == kotlin-220 || "$SCENARIO" == kotlin-unknown ]]; then
+  if [[ "$attempt" == 2 ]]; then exit 0; fi
+  version=2.2.0
+  if [[ "$SCENARIO" == kotlin-unknown ]]; then version=9.9.9; fi
+  echo "could not resolve plugin artifact 'org.jetbrains.kotlin.jvm:org.jetbrains.kotlin.jvm.gradle.plugin:$version'"
+  exit 41
+fi
 if [[ "$SCENARIO" == kotlin-first ]]; then
   grep -q foojay "$SETTINGS"
   if [[ "$attempt" == 2 ]]; then exit 0; fi

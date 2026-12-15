@@ -7,7 +7,7 @@ import { fileURLToPath } from "node:url";
 import { MAESTRO, nativeElementCenter, parseHierarchy, requirePassedFlow, requireReferenceHostBounds, requireSemanticLabels } from "./ui-evidence.mjs";
 import { recordNativeArtifact } from "./native-artifact.mjs";
 import { warmNativeBundle } from "./metro-warmup.mjs";
-import { classifyInitialUiTransportFailure, maestroSessionLimits, retainInitialUiTransportFailure, withInitialUiTransportRecovery } from "./ui-transport.mjs";
+import { classifyInitialUiTransportFailure, androidSessionLimits, maestroSessionLimits, retainInitialUiTransportFailure, withInitialUiTransportRecovery } from "./ui-transport.mjs";
 
 const [platform, artifactInput, consumerInput] = process.argv.slice(2);
 if (!["ios", "android"].includes(platform) || !artifactInput || !consumerInput) {
@@ -20,9 +20,10 @@ const output = resolve(process.env.NYC_TRON_UI_OUTPUT ?? join(consumer, "runtime
 mkdirSync(output); // A previous run's reports cannot satisfy this one.
 const maestro = process.env.MAESTRO_BIN;
 if (!maestro || !existsSync(maestro)) throw new Error("MAESTRO_BIN must name the verified pinned Maestro installation");
+const limits = platform === "ios" ? maestroSessionLimits : androidSessionLimits;
 const env = { ...process.env, CI: "1", MAESTRO_CLI_NO_ANALYTICS: "1", MAESTRO_CLI_ANALYSIS_NOTIFICATION_DISABLED: "true",
   // Every Maestro CLI session starts its own XCTest runner; see maestroSessionLimits.
-  MAESTRO_DRIVER_STARTUP_TIMEOUT: String(maestroSessionLimits.driverStartupMs) };
+  MAESTRO_DRIVER_STARTUP_TIMEOUT: String(limits.driverStartupMs) };
 const json = file => JSON.parse(readFileSync(file, "utf8"));
 const hash = file => createHash("sha256").update(readFileSync(file)).digest("hex");
 const bundle = "com.nyctron.instruments.example", stages = [], children = [], bundleWarmups = [], transportRecoveries = [];
@@ -109,7 +110,7 @@ function initialTransportFailure(name) {
 }
 function hierarchy(name) {
   const raw = run(maestro, ["--device", deviceId, "--platform", platform, "--no-ansi", "hierarchy", "--no-reinstall-driver"], {
-    timeout: maestroSessionLimits.hierarchyTimeoutMs, log: name + "-hierarchy-command.log",
+    timeout: limits.hierarchyTimeoutMs, log: name + "-hierarchy-command.log",
   });
   const tree = parseHierarchy(raw);
   writeFileSync(join(output, name + "-hierarchy.json"), JSON.stringify(tree, null, 2) + "\n");
@@ -123,7 +124,7 @@ function flow(name, labels, screenshots) {
     // default iOS close uninstalls XCTest, whose next startup can take focus.
     "--no-reinstall-driver", "--format", "junit", "--output", junit,
     "--test-output-dir", join(directory, "artifacts"), "--debug-output", join(directory, "debug"),
-    join(repo, "tooling/native/ui-flows", name + ".yaml")], { timeout: 360000, log: name + "-maestro.log" });
+    join(repo, "tooling/native/ui-flows", name + ".yaml")], { timeout: limits.flowTimeoutMs, log: name + "-maestro.log" });
   const result = requirePassedFlow(readFileSync(junit, "utf8"));
   const tree = hierarchy(name);
   requireSemanticLabels(tree, labels);

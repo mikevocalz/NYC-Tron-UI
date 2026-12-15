@@ -24,7 +24,8 @@ assemble() {
     else
       status=$?
     fi
-    grep -Fq "could not resolve plugin artifact 'org.jetbrains.kotlin.jvm:org.jetbrains.kotlin.jvm.gradle.plugin:2.3.21'" "$tmp/log" || return "$status"
+    grep -Fq -e "could not resolve plugin artifact 'org.jetbrains.kotlin.jvm:org.jetbrains.kotlin.jvm.gradle.plugin:2.3.21'" \
+      -e "could not resolve plugin artifact 'org.jetbrains.kotlin.jvm:org.jetbrains.kotlin.jvm.gradle.plugin:2.2.0'" "$tmp/log" || return "$status"
   done
   return "$status"
 }

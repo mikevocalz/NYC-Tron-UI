@@ -5,6 +5,7 @@ import { createRequire } from 'node:module';
 import { mkdirSync, readFileSync, realpathSync, writeFileSync } from 'node:fs';
 import { dirname, join, resolve, sep } from 'node:path';
 import { parseArgs } from 'node:util';
+import { waitForPixelLauncher } from '../kitchen-sink/native-launch.mjs';
 import { APP_ID, MODES } from '../kitchen-sink/contracts.mjs';
 import { requireKitchenIosExecutionTarget } from '../kitchen-sink/ios-execution-target.mjs';
 import { KITCHEN_FLOW_TIMEOUT_MS, maestroEnvironment } from '../kitchen-sink/maestro-version.mjs';
@@ -32,7 +33,7 @@ const nativeCoverage = {
 export function expo59NativeFlow(mode) {
   if (!MODES.includes(mode)) throw new Error('Unknown kitchen import mode');
   const flow = [`appId: ${APP_ID}`, `name: Expo 59 UI leaves with ${mode} base import`, '---',
-    '- launchApp:', '    clearState: true',
+    '- launchApp:', '    clearState: true', ...waitForPixelLauncher,
     '- extendedWaitUntil:', '    visible:', '      id: ui59-enter', '    timeout: 90000'];
   const tap = (key, value) => flow.push('- tapOn:', `    ${key}: ${JSON.stringify(value)}`);
   const see = (key, value) => flow.push('- assertVisible:', `    ${key}: ${JSON.stringify(value)}`);
@@ -46,9 +47,13 @@ export function expo59NativeFlow(mode) {
   see('text', '^Sync on$');
   tap('id', 'ui59-checkbox');
   see('text', '^Receipts on$');
+  reach('id', 'ui59-radio-month');
   tap('id', 'ui59-radio-month');
+  reach('text', '^Period monthly$');
   see('text', '^Period monthly$');
+  reach('text', '^JSON format$');
   tap('text', '^JSON format$');
+  reach('text', '^Format JSON$');
   see('text', '^Format JSON$');
   reach('id', 'ui59-note');
   tap('id', 'ui59-note');
@@ -63,17 +68,22 @@ export function expo59NativeFlow(mode) {
   see('text', '^Preparing archive$');
   see('id', 'ui59-progress');
   see('id', 'ui59-circular');
+  reach('id', 'ui59-advance');
   tap('id', 'ui59-advance');
   see('text', '^Progress 65$');
+  flow.push('- scrollUntilVisible:', '    element:', '      id: ui59-progress',
+    '    direction: UP', '    visibilityPercentage: 100', '    timeout: 30000');
   // The Spinner and linear indicator carry these names on their actual
   // Expo UI views; the CircularProgress name lives on its RN wrapper.
   flow.push('- runFlow:', '    when:', '      platform: iOS', '    commands:',
     '      - assertVisible:', '          text: "^Linear archive progress$"',
     '- runFlow:', '    when:', '      platform: Android', '    commands:',
     '      - assertVisible:', '          text: "^Linear archive progress, Linear 65 percent$"');
+  reach('id', 'ui59-toast');
   tap('id', 'ui59-toast');
   see('text', '^Archive saved$');
   tap('text', '^Inspect archive$');
+  reach('text', '^Archive inspected$');
   see('text', '^Archive inspected$');
   flow.push(`- takeScreenshot: expo59-${mode}-feedback`);
   tap('id', 'ui59-group-overlays');

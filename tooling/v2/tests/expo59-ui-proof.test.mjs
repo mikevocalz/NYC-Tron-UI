@@ -53,3 +53,17 @@ test('Expo 59 exercises the installed UI alongside the default SDK without cance
   assert.match(workflow, /workflow_call:\s+inputs:\s+qualification:\s+type: boolean\s+default: false/);
   assert.match(workflow, /group: tron-kitchen-sink-.*inputs\.qualification/);
 });
+
+test('short native viewports reach the picker and its result in both import modes', () => {
+  for (const mode of ['direct', 'root']) {
+    const steps = expo59NativeFlow(mode).split('\n- ');
+    for (const [selector, action] of [['^JSON format$', 'tapOn'], ['^Format JSON$', 'assertVisible']]) {
+      const at = steps.findIndex(step => step.startsWith(action + ':') && step.includes(selector));
+      assert.ok(at > 0);
+      assert.ok(steps[at - 1].startsWith('scrollUntilVisible:'));
+      assert.ok(steps[at - 1].includes(selector));
+      assert.ok(steps[at - 1].includes('visibilityPercentage: 100'));
+    }
+  }
+  assert.ok(fixture.includes('<ScrollView key={group}'));
+});

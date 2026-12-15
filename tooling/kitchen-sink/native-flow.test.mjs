@@ -97,3 +97,16 @@ test('only a Pixel Launcher system hang can select Wait before the required app 
     assert.match(flow, /- extendedWaitUntil:\n +visible:\n +id: alias-result\n +timeout: 90000/);
   }
 });
+
+test('a repeated Pixel Launcher warning cannot replace the import assertion or replay the mode tap', () => {
+  for (const mode of MODES) {
+    const flow = nativeFlow(mode);
+    const parts = flow.split('id: imports-' + mode + '\n');
+    assert.equal(parts.length, 2);
+    const after = parts[1].split('id: imports-result')[0];
+    assert.ok(after.includes("^Pixel Launcher isn't responding$"));
+    assert.ok(after.includes('^android:id/aerr_wait$'));
+    assert.doesNotMatch(after, /aerr_close|optional:|retry:/);
+    assert.ok(parts[1].includes('Rendering: ' + mode + ' imports'));
+  }
+});

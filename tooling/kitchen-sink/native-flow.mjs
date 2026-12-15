@@ -1,4 +1,4 @@
-import { launchKitchen } from './native-launch.mjs';
+import { launchKitchen, waitForPixelLauncher } from './native-launch.mjs';
 import { isMainModule } from '../library-components.mjs';
 import { APP_ID, DRAFT, MODES } from './contracts.mjs';
 
@@ -16,7 +16,11 @@ export function nativeFlow(mode) {
   const scrollAndTap = (id, direction = 'DOWN') => { seek(`id: ${id}`, direction, true); tap(id); };
   const scrollAndTapRailItem = (text, direction = 'DOWN') => { seek(railSelector(text), direction, true); flow.push('- tapOn:', `    text: ^${text}$`); };
   const position = side => flow.push('- assertVisible:', '    text: ^Shell Editor$', `    ${side}Of:`, '      id: shell-draft');
-  tap(`imports-${mode}`); visible('imports-result', `Rendering: ${mode} imports`);
+  tap(`imports-${mode}`);
+  // The launcher can redisplay its system dialog during the mode tap.
+  // Never replay the input or skip the resulting application assertion.
+  flow.push(...waitForPixelLauncher);
+  visible('imports-result', `Rendering: ${mode} imports`);
   scrollAndTap('button-primary'); scroll('button-result'); visible('button-result', 'Press count: 1');
   // The result is below the button rows. Return to their start once, then
   // traverse forward in fixture order across wrapped phone layouts.

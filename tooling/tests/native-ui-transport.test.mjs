@@ -4,7 +4,7 @@ import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "nod
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import test from "node:test";
-import { classifyInitialUiTransportFailure as classify, maestroSessionLimits, recapConfirmationIntervalMs, recoverableUiFlows,
+import { classifyInitialUiTransportFailure as classify, androidSessionLimits, maestroSessionLimits, recapConfirmationIntervalMs, recoverableUiFlows,
   retainInitialUiTransportFailure as retain, withInitialUiTransportRecovery as retry } from "../native/ui-transport.mjs";
 
 const appId = "com.nyctron.instruments.example", deviceId = "emulator-5554";
@@ -465,7 +465,11 @@ test("Pointer retention keeps its own directory and receipt beside Settings and 
 });
 
 test("the hierarchy capture outlives Maestro's own pinned driver startup budget", () => {
-  assert.equal(maestroSessionLimits.driverStartupMs, 180000);
+  assert.equal(maestroSessionLimits.driverStartupMs, 360000);
+  assert.equal(androidSessionLimits.driverStartupMs, 180000);
+  for (const limits of [maestroSessionLimits, androidSessionLimits]) {
+    assert.ok(limits.flowTimeoutMs >= limits.driverStartupMs + 180000);
+  }
   // JVM start, runner install and the dump itself took up to 55 s before the driver budget began.
   assert.ok(maestroSessionLimits.hierarchyTimeoutMs >= maestroSessionLimits.driverStartupMs + 60000);
   assert.deepEqual(recoverableUiFlows, ["settings", "editor", "pointer"]);

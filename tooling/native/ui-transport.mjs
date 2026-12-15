@@ -62,7 +62,14 @@ export const recapConfirmationIntervalMs = 5000;
 // launching xcodebuild. The harness pins that budget and gives the hierarchy
 // process room for JVM start, runner install and the dump itself, so Maestro's
 // own "iOS driver not ready" diagnostic fires before the harness kills it.
-export const maestroSessionLimits = Object.freeze({ driverStartupMs: 180000, hierarchyTimeoutMs: 300000 });
+// Hosted XCTest sometimes needs longer than three minutes to start after
+// the first flow. Keep the Android budget and all interaction assertions.
+export const maestroSessionLimits = Object.freeze({
+  driverStartupMs: 360000, hierarchyTimeoutMs: 480000, flowTimeoutMs: 540000,
+});
+export const androidSessionLimits = Object.freeze({
+  driverStartupMs: 180000, hierarchyTimeoutMs: 300000, flowTimeoutMs: 360000,
+});
 
 const isSwipe = (entry, status) => commandIs(entry, "swipeCommand", status) &&
   entry.command.swipeCommand.direction === "RIGHT" && isText(entry.command.swipeCommand.elementSelector, iosPointerStroke.surface) &&

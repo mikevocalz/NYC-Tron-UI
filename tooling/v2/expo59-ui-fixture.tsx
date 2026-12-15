@@ -119,7 +119,7 @@ function ProbeScreen({ mode }: { mode: Mode }) {
     </View>
     <View style={{ flex: 1 }}>
       <ToastProvider placement="bottom">
-        <ScrollView automaticallyAdjustKeyboardInsets keyboardShouldPersistTaps="handled" contentContainerStyle={{ gap: 8, padding: 12 }}>
+        <ScrollView key={group} automaticallyAdjustKeyboardInsets keyboardShouldPersistTaps="handled" contentContainerStyle={{ gap: 8, padding: 12 }}>
           {group === 'choices' ? <Choices Button={Button} />
             : group === 'feedback' ? <Feedback Button={Button} />
               : <Overlays Button={Button} />}
