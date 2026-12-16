@@ -196,21 +196,36 @@ test("an intercepted confirmation yields to Shift+Tab before the next focus requ
     HTMLElement.prototype.focus=function(options){
       if(this.getAttribute("aria-label")==="Cancel"){
         HTMLElement.prototype.focus=focus;
-        const panel=this.closest('[role="alertdialog"]');
-        // Queue the keyboard choice ahead of the dialog's recovery frame.
-        requestAnimationFrame(()=>{
-          panel.focus();
-          panel.dispatchEvent(new KeyboardEvent("keydown",{key:"Tab",shiftKey:true,bubbles:true,cancelable:true}));
-          requestAnimationFrame(()=>trigger.setAttribute("data-settled","true"));
-        });
-        return focus.call(trigger,options);
+        focus.call(trigger,options);
+        // Hold just the recovery callback. The outgoing trap may still own
+        // focus on the next frame, so send a real key only after handoff.
+        const schedule=window.requestAnimationFrame;
+        queueMicrotask(()=>{window.requestAnimationFrame=schedule;});
+        window.requestAnimationFrame=callback=>{
+          window.requestAnimationFrame=schedule;
+          trigger.resumeRecovery=()=>new Promise(resolve=>{
+            requestAnimationFrame(time=>{callback(time);resolve();});
+          });
+          trigger.setAttribute("data-recovery","pending");
+          return -1;
+        };
+        return;
       }
       return focus.call(this,options);
     };
   });
   await opener.click();
-  await expect(opener).toHaveAttribute("data-settled","true");
-  await expect(page.getByRole("alertdialog").getByRole("button",{name:"Delete draft"})).toBeFocused();
+  await expect(opener).toHaveAttribute("data-recovery","pending");
+  const panel=page.getByRole("alertdialog");
+  const confirm=panel.getByRole("button",{name:"Delete draft"});
+  await expect.poll(()=>panel.evaluate(node=>{
+    node.focus();
+    return node.ownerDocument.activeElement===node;
+  })).toBe(true);
+  await page.keyboard.press("Shift+Tab");
+  await expect(confirm).toBeFocused();
+  await opener.evaluate(trigger=>trigger.resumeRecovery());
+  await expect(confirm).toBeFocused();
   await page.keyboard.press("Escape");
   await expect(opener).toBeFocused();
 });
