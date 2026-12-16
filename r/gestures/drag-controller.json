@@ -1,24 +1,20 @@
 {
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "gestures/drag-controller",
-  "title": "drag controller",
-  "description": "drag controller, a gesture helper module. Exports createDragController.",
+  "title": "gestures drag controller",
+  "description": "React Native source for @nyc-tron/ui/components/gestures/drag-controller.",
   "registryDependencies": [
     "@nyc-tron/gestures/drag-transport"
   ],
   "files": [
     {
       "path": "packages/ui/src/components/gestures/drag-controller.ts",
-      "content": "import type {DragPoint} from \"@/components/nyc-tron/ui/components/gestures/drag-transport\";\n\n/** Callbacks for {@linkcode createDragController}. */\nexport interface DragControllerCallbacks {\n  /** Read on every transition so a control that becomes disabled mid-drag cancels. */\n  disabled:()=>boolean;\n  start:()=>void;\n  move:(point:DragPoint)=>void;\n  commit:()=>void;\n  cancel:()=>void;\n}\n/** Handle returned by {@linkcode createDragController}. */\nexport interface DragController {\n  begin():void;\n  move(point:DragPoint):void;\n  /** Commits at most once per begin; a second release is ignored. */\n  release():void;\n  /** No-op when no drag is active. */\n  cancel():void;\n}\n/**\n * Gesture lifecycle shared by drag handles: moves are previews, a release commits\n * exactly once, and cancellation or becoming disabled never commits.\n */\nexport function createDragController(callbacks:DragControllerCallbacks):DragController {\n  let active=false;\n  const cancel=()=>{\n    if(!active)return;\n    active=false;\n    callbacks.cancel();\n  };\n  return {\n    begin(){\n      cancel();\n      if(callbacks.disabled())return;\n      active=true;\n      callbacks.start();\n    },\n    move(point){\n      if(!active)return;\n      if(callbacks.disabled())cancel();\n      else callbacks.move(point);\n    },\n    release(){\n      if(!active)return;\n      active=false;\n      if(callbacks.disabled())callbacks.cancel();\n      else callbacks.commit();\n    },\n    cancel,\n  };\n}\n",
+      "content": "import type {DragPoint} from \"@/components/nyc-tron/ui/components/gestures/drag-transport\";\n\n/** Callbacks for {@linkcode createDragController}. */\nexport interface DragControllerCallbacks {\n  /** Read on every transition so a control that becomes disabled mid-drag cancels. */\n  disabled:()=>boolean;\n  start:()=>void;\n  move:(point:DragPoint)=>void;\n  commit:()=>void;\n  cancel:()=>void;\n}\n/** Handle returned by {@linkcode createDragController}. */\nexport interface DragController {\n  begin():void;\n  move(point:DragPoint):void;\n  /** Commits at most once per begin; a second release is ignored. */\n  release():void;\n  /** No-op when no drag is active. */\n  cancel():void;\n}\n/**\n * Gesture lifecycle shared by drag handles: moves are previews, a release commits\n * exactly once, and cancellation or becoming disabled never commits.\n */\nexport function createDragController(callbacks:DragControllerCallbacks):DragController {\n  let active=false;\n  const cancel=()=>{\n    if(!active)return;\n    active=false;\n    callbacks.cancel();\n  };\n  return {\n    begin(){\n      cancel();\n      if(callbacks.disabled())return;\n      active=true;\n      callbacks.start();\n    },\n    move(point){\n      if(!active)return;\n      if(callbacks.disabled())cancel();\n      else callbacks.move(point);\n    },\n    release(){\n      if(!active)return;\n      active=false;\n      if(callbacks.disabled())callbacks.cancel();\n      else callbacks.commit();\n    },\n    cancel,\n  };\n}\n\n\n/*\nMIT License\n\nCopyright (c) 2026 NYC-Tron UI contributors\n\nPermission is hereby granted, free of charge, to any person obtaining a copy\nof this software and associated documentation files (the \"Software\"), to deal\nin the Software without restriction, including without limitation the rights\nto use, copy, modify, merge, publish, distribute, sublicense, and/or sell\ncopies of the Software, and to permit persons to whom the Software is\nfurnished to do so, subject to the following conditions:\n\nThe above copyright notice and this permission notice shall be included in all\ncopies or substantial portions of the Software.\n\nTHE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\nIMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,\nFITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE\nAUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER\nLIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,\nOUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE\nSOFTWARE.\n*/\n",
       "type": "registry:lib",
       "target": "@components/nyc-tron/ui/components/gestures/drag-controller.ts"
     }
   ],
   "meta": {
-    "tier": 2,
-    "docs": "generated",
-    "platforms": [],
-    "a11yStatus": "unverified",
     "package": "@nyc-tron/ui",
     "subpath": "@nyc-tron/ui/components/gestures/drag-controller",
     "exports": [
@@ -28,7 +24,7 @@
     ]
   },
   "categories": [
-    "primitive"
+    "utility"
   ],
   "type": "registry:lib"
 }

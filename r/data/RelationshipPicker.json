@@ -1,0 +1,42 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "data/RelationshipPicker",
+  "title": "RelationshipPicker",
+  "description": "React Native source for @nyc-tron/ui/components/data/RelationshipPicker.",
+  "registryDependencies": [
+    "@nyc-tron/Button",
+    "@nyc-tron/TextField"
+  ],
+  "files": [
+    {
+      "path": "packages/ui/src/components/data/RelationshipPicker.tsx",
+      "content": "import { useId } from \"react\";\nimport { Text, View } from \"react-native\";\nimport { Button } from \"@/components/nyc-tron/ui/components/Button\";\nimport { TextField } from \"@/components/nyc-tron/ui/components/TextField\";\nimport { toggleRelatedId } from \"@/components/nyc-tron/ui/components/data/dashboard-actions-model\";\n\nexport interface RelationshipOption {\n  readonly id: string;\n  readonly label: string;\n  readonly description?: string;\n  readonly disabled?: boolean;\n}\n\nexport interface RelationshipPickerProps {\n  label: string;\n  options: readonly RelationshipOption[];\n  /** Selection remains valid when a result page no longer shows a selected ID. */\n  selectedIds: readonly string[];\n  onSelectionChange: (ids: readonly string[]) => void;\n  query: string;\n  onQueryChange: (query: string) => void;\n  maxSelections?: number;\n  pending?: boolean;\n  error?: string;\n  disabled?: boolean;\n  emptyLabel?: string;\n  pendingLabel?: string;\n  searchLabel?: string;\n  selectLabel?: (option: RelationshipOption, selected: boolean) => string;\n}\n\n/** Selection surface only. The app filters, authorizes, and persists relationships. */\nexport function RelationshipPicker({\n  label, options, selectedIds, onSelectionChange, query, onQueryChange, maxSelections, pending,\n  error, disabled = false, emptyLabel = \"No matching records\", pendingLabel = \"Loading records\",\n  searchLabel = \"Find records\", selectLabel,\n}: RelationshipPickerProps) {\n  const inputId = useId();\n  const selected = new Set(selectedIds);\n  return <View accessibilityLabel={label} {...{ className: \"gap-2\" }}>\n    <TextField id={inputId} label={label + \": \" + searchLabel} editable={!disabled} value={query}\n      onChangeText={onQueryChange} returnKeyType=\"search\"/>\n    {error ? <Text role=\"alert\" {...{ className: \"text-danger\" }}>{error}</Text>\n      : pending ? <Text role=\"status\" accessibilityLiveRegion=\"polite\" {...{ className: \"text-text-muted\" }}>{pendingLabel}</Text>\n      : !options.length ? <Text role=\"status\" {...{ className: \"text-text-muted\" }}>{emptyLabel}</Text>\n      : <View role=\"list\" accessibilityLabel={label} {...{ className: \"gap-2\" }}>\n        {options.map(option => {\n          const checked = selected.has(option.id);\n          const action = selectLabel?.(option, checked) ?? (checked ? \"Remove \" : \"Select \") + option.label;\n          return <View key={option.id} role=\"listitem\" {...{ className: \"gap-1 rounded-control border border-border p-2\" }}>\n            <Text {...{ className: \"text-text\" }}>{option.label}</Text>\n            {option.description ? <Text {...{ className: \"text-sm text-text-muted\" }}>{option.description}</Text> : null}\n            <Button title={action} variant=\"secondary\" accessibilityState={{ selected: checked }}\n              disabled={disabled || option.disabled || (!checked && maxSelections !== undefined && selected.size >= maxSelections)}\n              onPress={() => {\n                if (disabled || option.disabled) return;\n                const next = toggleRelatedId(selectedIds, option.id, maxSelections);\n                if (next !== selectedIds) onSelectionChange(next);\n              }}/>\n          </View>;\n        })}\n      </View>}\n  </View>;\n}\n\n\n/*\nMIT License\n\nCopyright (c) 2026 NYC-Tron UI contributors\n\nPermission is hereby granted, free of charge, to any person obtaining a copy\nof this software and associated documentation files (the \"Software\"), to deal\nin the Software without restriction, including without limitation the rights\nto use, copy, modify, merge, publish, distribute, sublicense, and/or sell\ncopies of the Software, and to permit persons to whom the Software is\nfurnished to do so, subject to the following conditions:\n\nThe above copyright notice and this permission notice shall be included in all\ncopies or substantial portions of the Software.\n\nTHE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\nIMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,\nFITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE\nAUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER\nLIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,\nOUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE\nSOFTWARE.\n*/\n",
+      "type": "registry:ui",
+      "target": "@components/nyc-tron/ui/components/data/RelationshipPicker.tsx"
+    },
+    {
+      "path": "packages/ui/src/components/data/dashboard-actions-model.ts",
+      "content": "export function moveById<T extends { readonly id: string }>(items: readonly T[], id: string, delta: -1 | 1): readonly T[] {\n  const from = items.findIndex(item => item.id === id);\n  const to = from + delta;\n  if (from < 0 || to < 0 || to >= items.length || new Set(items.map(item => item.id)).size !== items.length) return items;\n  const next = [...items];\n  const [item] = next.splice(from, 1);\n  next.splice(to, 0, item!);\n  return next;\n}\n\nexport function toggleRelatedId(ids: readonly string[], id: string, limit?: number): readonly string[] {\n  if (!id.trim()) return ids;\n  if (ids.includes(id)) return ids.filter(value => value !== id);\n  if (limit !== undefined && ids.length >= Math.max(0, limit)) return ids;\n  return [...ids, id];\n}\n\nexport function uploadPercent(value?: number): number | undefined {\n  return value === undefined || !Number.isFinite(value) ? undefined : Math.round(Math.max(0, Math.min(1, value)) * 100);\n}\n\n\n/*\nMIT License\n\nCopyright (c) 2026 NYC-Tron UI contributors\n\nPermission is hereby granted, free of charge, to any person obtaining a copy\nof this software and associated documentation files (the \"Software\"), to deal\nin the Software without restriction, including without limitation the rights\nto use, copy, modify, merge, publish, distribute, sublicense, and/or sell\ncopies of the Software, and to permit persons to whom the Software is\nfurnished to do so, subject to the following conditions:\n\nThe above copyright notice and this permission notice shall be included in all\ncopies or substantial portions of the Software.\n\nTHE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\nIMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,\nFITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE\nAUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER\nLIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,\nOUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE\nSOFTWARE.\n*/\n",
+      "type": "registry:lib",
+      "target": "@components/nyc-tron/ui/components/data/dashboard-actions-model.ts"
+    }
+  ],
+  "meta": {
+    "package": "@nyc-tron/ui",
+    "subpath": "@nyc-tron/ui/components/data/RelationshipPicker",
+    "exports": [
+      "RelationshipOption",
+      "RelationshipPicker",
+      "RelationshipPickerProps"
+    ],
+    "packageDocs": "llms/ui-data.txt",
+    "peers": {
+      "react": ">=19.0.0",
+      "react-native": ">=0.88.0"
+    }
+  },
+  "categories": [
+    "general components"
+  ],
+  "type": "registry:ui"
+}

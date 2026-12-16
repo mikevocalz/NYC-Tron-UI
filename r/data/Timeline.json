@@ -1,0 +1,37 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "data/Timeline",
+  "title": "Timeline",
+  "description": "React Native source for @nyc-tron/ui/components/data/Timeline.",
+  "registryDependencies": [
+    "@nyc-tron/List",
+    "@nyc-tron/content/Timestamp",
+    "@nyc-tron/feedback/StatusDot"
+  ],
+  "files": [
+    {
+      "path": "packages/ui/src/components/data/Timeline.tsx",
+      "content": "// packages/ui/src/components/data/Timeline.tsx\nimport type {ReactNode} from \"react\";\nimport {Text,View} from \"react-native\";\nimport {List} from \"@/components/nyc-tron/ui/components/List\";\nimport {Timestamp,type TimestampProps} from \"@/components/nyc-tron/ui/components/content/Timestamp\";\nimport {StatusDot,type StatusDotTone} from \"@/components/nyc-tron/ui/components/feedback/StatusDot\";\n\nexport interface TimelineEntry {\n  /** Stable ID from the activity source. */\n  id:string;\n  title:string;\n  at:Date|number;\n  description?:string;\n  /** Cosmetic only. Include meaningful status in the title or description. */\n  tone?:StatusDotTone;\n  /** A caller-owned detail link or action. */\n  action?:ReactNode;\n}\n\nexport interface TimelineProps {\n  label:string;\n  /** App-authored display order. No reordering on timezone changes. */\n  entries:readonly TimelineEntry[];\n  timestamp?:Pick<TimestampProps,\"format\"|\"now\"|\"locale\"|\"timeZone\"|\"dateStyle\">;\n  empty?:ReactNode;\n  className?:string;\n  testID?:string;\n}\n\n/** A read-only list of dated events. Large histories should use paging or VirtualList. */\nexport function Timeline({label,entries,timestamp,empty,className,testID}:TimelineProps) {\n  return <List aria-label={label} className={className} testID={testID}>\n    {entries.length===0&&empty!=null?<View>{empty}</View>:null}\n    {entries.map(event=><View key={event.id} {...{className:\"flex-row items-start gap-3 px-3 py-2.5\"}}>\n      <View {...{className:\"mt-1.5\"}}><StatusDot tone={event.tone}/></View>\n      <View {...{className:\"min-w-0 flex-1 gap-0.5\"}}>\n        <Text {...{className:\"text-base font-medium text-text\"}}>{event.title}</Text>\n        <Timestamp {...timestamp} at={event.at}/>\n        {event.description?<Text {...{className:\"text-sm text-text-muted\"}}>{event.description}</Text>:null}\n        {event.action}\n      </View>\n    </View>)}\n  </List>;\n}\n\n\n/*\nMIT License\n\nCopyright (c) 2026 NYC-Tron UI contributors\n\nPermission is hereby granted, free of charge, to any person obtaining a copy\nof this software and associated documentation files (the \"Software\"), to deal\nin the Software without restriction, including without limitation the rights\nto use, copy, modify, merge, publish, distribute, sublicense, and/or sell\ncopies of the Software, and to permit persons to whom the Software is\nfurnished to do so, subject to the following conditions:\n\nThe above copyright notice and this permission notice shall be included in all\ncopies or substantial portions of the Software.\n\nTHE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\nIMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,\nFITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE\nAUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER\nLIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,\nOUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE\nSOFTWARE.\n*/\n",
+      "type": "registry:ui",
+      "target": "@components/nyc-tron/ui/components/data/Timeline.tsx"
+    }
+  ],
+  "meta": {
+    "package": "@nyc-tron/ui",
+    "subpath": "@nyc-tron/ui/components/data/Timeline",
+    "exports": [
+      "Timeline",
+      "TimelineEntry",
+      "TimelineProps"
+    ],
+    "packageDocs": "llms/ui-data.txt",
+    "peers": {
+      "react": ">=19.0.0",
+      "react-native": ">=0.88.0"
+    }
+  },
+  "categories": [
+    "general components"
+  ],
+  "type": "registry:ui"
+}

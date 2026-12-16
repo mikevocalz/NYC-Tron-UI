@@ -1,30 +1,27 @@
 {
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "theme/NightScope",
-  "title": "Night Scope",
-  "description": "Wrapper that applies a named Uniwind theme scheme to its subtree, for React Native and web.",
+  "title": "NightScope",
+  "description": "React Native source for @nyc-tron/ui/components/theme/NightScope.",
   "dependencies": [
     "uniwind@>=1.12.2 <2"
   ],
   "files": [
     {
       "path": "packages/ui/src/components/theme/NightScope.tsx",
-      "content": "import type { ReactNode } from \"react\";\nimport { ScopedTheme } from \"uniwind\";\n\n/** Props for {@linkcode NightScope}. */\nexport interface NightScopeProps {\n  children:ReactNode;\n  /**\n   * The app's Uniwind theme name to resolve inside the subtree. Forge's dark\n   * editor surfaces use the default.\n   * @default \"dark\"\n   */\n  scheme?:string;\n}\n\n/**\n * Scheme scope: every token inside resolves at `scheme`'s value regardless of\n * the page's appearance, so a dark editor surface on a light page keeps its\n * text legible. It delegates to Uniwind's ScopedTheme (an optional peer): on\n * native that resolves the theme's variables for the subtree, and on web it\n * wraps the subtree in a `display: contents` element carrying the theme's\n * class, which the app's theme CSS must scope (`.dark { --color-...: ... }`).\n * Apps on another Tailwind runtime supply their own scope instead of\n * importing this subpath.\n */\nexport function NightScope({children,scheme=\"dark\"}:NightScopeProps) {\n  // ThemeName is declared by the app's generated Uniwind types; the kit cannot see it.\n  return <ScopedTheme theme={scheme as never}>{children}</ScopedTheme>;\n}\n",
+      "content": "import type { ReactNode } from \"react\";\nimport { ScopedTheme } from \"uniwind\";\n\n/** Props for {@linkcode NightScope}. */\nexport interface NightScopeProps {\n  children:ReactNode;\n  /**\n   * The app's Uniwind theme name to resolve inside the subtree. Forge's dark\n   * editor surfaces use the default.\n   * @default \"dark\"\n   */\n  scheme?:string;\n}\n\n/**\n * Scheme scope: every token inside resolves at `scheme`'s value regardless of\n * the page's appearance, so a dark editor surface on a light page keeps its\n * text legible. It delegates to Uniwind's ScopedTheme (an optional peer): on\n * native that resolves the theme's variables for the subtree, and on web it\n * wraps the subtree in a `display: contents` element carrying the theme's\n * class, which the app's theme CSS must scope (`.dark { --color-...: ... }`).\n * Apps on another Tailwind runtime supply their own scope instead of\n * importing this subpath.\n */\nexport function NightScope({children,scheme=\"dark\"}:NightScopeProps) {\n  // ThemeName is declared by the app's generated Uniwind types; the kit cannot see it.\n  return <ScopedTheme theme={scheme as never}>{children}</ScopedTheme>;\n}\n\n\n/*\nMIT License\n\nCopyright (c) 2026 NYC-Tron UI contributors\n\nPermission is hereby granted, free of charge, to any person obtaining a copy\nof this software and associated documentation files (the \"Software\"), to deal\nin the Software without restriction, including without limitation the rights\nto use, copy, modify, merge, publish, distribute, sublicense, and/or sell\ncopies of the Software, and to permit persons to whom the Software is\nfurnished to do so, subject to the following conditions:\n\nThe above copyright notice and this permission notice shall be included in all\ncopies or substantial portions of the Software.\n\nTHE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\nIMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,\nFITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE\nAUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER\nLIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,\nOUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE\nSOFTWARE.\n*/\n",
       "type": "registry:ui",
       "target": "@components/nyc-tron/ui/components/theme/NightScope.tsx"
     }
   ],
   "meta": {
-    "tier": 1,
-    "docs": "handwritten",
-    "platforms": [],
-    "a11yStatus": "reviewed-pass",
     "package": "@nyc-tron/ui",
     "subpath": "@nyc-tron/ui/components/theme/NightScope",
     "exports": [
       "NightScope",
       "NightScopeProps"
     ],
+    "packageDocs": "llms/ui-theme.txt",
     "peers": {
       "react": ">=19.0.0"
     },
@@ -33,7 +30,7 @@
     ]
   },
   "categories": [
-    "primitive"
+    "general components"
   ],
   "type": "registry:ui"
 }

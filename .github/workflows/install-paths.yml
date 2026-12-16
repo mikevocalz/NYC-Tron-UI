@@ -68,7 +68,7 @@ jobs:
   web:
     name: Web (${{ matrix.path }} Expo app)
     needs: packs
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 30
     strategy:
       fail-fast: false
@@ -104,7 +104,7 @@ jobs:
           mkdir -p "$RUNNER_TEMP/web-tools" && cd "$RUNNER_TEMP/web-tools"
           npm init -y >/dev/null
           npm install --no-audit --no-fund playwright@1.65.0 serve-handler@6.1.6
-          npx --no-install playwright install --with-deps chromium
+          bash "$GITHUB_WORKSPACE/packages/ui/tests/browser/install-chromium.sh"
           cd "$GITHUB_WORKSPACE"
           web="$RUNNER_TEMP/ip/web"; [ -d "$web/client" ] && web="$web/client"
           route=/; [ "${{ matrix.path }}" = existing ] && route=/tron
@@ -259,7 +259,7 @@ jobs:
           disable-animations: true
           script: |
             adb install -r "$(find $RUNNER_TEMP/ip/app/android/app/build/outputs/apk/release -name '*.apk' | head -1)"
-            cd $RUNNER_TEMP/ip && $RUNNER_TEMP/maestro/maestro/bin/maestro test $RUNNER_TEMP/ip/flow.yaml --test-output-dir $RUNNER_TEMP/ip/maestro
+            cd "$RUNNER_TEMP/ip" && node "$GITHUB_WORKSPACE/tooling/install-paths/android-launch.mjs" "$RUNNER_TEMP/maestro/maestro/bin/maestro"
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -271,6 +271,7 @@ jobs:
             ${{ runner.temp }}/ip/*.log
             ${{ runner.temp }}/ip/flow.yaml
             ${{ runner.temp }}/ip/*.png
+            ${{ runner.temp }}/ip/maestro-initial-offline/
             ${{ runner.temp }}/ip/maestro/
             ${{ runner.temp }}/ip/app/package.json
             ${{ runner.temp }}/ip/app/package-lock.json

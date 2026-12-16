@@ -12,7 +12,7 @@ permissions:
 jobs:
   consumer:
     name: ${{ matrix.kind }} installed tarball consumer
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 25
     strategy:
       fail-fast: false
@@ -38,7 +38,7 @@ jobs:
           node tooling/consumer-release.mjs build-web "$NYC_TRON_CONSUMER"
       - name: Install Chromium
         working-directory: ${{ runner.temp }}/nyc-tron-release-consumer/app
-        run: npx --no-install playwright install --with-deps chromium
+        run: bash "$GITHUB_WORKSPACE/packages/ui/tests/browser/install-chromium.sh"
       - name: Exercise the installed components in React Native Web
         run: node tooling/consumer-release.mjs test-web "$NYC_TRON_CONSUMER"
       - name: Save the dependency evidence, results and captures

@@ -2,14 +2,8 @@ import { Host } from "@expo/ui";
 import { requireNativeView } from "expo";
 import type { NativeSyntheticEvent } from "react-native";
 
-export interface XYPoint { readonly x:number; readonly y:number }
-export interface XYPadProps {
- label:string; x:number; y:number; size?:number; enabled?:boolean;
- accentColor?:string; backgroundColor?:string;
- onPreview?:(value:XYPoint)=>void;
- onCommit:(value:XYPoint)=>void|Promise<unknown>;
- onError?:(error:unknown)=>void;
-}
+import type { XYPadProps, XYPoint } from "./XYPad.types.ts";
+export type { XYPadProps, XYPoint } from "./XYPad.types.ts";
 type XYEvent=NativeSyntheticEvent<XYPoint>;
 type NativeXYProps=Pick<XYPadProps,"label"|"x"|"y"|"enabled"|"accentColor"|"backgroundColor"> & {
  onPreview?:(event:XYEvent)=>void; onCommit?:(event:XYEvent)=>void;

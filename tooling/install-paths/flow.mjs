@@ -33,7 +33,10 @@ const steps = [
   "- extendedWaitUntil:",
   "    visible:",
   "      id: tron-button",
-  "    timeout: 60000",
+  // In run 49279463208 iOS delivered UIOpenURLAction 70 seconds after
+  // Maestro completed the Open tap. Wait for delivery without resending
+  // the link, tapping the tab instead, or relaxing either button assertion.
+  kind === "existing" && platform === "ios" ? "    timeout: 180000" : "    timeout: 60000",
   "- takeScreenshot: before-press",
   "- tapOn:",
   "    id: tron-button",

@@ -1,6 +1,8 @@
 import {useRef,useLayoutEffect,useMemo,type ComponentRef} from "react";
 import {Modal,Platform,Pressable,View,useWindowDimensions,type ViewProps} from "react-native";
 import {placePopover,hasUsableRegion,type Rect2D} from "./popover-position.ts";
+import {overlayStops} from "./overlay-stops.ts";
+import {TABBABLE_SELECTOR} from "./dialog-model.ts";
 import {cycleFocusIndex} from "./focus-cycle.ts";
 import {useRestoreFocus} from "./focus-restore.ts";
 import {useTriggerAnchor} from "./useTriggerAnchor.ts";
@@ -10,11 +12,6 @@ import {joinClasses} from "../styles.ts";
 export type {PopoverProps,PopoverAnchorProps,PopoverTriggerProps,PopoverTriggerState} from "./anchored-popover-types.ts";
 
 type KeyEvent=Parameters<NonNullable<ViewProps["onKeyDown"]>>[0];
-type FocusNode={focus:()=>void;querySelectorAll:(selector:string)=>ArrayLike<FocusNode>;getAttribute:(name:string)=>string|null};
-// Elements the browser puts in the Tab order. RN web renders Pressable as tabindex="0".
-const TABBABLE='a[href],button:not([disabled]),input:not([disabled]),select:not([disabled]),'+
-  'textarea:not([disabled]),[tabindex]:not([tabindex="-1"])';
-
 /**
  * Portable popover drawn with an RN `Modal`, placed by {@linkcode placePopover}.
  * Takes either an `anchor` rect (plus `usableRegions`) or a `trigger` it
@@ -49,21 +46,24 @@ function PopoverSurface({scope="popover",open,onOpenChange,anchor,usableRegions,
   const available=hasUsableRegion(usableRegions);
   useRestoreFocus(open&&available);
   const position=available?placePopover(anchor,usableRegions,width,maxHeight):undefined;
-  const node=()=>surface.current as unknown as FocusNode|null;
-  const stops=()=>{
-    const root=node();
-    if(!root||typeof root.querySelectorAll!=="function")return [];
-    return Array.from(root.querySelectorAll(TABBABLE)).filter(element=>element.getAttribute("aria-disabled")!=="true");
-  };
+  const node=()=>surface.current as unknown as HTMLElement|null;
+  const stops=()=>overlayStops(node(),TABBABLE_SELECTOR);
   const focusFirst=()=>{if(open&&committed.current?.token===token&&committed.current.available)(stops()[0]??node())?.focus?.();};
   const onKeyDown=(event:KeyEvent)=>{
     if(!open||(committed.current?.token!==token||!committed.current?.available))return;
     const data=(event.nativeEvent??event) as unknown as {key:string;shiftKey?:boolean};
-    if(data.key==="Escape"){event.preventDefault?.();event.stopPropagation?.();close();return;}
+    // React portals bubble through JSX parents. Only the active browser
+    // Modal handles Escape on keyup, so one key cannot close two overlays.
+    if(Platform.OS==="web"&&!node()?.contains(event.target as unknown as Node))return;
+    if(data.key==="Escape"){
+      event.preventDefault?.();event.stopPropagation?.();
+      if(Platform.OS!=="web")close();
+      return;
+    }
     // Native hosts own their Tab chain. DOM traversal must never trap a Qt
     // keyboard on this fallback surface when its children are native items.
     if(data.key!=="Tab"||Platform.OS!=="web")return;
-    event.preventDefault?.();
+    event.preventDefault?.();event.stopPropagation?.();
     const list=stops();
     if(!list.length){node()?.focus?.();return;}
     const active=(globalThis as {document?:{activeElement:unknown}}).document?.activeElement;

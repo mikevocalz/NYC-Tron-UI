@@ -1,10 +1,10 @@
+import { launchKitchen } from './native-launch.mjs';
 import { isMainModule } from '../library-components.mjs';
 import { APP_ID, DRAFT, MODES } from './contracts.mjs';
 
 export function nativeFlow(mode) {
   if (!MODES.includes(mode)) throw new Error('Choose direct or root imports');
-  const flow = [`appId: ${APP_ID}`, `name: Kitchen sink ${mode} imports`, '---', '- launchApp:', '    clearState: true',
-    '- extendedWaitUntil:', '    visible:', '      id: alias-result', '    timeout: 90000',
+  const flow = [`appId: ${APP_ID}`, `name: Kitchen sink ${mode} imports`, '---', ...launchKitchen,
     '- assertVisible: "10 public imports resolve to 5 component identities."'];
   const visible = (id, text, extra = []) => flow.push('- assertVisible:', `    id: ${id}`, ...(text ? [`    text: ${JSON.stringify(text)}`] : []), ...extra.map(s => '    ' + s));
   const seek = (selector, direction, forTap) => flow.push('- scrollUntilVisible:', '    element:', `      ${selector}`, `    direction: ${direction}`, '    timeout: 30000', '    visibilityPercentage: 100', `    centerElement: ${forTap}`);

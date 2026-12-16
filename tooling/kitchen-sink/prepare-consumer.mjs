@@ -36,7 +36,7 @@ export function prepareConsumer({ packs, destination, sourceRoot = root, install
     JSON.stringify(indexed.archives) !== JSON.stringify(archives)) throw new Error('Downloaded candidate index does not match these archive bytes and source checkout');
   const app = join(sourceRoot, 'examples/kitchen-sink');
   mkdirSync(join(destination, 'vendor'), { recursive: true });
-  for (const name of ['App.tsx', 'fixtures.tsx', 'model.ts', 'index.js', 'app.json', 'metro.config.js', 'tsconfig.json', 'css.d.ts', 'uniwind-types.d.ts', 'global.css', 'assets']) {
+  for (const name of ['App.tsx', 'fixtures.tsx', 'overlay-fixtures.tsx', 'model.ts', 'index.js', 'app.json', 'metro.config.js', 'tsconfig.json', 'css.d.ts', 'uniwind-types.d.ts', 'global.css', 'assets']) {
     cpSync(join(app, name), join(destination, name), { recursive: true });
   }
   const manifest = json(join(app, 'package.json'));

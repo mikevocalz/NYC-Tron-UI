@@ -1,8 +1,8 @@
 {
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "gestures/useLocalPointer",
-  "title": "use Local Pointer",
-  "description": "use Local Pointer, a gesture hook. Exports useLocalPointer.",
+  "title": "gestures use Local Pointer",
+  "description": "React Native source for @nyc-tron/ui/components/gestures/useLocalPointer.",
   "registryDependencies": [
     "@nyc-tron/gestures/editor-interaction-scope",
     "@nyc-tron/gestures/local-pointer"
@@ -10,16 +10,12 @@
   "files": [
     {
       "path": "packages/ui/src/components/gestures/useLocalPointer.ts",
-      "content": "import {useContext,useLayoutEffect,useMemo,useRef} from \"react\";\nimport {PanResponder,type GestureResponderEvent,type GestureResponderHandlers,type PanResponderGestureState,type PanResponderCallbacks} from \"react-native\";\nimport {localPointerConfig,type LocalPointerHandlers} from \"@/components/nyc-tron/ui/components/gestures/local-pointer\";\nimport {EditorInteractionScope} from '@/components/nyc-tron/ui/components/gestures/editor-interaction-scope';\n\n/**\n * Responder handlers for one view, built once and fed the latest callbacks on\n * every event. Spread the result on the view that defines the local coordinate\n * space; see {@linkcode localPointerConfig} for the `pointerEvents` rule.\n */\nexport function useLocalPointer(handlers:LocalPointerHandlers):GestureResponderHandlers{\n  const scope=useContext(EditorInteractionScope);\n  const latest=useRef(handlers);\n  useLayoutEffect(()=>{latest.current=handlers;});\n  const owner=useRef<{active:boolean;blocked:boolean;last:[GestureResponderEvent,PanResponderGestureState]|null}>({active:false,blocked:false,last:null});\n  const config=useMemo<PanResponderCallbacks>(()=>localPointerConfig(latest),[]);\n  const cancel=()=>{const s=owner.current;owner.current={active:false,blocked:true,last:null};if(s.active&&s.last)config.onPanResponderTerminate?.(...s.last);};\n  useLayoutEffect(()=>{if(scope!==null)cancel();return()=>{if(scope!==null)cancel();};},[scope]);\n  return useMemo(()=>PanResponder.create({\n    ...config,\n    onStartShouldSetPanResponder:(...args)=>{owner.current.blocked=false;return config.onStartShouldSetPanResponder?.(...args)??false;},\n    onMoveShouldSetPanResponder:(...args)=>!owner.current.blocked&&(config.onMoveShouldSetPanResponder?.(...args)??false),\n    onPanResponderGrant:(...args)=>{owner.current={active:true,blocked:false,last:args};config.onPanResponderGrant?.(...args);},\n    onPanResponderMove:(...args)=>{if(!owner.current.active)return;owner.current.last=args;config.onPanResponderMove?.(...args);},\n    onPanResponderRelease:(...args)=>{if(!owner.current.active)return;owner.current.active=false;owner.current.last=null;config.onPanResponderRelease?.(...args);},\n    onPanResponderTerminate:(...args)=>{if(!owner.current.active)return;owner.current.active=false;owner.current.last=null;config.onPanResponderTerminate?.(...args);},\n  }).panHandlers,[config]);\n}\n",
+      "content": "import {useContext,useLayoutEffect,useMemo,useRef} from \"react\";\nimport {PanResponder,type GestureResponderEvent,type GestureResponderHandlers,type PanResponderGestureState,type PanResponderCallbacks} from \"react-native\";\nimport {localPointerConfig,type LocalPointerHandlers} from \"@/components/nyc-tron/ui/components/gestures/local-pointer\";\nimport {EditorInteractionScope} from '@/components/nyc-tron/ui/components/gestures/editor-interaction-scope';\n\n/**\n * Responder handlers for one view, built once and fed the latest callbacks on\n * every event. Spread the result on the view that defines the local coordinate\n * space; see {@linkcode localPointerConfig} for the `pointerEvents` rule.\n */\nexport function useLocalPointer(handlers:LocalPointerHandlers):GestureResponderHandlers{\n  const scope=useContext(EditorInteractionScope);\n  const latest=useRef(handlers);\n  useLayoutEffect(()=>{latest.current=handlers;});\n  const owner=useRef<{active:boolean;blocked:boolean;last:[GestureResponderEvent,PanResponderGestureState]|null}>({active:false,blocked:false,last:null});\n  const config=useMemo<PanResponderCallbacks>(()=>localPointerConfig(latest),[]);\n  const cancel=()=>{const s=owner.current;owner.current={active:false,blocked:true,last:null};if(s.active&&s.last)config.onPanResponderTerminate?.(...s.last);};\n  useLayoutEffect(()=>{if(scope!==null)cancel();return()=>{if(scope!==null)cancel();};},[scope]);\n  return useMemo(()=>PanResponder.create({\n    ...config,\n    onStartShouldSetPanResponder:(...args)=>{owner.current.blocked=false;return config.onStartShouldSetPanResponder?.(...args)??false;},\n    onMoveShouldSetPanResponder:(...args)=>!owner.current.blocked&&(config.onMoveShouldSetPanResponder?.(...args)??false),\n    onPanResponderGrant:(...args)=>{owner.current={active:true,blocked:false,last:args};config.onPanResponderGrant?.(...args);},\n    onPanResponderMove:(...args)=>{if(!owner.current.active)return;owner.current.last=args;config.onPanResponderMove?.(...args);},\n    onPanResponderRelease:(...args)=>{if(!owner.current.active)return;owner.current.active=false;owner.current.last=null;config.onPanResponderRelease?.(...args);},\n    onPanResponderTerminate:(...args)=>{if(!owner.current.active)return;owner.current.active=false;owner.current.last=null;config.onPanResponderTerminate?.(...args);},\n  }).panHandlers,[config]);\n}\n\n\n/*\nMIT License\n\nCopyright (c) 2026 NYC-Tron UI contributors\n\nPermission is hereby granted, free of charge, to any person obtaining a copy\nof this software and associated documentation files (the \"Software\"), to deal\nin the Software without restriction, including without limitation the rights\nto use, copy, modify, merge, publish, distribute, sublicense, and/or sell\ncopies of the Software, and to permit persons to whom the Software is\nfurnished to do so, subject to the following conditions:\n\nThe above copyright notice and this permission notice shall be included in all\ncopies or substantial portions of the Software.\n\nTHE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\nIMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,\nFITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE\nAUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER\nLIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,\nOUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE\nSOFTWARE.\n*/\n",
       "type": "registry:lib",
       "target": "@components/nyc-tron/ui/components/gestures/useLocalPointer.ts"
     }
   ],
   "meta": {
-    "tier": 2,
-    "docs": "generated",
-    "platforms": [],
-    "a11yStatus": "unverified",
     "package": "@nyc-tron/ui",
     "subpath": "@nyc-tron/ui/components/gestures/useLocalPointer",
     "exports": [
@@ -31,7 +27,7 @@
     }
   },
   "categories": [
-    "primitive"
+    "utility"
   ],
   "type": "registry:lib"
 }

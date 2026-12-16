@@ -18,6 +18,10 @@ export type {AlertDialogTone,DialogSize} from "./dialog-model.ts";
  * alert; see `prefersSystemAlert` in dialog-model.ts. Props marked "kit" only
  * apply where the kit dialog draws.
  *
+ * For an iOS full-screen modal route, mount the AlertDialog inside the route's
+ * view tree. Keep confirmation state in a shared store if other screens need
+ * to request it. A root-level SwiftUI alert cannot select another presenter.
+ *
  * Copy: make the title the question and name the action ("Delete 3 files?",
  * not "Are you sure?"), say what happens in `description` ("This can't be
  * undone."), and label Confirm with the verb ("Delete files", not "OK").

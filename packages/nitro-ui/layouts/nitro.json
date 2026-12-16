@@ -1,0 +1,13 @@
+{
+  "$schema": "https://nitro.margelo.com/nitro.schema.json",
+  "environment": "bare",
+  "cxxNamespace": ["nyctron", "layouts"],
+  "apple": {
+    "moduleName": "NYCTronNitroLayouts"
+  },
+  "android": {
+    "namespace": ["nyctron", "layouts"],
+    "cxxLibName": "NYCTronNitroLayouts"
+  },
+  "ignorePaths": ["**/node_modules", "**/.build", "**/.swiftpm", "**/dist", "**/tests"]
+}

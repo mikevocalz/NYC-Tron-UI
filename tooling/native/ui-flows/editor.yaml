@@ -3,6 +3,21 @@ name: Editor native draft route retention and save
 ---
 - launchApp:
     stopApp: false
+# Android debug builds can put React Native's one-time debugger notice over
+# the tabs. Its small close control has no resource ID. Target it relative
+# to the notice itself, retaining a screenshot before dismissal.
+- runFlow:
+    when:
+      platform: Android
+      visible:
+        text: "^!, Open debugger to view warnings[.]$"
+    commands:
+      - takeScreenshot: editor-debugger-notice
+      - tapOn:
+          text: "^!, Open debugger to view warnings[.]$"
+          point: "93%,50%"
+      - assertNotVisible:
+          text: "^!, Open debugger to view warnings[.]$"
 - tapOn: "Editor"
 - assertVisible: "Quiet forms"
 - scrollUntilVisible:

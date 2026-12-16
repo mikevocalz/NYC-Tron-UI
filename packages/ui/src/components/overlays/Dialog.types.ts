@@ -19,14 +19,16 @@ export type {DialogDismissReason,DialogInsets,DialogSize} from "./dialog-model.t
  * `Sheet`.
  * Props marked "web" are ignored by the iOS and Android forks.
  */
-export interface DialogProps {
+interface DialogOptions {
   /** The panel (the element with role="dialog"). */
   ref?:Ref<ComponentRef<typeof View>>;
   open:boolean;
   /** Called with `false` when a close request is allowed. The app owns `open`. */
   onOpenChange:(open:boolean)=>void;
-  /** Rendered as the dialog's heading and used as its accessible name. Say what the dialog is for. */
-  title:string;
+  /** Render an explicit Close action. Existing dialogs without this opt-in keep their current layout. @default false */
+  showCloseButton?:boolean;
+  /** Visible label for the Close action. @default "Close" */
+  closeButtonLabel?:string;
   /** One or two sentences under the title, read with it as the dialog's description. */
   description?:string;
   /** Body. Scrolls when the dialog is taller than the screen. */
@@ -76,3 +78,9 @@ export interface DialogProps {
   colorScheme?:"light"|"dark";
 }
 
+
+/** Use a visible heading or provide an accessible name for a titleless panel. */
+export type DialogProps=DialogOptions&(
+  | { /** A visible heading that names the panel by default. */ title:string; accessibilityLabel?:string }
+  | { title?:undefined; /** Required accessible name when there is no visible title. */ accessibilityLabel:string }
+);

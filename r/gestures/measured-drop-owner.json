@@ -1,21 +1,17 @@
 {
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "gestures/measured-drop-owner",
-  "title": "measured drop owner",
-  "description": "measured drop owner, a gesture helper module. Exports createMeasuredDropOwner.",
+  "title": "gestures measured drop owner",
+  "description": "React Native source for @nyc-tron/ui/components/gestures/measured-drop-owner.",
   "files": [
     {
       "path": "packages/ui/src/components/gestures/measured-drop-owner.ts",
-      "content": "/** Imperative gesture/measurement ownership, never serialized product state. */\nexport type DropToken=object;\nexport function createMeasuredDropOwner<T>(){\n let active:{token:DropToken;boundary:string;phase:'drag'|'drop';geometry?:T}|undefined;\n const current=(token:DropToken,boundary:string,phase?:'drag'|'drop')=>!!active&&active.token===token&&active.boundary===boundary&&(phase===undefined||active.phase===phase);\n return{\n  begin(boundary:string){const token={};active={token,boundary,phase:'drag'};return token;},current,\n  cancel(token?:DropToken){if(token!==undefined&&active?.token!==token)return false;active=undefined;return true;},\n  record(token:DropToken,boundary:string,geometry:T){if(!current(token,boundary,'drag'))return false;active!.geometry=geometry;return true;},\n  release(token:DropToken,boundary:string){if(!current(token,boundary,'drag'))return undefined;const geometry=active!.geometry;if(geometry===undefined){active=undefined;return undefined;}active!.phase='drop';return geometry;},\n  finish(token:DropToken,boundary:string){if(!current(token,boundary))return false;active=undefined;return true;},\n };\n}\n",
+      "content": "/** Imperative gesture/measurement ownership, never serialized product state. */\nexport type DropToken=object;\nexport function createMeasuredDropOwner<T>(){\n let active:{token:DropToken;boundary:string;phase:'drag'|'drop';geometry?:T}|undefined;\n const current=(token:DropToken,boundary:string,phase?:'drag'|'drop')=>!!active&&active.token===token&&active.boundary===boundary&&(phase===undefined||active.phase===phase);\n return{\n  begin(boundary:string){const token={};active={token,boundary,phase:'drag'};return token;},current,\n  cancel(token?:DropToken){if(token!==undefined&&active?.token!==token)return false;active=undefined;return true;},\n  record(token:DropToken,boundary:string,geometry:T){if(!current(token,boundary,'drag'))return false;active!.geometry=geometry;return true;},\n  release(token:DropToken,boundary:string){if(!current(token,boundary,'drag'))return undefined;const geometry=active!.geometry;if(geometry===undefined){active=undefined;return undefined;}active!.phase='drop';return geometry;},\n  finish(token:DropToken,boundary:string){if(!current(token,boundary))return false;active=undefined;return true;},\n };\n}\n\n\n/*\nMIT License\n\nCopyright (c) 2026 NYC-Tron UI contributors\n\nPermission is hereby granted, free of charge, to any person obtaining a copy\nof this software and associated documentation files (the \"Software\"), to deal\nin the Software without restriction, including without limitation the rights\nto use, copy, modify, merge, publish, distribute, sublicense, and/or sell\ncopies of the Software, and to permit persons to whom the Software is\nfurnished to do so, subject to the following conditions:\n\nThe above copyright notice and this permission notice shall be included in all\ncopies or substantial portions of the Software.\n\nTHE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\nIMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,\nFITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE\nAUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER\nLIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,\nOUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE\nSOFTWARE.\n*/\n",
       "type": "registry:lib",
       "target": "@components/nyc-tron/ui/components/gestures/measured-drop-owner.ts"
     }
   ],
   "meta": {
-    "tier": 2,
-    "docs": "generated",
-    "platforms": [],
-    "a11yStatus": "unverified",
     "package": "@nyc-tron/ui",
     "subpath": "@nyc-tron/ui/components/gestures/measured-drop-owner",
     "exports": [
@@ -24,7 +20,7 @@
     ]
   },
   "categories": [
-    "primitive"
+    "utility"
   ],
   "type": "registry:lib"
 }

@@ -17,7 +17,10 @@
   },
   "components": {
     "style": "new-york",
-    "tailwind": { "baseColor": "neutral", "css": "global.css" },
+    "tailwind": {
+      "baseColor": "neutral",
+      "css": "global.css"
+    },
     "aliases": {
       "components": "@/components",
       "ui": "@/components/ui",
@@ -35,9 +38,8 @@
     "react-native-gesture-handler",
     "react-native-skia"
   ],
-  "allowlist": ["react", "react-native"],
-  "tier1Categories": "docs/agent-native/03-design-handoff.md",
-  "supportDescriptions": {
-    "tokens": "Design token scales for spacing, radius, type, opacity and elevation as plain TypeScript constants, no React."
-  }
+  "allowlist": [
+    "react",
+    "react-native"
+  ]
 }

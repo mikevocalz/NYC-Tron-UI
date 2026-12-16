@@ -1,24 +1,20 @@
 {
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "overlays/popover-position",
-  "title": "popover position",
-  "description": "popover position, an overlay helper module. Exports hasUsableRegion, placePopover, placementSide.",
+  "title": "overlays popover position",
+  "description": "React Native source for @nyc-tron/ui/components/overlays/popover-position.",
   "registryDependencies": [
     "@nyc-tron/core/overlays"
   ],
   "files": [
     {
       "path": "packages/ui/src/components/overlays/popover-position.ts",
-      "content": "/** Compatibility entry; pure placement is shared with isolated native hosts. */\nexport { placePopover, placementSide, hasUsableRegion } from \"@/lib/nyc-tron/core/overlays\";\nexport type { Rect2D, PopupPosition } from \"@/lib/nyc-tron/core/overlays\";\n",
+      "content": "/** Compatibility entry; pure placement is shared with isolated native hosts. */\nexport { placePopover, placementSide, hasUsableRegion } from \"@/lib/nyc-tron/core/overlays\";\nexport type { Rect2D, PopupPosition } from \"@/lib/nyc-tron/core/overlays\";\n\n\n/*\nMIT License\n\nCopyright (c) 2026 NYC-Tron UI contributors\n\nPermission is hereby granted, free of charge, to any person obtaining a copy\nof this software and associated documentation files (the \"Software\"), to deal\nin the Software without restriction, including without limitation the rights\nto use, copy, modify, merge, publish, distribute, sublicense, and/or sell\ncopies of the Software, and to permit persons to whom the Software is\nfurnished to do so, subject to the following conditions:\n\nThe above copyright notice and this permission notice shall be included in all\ncopies or substantial portions of the Software.\n\nTHE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\nIMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,\nFITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE\nAUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER\nLIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,\nOUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE\nSOFTWARE.\n*/\n",
       "type": "registry:lib",
       "target": "@components/nyc-tron/ui/components/overlays/popover-position.ts"
     }
   ],
   "meta": {
-    "tier": 2,
-    "docs": "generated",
-    "platforms": [],
-    "a11yStatus": "unverified",
     "package": "@nyc-tron/ui",
     "subpath": "@nyc-tron/ui/components/overlays/popover-position",
     "exports": [
@@ -30,7 +26,7 @@
     ]
   },
   "categories": [
-    "overlay"
+    "utility"
   ],
   "type": "registry:lib"
 }

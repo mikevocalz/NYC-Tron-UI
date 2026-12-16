@@ -42,11 +42,17 @@ Command receipts, Metro logs, screenshots and failure hierarchies are retained
 when a gate fails. An older output directory cannot be reused as a new result.
 
 The Settings, Editor and (on iOS) Pointer flows each permit **one**
-evidence-bound transport recovery. On Android, only Settings qualifies: eligibility requires the initial
+evidence-bound transport recovery. On Android, Settings and Editor qualify: eligibility requires the initial
 launch command to fail with the target emulator's exact `device offline` error,
 before any app assertion. The runner waits for ADB and boot readiness, restores
 its Metro reverse mapping, and observes the same installed app's resumed
 Activity.
+
+Before the first Android Editor tap the flow checks for the debug build's
+one-time “Open debugger to view warnings.” notice. It records the overlay,
+closes it using its own bounds, and requires it to disappear. This leaves
+the app's assertions and all other warnings intact. The iOS driver skips
+this Android-only check.
 
 On iOS, eligibility covers only the flow's first tab tap and the assertion
 right after it. For Settings that is launch, `Library` visible, tap `Settings`,

@@ -7,17 +7,14 @@ independent layout work in NYC-MON, Moyo Learn, the universal spatial starter an
 Nitro Forge. **The app owns the theme; NYC-Tron owns accessible component behavior
 and documented platform contracts.** No NYC-MON palette is imposed on consumers.
 
-> **Status: v1.0.0-rc.2 prerelease.** NYC-Tron UI is an independent UI library
-> of general app components. The release ships
-> sixteen GitHub Release tarballs plus `SHA256SUMS`; nothing is published to npm.
-> Stable 1.0.0 requires the library's own component evidence, documentation and
-> owner distribution approval. [Decision D9](docs/V1_DECISIONS.md#d9-standalone-ui-library-v1)
-> records that scope. Since [D10](docs/V1_DECISIONS.md#d10-editor-controls-move-to-nitro-forge)
-> the editor controls ship from Nitro Forge, not from Tron; rc.2 is the last
-> release that contains them. The manifest, gate migration and docs surface are pending;
-> this documentation change does not make the candidate stable. See
-> [release-gate evidence](docs/completion/reports/V1-RELEASE-GATES.md) and the
-> [Support policy](docs/SUPPORT.md) for commit-specific results and limits.
+> **Source version 2.0.0-rc.1** is a release candidate under verification.
+> The latest v1 tag is [v1.0.0-rc.3](https://github.com/mikevocalz/NYC-Tron-UI/tree/v1.0.0-rc.3).
+> The [v2 release](docs/v2/release-archives.md) requires 21 verified archives
+> and SHA256SUMS. Packages ship through GitHub Releases and remain private on npm.
+> [Expo 59 tests](docs/v2/expo59-adapter-qualification.md) run separately from
+> the default Expo 58 workspace. [NitroUI](docs/v2/nitro-foundation.md) stays
+> a separate host. Editor controls ship from Nitro Forge under
+> [D10](docs/V1_DECISIONS.md#d10-editor-controls-move-to-nitro-forge).
 
 ## Documentation and examples
 
@@ -25,28 +22,25 @@ The [documentation app](website/README.md) builds a page for every exported
 component, with generated props, examples, accessibility notes and platform
 records. Run it locally with `npm --prefix website ci --ignore-scripts`,
 `npm --prefix website run build`, then `npm --prefix website start`. Its
-stability labels remain proposals awaiting owner confirmation.
+stability labels follow the owner-confirmed manifest
+([docs/library/README.md](docs/library/README.md#owner-confirmed-labels)).
 
 ## For AI agents
 
 Coding agents should start at [llms.txt](llms.txt), a short index in the
-[llms.txt](https://llmstxt.org/) format that links one documentation page per
-registry item under `docs/components/`, and at [SKILL.md](SKILL.md).
-[llms-full.txt](llms-full.txt) holds every page in one file. Both come from
-`node tooling/docs/build-llms.mjs`.
+[llms.txt](https://llmstxt.org/) format that links one text file per component
+group under [llms/](llms/). [llms-full.txt](llms-full.txt) holds every component
+and guide in one file. [registry/components.json](registry/components.json) is
+the machine-readable index (schema: [registry/schema.json](registry/schema.json)):
+one item per public component export with its import statement, props summary,
+minimal example, accessibility notes, proposed stability and recorded platform
+status. The registry indexes package imports; it is not a copy-in source
+registry. The agent rules are in
+[skills/nyc-tron-ui/SKILL.md](skills/nyc-tron-ui/SKILL.md).
 
-For an export-level lookup, [llms/index.txt](llms/index.txt) links one text file
-per import group under [llms/](llms/), and
-[registry/components.json](registry/components.json) is the machine-readable
-index (schema: [registry/schema.json](registry/schema.json)): one item per
-public component export with its import statement, props summary, minimal
-example, accessibility notes, proposed stability and recorded platform status.
-It indexes package imports; it is not a copy-in source registry. The agent
-rules are in [skills/nyc-tron-ui/SKILL.md](skills/nyc-tron-ui/SKILL.md).
-
-`llms/` and `registry/` are generated from `docs/library/components.json` and
-the documentation catalog. After an inventory change, install the docs tooling
-and regenerate them:
+All of these files are generated from `docs/library/components.json` and the
+documentation catalog. After an inventory change, install the docs tooling and
+regenerate them:
 
 ```sh
 npm --prefix website ci --ignore-scripts
@@ -55,6 +49,39 @@ node tooling/llms.mjs --write
 
 CI runs `node tooling/llms.mjs --check` and fails when the committed copies are
 stale.
+
+## Copy components with shadcn
+
+The [source registry](r/registry.json) lets an app own a copy of a component.
+For updates through versioned packages, use the release archives instead.
+The [package index](registry/components.json) remains the reference for public
+imports and platform evidence.
+
+In a React Native app with TypeScript, Uniwind and the semantic theme configured,
+merge the `registries` entry from [components.json](components.json) into your
+shadcn configuration. Keep your app's aliases. The URL follows `main`. To pin
+the files, replace `main` in the URL with a commit containing the registry.
+
+```sh
+npx shadcn@4.23.0 add @nyc-tron/Button @nyc-tron/layout/Divider
+```
+
+With the example aliases, import Button from
+`@/components/nyc-tron/ui/components/Button`. Include the copied directory
+in your theme's Tailwind source paths. Keep the license notices in the copied
+files and review [third-party notices](THIRD_PARTY_NOTICES.md).
+
+See [excluded items](registry-excluded.json) for native packages and controls
+that require the package installation. Sheet loads separate platform modules
+at runtime, so copying its static imports would omit those implementations.
+Controls that still use legacy React state hooks also stay package-only.
+Check each item's dependencies before installing. A component that uses a
+native dependency may require rebuilding the app.
+
+After a source change, run `node tooling/registry/build-registry.mjs` and
+`node tooling/registry/check-imports.mjs`. The generator reads the package
+exports, signatures and existing docs. It writes only the copy registry and
+its staging files.
 
 ## Use only the parts you need
 
@@ -161,7 +188,7 @@ See [Architecture](docs/ARCHITECTURE.md), [Component ownership](docs/COMPONENT_O
 | `@nyc-tron/geometry` | Supported | Corner-cut path geometry and standalone overlay placement; pure functions |
 | `@nyc-tron/icons` | Supported | Original 24px outline/filled icon catalog with native and web renderers |
 | `@nyc-tron/panes` | Supported | Master/Detail/Inspector host over `@nyc-tron/core/pane-plan` |
-| `@nyc-tron/ui` | Supported | React Native components and independent per-component subpaths; inventory in `docs/api-surface.json` (141 export keys at this commit) |
+| `@nyc-tron/ui` | Supported | React Native components and independent per-component subpaths; inventory in `docs/api-surface.json` |
 | `@nyc-tron/expo-controls` | Supported | Expo 58 SwiftUI/Compose picker, action menus, popovers and tooltips |
 | `@nyc-tron/native-controls` | Supported | SwiftUI and Jetpack Compose instruments (ArcKnob, XYPad, Display P3 disc, video player) |
 | `@nyc-tron/native-navigation` | Supported | Expo SDK 58 navigation rail: Material3 NavigationRail on Android, SwiftUI on iOS |

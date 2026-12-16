@@ -1,0 +1,39 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "data/Checklist",
+  "title": "CheckRow",
+  "description": "React Native source for @nyc-tron/ui/components/data/Checklist.",
+  "registryDependencies": [
+    "@nyc-tron/List",
+    "@nyc-tron/feedback/StatusDot",
+    "@nyc-tron/styles"
+  ],
+  "files": [
+    {
+      "path": "packages/ui/src/components/data/Checklist.tsx",
+      "content": "import type {ReactNode} from \"react\";\nimport {Text, View} from \"react-native\";\nimport {List} from \"@/components/nyc-tron/ui/components/List\";\nimport {StatusDot, type StatusDotTone} from \"@/components/nyc-tron/ui/components/feedback/StatusDot\";\nimport {joinClasses} from \"@/components/nyc-tron/ui/components/styles\";\n\nexport type CheckResult =\n  | {kind:\"pass\"}\n  | {kind:\"fail\"|\"info\";count?:number}\n  | {kind:\"pending\"}\n  | {kind:\"unavailable\";reason:string};\n\nexport interface CheckRowProps {\n  label: string;\n  result: CheckResult;\n  detail?: string;\n  /** Override the result sentence for localization. It must say what the state means. */\n  formatResult?: (result: CheckResult) => string;\n  /** An app-owned link or button for details. Never makes the whole row interactive. */\n  action?: ReactNode;\n  className?: string;\n}\n\nexport interface ChecklistProps {\n  /** The accessible list name, e.g. \"Checkout readiness\". */\n  label: string;\n  children?: ReactNode;\n  className?: string;\n  testID?: string;\n}\n\nconst tones:Record<CheckResult[\"kind\"],StatusDotTone> = {\n  pass:\"success\",fail:\"danger\",info:\"info\",pending:\"neutral\",unavailable:\"neutral\",\n};\nfunction resultText(result:CheckResult):string {\n  switch (result.kind) {\n    case \"pass\": return \"Passing\";\n    case \"fail\": return result.count===undefined ? \"Failing\" : `Failing (${result.count})`;\n    case \"info\": return result.count===undefined ? \"Note\" : `Note (${result.count})`;\n    case \"pending\": return \"Checking\";\n    case \"unavailable\": return `Unavailable: ${result.reason}`;\n  }\n}\n\n/** A result row for read-only checks, not an editable checkbox. */\nexport function CheckRow({label,result,detail,formatResult,action,className}:CheckRowProps) {\n  return <View {...{className:joinClasses(\"min-h-11 gap-2 px-3 py-2.5\",className)}}>\n    <View {...{className:\"flex-row items-start gap-3\"}}>\n      <View {...{className:\"mt-1.5\"}}><StatusDot tone={tones[result.kind]}/></View>\n      <View {...{className:\"min-w-0 flex-1 gap-0.5\"}}>\n        <Text {...{className:\"text-base font-medium text-text\"}}>{label}</Text>\n        {detail?<Text {...{className:\"text-sm text-text-muted\"}}>{detail}</Text>:null}\n        <Text {...{className:\"text-sm text-text\"}}>{formatResult?formatResult(result):resultText(result)}</Text>\n        {action}\n      </View>\n    </View>\n  </View>;\n}\n\n/** A named list of app-owned check results. Use CheckRow for each child. */\nexport function Checklist({label,children,className,testID}:ChecklistProps) {\n  return <List aria-label={label} className={className} testID={testID}>{children}</List>;\n}\n\n\n/*\nMIT License\n\nCopyright (c) 2026 NYC-Tron UI contributors\n\nPermission is hereby granted, free of charge, to any person obtaining a copy\nof this software and associated documentation files (the \"Software\"), to deal\nin the Software without restriction, including without limitation the rights\nto use, copy, modify, merge, publish, distribute, sublicense, and/or sell\ncopies of the Software, and to permit persons to whom the Software is\nfurnished to do so, subject to the following conditions:\n\nThe above copyright notice and this permission notice shall be included in all\ncopies or substantial portions of the Software.\n\nTHE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\nIMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,\nFITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE\nAUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER\nLIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,\nOUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE\nSOFTWARE.\n*/\n",
+      "type": "registry:ui",
+      "target": "@components/nyc-tron/ui/components/data/Checklist.tsx"
+    }
+  ],
+  "meta": {
+    "package": "@nyc-tron/ui",
+    "subpath": "@nyc-tron/ui/components/data/Checklist",
+    "exports": [
+      "CheckResult",
+      "CheckRow",
+      "CheckRowProps",
+      "Checklist",
+      "ChecklistProps"
+    ],
+    "packageDocs": "llms/ui-data.txt",
+    "peers": {
+      "react": ">=19.0.0",
+      "react-native": ">=0.88.0"
+    }
+  },
+  "categories": [
+    "general components"
+  ],
+  "type": "registry:ui"
+}

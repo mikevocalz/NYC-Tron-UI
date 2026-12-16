@@ -58,5 +58,7 @@ export function NativePointerInput({width,height,label,onBatch,onKey}: NativePoi
     return () => { events.forEach(type => node.removeEventListener(type,handle)); node.removeEventListener('keydown',key); node.removeEventListener('keyup',key); node.removeEventListener('blur',cancel); window.removeEventListener('blur',cancel); node.style.touchAction=previousTouchAction; cancel(); };
   }, []);
   if (![width,height].every(value => Number.isFinite(value) && value > 0 && value <= 16384) || !label.trim()) throw new RangeError('NativePointerInput needs positive dimensions up to 16384 and an accessible label.');
-  return <View ref={host} accessibilityLabel={label} focusable tabIndex={0} style={{width,height}}/>;
+  // An unroled div may not carry aria-label; `application` names the surface and
+  // tells screen readers its keys go to the app, which receives them through onKey.
+  return <View ref={host} role="application" accessibilityLabel={label} aria-label={label} focusable tabIndex={0} style={{width,height}}/>;
 }

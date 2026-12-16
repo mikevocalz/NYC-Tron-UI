@@ -1,0 +1,41 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "data/VirtualList",
+  "title": "VirtualList",
+  "description": "React Native source for @nyc-tron/ui/components/data/VirtualList.",
+  "registryDependencies": [
+    "@nyc-tron/styles"
+  ],
+  "files": [
+    {
+      "path": "packages/ui/src/components/data/VirtualList.tsx",
+      "content": "import {useImperativeHandle, useMemo, useRef, type ReactNode, type Ref} from \"react\";\nimport {FlatList, Platform, View, type StyleProp, type ViewStyle} from \"react-native\";\nimport {joinClasses} from \"@/components/nyc-tron/ui/components/styles\";\nimport {fixedRowLayout, isListOffset} from \"@/components/nyc-tron/ui/components/data/virtual-list-model\";\n\nexport interface VirtualListHandle {\n  /** Scroll without animation. Set fixedRowHeight to reach offsets outside the measured window. */\n  scrollToOffset: (offset: number) => void;\n}\n\nexport interface VirtualListProps<Item> {\n  ref?: Ref<VirtualListHandle>;\n  /** Immutable collection. Keep drafts, selection and expanded state outside rows. */\n  items: readonly Item[];\n  /** A stable record identifier, never an array position. */\n  getKey: (item: Item) => string;\n  renderItem: (item: Item, index: number) => ReactNode;\n  /** Names the scrollable list, independently of its row content. */\n  label: string;\n  /** Supply a bounded height or flex container so scrolling stays inside the list. */\n  style?: StyleProp<ViewStyle>;\n  className?: string;\n  empty?: ReactNode;\n  /** Pass a new reference when row rendering depends on state outside items. */\n  extraData?: unknown;\n  /** Exact height of every row, in points. Omit this for variable-height rows. */\n  fixedRowHeight?: number;\n  testID?: string;\n}\n\n/**\n * A vertical, windowed list; rows can unmount outside the visible window.\n * Use a paginated list instead when the user must reach every row by Tab or\n * find text in rows that haven't mounted.\n */\nexport function VirtualList<Item>({items,getKey,renderItem,label,style,className,empty,extraData,fixedRowHeight,testID,ref}:VirtualListProps<Item>) {\n  const web=Platform.OS===\"web\";\n  const host=useRef<FlatList<Item>>(null);\n  const getItemLayout=useMemo(()=>fixedRowLayout(fixedRowHeight),[fixedRowHeight]);\n  useImperativeHandle(ref,()=>({\n    scrollToOffset(offset){\n      if(isListOffset(offset))host.current?.scrollToOffset({offset,animated:false});\n    },\n  }),[]);\n  return <FlatList\n    // The platform virtualizers prefer cached frames over getItemLayout.\n    // A changed row geometry needs a new cache rather than stale offsets.\n    key={fixedRowHeight??\"measured\"}\n    ref={host} getItemLayout={getItemLayout}\n    data={items} keyExtractor={getKey} extraData={extraData} windowSize={5}\n    role=\"list\" aria-label={label} testID={testID}\n    style={[{flexGrow:0,minHeight:0,minWidth:0},style]}\n    {...{className:joinClasses(\"w-full\",web&&\"focus-visible:outline-2 focus-visible:outline-focus\",className)}}\n    {...(web?{tabIndex:0}:{})}\n    ListEmptyComponent={empty==null?undefined:<View role=\"listitem\">{empty}</View>}\n    renderItem={({item,index})=><View role=\"listitem\"\n      {...(web?{\"aria-posinset\":index+1,\"aria-setsize\":items.length}:{})}>\n      {renderItem(item,index)}\n    </View>}/>;\n}\n\n\n/*\nMIT License\n\nCopyright (c) 2026 NYC-Tron UI contributors\n\nPermission is hereby granted, free of charge, to any person obtaining a copy\nof this software and associated documentation files (the \"Software\"), to deal\nin the Software without restriction, including without limitation the rights\nto use, copy, modify, merge, publish, distribute, sublicense, and/or sell\ncopies of the Software, and to permit persons to whom the Software is\nfurnished to do so, subject to the following conditions:\n\nThe above copyright notice and this permission notice shall be included in all\ncopies or substantial portions of the Software.\n\nTHE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\nIMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,\nFITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE\nAUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER\nLIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,\nOUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE\nSOFTWARE.\n*/\n",
+      "type": "registry:ui",
+      "target": "@components/nyc-tron/ui/components/data/VirtualList.tsx"
+    },
+    {
+      "path": "packages/ui/src/components/data/virtual-list-model.ts",
+      "content": "/** Offset on the scroll axis, measured from the first item. */\nexport function isListOffset(value: number): boolean {\n  return Number.isFinite(value) && value >= 0;\n}\n\n/** Let FlatList reach unmounted rows without guessing their heights. */\nexport function fixedRowLayout(height: number | undefined) {\n  if (height === undefined) return undefined;\n  if (!Number.isFinite(height) || height <= 0) throw new RangeError(\"VirtualList fixedRowHeight must be positive and finite\");\n  return (_items: unknown, index: number) => ({ index, length: height, offset: index * height });\n}\n\n\n/*\nMIT License\n\nCopyright (c) 2026 NYC-Tron UI contributors\n\nPermission is hereby granted, free of charge, to any person obtaining a copy\nof this software and associated documentation files (the \"Software\"), to deal\nin the Software without restriction, including without limitation the rights\nto use, copy, modify, merge, publish, distribute, sublicense, and/or sell\ncopies of the Software, and to permit persons to whom the Software is\nfurnished to do so, subject to the following conditions:\n\nThe above copyright notice and this permission notice shall be included in all\ncopies or substantial portions of the Software.\n\nTHE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\nIMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,\nFITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE\nAUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER\nLIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,\nOUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE\nSOFTWARE.\n*/\n",
+      "type": "registry:lib",
+      "target": "@components/nyc-tron/ui/components/data/virtual-list-model.ts"
+    }
+  ],
+  "meta": {
+    "package": "@nyc-tron/ui",
+    "subpath": "@nyc-tron/ui/components/data/VirtualList",
+    "exports": [
+      "VirtualList",
+      "VirtualListHandle",
+      "VirtualListProps"
+    ],
+    "packageDocs": "llms/ui-data.txt",
+    "peers": {
+      "react": ">=19.0.0",
+      "react-native": ">=0.88.0"
+    }
+  },
+  "categories": [
+    "general components"
+  ],
+  "type": "registry:ui"
+}

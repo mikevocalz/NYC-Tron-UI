@@ -1,0 +1,34 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "feedback/LoadingSkeleton",
+  "title": "LoadingSkeleton",
+  "description": "React Native source for @nyc-tron/ui/components/feedback/LoadingSkeleton.",
+  "registryDependencies": [
+    "@nyc-tron/styles"
+  ],
+  "files": [
+    {
+      "path": "packages/ui/src/components/feedback/LoadingSkeleton.tsx",
+      "content": "import { View, type ViewProps } from \"react-native\";\nimport { joinClasses } from \"@/components/nyc-tron/ui/components/styles\";\n\nexport type LoadingSkeletonVariant = \"line\" | \"card\" | \"avatar\" | \"custom\";\n\nexport interface LoadingSkeletonProps extends Pick<ViewProps, \"style\" | \"testID\"> {\n  variant?: LoadingSkeletonVariant;\n  /** The kit renders at least one block and caps placeholder lists at 64. */\n  count?: number;\n  /** Applied to each block; supply dimensions for the custom variant. */\n  className?: string;\n}\n\nconst shape: Record<LoadingSkeletonVariant, string> = {\n  line: \"h-4 w-full rounded-sm\",\n  card: \"h-32 w-full rounded-card\",\n  avatar: \"h-12 w-12 rounded-full\",\n  custom: \"rounded-card\",\n};\n\nconst hidden = { \"aria-hidden\": true, accessibilityElementsHidden: true,\n  importantForAccessibility: \"no-hide-descendants\" as const };\n\n/** A static placeholder, hidden from assistive technology. Name loading on the surrounding region. */\nexport function LoadingSkeleton({ variant = \"line\", count = 1, className, style, testID }: LoadingSkeletonProps) {\n  const length = Number.isFinite(count) ? Math.max(1, Math.min(64, Math.floor(count))) : 1;\n  const block = (index: number) => (\n    <View key={index} {...hidden} testID={length === 1 ? testID : undefined}\n      style={style} {...{ className: joinClasses(\"bg-surface-sunken\", shape[variant], className) }}/>\n  );\n  if (length === 1) return block(0);\n  return <View {...hidden} testID={testID} {...{ className: \"gap-2\" }}>\n    {Array.from({ length }, (_, index) => block(index))}\n  </View>;\n}\n\n\n/*\nMIT License\n\nCopyright (c) 2026 NYC-Tron UI contributors\n\nPermission is hereby granted, free of charge, to any person obtaining a copy\nof this software and associated documentation files (the \"Software\"), to deal\nin the Software without restriction, including without limitation the rights\nto use, copy, modify, merge, publish, distribute, sublicense, and/or sell\ncopies of the Software, and to permit persons to whom the Software is\nfurnished to do so, subject to the following conditions:\n\nThe above copyright notice and this permission notice shall be included in all\ncopies or substantial portions of the Software.\n\nTHE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\nIMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,\nFITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE\nAUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER\nLIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,\nOUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE\nSOFTWARE.\n*/\n",
+      "type": "registry:ui",
+      "target": "@components/nyc-tron/ui/components/feedback/LoadingSkeleton.tsx"
+    }
+  ],
+  "meta": {
+    "package": "@nyc-tron/ui",
+    "subpath": "@nyc-tron/ui/components/feedback/LoadingSkeleton",
+    "exports": [
+      "LoadingSkeleton",
+      "LoadingSkeletonProps",
+      "LoadingSkeletonVariant"
+    ],
+    "packageDocs": "llms/ui-feedback.txt",
+    "peers": {
+      "react-native": ">=0.88.0"
+    }
+  },
+  "categories": [
+    "general components"
+  ],
+  "type": "registry:ui"
+}

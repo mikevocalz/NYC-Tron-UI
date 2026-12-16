@@ -155,3 +155,19 @@ test('explicit prerelease library requirement blocks missing proof but never aut
  const complete=await f.validate({requireLibrary:true,review},async()=>assert.fail('complete prerelease still does not authenticate stable approval'));
  assert.equal(complete.status,'candidate');assert.equal(complete.library.status,'passed');assert.equal(complete.distributionReview,'pending');
 });
+
+test('a v2 prerelease uses twenty-one archive identities without weakening the existing library gate',async t=>{
+ const f=fixture(t,{version:'2.0.0-alpha.1'}),review=pendingReview();
+ const noApproval=async()=>assert.fail('v2 prerelease must not authenticate stable distribution');
+ const complete=await f.validate({requireLibrary:true,review},noApproval);
+ assert.equal(complete.status,'candidate');
+ assert.equal(complete.inventory.archiveCount,21);
+ assert.equal(complete.library.status,'passed');
+ assert.equal(complete.distributionReview,'pending');
+ await assert.rejects(f.validate({requireLibrary:true,review,evidence:{schemaVersion:1,receipts:[]}},noApproval),/required library publication checks blocked/);
+ await assert.rejects(f.validate({requireLibrary:true,review,artifacts:undefined},noApproval),/twenty-one actual release archives/);
+
+ const path=join(f.artifacts,'nyc-tron-spatial-android-xr-2.0.0-alpha.1.tgz');
+ writeFileSync(path,'tampered archive');
+ await assert.rejects(f.validate({requireLibrary:true,review},noApproval),/checksum mismatch/);
+});

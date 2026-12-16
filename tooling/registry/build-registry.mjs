@@ -5,18 +5,13 @@
 //   node tooling/registry/build-registry.mjs              generate everything, run shadcn build
 //   node tooling/registry/build-registry.mjs --no-build   stop after registry.json and the stage dir
 //
-// Inputs: docs/api-signatures.json (subpaths and exported names), docs/agent-native/copy.json,
-// tier2-copy.json, tier1.json, a11y-status.json, 03-design-handoff.md (tier 1 categories),
-// packages/*/package.json (peer ranges, core exports), packages/{ui,core}/src (the source).
-//
-// Decision 39: the repo source keeps its `@nyc-tron/*` and relative imports. Only the content
-// written to the stage dir, and from there into r/*.json, is rewritten to the consumer's
-// aliases, which `shadcn add` then maps to the aliases in the consumer's components.json.
+// The package registry and signatures are read-only inputs. Rewrite imports in the
+// staged copies only. The export inventory remains owned by tooling/llms.mjs.
 import fs from "node:fs";
 import path from "node:path";
 import { spawnSync } from "node:child_process";
 import { fileURLToPath } from "node:url";
-import { scan, rewriteSpecifiers } from "./scan-imports.mjs";
+import { scan, rewriteSpecifiers, unscannedModuleForms } from "./scan-imports.mjs";
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const root = path.resolve(here, "../..");
@@ -24,9 +19,7 @@ const cfg = JSON.parse(fs.readFileSync(path.join(here, "config.json"), "utf8"));
 const args = new Set(process.argv.slice(2));
 
 const readJson = (p) => JSON.parse(fs.readFileSync(path.join(root, p), "utf8"));
-const posix = (p) => p.split(path.sep).join("/");
 const cmp = (a, b) => (a < b ? -1 : a > b ? 1 : 0);
-const sortedKeys = (o) => Object.keys(o).sort(cmp);
 const writeText = (p, text) => {
   fs.mkdirSync(path.dirname(path.join(root, p)), { recursive: true });
   fs.writeFileSync(path.join(root, p), text);
@@ -34,7 +27,7 @@ const writeText = (p, text) => {
 const writeJson = (p, v) => writeText(p, JSON.stringify(v, null, 2) + "\n");
 
 // ---------------------------------------------------------------------------------------
-// Source tree (working tree, not git: other agents add files before they commit them)
+// Source tree
 
 const SRC_EXT = /\.(ts|tsx)$/;
 function walk(dir, out = []) {
@@ -54,41 +47,18 @@ const PACKAGES = {
 };
 const sourceFiles = new Set([...walk("packages/ui/src"), ...walk("packages/core/src")]);
 const pkgJson = Object.fromEntries(Object.entries(PACKAGES).map(([k, v]) => [k, readJson(`${v.dir}/package.json`)]));
-const text = (file) => fs.readFileSync(path.join(root, file), "utf8");
+const text = (file) => fs.readFileSync(path.join(root, file), "utf8").replaceAll("\r\n", "\n");
 
 // ---------------------------------------------------------------------------------------
 // Metadata inputs
 
 const sig = readJson("docs/api-signatures.json");
-const tier1 = readJson("docs/agent-native/tier1.json");
-const copy1 = readJson("docs/agent-native/copy.json");
-const copy2 = readJson("docs/agent-native/tier2-copy.json");
-const a11y = readJson("docs/agent-native/a11y-status.json");
-const copyById = new Map();
-for (const c of copy1.items) copyById.set(c.id, c);
-for (const c of copy2) copyById.set(c.id, c);
-const tier1BySubpath = new Map(tier1.items.map((i) => [i.subpath, i]));
-
-// Tier 1 category by hand, from the index table of the design handoff.
-const tier1Category = new Map();
-for (const line of fs.readFileSync(path.join(root, cfg.tier1Categories), "utf8").split("\n")) {
-  const m = /^\| ([A-Za-z0-9-]+) \| `@nyc-tron\/ui[^`]*` \| [^|]* \| [^|]* \| ([a-z]+) \| \d+ \|$/.exec(line);
-  if (m) tier1Category.set(m[1], m[2]);
+const catalog = new Map();
+for (const item of readJson("registry/components.json").items) {
+  if (item.preferred && !catalog.has(item.importPath)) catalog.set(item.importPath, item);
 }
+const license = "/*\n" + text("LICENSE").trim() + "\n*/\n";
 
-const A11Y_MAP = { PASS: "reviewed-pass", FAIL: "reviewed-fail", UNVERIFIED: "unverified" };
-const DIR_CATEGORY = [
-  ["forge/", "forge"],
-  ["shell/", "shell"],
-  ["layout/", "layout"],
-  ["overlays/", "overlay"],
-  ["feedback/", "feedback"],
-  ["data/", "data"],
-  ["navigation/", "navigation"],
-];
-const tier2Category = (id) => (DIR_CATEGORY.find(([p]) => id.startsWith(p)) || [null, "primitive"])[1];
-
-// ---------------------------------------------------------------------------------------
 // Subpath -> source files
 
 const stem = (f) => f.replace(SRC_EXT, "");
@@ -103,9 +73,9 @@ function exportedSubpaths(pkg) {
   const entries = new Map(); // key -> {files:Set, conditions}
   const sigPkg = sig.packages[PACKAGES[pkg].name] || {};
   const exportsField = pkgJson[pkg].exports || {};
-  const keys = new Set([...Object.keys(sigPkg), ...Object.keys(exportsField)]);
+  const keys = Object.keys(exportsField);
   for (const key of [...keys].sort(cmp)) {
-    const conditions = (sigPkg[key] && sigPkg[key][0] && sigPkg[key][0].conditions) || exportsField[key] || {};
+    const conditions = exportsField[key];
     const files = new Set();
     for (const [c, t] of Object.entries(conditions)) {
       if (c === "types" || typeof t !== "string") continue;
@@ -121,8 +91,7 @@ const uiExports = exportedSubpaths("ui");
 const coreExports = exportedSubpaths("core");
 
 const itemNameForUi = (key) => (key === "." ? "root" : key.replace(/^\.\/components\//, ""));
-const copyIdForUi = (key) => (key === "." ? "." : key.replace(/^\.\/components\//, ""));
-const itemNameForCore = (key) => (key === "./tokens" ? "tokens" : `core/${key.replace(/^\.\//, "")}`);
+const itemNameForCore = (key) => "core/" + key.slice(2);
 
 // owners: repo file -> {pkg, key, name}
 const ownerOfFile = new Map();
@@ -135,17 +104,6 @@ for (const [key, e] of uiExports) {
     if (ownerOfFile.has(f)) throw new Error(`${f} is exported twice: ${ownerOfFile.get(f).key} and ${key}`);
     ownerOfFile.set(f, { pkg: "ui", key, name });
   }
-}
-// A core module that is not in package.json `exports` yet (packages/core/src/tokens.ts before its
-// `./tokens` subpath lands) still installs by file. Repo source that imports it fails its own
-// build until the export exists; that is a different gate from this one.
-const exportNames = (file) => [...new Set([...text(file).matchAll(/^export\s+(?:declare\s+)?(?:const|let|function|class|interface|type|enum)\s+([A-Za-z_$][\w$]*)/gm)].map((m) => m[1]))].sort(cmp);
-for (const f of [...sourceFiles].sort(cmp)) {
-  if (!f.startsWith("packages/core/src/") || /\/index\.tsx?$/.test(f)) continue;
-  const key = `./${stem(rel(f, "core"))}`;
-  if (coreExports.has(key)) continue;
-  if ([...coreExports.values()].some((e) => e.files.includes(f))) continue;
-  coreExports.set(key, { files: [f], conditions: {}, symbols: exportNames(f), inSignatures: false });
 }
 for (const [key, e] of coreExports) {
   if (key === ".") continue; // the core barrel re-exports everything; it is not installable on its own here
@@ -189,8 +147,20 @@ function analyse(item) {
   const mapping = new Map(); // `${file}\0${spec}` -> replacement
   const note = (file, spec, reason) => unresolved.push({ file, specifier: spec, reason });
 
+  if (!queue.length) note(item.key, item.name, "no source for this public export");
   while (queue.length) {
     const file = queue.shift();
+    // A platform require must never be eagerly loaded or silently dropped.
+    // Sheet.native selects its iOS/Android module at runtime. Keep the entire
+    // item on the package path until the copy scanner can preserve that choice.
+    for (const ref of unscannedModuleForms(text(file))) {
+      note(file, ref.form, "runtime or type module reference outside the static copy graph, line " + ref.line);
+    }
+    // Keep legacy React state hooks out of new consumer source. Do not
+    // rewrite the original component or change its package contract here.
+    if (/\buseState\s*(?:<|\()/.test(text(file))) {
+      note(file, "React state hook", "legacy component state requires the package implementation");
+    }
     for (const d of scan(text(file))) {
       const spec = d.spec;
       const key = `${file}\0${spec}`;
@@ -227,38 +197,8 @@ function analyse(item) {
 }
 
 // ---------------------------------------------------------------------------------------
-// Platforms (doc-template.md): Platform.OS branches, .native/.web siblings, export conditions.
-
-const PLATFORM_ORDER = ["ios", "android", "web", "windows", "macos", "qnx"];
-function platformsOf(item, files) {
-  const found = new Set();
-  const own = item.files;
-  if (item.conditions && item.conditions.browser) found.add("web");
-  if (item.conditions && item.conditions.qnx) found.add("qnx");
-  const distinct = new Set(Object.entries(item.conditions || {}).filter(([c]) => c !== "types").map(([, t]) => t));
-  if (item.conditions && item.conditions["react-native"] && distinct.size > 1 && item.conditions["react-native"] !== item.conditions.default) {
-    found.add("ios");
-    found.add("android");
-  }
-  for (const f of files) {
-    if (/\.native\.tsx?$/.test(f)) { found.add("ios"); found.add("android"); }
-    if (/\.web\.tsx?$/.test(f)) found.add("web");
-  }
-  for (const f of own) {
-    const src = text(f);
-    for (const m of src.matchAll(/Platform\.OS\s*[!=]==?\s*["'](ios|android|web|windows|macos)["']/g)) found.add(m[1]);
-    for (const m of src.matchAll(/Platform\.select\(\s*\{([^}]*)\}/g)) {
-      for (const k of m[1].matchAll(/\b(ios|android|web|windows|macos)\s*:/g)) found.add(k[1]);
-    }
-  }
-  return PLATFORM_ORDER.filter((p) => found.has(p));
-}
-
-// ---------------------------------------------------------------------------------------
-// Items
-
 const splitName = (n) => n.replace(/[-_/]+/g, " ").replace(/([a-z])([A-Z])/g, "$1 $2").trim();
-const warnings = [];
+
 const fileType = (f) => (f.endsWith(".tsx") ? "registry:ui" : "registry:lib");
 
 function buildItem(item) {
@@ -306,7 +246,7 @@ while (need.length) {
 }
 
 function describeCore(item) {
-  if (cfg.supportDescriptions[item.name]) return cfg.supportDescriptions[item.name];
+
   const head = "Pure TypeScript module from @nyc-tron/core, no React.";
   let out = head;
   const names = item.symbols.filter((s) => /^[A-Za-z_]/.test(s));
@@ -320,19 +260,24 @@ function describeCore(item) {
 
 const registryItems = [];
 const stageFiles = new Map(); // repo path -> rewritten text
-const itemRecords = [];
+
 for (const name of [...included].sort(cmp)) {
   const { item, analysis } = analysed.get(name);
   const isUi = item.pkg === "ui";
-  const c = isUi ? copyById.get(copyIdForUi(item.key)) : null;
-  if (isUi && !c) warnings.push(`no copy for ${name}; using a generated fallback`);
-  const title = isUi ? (c ? c.title : splitName(name)) : name === "tokens" ? "Design tokens" : `Core ${item.key.replace(/^\.\//, "")}`;
-  const description = isUi ? (c ? c.description : `${splitName(name)}. Exports ${item.symbols.slice(0, 4).join(", ")}.`) : describeCore(item);
-  if (description.length > 140) warnings.push(`description of ${name} is ${description.length} characters`);
+  const subpath = PACKAGES[item.pkg].name + (item.key === "." ? "" : "/" + item.key.slice(2));
+  const entry = catalog.get(subpath);
+  const title = entry?.title || splitName(name);
+  const description = isUi ? "React Native source for " + subpath + "." : describeCore(item);
 
   const files = analysis.files.map((f) => {
     const pkg = f.startsWith("packages/core/") ? "core" : "ui";
-    const rewritten = rewriteSpecifiers(text(f), (spec) => analysis.mapping.get(`${f}\0${spec}`) ?? null);
+    // shadcn trims leading comments while installing files. Keep copyright
+    // attribution and license terms inside the module, after its last export.
+    const source = text(f);
+    const header = source.match(/^\s*\/\*[\s\S]*?\*\//)?.[0] ?? "";
+    const attribution = /copyright/i.test(header) ? header : "";
+    const rewritten = rewriteSpecifiers(source.slice(attribution.length).trimStart(),
+      (spec) => analysis.mapping.get(`${f}\0${spec}`) ?? null) + "\n" + attribution + "\n" + license;
     if (stageFiles.has(f) && stageFiles.get(f) !== rewritten) throw new Error(`${f} rewrites differently in two items`);
     stageFiles.set(f, rewritten);
     return { path: `${cfg.stageDir}/${f}`, type: fileType(f), target: targetOf(f, pkg), repoPath: f };
@@ -346,31 +291,14 @@ for (const name of [...included].sort(cmp)) {
   const peers = {};
   for (const n of [...analysis.peers].sort(cmp)) peers[n] = peerRange("ui", n);
 
-  const meta = {};
-  if (isUi) {
-    const t1 = tier1BySubpath.get(item.key);
-    const isTier1 = Boolean(t1);
-    meta.tier = isTier1 ? 1 : 2;
-    meta.docs = isTier1 ? "handwritten" : "generated";
-    meta.platforms = platformsOf(item, analysis.files);
-    meta.a11yStatus = isTier1 ? A11Y_MAP[(a11y[t1.name] || {}).status] || "unverified" : "unverified";
-    meta.package = PACKAGES.ui.name;
-    meta.subpath = item.key === "." ? PACKAGES.ui.name : `${PACKAGES.ui.name}/${item.key.slice(2)}`;
-    meta.exports = [...item.symbols];
-  } else {
-    meta.support = true;
-    meta.platforms = platformsOf(item, analysis.files);
-    meta.package = PACKAGES.core.name;
-    meta.subpath = `${PACKAGES.core.name}/${item.key.slice(2)}`;
-    meta.exports = [...item.symbols];
-  }
+  const meta = { package: PACKAGES[item.pkg].name, subpath, exports: item.symbols };
+  if (!isUi) meta.support = true;
+  if (entry) meta.packageDocs = entry.docs;
   if (Object.keys(peers).length) meta.peers = peers;
   if (optional.length) meta.optionalPeers = optional;
   if (deps.some((d) => cfg.nativeNpmPackages.includes(d.replace(/(?<!^)@.*/, "")))) meta.requiresNativeRebuild = true;
 
-  const categories = isUi
-    ? [tier1BySubpath.has(item.key) ? tier1Category.get(tier1BySubpath.get(item.key).name) || tier2Category(copyIdForUi(item.key)) : tier2Category(copyIdForUi(item.key))]
-    : ["core"];
+  const categories = [entry?.category || (isUi ? "utility" : "core")];
 
   const reg = {
     name,
@@ -384,7 +312,6 @@ for (const name of [...included].sort(cmp)) {
   reg.files = files.map(({ path: p, type, target }) => ({ path: p, type, target }));
   reg.meta = meta;
   registryItems.push(reg);
-  itemRecords.push({ name, repoFiles: files.map((f) => f.repoPath) });
 }
 
 registryItems.sort((a, b) => cmp(a.name, b.name));
@@ -458,7 +385,7 @@ for (const [name, e] of [...excluded].sort((a, b) => cmp(a[0], b[0]))) {
     ...(e.unresolved ? { unresolved: e.unresolved } : {}),
     ...(e.dependsOn ? { dependsOn: e.dependsOn } : {}),
     exports: item.symbols,
-    description: `${(copyById.get(copyIdForUi(item.key)) || {}).description || item.symbols.slice(0, 6).join(", ")}`,
+    description: item.symbols.slice(0, 6).join(", "),
   });
 }
 
@@ -477,7 +404,7 @@ const supportCount = registryItems.length - uiItemCount;
 const excludedUi = [...excluded.keys()].filter((n) => analysed.get(n).item.pkg === "ui").length;
 const excludedDoc = {
   schema: 1,
-  about: "Items that a `shadcn add` cannot install, with the reason and the JS-side description for llms.txt. Generated by tooling/registry/build-registry.mjs.",
+  about: "Items that a `shadcn add` cannot install, with the reason and the original package exports. Generated by tooling/registry/build-registry.mjs.",
   counts: {
     uiSubpaths: itemByKey.ui.size,
     installableUiItems: uiItemCount,
@@ -509,7 +436,7 @@ writeJson("components.json", components);
 console.log(`items: ${registryItems.length} (${uiItemCount} @nyc-tron/ui subpaths + ${supportCount} support)`);
 console.log(`ui subpaths: ${itemByKey.ui.size}; excluded ui: ${excludedUi}; excluded native subpaths: ${excludedDoc.counts.excludedNativeSubpaths}`);
 console.log(`stage files: ${stageFiles.size}`);
-for (const w of warnings) console.warn(`warning: ${w}`);
+
 
 if (!args.has("--no-build")) {
   fs.rmSync(path.join(root, "r"), { recursive: true, force: true });
