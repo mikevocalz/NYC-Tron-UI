@@ -97,3 +97,32 @@ test('only a Pixel Launcher system hang can select Wait before the required app 
     assert.match(flow, /- extendedWaitUntil:\n +visible:\n +id: alias-result\n +timeout: 90000/);
   }
 });
+
+test('a repeated Pixel Launcher warning cannot replace the import assertion or replay the mode tap', () => {
+  for (const mode of MODES) {
+    const flow = nativeFlow(mode);
+    const parts = flow.split('id: imports-' + mode + '\n');
+    assert.equal(parts.length, 2);
+    const after = parts[1].split('id: imports-result')[0];
+    assert.ok(after.includes("^Pixel Launcher isn't responding$"));
+    assert.ok(after.includes('^android:id/aerr_wait$'));
+    assert.doesNotMatch(after, /aerr_close|optional:|retry:/);
+    assert.ok(parts[1].includes('Rendering: ' + mode + ' imports'));
+  }
+});
+
+test('only the disposable Android runner closes a hung Pixel Launcher and preserves every app step', () => {
+  for (const mode of MODES) {
+    const hosted = nativeFlow(mode, { hostedAndroid: true });
+    const local = nativeFlow(mode);
+    const guards = hosted.split(/\n(?=- )/).filter(step => step.includes('aerr_close'));
+    assert.equal(guards.length, 2);
+    for (const guard of guards) {
+      assert.ok(guard.includes('platform: Android'));
+      assert.ok(guard.includes('id: "^android:id/alertTitle$"\n        text: "^Pixel Launcher isn\'t responding$"'));
+      assert.ok(guard.includes('id: "^android:id/aerr_close$"\n          text: "^Close app$"'));
+    }
+    assert.equal(hosted.replaceAll('aerr_close', 'aerr_wait').replaceAll('^Close app$', '^Wait$'), local);
+    assert.doesNotMatch(local, /aerr_close/);
+  }
+});
