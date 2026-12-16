@@ -128,19 +128,21 @@ export function OverlayFixtures() {
     <Sheet ref={sheetSurface} controllerRef={controller} title="Plan a route" closeLabel="Close route sheet" snapLabel="Route sheet height"
       snapPoints={snapPoints} testID="kitchen-route-sheet" onOpenChange={sheetOpen => store.setState({ sheetOpen })}>
       <View {...classes('gap-4')}>
-        <View {...classes('flex-row flex-wrap gap-3')}>
-          <Button title="Half height" testID="kitchen-sheet-snap-half" variant="secondary" onPress={() => requestHeight(0, false)} />
-          <Button title="Full height" testID="kitchen-sheet-snap-full" variant="secondary" onPress={() => requestHeight(1, false)} />
-        </View>
-        <Text testID="kitchen-sheet-height-request" accessibilityLiveRegion="polite" {...classes('text-base text-text')}>
-          Requested height: {state.requestedHeight}
-        </Text>
-        {native && <View {...classes('gap-2')}>
-          <Button title="Measure sheet frame" testID="kitchen-sheet-measure" variant="ghost" onPress={measureSheet} />
-          <Text testID="kitchen-sheet-frame" {...classes('text-sm text-text-muted')}>
-            {state.sheetFrame ? `Sheet frame ${state.sheetFrame.sequence}: ${state.sheetFrame.top},${state.sheetFrame.height}` : 'No sheet frame measured.'}
+        {/* Keep diagnostics in the snap toolbar. On compact iOS sheets the
+            keyboard can cover the second input while XCTest still sees it. */}
+        <View {...classes('gap-1')}>
+          <View {...classes('flex-row flex-wrap gap-2')}>
+            <Button title="Half height" testID="kitchen-sheet-snap-half" size="sm" variant="secondary" onPress={() => requestHeight(0, false)} />
+            <Button title="Full height" testID="kitchen-sheet-snap-full" size="sm" variant="secondary" onPress={() => requestHeight(1, false)} />
+            {native && <Button title="Measure" accessibilityLabel="Measure sheet frame" testID="kitchen-sheet-measure" size="sm" variant="ghost" onPress={measureSheet} />}
+          </View>
+          <Text testID="kitchen-sheet-height-request" accessibilityLiveRegion="polite" {...classes('text-base text-text')}>
+            Requested height: {state.requestedHeight}
           </Text>
-        </View>}
+          {native && <Text testID="kitchen-sheet-frame" {...classes('text-sm text-text-muted')}>
+            {state.sheetFrame ? `Sheet frame ${state.sheetFrame.sequence}: ${state.sheetFrame.top},${state.sheetFrame.height}` : 'No sheet frame measured.'}
+          </Text>}
+        </View>
         <TextField id="overlays-departure" testID="kitchen-sheet-departure" label="Starting point"
           placeholder="Enter starting point" value={state.departure} onChangeText={departure => store.setState({ departure })} />
         <TextField id="overlays-destination" testID="kitchen-sheet-destination" label="Destination"
