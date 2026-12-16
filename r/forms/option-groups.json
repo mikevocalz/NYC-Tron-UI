@@ -1,0 +1,27 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "forms/option-groups",
+  "title": "forms option groups",
+  "description": "React Native source for @nyc-tron/ui/components/forms/option-groups.",
+  "files": [
+    {
+      "path": "packages/ui/src/components/forms/option-groups.ts",
+      "content": "/**\n * Options under a visible heading, as a select or dropdown shows them. Used by\n * `Select` (`@nyc-tron/ui/components/Select`) and `NativeDropdown`\n * (`@nyc-tron/expo-controls/NativeDropdown`) through their `groups` prop.\n */\nexport interface OptionGroup<T>{\n  /** Section header text; read by screen readers as the group's name. Must not be blank. */\n  readonly heading:string;\n  /** The group's options, in order. A group needs at least one. */\n  readonly options:readonly T[];\n}\n\n/** The options of every group in display order, for keyboard order, lookup and validation. */\nexport function flattenOptionGroups<T>(groups:readonly OptionGroup<T>[]):T[]{\n  return groups.flatMap(group=>group.options);\n}\n\n/**\n * Throws a TypeError for a group that cannot be shown honestly: a blank\n * heading or no options. Option-level rules (unique values, labels) stay with\n * each component's own validation over {@linkcode flattenOptionGroups}.\n */\nexport function validateOptionGroups<T>(groups:readonly OptionGroup<T>[]):void{\n  for(const group of groups){\n    if(typeof group.heading!==\"string\"||!group.heading.trim())throw new TypeError(\"Option group headings must not be blank\");\n    if(!Array.isArray(group.options)||group.options.length===0)\n      throw new TypeError(\"Option group \\\"\"+group.heading+\"\\\" has no options\");\n  }\n}\n\n\n/*\nMIT License\n\nCopyright (c) 2026 NYC-Tron UI contributors\n\nPermission is hereby granted, free of charge, to any person obtaining a copy\nof this software and associated documentation files (the \"Software\"), to deal\nin the Software without restriction, including without limitation the rights\nto use, copy, modify, merge, publish, distribute, sublicense, and/or sell\ncopies of the Software, and to permit persons to whom the Software is\nfurnished to do so, subject to the following conditions:\n\nThe above copyright notice and this permission notice shall be included in all\ncopies or substantial portions of the Software.\n\nTHE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\nIMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,\nFITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE\nAUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER\nLIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,\nOUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE\nSOFTWARE.\n*/\n",
+      "type": "registry:lib",
+      "target": "@components/nyc-tron/ui/components/forms/option-groups.ts"
+    }
+  ],
+  "meta": {
+    "package": "@nyc-tron/ui",
+    "subpath": "@nyc-tron/ui/components/forms/option-groups",
+    "exports": [
+      "OptionGroup",
+      "flattenOptionGroups",
+      "validateOptionGroups"
+    ]
+  },
+  "categories": [
+    "utility"
+  ],
+  "type": "registry:lib"
+}

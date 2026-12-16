@@ -1,0 +1,35 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "feedback/StatusDot",
+  "title": "StatusDot",
+  "description": "React Native source for @nyc-tron/ui/components/feedback/StatusDot.",
+  "registryDependencies": [
+    "@nyc-tron/styles"
+  ],
+  "files": [
+    {
+      "path": "packages/ui/src/components/feedback/StatusDot.tsx",
+      "content": "// Adapted from Universal Spatial Starter PR #120 (MIT); see THIRD_PARTY_NOTICES.md.\nimport { View, type ViewProps } from \"react-native\";\nimport { joinClasses } from \"@/components/nyc-tron/ui/components/styles\";\n\nexport type StatusDotTone = \"neutral\" | \"info\" | \"success\" | \"danger\" | \"accent\" | \"ink\";\nexport type StatusDotSize = \"sm\" | \"md\" | \"lg\";\n\nexport interface StatusDotProps extends Pick<ViewProps, \"style\" | \"testID\"> {\n  /** Omit beside text that already names the state. */\n  label?: string;\n  tone?: StatusDotTone;\n  size?: StatusDotSize;\n  className?: string;\n}\n\nconst toneClass: Record<StatusDotTone, string> = {\n  neutral: \"border-text-muted\",\n  info: \"border-info\",\n  success: \"border-success\",\n  danger: \"border-danger\",\n  accent: \"border-accent\",\n  ink: \"border-text\",\n};\nconst sizePx: Record<StatusDotSize, number> = { sm: 8, md: 10, lg: 12 };\n\n/** A non-interactive marker. Name its state in adjacent text or through label. */\nexport function StatusDot({ label, tone = \"neutral\", size = \"md\", className, style, testID }: StatusDotProps) {\n  const name = label?.trim();\n  const diameter = sizePx[size];\n  return <View testID={testID} accessible={!!name}\n    accessibilityRole={name ? \"image\" : undefined} accessibilityLabel={name || undefined}\n    aria-hidden={!name} accessibilityElementsHidden={!name}\n    importantForAccessibility={name ? \"yes\" : \"no-hide-descendants\"}\n    style={[{ width: diameter, height: diameter, borderRadius: diameter / 2, borderWidth: diameter / 2, flexShrink: 0 }, style]}\n    {...{ className: joinClasses(toneClass[tone], className) }}/>;\n}\n\n\n/*\nMIT License\n\nCopyright (c) 2026 NYC-Tron UI contributors\n\nPermission is hereby granted, free of charge, to any person obtaining a copy\nof this software and associated documentation files (the \"Software\"), to deal\nin the Software without restriction, including without limitation the rights\nto use, copy, modify, merge, publish, distribute, sublicense, and/or sell\ncopies of the Software, and to permit persons to whom the Software is\nfurnished to do so, subject to the following conditions:\n\nThe above copyright notice and this permission notice shall be included in all\ncopies or substantial portions of the Software.\n\nTHE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\nIMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,\nFITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE\nAUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER\nLIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,\nOUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE\nSOFTWARE.\n*/\n",
+      "type": "registry:ui",
+      "target": "@components/nyc-tron/ui/components/feedback/StatusDot.tsx"
+    }
+  ],
+  "meta": {
+    "package": "@nyc-tron/ui",
+    "subpath": "@nyc-tron/ui/components/feedback/StatusDot",
+    "exports": [
+      "StatusDot",
+      "StatusDotProps",
+      "StatusDotSize",
+      "StatusDotTone"
+    ],
+    "packageDocs": "llms/ui-feedback.txt",
+    "peers": {
+      "react-native": ">=0.88.0"
+    }
+  },
+  "categories": [
+    "general components"
+  ],
+  "type": "registry:ui"
+}

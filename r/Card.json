@@ -1,0 +1,35 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "Card",
+  "title": "Card",
+  "description": "React Native source for @nyc-tron/ui/components/Card.",
+  "registryDependencies": [
+    "@nyc-tron/styles"
+  ],
+  "files": [
+    {
+      "path": "packages/ui/src/components/Card.tsx",
+      "content": "import type { ReactNode } from \"react\";\nimport { View, type ViewProps } from \"react-native\";\nimport { joinClasses } from \"@/components/nyc-tron/ui/components/styles\";\nexport type CardSurface=\"raised\"|\"sunken\"|\"transparent\";\nexport interface CardProps extends Omit<ViewProps,\"children\"> {\n children?:ReactNode;\n surface?:CardSurface;\n padded?:boolean;\n className?:string;\n /** No default visual classes: app provides full Tailwind styling. */\n unstyled?:boolean;\n}\nconst surfaces:Record<CardSurface,string>={\n raised:\"bg-surface-raised border-border\",\n sunken:\"bg-surface-sunken border-border\",\n transparent:\"bg-transparent border-transparent\"\n};\n/** Presentation only. Never imports an app theme or Forge document runtime. */\nexport function Card({\n children,surface=\"raised\",padded=true,unstyled=false,className,style,...rest\n}:CardProps) {\n return (\n   <View {...rest} {...{className:joinClasses(\n     !unstyled&&\"rounded-card border\",!unstyled&&surfaces[surface],!unstyled&&padded&&\"p-4\",className\n   )}} style={style}>{children}</View>\n );\n}\n\n\n/*\nMIT License\n\nCopyright (c) 2026 NYC-Tron UI contributors\n\nPermission is hereby granted, free of charge, to any person obtaining a copy\nof this software and associated documentation files (the \"Software\"), to deal\nin the Software without restriction, including without limitation the rights\nto use, copy, modify, merge, publish, distribute, sublicense, and/or sell\ncopies of the Software, and to permit persons to whom the Software is\nfurnished to do so, subject to the following conditions:\n\nThe above copyright notice and this permission notice shall be included in all\ncopies or substantial portions of the Software.\n\nTHE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\nIMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,\nFITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE\nAUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER\nLIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,\nOUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE\nSOFTWARE.\n*/\n",
+      "type": "registry:ui",
+      "target": "@components/nyc-tron/ui/components/Card.tsx"
+    }
+  ],
+  "meta": {
+    "package": "@nyc-tron/ui",
+    "subpath": "@nyc-tron/ui/components/Card",
+    "exports": [
+      "Card",
+      "CardProps",
+      "CardSurface"
+    ],
+    "packageDocs": "llms/ui-components.txt",
+    "peers": {
+      "react": ">=19.0.0",
+      "react-native": ">=0.88.0"
+    }
+  },
+  "categories": [
+    "general components"
+  ],
+  "type": "registry:ui"
+}

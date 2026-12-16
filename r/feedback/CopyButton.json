@@ -1,0 +1,34 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "feedback/CopyButton",
+  "title": "CopyButton",
+  "description": "React Native source for @nyc-tron/ui/components/feedback/CopyButton.",
+  "registryDependencies": [
+    "@nyc-tron/Button",
+    "@nyc-tron/useLocalStore"
+  ],
+  "files": [
+    {
+      "path": "packages/ui/src/components/feedback/CopyButton.tsx",
+      "content": "import { Platform, Text, View } from \"react-native\";\nimport { Button } from \"@/components/nyc-tron/ui/components/Button\";\nimport { useLocalStore } from \"@/components/nyc-tron/ui/components/useLocalStore\";\n\nexport interface CopyButtonProps {\n  value:string;\n  label:string;\n  /** Native hosts supply their installed clipboard adapter. False means unavailable. */\n  writeText?:(value:string)=>void|boolean|Promise<void|boolean>;\n  copiedLabel?:string;\n  failedLabel?:string;\n  className?:string;\n  testID?:string;\n}\ntype Result=\"idle\"|\"pending\"|\"copied\"|\"failed\";\n\nasync function webWrite(value:string) {\n  if(Platform.OS!==\"web\"||typeof navigator===\"undefined\"||!navigator.clipboard)return false;\n  await navigator.clipboard.writeText(value);\n  return true;\n}\n\n/** Copy a caller-owned value only after a press, and announce the actual outcome. */\nexport function CopyButton({value,label,writeText=webWrite,copiedLabel=\"Copied\",failedLabel=\"Couldn't copy. Select the text and copy it.\",className,testID}:CopyButtonProps){\n  const [result,store]=useLocalStore<Result>(()=>\"idle\");\n  const copy=async()=>{\n    if(store.get()===\"pending\")return;\n    store.set(\"pending\");\n    try{store.set(await writeText(value)===false?\"failed\":\"copied\");}\n    catch{store.set(\"failed\");}\n  };\n  return <View testID={testID} {...{className}}>\n    <Button title={label} variant=\"ghost\" size=\"sm\" disabled={result===\"pending\"} onPress={()=>{void copy();}}/>\n    <Text role=\"status\" accessibilityLiveRegion=\"polite\" {...{className:\"text-sm text-text\"}}>\n      {result===\"copied\"?copiedLabel:result===\"failed\"?failedLabel:\"\"}\n    </Text>\n  </View>;\n}\n\n\n/*\nMIT License\n\nCopyright (c) 2026 NYC-Tron UI contributors\n\nPermission is hereby granted, free of charge, to any person obtaining a copy\nof this software and associated documentation files (the \"Software\"), to deal\nin the Software without restriction, including without limitation the rights\nto use, copy, modify, merge, publish, distribute, sublicense, and/or sell\ncopies of the Software, and to permit persons to whom the Software is\nfurnished to do so, subject to the following conditions:\n\nThe above copyright notice and this permission notice shall be included in all\ncopies or substantial portions of the Software.\n\nTHE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\nIMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,\nFITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE\nAUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER\nLIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,\nOUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE\nSOFTWARE.\n*/\n",
+      "type": "registry:ui",
+      "target": "@components/nyc-tron/ui/components/feedback/CopyButton.tsx"
+    }
+  ],
+  "meta": {
+    "package": "@nyc-tron/ui",
+    "subpath": "@nyc-tron/ui/components/feedback/CopyButton",
+    "exports": [
+      "CopyButton",
+      "CopyButtonProps"
+    ],
+    "packageDocs": "llms/ui-feedback.txt",
+    "peers": {
+      "react-native": ">=0.88.0"
+    }
+  },
+  "categories": [
+    "general components"
+  ],
+  "type": "registry:ui"
+}

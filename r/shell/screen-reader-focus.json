@@ -1,0 +1,28 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "shell/screen-reader-focus",
+  "title": "shell screen reader focus",
+  "description": "React Native source for @nyc-tron/ui/components/shell/screen-reader-focus.",
+  "files": [
+    {
+      "path": "packages/ui/src/components/shell/screen-reader-focus.ts",
+      "content": "import {AccessibilityInfo,Platform} from \"react-native\";\n\n/**\n * Moves the screen reader's cursor to `target`, e.g. the heading of a pane\n * that just opened or the first field of a sheet, so VoiceOver and TalkBack\n * start reading there instead of where the person last tapped.\n *\n * Native: AccessibilityInfo.sendAccessibilityEvent(target, \"focus\"), which\n * moves VoiceOver/TalkBack focus without changing keyboard focus. Web: the\n * element's own focus(), which screen readers follow; give the element\n * `tabIndex={-1}` (RN Web `focusable`) when it is not otherwise focusable.\n *\n * Returns false when `target` is null (not mounted yet), so a caller can try\n * again after layout instead of failing silently.\n */\nexport function focusForScreenReader(target:unknown):boolean{\n  if(!target)return false;\n  if(Platform.OS===\"web\"){\n    const el=target as {focus?:(options?:{preventScroll?:boolean})=>void};\n    if(typeof el.focus!==\"function\")return false;\n    el.focus({preventScroll:false});\n    return true;\n  }\n  AccessibilityInfo.sendAccessibilityEvent(target as Parameters<typeof AccessibilityInfo.sendAccessibilityEvent>[0],\"focus\");\n  return true;\n}\n\n\n/*\nMIT License\n\nCopyright (c) 2026 NYC-Tron UI contributors\n\nPermission is hereby granted, free of charge, to any person obtaining a copy\nof this software and associated documentation files (the \"Software\"), to deal\nin the Software without restriction, including without limitation the rights\nto use, copy, modify, merge, publish, distribute, sublicense, and/or sell\ncopies of the Software, and to permit persons to whom the Software is\nfurnished to do so, subject to the following conditions:\n\nThe above copyright notice and this permission notice shall be included in all\ncopies or substantial portions of the Software.\n\nTHE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\nIMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,\nFITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE\nAUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER\nLIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,\nOUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE\nSOFTWARE.\n*/\n",
+      "type": "registry:lib",
+      "target": "@components/nyc-tron/ui/components/shell/screen-reader-focus.ts"
+    }
+  ],
+  "meta": {
+    "package": "@nyc-tron/ui",
+    "subpath": "@nyc-tron/ui/components/shell/screen-reader-focus",
+    "exports": [
+      "focusForScreenReader"
+    ],
+    "peers": {
+      "react-native": ">=0.88.0"
+    }
+  },
+  "categories": [
+    "utility"
+  ],
+  "type": "registry:lib"
+}

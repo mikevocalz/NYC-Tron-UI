@@ -1,0 +1,30 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "layout/ContentFrame",
+  "title": "ContentFrame",
+  "description": "React Native source for @nyc-tron/ui/components/layout/ContentFrame.",
+  "files": [
+    {
+      "path": "packages/ui/src/components/layout/ContentFrame.tsx",
+      "content": "import { View, type ViewProps } from \"react-native\";\n\nexport interface ContentFrameProps extends ViewProps {\n  /** App-chosen reading/form/media width in logical layout units. */\n  maxWidth: number;\n  /** Logical alignment follows the containing layout's reading direction. */\n  align?: \"start\" | \"center\" | \"end\";\n  className?: string;\n}\n\n/**\n * Bounds content within its actual parent without reading the app window.\n * Use inside an already usable pane; this is not a fold or safe-area resolver.\n * The app owns spacing, surfaces and type. Explicit style remains last.\n */\nexport function ContentFrame({\n  maxWidth, align = \"center\", children, style, ...rest\n}: ContentFrameProps) {\n  if (!Number.isFinite(maxWidth) || maxWidth <= 0) {\n    throw new RangeError(\"ContentFrame maxWidth must be a positive finite number\");\n  }\n  return <View {...rest} style={[{\n    width: \"100%\", minWidth: 0, maxWidth, flexShrink: 1,\n    marginStart: align === \"start\" ? 0 : \"auto\",\n    marginEnd: align === \"end\" ? 0 : \"auto\",\n  }, style]}>{children}</View>;\n}\n\n\n/*\nMIT License\n\nCopyright (c) 2026 NYC-Tron UI contributors\n\nPermission is hereby granted, free of charge, to any person obtaining a copy\nof this software and associated documentation files (the \"Software\"), to deal\nin the Software without restriction, including without limitation the rights\nto use, copy, modify, merge, publish, distribute, sublicense, and/or sell\ncopies of the Software, and to permit persons to whom the Software is\nfurnished to do so, subject to the following conditions:\n\nThe above copyright notice and this permission notice shall be included in all\ncopies or substantial portions of the Software.\n\nTHE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\nIMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,\nFITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE\nAUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER\nLIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,\nOUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE\nSOFTWARE.\n*/\n",
+      "type": "registry:ui",
+      "target": "@components/nyc-tron/ui/components/layout/ContentFrame.tsx"
+    }
+  ],
+  "meta": {
+    "package": "@nyc-tron/ui",
+    "subpath": "@nyc-tron/ui/components/layout/ContentFrame",
+    "exports": [
+      "ContentFrame",
+      "ContentFrameProps"
+    ],
+    "packageDocs": "llms/ui-layout.txt",
+    "peers": {
+      "react-native": ">=0.88.0"
+    }
+  },
+  "categories": [
+    "general components"
+  ],
+  "type": "registry:ui"
+}

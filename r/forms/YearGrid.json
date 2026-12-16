@@ -1,0 +1,32 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "forms/YearGrid",
+  "title": "YearGrid",
+  "description": "React Native source for @nyc-tron/ui/components/forms/YearGrid.",
+  "registryDependencies": [
+    "@nyc-tron/Select",
+    "@nyc-tron/useLocalStore"
+  ],
+  "files": [
+    {
+      "path": "packages/ui/src/components/forms/YearGrid.tsx",
+      "content": "import { Select } from \"@/components/nyc-tron/ui/components/Select\";\nimport { useLocalStore } from \"@/components/nyc-tron/ui/components/useLocalStore\";\n\nexport type YearGridStep=\"decade\"|\"year\";\nexport interface YearGridProps {\n  value:number|null;\n  onChange:(year:number)=>void;\n  groupLabel:string;\n  yearGroupLabel?:(decade:number)=>string;\n  minYear:number;\n  maxYear:number;\n  step:YearGridStep;\n  onStepChange?:(step:YearGridStep)=>void;\n  className?:string;\n}\nconst decadeOf=(year:number)=>Math.floor(year/10)*10;\nconst range=(lo:number,hi:number,stride=1)=>Array.from({length:Math.floor((hi-lo)/stride)+1},(_,i)=>lo+i*stride);\n\n/** A two-step year selector. Choosing a decade never sets a year. */\nexport function YearGrid({value,onChange,minYear,maxYear,step,onStepChange,groupLabel,yearGroupLabel,className}:YearGridProps){\n  if(!Number.isInteger(minYear)||!Number.isInteger(maxYear)||minYear<1||maxYear>9999||maxYear<minYear)\n    throw new RangeError(\"YearGrid needs ordered years from 1 to 9999\");\n  const [picked,store]=useLocalStore<number|null>(()=>null);\n  const low=decadeOf(minYear),high=decadeOf(maxYear);\n  const selected=value!==null&&Number.isInteger(value)&&value>=minYear&&value<=maxYear?value:null;\n  const active=picked!==null&&picked>=low&&picked<=high?picked:selected!==null?decadeOf(selected):low;\n  const yearStep=step===\"year\";\n  const label=yearStep?(yearGroupLabel?.(active)??groupLabel):groupLabel;\n  const available=yearStep?range(Math.max(minYear,active),Math.min(maxYear,active+9)):range(low,high,10);\n  return <Select key={step} label={label} className={className} value={yearStep?(selected===null?\"\":String(selected)):(picked===null?\"\":String(active))}\n    options={available.map(item=>({value:String(item),label:yearStep?String(item):String(Math.max(item,minYear))+\"–\"+String(Math.min(item+9,maxYear))}))}\n    onValueChange={choice=>{\n      const next=Number(choice);\n      if(!available.includes(next))return;\n      if(yearStep){if(next!==selected)onChange(next);}\n      else {store.set(next);onStepChange?.(\"year\");}\n    }}/>;\n}\n\n\n/*\nMIT License\n\nCopyright (c) 2026 NYC-Tron UI contributors\n\nPermission is hereby granted, free of charge, to any person obtaining a copy\nof this software and associated documentation files (the \"Software\"), to deal\nin the Software without restriction, including without limitation the rights\nto use, copy, modify, merge, publish, distribute, sublicense, and/or sell\ncopies of the Software, and to permit persons to whom the Software is\nfurnished to do so, subject to the following conditions:\n\nThe above copyright notice and this permission notice shall be included in all\ncopies or substantial portions of the Software.\n\nTHE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\nIMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,\nFITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE\nAUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER\nLIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,\nOUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE\nSOFTWARE.\n*/\n",
+      "type": "registry:ui",
+      "target": "@components/nyc-tron/ui/components/forms/YearGrid.tsx"
+    }
+  ],
+  "meta": {
+    "package": "@nyc-tron/ui",
+    "subpath": "@nyc-tron/ui/components/forms/YearGrid",
+    "exports": [
+      "YearGrid",
+      "YearGridProps",
+      "YearGridStep"
+    ],
+    "packageDocs": "llms/ui-forms.txt"
+  },
+  "categories": [
+    "general components"
+  ],
+  "type": "registry:ui"
+}

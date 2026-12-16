@@ -1,0 +1,36 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "FieldGroup",
+  "title": "FieldGroup",
+  "description": "React Native source for @nyc-tron/ui/components/FieldGroup.",
+  "registryDependencies": [
+    "@nyc-tron/styles"
+  ],
+  "files": [
+    {
+      "path": "packages/ui/src/components/FieldGroup.tsx",
+      "content": "import type { ReactNode } from \"react\";\nimport { Platform, Text, View, type ViewProps } from \"react-native\";\nimport { joinClasses } from \"@/components/nyc-tron/ui/components/styles\";\n\nexport interface FieldGroupProps extends Omit<ViewProps,\"children\"> {\n  children?:ReactNode;\n  className?:string;\n}\nexport interface FieldSectionProps extends Omit<ViewProps,\"children\"|\"role\"> {\n  /** Section heading; also names the group for assistive tech. */\n  title?:string;\n  /** Optional line under the fields: a constraint or consequence. */\n  footer?:string;\n  children?:ReactNode;\n  /** Uppercase the title. Default false. */\n  titleUppercase?:boolean;\n  className?:string;\n  titleClassName?:string;\n  bodyClassName?:string;\n  unstyled?:boolean;\n}\n\nfunction FieldGroupRoot({children,className,...rest}:FieldGroupProps){\n  return <View {...rest} {...{className:joinClasses(\"w-full min-w-0 gap-4\",className)}}>{children}</View>;\n}\n\n/**\n * A titled block of related fields on a raised surface. The title is a level\n * 3 heading and names the group, so a screen reader announces \"Document\n * details, group\" when focus enters a field inside it.\n */\nfunction FieldSection({\n  title,footer,children,titleUppercase=false,className,titleClassName,bodyClassName,unstyled=false,...rest\n}:FieldSectionProps){\n  const styled=!unstyled;\n  return <View {...rest} role=\"group\" aria-label={title}\n    {...{className:joinClasses(\"w-full min-w-0\",\n      styled&&\"overflow-hidden rounded-control border border-border bg-surface-raised\",className)}}>\n    {title?<View {...{className:joinClasses(styled&&\"border-b border-border px-3 py-2.5\")}}>\n      <Text accessibilityRole=\"header\" {...(Platform.OS===\"web\"?{\"aria-level\":3}:{})}\n        {...{className:joinClasses(styled&&\"text-sm font-semibold text-text\",\n          titleUppercase&&\"uppercase tracking-wide\",titleClassName)}}>{title}</Text>\n    </View>:null}\n    <View {...{className:joinClasses(\"gap-3\",styled&&\"p-3\",bodyClassName)}}>{children}</View>\n    {footer?<Text {...{className:joinClasses(styled&&\"px-3 pb-3 text-sm text-text-muted\")}}>{footer}</Text>:null}\n  </View>;\n}\n\n/** `FieldGroup` stacks sections; `FieldGroup.Section` is one titled block. */\nexport const FieldGroup=Object.assign(FieldGroupRoot,{Section:FieldSection});\nexport { FieldSection };\n\n\n/*\nMIT License\n\nCopyright (c) 2026 NYC-Tron UI contributors\n\nPermission is hereby granted, free of charge, to any person obtaining a copy\nof this software and associated documentation files (the \"Software\"), to deal\nin the Software without restriction, including without limitation the rights\nto use, copy, modify, merge, publish, distribute, sublicense, and/or sell\ncopies of the Software, and to permit persons to whom the Software is\nfurnished to do so, subject to the following conditions:\n\nThe above copyright notice and this permission notice shall be included in all\ncopies or substantial portions of the Software.\n\nTHE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\nIMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,\nFITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE\nAUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER\nLIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,\nOUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE\nSOFTWARE.\n*/\n",
+      "type": "registry:ui",
+      "target": "@components/nyc-tron/ui/components/FieldGroup.tsx"
+    }
+  ],
+  "meta": {
+    "package": "@nyc-tron/ui",
+    "subpath": "@nyc-tron/ui/components/FieldGroup",
+    "exports": [
+      "FieldGroup",
+      "FieldGroupProps",
+      "FieldSection",
+      "FieldSectionProps"
+    ],
+    "packageDocs": "llms/ui-components.txt",
+    "peers": {
+      "react": ">=19.0.0",
+      "react-native": ">=0.88.0"
+    }
+  },
+  "categories": [
+    "general components"
+  ],
+  "type": "registry:ui"
+}

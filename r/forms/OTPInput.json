@@ -1,0 +1,40 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "forms/OTPInput",
+  "title": "OTPInput",
+  "description": "React Native source for @nyc-tron/ui/components/forms/OTPInput.",
+  "registryDependencies": [
+    "@nyc-tron/TextField",
+    "@nyc-tron/styles"
+  ],
+  "files": [
+    {
+      "path": "packages/ui/src/components/forms/OTPInput.tsx",
+      "content": "import { Platform } from \"react-native\";\nimport { TextField, type TextFieldProps } from \"@/components/nyc-tron/ui/components/TextField\";\nimport { joinClasses } from \"@/components/nyc-tron/ui/components/styles\";\nimport { normalizeOtpCode } from \"@/components/nyc-tron/ui/components/forms/otp-input-model\";\n\nexport interface OTPInputProps extends Omit<TextFieldProps, \"value\" | \"defaultValue\" | \"onChangeText\" | \"onChange\" | \"autoComplete\" | \"textContentType\" | \"keyboardType\" | \"inputMode\" | \"maxLength\" | \"multiline\" | \"secureTextEntry\"> {\n  /** Controlled code. Leading zeroes are significant. */\n  value: string;\n  onValueChange: (value: string) => void;\n  /** Number of ASCII digits after normalization, between 1 and 12. */\n  length?: number;\n}\n\n/** A one-time-code field with one genuine input for focus, paste and OS autofill. */\nexport function OTPInput({value,onValueChange,length=6,inputClassName,...props}: OTPInputProps) {\n  const code=normalizeOtpCode(value,length);\n  return <TextField\n    {...props}\n    value={code}\n    inputMode=\"numeric\"\n    keyboardType=\"number-pad\"\n    autoComplete={Platform.OS===\"android\"?\"sms-otp\":\"one-time-code\"}\n    {...(Platform.OS===\"ios\"?{textContentType:\"oneTimeCode\" as const}:{})}\n    autoCapitalize=\"none\"\n    autoCorrect={false}\n    spellCheck={false}\n    inputClassName={joinClasses(\"tracking-widest\",inputClassName)}\n    // Do not set native maxLength: it would truncate a formatted paste before normalization.\n    onChangeText={text=>{\n      const next=normalizeOtpCode(text,length);\n      if(next!==code)onValueChange(next);\n    }}\n  />;\n}\n\n\n/*\nMIT License\n\nCopyright (c) 2026 NYC-Tron UI contributors\n\nPermission is hereby granted, free of charge, to any person obtaining a copy\nof this software and associated documentation files (the \"Software\"), to deal\nin the Software without restriction, including without limitation the rights\nto use, copy, modify, merge, publish, distribute, sublicense, and/or sell\ncopies of the Software, and to permit persons to whom the Software is\nfurnished to do so, subject to the following conditions:\n\nThe above copyright notice and this permission notice shall be included in all\ncopies or substantial portions of the Software.\n\nTHE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\nIMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,\nFITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE\nAUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER\nLIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,\nOUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE\nSOFTWARE.\n*/\n",
+      "type": "registry:ui",
+      "target": "@components/nyc-tron/ui/components/forms/OTPInput.tsx"
+    },
+    {
+      "path": "packages/ui/src/components/forms/otp-input-model.ts",
+      "content": "/** Normalize a numeric code from typing, paste or platform one-time-code suggestions. */\nexport function normalizeOtpCode(value: string, length: number): string {\n  if (!Number.isInteger(length) || length < 1 || length > 12) throw new RangeError(\"OTP length must be 1–12\");\n  return value.normalize(\"NFKC\").replace(/[^0-9]/g, \"\").slice(0, length);\n}\n\n\n/*\nMIT License\n\nCopyright (c) 2026 NYC-Tron UI contributors\n\nPermission is hereby granted, free of charge, to any person obtaining a copy\nof this software and associated documentation files (the \"Software\"), to deal\nin the Software without restriction, including without limitation the rights\nto use, copy, modify, merge, publish, distribute, sublicense, and/or sell\ncopies of the Software, and to permit persons to whom the Software is\nfurnished to do so, subject to the following conditions:\n\nThe above copyright notice and this permission notice shall be included in all\ncopies or substantial portions of the Software.\n\nTHE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\nIMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,\nFITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE\nAUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER\nLIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,\nOUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE\nSOFTWARE.\n*/\n",
+      "type": "registry:lib",
+      "target": "@components/nyc-tron/ui/components/forms/otp-input-model.ts"
+    }
+  ],
+  "meta": {
+    "package": "@nyc-tron/ui",
+    "subpath": "@nyc-tron/ui/components/forms/OTPInput",
+    "exports": [
+      "OTPInput",
+      "OTPInputProps"
+    ],
+    "packageDocs": "llms/ui-forms.txt",
+    "peers": {
+      "react-native": ">=0.88.0"
+    }
+  },
+  "categories": [
+    "general components"
+  ],
+  "type": "registry:ui"
+}
