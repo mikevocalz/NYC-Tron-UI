@@ -7,7 +7,7 @@ import { releaseChecksums, verifyArchiveHash, verifyInstalledArchive } from '../
 import { sha256 } from '../kitchen-sink/prepare-consumer.mjs';
 import { isMainModule } from '../library-components.mjs';
 import { checkoutRevision } from '../workspace-pack-artifact.mjs';
-import { applyAndroidFollyFlags, expo59Manifest, verifyPinnedGraph } from './expo59-consumer.mjs';
+import { applyAndroidFollyFlags, expo59Manifest, expo59PodConfig, verifyPinnedGraph } from './expo59-consumer.mjs';
 
 export const ADAPTER_NAMES = Object.freeze(['core', 'ui', 'expo-controls', 'native-navigation', 'native-controls', 'native-charts']);
 export const ADAPTER_APP_ID = 'com.nyctron.expo59adapters';
@@ -119,7 +119,7 @@ export function prepareAdapterConsumer(packs, output, digest, platform) {
   const fixture = new URL('../consumer-fixtures/native/', import.meta.url);
   mkdirSync(join(output, 'plugins'));
   cpSync(new URL('plugins/withNitroV1Pods.js', fixture), join(output, 'plugins/withNitroV1Pods.js'));
-  config.expo.plugins = [...(config.expo.plugins ?? []), './plugins/withNitroV1Pods.js'];
+  config.expo = expo59PodConfig(config.expo);
   write(join(output, 'app.json'), config);
   const manifest = read(join(kit, 'package.json'));
   for (const archive of candidate.archives) manifest.dependencies[archive.package] = 'file:./vendor/' + archive.filename;
