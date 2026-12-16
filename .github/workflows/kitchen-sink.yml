@@ -20,17 +20,21 @@ on:
         description: Test the packed candidate on Expo 59 without changing its peer ranges
         default: false
   workflow_call:
+    inputs:
+      qualification:
+        type: boolean
+        default: false
 
 # Supersede only older revisions of this PR. Keep manual and release runs independent.
 concurrency:
-  group: tron-kitchen-sink-${{ github.event_name == 'pull_request' && github.event.pull_request.number || github.run_id }}
+  group: tron-kitchen-sink-${{ inputs.qualification && 'sdk59' || 'default' }}-${{ github.event_name == 'pull_request' && github.event.pull_request.number || github.run_id }}
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 permissions:
   contents: read
 
 env:
-  KITCHEN_QUALIFY_EXPO_59: ${{ github.head_ref == 'v2/expo-59-qualification' || inputs.qualification == true }}
+  KITCHEN_QUALIFY_EXPO_59: ${{ inputs.qualification == true }}
 
 jobs:
   candidate:
@@ -168,7 +172,7 @@ jobs:
             node tooling/kitchen-sink/native-proof.mjs --consumer "$RUNNER_TEMP/consumer" --platform android --device emulator-5554 --android-adb "$ANDROID_HOME/platform-tools/adb" --maestro "$RUNNER_TEMP/maestro/maestro/bin/maestro" --output "$RUNNER_TEMP/proof"
             node tooling/kitchen-sink/native-proof.mjs --consumer "$RUNNER_TEMP/consumer" --platform android --device emulator-5554 --android-adb "$ANDROID_HOME/platform-tools/adb" --maestro "$RUNNER_TEMP/maestro/maestro/bin/maestro" --suite route-alert --output "$RUNNER_TEMP/proof/overlay"
             node tooling/kitchen-sink/native-proof.mjs --consumer "$RUNNER_TEMP/consumer" --platform android --device emulator-5554 --android-adb "$ANDROID_HOME/platform-tools/adb" --maestro "$RUNNER_TEMP/maestro/maestro/bin/maestro" --suite sheet-dialog --output "$RUNNER_TEMP/proof/sheet-dialog"
-            if [ "$KITCHEN_QUALIFY_EXPO_59" = true ]; then node tooling/v2/expo59-ui-proof.mjs --consumer "$RUNNER_TEMP/consumer" --platform android --device emulator-5554 --maestro "$RUNNER_TEMP/maestro/maestro/bin/maestro" --output "$RUNNER_TEMP/proof/expo59-ui"; fi
+            if [ "$KITCHEN_QUALIFY_EXPO_59" = true ]; then node tooling/v2/expo59-ui-proof.mjs --consumer "$RUNNER_TEMP/consumer" --platform android --device emulator-5554 --android-adb "$ANDROID_HOME/platform-tools/adb" --maestro "$RUNNER_TEMP/maestro/maestro/bin/maestro" --output "$RUNNER_TEMP/proof/expo59-ui"; fi
       - uses: actions/upload-artifact@v4
         if: always()
         with:

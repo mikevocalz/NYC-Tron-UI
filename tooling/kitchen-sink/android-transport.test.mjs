@@ -88,7 +88,7 @@ test('mid-flow recovery requires matching terminal root causes and an unfailed M
   ]) assert.equal(isKitchenAndroidFieldTapOffline({ ...fieldFailure, ...patch }), false, JSON.stringify(patch));
 });
 
-function harness(t, { permanent = false, initialState = 'device', avd = 'test', devices, missingApp = false, boot = '1' } = {}) {
+function harness(t, { appId, permanent = false, initialState = 'device', avd = 'test', devices, missingApp = false, boot = '1' } = {}) {
   const dir = mkdtempSync(join(tmpdir(), 'kitchen-android-'));
   t.after(() => rmSync(dir, { force: true, recursive: true }));
   let clock = 0, state = initialState;
@@ -106,6 +106,7 @@ function harness(t, { permanent = false, initialState = 'device', avd = 'test', 
       case 'emu avd name': stdout = avd + '\nOK'; break;
       case 'get-state': stdout = state; break;
       case 'shell getprop sys.boot_completed': stdout = boot; break;
+      case 'shell pm path com.nyctron.expo59adapters':
       case 'shell pm path com.nyctron.kitchensink': stdout = missingApp ? '' : 'package:/data/app/install/base.apk'; break;
       case 'reconnect': if (!permanent) state = 'device'; stdout = 'reconnecting emulator-5554 [offline]'; break;
       default: assert.fail(suffix);
@@ -113,7 +114,7 @@ function harness(t, { permanent = false, initialState = 'device', avd = 'test', 
     return { status: 0, stdout };
   };
   return { calls, dir, setOffline: () => { state = 'offline'; },
-    transport: kitchenAndroidTransport({ adb, platform, device, host: 'linux', env, run, now: () => clock, sleep: ms => { clock += ms; }, timeout: 2_000 }) };
+    transport: kitchenAndroidTransport({ adb, platform, device, appId, host: 'linux', env, run, now: () => clock, sleep: ms => { clock += ms; }, timeout: 2_000 }) };
 }
 
 test('readiness checks the SDK adb, named AVD, boot and installed app', t => {
@@ -122,10 +123,20 @@ test('readiness checks the SDK adb, named AVD, boot and installed app', t => {
   transport.ready(evidence);
   assert.equal(evidence.status, 'ready');
   assert.deepEqual(calls, ['devices -l', 'emu avd name', 'get-state', 'shell getprop sys.boot_completed', 'shell pm path com.nyctron.kitchensink']);
-  for (const extra of [{ device: 'emulator-5556' }, { platform: 'ios' }, { host: 'darwin' }, { env: {} },
+  for (const extra of [{ appId: 'com.example.other' }, { device: 'emulator-5556' }, { platform: 'ios' }, { host: 'darwin' }, { env: {} },
     { adb: '/foreign/adb' }, { env: { ...env, ADB_SERVER_SOCKET: 'tcp:other-host:5037' } }]) {
     assert.throws(() => kitchenAndroidTransport({ adb, platform, device, host: 'linux', env, ...extra }), /hosted local kitchen emulator/);
   }
+});
+
+test('adapter readiness probes the installed adapter package on the same hosted emulator', t => {
+  const appId = 'com.nyctron.expo59adapters';
+  const { calls, transport } = harness(t, { appId });
+  transport.ready({});
+  assert.equal(calls.at(-1), 'shell pm path ' + appId);
+  assert.equal(transport.appId, appId);
+  assert.equal(isInitialKitchenAndroidOffline({ result, junit, debug }, appId), false);
+  assert.equal(isInitialKitchenAndroidOffline({ result, junit, debug: debug.replace('com.nyctron.kitchensink', appId) }), false);
 });
 
 test('unbooted or wrong targets cannot use the recovery path', t => {

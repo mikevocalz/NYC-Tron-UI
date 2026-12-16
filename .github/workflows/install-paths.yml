@@ -238,7 +238,7 @@ jobs:
         run: npx --no-install expo prebuild --platform android --non-interactive
       - name: Build a release APK (JavaScript embedded, debug-signed by the template)
         working-directory: ${{ runner.temp }}/ip/app/android
-        run: ./gradlew assembleRelease --no-daemon -PreactNativeArchitectures=x86_64
+        run: bash "$GITHUB_WORKSPACE/tooling/native/gradle-assemble.sh" assembleRelease --no-daemon -PreactNativeArchitectures=x86_64
       - name: Enable KVM
         run: |
           echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
@@ -375,7 +375,7 @@ jobs:
           New-Item -ItemType Directory -Force "$env:RUNNER_TEMP\ip" | Out-Null
           & $msbuild "node_modules\@nyc-tron\windows-fluent-fabric\windows\NYCTronFluentFabric.sln" "/p:Configuration=Release" "/p:Platform=x64" "/p:WindowsTargetPlatformVersion=$($sdk.Name)" "/p:UseExperimentalNuget=true" "/restore" "/m" "/v:minimal"
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
-          npx react-native run-windows --release --arch x64 --no-launch --no-packager --no-autolink --logging --msbuildprops "WindowsTargetPlatformVersion=$($sdk.Name),UseExperimentalNuget=true,RunAutolinkCheck=false" *>&1 | Tee-Object -FilePath "$env:RUNNER_TEMP\ip\build.log"
+          & "$env:GITHUB_WORKSPACE\tooling\desktop-lane\deploy-windows.ps1" -SdkVersion $sdk.Name -LogPath "$env:RUNNER_TEMP\ip\build.log"
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           $package = Get-AppxPackage -Name NYCTronWindowsExample
           if (-not $package) { throw "Packaged app was not registered" }

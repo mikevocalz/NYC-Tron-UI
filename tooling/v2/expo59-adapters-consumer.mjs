@@ -7,7 +7,7 @@ import { releaseChecksums, verifyArchiveHash, verifyInstalledArchive } from '../
 import { sha256 } from '../kitchen-sink/prepare-consumer.mjs';
 import { isMainModule } from '../library-components.mjs';
 import { checkoutRevision } from '../workspace-pack-artifact.mjs';
-import { applyAndroidFollyFlags, expo59Manifest, verifyPinnedGraph } from './expo59-consumer.mjs';
+import { applyAndroidFollyFlags, expo59Manifest, expo59PodConfig, verifyPinnedGraph } from './expo59-consumer.mjs';
 
 export const ADAPTER_NAMES = Object.freeze(['core', 'ui', 'expo-controls', 'native-navigation', 'native-controls', 'native-charts']);
 export const ADAPTER_APP_ID = 'com.nyctron.expo59adapters';
@@ -20,17 +20,7 @@ const installCommand = ['npm', 'install', '--allow-remote=all', '--no-audit', '-
 const resolved = (dir, name) => join(dir, 'vendor', name);
 
 export function adapterManifest(base) {
-  const manifest = expo59Manifest(base);
-  return {
-    ...manifest,
-    name: 'nyc-tron-expo59-adapter-consumer',
-    overrides: {
-      ...manifest.overrides,
-      '@nyc-tron/expo-controls': { expo: '$expo', '@expo/ui': '$@expo/ui' },
-      ...Object.fromEntries(ADAPTER_NAMES.filter(name => name.startsWith('native-'))
-        .map(name => ['@nyc-tron/' + name, { '@expo/ui': '$@expo/ui' }])),
-    },
-  };
+  return { ...expo59Manifest(base), name: 'nyc-tron-expo59-adapter-consumer' };
 }
 
 function inventory(directory) {
@@ -119,7 +109,7 @@ export function prepareAdapterConsumer(packs, output, digest, platform) {
   const fixture = new URL('../consumer-fixtures/native/', import.meta.url);
   mkdirSync(join(output, 'plugins'));
   cpSync(new URL('plugins/withNitroV1Pods.js', fixture), join(output, 'plugins/withNitroV1Pods.js'));
-  config.expo.plugins = [...(config.expo.plugins ?? []), './plugins/withNitroV1Pods.js'];
+  config.expo = expo59PodConfig(config.expo);
   write(join(output, 'app.json'), config);
   const manifest = read(join(kit, 'package.json'));
   for (const archive of candidate.archives) manifest.dependencies[archive.package] = 'file:./vendor/' + archive.filename;
@@ -133,7 +123,7 @@ export function prepareAdapterConsumer(packs, output, digest, platform) {
     // already contains the ReactProp behavior from the older patch.
     execFileSync('git', ['apply', '--exclude=*ReactProp.hpp', fileURLToPath(patch)], { cwd: output, stdio: 'inherit' });
   }
-  console.log('Six scoped packed Expo 59 adapters verified, with isolated strict-install peer overrides');
+  console.log('Six packed archives verified on Expo 59 with strict Tron peers');
 }
 
 if (isMainModule(import.meta.url)) {

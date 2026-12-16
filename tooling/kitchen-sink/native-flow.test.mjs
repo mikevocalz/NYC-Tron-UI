@@ -4,6 +4,15 @@ import { nativeFlow } from './native-flow.mjs';
 import { DRAFT, MODES } from './contracts.mjs';
 
 for (const mode of MODES) {
+  test(`${mode} iOS can finish a slow scroll to the editable field without changing the interaction`, () => {
+    const ios = nativeFlow(mode, { platform: 'ios' });
+    const android = nativeFlow(mode, { platform: 'android' });
+    assert.equal(android, nativeFlow(mode));
+    const seek = 'id: field-editable\n    direction: DOWN\n    timeout: 120000';
+    assert.ok(ios.includes(seek + '\n    visibilityPercentage: 100\n    centerElement: true\n- tapOn:\n    id: field-editable\n- inputText:'));
+    assert.equal(ios.replace(seek, seek.replace('120000', '30000')), android);
+  });
+
   test(`${mode} rail actions scroll to the actual accessible item rather than a clipped container`, () => {
     const steps = nativeFlow(mode).split(/\n(?=- )/);
     const editorTap = steps.findIndex(step => step === '- tapOn:\n    text: ^Editor$');
@@ -95,5 +104,34 @@ test('only a Pixel Launcher system hang can select Wait before the required app 
     assert.match(launch, /id: "\^android:id\/aerr_wait\$"\n +text: "\^Wait\$"/);
     assert.doesNotMatch(launch, /aerr_close|optional:|retry:/);
     assert.match(flow, /- extendedWaitUntil:\n +visible:\n +id: alias-result\n +timeout: 90000/);
+  }
+});
+
+test('a repeated Pixel Launcher warning cannot replace the import assertion or replay the mode tap', () => {
+  for (const mode of MODES) {
+    const flow = nativeFlow(mode);
+    const parts = flow.split('id: imports-' + mode + '\n');
+    assert.equal(parts.length, 2);
+    const after = parts[1].split('id: imports-result')[0];
+    assert.ok(after.includes("^Pixel Launcher isn't responding$"));
+    assert.ok(after.includes('^android:id/aerr_wait$'));
+    assert.doesNotMatch(after, /aerr_close|optional:|retry:/);
+    assert.ok(parts[1].includes('Rendering: ' + mode + ' imports'));
+  }
+});
+
+test('only the disposable Android runner closes a hung Pixel Launcher and preserves every app step', () => {
+  for (const mode of MODES) {
+    const hosted = nativeFlow(mode, { hostedAndroid: true });
+    const local = nativeFlow(mode);
+    const guards = hosted.split(/\n(?=- )/).filter(step => step.includes('aerr_close'));
+    assert.equal(guards.length, 2);
+    for (const guard of guards) {
+      assert.ok(guard.includes('platform: Android'));
+      assert.ok(guard.includes('id: "^android:id/alertTitle$"\n        text: "^Pixel Launcher isn\'t responding$"'));
+      assert.ok(guard.includes('id: "^android:id/aerr_close$"\n          text: "^Close app$"'));
+    }
+    assert.equal(hosted.replaceAll('aerr_close', 'aerr_wait').replaceAll('^Close app$', '^Wait$'), local);
+    assert.doesNotMatch(local, /aerr_close/);
   }
 });

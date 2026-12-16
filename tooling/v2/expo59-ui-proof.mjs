@@ -1,17 +1,15 @@
 import assert from 'node:assert/strict';
-import { spawnSync } from 'node:child_process';
 import { createServer } from 'node:http';
 import { createRequire } from 'node:module';
 import { mkdirSync, readFileSync, realpathSync, writeFileSync } from 'node:fs';
-import { dirname, join, resolve, sep } from 'node:path';
+import { dirname, join, relative, resolve, sep } from 'node:path';
 import { parseArgs } from 'node:util';
+import { resumeKitchenScene, waitForPixelLauncher } from '../kitchen-sink/native-launch.mjs';
 import { APP_ID, MODES } from '../kitchen-sink/contracts.mjs';
-import { requireKitchenIosExecutionTarget } from '../kitchen-sink/ios-execution-target.mjs';
-import { KITCHEN_FLOW_TIMEOUT_MS, maestroEnvironment } from '../kitchen-sink/maestro-version.mjs';
-import { maestroFlowArguments, printFlowFailure } from '../kitchen-sink/native-proof.mjs';
+import { kitchenAndroidTransport } from '../kitchen-sink/android-transport.mjs';
+import { runMaestroFlow } from '../kitchen-sink/native-proof.mjs';
 import { sha256, verifyInstalledConsumer } from '../kitchen-sink/prepare-consumer.mjs';
 import { isMainModule } from '../library-components.mjs';
-import { requirePassedFlow } from '../native/ui-evidence.mjs';
 import { verifyPinnedGraph } from './expo59-consumer.mjs';
 
 const directLeaves = Object.freeze([
@@ -32,7 +30,7 @@ const nativeCoverage = {
 export function expo59NativeFlow(mode) {
   if (!MODES.includes(mode)) throw new Error('Unknown kitchen import mode');
   const flow = [`appId: ${APP_ID}`, `name: Expo 59 UI leaves with ${mode} base import`, '---',
-    '- launchApp:', '    clearState: true',
+    '- launchApp:', '    clearState: true', ...waitForPixelLauncher, ...resumeKitchenScene,
     '- extendedWaitUntil:', '    visible:', '      id: ui59-enter', '    timeout: 90000'];
   const tap = (key, value) => flow.push('- tapOn:', `    ${key}: ${JSON.stringify(value)}`);
   const see = (key, value) => flow.push('- assertVisible:', `    ${key}: ${JSON.stringify(value)}`);
@@ -46,14 +44,21 @@ export function expo59NativeFlow(mode) {
   see('text', '^Sync on$');
   tap('id', 'ui59-checkbox');
   see('text', '^Receipts on$');
+  reach('id', 'ui59-radio-month');
   tap('id', 'ui59-radio-month');
+  reach('text', '^Period monthly$');
   see('text', '^Period monthly$');
+  reach('text', '^JSON format$');
   tap('text', '^JSON format$');
+  reach('text', '^Format JSON$');
   see('text', '^Format JSON$');
   reach('id', 'ui59-note');
   tap('id', 'ui59-note');
   flow.push('- inputText: ' + JSON.stringify(input));
-  reach('id', 'ui59-finish-note');
+  // Compose leaves the covered button in the accessibility tree. A tap on
+  // its reported center can otherwise press the Android space bar.
+  flow.push('- runFlow:', '    when:', '      platform: Android', '    commands:', '      - hideKeyboard');
+  see('id', 'ui59-finish-note');
   tap('id', 'ui59-finish-note');
   reach('id', 'ui59-note-result');
   see('text', '^Note: ' + input + '$');
@@ -63,17 +68,22 @@ export function expo59NativeFlow(mode) {
   see('text', '^Preparing archive$');
   see('id', 'ui59-progress');
   see('id', 'ui59-circular');
+  reach('id', 'ui59-advance');
   tap('id', 'ui59-advance');
   see('text', '^Progress 65$');
+  flow.push('- scrollUntilVisible:', '    element:', '      id: ui59-progress',
+    '    direction: UP', '    visibilityPercentage: 100', '    timeout: 30000');
   // The Spinner and linear indicator carry these names on their actual
   // Expo UI views; the CircularProgress name lives on its RN wrapper.
   flow.push('- runFlow:', '    when:', '      platform: iOS', '    commands:',
     '      - assertVisible:', '          text: "^Linear archive progress$"',
     '- runFlow:', '    when:', '      platform: Android', '    commands:',
     '      - assertVisible:', '          text: "^Linear archive progress, Linear 65 percent$"');
+  reach('id', 'ui59-toast');
   tap('id', 'ui59-toast');
   see('text', '^Archive saved$');
   tap('text', '^Inspect archive$');
+  reach('text', '^Archive inspected$');
   see('text', '^Archive inspected$');
   flow.push(`- takeScreenshot: expo59-${mode}-feedback`);
   tap('id', 'ui59-group-overlays');
@@ -150,6 +160,7 @@ export async function proveWebUI({ consumer, tools, webDirectory, output }) {
       await page.getByRole('radio', { name: 'JSON format' }).click();
       await sees('Format JSON');
       await id('note').fill(input);
+      await click('finish-note');
       await sees('Note: ' + input);
       rendered.push(...directLeaves.slice(0, 5));
 
@@ -215,7 +226,18 @@ export async function proveWebUI({ consumer, tools, webDirectory, output }) {
   console.log(`Expo 59 UI supplemental Chromium: ${directLeaves.length} direct leaves, ${stages.length} base import modes`);
 }
 
-export function proveNativeUI({ consumer, maestro, platform, prior, output, device }) {
+export function runExpo59NativeStages({ platform, maestro, device, output, transport, spawn }) {
+  return MODES.map(mode => {
+    const run = runMaestroFlow({ device, platform, directory: join(output, mode), maestro, transport, spawn,
+      source: expo59NativeFlow(mode), label: `expo59-ui/${platform}/${mode}` });
+    const paths = [run.flow, run.junit, run.log];
+    if (run.transportRecovery) paths.push(run.transportRecovery);
+    return { importMode: mode, ...run.verdict, ...(run.executionTarget ? { executionTarget: run.executionTarget } : {}),
+      artifacts: paths.map(path => ({ path: relative(output, path), sha256: sha256(readFileSync(path)) })) };
+  });
+}
+
+export function proveNativeUI({ consumer, maestro, platform, prior, output, device, androidAdb }) {
   assert.ok(['ios', 'android'].includes(platform));
   const evidence = checkedConsumer(resolve(consumer));
   if (platform === 'ios') {
@@ -232,36 +254,19 @@ export function proveNativeUI({ consumer, maestro, platform, prior, output, devi
   assert.ok(device, 'A native execution target is required');
   output = resolve(output);
   mkdirSync(output);
-  const stages = [];
-  for (const mode of MODES) {
-    const directory = join(output, mode);
-    mkdirSync(directory);
-    const flow = join(directory, 'flow.yaml'), junit = join(directory, 'report.xml'), log = join(directory, 'maestro.log');
-    writeFileSync(flow, expo59NativeFlow(mode));
-    const command = maestroFlowArguments({ device, platform, junit, directory, flow });
-    const result = spawnSync(maestro, command, { cwd: directory, encoding: 'utf8', timeout: KITCHEN_FLOW_TIMEOUT_MS,
-      maxBuffer: 32 * 1024 * 1024, env: maestroEnvironment() });
-    writeFileSync(log, (result.stdout ?? '') + (result.stderr ?? '') + '\nExit code: ' + result.status + '\n');
-    if (result.error || result.status !== 0) {
-      printFlowFailure({ label: `expo59-ui/${platform}/${mode}`, junit, debug: join(directory, 'debug') });
-      throw new Error(`Expo 59 UI supplemental flow failed: ${result.error?.message ?? result.status}`);
-    }
-    const xml = readFileSync(junit, 'utf8');
-    const verdict = requirePassedFlow(xml);
-    const executionTarget = platform === 'ios' ? requireKitchenIosExecutionTarget(xml, device) : undefined;
-    stages.push({ importMode: mode, ...verdict, ...(executionTarget ? { executionTarget } : {}),
-      artifacts: ['flow.yaml', 'report.xml', 'maestro.log'].map((name, index) => ({ path: mode + '/' + name, sha256: sha256(readFileSync([flow, junit, log][index])) })) });
-  }
+  // Both modes share one recovery budget on the hosted disposable emulator.
+  const transport = androidAdb ? kitchenAndroidTransport({ adb: androidAdb, platform, device }) : undefined;
+  const stages = runExpo59NativeStages({ platform, maestro, device, output, transport });
   writeJSON(join(output, platform + '.json'), { ...evidence, kind: 'expo59-ui-supplement', status: 'passed', platform, device, nativeCoverage, stages });
   console.log(`Expo 59 UI supplemental ${platform}: ${stages.length} executed JUnit cases over ${directLeaves.length} direct leaves`);
 }
 
 if (isMainModule(import.meta.url)) {
-  const keys = ['consumer', 'tools', 'web-dir', 'output', 'maestro', 'platform', 'prior', 'device'];
+  const keys = ['consumer', 'tools', 'web-dir', 'output', 'maestro', 'platform', 'prior', 'device', 'android-adb'];
   const { values } = parseArgs({ options: Object.fromEntries(keys.map(name => [name, { type: 'string' }])) });
-  const { consumer, tools, output, maestro, platform, prior, device, 'web-dir': webDirectory } = values;
+  const { consumer, tools, output, maestro, platform, prior, device, 'web-dir': webDirectory, 'android-adb': androidAdb } = values;
   if (!consumer || !output) throw new Error('--consumer and --output are required');
   if (platform === 'web' && tools && webDirectory) await proveWebUI({ consumer, tools, webDirectory, output });
-  else if ((platform === 'ios' && prior || platform === 'android' && device) && maestro) proveNativeUI({ consumer, maestro, platform, prior, output, device });
+  else if ((platform === 'ios' && prior || platform === 'android' && device) && maestro) proveNativeUI({ consumer, maestro, platform, prior, output, device, androidAdb });
   else throw new Error('Choose web with tools/web-dir or a native platform with Maestro and the existing execution target');
 }

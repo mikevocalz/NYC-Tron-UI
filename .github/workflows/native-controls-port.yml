@@ -167,7 +167,8 @@ jobs:
     name: Android installed-tarball compile, media and native UI
     needs: source
     runs-on: ubuntu-latest
-    timeout-minutes: 90
+    # A 67-minute cold Gradle build must still leave time for both runtime suites.
+    timeout-minutes: 120
     env:
       NYC_TRON_ACCEPTANCE: reference
     steps:
@@ -215,7 +216,7 @@ jobs:
         run: |
           node "$GITHUB_WORKSPACE/tooling/native/android-debug-metro.mjs"
           chmod +x ./gradlew
-          ./gradlew assembleDebug --no-daemon --stacktrace
+          bash "$GITHUB_WORKSPACE/tooling/native/gradle-assemble.sh" assembleDebug --no-daemon --stacktrace
       - name: Native pointer capture and video owner are in the APK
         run: |
           apk=$(find "$NYC_TRON_CONSUMER/app/android/app/build/outputs/apk/debug" -name '*.apk' -print -quit)
@@ -251,11 +252,14 @@ jobs:
           tr -d '\000' < /tmp/services-apk/AndroidManifest.xml | grep -aq 'nyctron.files' \
             || { echo "NYCTronFileProvider authority not merged into the app manifest"; exit 1; }
       - name: Vico resolved at the pinned version
+        shell: bash
         working-directory: ${{ runner.temp }}/nyc-tron-native-consumer/app/android
         run: |
-          ./gradlew :nyc-tron-native-charts:dependencies --configuration debugRuntimeClasspath --no-daemon \
+          bash "$GITHUB_WORKSPACE/tooling/native/gradle-assemble.sh" :nyc-tron-native-charts:dependencies --configuration debugRuntimeClasspath --no-daemon \
             | tee /tmp/charts-deps.txt
-          grep -q 'com.patrykandpatrick.vico:compose-m3:3.2.3' /tmp/charts-deps.txt
+          awk '$2 == "com.patrykandpatrick.vico:compose-m3:3.2.3" &&
+               (NF == 2 || (NF == 3 && $3 == "(*)")) { found=1 }
+               END { exit !found }' /tmp/charts-deps.txt
       - name: Install the pinned official native UI test driver
         run: |
           node tooling/native/install-maestro.mjs "$RUNNER_TEMP/nyc-tron-maestro"

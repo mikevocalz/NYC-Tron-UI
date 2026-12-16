@@ -5,6 +5,7 @@ import { createServer } from "node:http";
 import { dirname, join, resolve, sep } from "node:path";
 import { fileURLToPath } from "node:url";
 import { MEDIA_FIXTURE, validateMediaAcceptanceReport } from "../../examples/native-instruments/media-acceptance-contract.ts";
+import { waitForAndroidBoot } from "./android-boot.mjs";
 import { recordNativeArtifact } from "./native-artifact.mjs";
 import { warmNativeBundle } from "./metro-warmup.mjs";
 
@@ -107,7 +108,7 @@ try {
     if (!sdk) throw new Error("ANDROID_HOME must point to the SDK used to build this consumer");
     const adb = join(sdk, "platform-tools", "adb"), serial = process.env.NYC_TRON_ANDROID_SERIAL ?? "emulator-5554";
     const args = ["-s", serial], bundle = "com.nyctron.instruments.example";
-    await waitFor(() => run(adb, [...args, "shell", "getprop", "sys.boot_completed"], { optional: true, timeout: 10000 }).trim() === "1", "Android boot");
+    await waitForAndroidBoot({ waitFor, run, adb, serial });
     host = { serial, sdk: run(adb, [...args, "shell", "getprop", "ro.build.version.sdk"]).trim() };
     capture = () => {
       run(adb, [...args, "shell", "uiautomator", "dump", "/sdcard/nyc-tron-media.xml"], { optional: true, timeout: 10000 });
