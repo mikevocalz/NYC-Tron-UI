@@ -1,4 +1,5 @@
 import test from 'node:test';
+import { createHash } from 'node:crypto';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { generateCompleteness } from '../library-completeness.mjs';
@@ -49,5 +50,78 @@ test('historical kitchen and adapter checks match the recorded host, component a
     assert.ok([run, run.supplement].some(probe => probe?.components?.includes(symbol)
       && probe.importModes.includes(mode)), row.id + ' ' + mode);
     assert.match(run.workflowArtifact.sha256, /^[a-f0-9]{64}$/);
+  }
+});
+
+test('installed browser mounts are bound to a clean archive manifest and actual rendered export IDs', () => {
+  const run = file('evidence.json').historicalRuns.find(entry => entry.surface === 'installed public component mounts');
+  const [observations, candidate, spatial] = run.artifacts.map(artifact => {
+    const text = readFileSync(new URL('../../docs/library/' + artifact.path, import.meta.url), 'utf8').replaceAll('\r\n', '\n');
+    assert.equal(createHash('sha256').update(text).digest('hex'), artifact.sha256);
+    return JSON.parse(text);
+  });
+  assert.equal(candidate.sourceCommit, run.sourceCommit);
+  assert.equal(candidate.sourceDirty, false);
+  const packages = new Set(candidate.archives.map(archive => archive.package));
+  const mounted = new Set();
+  assert.equal(observations.all.length, run.routes);
+  for (const route of observations.all) {
+    assert.ok(route.roots > 0);
+    assert.deepEqual(route.errors, []);
+    for (const id of route.mounted) {
+      assert.ok(route.imports.includes(id), id);
+      assert.ok(packages.has(id.split('#')[0].split('/').slice(0, 2).join('/')), id);
+      mounted.add(id);
+    }
+  }
+  assert.equal(mounted.size, run.exports);
+  assert.equal(mounted.size, observations.mounted);
+  assert.deepEqual(observations.missing, []);
+  const retained = new Set();
+  for (const page of spatial.all) {
+    assert.deepEqual(page.errors, []);
+    assert.deepEqual(page.stages.map(step => step.stage), ['initial', 'active', 'paused', 'resumed', 'ended']);
+    assert.deepEqual(page.stages.map(step => step.attached), [false, true, true, true, false]);
+    for (const id of page.retained) {
+      assert.ok(page.stages.every(step => step.mounted.includes(id)), id);
+      retained.add(id);
+    }
+  }
+  assert.deepEqual(retained, mounted);
+  for (const row of audit.rows.filter(row => row.checks.spatial.commit === run.sourceCommit)) {
+    assert.ok(retained.has(row.id), row.id);
+    assert.equal(row.checks.spatial.execution, 'browser');
+  }
+  const linked = audit.rows.filter(row => row.checks.evidence.commit === run.sourceCommit);
+  assert.ok(linked.length > 0);
+  for (const row of linked) {
+    assert.ok(mounted.has(row.id), row.id);
+    assert.equal(row.checks.evidence.execution, run.execution);
+  }
+});
+
+test('desktop fixture evidence distinguishes direct imports from internal and declaration-only use', () => {
+  const path = 'evidence/v2-desktop.json';
+  const desktop = file(path);
+  const index = file('evidence.json');
+  const rows = new Map(audit.rows.map(row => [row.id, row.checks.evidence]));
+  const digest = createHash('sha256').update(JSON.stringify(desktop, null, 2) + '\n').digest('hex');
+  for (const run of desktop.runs) {
+    const record = index.historicalRuns.find(item => item.jobUrl === run.jobUrl);
+    assert.deepEqual(record.artifacts, [{ path, sha256: digest }]);
+    assert.equal(record.sourceCommit, desktop.sourceCommit);
+    assert.deepEqual(record.testedArchive, run.testedArchive);
+    assert.equal(record.directExports, run.directMounts.length);
+    for (const { id, check } of run.directMounts) {
+      const row = rows.get(id);
+      assert.equal(row.commit, record.sourceCommit, id);
+      assert.equal(row.execution, 'fixture', id);
+      assert.ok(row.reason.includes(check), id);
+    }
+    for (const { id, limit } of run.otherEvidence) {
+      const row = rows.get(id);
+      if (row.commit === record.sourceCommit) assert.fail('Indirect evidence cannot certify a direct mount of ' + id);
+      if (row.status === 'open') assert.ok(row.reason.includes(limit), id);
+    }
   }
 });

@@ -38,11 +38,31 @@ installed archives, job logs and artifact digests.
   Ten import paths have a live documentation fixture. The other examples
   still need runtime verification.
 
-[PR #126](https://github.com/mikevocalz/NYC-Tron-UI/pull/126) extends the
-[Expo 59 check](https://github.com/mikevocalz/NYC-Tron-UI/actions/runs/49736107890)
-to the installed UI and 13 Expo UI leaf paths. The
-[default check](https://github.com/mikevocalz/NYC-Tron-UI/actions/runs/49736107860)
-continues to exercise Expo 58. Public peer changes depend on native results.
+[PR #126](https://github.com/mikevocalz/NYC-Tron-UI/pull/126) added the
+installed UI and 13 Expo UI leaf paths to the Expo 59 workflow.
+[PR #125](https://github.com/mikevocalz/NYC-Tron-UI/pull/125) incorporated
+that change before #126 closed. Its cancelled native checks supply no pass.
+The [v2 qualification run](https://github.com/mikevocalz/NYC-Tron-UI/actions/runs/49737938293)
+includes the CocoaPods fix and the
+[Dialog focus change](https://github.com/mikevocalz/NYC-Tron-UI/pull/127).
+
+## Installed export evidence
+
+At `c0b42710`, the [browser consumer](../library/evidence/v2-packed-browser/browser-candidate.json)
+installed ten archives. A diagnostic matched the imported symbols against
+React's committed component types. All 194 browser-compatible export identities
+appeared on [21 routes](../library/evidence/v2-packed-browser/mounts.json).
+Aliases can share a component instance. The same identities appeared under
+SpatialEntry at five [WebXR stages](../library/evidence/v2-packed-browser/xr-mounts.json)
+with an emulated host and session. These measurements cover rendering only.
+The interaction suite separately exposed a nested dialog focus failure.
+
+[Desktop evidence](../library/evidence/v2-desktop.json) accounts for the
+other 20 exports at `3556efbf`. The native fixtures mounted nine direct
+AppKit exports and seven direct Windows exports. SidebarItem declarations
+became native Spark rows. AppKit Popover and Windows TronNavigationView were
+used internally. WindowsPopover was exercised through WindowsInspector.
+The audit keeps those four direct mount checks open.
 
 ## Drafts and evidence
 
