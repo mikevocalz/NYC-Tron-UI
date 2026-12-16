@@ -79,3 +79,14 @@ test('Android dismisses the IME before locating Finish note and retains the exac
   }
   assert.ok(fixture.includes('noteRef.current?.blur()'));
 });
+
+test('Finish note stays outside the keyboard-obscured form and uses the active Textarea ref', () => {
+  const probe = fixture.slice(fixture.indexOf('function ProbeScreen'));
+  const finish = probe.indexOf('testID="ui59-finish-note"');
+  assert.ok(finish >= 0 && finish < probe.indexOf('<ScrollView'));
+  assert.ok(probe.includes('<Choices noteRef={noteRef}'));
+  assert.ok(fixture.includes('<Textarea ref={noteRef}'));
+  for (const mode of ['direct', 'root']) {
+    assert.match(expo59NativeFlow(mode), /- assertVisible:\n    id: "ui59-finish-note"\n- tapOn:\n    id: "ui59-finish-note"/);
+  }
+});

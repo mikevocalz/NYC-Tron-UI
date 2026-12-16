@@ -1,4 +1,4 @@
-import { useRef, type ComponentType, type ComponentRef } from 'react';
+import { useRef, type ComponentType, type ComponentRef, type RefObject } from 'react';
 import { Keyboard, Pressable, ScrollView, Text, View } from 'react-native';
 import { SafeAreaProvider, SafeAreaView } from 'react-native-safe-area-context';
 import { Button as RootButton } from '@nyc-tron/ui';
@@ -41,9 +41,8 @@ function Result({ id, text }: { id: string; text: string }) {
   return <Text testID={id} {...{className:'text-text'}}>{text}</Text>;
 }
 
-function Choices({ Button }: { Button: typeof DirectButton }) {
+function Choices({ noteRef }: { noteRef: RefObject<ComponentRef<typeof Textarea> | null> }) {
   const [value, store] = useLocalStore(() => ({ sync: false, receipts: false, period: 'week', format: 'text', note: '' }));
-  const noteRef = useRef<ComponentRef<typeof Textarea>>(null);
   const update = (patch: Partial<typeof value>) => store.set(previous => ({ ...previous, ...patch }));
   return <>
     <Switch accessibilityLabel="Sync this copy" testID="ui59-switch" value={value.sync} onValueChange={sync => update({ sync })} />
@@ -60,7 +59,6 @@ function Choices({ Button }: { Button: typeof DirectButton }) {
     <Result id="ui59-picker-result" text={value.format === 'json' ? 'Format JSON' : 'Format text'} />
     <Textarea ref={noteRef} accessibilityLabel="Archive note" testID="ui59-note" value={value.note} rows={2}
       placeholder="Archive note" maxLength={20} onChangeText={note => update({ note })} />
-    <Button title="Finish note" testID="ui59-finish-note" onPress={() => { noteRef.current?.blur(); Keyboard.dismiss(); }} />
     <Result id="ui59-note-result" text={`Note: ${value.note || 'empty'}`} />
   </>;
 }
@@ -112,16 +110,20 @@ function Overlays({ Button }: { Button: typeof DirectButton }) {
 }
 
 function ProbeScreen({ mode }: { mode: Mode }) {
+  const noteRef = useRef<ComponentRef<typeof Textarea>>(null);
   const Button = mode === 'root' ? RootButton : DirectButton;
   const [group, store] = useLocalStore<Group>(() => 'choices');
   return <>
     <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 4 }}>
       {menu.map(item => <Button key={item.key} title={item.title} testID={`ui59-group-${item.key}`} onPress={() => store.set(item.key)} />)}
+      {/* The multiline keyboard can cover controls inside the scrolling form. */}
+      {group === 'choices' && <Button title="Finish note" testID="ui59-finish-note"
+        onPress={() => { noteRef.current?.blur(); Keyboard.dismiss(); }} />}
     </View>
     <View style={{ flex: 1 }}>
       <ToastProvider placement="bottom">
         <ScrollView key={group} automaticallyAdjustKeyboardInsets keyboardShouldPersistTaps="handled" contentContainerStyle={{ gap: 8, padding: 12 }}>
-          {group === 'choices' ? <Choices Button={Button} />
+          {group === 'choices' ? <Choices noteRef={noteRef} />
             : group === 'feedback' ? <Feedback Button={Button} />
               : <Overlays Button={Button} />}
         </ScrollView>

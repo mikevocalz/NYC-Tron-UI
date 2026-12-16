@@ -5,7 +5,7 @@ import { createRequire } from 'node:module';
 import { mkdirSync, readFileSync, realpathSync, writeFileSync } from 'node:fs';
 import { dirname, join, resolve, sep } from 'node:path';
 import { parseArgs } from 'node:util';
-import { waitForPixelLauncher } from '../kitchen-sink/native-launch.mjs';
+import { resumeKitchenScene, waitForPixelLauncher } from '../kitchen-sink/native-launch.mjs';
 import { APP_ID, MODES } from '../kitchen-sink/contracts.mjs';
 import { requireKitchenIosExecutionTarget } from '../kitchen-sink/ios-execution-target.mjs';
 import { KITCHEN_FLOW_TIMEOUT_MS, maestroEnvironment } from '../kitchen-sink/maestro-version.mjs';
@@ -33,7 +33,7 @@ const nativeCoverage = {
 export function expo59NativeFlow(mode) {
   if (!MODES.includes(mode)) throw new Error('Unknown kitchen import mode');
   const flow = [`appId: ${APP_ID}`, `name: Expo 59 UI leaves with ${mode} base import`, '---',
-    '- launchApp:', '    clearState: true', ...waitForPixelLauncher,
+    '- launchApp:', '    clearState: true', ...waitForPixelLauncher, ...resumeKitchenScene,
     '- extendedWaitUntil:', '    visible:', '      id: ui59-enter', '    timeout: 90000'];
   const tap = (key, value) => flow.push('- tapOn:', `    ${key}: ${JSON.stringify(value)}`);
   const see = (key, value) => flow.push('- assertVisible:', `    ${key}: ${JSON.stringify(value)}`);
@@ -61,7 +61,7 @@ export function expo59NativeFlow(mode) {
   // Compose leaves the covered button in the accessibility tree. A tap on
   // its reported center can otherwise press the Android space bar.
   flow.push('- runFlow:', '    when:', '      platform: Android', '    commands:', '      - hideKeyboard');
-  reach('id', 'ui59-finish-note');
+  see('id', 'ui59-finish-note');
   tap('id', 'ui59-finish-note');
   reach('id', 'ui59-note-result');
   see('text', '^Note: ' + input + '$');
@@ -163,6 +163,7 @@ export async function proveWebUI({ consumer, tools, webDirectory, output }) {
       await page.getByRole('radio', { name: 'JSON format' }).click();
       await sees('Format JSON');
       await id('note').fill(input);
+      await click('finish-note');
       await sees('Note: ' + input);
       rendered.push(...directLeaves.slice(0, 5));
 
