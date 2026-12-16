@@ -101,3 +101,10 @@ test('the assembled release matches the native producer before review', () => {
     assert.ok(review.text.includes('/release/' + file));
   }
 });
+
+test('only obsolete candidate pushes can cancel each other, never a release dispatch or tag', () => {
+  const candidate = "github.event_name == 'push' && github.ref == 'refs/heads/v2/verify-candidate'";
+  assert.ok(release.includes("group: ${{ " + candidate + " && 'tron-v2-candidate-checks' || format('release-{0}', github.ref) }}"));
+  assert.ok(release.includes("cancel-in-progress: ${{ " + candidate + " }}"));
+  assert.ok(step('Show the exact review text only when owner approval is the last gate').text.includes('if: failure() && ' + candidate));
+});

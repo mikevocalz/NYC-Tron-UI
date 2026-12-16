@@ -21,8 +21,10 @@ permissions:
   pull-requests: read
 
 concurrency:
-  group: release-${{ github.ref }}
-  cancel-in-progress: false
+  # Obsolete dry runs cannot supply receipts for a newer commit. Keep tag
+  # builds and manual publication outside the cancellable candidate group.
+  group: ${{ github.event_name == 'push' && github.ref == 'refs/heads/v2/verify-candidate' && 'tron-v2-candidate-checks' || format('release-{0}', github.ref) }}
+  cancel-in-progress: ${{ github.event_name == 'push' && github.ref == 'refs/heads/v2/verify-candidate' }}
 
 jobs:
   # The release job needs the same gates a pull request needs: source tests,
@@ -252,6 +254,18 @@ jobs:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           VERSION: ${{ steps.version.outputs.version }}
         run: node tooling/release-readiness.mjs --version "$VERSION" --artifacts "$RUNNER_TEMP/release" --require-library --evidence "$RUNNER_TEMP/tested-library/evidence.json" --output "$RUNNER_TEMP/release/readiness.json"
+      - name: Show the exact review text only when owner approval is the last gate
+        if: failure() && github.event_name == 'push' && github.ref == 'refs/heads/v2/verify-candidate'
+        run: |
+          node --input-type=module <<'NODE'
+          import { appendFileSync, existsSync, readFileSync } from 'node:fs';
+          import { candidateReviewSummary } from './tooling/release-readiness.mjs';
+          const path = process.env.RUNNER_TEMP + '/release/readiness.json';
+          if (existsSync(path)) {
+            const summary = candidateReviewSummary(JSON.parse(readFileSync(path, 'utf8')));
+            if (summary) appendFileSync(process.env.GITHUB_STEP_SUMMARY, summary);
+          }
+          NODE
       - name: Retain the readiness result, including blocked stable candidates
         if: always()
         uses: actions/upload-artifact@v4

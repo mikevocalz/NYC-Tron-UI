@@ -20,6 +20,8 @@ for (const [scenario, expected, calls] of [
   ['kotlin-retry', 0, 3], ['kotlin-down', 41, 4], ['kotlin-first', 0, 2],
   ['kotlin-220', 0, 2], ['kotlin-module', 0, 4], ['kotlin-module-220', 0, 3],
   ['kotlin-module-build-failed', 29, 4], ['kotlin-unknown', 41, 1],
+  ['kotlin-module-mirror', 0, 5], ['kotlin-module-mirror-failed', 43, 5],
+  ['kotlin-module-wrong-build', 41, 4], ['kotlin-module-wrong-version', 41, 4],
   ['unknown-settings', 0, 2], ['other-jdk', 0, 2],
 ]) {
   test('Android Gradle recovery: ' + scenario, { skip: process.platform !== 'linux' }, t => {
@@ -63,6 +65,24 @@ if [[ "$SCENARIO" == kotlin-module* ]]; then
     grep -Fq "requested.version == '$version'" "$script"
     grep -Fq "useModule('org.jetbrains.kotlin:kotlin-gradle-plugin:$version')" "$script"
     if [[ "$SCENARIO" == kotlin-module-build-failed ]]; then exit 29; fi
+    if [[ "$attempt" == 5 ]]; then
+      [[ "$3" == -Porg.gradle.java.installations.auto-download=false ]]
+      grep -Fq "endsWith('node_modules/@react-native/gradle-plugin')" "$script"
+      grep -Fq "settings.pluginManagement.repositories.maven" "$script"
+      grep -Fq "repo.url = 'https://maven-central.storage-download.googleapis.com/maven2/'" "$script"
+      grep -Fq "includeVersionByRegex('org[.]jetbrains[.]kotlin', '.+', java.util.regex.Pattern.quote('$version'))" "$script"
+      if [[ "$SCENARIO" == kotlin-module-mirror-failed ]]; then exit 43; fi
+      exit 0
+    fi
+    if grep -Fq "storage-download" "$script"; then exit 31; fi
+    if [[ "$SCENARIO" == kotlin-module-mirror* || "$SCENARIO" == kotlin-module-wrong-* ]]; then
+      build=$(dirname "$SETTINGS")/build.gradle.kts
+      if [[ "$SCENARIO" == kotlin-module-wrong-build ]]; then build="$PWD/build.gradle.kts"; fi
+      if [[ "$SCENARIO" == kotlin-module-wrong-version ]]; then version=2.2.0; fi
+      echo "Build file '$build' line: 8"
+      echo "could not resolve plugin artifact 'org.jetbrains.kotlin:kotlin-gradle-plugin:$version'"
+      exit 41
+    fi
     exit 0
   fi
   echo "could not resolve plugin artifact 'org.jetbrains.kotlin.jvm:org.jetbrains.kotlin.jvm.gradle.plugin:$version'"

@@ -10,8 +10,8 @@ cleanup() {
 }
 trap cleanup EXIT
 # Maven Central can temporarily fail to serve the Kotlin plugin marker.
-# Retry only that resolution error, preserving the pinned version, repositories
-# and command arguments. A compiler or task failure must return immediately.
+# Retry only the pinned plugin resolution errors. A compiler or task failure
+# must return immediately.
 assemble() {
   local delay status version
   local marker=org.jetbrains.kotlin.jvm:org.jetbrains.kotlin.jvm.gradle.plugin
@@ -22,7 +22,7 @@ assemble() {
     fi
     if (( delay == 60 )); then
       # Each pinned JVM marker POM depends only on this exact Kotlin plugin.
-      # Resolve that module directly on the final attempt through Gradle's
+      # Resolve that module directly through Gradle's
       # existing plugin repositories. Leave all other requests untouched.
       echo "Resolving kotlin-gradle-plugin $version directly." >&2
       cat > "$tmp/kotlin.gradle" <<EOF
@@ -40,6 +40,29 @@ EOF
       return 0
     else
       status=$?
+    fi
+    if (( delay == 60 )) &&
+       grep -Fq "Build file '$(cd .. && pwd -P)/node_modules/@react-native/gradle-plugin/build.gradle.kts'" "$tmp/log" &&
+       grep -Fq "could not resolve plugin artifact 'org.jetbrains.kotlin:kotlin-gradle-plugin:$version'" "$tmp/log"; then
+      # The marker and its direct dependency can both hit the same outage.
+      # Use Google's Central mirror first for that Kotlin release in RN's
+      # included plugin build only. Keep Gradle verification and all other
+      # repositories, versions and build arguments intact.
+      echo "Retrying React Native's Kotlin $version plugin with the Maven Central mirror." >&2
+      cat >> "$tmp/kotlin.gradle" <<EOF
+gradle.beforeSettings { settings ->
+  if (settings.settingsDir.toPath().endsWith('node_modules/@react-native/gradle-plugin')) {
+    settings.pluginManagement.repositories.maven { repo ->
+      repo.url = 'https://maven-central.storage-download.googleapis.com/maven2/'
+      repo.content { filter ->
+        filter.includeVersionByRegex('org[.]jetbrains[.]kotlin', '.+', java.util.regex.Pattern.quote('$version'))
+      }
+    }
+  }
+}
+EOF
+      ./gradlew "$@"
+      return $?
     fi
     if grep -Fq "could not resolve plugin artifact '$marker:2.3.21'" "$tmp/log"; then
       version=2.3.21

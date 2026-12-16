@@ -302,7 +302,8 @@ jobs:
         run: |
           set -o pipefail
           mkdir -p "$RUNNER_TEMP/ip"
-          npm run build 2>&1 | tee "$RUNNER_TEMP/ip/build.log"
+          log="$RUNNER_TEMP/ip/build.log"
+          bash "$GITHUB_WORKSPACE/tooling/macos-appkit/build-spark.sh" "$log" || { status=$?; tail -c 32768 "$log"; exit "$status"; }
       - name: Render Button in the native app
         run: |
           node tooling/desktop-lane/run-macos.mjs "$RUNNER_TEMP/consumer" "$RUNNER_TEMP/ip/run"
@@ -315,6 +316,7 @@ jobs:
           retention-days: 14
           path: |
             ${{ runner.temp }}/ip/record.json
+            ${{ runner.temp }}/ip/build.log*
             ${{ runner.temp }}/ip/run/
             ${{ runner.temp }}/consumer/package.json
             ${{ runner.temp }}/consumer/package-lock.json

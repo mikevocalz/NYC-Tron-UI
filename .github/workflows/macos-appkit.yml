@@ -45,7 +45,7 @@ jobs:
           corepack pnpm install --frozen-lockfile --ignore-scripts
       - name: Build and pack core with release provenance
         run: |
-          node --test tooling/macos-appkit/shared-archives.test.mjs tooling/macos-appkit/driver-client.test.mjs tooling/macos-appkit/driver-transport.test.mjs tooling/macos-appkit/patch-expo-device-name.test.mjs
+          node --test tooling/macos-appkit/build-spark.test.mjs tooling/macos-appkit/shared-archives.test.mjs tooling/macos-appkit/driver-client.test.mjs tooling/macos-appkit/driver-transport.test.mjs tooling/macos-appkit/patch-expo-device-name.test.mjs
           corepack pnpm --filter @nyc-tron/core build
           node tooling/pack-release.mjs "$RUNNER_TEMP/appkit-shared" --packages core
       - uses: actions/upload-artifact@v4
@@ -126,7 +126,7 @@ jobs:
           mkdir -p "$(dirname "$APPKIT_BUILD_LOG")"
           test ! -e "$APPKIT_BUILD_LOG"
           build_status=0
-          (set -o noclobber; npm run build > "$APPKIT_BUILD_LOG" 2>&1) || build_status=$?
+          bash "$GITHUB_WORKSPACE/tooling/macos-appkit/build-spark.sh" "$APPKIT_BUILD_LOG" || build_status=$?
           export APPKIT_BUILD_EXIT_CODE="$build_status"
           reporting_status=0
           node --input-type=module <<'NODE' || reporting_status=$?
@@ -316,7 +316,8 @@ jobs:
         run: |
           set -o pipefail
           mkdir -p "$RUNNER_TEMP/ui-coverage-macos"
-          npm run build 2>&1 | tee "$RUNNER_TEMP/ui-coverage-macos/build.log"
+          log="$RUNNER_TEMP/ui-coverage-macos/build.log"
+          bash "$GITHUB_WORKSPACE/tooling/macos-appkit/build-spark.sh" "$log" || { status=$?; tail -c 32768 "$log"; exit "$status"; }
       - name: Render every export in the native app
         run: node tooling/desktop-lane/run-macos.mjs "$RUNNER_TEMP/ui-coverage-consumer" "$RUNNER_TEMP/ui-coverage-macos/run"
       - name: Retain coverage evidence
