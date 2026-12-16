@@ -114,24 +114,33 @@ export function Dialog({
     }
     const enqueueFocus=()=>{
       if(focusFrame.current!==null)cancelAnimationFrame(focusFrame.current);
-      const focusPanel=(attempt:number)=>{
+      // RN Web switches the modal role before the outgoing focus trap's
+      // passive cleanup. Back off on redirects so a high refresh rate cannot
+      // exhaust recovery before React has had a chance to release the trap.
+      const delays=[16,32,64,128];
+      let retryAt=0,attempt=0;
+      const focusPanel=(now:number)=>{
         focusFrame.current=null;
         const root=node();
         if(!root||!latest.current.open)return;
         if(host?.getAttribute&&host.getAttribute("role")!=="dialog")return;
         const active=root.ownerDocument.activeElement;
         if(attempt>0&&active!==root&&root.contains(active))return;
-        const preferred=initialFocusRef?.current;
-        if(preferred&&typeof preferred.focus==="function")preferred.focus();
-        else (stops()[0]??root).focus();
-        // The outgoing RN Web trap can redirect both the opening frame
-        // and the next one before React runs its passive cleanup.
-        const focused=root.ownerDocument.activeElement;
-        if(attempt<2&&(focused===root||!root.contains(focused))){
-          focusFrame.current=requestAnimationFrame(()=>focusPanel(attempt+1));
+        if(now<retryAt){
+          focusFrame.current=requestAnimationFrame(focusPanel);
+          return;
         }
+        const preferred=initialFocusRef?.current;
+        const target=preferred&&typeof preferred.focus==="function"?preferred:stops()[0]??root;
+        target.focus?.();
+        const focused=root.ownerDocument.activeElement;
+        if(focused===target||focused!==root&&root.contains(focused))return;
+        const delay=delays[attempt++];
+        if(delay===undefined)return;
+        retryAt=now+delay;
+        focusFrame.current=requestAnimationFrame(focusPanel);
       };
-      focusFrame.current=requestAnimationFrame(()=>focusPanel(0));
+      focusFrame.current=requestAnimationFrame(focusPanel);
     };
     // RN Web runs onShow before switching its active modal. The previous
     // modal still intercepts focus until the new wrapper gets its dialog role.

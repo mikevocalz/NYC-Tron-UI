@@ -229,3 +229,34 @@ test("an intercepted confirmation yields to Shift+Tab before the next focus requ
   await page.keyboard.press("Escape");
   await expect(opener).toBeFocused();
 });
+
+test("Cancel takes focus after the outgoing modal releases its capture listeners",async({page})=>{
+  await page.goto("/dialog-titleless");
+  await page.getByRole("button",{name:"Open modal route"}).click();
+  const opener=page.getByRole("button",{name:"Request delete"});
+  await opener.evaluate(trigger=>{
+    const remove=document.removeEventListener;
+    const pending=[];
+    // Keep the real RN Web focus trap through four paint opportunities.
+    // Do not direct focus or send a key while the listeners overlap.
+    document.removeEventListener=function(type,listener,capture){
+      if(type!=="focus"||capture!==true)return remove.call(this,type,listener,capture);
+      pending.push(listener);
+      if(pending.length!==1)return;
+      let frames=4;
+      const release=()=>{
+        if(--frames>0)return requestAnimationFrame(release);
+        document.removeEventListener=remove;
+        for(const held of pending)remove.call(document,"focus",held,true);
+        trigger.setAttribute("data-trap","released");
+      };
+      requestAnimationFrame(release);
+    };
+  });
+  await opener.click();
+  await expect(opener).toHaveAttribute("data-trap","released");
+  await expect(page.getByRole("alertdialog").getByRole("button",{name:"Cancel"})).toBeFocused();
+  await page.keyboard.press("Enter");
+  await expect(page.getByTestId("cancel-count")).toHaveText("1");
+  await expect(opener).toBeFocused();
+});
