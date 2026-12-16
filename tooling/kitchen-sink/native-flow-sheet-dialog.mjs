@@ -68,7 +68,9 @@ export function sheetDialogNativeFlow(platform = 'ios') {
   id('assertVisible', keyboard);
   add(`- inputText: ${quote(SHEET_DRAFT.departure)}`);
   value('kitchen-sheet-departure', SHEET_DRAFT.departure);
-  scroll('kitchen-sheet-destination');
+  // XCTest can report Destination as visible behind the keyboard. A tap
+  // there leaves Starting point focused and appends the second value to it.
+  scroll('kitchen-sheet-destination', 'DOWN', platform === 'ios');
   tap('kitchen-sheet-destination');
   id('assertVisible', keyboard);
   add(`- inputText: ${quote(SHEET_DRAFT.destination)}`);
