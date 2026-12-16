@@ -34,7 +34,7 @@ permissions:
   contents: read
 
 env:
-  KITCHEN_QUALIFY_EXPO_59: ${{ github.head_ref == 'v2/expo-59-qualification' || inputs.qualification == true }}
+  KITCHEN_QUALIFY_EXPO_59: ${{ inputs.qualification == true }}
 
 jobs:
   candidate:

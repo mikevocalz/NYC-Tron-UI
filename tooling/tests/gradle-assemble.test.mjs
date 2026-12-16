@@ -17,7 +17,9 @@ function reactNativeSettings() {
 
 for (const [scenario, expected, calls] of [
   ['local', 0, 2], ['compiler-error', 17, 1], ['failed-rebuild', 37, 2],
-  ['kotlin-retry', 0, 3], ['kotlin-down', 41, 4], ['kotlin-first', 0, 2], ['kotlin-220', 0, 2], ['kotlin-unknown', 41, 1],
+  ['kotlin-retry', 0, 3], ['kotlin-down', 41, 4], ['kotlin-first', 0, 2],
+  ['kotlin-220', 0, 2], ['kotlin-module', 0, 4], ['kotlin-module-220', 0, 3],
+  ['kotlin-module-build-failed', 29, 4], ['kotlin-unknown', 41, 1],
   ['unknown-settings', 0, 2], ['other-jdk', 0, 2],
 ]) {
   test('Android Gradle recovery: ' + scenario, { skip: process.platform !== 'linux' }, t => {
@@ -47,10 +49,24 @@ fi
 if [[ "$SCENARIO" == kotlin-first ]]; then
   grep -q foojay "$SETTINGS"
   if [[ "$attempt" == 2 ]]; then exit 0; fi
-elif [[ $# == 2 ]]; then
+elif [[ $# == 2 && "$SCENARIO" != kotlin-module-220 ]]; then
   echo "Settings file '$SETTINGS' line: 16"
   echo "could not resolve plugin artifact 'org.gradle.toolchains.foojay-resolver-convention:org.gradle.toolchains.foojay-resolver-convention.gradle.plugin:1.0.0'"
   exit 1
+fi
+if [[ "$SCENARIO" == kotlin-module* ]]; then
+  version=2.3.21
+  if [[ "$SCENARIO" == kotlin-module-220 ]]; then version=2.2.0; fi
+  if [[ "$*" == *"--init-script "* ]]; then
+    script="\${!#}"
+    grep -Fq "requested.id.id == 'org.jetbrains.kotlin.jvm'" "$script"
+    grep -Fq "requested.version == '$version'" "$script"
+    grep -Fq "useModule('org.jetbrains.kotlin:kotlin-gradle-plugin:$version')" "$script"
+    if [[ "$SCENARIO" == kotlin-module-build-failed ]]; then exit 29; fi
+    exit 0
+  fi
+  echo "could not resolve plugin artifact 'org.jetbrains.kotlin.jvm:org.jetbrains.kotlin.jvm.gradle.plugin:$version'"
+  exit 41
 fi
 if [[ "$SCENARIO" == kotlin-down || "$SCENARIO" == kotlin-first || ( "$SCENARIO" == kotlin-retry && "$attempt" == 2 ) ]]; then
   echo "could not resolve plugin artifact 'org.jetbrains.kotlin.jvm:org.jetbrains.kotlin.jvm.gradle.plugin:2.3.21'"
@@ -81,4 +97,15 @@ test('the installed native consumer uses the same guarded Gradle path for the AP
   assert.ok(workflow.includes(command + 'assembleDebug --no-daemon --stacktrace'));
   assert.ok(workflow.includes(command + ':nyc-tron-native-charts:dependencies --configuration debugRuntimeClasspath'));
   assert.ok(workflow.includes('com.patrykandpatrick.vico:compose-m3:3.2.3'));
+});
+
+test('Vico verification rejects unresolved and redirected dependency rows', { skip: process.platform !== 'linux' }, () => {
+  const workflow = readFileSync(new URL('../../.github/workflows/native-controls-port.yml', import.meta.url), 'utf8');
+  const step = workflow.split('name: Vico resolved at the pinned version')[1].split('      - name:')[0];
+  assert.match(step, /shell: bash/); // GitHub supplies -eo pipefail for explicit bash.
+  const expression = step.match(/awk '([^']+)'/)[1];
+  for (const [suffix, status] of [['', 0], [' (*)', 0], [' FAILED', 1], [' (c)', 1], [' -> 3.2.4', 1], ['0', 1]]) {
+    const input = '+--- com.patrykandpatrick.vico:compose-m3:3.2.3' + suffix + '\n';
+    assert.equal(spawnSync('awk', [expression], { input }).status, status, suffix);
+  }
 });

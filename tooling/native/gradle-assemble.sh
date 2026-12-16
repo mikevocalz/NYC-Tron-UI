@@ -13,19 +13,41 @@ trap cleanup EXIT
 # Retry only that resolution error, preserving the pinned version, repositories
 # and command arguments. A compiler or task failure must return immediately.
 assemble() {
-  local delay status
+  local delay status version
+  local marker=org.jetbrains.kotlin.jvm:org.jetbrains.kotlin.jvm.gradle.plugin
   for delay in 0 20 60; do
     if (( delay )); then
       echo "Kotlin plugin resolution failed. Retrying in ${delay}s." >&2
       sleep "$delay"
+    fi
+    if (( delay == 60 )); then
+      # Each pinned JVM marker POM depends only on this exact Kotlin plugin.
+      # Resolve that module directly on the final attempt through Gradle's
+      # existing plugin repositories. Leave all other requests untouched.
+      echo "Resolving kotlin-gradle-plugin $version directly." >&2
+      cat > "$tmp/kotlin.gradle" <<EOF
+gradle.beforeSettings { settings ->
+  settings.pluginManagement.resolutionStrategy.eachPlugin { details ->
+    if (details.requested.id.id == 'org.jetbrains.kotlin.jvm' && details.requested.version == '$version') {
+      details.useModule('org.jetbrains.kotlin:kotlin-gradle-plugin:$version')
+    }
+  }
+}
+EOF
+      set -- "$@" --refresh-dependencies --init-script "$tmp/kotlin.gradle"
     fi
     if ./gradlew "$@" 2>&1 | tee "$tmp/log"; then
       return 0
     else
       status=$?
     fi
-    grep -Fq -e "could not resolve plugin artifact 'org.jetbrains.kotlin.jvm:org.jetbrains.kotlin.jvm.gradle.plugin:2.3.21'" \
-      -e "could not resolve plugin artifact 'org.jetbrains.kotlin.jvm:org.jetbrains.kotlin.jvm.gradle.plugin:2.2.0'" "$tmp/log" || return "$status"
+    if grep -Fq "could not resolve plugin artifact '$marker:2.3.21'" "$tmp/log"; then
+      version=2.3.21
+    elif grep -Fq "could not resolve plugin artifact '$marker:2.2.0'" "$tmp/log"; then
+      version=2.2.0
+    else
+      return "$status"
+    fi
   done
   return "$status"
 }

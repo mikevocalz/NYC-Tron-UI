@@ -251,11 +251,14 @@ jobs:
           tr -d '\000' < /tmp/services-apk/AndroidManifest.xml | grep -aq 'nyctron.files' \
             || { echo "NYCTronFileProvider authority not merged into the app manifest"; exit 1; }
       - name: Vico resolved at the pinned version
+        shell: bash
         working-directory: ${{ runner.temp }}/nyc-tron-native-consumer/app/android
         run: |
           bash "$GITHUB_WORKSPACE/tooling/native/gradle-assemble.sh" :nyc-tron-native-charts:dependencies --configuration debugRuntimeClasspath --no-daemon \
             | tee /tmp/charts-deps.txt
-          grep -q 'com.patrykandpatrick.vico:compose-m3:3.2.3' /tmp/charts-deps.txt
+          awk '$2 == "com.patrykandpatrick.vico:compose-m3:3.2.3" &&
+               (NF == 2 || (NF == 3 && $3 == "(*)")) { found=1 }
+               END { exit !found }' /tmp/charts-deps.txt
       - name: Install the pinned official native UI test driver
         run: |
           node tooling/native/install-maestro.mjs "$RUNNER_TEMP/nyc-tron-maestro"
