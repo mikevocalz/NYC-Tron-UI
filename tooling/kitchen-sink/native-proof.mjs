@@ -273,7 +273,7 @@ export function proveNative({ consumer, platform, device, app, after, maestro, o
   if (sheetDialog) return proveSheetDialog({ device, platform, maestro, output, candidate, transport });
   for (const mode of MODES) {
     const directory = join(output, mode);
-    const run = runMaestroFlow({ device, platform, directory, maestro, transport, source: nativeFlow(mode, { hostedAndroid: Boolean(transport) }), label: `${platform}/${mode}` });
+    const run = runMaestroFlow({ device, platform, directory, maestro, transport, source: nativeFlow(mode, { platform, hostedAndroid: Boolean(transport) }), label: `${platform}/${mode}` });
     const { executionTarget } = run;
     const image = screenshot(directory, `kitchen-${mode}-retained-shell`);
     stages.push({ importMode: mode, ...run.verdict, ...(executionTarget ? { executionTarget } : {}),

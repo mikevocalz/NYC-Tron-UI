@@ -2,13 +2,19 @@ import { closeHostedPixelLauncher, kitchenLaunchWith, waitForPixelLauncher } fro
 import { isMainModule } from '../library-components.mjs';
 import { APP_ID, DRAFT, MODES } from './contracts.mjs';
 
-export function nativeFlow(mode, { hostedAndroid = false } = {}) {
+export function nativeFlow(mode, { hostedAndroid = false, platform } = {}) {
   if (!MODES.includes(mode)) throw new Error('Choose direct or root imports');
   const launcherAction = hostedAndroid ? closeHostedPixelLauncher : waitForPixelLauncher;
   const flow = [`appId: ${APP_ID}`, `name: Kitchen sink ${mode} imports`, '---', ...kitchenLaunchWith(launcherAction),
     '- assertVisible: "10 public imports resolve to 5 component identities."'];
   const visible = (id, text, extra = []) => flow.push('- assertVisible:', `    id: ${id}`, ...(text ? [`    text: ${JSON.stringify(text)}`] : []), ...extra.map(s => '    ' + s));
-  const seek = (selector, direction, forTap) => flow.push('- scrollUntilVisible:', '    element:', `      ${selector}`, `    direction: ${direction}`, '    timeout: 30000', '    visibilityPercentage: 100', `    centerElement: ${forTap}`);
+  const seek = (selector, direction, forTap) => {
+    // On a busy simulator one field lookup and swipe took 56 seconds.
+    // Allow the next lookup to confirm placement before typing.
+    const timeout = platform === 'ios' && selector === 'id: field-editable' ? 120000 : 30000;
+    flow.push('- scrollUntilVisible:', '    element:', `      ${selector}`, `    direction: ${direction}`,
+      `    timeout: ${timeout}`, '    visibilityPercentage: 100', `    centerElement: ${forTap}`);
+  };
   const railSelector = text => `text: ${JSON.stringify(`^${text}$`)}`;
   const scroll = (id, direction = 'DOWN') => seek(`id: ${id}`, direction, false);
   const scrollRailItem = (text, direction = 'DOWN') => seek(railSelector(text), direction, false);
