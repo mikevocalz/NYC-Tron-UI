@@ -7,7 +7,12 @@ version per tag.
 
 ## [Unreleased]
 
-### 2.0.0-rc.1
+## [2.0.0-alpha.1]
+
+- Added Sheet presentation, dismissal and snapping controls, keyboard-aware scrolling, titleless dialogs and a route-local alert host.
+- Preserved caller accessibility text and input styles in TextField. Button now retains a minimum target when its visual styles are replaced.
+- Fixed keyboard navigation in rails, inherited layout direction in NavigationShell and focus recovery after nested confirmations.
+- Qualified the Expo UI 59.0.0 peer with React Native 0.89.0 in the installed UI and adapter consumers. The workspace stays on Expo 58.
 
 - Added adaptive layouts and spatial packages for Android XR, PICO, Quest and visionOS alongside shared spatial contracts.
 - Fixed keyboard focus in nested overlays, navigation during text composition and the rendering of collapsed labels.

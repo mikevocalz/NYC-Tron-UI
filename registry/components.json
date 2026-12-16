@@ -14,7 +14,7 @@
   "inputs": [
     {
       "path": "docs/library/components.json",
-      "sha256": "3af89759560481813665c30523d303d7d053d136cac1fd9c46f6f3488bdd60e0"
+      "sha256": "89884018a7635e40c42927c2fa14b2c35ea018d824dba6777c7f7f99740ebd25"
     }
   ],
   "ownerConfirmation": "confirmed",
