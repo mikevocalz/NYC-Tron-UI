@@ -1,4 +1,5 @@
 import { spawn, spawnSync } from "node:child_process";
+import { commandFailureDetail } from "./command-diagnostics.mjs";
 import { createHash } from "node:crypto";
 import { appendFileSync, closeSync, existsSync, mkdirSync, openSync, readFileSync, readdirSync, realpathSync, writeFileSync } from "node:fs";
 import { dirname, join, resolve, sep } from "node:path";
@@ -32,11 +33,11 @@ function run(file, args, { optional = false, timeout = 30000, log, cwd, extraEnv
   const started = Date.now();
   const result = spawnSync(file, args, { cwd, env: { ...env, ...extraEnv }, encoding: "utf8", timeout, maxBuffer: 32 * 1024 * 1024 });
   appendFileSync(join(output, "commands.jsonl"), JSON.stringify({ file, args, elapsedMs: Date.now() - started,
-    status: result.status, error: result.error?.message }) + "\n");
+    status: result.status, signal: result.signal, error: result.error?.message }) + "\n");
   if (log) writeFileSync(join(output, log), (result.stdout ?? "") + (result.stderr ?? ""));
   if (result.error || result.status !== 0) {
     if (optional) return "";
-    throw new Error(file + " failed: " + (result.error?.message ?? result.stderr?.slice(-4000) ?? result.status));
+    throw new Error(file + " failed: " + commandFailureDetail(result));
   }
   return result.stdout;
 }
@@ -161,7 +162,7 @@ try {
     run(adb, [...args, "install", "-r", artifact], { timeout: 120000, log: "install.log" });
     stopApp = () => { run(adb, [...args, "shell", "am", "force-stop", bundle], { optional: true }); };
     launch = () => { stopApp(); run(adb, [...args, "shell", "am", "start", "-n", bundle + "/.MainActivity"]); };
-    recoverAndroidTransport = async () => {
+    recoverAndroidTransport = async name => {
       await waitFor(() => run(adb, [...args, "get-state"], { optional: true, timeout: 5000 }).trim() === "device" &&
         run(adb, [...args, "shell", "getprop", "sys.boot_completed"], { optional: true, timeout: 5000 }).trim() === "1",
       "the same Android emulator's actual ADB transport", 60000);
@@ -178,7 +179,7 @@ try {
         return /^\d+(?:\s+\d+)*$/.test(pid) && activity.split(/\r?\n/).some(line =>
           /(?:topResumedActivity|mResumedActivity)/.test(line) && line.includes(bundle + "/.MainActivity"));
       }, "the same Android candidate's resumed Activity", 30000);
-      const file = "android-transport-recovery-ready.json";
+      const file = (name === "settings" ? "" : name + "-") + "android-transport-recovery-ready.json";
       writeFileSync(join(output, file), JSON.stringify({ platform, deviceId, appId: bundle, pid, reverse,
         resumedActivity: activity.split(/\r?\n/).filter(line => /(?:topResumedActivity|mResumedActivity)/.test(line)),
         observedAt: new Date().toISOString() }, null, 2) + "\n");
@@ -228,7 +229,7 @@ try {
       classify: () => initialTransportFailure(name),
       recover: async (eligibility, error) => {
         recoveryReceipt = retainInitialUiTransportFailure({ output, flow: name, eligibility, error, sourceCommit: revision, nativeArtifact });
-        if (platform === "android") recoveryReceipt.readiness = await recoverAndroidTransport();
+        if (platform === "android") recoveryReceipt.readiness = await recoverAndroidTransport(name);
         // The app counted the OS-cancelled stroke; its counters only reset with a
         // fresh process. Same installed binary and Metro session, no data reset.
         if (name === "pointer") { launch(); recoveryReceipt.relaunch = "simctl launch --terminate-running-process"; }
@@ -248,8 +249,7 @@ try {
   }
   stopApp(); await stopMetro();
   await startMetro("library"); launch();
-  // These are partial A-01/A-02 fixture obligations, not complete row or engine
-  // acceptance. No recovery rule is extended to the new workspace flows.
+  // Require each workspace action to succeed on the first attempt.
   const observations = [];
   const observeWorkspace = (name, labels, screenshots) => {
     let tree;
@@ -279,10 +279,10 @@ try {
     schema: 1, status: "passed", platform, revision, stages,
     provenance: { ...host, nativeArtifact, ...(launcher ? { launcherSha256: hash(launcher) } : {}), sourceCommit: revision, maestro: MAESTRO,
       installedPackages: json(join(consumer, "installed-packages.json")), bundleWarmups, transportRecoveries },
-    workspacePilot: { scope: "Controlled native fixture only; partial row obligations, no Rust rendering or processing proof",
-      rows: ["A-01", "A-02"], obligations: ["A01.mode-identity", "A01.document-return", "A02.save-color-layout"],
+    workspacePilot: { scope: "WorkspaceHost and WorkspacePresetSwitcher in the installed library fixture",
+      checks: ["mode-identity", "document-return", "save-color-layout"],
       acceptance: "unverified", observations: "workspace-observations.json", observationsSha256: hash(join(output, "workspace-observations.json")),
-      notCovered: ["remaining A-01/A-02 obligations", "A-03 dock targets", "A-04 splitter/minimum/hinge behavior", "iPad-specific execution"] },
+      notCovered: ["other modes", "dock targets", "splitters and hinges", "iPad-specific execution"] },
     input: platform === "android" ? "Maestro OS touch plus Android touch-down/Home cancellation" : "Maestro XCTest OS touch",
     manualGates: ["physical pen pressure/tilt/hover", "physical palm rejection", "VoiceOver/TalkBack spoken output",
       ...(platform === "ios" ? ["active iOS touch cancellation by OS interruption"] : [])],

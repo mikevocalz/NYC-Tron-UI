@@ -34,9 +34,13 @@ import { NativeNavigationRail } from "@nyc-tron/native-navigation/NativeNavigati
 The selected destination sits on a fully rounded pill on every renderer:
 a SwiftUI `Capsule`, Material 3's own `CornerFull` rail indicator, and a
 `borderRadius: 9999` pill on web. Its fill is `indicatorColor` from the app
-theme. Without one, `defaultIndicatorColor(activeColor)` uses the active color
-at 15% alpha for `#RRGGBB` tokens; other formats fall back to the platform
-default on native and no fill on web.
+theme. Without one, SwiftUI and Compose apply 15% opacity to their resolved
+active color. The bridge leaves the fill unset so Android never reads a
+browser-style `#RRGGBBAA` value as Android's `#AARRGGBB`. The browser uses
+`defaultIndicatorColor(activeColor)` to add 15% alpha to a `#RRGGBB` token and
+leaves the fill unset for other formats. An explicit fill goes to the selected
+renderer unchanged. Use opaque six-digit hex values when sharing color tokens
+across hosts.
 
 No route state, display identity inference, theme CSS, raw HTML, WebView,
 Rust/Tally engine or video/audio module is bundled. Required native module
@@ -64,6 +68,18 @@ For a React Native row containing content followed by the rail, use
 `flexDirection: I18nManager.isRTL ? "row-reverse" : "row"` to keep the rail
 physically right while preserving RTL text. This component does not infer
 hardware or fold bounds.
+
+### Browser keyboard
+
+The contained web rail is a vertical tablist. Tab enters at the selected
+enabled destination, or the first enabled destination when there is no
+enabled selection. Up and Down wrap past disabled items in both reading
+directions. Home and End move to the first and last enabled tabs. Enter and
+Space request selection, while moving focus alone leaves the caller's route
+untouched. A tab scrolled out of view is revealed on focus. When the focused
+destination is disabled or removed, focus returns to the selected or first
+enabled tab without taking focus from another control. A fully disabled rail
+has no Tab stop.
 
 ### Hinges and dual screens
 

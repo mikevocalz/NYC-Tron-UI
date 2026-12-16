@@ -126,6 +126,22 @@ test("both installed native jobs require the real UI runner and retain semantic 
   assert.doesNotMatch(workflow, /continue-on-error:\s*true/);
 });
 
+import { pointToReversedMetro } from "../native/android-debug-metro.mjs";
+
+test("generated debug host uses the Metro tunnel before React Native starts", () => {
+  const template = "package com.nyctron.instruments.example\nsuper.onCreate()\nloadReactNative(this)";
+  const app = pointToReversedMetro(template);
+  assert.match(app, /super\.onCreate\(\)[\s\S]+BuildConfig\.DEBUG[\s\S]+"debug_http_host", "127\.0\.0\.1:8081"[\s\S]+loadReactNative\(this\)/);
+  assert.throws(() => pointToReversedMetro(app));
+  assert.throws(() => pointToReversedMetro(template.replace("nyctron", "other")));
+  assert.throws(() => pointToReversedMetro(template.replace("loadReactNative(this)", "")));
+  for (const suite of ["media", "ui"]) {
+    const runner = readFileSync(new URL("../native/run-" + suite + "-acceptance.mjs", import.meta.url), "utf8");
+    assert.match(runner, /"reverse"/);
+    assert.match(runner, /8081/);
+  }
+});
+
 // Android exposes the modal group and the actual button under the same label.
 test("the workspace preset flow taps the named native save control, not the dialog label", () => {
   const flow = readFileSync(new URL("../native/ui-flows/workspace-preset.yaml", import.meta.url), "utf8");

@@ -56,7 +56,7 @@ test("dropdown caption names the picker for screen readers on every platform",()
  // iOS: SwiftUI Picker carries the label.
  assert.match(native,/<SwiftUIPicker label=\{label\}/);
  // Android: the exposed-dropdown anchor field carries it as contentDescription.
- assert.match(native,/semantics\(\{contentDescription:label\}\)/);
+ assert.match(native,/semantics\(\{contentDescription:hint\?label\+"\. "\+hint:label\}\)/);
  // Headed groups: SwiftUI Section on iOS, heading rows and dividers in the Material menu.
  assert.match(native,/<SwiftUISection key=\{"group:"\+index\} title=\{group\.heading\}>/);
  assert.match(native,/<HorizontalDivider key=\{"divider:"\+index\}\/>/);
@@ -112,9 +112,9 @@ test("tooltip: Compose TooltipBox on Android, accessibilityHint only on iOS, del
  assert.match(native,/<TooltipBox enableUserInput=\{!disabled\}/);
  assert.match(native,/if\(Platform\.OS!=="android"\)return <>\{anchor\}<\/>;/);
  assert.match(types,/iOS: there is no touch tooltip/);
- assert.match(web,/onPointerEnter=\{show\}/);
- assert.match(web,/onFocus=\{show\}/);
- assert.match(web,/key==="Escape"/);
+ assert.match(web,/onPointerEnter=.*enter\("hover"\)/);
+ assert.match(web,/onFocus=.*enter\("focus"\)/);
+ assert.match(web,/addEventListener\("keydown",onKeyDown,true\)/);
  assert.match(web,/role="tooltip"/);
  const {validateTooltipLabel}=await import("../src/components/Tooltip.types.ts");
  assert.equal(validateTooltipLabel("  Save  "),"Save");
@@ -156,7 +156,7 @@ test("Select resolves to the platform picker on native and the token combobox on
   const native=readFileSync(new URL("../src/components/Select.native.tsx",import.meta.url),"utf8");
   assert.match(native,/<NativeDropdown /);
   // Placeholder and per-row disabled states keep the token combobox.
-  assert.match(native,/if\(!declared\|\|lockedRow\)return <TokenSelect/);
+  assert.match(native,/if\(!declared\|\|lockedRow\|\|unstyled\|\|triggerClassName!==undefined\)return <TokenSelect/);
   const web=readFileSync(new URL("../src/components/Select.web.tsx",import.meta.url),"utf8");
   assert.match(web,/from "@nyc-tron\/ui\/components\/Select"/);
 });

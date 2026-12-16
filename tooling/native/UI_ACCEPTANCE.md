@@ -44,17 +44,14 @@ the reusable controls still resolve from the installed release archives.
 `workspace-evidence.mjs` reads the fixture's complete accessibility label from
 the real native hierarchy. It rejects a missing/duplicate node, clipped JSON,
 lost edit, remounted canvas, wrong document/mode, incorrectly saved layout or
-duplicate save event. The original hierarchies, screenshots and JUnit reports
-remain alongside `workspace-observations.json`; the final runtime report hashes
-that observation file and names the three bounded obligations.
+duplicate save event. The runner retains the hierarchies, screenshots and
+JUnit reports alongside `workspace-observations.json`. The final runtime report
+records the SHA-256 digest of that file.
 
-This is partial A-01/A-02 controlled-fixture evidence only. The canvas counter
-does not prove rendering or a Rust/Forge document operation. It does not cover
-all modes/panel identities, A-03 dock targets, A-04 splitter/minimum/hinge
-behavior, iPad-specific execution or hardware accessibility. No acceptance
-status changes, and no transport-recovery rule extends to these workspace
-flows. Native execution of this pilot has not yet been performed; source and
-evidence-parser checks are separate from an actual device/simulator result.
+The fixture tests the library's workspace controls. Its canvas counter tracks
+mounts and edits. Rendering, other modes, dock targets, splitter and hinge
+behavior, iPad-specific execution and hardware accessibility remain outside
+these checks. The runner never retries workspace flows.
 
 The runner requires a matching `consumer.json` source revision and the installed
 release packages. A zero CLI exit must also produce one successful, unskipped
@@ -66,11 +63,17 @@ Command receipts, Metro logs, screenshots and failure hierarchies are retained
 when a gate fails. An older output directory cannot be reused as a new result.
 
 The Settings, Editor and (on iOS) Pointer flows each permit **one**
-evidence-bound transport recovery. On Android, only Settings qualifies: eligibility requires the initial
+evidence-bound transport recovery. On Android, Settings and Editor qualify: eligibility requires the initial
 launch command to fail with the target emulator's exact `device offline` error,
 before any app assertion. The runner waits for ADB and boot readiness, restores
 its Metro reverse mapping, and observes the same installed app's resumed
 Activity.
+
+Before the first Android Editor tap the flow checks for the debug build's
+one-time “Open debugger to view warnings.” notice. It records the overlay,
+closes it using its own bounds, and requires it to disappear. This leaves
+the app's assertions and all other warnings intact. The iOS driver skips
+this Android-only check.
 
 On iOS, eligibility covers only the flow's first tab tap and the assertion
 right after it. For Settings that is launch, `Library` visible, tap `Settings`,

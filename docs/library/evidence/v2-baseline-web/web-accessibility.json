@@ -1,0 +1,290 @@
+{
+  "schemaVersion": 1,
+  "kind": "accessibility",
+  "platform": "static",
+  "status": "passed",
+  "manifestSha256": "06017774a3dfd7c59b19d7027fecfc8021bd356dc1ecb5250af4ec3fa94de41f",
+  "candidate": {
+    "schemaVersion": 1,
+    "sourceCommit": "7f3205721196fa4ff7ceb1cbdc575ae9be0da19a",
+    "sourceDirty": false,
+    "version": "1.0.0-rc.3",
+    "archives": [
+      {
+        "package": "@nyc-tron/core",
+        "filename": "nyc-tron-core-1.0.0-rc.3.tgz",
+        "version": "1.0.0-rc.3",
+        "sha256": "6871303beee3056eeff37b03d669a712a6bf116eceda2deb9dc8d50d5401ad81",
+        "integrity": "sha512-98OpDq/fBnGPNy/Mip/cLL8dUYOkxI4aNGEHLzCzztpZKOGXQbIGUCHXMToMk9O0FisVFUnA7UdDIFZhEvcIsQ=="
+      },
+      {
+        "package": "@nyc-tron/ui",
+        "filename": "nyc-tron-ui-1.0.0-rc.3.tgz",
+        "version": "1.0.0-rc.3",
+        "sha256": "8587d4953236ba3f9d3db294955ac1b1ec2d302425cdab3ced548dd68d619777",
+        "integrity": "sha512-P85/Td7SZBvzAJxwQdNDtQ3Uw2Uz9+JtF6s3er/EObrlt1PEDwym6yz9CKyiTGbKPlfukJsGGQQ8u2SFthaPmA=="
+      }
+    ],
+    "installCommand": [
+      "npm",
+      "install",
+      "--allow-remote=all",
+      "--no-audit",
+      "--no-fund"
+    ]
+  },
+  "runner": {
+    "name": "playwright",
+    "version": "1.65.0",
+    "browser": "158.0.8127.18",
+    "node": "v24.22.3",
+    "command": "node tooling/kitchen-sink/web-proof.mjs --consumer <installed-consumer> --web-dir <consumer-web-export> --tools <browser-tools> --output <evidence.json>",
+    "testSource": "tooling/kitchen-sink/web-proof.mjs",
+    "testSha256": "cad0f5df998e37b60bdb0a1ef24012ce3dd9e7d92f775e3e5c2f57fc367a51e3",
+    "exitCode": 0,
+    "log": {
+      "path": "web.log",
+      "sha256": "c16c1d7df236fc517095027b971f480f3c80512ca00ce3eaf14fc7ad3cfe9c89"
+    },
+    "screenshots": [
+      {
+        "path": "kitchen-direct-rail-expanded-320.png",
+        "sha256": "816e75db36a2d704129442077703df3ff0180831d4a04eb911b2d45fe2f933d9"
+      },
+      {
+        "path": "kitchen-direct-light-320.png",
+        "sha256": "6da529af3b9c3977eed4f0f118c9c38a65aa06105e9bf5d1be50577bfd22c63c"
+      },
+      {
+        "path": "kitchen-direct-dark-320.png",
+        "sha256": "ad62811fcc882e93ca5c8a70f95dd2cf5282eae9e99f86e52454d7c7a7dd0b2c"
+      },
+      {
+        "path": "kitchen-root-rail-expanded-320.png",
+        "sha256": "816e75db36a2d704129442077703df3ff0180831d4a04eb911b2d45fe2f933d9"
+      },
+      {
+        "path": "kitchen-root-light-320.png",
+        "sha256": "6cca3e72af689bfdd2e585429c6c02f2c9b613947b243f3595a98af93715c6c2"
+      },
+      {
+        "path": "kitchen-root-dark-320.png",
+        "sha256": "17488b6b3affd1e5e63533143018a95b8a97f5af32bc254a847ccb7ccc96cd54"
+      }
+    ]
+  },
+  "testCommand": "node tooling/kitchen-sink/web-proof.mjs --consumer <installed-consumer> --web-dir <consumer-web-export> --tools <browser-tools> --output <evidence.json>",
+  "testSourceSha256": "cad0f5df998e37b60bdb0a1ef24012ce3dd9e7d92f775e3e5c2f57fc367a51e3",
+  "assertions": {
+    "passed": 124,
+    "failed": 0,
+    "skipped": 0
+  },
+  "artifacts": [
+    {
+      "path": "web-results.json",
+      "sha256": "56e32b8d96883e4cc16e29a9bba768dfdad1e91a01e1adc1fc7dd645033a2256"
+    }
+  ],
+  "cases": [
+    {
+      "importMode": "direct",
+      "appearance": "light",
+      "viewport": {
+        "width": 320,
+        "height": 900
+      },
+      "assertions": "five component state contracts plus retained draft, physical edge and theme selection",
+      "axeViolations": 0
+    },
+    {
+      "importMode": "direct",
+      "appearance": "dark",
+      "viewport": {
+        "width": 320,
+        "height": 900
+      },
+      "assertions": "five component state contracts plus retained draft, physical edge and theme selection",
+      "axeViolations": 0
+    },
+    {
+      "importMode": "root",
+      "appearance": "light",
+      "viewport": {
+        "width": 320,
+        "height": 900
+      },
+      "assertions": "five component state contracts plus retained draft, physical edge and theme selection",
+      "axeViolations": 0
+    },
+    {
+      "importMode": "root",
+      "appearance": "dark",
+      "viewport": {
+        "width": 320,
+        "height": 900
+      },
+      "assertions": "five component state contracts plus retained draft, physical edge and theme selection",
+      "axeViolations": 0
+    }
+  ],
+  "screenshots": [
+    "kitchen-direct-rail-expanded-320.png",
+    "kitchen-direct-light-320.png",
+    "kitchen-direct-dark-320.png",
+    "kitchen-root-rail-expanded-320.png",
+    "kitchen-root-light-320.png",
+    "kitchen-root-dark-320.png"
+  ],
+  "components": [
+    {
+      "symbol": "Button",
+      "status": "passed",
+      "imports": [
+        {
+          "path": "@nyc-tron/ui/components/Button",
+          "symbol": "Button",
+          "rendered": true,
+          "assertedStates": [
+            "enabled press",
+            "disabled",
+            "loading",
+            "variants"
+          ]
+        },
+        {
+          "path": "@nyc-tron/ui",
+          "symbol": "Button",
+          "rendered": true,
+          "assertedStates": [
+            "enabled press",
+            "disabled",
+            "loading",
+            "variants"
+          ]
+        }
+      ]
+    },
+    {
+      "symbol": "Card",
+      "status": "passed",
+      "imports": [
+        {
+          "path": "@nyc-tron/ui/components/Card",
+          "symbol": "Card",
+          "rendered": true,
+          "assertedStates": [
+            "raised",
+            "sunken",
+            "transparent"
+          ]
+        },
+        {
+          "path": "@nyc-tron/ui",
+          "symbol": "Card",
+          "rendered": true,
+          "assertedStates": [
+            "raised",
+            "sunken",
+            "transparent"
+          ]
+        }
+      ]
+    },
+    {
+      "symbol": "TextField",
+      "status": "passed",
+      "imports": [
+        {
+          "path": "@nyc-tron/ui/components/TextField",
+          "symbol": "TextField",
+          "rendered": true,
+          "assertedStates": [
+            "editable",
+            "helper",
+            "error",
+            "disabled",
+            "retained draft"
+          ]
+        },
+        {
+          "path": "@nyc-tron/ui",
+          "symbol": "TextField",
+          "rendered": true,
+          "assertedStates": [
+            "editable",
+            "helper",
+            "error",
+            "disabled",
+            "retained draft"
+          ]
+        }
+      ]
+    },
+    {
+      "symbol": "NavigationRail",
+      "status": "passed",
+      "imports": [
+        {
+          "path": "@nyc-tron/ui/components/NavigationRail",
+          "symbol": "NavigationRail",
+          "rendered": true,
+          "assertedStates": [
+            "selected",
+            "disabled item",
+            "collapsed labels",
+            "explicit physical edge"
+          ]
+        },
+        {
+          "path": "@nyc-tron/ui",
+          "symbol": "NavigationRail",
+          "rendered": true,
+          "assertedStates": [
+            "selected",
+            "disabled item",
+            "collapsed labels",
+            "explicit physical edge"
+          ]
+        }
+      ]
+    },
+    {
+      "symbol": "NavigationShell",
+      "status": "passed",
+      "imports": [
+        {
+          "path": "@nyc-tron/ui/components/NavigationRail",
+          "symbol": "NavigationShell",
+          "rendered": true,
+          "assertedStates": [
+            "left edge",
+            "right edge",
+            "RTL",
+            "retained child draft"
+          ]
+        },
+        {
+          "path": "@nyc-tron/ui",
+          "symbol": "NavigationShell",
+          "rendered": true,
+          "assertedStates": [
+            "left edge",
+            "right edge",
+            "RTL",
+            "retained child draft"
+          ]
+        }
+      ]
+    }
+  ],
+  "limits": [
+    "Automated accessibility scan is not a complete WCAG audit or screen-reader speech proof.",
+    "Dirty local source is not release-candidate evidence."
+  ],
+  "violations": 0,
+  "standards": [
+    "WCAG 2.1 AA"
+  ],
+  "scope": "Four actual rendered import/appearance cases scanned with WCAG 2.1 A/AA axe tags; manual and speech limits remain explicit."
+}

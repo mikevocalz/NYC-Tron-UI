@@ -1,0 +1,58 @@
+plugins {
+  id 'com.android.library'
+  id 'expo-module-gradle-plugin'
+}
+
+group = 'com.nyctron'
+version = '0.1.0'
+
+/*
+ * Expo Modules 2, like @nyc-tron/reserved-regions: `v2 true` applies the
+ * io.github.expo.modules.v2 compiler plugin, and the module is found through
+ * ExpoModulesV2ModuleList, so it stays out of "android.modules" in
+ * expo-module.config.json.
+ */
+expoModule {
+  canBePublished false
+  v2 true
+}
+
+android {
+  namespace "com.nyctron.spatialquest"
+  // The host app's NDK, so this probe and React Native share one libc++_shared.
+  ndkVersion rootProject.ext.has("ndkVersion") ? rootProject.ext.ndkVersion : "27.1.12297006"
+  defaultConfig {
+    versionCode 1
+    versionName "0.1.0"
+    externalNativeBuild {
+      cmake {
+        arguments "-DANDROID_STL=c++_shared"
+      }
+    }
+  }
+  buildFeatures {
+    // libopenxr_loader.so and the OpenXR headers come from the Khronos AAR.
+    prefab true
+  }
+  externalNativeBuild {
+    cmake {
+      path "src/main/cpp/CMakeLists.txt"
+    }
+  }
+}
+
+dependencies {
+  // ReactActivity (second panel), PermissionAwareActivity, LifecycleEventListener.
+  implementation 'com.facebook.react:react-android'
+  // HorizonOsDetector.isOnHorizonOs(Context): Meta's documented runtime check.
+  // It reads the horizonos.software.horizon_os and oculus.hardware.standalone_vr
+  // system features. Static library; it ships inside the app.
+  implementation 'com.meta.metavrx.util:util:1.0.0'
+  // metavr.os.Build.Version: API stubs only, Horizon OS supplies the classes.
+  compileOnly 'com.meta.metavr:metavr-os-jsdk:207'
+  // The same loader version as Viro's renderer (virocore viroreact/build.gradle,
+  // mikevocalz/viro PR #93). Viro's prebuilt renderer AAR also packs
+  // lib/*/libopenxr_loader.so with identical bytes, so an app with both needs
+  // the pickFirst the config plugin adds.
+  implementation 'org.khronos.openxr:openxr_loader_for_android:1.1.65'
+}
