@@ -8,6 +8,7 @@ import { MAESTRO, nativeElementCenter, parseHierarchy, requirePassedFlow, requir
 import { recordNativeArtifact } from "./native-artifact.mjs";
 import { warmNativeBundle } from "./metro-warmup.mjs";
 import { androidActivityProbe, classifyInitialUiTransportFailure, androidSessionLimits, maestroSessionLimits, retainInitialUiTransportFailure, withInitialUiTransportRecovery } from "./ui-transport.mjs";
+import { workspaceObservation, requireWorkspaceModeContinuity, requireWorkspaceDocumentReturn, requireWorkspacePresetSave } from "./workspace-evidence.mjs";
 
 const [platform, artifactInput, consumerInput] = process.argv.slice(2);
 if (!["ios", "android"].includes(platform) || !artifactInput || !consumerInput) {
@@ -253,10 +254,42 @@ try {
     host.cancelPointer(pointer);
     flow("pointer-cancel", ["Input source: touch. Last event: cancel."], ["pointer-cancel"]);
   }
+  stopApp(); await stopMetro();
+  await startMetro("library"); launch();
+  // Require each workspace action to succeed on the first attempt.
+  const observations = [];
+  const observeWorkspace = (name, labels, screenshots) => {
+    let tree;
+    try {
+      tree = flow(name, labels, screenshots);
+    } catch (cause) {
+      const logPath = join(output, name + "-maestro.log");
+      const detail = existsSync(logPath) ? readFileSync(logPath, "utf8").trim().slice(-4000) : "";
+      throw new Error(name + " failed: " + cause.message + (detail ? "\n" + detail : ""), { cause });
+    }
+    const state = workspaceObservation(tree);
+    observations.push({ name, hierarchy: name + "-hierarchy.json",
+      hierarchySha256: hash(join(output, name + "-hierarchy.json")), state });
+    writeFileSync(join(output, "workspace-observations.json"), JSON.stringify({ schemaVersion: 1,
+      sourceCommit: revision, platform, observedVia: "Maestro native accessibility hierarchy", observations }, null, 2) + "\n");
+    return state;
+  };
+  const workspaceBefore = observeWorkspace("workspace-baseline", ["Harbor", "Canvas edits 1"], ["workspace-baseline"]);
+  const workspaceColor = observeWorkspace("workspace-color", ["Harbor", "Canvas edits 1"], ["workspace-color"]);
+  requireWorkspaceModeContinuity(workspaceBefore, workspaceColor);
+  const workspaceReturned = observeWorkspace("workspace-return", ["Harbor", "Canvas edits 1"],
+    ["workspace-document-b", "workspace-document-return"]);
+  requireWorkspaceDocumentReturn(workspaceReturned);
+  const workspaceSaved = observeWorkspace("workspace-preset", ["Workspace preset: Custom layout copy", "Canvas edits 1"], ["workspace-preset"]);
+  requireWorkspacePresetSave(workspaceReturned, workspaceSaved);
   const report = {
     schema: 1, status: "passed", platform, revision, stages,
     provenance: { ...host, nativeArtifact, ...(launcher ? { launcherSha256: hash(launcher) } : {}), sourceCommit: revision, maestro: MAESTRO,
       installedPackages: json(join(consumer, "installed-packages.json")), bundleWarmups, transportRecoveries },
+    workspacePilot: { scope: "WorkspaceHost and WorkspacePresetSwitcher in the installed library fixture",
+      checks: ["mode-identity", "document-return", "save-color-layout"],
+      acceptance: "unverified", observations: "workspace-observations.json", observationsSha256: hash(join(output, "workspace-observations.json")),
+      notCovered: ["other modes", "dock targets", "splitters and hinges", "iPad-specific execution"] },
     input: platform === "android" ? "Maestro OS touch plus Android touch-down/Home cancellation" : "Maestro XCTest OS touch",
     manualGates: ["physical pen pressure/tilt/hover", "physical palm rejection", "VoiceOver/TalkBack spoken output",
       ...(platform === "ios" ? ["active iOS touch cancellation by OS interruption"] : [])],

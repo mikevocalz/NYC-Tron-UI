@@ -32,6 +32,27 @@ use the documented [native selectors](https://docs.maestro.dev/reference/selecto
 
 ## Evidence and limits
 
+### Partial workspace pilot
+
+After the existing reference and pointer flows, the runner starts the same
+clean installed consumer's authored `library` entry. Four additional Maestro
+flows establish a document-a edit, change to Color, visit document-b and return,
+then save the actual Color layout as a new preset. The existing host copier
+already includes `LibraryAcceptance`, `WorkspaceContinuityDemo` and its entry;
+the reusable controls still resolve from the installed release archives.
+
+`workspace-evidence.mjs` reads the fixture's complete accessibility label from
+the real native hierarchy. It rejects a missing/duplicate node, clipped JSON,
+lost edit, remounted canvas, wrong document/mode, incorrectly saved layout or
+duplicate save event. The runner retains the hierarchies, screenshots and
+JUnit reports alongside `workspace-observations.json`. The final runtime report
+records the SHA-256 digest of that file.
+
+The fixture tests the library's workspace controls. Its canvas counter tracks
+mounts and edits. Rendering, other modes, dock targets, splitter and hinge
+behavior, iPad-specific execution and hardware accessibility remain outside
+these checks. The runner never retries workspace flows.
+
 The runner requires a matching `consumer.json` source revision and the installed
 release packages. A zero CLI exit must also produce one successful, unskipped
 JUnit case per flow, actual PNG screenshots and a populated OS accessibility
