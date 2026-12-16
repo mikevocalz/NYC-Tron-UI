@@ -52,6 +52,11 @@ jobs:
           node-version: "24.19.0"
       - name: Validate actual XAML Fabric native bridge sources
         run: node --test packages/windows-fluent/rnw-fabric/tests/*.test.mjs
+      - name: Test drop completion and cancellation races
+        working-directory: packages/windows-fluent/rnw-fabric
+        run: |
+          c++ -std=c++17 -pthread -Wall -Wextra -Werror tests/drop-completion.cpp -o "$RUNNER_TEMP/drop-completion"
+          "$RUNNER_TEMP/drop-completion"
       - name: Install isolated RNW 0.85 dependencies
         working-directory: packages/windows-fluent/rnw-fabric
         run: npm install --ignore-scripts --no-audit --no-fund

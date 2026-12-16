@@ -82,6 +82,7 @@
     <ClInclude Include="InspectorEditSequence.h" />
     <ClInclude Include="IslandConnection.h" />
     <ClInclude Include="NativeDragBroker.h" />
+    <ClInclude Include="DropCompletion.h" />
     <ClInclude Include="NativeDragTrace.h" />
     <ClInclude Include="NativeDragTraceBudget.h" />
     <ClInclude Include="TronDragSurface.h" />

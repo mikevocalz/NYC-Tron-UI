@@ -1,6 +1,7 @@
 #include "pch.h"
 #include "TronDragSurface.h"
 #include "NativeDragBroker.h"
+#include "DropCompletion.h"
 #include "NativeDragTrace.h"
 #ifdef RNW_NEW_ARCH
 #include "IslandConnection.h"
@@ -8,6 +9,7 @@
 #include <winrt/Microsoft.ReactNative.Composition.h>
 #include <winrt/Microsoft.UI.Input.DragDrop.h>
 #include <winrt/Microsoft.UI.interop.h>
+#include <cstdint>
 #include <winrt/Windows.Foundation.h>
 #include <winrt/Windows.Foundation.Numerics.h>
 #include <winrt/Microsoft.UI.Xaml.Automation.h>
@@ -17,9 +19,9 @@
 #include <winrt/Windows.ApplicationModel.DataTransfer.h>
 #include <winrt/Windows.UI.h>
 #include <chrono>
-#include <cstdint>
 #include <functional>
 #include <memory>
+#include <limits>
 #include <stdexcept>
 #include <utility>
 #include <cmath>
@@ -34,32 +36,40 @@ using Broker = nyctron::desktop::NativeDragBroker;
 static constexpr wchar_t NonceProperty[] = L"NYCTron.NativeWindowDrag.Nonce";
 static constexpr wchar_t PrivateFormat[] = L"application/x-nyc-tron-window-transfer";
 static uint64_t NextDiagnosticSurface() noexcept { static uint64_t ordinal = 0; return ++ordinal; }
-// Diagnostic only. Lists every window on this thread with class, visibility,
-// rect and whether OLE holds a drop target on it (the "OleDropTargetInterface"
-// window property RegisterDragDrop sets). InputSiteWindowClass windows are
-// summarized so the record stays far below the trace's 4096-byte record limit.
-struct OleProbeState { std::string text; uint32_t inputSites{0}, inputSitesWithOle{0}, count{0}; };
-static void ProbeWindow(HWND hwnd, HWND parent, OleProbeState& state) noexcept {
+// Diagnostic only. Bounded observations of windows on this thread. The
+// private OleDropTargetInterface property is recorded only as presence/absence;
+// it does not establish a public OLE registration or a functioning drop target.
+static constexpr uint32_t OleProbeNodeLimit = 40;
+static constexpr uint32_t OleProbeDepthLimit = 16;
+struct OleProbeState { std::string text; uint32_t inputSites{0}, inputSitesWithOle{0}, count{0}; bool truncated{false}; };
+static void ProbeWindow(HWND hwnd, HWND parent, OleProbeState& state, uint32_t depth = 0) noexcept {
+  if (state.count >= OleProbeNodeLimit || depth >= OleProbeDepthLimit) { state.truncated = true; return; }
+  ++state.count; // Every visited window consumes the budget, including InputSite nodes.
   try {
-    if (state.count >= 40) return;
     wchar_t cls[96] = {}; GetClassNameW(hwnd, cls, 96);
     const bool ole = GetPropW(hwnd, L"OleDropTargetInterface") != nullptr;
     if (std::wstring_view(cls) == L"InputSiteWindowClass") { ++state.inputSites; if (ole) ++state.inputSitesWithOle; }
     else {
       RECT rect{}; GetWindowRect(hwnd, &rect);
-      ++state.count;
       state.text += std::to_string(reinterpret_cast<uintptr_t>(hwnd)) + "<" + std::to_string(reinterpret_cast<uintptr_t>(parent)) + " " + winrt::to_string(cls) +
-        (IsWindowVisible(hwnd) ? " vis" : " hid") + (ole ? " OLE" : " noole") + " " + std::to_string(rect.left) + "," + std::to_string(rect.top) + "," + std::to_string(rect.right) + "," + std::to_string(rect.bottom) + ";";
+        (IsWindowVisible(hwnd) ? " vis" : " hid") + (ole ? " ole-prop" : " no-ole-prop") + " " + std::to_string(rect.left) + "," + std::to_string(rect.top) + "," + std::to_string(rect.right) + "," + std::to_string(rect.bottom) + ";";
     }
   } catch (...) {}
-  for (HWND child = GetWindow(hwnd, GW_CHILD); child; child = GetWindow(child, GW_HWNDNEXT)) ProbeWindow(child, hwnd, state);
+  for (HWND child = GetWindow(hwnd, GW_CHILD); child; child = GetWindow(child, GW_HWNDNEXT)) {
+    if (state.count >= OleProbeNodeLimit || depth + 1 >= OleProbeDepthLimit) { state.truncated = true; break; }
+    ProbeWindow(child, hwnd, state, depth + 1);
+  }
 }
 static void RecordOleProbe(std::string const& owner, char const* after) noexcept {
   if (!nyctron::desktop::NativeDragTrace::Enabled(owner)) return;
   try {
     OleProbeState state;
     EnumThreadWindows(GetCurrentThreadId(), [](HWND top, LPARAM value) -> BOOL {
-      ProbeWindow(top, GetWindow(top, GW_OWNER), *reinterpret_cast<OleProbeState*>(value)); return TRUE;
+      auto& probe = *reinterpret_cast<OleProbeState*>(value);
+      if (probe.count >= OleProbeNodeLimit) { probe.truncated = true; return FALSE; }
+      ProbeWindow(top, GetWindow(top, GW_OWNER), probe);
+      if (probe.count >= OleProbeNodeLimit) { probe.truncated = true; return FALSE; }
+      return TRUE;
     }, reinterpret_cast<LPARAM>(&state));
     if (state.text.size() > 3000) state.text.resize(3000);
     Json::JsonObject record;
@@ -67,6 +77,10 @@ static void RecordOleProbe(std::string const& owner, char const* after) noexcept
     record.SetNamedValue(L"after", Json::JsonValue::CreateStringValue(winrt::to_hstring(after)));
     record.SetNamedValue(L"inputSites", Json::JsonValue::CreateNumberValue(state.inputSites));
     record.SetNamedValue(L"inputSitesWithOle", Json::JsonValue::CreateNumberValue(state.inputSitesWithOle));
+    record.SetNamedValue(L"visitedWindows", Json::JsonValue::CreateNumberValue(state.count));
+    record.SetNamedValue(L"visitLimit", Json::JsonValue::CreateNumberValue(OleProbeNodeLimit));
+    record.SetNamedValue(L"depthLimit", Json::JsonValue::CreateNumberValue(OleProbeDepthLimit));
+    record.SetNamedValue(L"traversalTruncated", Json::JsonValue::CreateBooleanValue(state.truncated));
     record.SetNamedValue(L"windows", Json::JsonValue::CreateStringValue(winrt::to_hstring(state.text)));
     nyctron::desktop::NativeDragTrace::Record(owner, record);
   } catch (...) {}
@@ -94,53 +108,115 @@ struct NativeDragRegion : Xaml::Controls::ContentControlT<NativeDragRegion> {
     return winrt::make<NativeDragRegionAutomationPeer>(static_cast<Xaml::FrameworkElement>(*this));
   }
 };
-// Escape during a native drag. The Microsoft.UI.Input.DragDrop loop that carries
-// a XAML drag between islands does not cancel on Escape sent to this window
-// (run 42980627512: the drop was still delivered after Escape). A thread-local
-// keyboard hook records the key while a native drag is in flight, and the drop
-// target refuses the drop when it was seen. It only observes; the key is passed on.
+// One keyboard-hook lease belongs to one prepared source drag on its UI thread.
+// Both drop routes consult the same owner/nonce binding; unrelated surfaces
+// cannot release it. The hook observes Escape and always passes the key on.
+struct EscapeLease final {
+  ~EscapeLease() { Stop(); }
+  void Stop() noexcept {
+    auto value = std::exchange(hook, nullptr);
+    if (value) UnhookWindowsHookEx(value);
+  }
+  std::string owner, request, nonce;
+  DWORD thread{0}; HHOOK hook{nullptr}; bool seen{false}; uint32_t count{0};
+};
 struct EscapeWatch {
-  static inline HHOOK hook{nullptr};
-  static inline bool seen{false};
-  static inline uint32_t count{0};
+  static inline thread_local std::weak_ptr<EscapeLease> active;
   static LRESULT CALLBACK Proc(int code, WPARAM wparam, LPARAM lparam) {
-    if (code == HC_ACTION && wparam == VK_ESCAPE && (lparam & (1u << 31)) == 0) { seen = true; ++count; }
-    return CallNextHookEx(hook, code, wparam, lparam);
+    auto lease = active.lock();
+    if (lease && code == HC_ACTION && wparam == VK_ESCAPE && (lparam & (1u << 31)) == 0) {
+      lease->seen = true;
+      if (lease->count < std::numeric_limits<uint32_t>::max()) ++lease->count;
+    }
+    return CallNextHookEx(lease ? lease->hook : nullptr, code, wparam, lparam);
   }
-  static void Begin() noexcept {
-    seen = false; count = 0;
-    if (!hook) hook = SetWindowsHookExW(WH_KEYBOARD, Proc, nullptr, GetCurrentThreadId());
+  static bool Begin(std::shared_ptr<EscapeLease> const& lease, std::string const& owner, std::string const& request) {
+    if (!lease || active.lock() || owner.empty() || request.empty()) return false;
+    lease->owner = owner; lease->request = request; lease->thread = GetCurrentThreadId();
+    lease->hook = SetWindowsHookExW(WH_KEYBOARD, Proc, nullptr, lease->thread);
+    if (!lease->hook) return false;
+    active = lease;
+    return true;
   }
-  static void End() noexcept {
-    if (hook) { UnhookWindowsHookEx(hook); hook = nullptr; }
+  static bool Bind(std::shared_ptr<EscapeLease> const& lease, std::string const& owner, std::string const& request, std::string const& nonce) {
+    if (!lease || active.lock() != lease || !lease->hook || lease->thread != GetCurrentThreadId() ||
+        lease->owner != owner || lease->request != request || nonce.empty()) return false;
+    lease->nonce = nonce;
+    return true;
+  }
+  static std::shared_ptr<EscapeLease> ForOwner(std::string const& owner) noexcept {
+    auto lease = active.lock();
+    return lease && lease->owner == owner ? lease : nullptr;
+  }
+  static bool Seen(std::string const& owner, std::string const& nonce) noexcept {
+    auto lease = ForOwner(owner);
+    return lease && !nonce.empty() && lease->nonce == nonce && lease->seen;
+  }
+  static void End(std::shared_ptr<EscapeLease> const& lease) noexcept {
+    if (!lease) return;
+    if (active.lock() == lease) active.reset();
+    lease->Stop();
   }
 };
-// The OS drag reaches this nested XAML island only through the RNW parent
-// island's Microsoft.UI.Input.DragDrop target. RNW's parent island sets none, so
-// the input system finds no target and XAML never raises DragEnter. This proxy
-// is the parent island's drop target for target surfaces and forwards to the same
-// broker calls the XAML DragEnter/DragOver/Drop handlers make.
+// The parent island proxy and XAML events share the same broker. Only the
+// captured UI dispatcher may call that broker; coroutine wait/cancellation
+// continuations touch synchronized completion state and enqueue exact cleanup.
 namespace InputDnD = winrt::Microsoft::UI::Input::DragDrop;
-using DropComplete = std::shared_ptr<std::function<void(Transfer::DataPackageOperation)>>;
+using DispatcherQueue = winrt::Microsoft::UI::Dispatching::DispatcherQueue;
+class DropEvent final {
+ public:
+  DropEvent() : m_signal(CreateEventW(nullptr, TRUE, FALSE, nullptr)) {
+    if (!m_signal) winrt::throw_last_error();
+  }
+  HANDLE get() const noexcept { return m_signal.get(); }
+  bool Notify() const noexcept { return SetEvent(get()) != FALSE; }
+ private:
+  winrt::handle m_signal;
+};
+using DropCompletion = nyctron::desktop::DropCompletion<Transfer::DataPackageOperation, DropEvent>;
+using DropComplete = std::shared_ptr<DropCompletion>;
 struct ParentDropTarget : winrt::implements<ParentDropTarget, InputDnD::IDropOperationTarget> {
   using Handler = std::function<Transfer::DataPackageOperation(int, InputDnD::DragInfo const&, DropComplete)>;
-  explicit ParentDropTarget(Handler handler) : m_handler(std::move(handler)) {}
-  winrt::Windows::Foundation::IAsyncOperation<Transfer::DataPackageOperation> EnterAsync(InputDnD::DragInfo info, InputDnD::DragUIOverride) { co_return m_handler(0, info, nullptr); }
-  winrt::Windows::Foundation::IAsyncOperation<Transfer::DataPackageOperation> OverAsync(InputDnD::DragInfo info, InputDnD::DragUIOverride) { co_return m_handler(1, info, nullptr); }
-  winrt::Windows::Foundation::IAsyncAction LeaveAsync(InputDnD::DragInfo info) { m_handler(2, info, nullptr); co_return; }
+  ParentDropTarget(DispatcherQueue dispatcher, Handler handler) : m_dispatcher(std::move(dispatcher)), m_handler(std::move(handler)) {}
+  winrt::Windows::Foundation::IAsyncOperation<Transfer::DataPackageOperation> EnterAsync(InputDnD::DragInfo info, InputDnD::DragUIOverride) {
+    co_return OnOwnerThread() ? m_handler(0, info, nullptr) : Transfer::DataPackageOperation::None;
+  }
+  winrt::Windows::Foundation::IAsyncOperation<Transfer::DataPackageOperation> OverAsync(InputDnD::DragInfo info, InputDnD::DragUIOverride) {
+    co_return OnOwnerThread() ? m_handler(1, info, nullptr) : Transfer::DataPackageOperation::None;
+  }
+  winrt::Windows::Foundation::IAsyncAction LeaveAsync(InputDnD::DragInfo info) {
+    if (OnOwnerThread()) m_handler(2, info, nullptr);
+    co_return;
+  }
   winrt::Windows::Foundation::IAsyncOperation<Transfer::DataPackageOperation> DropAsync(InputDnD::DragInfo info) {
-    winrt::handle signal{CreateEventW(nullptr, TRUE, FALSE, nullptr)};
-    auto result = std::make_shared<Transfer::DataPackageOperation>(Transfer::DataPackageOperation::None);
-    auto complete = std::make_shared<std::function<void(Transfer::DataPackageOperation)>>([result, raw = signal.get()](Transfer::DataPackageOperation value) { *result = value; SetEvent(raw); });
-    const auto immediate = m_handler(3, info, complete);
-    if (!signal) co_return immediate;
-    if (immediate != Transfer::DataPackageOperation::None) co_return immediate;
-    // The broker resolves the drop on the UI thread within its 30 s deadline.
-    co_await winrt::resume_on_signal(signal.get(), std::chrono::seconds(35));
-    co_return *result;
+    auto lifetime = get_strong();
+    // Allocate and validate the event before any offer can retain a callback.
+    auto complete = std::make_shared<DropCompletion>();
+    auto cancellation = co_await winrt::get_cancellation_token();
+    cancellation.callback([complete]() noexcept { complete->Abandon(); });
+    try {
+      if (cancellation()) throw winrt::hresult_canceled();
+      if (!OnOwnerThread()) { complete->Complete(Transfer::DataPackageOperation::None); co_return complete->Take(true); }
+      const auto immediate = m_handler(3, info, complete);
+      if (immediate != Transfer::DataPackageOperation::None) complete->Complete(immediate);
+      // Preserve the existing 35 s native wait and the broker's 30 s deadline.
+      // A false wait result is terminal even if approval races the timeout.
+      const bool signaled = co_await winrt::resume_on_signal(complete->Signal(), std::chrono::seconds(35));
+      if (cancellation()) throw winrt::hresult_canceled();
+      co_return complete->Take(signaled);
+    } catch (...) { complete->Abandon(); throw; }
   }
  private:
+  bool OnOwnerThread() const noexcept {
+    try { return m_dispatcher && m_dispatcher.HasThreadAccess(); } catch (...) { return false; }
+  }
+  DispatcherQueue m_dispatcher{nullptr};
   Handler m_handler;
+};
+struct ParentDropRegistration final {
+  winrt::Microsoft::UI::Content::ChildSiteLink site{nullptr};
+  winrt::Microsoft::UI::Content::ContentIsland parent{nullptr};
+  DispatcherQueue dispatcher{nullptr};
 };
 // Acquired and completed on the UI dispatcher. Every exit, including exceptions in
 // property setters, releases the framework deferral once; no nested message pump.
@@ -163,7 +239,7 @@ struct TronDragSurfaceComponentView
   void Destroy() noexcept {
     if (std::exchange(m_disposed, true)) return;
     ReleaseParentDropObserver();
-    EscapeWatch::End();
+    EscapeWatch::End(m_escapeLease); m_escapeLease.reset();
     m_mounted = false;
     m_loaded = false;
     Trace("surface-destroying");
@@ -176,7 +252,9 @@ struct TronDragSurfaceComponentView
   void Mounted(winrt::Microsoft::ReactNative::ComponentView const& view) noexcept {
     if (m_disposed) return;
     try {
-      m_connection.SetSite(view.as<winrt::Microsoft::ReactNative::Composition::ContentIslandComponentView>().ChildSiteLink());
+      const auto site = view.as<winrt::Microsoft::ReactNative::Composition::ContentIslandComponentView>().ChildSiteLink();
+      if (m_connection.Site() != site) Cleanup();
+      m_connection.SetSite(site);
       m_mounted = true;
       ApplyDragCapabilities();
       Trace("surface-mounted");
@@ -191,7 +269,10 @@ struct TronDragSurfaceComponentView
   }
   void LayoutChanged(winrt::IInspectable const& sender, winrt::Microsoft::ReactNative::LayoutMetricsChangedArgs const& args) noexcept {
     if (m_disposed) return;
-    try { m_connection.UpdateLayout(sender.as<winrt::Microsoft::ReactNative::Composition::ContentIslandComponentView>(), args); }
+    try {
+      m_connection.UpdateLayout(sender.as<winrt::Microsoft::ReactNative::Composition::ContentIslandComponentView>(), args);
+      ObserveParentDropTarget();
+    }
     catch (...) { Error("Could not update native drag input geometry"); }
   }
   void Loaded() noexcept {
@@ -226,13 +307,22 @@ struct TronDragSurfaceComponentView
       m_surface.DragStarting([weak = get_weak()](auto const&, Xaml::DragStartingEventArgs const& args) { if (auto self = weak.get()) self->Starting(args); else args.Cancel(true); });
       m_surface.DropCompleted([weak = get_weak()](auto const&, Xaml::DropCompletedEventArgs const& args) {
         if (auto self = weak.get()) {
-          if (self->m_disposed || self->m_request.empty()) return;
-          const auto result = args.DropResult();
-          self->Trace("source-drop-completed");
-          EscapeWatch::End();
-          auto effect = result == Transfer::DataPackageOperation::Move ? "move" : result == Transfer::DataPackageOperation::Copy ? "copy" : result == Transfer::DataPackageOperation::Link ? "link" : result == Transfer::DataPackageOperation::None ? "none" : "unknown";
-          if (auto broker = Broker::Find(self->m_owner)) broker->NativeCompleted(self->m_request, effect);
-          self->m_request.clear();
+          if (self->m_disposed || self->m_request.empty()) { EscapeWatch::End(self->m_escapeLease); self->m_escapeLease.reset(); return; }
+          auto escape = std::exchange(self->m_escapeLease, {});
+          auto request = std::exchange(self->m_request, {});
+          std::shared_ptr<Broker> broker;
+          try {
+            broker = Broker::Find(self->m_owner);
+            const auto result = args.DropResult();
+            self->Trace("source-drop-completed");
+            EscapeWatch::End(escape);
+            auto effect = result == Transfer::DataPackageOperation::Move ? "move" : result == Transfer::DataPackageOperation::Copy ? "copy" : result == Transfer::DataPackageOperation::Link ? "link" : result == Transfer::DataPackageOperation::None ? "none" : "unknown";
+            if (broker) broker->NativeCompleted(request, effect);
+          } catch (...) {
+            EscapeWatch::End(escape);
+            if (broker) broker->Cancel(request, "unavailable");
+            throw;
+          }
         }
       });
       m_surface.DragEnter([weak = get_weak()](auto const&, Xaml::DragEventArgs const& args) { if (auto self = weak.get()) self->Hover(args, "target-enter"); });
@@ -285,7 +375,8 @@ struct TronDragSurfaceComponentView
       RecordTraceWindow(record);
       boolean(L"disposed", m_disposed); boolean(L"mounted", m_mounted); boolean(L"loadedEvent", m_loaded);
       boolean(L"inputReady", InputReady());
-      boolean(L"escapeSeen", EscapeWatch::seen); number(L"escapeCount", EscapeWatch::count); boolean(L"escapeHook", EscapeWatch::hook != nullptr);
+      const auto escape = EscapeWatch::ForOwner(m_owner);
+      boolean(L"escapeSeen", escape && escape->seen); number(L"escapeCount", escape ? escape->count : 0); boolean(L"escapeHook", escape && escape->hook);
       try {
         if (m_surface) {
           boolean(L"isLoaded", m_surface.IsLoaded()); boolean(L"enabled", m_surface.IsEnabled());
@@ -331,30 +422,65 @@ struct TronDragSurfaceComponentView
     if (auto emitter = EventEmitter()) { Codegen::TronDragSurfaceEventEmitter::OnNativeError error; error.message = message; emitter->onNativeError(std::move(error)); }
     else m_errors.push_back(message);
   }
-  // Diagnostic only. Observes, without ever calling SetTarget, whether the OS
-  // drag asks the RNW parent island (the one hosting this nested XAML island)
-  // for a drop target. Nothing here changes which object receives the drop.
-  void ObserveParentDropTarget() noexcept {
-    if (m_parentDropManager || m_role != "target") return;
+  // This registration supplies the actual parent-island target. Its unique
+  // lease is invalidated before revocation/Close, including reentrant callbacks.
+  bool ParentRegistrationReady(std::shared_ptr<ParentDropRegistration> const& registration) const noexcept {
     try {
+      if (!registration || !registration->dispatcher || !registration->dispatcher.HasThreadAccess()) return false;
+      if (registration != m_parentDropRegistration || !m_parentDropManager ||
+          !InputReady() || m_role != "target" || !m_surface.IsEnabled()) return false;
       const auto site = m_connection.Site();
-      if (!site || site.IsClosed()) { Trace("parent-drop-observer-unavailable"); return; }
+      return site && site == registration->site && !site.IsClosed() &&
+        registration->parent && !registration->parent.IsClosed() && site.Parent() == registration->parent;
+    } catch (...) { return false; }
+  }
+  void ObserveParentDropTarget() noexcept {
+    auto registration = m_parentDropRegistration;
+    try {
+      if (!m_props || !InputReady() || m_role != "target" || !m_surface.IsEnabled()) { ReleaseParentDropObserver(); return; }
+      const auto site = m_connection.Site();
+      if (!site || site.IsClosed()) { ReleaseParentDropObserver(); Trace("parent-drop-observer-unavailable"); return; }
       const auto parent = site.Parent();
-      if (!parent || parent.IsClosed()) { Trace("parent-drop-observer-unavailable"); return; }
-      m_parentDropManager = winrt::Microsoft::UI::Input::DragDrop::DragDropManager::GetForIsland(parent);
-      m_parentDropToken = m_parentDropManager.TargetRequested([weak = get_weak()](auto const&, InputDnD::DropOperationTargetRequestedEventArgs const& args) {
-        auto self = weak.get(); if (!self) return;
+      if (!parent || parent.IsClosed()) { ReleaseParentDropObserver(); Trace("parent-drop-observer-unavailable"); return; }
+      if (ParentRegistrationReady(m_parentDropRegistration)) return;
+      ReleaseParentDropObserver();
+      // Preserve a replacement installed by a reentrant native callback.
+      if (m_parentDropRegistration) return;
+      registration = std::make_shared<ParentDropRegistration>();
+      registration->site = site; registration->parent = parent; registration->dispatcher = m_surface.DispatcherQueue();
+      if (!registration->dispatcher || !registration->dispatcher.HasThreadAccess()) return;
+      auto manager = InputDnD::DragDropManager::GetForIsland(parent);
+      m_parentDropRegistration = registration; m_parentDropManager = manager;
+      const auto token = manager.TargetRequested([weak = get_weak(), registration](auto const&, InputDnD::DropOperationTargetRequestedEventArgs const& args) {
+        try { if (!registration->dispatcher.HasThreadAccess()) return; } catch (...) { return; }
+        auto self = weak.get();
+        if (!self || !self->ParentRegistrationReady(registration)) return;
         self->Trace("parent-target-requested");
         try {
-          args.SetTarget(winrt::make<ParentDropTarget>([weak](int kind, InputDnD::DragInfo const& info, DropComplete complete) {
+          args.SetTarget(winrt::make<ParentDropTarget>(registration->dispatcher, [weak, registration](int kind, InputDnD::DragInfo const& info, DropComplete complete) {
             auto owner = weak.get();
-            return owner ? owner->ParentDrop(kind, info, std::move(complete)) : Transfer::DataPackageOperation::None;
+            if (!owner || !owner->ParentRegistrationReady(registration)) {
+              if (complete) complete->Complete(Transfer::DataPackageOperation::None);
+              return Transfer::DataPackageOperation::None;
+            }
+            return owner->ParentDrop(kind, info, std::move(complete));
           }));
           self->Trace("parent-target-set");
         } catch (...) { self->Trace("parent-target-set-failed"); }
       });
+      // A synchronous event can invalidate this lease while registration runs.
+      if (m_parentDropRegistration != registration || m_parentDropManager != manager) {
+        try { manager.TargetRequested(token); } catch (...) {}
+        try { manager.Close(); } catch (...) {}
+        return;
+      }
+      m_parentDropToken = token;
+      if (!ParentRegistrationReady(registration)) { ReleaseParentDropObserver(); return; }
       Trace("parent-drop-observer-attached");
-    } catch (...) { Trace("parent-drop-observer-failed"); }
+    } catch (...) {
+      if (m_parentDropRegistration == registration) ReleaseParentDropObserver();
+      Trace("parent-drop-observer-failed");
+    }
   }
   // Hit test in the parent island's coordinates: the child site's translation
   // and ActualSize are expressed there, as is DragInfo.Position.
@@ -381,7 +507,8 @@ struct TronDragSurfaceComponentView
       RecordTraceWindow(record);
       record.SetNamedValue(L"inside", Json::JsonValue::CreateBooleanValue(inside));
       record.SetNamedValue(L"allowed", Json::JsonValue::CreateBooleanValue(allowed));
-      record.SetNamedValue(L"escapeSeen", Json::JsonValue::CreateBooleanValue(EscapeWatch::seen));
+      const auto escape = EscapeWatch::ForOwner(m_owner);
+      record.SetNamedValue(L"escapeSeen", Json::JsonValue::CreateBooleanValue(escape && escape->seen));
       const wchar_t* keys[6] = {L"x", L"y", L"siteX", L"siteY", L"siteWidth", L"siteHeight"};
       for (int i = 0; i < 6; ++i) if (std::isfinite(geometry[i])) record.SetNamedValue(keys[i], Json::JsonValue::CreateNumberValue(geometry[i]));
       nyctron::desktop::NativeDragTrace::Record(m_owner, record);
@@ -402,14 +529,32 @@ struct TronDragSurfaceComponentView
         return Transfer::DataPackageOperation::None;
       }
       const auto nonce = NonceFrom(info.Data());
-      allowed = !EscapeWatch::seen && inside && InputReady() && m_surface.IsEnabled() && broker && broker->CanTarget(nonce, m_window, m_generation);
+      allowed = !EscapeWatch::Seen(m_owner, nonce) && inside && InputReady() && m_surface.IsEnabled() && broker && broker->CanTarget(nonce, m_window, m_generation);
       if (kind == 3) {
         TraceParentDrop("parent-drop-drop", geometry, inside, allowed);
-        if (!allowed) { (*complete)(Transfer::DataPackageOperation::None); return Transfer::DataPackageOperation::None; }
-        broker->Offer(nonce, m_window, m_generation, [complete](bool accepted) {
-          (*complete)(accepted ? Transfer::DataPackageOperation::Move : Transfer::DataPackageOperation::None);
-        });
-        // Offer resolves later through Resolve; DropAsync waits on the signal.
+        if (!complete) return Transfer::DataPackageOperation::None;
+        if (!allowed || !complete->Pending()) { complete->Complete(Transfer::DataPackageOperation::None); return Transfer::DataPackageOperation::None; }
+        const auto target = m_window, generation = m_generation;
+        const auto dispatcher = m_surface.DispatcherQueue();
+        std::string request;
+        try {
+          request = broker->Offer(nonce, target, generation, [complete](bool accepted) {
+            complete->Complete(accepted ? Transfer::DataPackageOperation::Move : Transfer::DataPackageOperation::None);
+          });
+          if (!request.empty()) complete->BindAbandon([dispatcher, weak = std::weak_ptr<Broker>(broker), nonce, target, generation, request]() noexcept {
+            // This can run on a cancellation/threadpool thread. Never fall back
+            // to inline broker access if its original dispatcher is shutting down.
+            try {
+              dispatcher.TryEnqueue([weak, nonce, target, generation, request]() noexcept {
+                if (auto owner = weak.lock()) owner->CancelOffer(nonce, target, generation, request);
+              });
+            } catch (...) {}
+          });
+        } catch (...) {
+          if (!request.empty()) broker->CancelOffer(nonce, target, generation, request);
+          throw;
+        }
+        // Offer resolves later through Resolve; DropAsync owns the signaled state.
         return Transfer::DataPackageOperation::None;
       }
       if (allowed) broker->Hover(nonce, m_window, m_generation);
@@ -417,18 +562,25 @@ struct TronDragSurfaceComponentView
       if (kind == 0 || allowed != m_parentInside) TraceParentDrop(kind == 0 ? "parent-drop-enter" : "parent-drop-over", geometry, inside, allowed);
       m_parentInside = allowed;
       return allowed ? Transfer::DataPackageOperation::Move : Transfer::DataPackageOperation::None;
-    } catch (...) { TraceParentDrop("parent-drop-failed", geometry, inside, allowed); if (kind == 3 && complete) { try { (*complete)(Transfer::DataPackageOperation::None); } catch (...) {} } return Transfer::DataPackageOperation::None; }
+    } catch (...) { TraceParentDrop("parent-drop-failed", geometry, inside, allowed); if (kind == 3 && complete) complete->Abandon(); return Transfer::DataPackageOperation::None; }
   }
   void ReleaseParentDropObserver() noexcept {
-    try { if (m_parentDropManager) { m_parentDropManager.TargetRequested(m_parentDropToken); m_parentDropManager.Close(); } } catch (...) {}
-    m_parentDropManager = nullptr;
+    // Clear the lease first: event removal and Close may reenter native code.
+    m_parentDropRegistration.reset();
+    auto manager = std::exchange(m_parentDropManager, nullptr);
+    const auto token = std::exchange(m_parentDropToken, winrt::event_token{});
+    m_parentInside = false;
+    try { if (manager) manager.TargetRequested(token); } catch (...) {}
+    try { if (manager) manager.Close(); } catch (...) {}
   }
   void Cleanup() noexcept {
+    ReleaseParentDropObserver();
+    EscapeWatch::End(m_escapeLease); m_escapeLease.reset();
+    auto request = std::exchange(m_request, {});
     if (auto broker = Broker::Find(m_owner)) {
-      if (!m_request.empty()) broker->Cancel(m_request, "unavailable");
+      if (!request.empty()) broker->Cancel(request, "unavailable");
       if (m_role == "target") broker->CancelTarget(m_window, m_generation);
     }
-    m_request.clear();
   }
   bool InputReady() const noexcept {
     try {
@@ -442,13 +594,13 @@ struct TronDragSurfaceComponentView
     // this element belongs to an unconnected XAML island can fail-fast during
     // input-site registration. Both Mounted and Loaded replay current props
     // so either event ordering is safe; no timer or speculative retry is used.
-    if (!m_props || !InputReady()) { Trace("capabilities-deferred"); return; }
+    if (!m_props || !InputReady()) { ReleaseParentDropObserver(); Trace("capabilities-deferred"); return; }
     try {
       m_surface.CanDrag(m_role == "source" && m_surface.IsEnabled());
       m_surface.AllowDrop(m_role == "target" && m_surface.IsEnabled());
       Trace("capabilities-applied");
       ObserveParentDropTarget();
-    } catch (...) { Error("Could not apply native drag capabilities"); }
+    } catch (...) { ReleaseParentDropObserver(); Error("Could not apply native drag capabilities"); }
   }
   void Apply(Codegen::TronDragSurfaceProps const& props) noexcept {
     try {
@@ -463,32 +615,49 @@ struct TronDragSurfaceComponentView
     } catch (...) { Error("Native drag surface properties are invalid"); }
   }
   void Starting(Xaml::DragStartingEventArgs const& args) noexcept {
-    EscapeWatch::Begin();
     Trace("source-starting");
     std::shared_ptr<DragDeferral> completion;
+    std::shared_ptr<EscapeLease> escape;
+    std::shared_ptr<Broker> broker;
+    std::string request;
     try {
       completion = std::make_shared<DragDeferral>(); completion->Set(args.GetDeferral());
-      auto ready = [args, completion, weak = get_weak()](bool allowed, std::string const& nonce) {
+      escape = std::make_shared<EscapeLease>();
+      auto ready = [args, completion, escape, weak = get_weak()](bool allowed, std::string const& nonce) {
         if (!completion->Claim()) return;
         try {
+          auto self = weak.get();
+          if (allowed && (!self || !self->InputReady() || self->m_role != "source" || !self->m_surface.IsEnabled() ||
+              !EscapeWatch::Bind(escape, self->m_owner, self->m_request, nonce)))
+            throw std::runtime_error("Native drag source lease is no longer live");
           args.Cancel(!allowed);
           if (allowed) {
             // The data package carries a nonce only. Documents never leave the JS owner.
             args.Data().SetData(PrivateFormat, winrt::box_value(winrt::to_hstring(nonce)));
             args.Data().Properties().Insert(NonceProperty, winrt::box_value(winrt::to_hstring(nonce)));
             args.Data().RequestedOperation(Transfer::DataPackageOperation::Move);
-            if (auto self = weak.get()) self->Trace("source-data-prepared");
-          }
-        } catch (...) { try { args.Cancel(true); } catch (...) {} completion->Complete(); throw; }
+            self->Trace("source-data-prepared");
+          } else EscapeWatch::End(escape);
+        } catch (...) {
+          try { args.Cancel(true); } catch (...) {}
+          EscapeWatch::End(escape); completion->Complete(); throw;
+        }
         completion->Complete();
       };
-      auto broker = Broker::Find(m_owner); auto emitter = EventEmitter();
-      if (!InputReady() || !broker || !emitter || m_role != "source" || !m_surface.IsEnabled()) { ready(false, ""); return; }
-      m_request = broker->PrepareSource(m_window, m_generation, ready);
-      Codegen::TronDragSurfaceEventEmitter::OnDragStarting event; event.scopeToken = m_scope; event.requestId = m_request; emitter->onDragStarting(std::move(event));
+      broker = Broker::Find(m_owner); auto emitter = EventEmitter();
+      if (!InputReady() || !broker || !emitter || m_role != "source" || !m_surface.IsEnabled() ||
+          (m_escapeLease && m_escapeLease->hook)) { ready(false, ""); return; }
+      request = broker->PrepareSource(m_window, m_generation, ready);
+      if (!EscapeWatch::Begin(escape, m_owner, request)) throw std::runtime_error("Native drag Escape observation is unavailable");
+      m_request = request; m_escapeLease = escape;
+      Codegen::TronDragSurfaceEventEmitter::OnDragStarting event; event.scopeToken = m_scope; event.requestId = request; emitter->onDragStarting(std::move(event));
     } catch (...) {
-      try { args.Cancel(true); } catch (...) {} if (completion) completion->Complete();
-      if (!m_disposed) Cleanup(); Error("Native drag start was refused or its owner is unavailable");
+      try { args.Cancel(true); } catch (...) {}
+      EscapeWatch::End(escape);
+      if (broker && !request.empty()) broker->Cancel(request, "unavailable");
+      if (escape && m_escapeLease == escape) { m_escapeLease.reset(); m_request.clear(); }
+      if (completion) completion->Complete();
+      Error("Native drag start was refused or its owner is unavailable");
     }
   }
   static std::string Nonce(Xaml::DragEventArgs const& args, DragDataObservation& observation) {
@@ -507,7 +676,7 @@ struct TronDragSurfaceComponentView
     try {
       args.Handled(true); args.AcceptedOperation(Transfer::DataPackageOperation::None);
       auto broker = Broker::Find(m_owner); nonce = Nonce(args, observation);
-      if (InputReady() && m_role == "target" && m_surface.IsEnabled() && broker && broker->CanTarget(nonce, m_window, m_generation)) {
+      if (InputReady() && m_role == "target" && m_surface.IsEnabled() && !EscapeWatch::Seen(m_owner, nonce) && broker && broker->CanTarget(nonce, m_window, m_generation)) {
         args.AcceptedOperation(Transfer::DataPackageOperation::Move); broker->Hover(nonce, m_window, m_generation);
       }
     } catch (winrt::hresult_error const& error) { observation.failed = true; observation.hresultKnown = true; observation.hresult = error.code().value; }
@@ -531,7 +700,7 @@ struct TronDragSurfaceComponentView
       };
       auto broker = Broker::Find(m_owner); nonce = Nonce(args, observation);
       Trace("target-drop", &observation, &nonce, args);
-      if (!InputReady() || m_role != "target" || !m_surface.IsEnabled() || !broker || !broker->CanTarget(nonce, m_window, m_generation)) { ready(false); return; }
+      if (!InputReady() || m_role != "target" || !m_surface.IsEnabled() || EscapeWatch::Seen(m_owner, nonce) || !broker || !broker->CanTarget(nonce, m_window, m_generation)) { ready(false); return; }
       broker->Offer(nonce, m_window, m_generation, ready);
     } catch (...) {
       observation.failed = true;
@@ -544,6 +713,8 @@ struct TronDragSurfaceComponentView
   Xaml::XamlIsland m_island{nullptr}; Xaml::Controls::ContentControl m_surface{nullptr}; Xaml::Controls::TextBlock m_label{nullptr};
   nyctron::islands::IslandConnection m_connection;
   winrt::Microsoft::UI::Input::DragDrop::DragDropManager m_parentDropManager{nullptr}; winrt::event_token m_parentDropToken{}; bool m_parentInside{false};
+  std::shared_ptr<ParentDropRegistration> m_parentDropRegistration;
+  std::shared_ptr<EscapeLease> m_escapeLease;
   winrt::com_ptr<Codegen::TronDragSurfaceProps> m_props;
   std::string m_owner, m_window, m_generation, m_role, m_scope, m_request;
   std::vector<std::string> m_errors; bool m_disposed{false}, m_mounted{false}, m_loaded{false};
