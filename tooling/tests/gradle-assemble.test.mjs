@@ -223,12 +223,27 @@ exit 29
   const android = script.slice(script.indexOf('if (settings.gradle.parent == null'), script.indexOf('  // The marker and implementation'));
   assert.ok(android.includes("settings.settingsDir.name == 'android'"));
   assert.ok(android.includes('settings.pluginManagement.repositories.isEmpty()'));
-  assert.deepEqual(android.match(/filter[.]includeVersion.+/g), [
-    "filter.includeVersion('org.jetbrains.kotlin', 'kotlin-stdlib', '2.3.21')",
-    "filter.includeVersion('com.google.code.gson', 'gson', '2.8.9')",
-    "filter.includeVersion('com.google.guava', 'guava', '31.0.1-jre')",
-    "filter.includeVersion('com.squareup', 'javapoet', '1.13.0')",
-  ]);
+  for (const marker of ['includeBuild(reactNativeGradlePlugin)', 'includeBuild(expoPluginsPath)',
+    'id("com.facebook.react.settings")', 'id("expo-autolinking-settings")']) {
+    assert.ok(android.includes("source.contains('" + marker + "')"));
+  }
+  assert.ok(android.includes(String.raw`!(source =~ /\brepositories\s*\{/)`));
+  const expected = [
+    'org.jetbrains.kotlin:kotlin-stdlib:2.2.0', 'org.jetbrains.kotlin:kotlin-stdlib:2.2.21',
+    'org.jetbrains.kotlin:kotlin-stdlib:2.3.21', 'org.jetbrains.kotlin:kotlin-stdlib-common:2.2.21',
+    'org.jetbrains.kotlin:kotlin-stdlib-common:2.3.21', 'org.jetbrains:annotations:13.0',
+    ...['json', 'json-jvm', 'core', 'core-jvm', 'bom'].map(suffix => 'org.jetbrains.kotlinx:kotlinx-serialization-' + suffix + ':1.6.3'),
+    'com.google.code.gson:gson:2.8.9', 'com.google.code.gson:gson-parent:2.8.9',
+    'com.google.guava:guava:31.0.1-jre', 'com.google.guava:guava-parent:31.0.1-jre',
+    'com.google.guava:guava-parent:26.0-android', 'com.google.guava:failureaccess:1.0.1',
+    'com.google.guava:listenablefuture:9999.0-empty-to-avoid-conflict-with-guava',
+    'com.google.code.findbugs:jsr305:3.0.2', 'org.checkerframework:checker-qual:3.12.0',
+    'com.google.errorprone:error_prone_annotations:2.7.1', 'com.google.errorprone:error_prone_parent:2.7.1',
+    'com.google.j2objc:j2objc-annotations:1.3', 'com.squareup:javapoet:1.13.0',
+    'org.sonatype.oss:oss-parent:7', 'org.sonatype.oss:oss-parent:9',
+  ];
+  assert.deepEqual(android.match(/filter[.]include.+/g),
+    expected.map(pin => "filter.includeVersion('" + pin.split(':').join("', '") + "')"));
   assert.match(android, /maven-central[.]storage-download[.]googleapis[.]com[\s\S]+repositories[.]gradlePluginPortal\(\)/);
   assert.doesNotMatch(script, /useModule|force\(|\.clear\(|removeAll|allowInsecureProtocol/);
 });

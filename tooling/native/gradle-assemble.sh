@@ -45,20 +45,53 @@ def mirrorCentral = { repositories ->
   }
 }
 gradle.beforeSettings { settings ->
-  // The generated Android settings use the implicit Plugin Portal, which
-  // redirects these settings-plugin dependencies to throttled Central.
+  // Expo's generated Android settings use the implicit Plugin Portal, which
+  // redirects settings-plugin dependencies (including parent POMs) to Central.
+  // beforeSettings runs before custom repository declarations are evaluated.
+  def appSettings = new File(settings.settingsDir, 'settings.gradle')
   if (settings.gradle.parent == null && settings.settingsDir.name == 'android' &&
-      settings.pluginManagement.repositories.isEmpty()) {
-    settings.pluginManagement.repositories.maven { repo ->
-      repo.url = 'https://maven-central.storage-download.googleapis.com/maven2/'
-      repo.content { filter ->
-        filter.includeVersion('org.jetbrains.kotlin', 'kotlin-stdlib', '2.3.21')
-        filter.includeVersion('com.google.code.gson', 'gson', '2.8.9')
-        filter.includeVersion('com.google.guava', 'guava', '31.0.1-jre')
-        filter.includeVersion('com.squareup', 'javapoet', '1.13.0')
+      settings.pluginManagement.repositories.isEmpty() && appSettings.isFile()) {
+    def source = appSettings.getText('UTF-8')
+    if (source.contains('includeBuild(reactNativeGradlePlugin)') &&
+        source.contains('includeBuild(expoPluginsPath)') &&
+        source.contains('id("com.facebook.react.settings")') &&
+        source.contains('id("expo-autolinking-settings")') &&
+        !(source =~ /\brepositories\s*\{/)) {
+      settings.pluginManagement.repositories.maven { repo ->
+        repo.url = 'https://maven-central.storage-download.googleapis.com/maven2/'
+        repo.content { filter ->
+          // Source allowlist for the SDK 58/59 settings classpaths. Gradle
+          // still selects versions from the original dependency declarations.
+          filter.includeVersion('org.jetbrains.kotlin', 'kotlin-stdlib', '2.2.0')
+          filter.includeVersion('org.jetbrains.kotlin', 'kotlin-stdlib', '2.2.21')
+          filter.includeVersion('org.jetbrains.kotlin', 'kotlin-stdlib', '2.3.21')
+          filter.includeVersion('org.jetbrains.kotlin', 'kotlin-stdlib-common', '2.2.21')
+          filter.includeVersion('org.jetbrains.kotlin', 'kotlin-stdlib-common', '2.3.21')
+          filter.includeVersion('org.jetbrains', 'annotations', '13.0')
+          filter.includeVersion('org.jetbrains.kotlinx', 'kotlinx-serialization-json', '1.6.3')
+          filter.includeVersion('org.jetbrains.kotlinx', 'kotlinx-serialization-json-jvm', '1.6.3')
+          filter.includeVersion('org.jetbrains.kotlinx', 'kotlinx-serialization-core', '1.6.3')
+          filter.includeVersion('org.jetbrains.kotlinx', 'kotlinx-serialization-core-jvm', '1.6.3')
+          filter.includeVersion('org.jetbrains.kotlinx', 'kotlinx-serialization-bom', '1.6.3')
+          filter.includeVersion('com.google.code.gson', 'gson', '2.8.9')
+          filter.includeVersion('com.google.code.gson', 'gson-parent', '2.8.9')
+          filter.includeVersion('com.google.guava', 'guava', '31.0.1-jre')
+          filter.includeVersion('com.google.guava', 'guava-parent', '31.0.1-jre')
+          filter.includeVersion('com.google.guava', 'guava-parent', '26.0-android')
+          filter.includeVersion('com.google.guava', 'failureaccess', '1.0.1')
+          filter.includeVersion('com.google.guava', 'listenablefuture', '9999.0-empty-to-avoid-conflict-with-guava')
+          filter.includeVersion('com.google.code.findbugs', 'jsr305', '3.0.2')
+          filter.includeVersion('org.checkerframework', 'checker-qual', '3.12.0')
+          filter.includeVersion('com.google.errorprone', 'error_prone_annotations', '2.7.1')
+          filter.includeVersion('com.google.errorprone', 'error_prone_parent', '2.7.1')
+          filter.includeVersion('com.google.j2objc', 'j2objc-annotations', '1.3')
+          filter.includeVersion('com.squareup', 'javapoet', '1.13.0')
+          filter.includeVersion('org.sonatype.oss', 'oss-parent', '7')
+          filter.includeVersion('org.sonatype.oss', 'oss-parent', '9')
+        }
       }
+      settings.pluginManagement.repositories.gradlePluginPortal()
     }
-    settings.pluginManagement.repositories.gradlePluginPortal()
   }
   // The marker and implementation are published on the Plugin Portal.
   // Ask that repository first for these two modules and no other requests.
