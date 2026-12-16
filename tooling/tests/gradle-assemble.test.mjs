@@ -137,6 +137,15 @@ test('the installed native consumer uses the same guarded Gradle path for the AP
   assert.ok(workflow.includes('com.patrykandpatrick.vico:compose-m3:3.2.3'));
 });
 
+test('both Expo install paths build the embedded x86_64 release APK with guarded Gradle recovery', () => {
+  const workflow = readFileSync(new URL('../../.github/workflows/install-paths.yml', import.meta.url), 'utf8');
+  const android = workflow.split('name: Android emulator (')[1].split('      - name: Enable KVM')[0];
+  assert.ok(android.includes('path: [new, existing]'));
+  assert.ok(android.includes("java-version: '17'"));
+  assert.ok(android.includes('working-directory: ${{ runner.temp }}/ip/app/android'));
+  assert.ok(android.includes('run: bash "$GITHUB_WORKSPACE/tooling/native/gradle-assemble.sh" assembleRelease --no-daemon -PreactNativeArchitectures=x86_64'));
+});
+
 test('Vico verification rejects unresolved and redirected dependency rows', { skip: process.platform !== 'linux' }, () => {
   const workflow = readFileSync(new URL('../../.github/workflows/native-controls-port.yml', import.meta.url), 'utf8');
   const step = workflow.split('name: Vico resolved at the pinned version')[1].split('      - name:')[0];
