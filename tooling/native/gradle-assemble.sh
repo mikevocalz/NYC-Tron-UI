@@ -9,6 +9,64 @@ cleanup() {
   rm -rf "$tmp"
 }
 trap cleanup EXIT
+
+# A resolved Kotlin plugin can still fail on a transitive dependency. Preserve
+# the original Gradle arguments and any active recovery script on this retry.
+run_gradle() {
+  local status
+  if [[ -f "$tmp/central.gradle" ]]; then
+    ./gradlew "$@" --init-script "$tmp/central.gradle" 2>&1 | tee "$tmp/log"
+    return $?
+  fi
+  if ./gradlew "$@" 2>&1 | tee "$tmp/log"; then
+    return 0
+  else
+    status=$?
+  fi
+  if grep -Eq "Could not (GET|HEAD) 'https://repo[.]maven[.]apache[.]org/maven2/[^']+'[.] Received status code 429 from server:" "$tmp/log"; then
+    echo "Maven Central throttled the build. Retrying via Google's Central mirror." >&2
+  elif grep -Fq "Build file '$(cd .. && pwd -P)/node_modules/@react-native/gradle-plugin/build.gradle.kts'" "$tmp/log" &&
+       grep -Fq "could not resolve plugin artifact 'com.ncorti.ktfmt.gradle:com.ncorti.ktfmt.gradle.gradle.plugin:0.22.0'" "$tmp/log"; then
+    echo "Retrying React Native's ktfmt 0.22.0 marker on the Gradle Plugin Portal." >&2
+  else
+    return "$status"
+  fi
+  cat > "$tmp/central.gradle" <<'EOF'
+// Change only the endpoint of an existing Central repository. Its filters,
+// metadata rules, dependency verification and all other repositories stay put.
+def mirrorCentral = { repositories ->
+  repositories.withType(org.gradle.api.artifacts.repositories.MavenArtifactRepository).configureEach { repo ->
+    // Reading a custom URL can prematurely realize a credentials provider.
+    // Only inspect Gradle's default mavenCentral() repositories.
+    if (repo.name ==~ /MavenRepo[0-9]*/ &&
+        repo.url?.toString() in ['https://repo.maven.apache.org/maven2/', 'https://repo.maven.apache.org/maven2']) {
+      repo.url = 'https://maven-central.storage-download.googleapis.com/maven2/'
+    }
+  }
+}
+gradle.beforeSettings { settings ->
+  // The marker and implementation are published on the Plugin Portal.
+  // Ask that repository first for these two modules and no other requests.
+  if (settings.settingsDir.toPath().endsWith('node_modules/@react-native/gradle-plugin')) {
+    settings.pluginManagement.repositories.maven { repo ->
+      repo.url = 'https://plugins.gradle.org/m2/'
+      repo.content { filter ->
+        filter.includeVersion('com.ncorti.ktfmt.gradle', 'com.ncorti.ktfmt.gradle.gradle.plugin', '0.22.0')
+        filter.includeVersion('com.ncorti.ktfmt.gradle', 'plugin', '0.22.0')
+      }
+    }
+  }
+  mirrorCentral(settings.pluginManagement.repositories)
+  mirrorCentral(settings.dependencyResolutionManagement.repositories)
+}
+gradle.beforeProject { project ->
+  mirrorCentral(project.buildscript.repositories)
+  mirrorCentral(project.repositories)
+}
+EOF
+  ./gradlew "$@" --init-script "$tmp/central.gradle" 2>&1 | tee "$tmp/log"
+}
+
 # Maven Central can temporarily fail to serve the Kotlin plugin marker.
 # Retry only the pinned plugin resolution errors. A compiler or task failure
 # must return immediately.
@@ -36,7 +94,7 @@ gradle.beforeSettings { settings ->
 EOF
       set -- "$@" --refresh-dependencies --init-script "$tmp/kotlin.gradle"
     fi
-    if ./gradlew "$@" 2>&1 | tee "$tmp/log"; then
+    if run_gradle "$@"; then
       return 0
     else
       status=$?
@@ -64,7 +122,7 @@ gradle.beforeSettings { settings ->
   }
 }
 EOF
-      ./gradlew "$@" --refresh-dependencies --init-script "$tmp/classpath.gradle"
+      run_gradle "$@" --refresh-dependencies --init-script "$tmp/classpath.gradle"
       return $?
     fi
     if (( delay == 60 )) &&
@@ -87,7 +145,7 @@ gradle.beforeSettings { settings ->
   }
 }
 EOF
-      ./gradlew "$@"
+      run_gradle "$@"
       return $?
     fi
     if grep -Fq "could not resolve plugin artifact '$marker:2.3.21'" "$tmp/log"; then

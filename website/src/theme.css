@@ -20,9 +20,20 @@
 
 #root .demo{align-items:flex-start;gap:16px}#root .demo>div{max-width:100%}#root .demo [role=tablist]{align-self:stretch}
 
-#root .component-nav .import-label{max-width:100px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:10px}#root .catalog-grid .muted{overflow-wrap:anywhere}
+#root .component-nav .import-label{max-width:100%;overflow-wrap:anywhere;white-space:normal;font-size:10px}#root .catalog-grid .muted{overflow-wrap:anywhere}
 
 #root .top-nav a{min-height:44px;display:flex;align-items:center}
 @media(max-width:360px){#root .header{height:auto;min-height:72px;flex-wrap:wrap;padding:12px 16px;gap:12px}#root .top-nav{gap:20px}}
 
 #root .props:focus-visible{outline:3px solid var(--color-focus);outline-offset:4px}
+
+#root .component-title { overflow-wrap: anywhere; text-wrap: balance }
+#root .component-title > span { display: inline-block; max-width: 100% }
+#root .catalog-grid h2, #root .component-nav a { overflow-wrap: anywhere }
+#root .component-nav a { flex-wrap: wrap; row-gap: 2px }
+@media (max-width: 700px) {
+  #root .component-nav { grid-template-columns: repeat(2, minmax(0, 1fr)) }
+  #root .component-nav a { flex-direction: column; align-items: flex-start; justify-content: center }
+  #root .component-nav .import-label { display: block; text-align: start }
+  #root .component-title { font-size: clamp(1.875rem, 8.5vw, 2.4rem) }
+}

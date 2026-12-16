@@ -21,6 +21,7 @@ for (const [scenario, expected, calls] of [
   ['kotlin-220', 0, 2], ['kotlin-module', 0, 4], ['kotlin-module-220', 0, 3],
   ['kotlin-module-build-failed', 29, 4], ['kotlin-unknown', 41, 1],
   ['kotlin-module-mirror', 0, 5], ['kotlin-module-mirror-failed', 43, 5],
+  ['kotlin-module-mirror-gson', 0, 6], ['kotlin-module-mirror-ktfmt', 0, 6],
   ['kotlin-module-wrong-build', 41, 4], ['kotlin-module-wrong-version', 41, 4],
   ['unknown-settings', 0, 2], ['other-jdk', 0, 2],
 ]) {
@@ -58,8 +59,16 @@ elif [[ $# == 2 && "$SCENARIO" != kotlin-module-220 ]]; then
 fi
 if [[ "$SCENARIO" == kotlin-module* ]]; then
   version=2.3.21
-  if [[ "$SCENARIO" == kotlin-module-220 ]]; then version=2.2.0; fi
+  if [[ "$SCENARIO" == kotlin-module-220 || "$SCENARIO" == kotlin-module-mirror-ktfmt ]]; then version=2.2.0; fi
   if [[ "$*" == *"--init-script "* ]]; then
+    if [[ "$attempt" == 6 ]]; then
+      [[ "$3" == -Porg.gradle.java.installations.auto-download=false && "$5" == --init-script && "$7" == --init-script ]]
+      grep -Fq "useModule('org.jetbrains.kotlin:kotlin-gradle-plugin:$version')" "$6"
+      grep -Fq "java.util.regex.Pattern.quote('$version')" "$6"
+      grep -Fq 'mirrorCentral(settings.pluginManagement.repositories)' "$8"
+      grep -Fq "filter.includeVersion('com.ncorti.ktfmt.gradle', 'plugin', '0.22.0')" "$8"
+      exit 0
+    fi
     script="\${!#}"
     grep -Fq "requested.id.id == 'org.jetbrains.kotlin.jvm'" "$script"
     grep -Fq "requested.version == '$version'" "$script"
@@ -72,6 +81,15 @@ if [[ "$SCENARIO" == kotlin-module* ]]; then
       grep -Fq "repo.url = 'https://maven-central.storage-download.googleapis.com/maven2/'" "$script"
       grep -Fq "includeVersionByRegex('org[.]jetbrains[.]kotlin', '.+', java.util.regex.Pattern.quote('$version'))" "$script"
       if [[ "$SCENARIO" == kotlin-module-mirror-failed ]]; then exit 43; fi
+      if [[ "$SCENARIO" == kotlin-module-mirror-gson ]]; then
+        echo "Could not GET 'https://repo.maven.apache.org/maven2/com/google/code/gson/gson/2.11.0/gson-2.11.0.pom'. Received status code 429 from server: Too Many Requests"
+        exit 17
+      fi
+      if [[ "$SCENARIO" == kotlin-module-mirror-ktfmt ]]; then
+        echo "Build file '$(dirname "$SETTINGS")/build.gradle.kts' line: 8"
+        echo "could not resolve plugin artifact 'com.ncorti.ktfmt.gradle:com.ncorti.ktfmt.gradle.gradle.plugin:0.22.0'"
+        exit 17
+      fi
       exit 0
     fi
     if grep -Fq "storage-download" "$script"; then exit 31; fi
@@ -164,4 +182,43 @@ exit "$RETRY_STATUS"
   assert.ok(script.includes("endsWith('node_modules/@react-native/gradle-plugin')"));
   assert.equal(script.match(/filter\.include/g).length, coordinates.length);
   for (const coordinate of coordinates) assert.ok(script.includes("filter.includeVersion('" + coordinate.split(':').join("', '") + "')"));
+});
+
+test('Central throttling recovery is bounded, checks the host and preserves repository filters', { skip: process.platform === 'win32' }, t => {
+  const root = mkdtempSync(join(tmpdir(), 'tron-central-'));
+  t.after(() => rmSync(root, { recursive: true, force: true }));
+  const cwd = join(root, 'android');
+  mkdirSync(cwd);
+  writeFileSync(join(cwd, 'gradlew'), `#!/bin/bash
+set -eu
+echo "$*" >> calls
+if [[ $# == 2 ]]; then
+  echo "$DIAGNOSTIC"
+  exit 17
+fi
+[[ "$1" == assembleRelease && "$2" == --no-daemon && "$3" == --init-script && $# == 4 ]]
+cp "$4" central.gradle
+echo "$DIAGNOSTIC"
+exit 29
+`, { mode: 0o755 });
+  const run = diagnostic => {
+    writeFileSync(join(cwd, 'calls'), '');
+    const result = spawnSync('bash', [wrapper, 'assembleRelease', '--no-daemon'], {
+      cwd, encoding: 'utf8', env: { ...process.env, DIAGNOSTIC: diagnostic },
+    });
+    return [result.status, readFileSync(join(cwd, 'calls'), 'utf8').trim().split('\n').length];
+  };
+  const throttle = "Could not GET 'https://repo.maven.apache.org/maven2/com/google/code/gson/gson/2.11.0/gson-2.11.0.pom'. Received status code 429 from server: Too Many Requests";
+  const marker = "Build file '" + join(root, 'node_modules/@react-native/gradle-plugin/build.gradle.kts') + "' line: 8\ncould not resolve plugin artifact 'com.ncorti.ktfmt.gradle:com.ncorti.ktfmt.gradle.gradle.plugin:0.22.0'";
+  for (const message of [throttle, throttle.replace('GET', 'HEAD'), marker]) assert.deepEqual(run(message), [29, 2]);
+  for (const message of [throttle.replace('429', '403'), throttle.replace('.org/', '.org.invalid/'), throttle.replace('maven2/', 'other/'),
+    marker.replace('0.22.0', '0.22.1'), marker.replace('gradle-plugin/', 'app/')]) assert.deepEqual(run(message), [17, 1]);
+  const script = readFileSync(join(cwd, 'central.gradle'), 'utf8');
+  assert.ok(script.indexOf('repo.name ==~ /MavenRepo[0-9]*/') >= 0 && script.indexOf('repo.name ==~') < script.indexOf('repo.url?.'));
+  for (const origin of ['settings.pluginManagement', 'settings.dependencyResolutionManagement', 'project.buildscript', 'project']) {
+    assert.ok(script.includes('mirrorCentral(' + origin + '.repositories)'));
+  }
+  assert.match(script, /repo\.url = 'https:\/\/plugins\.gradle\.org\/m2\/'/);
+  assert.ok(script.includes("filter.includeVersion('com.ncorti.ktfmt.gradle', 'com.ncorti.ktfmt.gradle.gradle.plugin', '0.22.0')"));
+  assert.doesNotMatch(script, /useModule|force\(|\.clear\(|removeAll|allowInsecureProtocol/);
 });
