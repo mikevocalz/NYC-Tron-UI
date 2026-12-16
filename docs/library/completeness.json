@@ -6,7 +6,7 @@
     "exports": 214,
     "complete": 0,
     "open": 214,
-    "openChecks": 2037
+    "openChecks": 2027
   },
   "components": [
     {
@@ -4972,24 +4972,15 @@
           ]
         },
         "tests": {
-          "status": "open",
-          "reason": "An alias appears on a browser fixture route; no exact public import mapped. Candidate model/render tests have assertions somewhere in the file; verify which apply to this export. No tests executed by this audit.",
+          "status": "met",
+          "reason": "The unit fixture checked busy and disabled semantics and the 44-point floor. Chromium tested click and Enter activation, disabled and loading states, and the small target.",
+          "execution": "browser",
+          "commit": "a6348c3b0161bd20267e1864f71490edba78b399",
           "evidence": [
-            "packages/ui/tests/browser/app-form.spec.mjs",
-            "packages/ui/tests/browser/basic-accessibility.spec.mjs",
-            "packages/ui/tests/browser/command-ownership.spec.mjs",
-            "packages/ui/tests/browser/dashboard-schedule.spec.mjs",
-            "packages/ui/tests/browser/data-table-priority.spec.mjs",
-            "packages/ui/tests/browser/media6.spec.mjs",
-            "packages/ui/tests/browser/overlay-ownership.spec.mjs",
-            "packages/ui/tests/browser/precision-ownership.spec.mjs",
-            "packages/ui/tests/browser/primitives.spec.mjs",
-            "packages/ui/tests/browser/starter-stat-lightbox.spec.mjs",
-            "packages/ui/tests/browser/unit-boundary.spec.mjs",
-            "packages/ui/tests/browser/v2-catalog.spec.mjs",
-            "packages/ui/tests/browser/workspace5-shots.spec.mjs",
-            "packages/ui/tests/browser/workspace5.spec.mjs",
-            "packages/ui/tests/overlays-dialog.test.mjs"
+            "tooling/kitchen-sink/unit-fixture.tsx",
+            "tooling/kitchen-sink/web-proof.mjs",
+            "docs/library/evidence.json",
+            "https://github.com/mikevocalz/NYC-Tron-UI/actions/runs/49738720788/job/153226946306"
           ]
         },
         "docs": {
@@ -5077,10 +5068,15 @@
           ]
         },
         "tests": {
-          "status": "open",
-          "reason": "Exact public import appears on a browser fixture route visited by a Playwright spec. No exact model test mapped; add behavior assertions or document why a model is inapplicable. No tests executed by this audit.",
+          "status": "met",
+          "reason": "The unit fixture checked child content and the class for each surface. Chromium measured three distinct rendered background colors.",
+          "execution": "browser",
+          "commit": "a6348c3b0161bd20267e1864f71490edba78b399",
           "evidence": [
-            "packages/ui/tests/browser/v2-catalog.spec.mjs"
+            "tooling/kitchen-sink/unit-fixture.tsx",
+            "tooling/kitchen-sink/web-proof.mjs",
+            "docs/library/evidence.json",
+            "https://github.com/mikevocalz/NYC-Tron-UI/actions/runs/49738720788/job/153226946306"
           ]
         },
         "docs": {
@@ -5188,11 +5184,15 @@
           ]
         },
         "tests": {
-          "status": "open",
-          "reason": "An alias appears on a browser fixture route; no exact public import mapped. No exact model test mapped; add behavior assertions or document why a model is inapplicable. No tests executed by this audit.",
+          "status": "met",
+          "reason": "The unit fixture checked the selected and disabled states and rejected an unavailable selection. Chromium changed selection and checked the collapsed and expanded layouts.",
+          "execution": "browser",
+          "commit": "a6348c3b0161bd20267e1864f71490edba78b399",
           "evidence": [
-            "packages/ui/tests/browser/basic-accessibility.spec.mjs",
-            "packages/ui/tests/browser/v2-catalog.spec.mjs"
+            "tooling/kitchen-sink/unit-fixture.tsx",
+            "tooling/kitchen-sink/web-proof.mjs",
+            "docs/library/evidence.json",
+            "https://github.com/mikevocalz/NYC-Tron-UI/actions/runs/49738720788/job/153226946306"
           ]
         },
         "docs": {
@@ -5300,10 +5300,15 @@
           ]
         },
         "tests": {
-          "status": "open",
-          "reason": "Exact public import appears on a browser fixture route visited by a Playwright spec. No exact model test mapped; add behavior assertions or document why a model is inapplicable. No tests executed by this audit.",
+          "status": "met",
+          "reason": "The unit fixture checked child order for both edges and text directions. Chromium measured the physical rail position and verified that the draft survived edge and direction changes.",
+          "execution": "browser",
+          "commit": "a6348c3b0161bd20267e1864f71490edba78b399",
           "evidence": [
-            "packages/ui/tests/browser/v2-catalog.spec.mjs"
+            "tooling/kitchen-sink/unit-fixture.tsx",
+            "tooling/kitchen-sink/web-proof.mjs",
+            "docs/library/evidence.json",
+            "https://github.com/mikevocalz/NYC-Tron-UI/actions/runs/49738720788/job/153226946306"
           ]
         },
         "docs": {
@@ -5409,12 +5414,15 @@
           ]
         },
         "tests": {
-          "status": "open",
-          "reason": "An alias appears on a browser fixture route; no exact public import mapped. Candidate model/render tests have assertions somewhere in the file; verify which apply to this export. No tests executed by this audit.",
+          "status": "met",
+          "reason": "The unit fixture checked error associations and disabled semantics. Chromium edited the draft, cleared the error and verified draft retention.",
+          "execution": "browser",
+          "commit": "a6348c3b0161bd20267e1864f71490edba78b399",
           "evidence": [
-            "packages/ui/tests/browser/basic-accessibility.spec.mjs",
-            "packages/ui/tests/browser/v2-starter-ports.spec.mjs",
-            "packages/ui/tests/text-field-contract.test.mjs"
+            "tooling/kitchen-sink/unit-fixture.tsx",
+            "tooling/kitchen-sink/web-proof.mjs",
+            "docs/library/evidence.json",
+            "https://github.com/mikevocalz/NYC-Tron-UI/actions/runs/49738720788/job/153226946306"
           ]
         },
         "docs": {
@@ -5521,24 +5529,15 @@
           ]
         },
         "tests": {
-          "status": "open",
-          "reason": "Exact public import appears on a browser fixture route visited by a Playwright spec. Candidate model/render tests have assertions somewhere in the file; verify which apply to this export. No tests executed by this audit.",
+          "status": "met",
+          "reason": "The unit fixture checked busy and disabled semantics and the 44-point floor. Chromium tested click and Enter activation, disabled and loading states, and the small target.",
+          "execution": "browser",
+          "commit": "a6348c3b0161bd20267e1864f71490edba78b399",
           "evidence": [
-            "packages/ui/tests/browser/app-form.spec.mjs",
-            "packages/ui/tests/browser/basic-accessibility.spec.mjs",
-            "packages/ui/tests/browser/command-ownership.spec.mjs",
-            "packages/ui/tests/browser/dashboard-schedule.spec.mjs",
-            "packages/ui/tests/browser/data-table-priority.spec.mjs",
-            "packages/ui/tests/browser/media6.spec.mjs",
-            "packages/ui/tests/browser/overlay-ownership.spec.mjs",
-            "packages/ui/tests/browser/precision-ownership.spec.mjs",
-            "packages/ui/tests/browser/primitives.spec.mjs",
-            "packages/ui/tests/browser/starter-stat-lightbox.spec.mjs",
-            "packages/ui/tests/browser/unit-boundary.spec.mjs",
-            "packages/ui/tests/browser/v2-catalog.spec.mjs",
-            "packages/ui/tests/browser/workspace5-shots.spec.mjs",
-            "packages/ui/tests/browser/workspace5.spec.mjs",
-            "packages/ui/tests/overlays-dialog.test.mjs"
+            "tooling/kitchen-sink/unit-fixture.tsx",
+            "tooling/kitchen-sink/web-proof.mjs",
+            "docs/library/evidence.json",
+            "https://github.com/mikevocalz/NYC-Tron-UI/actions/runs/49738720788/job/153226946306"
           ]
         },
         "docs": {
@@ -5626,10 +5625,15 @@
           ]
         },
         "tests": {
-          "status": "open",
-          "reason": "Exact public import appears on a browser fixture route visited by a Playwright spec. No exact model test mapped; add behavior assertions or document why a model is inapplicable. No tests executed by this audit.",
+          "status": "met",
+          "reason": "The unit fixture checked child content and the class for each surface. Chromium measured three distinct rendered background colors.",
+          "execution": "browser",
+          "commit": "a6348c3b0161bd20267e1864f71490edba78b399",
           "evidence": [
-            "packages/ui/tests/browser/v2-catalog.spec.mjs"
+            "tooling/kitchen-sink/unit-fixture.tsx",
+            "tooling/kitchen-sink/web-proof.mjs",
+            "docs/library/evidence.json",
+            "https://github.com/mikevocalz/NYC-Tron-UI/actions/runs/49738720788/job/153226946306"
           ]
         },
         "docs": {
@@ -6462,11 +6466,15 @@
           ]
         },
         "tests": {
-          "status": "open",
-          "reason": "Exact public import appears on a browser fixture route visited by a Playwright spec. No exact model test mapped; add behavior assertions or document why a model is inapplicable. No tests executed by this audit.",
+          "status": "met",
+          "reason": "The unit fixture checked the selected and disabled states and rejected an unavailable selection. Chromium changed selection and checked the collapsed and expanded layouts.",
+          "execution": "browser",
+          "commit": "a6348c3b0161bd20267e1864f71490edba78b399",
           "evidence": [
-            "packages/ui/tests/browser/basic-accessibility.spec.mjs",
-            "packages/ui/tests/browser/v2-catalog.spec.mjs"
+            "tooling/kitchen-sink/unit-fixture.tsx",
+            "tooling/kitchen-sink/web-proof.mjs",
+            "docs/library/evidence.json",
+            "https://github.com/mikevocalz/NYC-Tron-UI/actions/runs/49738720788/job/153226946306"
           ]
         },
         "docs": {
@@ -6574,10 +6582,15 @@
           ]
         },
         "tests": {
-          "status": "open",
-          "reason": "Exact public import appears on a browser fixture route visited by a Playwright spec. No exact model test mapped; add behavior assertions or document why a model is inapplicable. No tests executed by this audit.",
+          "status": "met",
+          "reason": "The unit fixture checked child order for both edges and text directions. Chromium measured the physical rail position and verified that the draft survived edge and direction changes.",
+          "execution": "browser",
+          "commit": "a6348c3b0161bd20267e1864f71490edba78b399",
           "evidence": [
-            "packages/ui/tests/browser/v2-catalog.spec.mjs"
+            "tooling/kitchen-sink/unit-fixture.tsx",
+            "tooling/kitchen-sink/web-proof.mjs",
+            "docs/library/evidence.json",
+            "https://github.com/mikevocalz/NYC-Tron-UI/actions/runs/49738720788/job/153226946306"
           ]
         },
         "docs": {
@@ -7031,12 +7044,15 @@
           ]
         },
         "tests": {
-          "status": "open",
-          "reason": "Exact public import appears on a browser fixture route visited by a Playwright spec. Candidate model/render tests have assertions somewhere in the file; verify which apply to this export. No tests executed by this audit.",
+          "status": "met",
+          "reason": "The unit fixture checked error associations and disabled semantics. Chromium edited the draft, cleared the error and verified draft retention.",
+          "execution": "browser",
+          "commit": "a6348c3b0161bd20267e1864f71490edba78b399",
           "evidence": [
-            "packages/ui/tests/browser/basic-accessibility.spec.mjs",
-            "packages/ui/tests/browser/v2-starter-ports.spec.mjs",
-            "packages/ui/tests/text-field-contract.test.mjs"
+            "tooling/kitchen-sink/unit-fixture.tsx",
+            "tooling/kitchen-sink/web-proof.mjs",
+            "docs/library/evidence.json",
+            "https://github.com/mikevocalz/NYC-Tron-UI/actions/runs/49738720788/job/153226946306"
           ]
         },
         "docs": {

@@ -53,6 +53,24 @@ test('historical kitchen and adapter checks match the recorded host, component a
   }
 });
 
+test('installed kitchen model and browser results cover the same ten public imports', () => {
+  const { historicalRuns } = file('evidence.json');
+  const byId = new Map(audit.rows.map(row => [row.id, row.checks.tests]));
+  const imports = manifest.components.filter(entry => entry.package === '@nyc-tron/ui'
+    && ['Button', 'Card', 'TextField', 'NavigationRail', 'NavigationShell'].includes(entry.symbol));
+  assert.equal(imports.length, 10);
+  for (const { id, symbol, importPath, package: packageName } of imports) {
+    const check = byId.get(id);
+    assert.equal(check.status, 'met', id);
+    const run = historicalRuns.find(entry => entry.sourceCommit === check.commit
+      && entry.execution === 'browser' && check.evidence.includes(entry.jobUrl));
+    assert.ok(run?.unitAssertions > 0 && run.assertions > 0, id);
+    assert.ok(run.components.includes(symbol), id);
+    assert.ok(run.importModes.includes(importPath === packageName ? 'root' : 'direct'), id);
+    assert.match(run.workflowArtifact.sha256, /^[a-f0-9]{64}$/);
+  }
+});
+
 test('installed browser mounts are bound to a clean archive manifest and actual rendered export IDs', () => {
   const run = file('evidence.json').historicalRuns.find(entry => entry.surface === 'installed public component mounts');
   const [observations, candidate, spatial] = run.artifacts.map(artifact => {
