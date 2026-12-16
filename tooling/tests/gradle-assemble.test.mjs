@@ -129,3 +129,39 @@ test('Vico verification rejects unresolved and redirected dependency rows', { sk
     assert.equal(spawnSync('awk', [expression], { input }).status, status, suffix);
   }
 });
+
+test('only the observed RN classpath failures can retry against the exact mirror coordinates', { skip: process.platform === 'win32' }, t => {
+  const root = mkdtempSync(join(tmpdir(), 'tron-rn-classpath-'));
+  t.after(() => rmSync(root, { recursive: true, force: true }));
+  writeFileSync(join(root, 'gradlew'), `#!/bin/bash
+set -eu
+echo "$*" >> calls
+if [[ $# == 2 ]]; then
+  echo "Error resolving plugin [id: 'com.facebook.react.settings']"
+  echo "A problem occurred configuring project ':$PROJECT'."
+  echo "Could not resolve all artifacts for configuration 'classpath'."
+  echo "Could not find $COORDINATE."
+  exit 17
+fi
+[[ "$1" == assembleDebug && "$2" == --no-daemon && "$3" == --refresh-dependencies && "$4" == --init-script ]]
+cp "$5" mirror.gradle
+exit "$RETRY_STATUS"
+`, { mode: 0o755 });
+  const coordinates = ['org.jetbrains.kotlin:kotlin-stdlib:2.3.0',
+    'org.jetbrains.kotlin:kotlin-gradle-plugins-bom:2.2.0', 'io.github.java-diff-utils:java-diff-utils:4.15'];
+  const run = (coordinate, project = 'gradle-plugin', status = 0) => {
+    writeFileSync(join(root, 'calls'), '');
+    const result = spawnSync('bash', [wrapper, 'assembleDebug', '--no-daemon'], {
+      cwd: root, encoding: 'utf8', env: { ...process.env, COORDINATE: coordinate, PROJECT: project, RETRY_STATUS: String(status) },
+    });
+    return [result.status, readFileSync(join(root, 'calls'), 'utf8').trim().split('\n').length];
+  };
+  for (const coordinate of coordinates) assert.deepEqual(run(coordinate), [0, 2]);
+  assert.deepEqual(run(coordinates[0], 'gradle-plugin', 23), [23, 2]);
+  assert.deepEqual(run(coordinates[0], 'app'), [17, 1]);
+  assert.deepEqual(run('org.jetbrains.kotlin:kotlin-stdlib:2.3.1'), [17, 1]);
+  const script = readFileSync(join(root, 'mirror.gradle'), 'utf8');
+  assert.ok(script.includes("endsWith('node_modules/@react-native/gradle-plugin')"));
+  assert.equal(script.match(/filter\.include/g).length, coordinates.length);
+  for (const coordinate of coordinates) assert.ok(script.includes("filter.includeVersion('" + coordinate.split(':').join("', '") + "')"));
+});

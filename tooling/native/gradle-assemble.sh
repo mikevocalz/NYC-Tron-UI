@@ -41,6 +41,32 @@ EOF
     else
       status=$?
     fi
+    # The marker may resolve while its buildscript classpath is unavailable.
+    # Bound this retry to the included RN plugin and the exact missing versions.
+    if grep -Fq "Error resolving plugin [id: 'com.facebook.react.settings']" "$tmp/log" &&
+       grep -Fq "configuring project ':gradle-plugin'" "$tmp/log" &&
+       grep -Fq "Could not resolve all artifacts for configuration 'classpath'" "$tmp/log" &&
+       grep -Fq -e 'Could not find org.jetbrains.kotlin:kotlin-stdlib:2.3.0.' \
+         -e 'Could not find org.jetbrains.kotlin:kotlin-gradle-plugins-bom:2.2.0.' \
+         -e 'Could not find io.github.java-diff-utils:java-diff-utils:4.15.' "$tmp/log"; then
+      echo "Retrying the React Native plugin classpath with Google's Maven Central mirror." >&2
+      cat > "$tmp/classpath.gradle" <<'EOF'
+gradle.beforeSettings { settings ->
+  if (settings.settingsDir.toPath().endsWith('node_modules/@react-native/gradle-plugin')) {
+    settings.pluginManagement.repositories.maven { repo ->
+      repo.url = 'https://maven-central.storage-download.googleapis.com/maven2/'
+      repo.content { filter ->
+        filter.includeVersion('org.jetbrains.kotlin', 'kotlin-stdlib', '2.3.0')
+        filter.includeVersion('org.jetbrains.kotlin', 'kotlin-gradle-plugins-bom', '2.2.0')
+        filter.includeVersion('io.github.java-diff-utils', 'java-diff-utils', '4.15')
+      }
+    }
+  }
+}
+EOF
+      ./gradlew "$@" --refresh-dependencies --init-script "$tmp/classpath.gradle"
+      return $?
+    fi
     if (( delay == 60 )) &&
        grep -Fq "Build file '$(cd .. && pwd -P)/node_modules/@react-native/gradle-plugin/build.gradle.kts'" "$tmp/log" &&
        grep -Fq "could not resolve plugin artifact 'org.jetbrains.kotlin:kotlin-gradle-plugin:$version'" "$tmp/log"; then
