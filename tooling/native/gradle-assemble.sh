@@ -13,7 +13,7 @@ trap cleanup EXIT
 # Retry only that resolution error, preserving the pinned version, repositories
 # and command arguments. A compiler or task failure must return immediately.
 assemble() {
-  local delay status version
+  local delay status version host code
   local marker=org.jetbrains.kotlin.jvm:org.jetbrains.kotlin.jvm.gradle.plugin
   for delay in 0 20 60; do
     if (( delay )); then
@@ -34,6 +34,26 @@ gradle.beforeSettings { settings ->
   }
 }
 EOF
+      # Gradle collapses upstream failures into "plugin not found". Record
+      # only the HTTP status for the public POM on both Maven Central hosts.
+      for host in repo.maven.apache.org repo1.maven.org; do
+        code=$(curl -q --silent --connect-timeout 3 --max-time 8 --output /dev/null --write-out '%{http_code}' \
+          "https://$host/maven2/org/jetbrains/kotlin/kotlin-gradle-plugin/$version/kotlin-gradle-plugin-$version.pom") || code=000
+        echo "Kotlin $version POM on $host HTTP $code" >&2
+      done
+      # Use the second host for plugin resolution only when it serves the
+      # POM. Project repositories, plugin order and version checks stay intact.
+      if [[ "$code" == 200 ]]; then
+        cat >> "$tmp/kotlin.gradle" <<'EOF'
+gradle.beforeSettings { settings ->
+  settings.pluginManagement.repositories.withType(MavenArtifactRepository).all { repo ->
+    if (repo.url.toString() in ["https://repo.maven.apache.org/maven2/", "https://repo.maven.apache.org/maven2"]) {
+      repo.url = "https://repo1.maven.org/maven2/"
+    }
+  }
+}
+EOF
+      fi
       set -- "$@" --refresh-dependencies --init-script "$tmp/kotlin.gradle"
     fi
     if ./gradlew "$@" 2>&1 | tee "$tmp/log"; then

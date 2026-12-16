@@ -19,7 +19,7 @@ for (const [scenario, expected, calls] of [
   ['local', 0, 2], ['compiler-error', 17, 1], ['failed-rebuild', 37, 2],
   ['kotlin-retry', 0, 3], ['kotlin-down', 41, 4], ['kotlin-first', 0, 2],
   ['kotlin-220', 0, 2], ['kotlin-module', 0, 4], ['kotlin-module-220', 0, 3],
-  ['kotlin-module-build-failed', 29, 4], ['kotlin-unknown', 41, 1],
+  ['kotlin-module-no-alias', 0, 4], ['kotlin-module-build-failed', 29, 4], ['kotlin-unknown', 41, 1],
   ['unknown-settings', 0, 2], ['other-jdk', 0, 2],
 ]) {
   test('Android Gradle recovery: ' + scenario, { skip: process.platform !== 'linux' }, t => {
@@ -34,6 +34,15 @@ for (const [scenario, expected, calls] of [
     const shell = (path, script) => writeFileSync(path, '#!/bin/bash\nset -eu\n' + script, { mode: 0o755 });
     shell(join(bin, 'javac'), 'echo javac ' + (scenario === 'other-jdk' ? '21' : '17.0.1'));
     shell(join(bin, 'sleep'), 'exit 0');
+    shell(join(bin, 'curl'), `
+echo "$*" >> probes
+case "\${!#}" in
+  https://repo.maven.apache.org/maven2/*) echo 503 ;;
+  https://repo1.maven.org/maven2/*)
+    if [[ "$SCENARIO" == kotlin-module-no-alias ]]; then echo 000; exit 28; fi
+    echo 200 ;;
+  *) exit 2 ;;
+esac`);
     shell(join(cwd, 'gradlew'), `
 echo "$*" >> calls
 [[ "$1" == assembleRelease && "$2" == --no-daemon ]]
@@ -62,6 +71,13 @@ if [[ "$SCENARIO" == kotlin-module* ]]; then
     grep -Fq "requested.id.id == 'org.jetbrains.kotlin.jvm'" "$script"
     grep -Fq "requested.version == '$version'" "$script"
     grep -Fq "useModule('org.jetbrains.kotlin:kotlin-gradle-plugin:$version')" "$script"
+    if [[ "$SCENARIO" == kotlin-module-no-alias ]]; then
+      if grep -q repo1.maven.org "$script"; then exit 18; fi
+    else
+      grep -Fq "settings.pluginManagement.repositories.withType(MavenArtifactRepository)" "$script"
+      grep -Fq "https://repo.maven.apache.org/maven2/" "$script"
+      grep -Fq "https://repo1.maven.org/maven2/" "$script"
+    fi
     if [[ "$SCENARIO" == kotlin-module-build-failed ]]; then exit 29; fi
     exit 0
   fi
@@ -86,6 +102,14 @@ fi`);
         JAVA_HOME: root, RUNNER_TEMP: root, SETTINGS: settings, SCENARIO: scenario },
     });
     assert.equal(result.status, expected, result.stderr);
+    if (scenario.startsWith('kotlin-module')) {
+      assert.match(result.stderr, /repo.maven.apache.org HTTP 503/);
+      assert.ok(result.stderr.includes('repo1.maven.org HTTP ' + (scenario === 'kotlin-module-no-alias' ? '000' : '200')));
+      const probes = readFileSync(join(cwd, 'probes'), 'utf8').trim().split('\n');
+      assert.equal(probes.length, 2);
+      const version = scenario === 'kotlin-module-220' ? '2.2.0' : '2.3.21';
+      for (const probe of probes) assert.ok(probe.endsWith('/kotlin-gradle-plugin/' + version + '/kotlin-gradle-plugin-' + version + '.pom'));
+    }
     assert.equal(readFileSync(settings, 'utf8'), original);
     assert.equal(readFileSync(join(cwd, 'calls'), 'utf8').trim().split('\n').length, calls);
   });
