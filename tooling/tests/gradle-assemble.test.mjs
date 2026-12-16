@@ -74,3 +74,11 @@ fi`);
     assert.equal(readFileSync(join(cwd, 'calls'), 'utf8').trim().split('\n').length, calls);
   });
 }
+
+test('the installed native consumer uses the same guarded Gradle path for the APK and chart dependencies', () => {
+  const workflow = readFileSync(new URL('../../.github/workflows/native-controls-port.yml', import.meta.url), 'utf8');
+  const command = 'bash "$GITHUB_WORKSPACE/tooling/native/gradle-assemble.sh" ';
+  assert.ok(workflow.includes(command + 'assembleDebug --no-daemon --stacktrace'));
+  assert.ok(workflow.includes(command + ':nyc-tron-native-charts:dependencies --configuration debugRuntimeClasspath'));
+  assert.ok(workflow.includes('com.patrykandpatrick.vico:compose-m3:3.2.3'));
+});
