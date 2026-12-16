@@ -45,6 +45,29 @@ def mirrorCentral = { repositories ->
   }
 }
 gradle.beforeSettings { settings ->
+  // Expo ships this included build without settings. Its implicit Plugin
+  // Portal redirects the Kotlin plugin and its transitive BOM to Central.
+  if (settings.settingsDir.toPath().endsWith('node_modules/expo-modules-core/expo-module-gradle-plugin') &&
+      settings.pluginManagement.repositories.isEmpty() &&
+      !new File(settings.settingsDir, 'settings.gradle').exists() &&
+      !new File(settings.settingsDir, 'settings.gradle.kts').exists()) {
+    settings.pluginManagement.repositories.maven { repo ->
+      repo.url = 'https://maven-central.storage-download.googleapis.com/maven2/'
+      repo.content { filter ->
+        ['2.2.21', '2.3.21'].each { version ->
+          filter.includeVersion('org.jetbrains.kotlin.jvm', 'org.jetbrains.kotlin.jvm.gradle.plugin', version)
+          filter.includeVersionByRegex('org[.]jetbrains[.]kotlin', '.+', java.util.regex.Pattern.quote(version))
+        }
+        filter.includeVersion('org.jetbrains.kotlinx', 'kotlinx-coroutines-core-jvm', '1.8.0')
+        filter.includeVersion('org.jetbrains.kotlinx', 'kotlinx-coroutines-bom', '1.8.0')
+        filter.includeVersion('com.google.code.gson', 'gson', '2.11.0')
+        filter.includeVersion('com.google.code.gson', 'gson-parent', '2.11.0')
+        filter.includeVersion('com.google.errorprone', 'error_prone_annotations', '2.27.0')
+        filter.includeVersion('com.google.errorprone', 'error_prone_parent', '2.27.0')
+      }
+    }
+    settings.pluginManagement.repositories.gradlePluginPortal()
+  }
   // Expo's generated Android settings use the implicit Plugin Portal, which
   // redirects settings-plugin dependencies (including parent POMs) to Central.
   // beforeSettings runs before custom repository declarations are evaluated.

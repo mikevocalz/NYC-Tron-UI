@@ -220,6 +220,16 @@ exit 29
   }
   assert.match(script, /repo\.url = 'https:\/\/plugins\.gradle\.org\/m2\/'/);
   assert.ok(script.includes("filter.includeVersion('com.ncorti.ktfmt.gradle', 'com.ncorti.ktfmt.gradle.gradle.plugin', '0.22.0')"));
+  const expo = script.slice(script.indexOf("if (settings.settingsDir.toPath().endsWith('node_modules/expo-modules-core/expo-module-gradle-plugin')"),
+    script.indexOf('  // Expo\'s generated'));
+  assert.ok(expo.includes('settings.pluginManagement.repositories.isEmpty()'));
+  for (const filename of ['settings.gradle', 'settings.gradle.kts']) {
+    assert.ok(expo.includes("!new File(settings.settingsDir, '" + filename + "').exists()"));
+  }
+  assert.ok(expo.includes("['2.2.21', '2.3.21'].each"));
+  assert.ok(expo.includes("filter.includeVersionByRegex('org[.]jetbrains[.]kotlin', '.+', java.util.regex.Pattern.quote(version))"));
+  assert.match(expo, /maven-central[.]storage-download[.]googleapis[.]com[\s\S]+repositories[.]gradlePluginPortal\(\)/);
+  assert.doesNotMatch(expo, /includeGroup/);
   const android = script.slice(script.indexOf('if (settings.gradle.parent == null'), script.indexOf('  // The marker and implementation'));
   assert.ok(android.includes("settings.settingsDir.name == 'android'"));
   assert.ok(android.includes('settings.pluginManagement.repositories.isEmpty()'));
