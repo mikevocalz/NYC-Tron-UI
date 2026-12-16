@@ -259,7 +259,7 @@ jobs:
         run: |
           node --input-type=module <<'NODE'
           import { appendFileSync, existsSync, readFileSync } from 'node:fs';
-          import { candidateReviewSummary } from './tooling/release-readiness.mjs';
+          import { candidateReviewSummary } from './tooling/candidate-review-summary.mjs';
           const path = process.env.RUNNER_TEMP + '/release/readiness.json';
           if (existsSync(path)) {
             const summary = candidateReviewSummary(JSON.parse(readFileSync(path, 'utf8')));

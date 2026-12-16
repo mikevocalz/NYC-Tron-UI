@@ -173,7 +173,7 @@ test('a v2 prerelease uses twenty-one archive identities without weakening the e
 });
 
 test("the owner review prompt uses only a complete stable candidate with no other blockers", async t => {
-  const { candidateReviewSummary } = await import("../release-readiness.mjs");
+  const { candidateReviewSummary } = await import("../candidate-review-summary.mjs");
   const f = fixture(t, { version: "2.0.0" });
   let report;
   await assert.rejects(f.validate({ review: { ...pendingReview(), releaseVersion: "2.0.0" } }), error => {
