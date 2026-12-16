@@ -21,6 +21,16 @@ const pins = Object.freeze({
   'react-native-nitro-modules': nitro,
 });
 
+// Both SDK 59 fixtures run pod install and depend on the Nitro Podfile plugin.
+// Select CocoaPods before prebuild can wire React Native through SwiftPM.
+export function expo59PodConfig(expo) {
+  return {
+    ...expo,
+    ios: { ...expo.ios, useCocoaPods: true },
+    plugins: [...(expo.plugins ?? []), './plugins/withNitroV1Pods.js'],
+  };
+}
+
 export function expo59Manifest(manifest) {
   return {
     ...manifest,
@@ -86,7 +96,7 @@ if (isMainModule(import.meta.url)) {
   mkdirSync(join(destination, 'plugins'));
   copyFileSync(new URL('plugins/withNitroV1Pods.js', fixture), join(destination, 'plugins/withNitroV1Pods.js'));
   const app = json('app.json');
-  app.expo.plugins = [...(app.expo.plugins ?? []), './plugins/withNitroV1Pods.js'];
+  app.expo = expo59PodConfig(app.expo);
   writeFileSync(join(destination, 'app.json'), JSON.stringify(app, null, 2) + '\n');
   const packageFile = join(destination, 'package.json');
   writeFileSync(packageFile, JSON.stringify(expo59Manifest(json('package.json')), null, 2) + '\n');
