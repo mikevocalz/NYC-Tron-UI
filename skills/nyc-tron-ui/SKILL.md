@@ -14,7 +14,9 @@ tarballs, not npm.
 
 ## Read first
 
-Read only what the task needs. Do not load the whole corpus.
+Search [component imports](references/components.md) for an export ID or symbol.
+Each row gives the preferred import and links to the relevant group reference.
+Read only the group you need.
 
 1. `llms.txt` at the repository root: rules plus one link per component group.
 2. One group file under `llms/` (for example `llms/ui-forms.txt`): import,

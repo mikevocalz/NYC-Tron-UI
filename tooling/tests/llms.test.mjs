@@ -210,3 +210,15 @@ test('the agent skill has frontmatter and uses only imports the registry lists',
     assert.ok(text('AGENTS.md').includes(doc), 'AGENTS.md must point agents to ' + doc);
   }
 });
+
+test('skill index sends every alias to its preferred import and matching group reference', () => {
+  const index = text('skills/nyc-tron-ui/references/components.md');
+  const rows = index.split('\n').filter(line => line.startsWith('| `@'));
+  assert.equal(rows.length, registry.items.length);
+  for (const item of registry.items) {
+    const target = registry.items.find(other => other.id === (item.preferred ? item.id : item.preferredId));
+    assert.ok(target?.preferred, item.id);
+    assert.ok(rows.includes('| `' + item.id + '` | `' + target.import + '` | [' + item.symbol + '](../../../' + item.docs + ') |'), item.id);
+    assert.ok(existsSync(join(root, item.docs)), item.docs);
+  }
+});

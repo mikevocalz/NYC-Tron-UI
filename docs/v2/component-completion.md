@@ -5,13 +5,44 @@ rc.3 at `7f320572`. The audit counts public import-and-symbol pairs, not unique
 components. No new component export has been added. The before and after
 inventory is 214 exports across 11 component-producing packages.
 
-The [completeness report](../library/completeness.json) retains all 214 audit
-rows and names the outstanding work. Its source commit is the integrated
-baseline. The [Expo UI report](../library/expo-ui-coverage.json) compares the
+The [completeness report](../library/completeness.json) has 214 open rows.
+Its source commit identifies the original audit. The follow-up below updates
+the consumer regressions, documentation and historical run references.
+The [Expo UI report](../library/expo-ui-coverage.json) compares the
 installed 58.0.28 sources with 59.0.0: 120 mapped exports, 15 layout mappings,
 eight upstream infrastructure entries, and 71 missing rows with reasons.
 Both Expo versions expose the same 214 named component exports in scope.
 A mapping identifies an owner for the core task. It does not certify parity.
+
+## Verified integration
+
+[PR #123](https://github.com/mikevocalz/NYC-Tron-UI/pull/123) combined all
+twelve family branches. The completion branch advanced to its head
+`52436ca1` after all 46 checks passed. The original draft rollup and family
+PRs were closed separately. The tested checkout `3556efbf` has the same
+source tree. The [evidence index](../library/evidence.json) links the
+installed archives, job logs and artifact digests.
+
+- The [Expo 58 kitchen sink](https://github.com/mikevocalz/NYC-Tron-UI/actions/runs/49337188367)
+  exercised five components through both import paths on Chromium, an iOS
+  simulator and an Android emulator. Direct overlay tests covered a route-local
+  AlertDialog, Sheet controls and keyboard interaction, and a titleless Dialog.
+  Consumers must mount the alert host inside the active full-screen route.
+- The [Expo 59 adapter probe](https://github.com/mikevocalz/NYC-Tron-UI/actions/runs/49337188428)
+  exercised six direct exports on the simulator and emulator with peer
+  overrides. It checked the knob name and chart summaries. It did not check
+  knob gestures or chart pixels.
+- The [skill index](../../skills/nyc-tron-ui/references/components.md)
+  maps every export to its preferred import and reference. Chromium rendered
+  214 documentation pages. All 214 examples passed declaration checks.
+  Ten import paths have a live documentation fixture. The other examples
+  still need runtime verification.
+
+[PR #126](https://github.com/mikevocalz/NYC-Tron-UI/pull/126) extends the
+[Expo 59 check](https://github.com/mikevocalz/NYC-Tron-UI/actions/runs/49736107890)
+to the installed UI and 13 Expo UI leaf paths. The
+[default check](https://github.com/mikevocalz/NYC-Tron-UI/actions/runs/49736107860)
+continues to exercise Expo 58. Public peer changes depend on native results.
 
 ## Drafts and evidence
 
@@ -107,16 +138,9 @@ to throw below 44 points. The repaired fixture in #115 tests both rendered
 dimensions and passed 74 assertions across its two packed import modes.
 These results are not a rollup merge, native proof, or a release receipt.
 
-## Work still needed
+## Release evidence
 
-Close and verify consumer regressions first. Verify overlays inside a modal
-route and with the actual keyboard, then work through forms, navigation, data
-and remaining families using the audit. Revisit Expo UI missing rows after
-existing owners meet the contract. Use one semantic owner where several Expo
-exports express one task. Extend existing owners before adding components.
-
-Keep historical, fixture, browser, simulator/emulator and hardware evidence
-separate. A browser alert rendered in a named portal host does not demonstrate
-global iOS presentation above an arbitrary native route. Use the route-local
-host example and verify it on the iOS simulator. Do not cut the alpha before
-the native, archive, family and catalog gates pass. No npm publication.
+The release workflow collects fresh evidence from the versioned archives.
+Historical results do not satisfy that gate. Keep the owner-confirmed
+stability labels and the remaining audit checks separate from prerelease
+packaging.

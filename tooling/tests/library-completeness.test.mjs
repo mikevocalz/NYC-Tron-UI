@@ -33,3 +33,21 @@ test('the gate rejects silent gaps, invented exports and unsupported pass claims
     rows[0].checks.evidence = { status: 'met', reason: 'A test passed', evidence: ['report.json'] };
   }, /receipt commit and execution type/);
 });
+
+test('historical kitchen and adapter checks match the recorded host, component and import mode', () => {
+  const { historicalRuns } = file('evidence.json');
+  const byId = new Map(manifest.components.map(component => [component.id, component]));
+  const linked = audit.rows.filter(row => row.checks.evidence.status === "met" && row.checks.evidence.evidence?.some(path => path.includes('/actions/runs/')));
+  assert.ok(linked.length > 0);
+  for (const row of linked) {
+    const check = row.checks.evidence;
+    const { symbol, importPath, package: packageName } = byId.get(row.id);
+    const mode = importPath === packageName ? 'root' : 'direct';
+    const run = historicalRuns.find(entry => entry.sourceCommit === check.commit && entry.execution === check.execution
+      && check.evidence.some(path => entry.jobUrl?.startsWith(path + '/job/')));
+    assert.ok(run, row.id);
+    assert.ok([run, run.supplement].some(probe => probe?.components?.includes(symbol)
+      && probe.importModes.includes(mode)), row.id + ' ' + mode);
+    assert.match(run.workflowArtifact.sha256, /^[a-f0-9]{64}$/);
+  }
+});
