@@ -5,7 +5,7 @@ import { fileURLToPath } from 'node:url';
 import { isMainModule, sourceFingerprint } from '../library-components.mjs';
 import { MAESTRO, requirePassedFlow } from '../native/ui-evidence.mjs';
 import { isInitialKitchenAndroidOffline, isKitchenAndroidFieldTapOffline, kitchenAndroidTransport } from './android-transport.mjs';
-import { isInitialXCTestDisconnect } from './ios-transport.mjs';
+import { isInitialXCTestDisconnect, isXCTestBootstrapCrash } from './ios-transport.mjs';
 import { requireKitchenIosExecutionTarget } from './ios-execution-target.mjs';
 import { COMPONENT_CONTRACTS, MODES, importFor } from './contracts.mjs';
 import { nativeFlow } from './native-flow.mjs';
@@ -94,19 +94,34 @@ export function runMaestroFlow({ device, platform, directory, maestro, source, l
   const initial = attempt();
   if (!failed(initial)) return finish(initial);
   if (platform === 'ios') {
-    let disconnected = false;
+    let reason;
     try {
       const logs = files(initial.debug).filter(path => basename(path) === 'maestro.log');
-      disconnected = logs.length === 1 && isInitialXCTestDisconnect({
-        device, result: initial.result, junit: readFileSync(initial.junit, 'utf8'), debug: readFileSync(logs[0], 'utf8'),
-      });
+      if (logs.length === 1) {
+        const debug = readFileSync(logs[0], 'utf8');
+        const entries = files(directory);
+        if (entries.includes(initial.junit)) {
+          if (isInitialXCTestDisconnect({ device, result: initial.result, junit: readFileSync(initial.junit, 'utf8'), debug })) {
+            reason = 'xctest-disconnected-before-launch';
+          }
+        } else {
+          // Only our flow and CLI log, the debug log and one XCTest log may
+          // exist. A command timeline, screenshot or any other output vetoes recovery.
+          const extra = entries.filter(path => ![initial.flow, initial.log, logs[0]].includes(path));
+          if (extra.length === 1 && extra[0].startsWith(join(directory, 'artifacts') + sep) &&
+              /^xctest_runner_\d{4}-\d{2}-\d{2}_\d{6}\.log$/.test(basename(extra[0])) &&
+              isXCTestBootstrapCrash({ device, ...initial, debug, runner: readFileSync(extra[0], 'utf8') })) {
+            reason = 'xctest-runner-crashed-before-session';
+          }
+        }
+      }
     } catch {} // Incomplete evidence cannot authorize a retry.
-    if (!disconnected) return finish(initial);
+    if (!reason) return finish(initial);
     report(initial);
-    const original = directory + '-initial-xctest-disconnect';
+    const original = directory + (reason === 'xctest-disconnected-before-launch' ? '-initial-xctest-disconnect' : '-initial-xctest-bootstrap-failure');
     renameSync(directory, original);
     const transportRecovery = directory + '-ios-transport.json';
-    json(transportRecovery, { device, reason: 'xctest-disconnected-before-launch', initial: evidenceFiles(dirname(directory), original) });
+    json(transportRecovery, { device, reason, initial: evidenceFiles(dirname(directory), original) });
     // A fresh Maestro process reinstalls its XCTest driver on the same UDID.
     // finish validates the complete, independent second result, with no loop.
     return { ...finish(attempt()), transportRecovery };
