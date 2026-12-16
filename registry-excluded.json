@@ -1436,7 +1436,7 @@
       "subpath": "@nyc-tron/windows-fluent",
       "nativeFiles": [
         "C# 2",
-        "C++ 33",
+        "C++ 35",
         "XAML 1"
       ],
       "reason": "The package ships native code. A registry add copies files; it cannot run pod install, gradle, CMake, nitrogen or a WinUI build.",
@@ -1452,7 +1452,7 @@
         "createWindowsNavigationController",
         "validateWindowsNavigationState"
       ],
-      "description": "JS-side entry of @nyc-tron/windows-fluent, exports WindowsDestination, WindowsNativeNavigationEvent, WindowsNativeNavigationTransport, WindowsNavigationCallbacks, WindowsNavigationController, WindowsNavigationState, WindowsPaneMode, createWindowsNavigationController and 1 more. Backed by native code (C# 2, C++ 33, XAML 1)."
+      "description": "JS-side entry of @nyc-tron/windows-fluent, exports WindowsDestination, WindowsNativeNavigationEvent, WindowsNativeNavigationTransport, WindowsNavigationCallbacks, WindowsNavigationController, WindowsNavigationState, WindowsPaneMode, createWindowsNavigationController and 1 more. Backed by native code (C# 2, C++ 35, XAML 1)."
     },
     {
       "kind": "native",
@@ -1460,7 +1460,7 @@
       "subpath": "@nyc-tron/windows-fluent/controller",
       "nativeFiles": [
         "C# 2",
-        "C++ 33",
+        "C++ 35",
         "XAML 1"
       ],
       "reason": "The package ships native code. A registry add copies files; it cannot run pod install, gradle, CMake, nitrogen or a WinUI build.",
@@ -1470,7 +1470,7 @@
         "WindowsNavigationController",
         "createWindowsNavigationController"
       ],
-      "description": "JS-side entry of @nyc-tron/windows-fluent, exports WindowsNavigationCallbacks, WindowsNavigationController, createWindowsNavigationController. Backed by native code (C# 2, C++ 33, XAML 1)."
+      "description": "JS-side entry of @nyc-tron/windows-fluent, exports WindowsNavigationCallbacks, WindowsNavigationController, createWindowsNavigationController. Backed by native code (C# 2, C++ 35, XAML 1)."
     },
     {
       "kind": "native",
@@ -1478,7 +1478,7 @@
       "subpath": "@nyc-tron/windows-fluent/types",
       "nativeFiles": [
         "C# 2",
-        "C++ 33",
+        "C++ 35",
         "XAML 1"
       ],
       "reason": "The package ships native code. A registry add copies files; it cannot run pod install, gradle, CMake, nitrogen or a WinUI build.",
@@ -1491,127 +1491,127 @@
         "WindowsPaneMode",
         "validateWindowsNavigationState"
       ],
-      "description": "JS-side entry of @nyc-tron/windows-fluent, exports WindowsDestination, WindowsNativeNavigationEvent, WindowsNativeNavigationTransport, WindowsNavigationState, WindowsPaneMode, validateWindowsNavigationState. Backed by native code (C# 2, C++ 33, XAML 1)."
+      "description": "JS-side entry of @nyc-tron/windows-fluent, exports WindowsDestination, WindowsNativeNavigationEvent, WindowsNativeNavigationTransport, WindowsNavigationState, WindowsPaneMode, validateWindowsNavigationState. Backed by native code (C# 2, C++ 35, XAML 1)."
     },
     {
       "kind": "native",
       "package": "@nyc-tron/windows-fluent-fabric",
       "subpath": "@nyc-tron/windows-fluent-fabric",
       "nativeFiles": [
-        "C++ 33"
+        "C++ 35"
       ],
       "reason": "The package ships native code. A registry add copies files; it cannot run pod install, gradle, CMake, nitrogen or a WinUI build.",
       "install": "Install @nyc-tron/windows-fluent-fabric from the release tarball (README, Installing from a release), then rebuild the native app.",
       "exports": [],
-      "description": "JS-side entry of @nyc-tron/windows-fluent-fabric. Backed by native code (C++ 33)."
+      "description": "JS-side entry of @nyc-tron/windows-fluent-fabric. Backed by native code (C++ 35)."
     },
     {
       "kind": "native",
       "package": "@nyc-tron/windows-fluent-fabric",
       "subpath": "@nyc-tron/windows-fluent-fabric/drag-drop",
       "nativeFiles": [
-        "C++ 33"
+        "C++ 35"
       ],
       "reason": "The package ships native code. A registry add copies files; it cannot run pod install, gradle, CMake, nitrogen or a WinUI build.",
       "install": "Install @nyc-tron/windows-fluent-fabric from the release tarball (README, Installing from a release), then rebuild the native app.",
       "exports": [],
-      "description": "JS-side entry of @nyc-tron/windows-fluent-fabric. Backed by native code (C++ 33)."
+      "description": "JS-side entry of @nyc-tron/windows-fluent-fabric. Backed by native code (C++ 35)."
     },
     {
       "kind": "native",
       "package": "@nyc-tron/windows-fluent-fabric",
       "subpath": "@nyc-tron/windows-fluent-fabric/navigation-binding",
       "nativeFiles": [
-        "C++ 33"
+        "C++ 35"
       ],
       "reason": "The package ships native code. A registry add copies files; it cannot run pod install, gradle, CMake, nitrogen or a WinUI build.",
       "install": "Install @nyc-tron/windows-fluent-fabric from the release tarball (README, Installing from a release), then rebuild the native app.",
       "exports": [],
-      "description": "JS-side entry of @nyc-tron/windows-fluent-fabric. Backed by native code (C++ 33)."
+      "description": "JS-side entry of @nyc-tron/windows-fluent-fabric. Backed by native code (C++ 35)."
     },
     {
       "kind": "native",
       "package": "@nyc-tron/windows-fluent-fabric",
       "subpath": "@nyc-tron/windows-fluent-fabric/navigation-host",
       "nativeFiles": [
-        "C++ 33"
+        "C++ 35"
       ],
       "reason": "The package ships native code. A registry add copies files; it cannot run pod install, gradle, CMake, nitrogen or a WinUI build.",
       "install": "Install @nyc-tron/windows-fluent-fabric from the release tarball (README, Installing from a release), then rebuild the native app.",
       "exports": [],
-      "description": "JS-side entry of @nyc-tron/windows-fluent-fabric. Backed by native code (C++ 33)."
+      "description": "JS-side entry of @nyc-tron/windows-fluent-fabric. Backed by native code (C++ 35)."
     },
     {
       "kind": "native",
       "package": "@nyc-tron/windows-fluent-fabric",
       "subpath": "@nyc-tron/windows-fluent-fabric/overlays",
       "nativeFiles": [
-        "C++ 33"
+        "C++ 35"
       ],
       "reason": "The package ships native code. A registry add copies files; it cannot run pod install, gradle, CMake, nitrogen or a WinUI build.",
       "install": "Install @nyc-tron/windows-fluent-fabric from the release tarball (README, Installing from a release), then rebuild the native app.",
       "exports": [],
-      "description": "JS-side entry of @nyc-tron/windows-fluent-fabric. Backed by native code (C++ 33)."
+      "description": "JS-side entry of @nyc-tron/windows-fluent-fabric. Backed by native code (C++ 35)."
     },
     {
       "kind": "native",
       "package": "@nyc-tron/windows-fluent-fabric",
       "subpath": "@nyc-tron/windows-fluent-fabric/package.json",
       "nativeFiles": [
-        "C++ 33"
+        "C++ 35"
       ],
       "reason": "The package ships native code. A registry add copies files; it cannot run pod install, gradle, CMake, nitrogen or a WinUI build.",
       "install": "Install @nyc-tron/windows-fluent-fabric from the release tarball (README, Installing from a release), then rebuild the native app.",
       "exports": [],
-      "description": "JS-side entry of @nyc-tron/windows-fluent-fabric. Backed by native code (C++ 33)."
+      "description": "JS-side entry of @nyc-tron/windows-fluent-fabric. Backed by native code (C++ 35)."
     },
     {
       "kind": "native",
       "package": "@nyc-tron/windows-fluent-fabric",
       "subpath": "@nyc-tron/windows-fluent-fabric/window-chrome",
       "nativeFiles": [
-        "C++ 33"
+        "C++ 35"
       ],
       "reason": "The package ships native code. A registry add copies files; it cannot run pod install, gradle, CMake, nitrogen or a WinUI build.",
       "install": "Install @nyc-tron/windows-fluent-fabric from the release tarball (README, Installing from a release), then rebuild the native app.",
       "exports": [],
-      "description": "JS-side entry of @nyc-tron/windows-fluent-fabric. Backed by native code (C++ 33)."
+      "description": "JS-side entry of @nyc-tron/windows-fluent-fabric. Backed by native code (C++ 35)."
     },
     {
       "kind": "native",
       "package": "@nyc-tron/windows-fluent-fabric",
       "subpath": "@nyc-tron/windows-fluent-fabric/window-controller",
       "nativeFiles": [
-        "C++ 33"
+        "C++ 35"
       ],
       "reason": "The package ships native code. A registry add copies files; it cannot run pod install, gradle, CMake, nitrogen or a WinUI build.",
       "install": "Install @nyc-tron/windows-fluent-fabric from the release tarball (README, Installing from a release), then rebuild the native app.",
       "exports": [],
-      "description": "JS-side entry of @nyc-tron/windows-fluent-fabric. Backed by native code (C++ 33)."
+      "description": "JS-side entry of @nyc-tron/windows-fluent-fabric. Backed by native code (C++ 35)."
     },
     {
       "kind": "native",
       "package": "@nyc-tron/windows-fluent-fabric",
       "subpath": "@nyc-tron/windows-fluent-fabric/window-types",
       "nativeFiles": [
-        "C++ 33"
+        "C++ 35"
       ],
       "reason": "The package ships native code. A registry add copies files; it cannot run pod install, gradle, CMake, nitrogen or a WinUI build.",
       "install": "Install @nyc-tron/windows-fluent-fabric from the release tarball (README, Installing from a release), then rebuild the native app.",
       "exports": [],
-      "description": "JS-side entry of @nyc-tron/windows-fluent-fabric. Backed by native code (C++ 33)."
+      "description": "JS-side entry of @nyc-tron/windows-fluent-fabric. Backed by native code (C++ 35)."
     },
     {
       "kind": "native",
       "package": "@nyc-tron/windows-fluent-fabric",
       "subpath": "@nyc-tron/windows-fluent-fabric/windows",
       "nativeFiles": [
-        "C++ 33"
+        "C++ 35"
       ],
       "reason": "The package ships native code. A registry add copies files; it cannot run pod install, gradle, CMake, nitrogen or a WinUI build.",
       "install": "Install @nyc-tron/windows-fluent-fabric from the release tarball (README, Installing from a release), then rebuild the native app.",
       "exports": [],
-      "description": "JS-side entry of @nyc-tron/windows-fluent-fabric. Backed by native code (C++ 33)."
+      "description": "JS-side entry of @nyc-tron/windows-fluent-fabric. Backed by native code (C++ 35)."
     },
     {
       "kind": "unresolved-import",
