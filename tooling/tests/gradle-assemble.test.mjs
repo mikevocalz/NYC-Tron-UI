@@ -260,7 +260,42 @@ exit 29
     'com.google.errorprone:error_prone_annotations:2.7.1', 'com.google.errorprone:error_prone_parent:2.7.1',
     'com.google.j2objc:j2objc-annotations:1.3', 'com.squareup:javapoet:1.13.0',
     'org.sonatype.oss:oss-parent:7', 'org.sonatype.oss:oss-parent:9',
+    // Spotless 8.1.0 and its pinned transitive metadata for Worklets.
+    'com.diffplug.durian:durian-collect:1.2.0',
+    'com.diffplug.durian:durian-core:1.2.0',
+    'com.diffplug.durian:durian-io:1.2.0',
+    'com.diffplug.durian:durian-swt.os:4.3.0',
+    'com.diffplug.spotless:spotless-lib:4.1.0',
+    'com.diffplug.spotless:spotless-lib-extra:4.1.0',
+    'com.diffplug.spotless:spotless-plugin-gradle:8.1.0',
+    'com.googlecode.concurrent-trees:concurrent-trees:2.6.1',
+    'com.googlecode.javaewah:JavaEWAH:1.2.3',
+    'com.squareup.okhttp3:okhttp:4.12.0',
+    'com.squareup.okio:okio:3.6.0',
+    'com.squareup.okio:okio-jvm:3.6.0',
+    'commons-codec:commons-codec:1.19.0',
+    'dev.equo.ide:solstice:1.8.1',
+    'org.apache:apache:35',
+    'org.apache.commons:commons-parent:85',
+    'org.eclipse.jgit:org.eclipse.jgit:7.4.0.202509020913-r',
+    'org.eclipse.jgit:org.eclipse.jgit-parent:7.4.0.202509020913-r',
+    'org.eclipse.platform:org.eclipse.osgi:3.23.200',
+    'org.jetbrains.kotlin:kotlin-stdlib:1.8.21',
+    'org.jetbrains.kotlin:kotlin-stdlib:1.9.10',
+    'org.jetbrains.kotlin:kotlin-stdlib-common:1.9.10',
+    'org.jetbrains.kotlin:kotlin-stdlib-jdk7:1.8.21',
+    'org.jetbrains.kotlin:kotlin-stdlib-jdk7:1.9.10',
+    'org.jetbrains.kotlin:kotlin-stdlib-jdk8:1.8.21',
+    'org.jetbrains.kotlin:kotlin-stdlib-jdk8:1.9.10',
+    'org.junit:junit-bom:5.13.1',
+    'org.slf4j:slf4j-api:1.7.36',
+    'org.slf4j:slf4j-parent:1.7.36',
+    'org.sonatype.oss:oss-parent:5',
+    'org.tukaani:xz:1.9',
   ];
+  assert.ok(android.includes("node_modules/react-native-worklets/android/build.gradle.kts"));
+  assert.ok(android.includes('id("com.diffplug.spotless") version "8.1.0"'));
+  assert.doesNotMatch(android, /com[.]diffplug[.]spotless[.]gradle[.]plugin/);
   assert.deepEqual(android.match(/filter[.]include.+/g),
     expected.map(pin => "filter.includeVersion('" + pin.split(':').join("', '") + "')"));
   assert.match(android, /maven-central[.]storage-download[.]googleapis[.]com[\s\S]+repositories[.]gradlePluginPortal\(\)/);

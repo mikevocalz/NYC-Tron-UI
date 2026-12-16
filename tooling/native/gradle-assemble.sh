@@ -176,6 +176,43 @@ gradle.beforeSettings { settings ->
           filter.includeVersion('com.squareup', 'javapoet', '1.13.0')
           filter.includeVersion('org.sonatype.oss', 'oss-parent', '7')
           filter.includeVersion('org.sonatype.oss', 'oss-parent', '9')
+          // The Worklets buildscript inherits this plugin repository list.
+          // Keep the Spotless marker on the Portal. Its dependencies redirect
+          // to Central, including JGit and Commons parent POMs.
+          def worklets = new File(settings.settingsDir.parentFile, 'node_modules/react-native-worklets/android/build.gradle.kts')
+          if (worklets.isFile() && worklets.getText('UTF-8').contains('id("com.diffplug.spotless") version "8.1.0"')) {
+            filter.includeVersion('com.diffplug.durian', 'durian-collect', '1.2.0')
+            filter.includeVersion('com.diffplug.durian', 'durian-core', '1.2.0')
+            filter.includeVersion('com.diffplug.durian', 'durian-io', '1.2.0')
+            filter.includeVersion('com.diffplug.durian', 'durian-swt.os', '4.3.0')
+            filter.includeVersion('com.diffplug.spotless', 'spotless-lib', '4.1.0')
+            filter.includeVersion('com.diffplug.spotless', 'spotless-lib-extra', '4.1.0')
+            filter.includeVersion('com.diffplug.spotless', 'spotless-plugin-gradle', '8.1.0')
+            filter.includeVersion('com.googlecode.concurrent-trees', 'concurrent-trees', '2.6.1')
+            filter.includeVersion('com.googlecode.javaewah', 'JavaEWAH', '1.2.3')
+            filter.includeVersion('com.squareup.okhttp3', 'okhttp', '4.12.0')
+            filter.includeVersion('com.squareup.okio', 'okio', '3.6.0')
+            filter.includeVersion('com.squareup.okio', 'okio-jvm', '3.6.0')
+            filter.includeVersion('commons-codec', 'commons-codec', '1.19.0')
+            filter.includeVersion('dev.equo.ide', 'solstice', '1.8.1')
+            filter.includeVersion('org.apache', 'apache', '35')
+            filter.includeVersion('org.apache.commons', 'commons-parent', '85')
+            filter.includeVersion('org.eclipse.jgit', 'org.eclipse.jgit', '7.4.0.202509020913-r')
+            filter.includeVersion('org.eclipse.jgit', 'org.eclipse.jgit-parent', '7.4.0.202509020913-r')
+            filter.includeVersion('org.eclipse.platform', 'org.eclipse.osgi', '3.23.200')
+            filter.includeVersion('org.jetbrains.kotlin', 'kotlin-stdlib', '1.8.21')
+            filter.includeVersion('org.jetbrains.kotlin', 'kotlin-stdlib', '1.9.10')
+            filter.includeVersion('org.jetbrains.kotlin', 'kotlin-stdlib-common', '1.9.10')
+            filter.includeVersion('org.jetbrains.kotlin', 'kotlin-stdlib-jdk7', '1.8.21')
+            filter.includeVersion('org.jetbrains.kotlin', 'kotlin-stdlib-jdk7', '1.9.10')
+            filter.includeVersion('org.jetbrains.kotlin', 'kotlin-stdlib-jdk8', '1.8.21')
+            filter.includeVersion('org.jetbrains.kotlin', 'kotlin-stdlib-jdk8', '1.9.10')
+            filter.includeVersion('org.junit', 'junit-bom', '5.13.1')
+            filter.includeVersion('org.slf4j', 'slf4j-api', '1.7.36')
+            filter.includeVersion('org.slf4j', 'slf4j-parent', '1.7.36')
+            filter.includeVersion('org.sonatype.oss', 'oss-parent', '5')
+            filter.includeVersion('org.tukaani', 'xz', '1.9')
+          }
         }
       }
       settings.pluginManagement.repositories.gradlePluginPortal()
