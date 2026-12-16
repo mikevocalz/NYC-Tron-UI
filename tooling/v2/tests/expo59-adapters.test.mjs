@@ -32,6 +32,20 @@ test('native adapter fixture imports all four scoped adapter families and checks
   assert.equal([...flow.matchAll(/- takeScreenshot:/g)].length, 4);
 });
 
+test('only a hosted Android adapter run closes the exact Pixel Launcher alert before readiness', () => {
+  const local = adapterFlow();
+  const hosted = adapterFlow({ hostedAndroid: true });
+  assert.doesNotMatch(local, /aerr_close|Close app/);
+  const [start, checks] = hosted.split('- extendedWaitUntil:');
+  assert.ok(start.includes('platform: Android'));
+  assert.ok(start.includes('id: "^android:id/alertTitle$"'));
+  assert.ok(start.includes("text: \"^Pixel Launcher isn't responding$\""));
+  assert.ok(start.includes('id: "^android:id/aerr_close$"'));
+  assert.ok(start.includes('text: "^Close app$"'));
+  assert.ok(checks.includes('id: adapter-ready'));
+  assert.equal(checks, local.split('- extendedWaitUntil:')[1]);
+});
+
 test('the filter probe requires XY coordinates to move, not just a commit callback', () => {
   const source = readFileSync(new URL('../expo59-adapters-app.tsx', import.meta.url), 'utf8');
   assert.match(source, /initialPoint = \{ x: 0\.05, y: 0\.05 \}/);
@@ -95,7 +109,7 @@ function adapterAttempts(t, fault) {
   const transport = { appId: 'com.nyctron.expo59adapters', ready(_evidence, recover) { readiness.push(recover); } };
   const run = () => runAdapterFlow({ platform: 'android', device: 'emulator-5554', maestro: 'mock', output,
     transport: fault === 'local' ? undefined : transport, spawn: (_program, args, { cwd }) => {
-      assert.equal(readFileSync(args.at(-1), 'utf8'), adapterFlow());
+      assert.equal(readFileSync(args.at(-1), 'utf8'), adapterFlow({ hostedAndroid: fault !== 'local' }));
       const report = args[args.indexOf('--output') + 1];
       const success = '<testsuites><testsuite tests="1" failures="0"><testcase status="SUCCESS"/></testsuite></testsuites>';
       const message = fault === 'assertion' ? 'Assertion failed' : 'Unknown error';

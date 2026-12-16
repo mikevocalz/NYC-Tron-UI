@@ -3,6 +3,7 @@ import { mkdirSync, readFileSync, readdirSync, renameSync, writeFileSync } from 
 import { basename, join, relative, resolve } from 'node:path';
 import { parseArgs } from 'node:util';
 import { kitchenAndroidTransport } from '../kitchen-sink/android-transport.mjs';
+import { closeHostedPixelLauncher } from '../kitchen-sink/native-launch.mjs';
 import { verifyMaestroVersion } from '../kitchen-sink/maestro-version.mjs';
 import { runMaestroFlow } from '../kitchen-sink/native-proof.mjs';
 import { prepareKitchenIos } from '../kitchen-sink/prepare-ios.mjs';
@@ -20,9 +21,11 @@ const coverage = {
   '@nyc-tron/native-charts': ['NativeChart reports Swift Charts / Compose summary before and after line-to-column change; chart pixels not asserted'],
 };
 
-export function adapterFlow() {
+export function adapterFlow({ hostedAndroid = false } = {}) {
   const flow = [`appId: ${ADAPTER_APP_ID}`, 'name: Installed Expo 59 native adapters', '---',
-    '- launchApp:', '    clearState: true', '- extendedWaitUntil:', '    visible:', '      id: adapter-ready', '    timeout: 90000'];
+    '- launchApp:', '    clearState: true',
+    ...(hostedAndroid ? closeHostedPixelLauncher : []),
+    '- extendedWaitUntil:', '    visible:', '      id: adapter-ready', '    timeout: 90000'];
   const step = (command, key, value) => flow.push('- ' + command + ':', '    ' + key + ': ' + JSON.stringify(value));
   const tap = (key, value) => step('tapOn', key, value);
   const see = value => step('assertVisible', 'text', exact(value));
@@ -56,7 +59,7 @@ export function runAdapterFlow({ platform, device, maestro, output, transport, s
   // Keep failed attempts beside the current flow. Screenshots from an earlier
   // attempt must never satisfy the four required captures.
   const directory = join(output, 'session');
-  const run = runMaestroFlow({ device, platform, directory, maestro, source: adapterFlow(),
+  const run = runMaestroFlow({ device, platform, directory, maestro, source: adapterFlow({ hostedAndroid: platform === 'android' && Boolean(transport) }),
     label: `expo59-adapters/${platform}`, appId: ADAPTER_APP_ID, transport, spawn });
   const files = readdirSync(directory, { recursive: true });
   const images = screenshots.map(name => {
