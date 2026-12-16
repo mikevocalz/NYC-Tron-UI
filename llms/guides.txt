@@ -10,7 +10,7 @@ Install one component, connect your theme and read the evidence for your target 
 
 NYC-Tron is an independent UI library for React Native and Expo. It ships general app components. Import only the pieces you need. Editor controls such as faders, timelines and color pickers live in Nitro Forge’s @nitro-forge/editor-controls, which builds on Tron.
 
-The current release is v1.0.0-rc.3. The stable/preview list follows the confirmed manifest. A passing install or source check does not certify every component on every platform.
+The installation guide uses v1.0.0-rc.3. The v2 source candidate is under verification. The stable/preview list follows the confirmed manifest.
 
 - Installation: the "installation" guide in llms/guides.txt
 - Browse components: the component index in llms.txt
@@ -33,6 +33,8 @@ cd my-app
 ```
 
 ### Install the release
+
+These archives install v1.0.0-rc.3. To test v2 from a source checkout, run pnpm install --frozen-lockfile and pnpm pack:release. Install the matching core and UI tarballs from release-packs in your app.
 
 npm 12 requires --allow-remote=all for remote tarballs; npm 11 ignores the flag. Use npm for these URLs rather than expo install: the tested Expo CLI path rejects remote URLs. The command updates package.json and the npm lockfile.
 
@@ -175,17 +177,17 @@ Existing theme aliases remain accepted. A deprecation must name its replacement 
 
 ## Changelog (changelog)
 
-Release history and the work proposed for the next candidate.
+Changes by release and migration notes.
+
+### v2 release candidate
+
+The candidate adds five spatial packages and adaptive layouts. Navigation preserves composed text input. Dialogs and popovers skip unavailable controls and return focus to the trigger when closed. Expo 59 runs in a separate test app.
 
 ### v1.0.0-rc.3
 
-Published 2026-12-10 as sixteen GitHub Release tarballs with SHA256SUMS. Recorded independent library scope; generated the per-export inventory; the owner confirmed Button, Card and TextField as stable and every other component export as preview.
+Editor controls moved to @nitro-forge/editor-controls. The precision helpers moved to components/shell. See the migration guide for import changes.
 
-Breaking (D10): removed the 453 components/forge subpaths. The editor controls are now @nitro-forge/editor-controls in Nitro Forge; the precision helpers moved to components/shell. Added 20 general subpaths the controls build on. See the migration guide.
-
-Added this documentation site and the kitchen-sink installed-archive checks. The owner distribution review for stable 1.0.0 remains pending.
-
-- Exact rc.3 release: https://github.com/mikevocalz/NYC-Tron-UI/releases/tag/v1.0.0-rc.3
+- Release archives: https://github.com/mikevocalz/NYC-Tron-UI/releases/tag/v1.0.0-rc.3
 
 ### v1.0.0-rc.2
 
@@ -247,16 +249,16 @@ Open a draft PR with skill outputs, actual command/CI evidence and independent r
 
 ## Distribution proposal (distribution)
 
-Keep GitHub Release tarballs for 1.0.0 while the owner considers npm separately.
+Install published archives from GitHub Releases.
 
 ### Recommendation
 
-Retain GitHub Release tarballs for 1.0.0. All sixteen distributable packages are private, and current gates enforce that contract. npm distribution is an owner decision; this proposal publishes nothing.
+The v2 release requires 21 archives, including five spatial packages. All packages remain private on npm.
 
 ### What npm would require
 
 Confirm scope/package availability and publishing access; complete licensing and source-availability review; settle peer-range policy and supported runtime claims.
 
-Coordinate private flags, package versions, dist-tags, provenance, release automation and rollback across sixteen packages. Preserve the exact independently tested desktop archives. Add clean npm consumers for each supported lane before claiming the path works.
+Coordinate private flags, package versions, dist-tags, provenance, release automation and rollback across the release packages. Preserve the exact independently tested desktop archives. Add clean npm consumers for each supported lane before claiming the path works.
 
 Only the owner’s exact version/checksum GitHub comment satisfies stable distribution approval. These docs do not alter that record.

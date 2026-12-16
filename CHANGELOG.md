@@ -2,10 +2,16 @@
 
 All notable changes to this project are recorded here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions apply to
-all 16 packages together, because `tooling/pack-release.mjs` requires one
+all release packages together, because `tooling/pack-release.mjs` requires one
 version per tag.
 
 ## [Unreleased]
+
+### 2.0.0-rc.1
+
+- Added adaptive layouts and spatial packages for Android XR, PICO, Quest and visionOS alongside shared spatial contracts.
+- Fixed keyboard focus in nested overlays, navigation during text composition and the rendering of collapsed labels.
+- Added packed Expo 59 qualification alongside Expo 58 and verified the v2 inventory of 21 archive identities.
 
 ## [1.0.0-rc.3] - 2026-12-10
 

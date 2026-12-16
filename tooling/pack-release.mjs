@@ -3,6 +3,7 @@
 //
 //   node tooling/pack-release.mjs <out-dir> [--expect-version 0.1.0]
 //   node tooling/pack-release.mjs <out-dir> --packages core,windows-fluent
+//   node tooling/pack-release.mjs <out-dir> --expect-version 2.0.0-alpha.1 --fresh-release
 //
 // Run `pnpm -r build` first. The packages stay "private": these tarballs are
 // GitHub Release assets installed by URL, never npm publishes.
@@ -10,6 +11,7 @@ import { execFileSync } from "node:child_process";
 import { createHash } from "node:crypto";
 import { cpSync, existsSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from "node:fs";
 import { isAbsolute, join, resolve } from "node:path";
+import { freshReleasePackageDirectories } from "./workspace-pack-artifact.mjs";
 
 const args=process.argv.slice(2);
 const outDir=resolve(args[0]??"release-packs");
@@ -27,7 +29,10 @@ const availablePackages=readdirSync(packagesRoot,{withFileTypes:true})
 // and pnpm pack behavior for their shared peer packages. Their release receipts
 // bind the resulting archive hashes; a raw npm pack is not interchangeable.
 const subsetIndex=args.indexOf("--packages");
-const subset=subsetIndex>=0?args[subsetIndex+1]?.split(","):undefined;
+const freshRelease=args.includes("--fresh-release");
+if(freshRelease&&(!expectVersion||subsetIndex>=0))throw new Error("--fresh-release requires --expect-version and cannot be used with --packages");
+const subset=freshRelease?freshReleasePackageDirectories(expectVersion,{rootDir:root}):
+  subsetIndex>=0?args[subsetIndex+1]?.split(","):undefined;
 if(subsetIndex>=0&&(!subset?.length||new Set(subset).size!==subset.length||subset.some(name=>!availablePackages.includes(name)))){
   throw new Error("--packages must name unique workspace package directories: "+availablePackages.join(","));
 }

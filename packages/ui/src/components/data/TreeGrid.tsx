@@ -152,7 +152,9 @@ export function TreeGrid({
     const isSelected=selected.has(id);
     const isFocused=focusId===id;
     const isExpanded=expanded.has(id);
-    const label=<View style={{flexDirection:"row",alignItems:"center",minHeight:44,
+    // The name column is the row's header cell, so a treegrid row holds only
+    // cells (WAI-ARIA requires row children to be cells or headers).
+    const label=<View role="rowheader" style={{flexDirection:"row",alignItems:"center",minHeight:44,
       width:compact?undefined:LABEL_WIDTH,flex:compact?1:undefined,paddingLeft:Math.min(item.depth*16,128)}}>
       {item.hasChildren?<Pressable accessibilityRole="button"
         accessibilityLabel={(isExpanded?"Collapse ":"Expand ")+item.node.label}

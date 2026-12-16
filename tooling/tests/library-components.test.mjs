@@ -6,6 +6,7 @@ import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { declarationClassifier, generateLibraryManifest, isMainModule, loadCompiler, matchesGeneratedJson, packageDirectories, sourceFingerprint } from '../library-components.mjs';
+import { workspacePackageNames } from '../workspace-pack-artifact.mjs';
 import { generateCrossReference, movedImports } from '../library-cross-reference.mjs';
 const root = resolve(fileURLToPath(new URL('../..', import.meta.url)));
 const ts = loadCompiler(process.env.TRON_TEST_COMPILER_ROOT ?? root);
@@ -14,7 +15,9 @@ const manifest = () => generateLibraryManifest({ rootDir: root, ts });
 
 test('every current component export is inventoried across workspace and desktop packages, without alias loss', () => {
   const m = manifest();
-  assert.equal(m.summary.packageCount, 16);
+  const expectedPackages = [...workspacePackageNames(root), '@nyc-tron/macos-appkit', '@nyc-tron/windows-fluent-fabric'].sort();
+  assert.deepEqual(m.packages.map(entry => entry.package).sort(), expectedPackages);
+  assert.equal(m.summary.packageCount, expectedPackages.length);
   assert.equal(m.summary.componentCount, m.components.length);
   assert.equal(new Set(m.components.map(e => e.id)).size, m.components.length);
   // 163 after D10 moved the editor controls to Nitro Forge; a broken React
@@ -31,7 +34,7 @@ test('every current component export is inventoried across workspace and desktop
   else {
     assert.equal(review.status, 'confirmed');
     assert.equal(m.ownerConfirmation, 'confirmed');
-    assert.ok(m.components.every(e => e.ownerConfirmation === 'confirmed' && e.stability === review.approval.labels[e.id]));
+    assert.ok(m.components.every(e => e.ownerConfirmation === 'confirmed' && e.stability === (review.approval.labels[e.id] ?? (review.v2PreviewScope?.exports.includes(e.id) ? 'preview' : undefined))));
     assert.deepEqual(m.components.filter(e => e.stability === 'stable').map(e => e.id), [
       '@nyc-tron/ui#Button', '@nyc-tron/ui#Card', '@nyc-tron/ui#TextField',
       '@nyc-tron/ui/components/Button#Button', '@nyc-tron/ui/components/Card#Card', '@nyc-tron/ui/components/TextField#TextField']);

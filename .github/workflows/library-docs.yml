@@ -13,7 +13,7 @@ permissions:
   contents: read
 jobs:
   docs:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
@@ -24,7 +24,7 @@ jobs:
           cache: npm
           cache-dependency-path: website/package-lock.json
       - run: npm --prefix website ci --ignore-scripts
-      - run: node website/node_modules/playwright/cli.js install --with-deps chromium
+      - run: bash "$GITHUB_WORKSPACE/packages/ui/tests/browser/install-chromium.sh" website
       - run: npm --prefix website run verify
       - name: Follow the installation guide in a clean Expo app
         run: node tooling/docs-clean-consumer.mjs --output "${{ runner.temp }}/tron-docs-consumer"

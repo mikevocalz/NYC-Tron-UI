@@ -2,7 +2,7 @@ import { useEffect, useRef, useSyncExternalStore, type ComponentRef } from 'reac
 import { Text as NativeText, View, ScrollView, Pressable, useColorScheme, type GestureResponderEvent } from 'react-native';
 import { createStore } from 'zustand/vanilla';
 import { useStore } from 'zustand';
-import { Sidebar } from '@nyc-tron/macos-appkit/sidebar';
+import { Sidebar, SidebarItem } from '@nyc-tron/macos-appkit/sidebar';
 import { SplitView } from '@nyc-tron/macos-appkit/split-view';
 import { Button } from '@nyc-tron/macos-appkit/button';
 import { TextField } from '@nyc-tron/macos-appkit/text-field';
@@ -352,8 +352,19 @@ function Surface({ windowId, main }: { windowId: string; main: boolean }) {
   return <View ref={root} testID={`root-${windowId}`} onLayout={measureRegion} style={{ flex: 1 }}>
     {main ? <SplitView style={{ flex: 1 }} appearance={appearance} sidebarWidth={220} sidebarMinWidth={180} contentMinWidth={260}
       sidebar={<Sidebar testID="navigation" accessibilityLabel="Workspace navigation" style={{ flex: 1 }} selectedId={selected}
-        items={[{ id: 'document', label: 'Document' }, { id: 'preferences', label: 'Preferences' }, { id: 'locked', label: 'Protected destination' }]}
-        onSelectionChange={event => requestSelection(event.id)} onError={fail} />}
+        onSelectionChange={event => requestSelection(event.id)} onError={fail}>
+        <SidebarItem id="document" testID="sidebar-document" accessibilityLabel="Document" style={{ justifyContent: 'center' }}>
+          <Text numberOfLines={1}>Document</Text>
+        </SidebarItem>
+        <>
+          <SidebarItem id="preferences" testID="sidebar-preferences" accessibilityLabel="Preferences" style={{ justifyContent: 'center' }}>
+            <Text numberOfLines={1}>Preferences</Text>
+          </SidebarItem>
+          <SidebarItem id="locked" testID="sidebar-protected" accessibilityLabel="Protected destination" style={{ justifyContent: 'center' }}>
+            <Text numberOfLines={1}>Protected destination</Text>
+          </SidebarItem>
+        </>
+      </Sidebar>}
       content={content} onError={fail} /> : <><DocumentTitleBar windowId={windowId} />{content}</>}
   </View>;
 }

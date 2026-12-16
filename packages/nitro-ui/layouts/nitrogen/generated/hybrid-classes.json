@@ -1,0 +1,47 @@
+{
+  "version": 2,
+  "classes": {
+    "AccessibleView": {
+      "android": {
+        "implementation": {
+          "className": "HybridAccessibleView"
+        },
+        "language": "kotlin"
+      },
+      "apple": {
+        "implementation": {
+          "className": "HybridAccessibleView"
+        },
+        "language": "swift"
+      }
+    },
+    "HardwareKeys": {
+      "android": {
+        "implementation": {
+          "className": "HybridHardwareKeys"
+        },
+        "language": "kotlin"
+      },
+      "apple": {
+        "implementation": {
+          "className": "HybridHardwareKeys"
+        },
+        "language": "swift"
+      }
+    },
+    "ReservedRegions": {
+      "android": {
+        "implementation": {
+          "className": "HybridReservedRegions"
+        },
+        "language": "kotlin"
+      },
+      "apple": {
+        "implementation": {
+          "className": "HybridReservedRegions"
+        },
+        "language": "swift"
+      }
+    }
+  }
+}
