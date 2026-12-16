@@ -392,6 +392,124 @@
         }
       ],
       "limit": "Native CI fixture with a driver. No physical input or screen reader claim. Indirect mounts are recorded separately."
+    },
+    {
+      "sourceCommit": "a6348c3b0161bd20267e1864f71490edba78b399",
+      "pullRequestHead": "5b548f9b6132eb2853a69922d47391972308e70f",
+      "importModes": [
+        "root",
+        "direct"
+      ],
+      "components": [
+        "Button",
+        "Card",
+        "TextField",
+        "NavigationRail",
+        "NavigationShell"
+      ],
+      "supplement": {
+        "importModes": [
+          "direct"
+        ],
+        "components": [
+          "AlertDialog",
+          "Sheet",
+          "Dialog"
+        ],
+        "assertions": 23,
+        "limit": "The browser simulated the keyboard viewport."
+      },
+      "assertions": 124,
+      "unitAssertions": 74,
+      "execution": "browser",
+      "device": "Chromium",
+      "surface": "installed Expo 58 kitchen sink",
+      "archiveArtifactId": 16971918125,
+      "jobUrl": "https://github.com/mikevocalz/NYC-Tron-UI/actions/runs/49738720788/job/153226946306",
+      "workflowArtifact": {
+        "id": 16972142590,
+        "sha256": "82829c6ece43186aa3e5d6e9f5150c16c92a96102639fb18ee693c3358d2a8a5"
+      }
+    },
+    {
+      "sourceCommit": "a6348c3b0161bd20267e1864f71490edba78b399",
+      "pullRequestHead": "5b548f9b6132eb2853a69922d47391972308e70f",
+      "importModes": [
+        "root",
+        "direct"
+      ],
+      "components": [
+        "Button",
+        "Card",
+        "TextField",
+        "NavigationRail",
+        "NavigationShell"
+      ],
+      "supplement": {
+        "importModes": [
+          "direct"
+        ],
+        "components": [
+          "AlertDialog",
+          "Sheet",
+          "Dialog"
+        ],
+        "passedJUnitFlows": 2,
+        "suites": [
+          "route-alert",
+          "sheet-dialog"
+        ]
+      },
+      "passedJUnitFlows": 2,
+      "execution": "simulator",
+      "device": "iPhone Duo, iOS 27.2",
+      "surface": "installed Expo 58 kitchen sink",
+      "archiveArtifactId": 16971918125,
+      "jobUrl": "https://github.com/mikevocalz/NYC-Tron-UI/actions/runs/49738720788/job/153226945106",
+      "workflowArtifact": {
+        "id": 16980539892,
+        "sha256": "0b5a7a5107a3b85edf3b3f21dc9e405fc33d43f4725fdb77aa37ae895e6d71d3"
+      }
+    },
+    {
+      "sourceCommit": "a6348c3b0161bd20267e1864f71490edba78b399",
+      "pullRequestHead": "5b548f9b6132eb2853a69922d47391972308e70f",
+      "importModes": [
+        "root",
+        "direct"
+      ],
+      "components": [
+        "Button",
+        "Card",
+        "TextField",
+        "NavigationRail",
+        "NavigationShell"
+      ],
+      "supplement": {
+        "importModes": [
+          "direct"
+        ],
+        "components": [
+          "AlertDialog",
+          "Sheet",
+          "Dialog"
+        ],
+        "passedJUnitFlows": 2,
+        "suites": [
+          "route-alert",
+          "sheet-dialog"
+        ]
+      },
+      "passedJUnitFlows": 2,
+      "execution": "emulator",
+      "device": "emulator-5554",
+      "surface": "installed Expo 58 kitchen sink",
+      "archiveArtifactId": 16971918125,
+      "jobUrl": "https://github.com/mikevocalz/NYC-Tron-UI/actions/runs/49738720788/job/153226945008",
+      "workflowArtifact": {
+        "id": 16972623106,
+        "sha256": "a1ddafd8c3df4291c7b944505bba5de075f57f8e8a3aa486b0076a034d3587f1"
+      }
     }
   ],
   "historicalArchiveSets": [
@@ -444,6 +562,24 @@
         {
           "filename": "nyc-tron-ui-2.0.0-rc.1.tgz",
           "sha256": "ff1986bdf83e96d93e1fd0559a6ef4c0614221a13187523231e789246542d8c1"
+        }
+      ]
+    },
+    {
+      "sourceCommit": "a6348c3b0161bd20267e1864f71490edba78b399",
+      "jobUrl": "https://github.com/mikevocalz/NYC-Tron-UI/actions/runs/49738720788/job/153222003396",
+      "workflowArtifact": {
+        "id": 16971918125,
+        "sha256": "53c9d3c9de07ad7ba737390ec9e2fe4d8660614fad57c62667fcdd9a6a135f28"
+      },
+      "archives": [
+        {
+          "filename": "nyc-tron-core-2.0.0-rc.1.tgz",
+          "sha256": "53770fa62410db68f47d26da9cac5cf5ad97672732f5b7d440180ed118fd299f"
+        },
+        {
+          "filename": "nyc-tron-ui-2.0.0-rc.1.tgz",
+          "sha256": "3c7cb3391ae643ada4f8ee048bd6d3ef5394d4936705f631f353a7357b397726"
         }
       ]
     }
