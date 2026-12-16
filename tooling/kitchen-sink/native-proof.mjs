@@ -7,7 +7,7 @@ import { MAESTRO, requirePassedFlow } from '../native/ui-evidence.mjs';
 import { isInitialKitchenAndroidOffline, isKitchenAndroidFieldTapOffline, kitchenAndroidTransport } from './android-transport.mjs';
 import { isInitialXCTestDisconnect, isXCTestBootstrapCrash } from './ios-transport.mjs';
 import { requireKitchenIosExecutionTarget } from './ios-execution-target.mjs';
-import { COMPONENT_CONTRACTS, MODES, importFor } from './contracts.mjs';
+import { APP_ID, COMPONENT_CONTRACTS, MODES, importFor } from './contracts.mjs';
 import { nativeFlow } from './native-flow.mjs';
 import { ROUTE_ALERT_SCREENSHOTS, routeAlertNativeFlow } from './native-flow-route-alert.mjs';
 import { decodePng } from '../app-identity/png.mjs';
@@ -62,7 +62,8 @@ const evidenceFiles = (directory, path) => files(path).sort().map(file => ({
 }));
 
 /** Keeps the original failed attempt separate; the canonical stage must still pass in full. */
-export function runMaestroFlow({ device, platform, directory, maestro, source, label, transport, spawn = spawnSync }) {
+export function runMaestroFlow({ device, platform, directory, maestro, source, label, transport, appId = APP_ID, spawn = spawnSync }) {
+  if (transport?.appId && transport.appId !== appId) throw new Error('Unexpected Android transport application');
   const attempt = () => {
     mkdirSync(directory);
     if (transport) writeReadiness(transport, join(directory, 'android-readiness.json'), false);
@@ -93,7 +94,7 @@ export function runMaestroFlow({ device, platform, directory, maestro, source, l
   };
   const initial = attempt();
   if (!failed(initial)) return finish(initial);
-  if (platform === 'ios') {
+  if (platform === 'ios' && appId === APP_ID) {
     let reason;
     try {
       const logs = files(initial.debug).filter(path => basename(path) === 'maestro.log');
@@ -133,8 +134,8 @@ export function runMaestroFlow({ device, platform, directory, maestro, source, l
     const logs = files(initial.debug).filter(path => basename(path) === 'maestro.log');
     if (logs.length === 1) {
       const observed = { result: initial.result, junit: readFileSync(initial.junit, 'utf8'), debug: readFileSync(logs[0], 'utf8') };
-      if (isInitialKitchenAndroidOffline(observed)) reason = 'adb-offline-at-initial-launch';
-      else {
+      if (isInitialKitchenAndroidOffline(observed, appId)) reason = 'adb-offline-at-initial-launch';
+      else if (appId === APP_ID) {
         const timelines = files(join(directory, 'artifacts')).filter(path => basename(path) === 'commands.json');
         if (timelines.length === 1 && isKitchenAndroidFieldTapOffline({
           ...observed, commands: JSON.parse(readFileSync(timelines[0], 'utf8')),

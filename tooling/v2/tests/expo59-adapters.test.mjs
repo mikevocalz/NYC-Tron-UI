@@ -1,9 +1,11 @@
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
+import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
 import test from 'node:test';
 import { ADAPTER_NAMES, adapterManifest } from '../expo59-adapters-consumer.mjs';
 import { expo59PodConfig } from '../expo59-consumer.mjs';
-import { adapterFlow } from '../expo59-adapters-proof.mjs';
+import { adapterFlow, runAdapterFlow } from '../expo59-adapters-proof.mjs';
 
 test('native adapter qualification keeps the instrument Expo range and overrides only the archived consumer peers', () => {
   const manifest = adapterManifest({ dependencies: { react: '19.3.0' } });
@@ -52,6 +54,8 @@ test('the dedicated workflow runs both native hosts using producer-bound archive
   }
   const emulator = yaml.match(/android-emulator-runner@v2[\s\S]*?script: \|\r?\n((?: {12}[^\r\n]+\r?\n)+)/)?.[1];
   assert.ok(emulator);
+  assert.ok(emulator.includes('--device emulator-5554 --android-adb "$ANDROID_HOME/platform-tools/adb"'));
+  assert.equal(yaml.split('--android-adb').length - 1, 1);
   assert.equal(emulator.trim().split(/\r?\n/).length, 2);
   for (const platform of ['android', 'ios']) {
     assert.match(yaml, new RegExp('expo59-adapters-proof\\.mjs[^\\n]+ --platform ' + platform));
@@ -80,4 +84,73 @@ test('Expo 59 selects CocoaPods before prebuild and preserves the host configura
   assert.deepEqual(result.android, app.android);
   assert.equal(app.ios.useCocoaPods, undefined);
   assert.equal(base.ios.useCocoaPods, undefined);
+});
+
+function adapterAttempts(t, fault) {
+  const output = mkdtempSync(join(tmpdir(), 'adapter-transport-'));
+  t.after(() => rmSync(output, { recursive: true, force: true }));
+  writeFileSync(join(output, 'maestro-version.json'), '{}');
+  const readiness = [];
+  let attempts = 0;
+  const transport = { appId: 'com.nyctron.expo59adapters', ready(_evidence, recover) { readiness.push(recover); } };
+  const run = () => runAdapterFlow({ platform: 'android', device: 'emulator-5554', maestro: 'mock', output,
+    transport: fault === 'local' ? undefined : transport, spawn: (_program, args, { cwd }) => {
+      assert.equal(readFileSync(args.at(-1), 'utf8'), adapterFlow());
+      const report = args[args.indexOf('--output') + 1];
+      const success = '<testsuites><testsuite tests="1" failures="0"><testcase status="SUCCESS"/></testsuite></testsuites>';
+      const message = fault === 'assertion' ? 'Assertion failed' : 'Unknown error';
+      const failed = '<testsuites><testsuite tests="1" failures="1"><testcase name="Installed Expo 59 native adapters" status="ERROR"><failure>' +
+        message + '</failure></testcase></testsuite></testsuites>';
+      attempts++;
+      const folder = join(cwd, 'artifacts', 'captures');
+      mkdirSync(folder, { recursive: true });
+      for (const [, name] of adapterFlow().matchAll(/- takeScreenshot: (.+)/g)) {
+        if (attempts === 2 && fault === 'missing image' && name.endsWith('-chart')) continue;
+        writeFileSync(join(folder, name + '.png'), Buffer.from('89504e470d0a1a0a', 'hex'));
+      }
+      if (attempts === 2 && fault !== 'persistent') {
+        writeFileSync(report, fault === 'bad junit' ? failed : success);
+        return { status: 0 };
+      }
+      const app = fault === 'other app' ? 'com.nyctron.kitchensink' : transport.appId;
+      mkdirSync(join(cwd, 'debug'));
+      writeFileSync(join(cwd, 'debug', 'maestro.log'), [
+        'TestCommand.runShardSuite: [shard 1] Selected device emulator-5554 using port 42977',
+        'CliConsoleListener.onCommandStart: Define variables RUNNING',
+        'CliConsoleListener.onCommandStart: Apply configuration RUNNING',
+        'CliConsoleListener.onCommandStart: Launch app "' + app + '" with clear state RUNNING',
+        ...(fault === 'later step' ? ['CliConsoleListener.onCommandStart: Assert that id: adapter-ready is visible RUNNING'] : []),
+        'Orchestra.executeCommands: [Command execution] CommandFailed: Command failed (host:transport:emulator-5554): device offline',
+        'CliConsoleListener.onCommandFinished: Launch app "' + app + '" with clear state FAILED',
+      ].join('\n'));
+      writeFileSync(report, failed);
+      return { status: 1 };
+    } });
+  return { run, output, readiness, attempts: () => attempts };
+}
+
+test('adapter launch recovery retains the initial failure and requires a complete independent result', t => {
+  const h = adapterAttempts(t, 'offline');
+  const result = h.run();
+  assert.equal(h.attempts(), 2);
+  assert.deepEqual(h.readiness, [false, true, false]);
+  assert.equal(result.verdict.executed, 1);
+  assert.equal(result.executionTarget.udid, 'emulator-5554');
+  assert.equal(result.artifacts.filter(file => file.path.endsWith('.png')).length, 4);
+  const receipt = result.artifacts.find(file => file.path === 'session-android-transport.json');
+  assert.match(receipt.sha256, /^[a-f0-9]{64}$/);
+  const record = JSON.parse(readFileSync(join(h.output, receipt.path), 'utf8'));
+  assert.equal(record.status, 'retry-passed');
+  assert.ok(record.initial.some(file => file.path === join('session-initial-transport-failure', 'report.xml')));
+  assert.match(readFileSync(join(h.output, 'report.xml'), 'utf8'), /status="SUCCESS"/);
+});
+
+test('adapter recovery rejects other errors, local devices, bad JUnit and stale screenshots', t => {
+  for (const fault of ['assertion', 'other app', 'later step', 'local', 'persistent', 'bad junit', 'missing image']) {
+    const h = adapterAttempts(t, fault);
+    const expected = fault === 'missing image' ? /current-run screenshot/ :
+      fault === 'bad junit' ? /one executed passing flow/ : /expo59-adapters\/android flow failed/;
+    assert.throws(h.run, expected);
+    assert.equal(h.attempts(), ['persistent', 'bad junit', 'missing image'].includes(fault) ? 2 : 1, fault);
+  }
 });
