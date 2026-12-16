@@ -46,6 +46,13 @@ The [v2 qualification run](https://github.com/mikevocalz/NYC-Tron-UI/actions/run
 includes the CocoaPods fix and the
 [Dialog focus change](https://github.com/mikevocalz/NYC-Tron-UI/pull/127).
 
+[PR #128](https://github.com/mikevocalz/NYC-Tron-UI/pull/128) brings the
+CocoaPods selection and guarded Android build to the alpha branch.
+Its [Expo 59 run](https://github.com/mikevocalz/NYC-Tron-UI/actions/runs/49738854117)
+is separate from the [default Expo 58 run](https://github.com/mikevocalz/NYC-Tron-UI/actions/runs/49738854217).
+[PR #127](https://github.com/mikevocalz/NYC-Tron-UI/pull/127) exercises delayed
+focus handoff in the [installed Chromium suite](https://github.com/mikevocalz/NYC-Tron-UI/actions/runs/49738721068).
+
 ## Installed export evidence
 
 At `c0b42710`, the [browser consumer](../library/evidence/v2-packed-browser/browser-candidate.json)
@@ -64,10 +71,9 @@ became native Spark rows. AppKit Popover and Windows TronNavigationView were
 used internally. WindowsPopover was exercised through WindowsInspector.
 The audit keeps those four direct mount checks open.
 
-## Drafts and evidence
+## Historical drafts and evidence
 
-- [Rollup #110](https://github.com/mikevocalz/NYC-Tron-UI/pull/110) remains
-  draft pending #98 through #104 in `v2/nitro-ui-port`.
+- [Rollup #110](https://github.com/mikevocalz/NYC-Tron-UI/pull/110) was closed after #123 combined the family work.
 - [TextField #111](https://github.com/mikevocalz/NYC-Tron-UI/pull/111) keeps
   accessible caller names and hints and aligns public root props to the input.
 - [Expo 59 #112](https://github.com/mikevocalz/NYC-Tron-UI/pull/112) uses
