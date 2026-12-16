@@ -70,7 +70,7 @@ Editor controls such as `WaveformLane` and `NativeSeekBar` moved to
 Replace `@nyc-tron/ui/components/forge/<path>` with
 `@nitro-forge/editor-controls/<path>`; [MIGRATION.md](docs/MIGRATION.md#editor-controls-moved-to-nitro-forge-d10)
 lists the three paths that stayed in Tron under `components/shell`. Both
-changes ship in the first release after v1.0.0-rc.2; rc.2 still has the old
+changes shipped in v1.0.0-rc.3. rc.2 still has the old
 `components/forge/*` paths and not the `components/shell/precision*` ones.
 
 Pure layout policies are independently importable:
