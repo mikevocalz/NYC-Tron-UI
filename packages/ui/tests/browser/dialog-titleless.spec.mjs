@@ -161,7 +161,33 @@ test("one Escape dismisses a nested popover without closing the underlying dialo
   await expect(trigger).toHaveCount(0);
 });
 
-test("danger confirmations recover when the previous focus trap intercepts Cancel once",async({page})=>{
+for(const interceptions of [1,2]){
+  test(`danger confirmations recover when Cancel focus is intercepted ${interceptions===1?"once":"twice"}`,async({page})=>{
+    await page.goto("/dialog-titleless");
+    await page.getByRole("button",{name:"Open modal route"}).click();
+    const opener=page.getByRole("button",{name:"Request delete"});
+    await opener.evaluate((trigger,count)=>{
+      const focus=HTMLElement.prototype.focus;
+      let attempts=0;
+      HTMLElement.prototype.focus=function(options){
+        if(this.getAttribute("aria-label")==="Cancel"){
+          if(++attempts===count)HTMLElement.prototype.focus=focus;
+          trigger.setAttribute("data-intercepted",String(attempts));
+          return focus.call(trigger,options);
+        }
+        return focus.call(this,options);
+      };
+    },interceptions);
+    await opener.click();
+    await expect(opener).toHaveAttribute("data-intercepted",String(interceptions));
+    await expect(page.getByRole("alertdialog").getByRole("button",{name:"Cancel"})).toBeFocused();
+    await page.keyboard.press("Enter");
+    await expect(opener).toBeFocused();
+    await expect(page.getByTestId("cancel-count")).toHaveText("1");
+  });
+}
+
+test("an intercepted confirmation yields to Shift+Tab before the next focus request",async({page})=>{
   await page.goto("/dialog-titleless");
   await page.getByRole("button",{name:"Open modal route"}).click();
   const opener=page.getByRole("button",{name:"Request delete"});
@@ -170,15 +196,67 @@ test("danger confirmations recover when the previous focus trap intercepts Cance
     HTMLElement.prototype.focus=function(options){
       if(this.getAttribute("aria-label")==="Cancel"){
         HTMLElement.prototype.focus=focus;
-        trigger.setAttribute("data-intercepted","true");
-        return focus.call(trigger,options);
+        focus.call(trigger,options);
+        // Hold just the recovery callback. The outgoing trap may still own
+        // focus on the next frame, so send a real key only after handoff.
+        const schedule=window.requestAnimationFrame;
+        queueMicrotask(()=>{window.requestAnimationFrame=schedule;});
+        window.requestAnimationFrame=callback=>{
+          window.requestAnimationFrame=schedule;
+          trigger.resumeRecovery=()=>new Promise(resolve=>{
+            requestAnimationFrame(time=>{callback(time);resolve();});
+          });
+          trigger.setAttribute("data-recovery","pending");
+          return -1;
+        };
+        return;
       }
       return focus.call(this,options);
     };
   });
   await opener.click();
-  await expect(opener).toHaveAttribute("data-intercepted","true");
+  await expect(opener).toHaveAttribute("data-recovery","pending");
+  const panel=page.getByRole("alertdialog");
+  const confirm=panel.getByRole("button",{name:"Delete draft"});
+  await expect.poll(()=>panel.evaluate(node=>{
+    node.focus();
+    return node.ownerDocument.activeElement===node;
+  })).toBe(true);
+  await page.keyboard.press("Shift+Tab");
+  await expect(confirm).toBeFocused();
+  await opener.evaluate(trigger=>trigger.resumeRecovery());
+  await expect(confirm).toBeFocused();
+  await page.keyboard.press("Escape");
+  await expect(opener).toBeFocused();
+});
+
+test("Cancel takes focus after the outgoing modal releases its capture listeners",async({page})=>{
+  await page.goto("/dialog-titleless");
+  await page.getByRole("button",{name:"Open modal route"}).click();
+  const opener=page.getByRole("button",{name:"Request delete"});
+  await opener.evaluate(trigger=>{
+    const remove=document.removeEventListener;
+    const pending=[];
+    // Keep the real RN Web focus trap through four paint opportunities.
+    // Do not direct focus or send a key while the listeners overlap.
+    document.removeEventListener=function(type,listener,capture){
+      if(type!=="focus"||capture!==true)return remove.call(this,type,listener,capture);
+      pending.push(listener);
+      if(pending.length!==1)return;
+      let frames=4;
+      const release=()=>{
+        if(--frames>0)return requestAnimationFrame(release);
+        document.removeEventListener=remove;
+        for(const held of pending)remove.call(document,"focus",held,true);
+        trigger.setAttribute("data-trap","released");
+      };
+      requestAnimationFrame(release);
+    };
+  });
+  await opener.click();
+  await expect(opener).toHaveAttribute("data-trap","released");
   await expect(page.getByRole("alertdialog").getByRole("button",{name:"Cancel"})).toBeFocused();
   await page.keyboard.press("Enter");
+  await expect(page.getByTestId("cancel-count")).toHaveText("1");
   await expect(opener).toBeFocused();
 });

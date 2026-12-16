@@ -42,9 +42,30 @@ installed archives, job logs and artifact digests.
 installed UI and 13 Expo UI leaf paths to the Expo 59 workflow.
 [PR #125](https://github.com/mikevocalz/NYC-Tron-UI/pull/125) incorporated
 that change before #126 closed. Its cancelled native checks supply no pass.
-The [v2 qualification run](https://github.com/mikevocalz/NYC-Tron-UI/actions/runs/49737938293)
-includes the CocoaPods fix and the
-[Dialog focus change](https://github.com/mikevocalz/NYC-Tron-UI/pull/127).
+The [separate qualification run](https://github.com/mikevocalz/NYC-Tron-UI/actions/runs/49737938293)
+passed the Expo 59 adapter probes, Android UI tests and Chromium. On iOS,
+the main kitchen and overlay flows passed. The extra UI flow tried to tap
+a switcher card after the simulator had already opened the app.
+
+[PR #127](https://github.com/mikevocalz/NYC-Tron-UI/pull/127) landed at
+`cf72b101` after 32 checks passed. The
+[installed Chromium suite](https://github.com/mikevocalz/NYC-Tron-UI/actions/runs/49738721068)
+covers delayed focus handoff between dialogs. A separate local run at
+`5b548f9b` passed 315 installed Chromium tests and 40 repeated focus checks.
+The [Expo 58 kitchen sink](https://github.com/mikevocalz/NYC-Tron-UI/actions/runs/49738720788)
+at checkout `a6348c3b` passed on Chromium, the iPhone Duo simulator and
+the Android emulator. The evidence index records the downloaded archive and
+test artifact hashes for each platform.
+
+[PR #128](https://github.com/mikevocalz/NYC-Tron-UI/pull/128) selects
+CocoaPods during prebuild and checks that the simulator still shows the
+switcher card before tapping it. Its
+[Expo 59 iPhone run](https://github.com/mikevocalz/NYC-Tron-UI/actions/runs/49754553964/job/153275146105)
+passed the base, overlay and extra UI flows. Individual platform results
+remain separate from the release evidence for the final package bytes.
+
+See the [design review](component-design-review.md) for the later Mobbin
+comparisons and the limits of screenshot evidence.
 
 ## Installed export evidence
 
@@ -64,10 +85,9 @@ became native Spark rows. AppKit Popover and Windows TronNavigationView were
 used internally. WindowsPopover was exercised through WindowsInspector.
 The audit keeps those four direct mount checks open.
 
-## Drafts and evidence
+## Historical drafts and evidence
 
-- [Rollup #110](https://github.com/mikevocalz/NYC-Tron-UI/pull/110) remains
-  draft pending #98 through #104 in `v2/nitro-ui-port`.
+- [Rollup #110](https://github.com/mikevocalz/NYC-Tron-UI/pull/110) was closed after #123 combined the family work.
 - [TextField #111](https://github.com/mikevocalz/NYC-Tron-UI/pull/111) keeps
   accessible caller names and hints and aligns public root props to the input.
 - [Expo 59 #112](https://github.com/mikevocalz/NYC-Tron-UI/pull/112) uses
