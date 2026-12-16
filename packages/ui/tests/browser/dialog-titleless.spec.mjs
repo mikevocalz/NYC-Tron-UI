@@ -161,7 +161,33 @@ test("one Escape dismisses a nested popover without closing the underlying dialo
   await expect(trigger).toHaveCount(0);
 });
 
-test("danger confirmations recover when the previous focus trap intercepts Cancel once",async({page})=>{
+for(const interceptions of [1,2]){
+  test(`danger confirmations recover when Cancel focus is intercepted ${interceptions===1?"once":"twice"}`,async({page})=>{
+    await page.goto("/dialog-titleless");
+    await page.getByRole("button",{name:"Open modal route"}).click();
+    const opener=page.getByRole("button",{name:"Request delete"});
+    await opener.evaluate((trigger,count)=>{
+      const focus=HTMLElement.prototype.focus;
+      let attempts=0;
+      HTMLElement.prototype.focus=function(options){
+        if(this.getAttribute("aria-label")==="Cancel"){
+          if(++attempts===count)HTMLElement.prototype.focus=focus;
+          trigger.setAttribute("data-intercepted",String(attempts));
+          return focus.call(trigger,options);
+        }
+        return focus.call(this,options);
+      };
+    },interceptions);
+    await opener.click();
+    await expect(opener).toHaveAttribute("data-intercepted",String(interceptions));
+    await expect(page.getByRole("alertdialog").getByRole("button",{name:"Cancel"})).toBeFocused();
+    await page.keyboard.press("Enter");
+    await expect(opener).toBeFocused();
+    await expect(page.getByTestId("cancel-count")).toHaveText("1");
+  });
+}
+
+test("an intercepted confirmation yields to Shift+Tab before the next focus request",async({page})=>{
   await page.goto("/dialog-titleless");
   await page.getByRole("button",{name:"Open modal route"}).click();
   const opener=page.getByRole("button",{name:"Request delete"});
@@ -170,15 +196,21 @@ test("danger confirmations recover when the previous focus trap intercepts Cance
     HTMLElement.prototype.focus=function(options){
       if(this.getAttribute("aria-label")==="Cancel"){
         HTMLElement.prototype.focus=focus;
-        trigger.setAttribute("data-intercepted","true");
+        const panel=this.closest('[role="alertdialog"]');
+        // Queue the keyboard choice ahead of the dialog's recovery frame.
+        requestAnimationFrame(()=>{
+          panel.focus();
+          panel.dispatchEvent(new KeyboardEvent("keydown",{key:"Tab",shiftKey:true,bubbles:true,cancelable:true}));
+          requestAnimationFrame(()=>trigger.setAttribute("data-settled","true"));
+        });
         return focus.call(trigger,options);
       }
       return focus.call(this,options);
     };
   });
   await opener.click();
-  await expect(opener).toHaveAttribute("data-intercepted","true");
-  await expect(page.getByRole("alertdialog").getByRole("button",{name:"Cancel"})).toBeFocused();
-  await page.keyboard.press("Enter");
+  await expect(opener).toHaveAttribute("data-settled","true");
+  await expect(page.getByRole("alertdialog").getByRole("button",{name:"Delete draft"})).toBeFocused();
+  await page.keyboard.press("Escape");
   await expect(opener).toBeFocused();
 });
