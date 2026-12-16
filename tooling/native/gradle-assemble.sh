@@ -45,6 +45,21 @@ def mirrorCentral = { repositories ->
   }
 }
 gradle.beforeSettings { settings ->
+  // The generated Android settings use the implicit Plugin Portal, which
+  // redirects these settings-plugin dependencies to throttled Central.
+  if (settings.gradle.parent == null && settings.settingsDir.name == 'android' &&
+      settings.pluginManagement.repositories.isEmpty()) {
+    settings.pluginManagement.repositories.maven { repo ->
+      repo.url = 'https://maven-central.storage-download.googleapis.com/maven2/'
+      repo.content { filter ->
+        filter.includeVersion('org.jetbrains.kotlin', 'kotlin-stdlib', '2.3.21')
+        filter.includeVersion('com.google.code.gson', 'gson', '2.8.9')
+        filter.includeVersion('com.google.guava', 'guava', '31.0.1-jre')
+        filter.includeVersion('com.squareup', 'javapoet', '1.13.0')
+      }
+    }
+    settings.pluginManagement.repositories.gradlePluginPortal()
+  }
   // The marker and implementation are published on the Plugin Portal.
   // Ask that repository first for these two modules and no other requests.
   if (settings.settingsDir.toPath().endsWith('node_modules/@react-native/gradle-plugin')) {

@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { spawnSync } from 'node:child_process';
-import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { mkdirSync, mkdtempSync, readFileSync, realpathSync, rmSync, writeFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
 import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
@@ -209,7 +209,7 @@ exit 29
     return [result.status, readFileSync(join(cwd, 'calls'), 'utf8').trim().split('\n').length];
   };
   const throttle = "Could not GET 'https://repo.maven.apache.org/maven2/com/google/code/gson/gson/2.11.0/gson-2.11.0.pom'. Received status code 429 from server: Too Many Requests";
-  const marker = "Build file '" + join(root, 'node_modules/@react-native/gradle-plugin/build.gradle.kts') + "' line: 8\ncould not resolve plugin artifact 'com.ncorti.ktfmt.gradle:com.ncorti.ktfmt.gradle.gradle.plugin:0.22.0'";
+  const marker = "Build file '" + join(realpathSync(root), 'node_modules/@react-native/gradle-plugin/build.gradle.kts') + "' line: 8\ncould not resolve plugin artifact 'com.ncorti.ktfmt.gradle:com.ncorti.ktfmt.gradle.gradle.plugin:0.22.0'";
   for (const message of [throttle, throttle.replace('GET', 'HEAD'), marker]) assert.deepEqual(run(message), [29, 2]);
   for (const message of [throttle.replace('429', '403'), throttle.replace('.org/', '.org.invalid/'), throttle.replace('maven2/', 'other/'),
     marker.replace('0.22.0', '0.22.1'), marker.replace('gradle-plugin/', 'app/')]) assert.deepEqual(run(message), [17, 1]);
@@ -220,5 +220,15 @@ exit 29
   }
   assert.match(script, /repo\.url = 'https:\/\/plugins\.gradle\.org\/m2\/'/);
   assert.ok(script.includes("filter.includeVersion('com.ncorti.ktfmt.gradle', 'com.ncorti.ktfmt.gradle.gradle.plugin', '0.22.0')"));
+  const android = script.slice(script.indexOf('if (settings.gradle.parent == null'), script.indexOf('  // The marker and implementation'));
+  assert.ok(android.includes("settings.settingsDir.name == 'android'"));
+  assert.ok(android.includes('settings.pluginManagement.repositories.isEmpty()'));
+  assert.deepEqual(android.match(/filter[.]includeVersion.+/g), [
+    "filter.includeVersion('org.jetbrains.kotlin', 'kotlin-stdlib', '2.3.21')",
+    "filter.includeVersion('com.google.code.gson', 'gson', '2.8.9')",
+    "filter.includeVersion('com.google.guava', 'guava', '31.0.1-jre')",
+    "filter.includeVersion('com.squareup', 'javapoet', '1.13.0')",
+  ]);
+  assert.match(android, /maven-central[.]storage-download[.]googleapis[.]com[\s\S]+repositories[.]gradlePluginPortal\(\)/);
   assert.doesNotMatch(script, /useModule|force\(|\.clear\(|removeAll|allowInsecureProtocol/);
 });
