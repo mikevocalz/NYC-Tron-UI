@@ -177,6 +177,13 @@ export function classifyInitialUiTransportFailure({ platform, flow, commands, si
       isText(notice.command.runFlowCommand.condition.visible, "^!, Open debugger to view warnings[.]$")) {
     execution.splice(1, 1);
   }
+  // A skipped reconnect guard performs no input between the iOS tap and assertion.
+  const reconnect = execution[3];
+  if (platform === "ios" && flow === "settings" && commandIs(reconnect, "runFlowCommand", "SKIPPED") &&
+      reconnect.command.runFlowCommand.condition?.platform === "ANDROID" &&
+      reconnect.command.runFlowCommand.condition.visible?.idRegex === "reference-panel-library") {
+    execution.splice(3, 1);
+  }
   if (platform === "android") {
     if (!["settings", "editor"].includes(flow) || execution.length !== 1 || !isLaunch(execution[0], appId, "FAILED") ||
         !/^emulator-\d+$/.test(deviceId ?? "")) return null;

@@ -7,6 +7,28 @@ name: Settings native edit and save
     visible: "Library"
     timeout: 90000
 - tapOn: "Settings"
+# After an offline launch, Maestro can report the first tap as complete
+# while the app still shows Library. Preserve that frame before a single
+# navigation retry. No edit or save can run until Settings is visible.
+- runFlow:
+    when:
+      platform: Android
+      true: ${AFTER_ADB_RECONNECT == 'true'}
+      visible:
+        id: "reference-panel-library"
+    commands:
+      - waitForAnimationToEnd:
+          timeout: 5000
+      - runFlow:
+          when:
+            visible:
+              id: "reference-panel-library"
+          commands:
+            - assertNotVisible: "Workspace preferences"
+            - assertNotVisible:
+                id: "reference-panel-settings"
+            - takeScreenshot: settings-library-after-reconnect
+            - tapOn: "Settings"
 - assertVisible: "Workspace preferences"
 - assertVisible: "Workspace name"
 - tapOn:

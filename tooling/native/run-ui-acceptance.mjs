@@ -117,7 +117,7 @@ function hierarchy(name) {
   writeFileSync(join(output, name + "-hierarchy.json"), JSON.stringify(tree, null, 2) + "\n");
   return tree;
 }
-function flow(name, labels, screenshots) {
+function flow(name, labels, screenshots, recovery) {
   const directory = join(output, name), junit = join(directory, "report.xml");
   mkdirSync(directory);
   run(maestro, ["--device", deviceId, "--platform", platform, "--no-ansi", "test",
@@ -125,6 +125,8 @@ function flow(name, labels, screenshots) {
     // default iOS close uninstalls XCTest, whose next startup can take focus.
     "--no-reinstall-driver", "--format", "junit", "--output", junit,
     "--test-output-dir", join(directory, "artifacts"), "--debug-output", join(directory, "debug"),
+    ...(name === "settings" ? ["-e", "AFTER_ADB_RECONNECT=" + (platform === "android" &&
+      recovery?.kind === "android-initial-launch-device-offline" && Boolean(recovery.readiness))] : []),
     join(repo, "tooling/native/ui-flows", name + ".yaml")], { timeout: limits.flowTimeoutMs, log: name + "-maestro.log" });
   const result = requirePassedFlow(readFileSync(junit, "utf8"));
   const tree = hierarchy(name);
@@ -231,7 +233,7 @@ try {
   const recoverable = async (name, labels, screenshots) => {
     let recoveryReceipt;
     const tree = await withInitialUiTransportRecovery({
-      attempt: () => flow(name, labels, screenshots),
+      attempt: () => flow(name, labels, screenshots, recoveryReceipt),
       classify: () => initialTransportFailure(name),
       recover: async (eligibility, error) => {
         recoveryReceipt = retainInitialUiTransportFailure({ output, flow: name, eligibility, error, sourceCommit: revision, nativeArtifact });

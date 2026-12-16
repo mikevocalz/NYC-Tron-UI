@@ -531,3 +531,31 @@ test("Android readiness resets on offline transport, process change and missing 
   mapped = false; assert.equal(probe(), false); assert.ok(mapped);
   assert.equal(probe(), false); assert.equal(probe(), false); assert.equal(probe(), true);
 });
+
+test("iOS Settings ignores only the skipped Android Library reconnect guard", () => {
+  const input = ios();
+  const condition = { platform: "ANDROID", visible: { idRegex: "reference-panel-library" } };
+  const guard = command("runFlowCommand", { condition }, "SKIPPED");
+  input.commands.splice(3, 0, guard);
+  assert.equal(classify(input).kind, "ios-initial-navigation-recap-cancelled");
+  guard.metadata.status = "COMPLETED";
+  assert.equal(classify(input), null);
+  guard.metadata.status = "SKIPPED";
+  condition.visible.idRegex = "reference-panel-settings";
+  assert.equal(classify(input), null);
+});
+
+test("a recovered Android launch may retap Settings once only from Library before editing", () => {
+  const read = name => readFileSync(new URL("../native/" + name, import.meta.url), "utf8").replace(/\r\n/g, "\n");
+  const runner = read("run-ui-acceptance.mjs");
+  assert.match(runner, /AFTER_ADB_RECONNECT=.*platform === "android" &&\s+recovery\?\.kind === "android-initial-launch-device-offline" && Boolean\(recovery.readiness\)/);
+  const flow = read("ui-flows/settings.yaml");
+  const [first, guard, rest] = flow.split('- tapOn: "Settings"');
+  assert.equal(flow.match(/tapOn: "Settings"/g).length, 2);
+  assert.match(first, /visible: "Library"/);
+  assert.match(guard, /platform: Android\s+true: \$\{AFTER_ADB_RECONNECT == 'true'\}/);
+  assert.equal(guard.match(/id: "reference-panel-library"/g).length, 2);
+  assert.match(guard, /assertNotVisible: "Workspace preferences"\s+- assertNotVisible:\s+id: "reference-panel-settings"\s+- takeScreenshot: settings-library-after-reconnect/);
+  assert.doesNotMatch(first + guard, /inputText:|eraseText:|Save settings|optional:|repeat:/);
+  assert.match(rest, /^\n- assertVisible: "Workspace preferences"\n- assertVisible: "Workspace name"[\s\S]*tapOn: "Save settings"[\s\S]*assertVisible: "Preferences saved for this session."/);
+});
