@@ -38,9 +38,6 @@ export function expo59Manifest(manifest) {
     devDependencies: { ...manifest.devDependencies, nitrogen: nitro, typescript },
     overrides: {
       ...manifest.overrides,
-      // Qualify the live ABI without rewriting the packed library's Expo 58
-      // peer metadata. Normal consumers still get the unchanged peer ranges.
-      '@nyc-tron/ui': { '@expo/ui': '$@expo/ui' },
       '@expo/metro-config': '$@expo/metro-config',
       'expo-modules-autolinking': '$expo-modules-autolinking',
       'nitro-core': '$nitro-core',

@@ -57,12 +57,22 @@ at checkout `a6348c3b` passed on Chromium, the iPhone Duo simulator and
 the Android emulator. The evidence index records the downloaded archive and
 test artifact hashes for each platform.
 
-[PR #128](https://github.com/mikevocalz/NYC-Tron-UI/pull/128) selects
-CocoaPods during prebuild and checks that the simulator still shows the
-switcher card before tapping it. Its
-[Expo 59 iPhone run](https://github.com/mikevocalz/NYC-Tron-UI/actions/runs/49754553964/job/153275146105)
-passed the base, overlay and extra UI flows. Individual platform results
-remain separate from the release evidence for the final package bytes.
+[PR #128](https://github.com/mikevocalz/NYC-Tron-UI/pull/128) qualified
+[Expo 59](https://github.com/mikevocalz/NYC-Tron-UI/actions/runs/49820809291)
+and [Expo 58](https://github.com/mikevocalz/NYC-Tron-UI/actions/runs/49820809217)
+at checkout `819def94` from PR head `971d4cb2`. The archive hashes for core
+and UI matched across all three consumers. The Expo 59 app used React Native
+0.89.0 and Nitro `1.0.0-nightly.141.gd8c0fd3b1c0d`. Both kitchen sinks passed
+on Chromium, the iPhone Duo simulator and the Android emulator. The Expo 59
+supplement exercised 13 direct UI subpaths with each base import mode.
+Six direct adapter probes passed on both native hosts. The Android root
+flow recovered from an ADB disconnect before its first app interaction.
+
+These runs used test-only peer overrides. The five qualified packages
+now admit Expo UI 59.0.0 alongside SDK 58. Expo Controls also admits
+Expo 59.0.0. Both qualification consumers now install without Tron peer
+overrides. The SDK 58 workspace and separate NitroUI target retain their pins.
+The [support table](../SUPPORT.md) describes the runtime limits.
 
 See the [design review](component-design-review.md) for the later Mobbin
 comparisons and the limits of screenshot evidence.
@@ -92,7 +102,7 @@ The audit keeps those four direct mount checks open.
   accessible caller names and hints and aligns public root props to the input.
 - [Expo 59 #112](https://github.com/mikevocalz/NYC-Tron-UI/pull/112) uses
   the original packed core/UI bytes in a strict qualification consumer.
-  The SDK 58 public peer ranges stay unchanged.
+  That draft retained the SDK 58 peer ranges.
 - [Navigation #113](https://github.com/mikevocalz/NYC-Tron-UI/pull/113)
   covers roving focus, disabled and removed destinations, collapsed text
   fallback, and physical edge placement independent of content direction.
@@ -163,8 +173,8 @@ SDK 59 runtime for the Android qualification build only. The [revised Android
 job](https://github.com/mikevocalz/NYC-Tron-UI/actions/runs/48556481625/job/149200708138)
 compiled successfully and passed both emulator flows at checkout
 `495f9008f0eff538bbc040ae62499e3536793ec9` (PR head `5537e446`).
-That leaves the revised iOS run and the supplemental Expo UI-backed controls
-unverified. The SDK 58 public peer ranges remain unchanged.
+That draft left the revised iOS run and the supplemental Expo UI controls
+unverified. It retained the SDK 58 peer ranges.
 
 The local assembly at clean commit `fcd019df` passed `pnpm verify` with 1,101
 tests passing and two skipped. Packed Chromium passed 147 assertions: 124

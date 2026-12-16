@@ -37,11 +37,12 @@ pen/fold/headset behavior or hardware performance. Library acceptance evidence,
 component documentation and the owner distribution review remain release work;
 source coverage alone does not establish stable readiness.
 
-## Three isolated runtime lanes
+## Isolated runtime lanes
 
 | Lane | React Native | Packages |
 |---|---|---|
 | Expo SDK 58 | 0.88 | `ui`, `expo-controls`, `native-controls`, `native-navigation`, `native-charts`, `hardware-keys`, `platform-services`, `reserved-regions` |
+| Expo SDK 59.0.0, v2 qualification | 0.89.0 | [UI](v2/expo59-ui-supplement.md) and [Expo Controls, Native Controls, Native Navigation and Native Charts](v2/expo59-adapter-qualification.md) with Expo UI 59.0.0 and Nitro 1.0.0-nightly.141.gd8c0fd3b1c0d |
 | React Native Windows 0.85 | 0.85.3 | `windows-fluent-fabric` (peers pin `react-native` `0.85.3` and `react-native-windows` `0.85.0`) |
 | Spark 0.0.3 / Expo SDK 55 | 0.83.10, React Native macOS 0.83.0 | `macos-appkit` (React 19.2.0, Expo 55.0.32, Nitro Modules 0.37.0) |
 
@@ -270,8 +271,15 @@ browser suites and the isolated desktop lanes keep their own locks.
 Peer ranges are lower bounds with no upper cap where the manifest says so,
 for example `react >=19.0.0` and `react-native >=0.88.0`. A future major
 release of React or React Native satisfies the range but is not tested and
-not guaranteed to work. Expo-coupled peers use caret ranges (`expo ^58.0.0`,
-`@expo/ui ^58.0.0`), and a few `ui` peers carry explicit caps
+not guaranteed to work.
+
+The five v2 packages in the SDK 59 row accept `@expo/ui ^58.0.0 || 59.0.0`.
+Expo Controls accepts the same range for `expo`. UI has no direct `expo` peer.
+Native Controls, Native Navigation and Native Charts retain `expo >=58.0.21`.
+Qualification covers only the listed SDK 59 version and runtime. See the linked
+guides for the required Nitro patches. SDK 58 remains the workspace default.
+
+A few `ui` peers carry explicit caps
 (`react-native-gesture-handler >=3.3.0 <4`, `uniwind >=1.12.2 <2`,
 `expo-drag-drop-content-view >=0.9.2 <1`).
 
