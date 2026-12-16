@@ -1,8 +1,8 @@
 import { APP_ID } from './contracts.mjs';
 
 // After a clean simulator launch, SpringBoard can leave the app in the
-// switcher. Its card can also disappear as the app takes focus, so wait
-// for the animation and look up the exact scene again before tapping.
+// switcher. Even a second lookup can race the card disappearing. Ask
+// simctl to foreground the same bundle without stopping or resetting it.
 const sceneId = APP_ID.replaceAll('.', '[.]');
 const card = '"^card:' + sceneId + ':sceneID:' + sceneId + '-default$"';
 export const resumeKitchenScene = [
@@ -10,7 +10,8 @@ export const resumeKitchenScene = [
   '        id: ' + card, '    commands:',
   '      - waitForAnimationToEnd:', '          timeout: 10000',
   '      - runFlow:', '          when:', '            visible:', '              id: ' + card,
-  '          commands:', '            - tapOn:', '                id: ' + card,
+  '          commands:', '            - launchApp:', '                appId: ' + APP_ID,
+  '                stopApp: false', '                clearState: false',
 ];
 
 // A cold AVD may put the Pixel Launcher ANR over an already running app.

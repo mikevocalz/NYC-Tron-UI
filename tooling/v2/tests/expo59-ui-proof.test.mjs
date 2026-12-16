@@ -36,6 +36,9 @@ test('the emulator action can execute the SDK 59 gate as one shell command', () 
 test('native probes exercise both root/direct mode labels and actual leaf interaction outcomes', () => {
   for (const mode of ['direct', 'root']) {
     const flow = expo59NativeFlow(mode);
+    const launch = flow.split('    id: "ui59-enter"')[0];
+    assert.match(launch, /platform: iOS[\s\S]*stopApp: false\n +clearState: false\n- extendedWaitUntil:\n +visible:\n +id: ui59-enter\n +timeout: 90000/);
+    assert.doesNotMatch(launch, /tapOn:\n +id: "\^card:|optional:/);
     assert.match(flow, new RegExp('ui59-mode-' + mode));
     assert.match(flow, new RegExp('probe: ' + mode + ' base imports; direct Expo UI leaves'));
     for (const state of ['Sync on', 'Receipts on', 'Period monthly', 'Format JSON', 'Note: Expo59 archive', 'Progress 65', 'Archive inspected', 'Details accepted', 'Archive kept', 'Sheet closed', 'Image 2 of 2', 'Gallery closed']) {
