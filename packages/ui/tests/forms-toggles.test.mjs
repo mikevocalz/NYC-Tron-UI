@@ -321,3 +321,12 @@ test("package.json routes Switch and Checkbox to universal, native and kit build
   assert.match(r.default,/Radio\.web\.js$/);
   assert.match(r.types,/Radio\.web\.d\.ts$/);
 });
+
+test("horizontal native radio labels get space before their host measures",()=>{
+  const native=src("Radio.native.tsx");
+  assert.match(native,/orientation!=="horizontal"/);
+  assert.match(native,/child.type!==RadioGroupItem/);
+  assert.match(native,/child.props.style\|\|child.props.className/);
+  assert.match(native,/flexBasis:136\*Math.max\(1,fontScale\),flexGrow:1,flexShrink:1,maxWidth:"100%"/);
+  assert.match(native,/flexDirection:"row",flexWrap:"wrap"/);
+});

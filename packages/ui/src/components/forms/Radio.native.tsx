@@ -1,5 +1,5 @@
-import { createContext, use, useMemo } from "react";
-import { I18nManager, Platform, Text, View } from "react-native";
+import { Children, cloneElement, isValidElement, createContext, use, useMemo } from "react";
+import { I18nManager, Platform, Text, useWindowDimensions, View } from "react-native";
 import { Host } from "@expo/ui";
 import {
   Button as SwiftUIButton, HStack, Image as SwiftUIImage, Text as SwiftUIText, VStack,
@@ -41,6 +41,18 @@ export function RadioGroup({
 }:RadioGroupProps){
   const name=requireName("RadioGroup",label,rest.accessibilityLabel);
   const styled=!unstyled;
+  const {fontScale}=useWindowDimensions();
+  // Native hosts with a weighted label need a proposed width before measuring.
+  // Limit this default to direct items. A wrapper such as AdaptiveColumn
+  // already negotiates its own width and may lay out children vertically.
+  const items=Children.map(children,child=>{
+    if(!styled||orientation!=="horizontal"||!isValidElement<RadioGroupItemProps>(child)||
+      child.type!==RadioGroupItem||(!child.props.label&&!child.props.description)||
+      child.props.style||child.props.className)return child;
+    return cloneElement(child,{style:{
+      flexBasis:136*Math.max(1,fontScale),flexGrow:1,flexShrink:1,maxWidth:"100%",
+    }});
+  });
   const ctx=useMemo<GroupContext>(()=>({value,disabled,unstyled,colorScheme,
     select:next=>{if(!disabled&&next!==value)onValueChange(next);}}),[value,disabled,unstyled,colorScheme,onValueChange]);
   return (
@@ -55,7 +67,7 @@ export function RadioGroup({
       <View style={orientation==="horizontal"?{flexDirection:"row",flexWrap:"wrap"}:undefined}
         {...{className:joinClasses(orientation==="horizontal"?"flex-row flex-wrap":"flex-col",
           styled&&(orientation==="horizontal"?"gap-x-6":"gap-0"),itemsClassName)}}>
-        <RadioGroupContext value={ctx}>{children}</RadioGroupContext>
+        <RadioGroupContext value={ctx}>{items}</RadioGroupContext>
       </View>
     </View>
   );

@@ -46,6 +46,9 @@ test('the filter probe requires XY coordinates to move, not just a commit callba
 
 test('the dedicated workflow runs both native hosts using producer-bound archives', () => {
   const yaml = readFileSync(new URL('../../../.github/workflows/expo59-adapters.yml', import.meta.url), 'utf8');
+  for (const name of ['core', 'ui', 'expo-controls', 'native-navigation', 'native-controls', 'native-charts']) {
+    assert.ok(yaml.includes("      - 'packages/" + name + "/**'"));
+  }
   const emulator = yaml.match(/android-emulator-runner@v2[\s\S]*?script: \|\r?\n((?: {12}[^\r\n]+\r?\n)+)/)?.[1];
   assert.ok(emulator);
   assert.equal(emulator.trim().split(/\r?\n/).length, 2);

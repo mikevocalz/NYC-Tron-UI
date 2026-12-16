@@ -1,10 +1,11 @@
-import { launchKitchen } from './native-launch.mjs';
+import { closeHostedPixelLauncher, kitchenLaunchWith, waitForPixelLauncher } from './native-launch.mjs';
 import { isMainModule } from '../library-components.mjs';
 import { APP_ID, DRAFT, MODES } from './contracts.mjs';
 
-export function nativeFlow(mode) {
+export function nativeFlow(mode, { hostedAndroid = false } = {}) {
   if (!MODES.includes(mode)) throw new Error('Choose direct or root imports');
-  const flow = [`appId: ${APP_ID}`, `name: Kitchen sink ${mode} imports`, '---', ...launchKitchen,
+  const launcherAction = hostedAndroid ? closeHostedPixelLauncher : waitForPixelLauncher;
+  const flow = [`appId: ${APP_ID}`, `name: Kitchen sink ${mode} imports`, '---', ...kitchenLaunchWith(launcherAction),
     '- assertVisible: "10 public imports resolve to 5 component identities."'];
   const visible = (id, text, extra = []) => flow.push('- assertVisible:', `    id: ${id}`, ...(text ? [`    text: ${JSON.stringify(text)}`] : []), ...extra.map(s => '    ' + s));
   const seek = (selector, direction, forTap) => flow.push('- scrollUntilVisible:', '    element:', `      ${selector}`, `    direction: ${direction}`, '    timeout: 30000', '    visibilityPercentage: 100', `    centerElement: ${forTap}`);
@@ -16,7 +17,11 @@ export function nativeFlow(mode) {
   const scrollAndTap = (id, direction = 'DOWN') => { seek(`id: ${id}`, direction, true); tap(id); };
   const scrollAndTapRailItem = (text, direction = 'DOWN') => { seek(railSelector(text), direction, true); flow.push('- tapOn:', `    text: ^${text}$`); };
   const position = side => flow.push('- assertVisible:', '    text: ^Shell Editor$', `    ${side}Of:`, '      id: shell-draft');
-  tap(`imports-${mode}`); visible('imports-result', `Rendering: ${mode} imports`);
+  tap(`imports-${mode}`);
+  // The launcher can redisplay its system dialog during the mode tap.
+  // Never replay the input or skip the resulting application assertion.
+  flow.push(...launcherAction);
+  visible('imports-result', `Rendering: ${mode} imports`);
   scrollAndTap('button-primary'); scroll('button-result'); visible('button-result', 'Press count: 1');
   // The result is below the button rows. Return to their start once, then
   // traverse forward in fixture order across wrapped phone layouts.
