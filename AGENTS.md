@@ -89,7 +89,7 @@ D9's rule that no public import path is removed.
 Preserve all other public APIs and dated evidence. The manifest, program handoff and
 stable-gate migration land separately; this decision does not change validators
 or acceptance statuses. Stable publication still requires the owner's own
-comment approving the exact version and sixteen-archive checksum binding.
+comment approving the exact version and SHA256SUMS for all release archives (21 for v2, 16 for v1).
 
 ## Program handoff transition
 
