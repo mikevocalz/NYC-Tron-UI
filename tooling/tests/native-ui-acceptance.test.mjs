@@ -118,3 +118,23 @@ test("generated debug host uses the Metro tunnel before React Native starts", ()
     assert.match(runner, /8081/);
   }
 });
+
+test("only iOS Settings can tap Done again, before the keyboard and save assertions", () => {
+  const flow = name => readFileSync(new URL("../native/ui-flows/" + name + ".yaml", import.meta.url), "utf8");
+  const keyboard = flow("subflows/dismiss-text-keyboard");
+  const [ios, android] = keyboard.split("\n- runFlow:").slice(1);
+  assert.match(ios, /platform: iOS/);
+  assert.equal(ios.match(/- tapOn:/g).length, 2);
+  assert.doesNotMatch(ios, /optional:|repeat:|retry:|hideKeyboard/);
+  const [open, retry, closed] = ios.split(/- tapOn:\s+id: "Done"/);
+  assert.match(open, /- assertVisible:\s+id: "delete"/);
+  assert.match(retry, /when:\s+visible:\s+id: "reference-workspace-name"\s+commands:\s+- waitForAnimationToEnd:/);
+  assert.match(retry, /when:\s+visible:\s+id: "Done"\s+commands:\s+- assertVisible:\s+id: "delete"/);
+  assert.match(retry, /- assertVisible:\s+id: "reference-workspace-name"\s+text: "Native UI workspace"/);
+  assert.match(retry, /- assertVisible:\s+id: "reference-workspace-title"\s+- assertNotVisible:\s+id: "reference-workspace-title"\s+text: "Native UI workspace"/);
+  assert.match(retry, /- takeScreenshot: settings-keyboard-still-open\s*$/);
+  assert.match(closed, /^\n      - assertNotVisible:\n          id: "delete"\n      - assertNotVisible:\n          id: "Done"\s*$/);
+  assert.match(android, /platform: Android\s+commands:\s+- hideKeyboard\s*$/);
+  assert.match(flow("settings"), /inputText: "Native UI workspace"[\s\S]+dismiss-text-keyboard\.yaml[\s\S]+tapOn: "Save settings"[\s\S]+assertVisible: "Preferences saved for this session\."[\s\S]+id: "reference-workspace-title"\s+text: "Native UI workspace"/);
+  assert.doesNotMatch(flow("editor"), /reference-workspace-name/);
+});

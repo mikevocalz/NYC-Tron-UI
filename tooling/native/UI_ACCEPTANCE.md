@@ -41,6 +41,15 @@ package archive hashes, simulator/emulator identity and pinned tool identity.
 Command receipts, Metro logs, screenshots and failure hierarchies are retained
 when a gate fails. An older output directory cannot be reused as a new result.
 
+In iOS Settings, XCTest can report a completed Done tap after UIKit cancels
+the keyboard touch. The flow waits for the transition to settle. If Done
+and delete remain visible, it requires the edited workspace name and checks
+that the header has not already updated. It captures
+`settings-keyboard-still-open` before one more tap of the system Done key.
+Both keys must disappear. The original scroll, Save settings tap and saved
+status and header assertions still run. The Editor and Android keyboard
+actions are unchanged.
+
 The Settings, Editor and (on iOS) Pointer flows each permit **one**
 evidence-bound transport recovery. On Android, Settings and Editor qualify: eligibility requires the initial
 launch command to fail with the target emulator's exact `device offline` error,
