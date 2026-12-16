@@ -135,7 +135,7 @@ test('Expo 59 replays only the interrupted root launch, preserving the original 
   assert.match(receipt.sha256, /^[0-9a-f]{64}$/);
   const record = JSON.parse(readFileSync(join(h.output, receipt.path), 'utf8'));
   assert.equal(record.status, 'retry-passed');
-  assert.ok(record.initial.some(file => file.path === 'root-initial-transport-failure/report.xml'));
+  assert.ok(record.initial.some(file => file.path === join('root-initial-transport-failure', 'report.xml')));
 });
 
 test('Expo 59 fails immediately on an assertion or after one unsuccessful transport retry', t => {

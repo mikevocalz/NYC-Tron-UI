@@ -121,7 +121,7 @@ test("generated debug host uses the Metro tunnel before React Native starts", ()
 
 test("only iOS Settings can tap Done again, before the keyboard and save assertions", () => {
   const flow = name => readFileSync(new URL("../native/ui-flows/" + name + ".yaml", import.meta.url), "utf8");
-  const keyboard = flow("subflows/dismiss-text-keyboard");
+  const keyboard = flow("subflows/dismiss-text-keyboard").replace(/\r\n/g, "\n");
   const [ios, android] = keyboard.split("\n- runFlow:").slice(1);
   assert.match(ios, /platform: iOS/);
   assert.equal(ios.match(/- tapOn:/g).length, 2);
