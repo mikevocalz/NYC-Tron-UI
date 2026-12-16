@@ -875,6 +875,371 @@
         "id": 17011638255,
         "sha256": "1d02a7f687f8446eb91fe5238ade7aa773bf545c3924054111408a32073d94c0"
       }
+    },
+    {
+      "sourceCommit": "22810552a2dd34bd0574aeb85d89caadf814a850",
+      "pullRequestHead": "ee4c1a64f8303820d6ba3e89e08c3fb9e18aa21e",
+      "execution": "simulator",
+      "device": "iPhone Duo, iOS 27.2",
+      "surface": "installed Expo 59 adapter probes",
+      "importModes": [
+        "direct"
+      ],
+      "passedJUnitFlows": 1,
+      "components": [
+        "ArcKnob",
+        "NativeActionMenu",
+        "NativeChart",
+        "NativeDropdown",
+        "NativeNavigationRail",
+        "XYPad"
+      ],
+      "limit": "The probes checked the ArcKnob name and chart summaries. They omitted knob gestures and chart pixels.",
+      "archiveArtifactId": 17019799360,
+      "jobUrl": "https://github.com/mikevocalz/NYC-Tron-UI/actions/runs/49842333650/job/153645905312",
+      "workflowArtifact": {
+        "id": 17035308926,
+        "sha256": "ee6e51b6b75ec2f7857d5e783b1c8c0ce755287be8ef2afcca15d33eace184c3"
+      }
+    },
+    {
+      "sourceCommit": "22810552a2dd34bd0574aeb85d89caadf814a850",
+      "pullRequestHead": "ee4c1a64f8303820d6ba3e89e08c3fb9e18aa21e",
+      "execution": "emulator",
+      "device": "emulator-5554",
+      "surface": "installed Expo 59 adapter probes",
+      "importModes": [
+        "direct"
+      ],
+      "passedJUnitFlows": 1,
+      "components": [
+        "ArcKnob",
+        "NativeActionMenu",
+        "NativeChart",
+        "NativeDropdown",
+        "NativeNavigationRail",
+        "XYPad"
+      ],
+      "limit": "The probes checked the ArcKnob name and chart summaries. They omitted knob gestures and chart pixels.",
+      "archiveArtifactId": 17019799360,
+      "jobUrl": "https://github.com/mikevocalz/NYC-Tron-UI/actions/runs/49842333650/job/153583116272",
+      "workflowArtifact": {
+        "id": 17023441423,
+        "sha256": "00e14cc54679a68c6eb9eb5ac7390ef8f59cba22962683c1ac805d2e7513342a"
+      }
+    },
+    {
+      "sourceCommit": "22810552a2dd34bd0574aeb85d89caadf814a850",
+      "pullRequestHead": "ee4c1a64f8303820d6ba3e89e08c3fb9e18aa21e",
+      "importModes": [
+        "root",
+        "direct"
+      ],
+      "components": [
+        "Button",
+        "Card",
+        "TextField",
+        "NavigationRail",
+        "NavigationShell"
+      ],
+      "supplement": {
+        "importModes": [
+          "direct"
+        ],
+        "components": [
+          "AlertDialog",
+          "Sheet",
+          "Dialog"
+        ],
+        "assertions": 23,
+        "limit": "The browser simulated the keyboard viewport."
+      },
+      "assertions": 124,
+      "unitAssertions": 74,
+      "expoUiSupplement": {
+        "importModes": [
+          "direct"
+        ],
+        "baseImportModes": [
+          "direct",
+          "root"
+        ],
+        "components": [
+          "Switch",
+          "Checkbox",
+          "Radio",
+          "OptionPicker",
+          "Textarea",
+          "Spinner",
+          "ProgressBar",
+          "CircularProgress",
+          "Toast",
+          "Dialog",
+          "AlertDialog",
+          "Sheet",
+          "Lightbox"
+        ],
+        "limit": "The app used direct imports for the Expo UI controls in both base modes. The strict install checked the declared peer for 59.0.0 only."
+      },
+      "execution": "browser",
+      "device": "Chromium",
+      "surface": "installed Expo 59 kitchen sink",
+      "archiveArtifactId": 17020333750,
+      "jobUrl": "https://github.com/mikevocalz/NYC-Tron-UI/actions/runs/49842333650/job/153584167931",
+      "workflowArtifact": {
+        "id": 17022567930,
+        "sha256": "34933c02743ca91f292dac04fc250cfd15da19cbb55b4332acf245be2564fc12"
+      }
+    },
+    {
+      "sourceCommit": "22810552a2dd34bd0574aeb85d89caadf814a850",
+      "pullRequestHead": "ee4c1a64f8303820d6ba3e89e08c3fb9e18aa21e",
+      "importModes": [
+        "root",
+        "direct"
+      ],
+      "components": [
+        "Button",
+        "Card",
+        "TextField",
+        "NavigationRail",
+        "NavigationShell"
+      ],
+      "supplement": {
+        "importModes": [
+          "direct"
+        ],
+        "components": [
+          "AlertDialog",
+          "Sheet",
+          "Dialog"
+        ],
+        "passedJUnitFlows": 2,
+        "suites": [
+          "route-alert",
+          "sheet-dialog"
+        ]
+      },
+      "passedJUnitFlows": 2,
+      "expoUiSupplement": {
+        "importModes": [
+          "direct"
+        ],
+        "baseImportModes": [
+          "direct",
+          "root"
+        ],
+        "components": [
+          "Switch",
+          "Checkbox",
+          "Radio",
+          "OptionPicker",
+          "Textarea",
+          "Spinner",
+          "ProgressBar",
+          "CircularProgress",
+          "Toast",
+          "Dialog",
+          "AlertDialog",
+          "Sheet",
+          "Lightbox"
+        ],
+        "passedJUnitFlows": 2,
+        "limit": "The app used direct imports for the Expo UI controls in both base modes. The strict install checked the declared peer for 59.0.0 only."
+      },
+      "execution": "simulator",
+      "device": "iPhone Duo, iOS 27.2",
+      "surface": "installed Expo 59 kitchen sink",
+      "archiveArtifactId": 17020333750,
+      "jobUrl": "https://github.com/mikevocalz/NYC-Tron-UI/actions/runs/49842333650/job/153584167954",
+      "workflowArtifact": {
+        "id": 17024824438,
+        "sha256": "e52f3daf633bc3fd092cba993fc6de8b2f6568a485076f23a779b6c881dd748d"
+      }
+    },
+    {
+      "sourceCommit": "22810552a2dd34bd0574aeb85d89caadf814a850",
+      "pullRequestHead": "ee4c1a64f8303820d6ba3e89e08c3fb9e18aa21e",
+      "importModes": [
+        "root",
+        "direct"
+      ],
+      "components": [
+        "Button",
+        "Card",
+        "TextField",
+        "NavigationRail",
+        "NavigationShell"
+      ],
+      "supplement": {
+        "importModes": [
+          "direct"
+        ],
+        "components": [
+          "AlertDialog",
+          "Sheet",
+          "Dialog"
+        ],
+        "passedJUnitFlows": 2,
+        "suites": [
+          "route-alert",
+          "sheet-dialog"
+        ]
+      },
+      "passedJUnitFlows": 2,
+      "expoUiSupplement": {
+        "importModes": [
+          "direct"
+        ],
+        "baseImportModes": [
+          "direct",
+          "root"
+        ],
+        "components": [
+          "Switch",
+          "Checkbox",
+          "Radio",
+          "OptionPicker",
+          "Textarea",
+          "Spinner",
+          "ProgressBar",
+          "CircularProgress",
+          "Toast",
+          "Dialog",
+          "AlertDialog",
+          "Sheet",
+          "Lightbox"
+        ],
+        "passedJUnitFlows": 2,
+        "limit": "The app used direct imports for the Expo UI controls in both base modes. The strict install checked the declared peer for 59.0.0 only."
+      },
+      "execution": "emulator",
+      "device": "emulator-5554",
+      "surface": "installed Expo 59 kitchen sink",
+      "archiveArtifactId": 17020333750,
+      "jobUrl": "https://github.com/mikevocalz/NYC-Tron-UI/actions/runs/49842333650/job/153584167877",
+      "workflowArtifact": {
+        "id": 17023694040,
+        "sha256": "824ad2c717cea662af0468550cce106962955d66539854251087b9c830aba915"
+      }
+    },
+    {
+      "sourceCommit": "22810552a2dd34bd0574aeb85d89caadf814a850",
+      "pullRequestHead": "ee4c1a64f8303820d6ba3e89e08c3fb9e18aa21e",
+      "importModes": [
+        "root",
+        "direct"
+      ],
+      "components": [
+        "Button",
+        "Card",
+        "TextField",
+        "NavigationRail",
+        "NavigationShell"
+      ],
+      "supplement": {
+        "importModes": [
+          "direct"
+        ],
+        "components": [
+          "AlertDialog",
+          "Sheet",
+          "Dialog"
+        ],
+        "assertions": 23,
+        "limit": "The browser simulated the keyboard viewport."
+      },
+      "assertions": 124,
+      "unitAssertions": 74,
+      "execution": "browser",
+      "device": "Chromium",
+      "surface": "installed Expo 58 kitchen sink",
+      "archiveArtifactId": 17019874360,
+      "jobUrl": "https://github.com/mikevocalz/NYC-Tron-UI/actions/runs/49842333719/job/153583559451",
+      "workflowArtifact": {
+        "id": 17022512900,
+        "sha256": "32c98a283dbe6c4534af889c7c1455a88acd0656b308df6001d27d67126e0b79"
+      }
+    },
+    {
+      "sourceCommit": "22810552a2dd34bd0574aeb85d89caadf814a850",
+      "pullRequestHead": "ee4c1a64f8303820d6ba3e89e08c3fb9e18aa21e",
+      "importModes": [
+        "root",
+        "direct"
+      ],
+      "components": [
+        "Button",
+        "Card",
+        "TextField",
+        "NavigationRail",
+        "NavigationShell"
+      ],
+      "supplement": {
+        "importModes": [
+          "direct"
+        ],
+        "components": [
+          "AlertDialog",
+          "Sheet",
+          "Dialog"
+        ],
+        "passedJUnitFlows": 2,
+        "suites": [
+          "route-alert",
+          "sheet-dialog"
+        ]
+      },
+      "passedJUnitFlows": 2,
+      "execution": "simulator",
+      "device": "iPhone Duo, iOS 27.2",
+      "surface": "installed Expo 58 kitchen sink",
+      "archiveArtifactId": 17019874360,
+      "jobUrl": "https://github.com/mikevocalz/NYC-Tron-UI/actions/runs/49842333719/job/153583559567",
+      "workflowArtifact": {
+        "id": 17027089314,
+        "sha256": "7c3e036ddc471c42958b1c9497b8a3cef1180f98d83b1b69f175d84086409806"
+      }
+    },
+    {
+      "sourceCommit": "22810552a2dd34bd0574aeb85d89caadf814a850",
+      "pullRequestHead": "ee4c1a64f8303820d6ba3e89e08c3fb9e18aa21e",
+      "importModes": [
+        "root",
+        "direct"
+      ],
+      "components": [
+        "Button",
+        "Card",
+        "TextField",
+        "NavigationRail",
+        "NavigationShell"
+      ],
+      "supplement": {
+        "importModes": [
+          "direct"
+        ],
+        "components": [
+          "AlertDialog",
+          "Sheet",
+          "Dialog"
+        ],
+        "passedJUnitFlows": 2,
+        "suites": [
+          "route-alert",
+          "sheet-dialog"
+        ]
+      },
+      "passedJUnitFlows": 2,
+      "execution": "emulator",
+      "device": "emulator-5554",
+      "surface": "installed Expo 58 kitchen sink",
+      "archiveArtifactId": 17019874360,
+      "jobUrl": "https://github.com/mikevocalz/NYC-Tron-UI/actions/runs/49842333719/job/153583559455",
+      "workflowArtifact": {
+        "id": 17024147567,
+        "sha256": "c0e6302e832a1db918c1d6da5c8355194a0c096fc1a63909d84f25184622970a"
+      }
     }
   ],
   "historicalArchiveSets": [
@@ -1015,6 +1380,76 @@
         {
           "filename": "nyc-tron-ui-2.0.0-rc.1.tgz",
           "sha256": "ae6153fec1331581c002b181b5014cf70f86b98d73707042118cdc1f43fe53ad"
+        }
+      ]
+    },
+    {
+      "sourceCommit": "22810552a2dd34bd0574aeb85d89caadf814a850",
+      "jobUrl": "https://github.com/mikevocalz/NYC-Tron-UI/actions/runs/49842333650/job/153579042609",
+      "workflowArtifact": {
+        "id": 17019799360,
+        "sha256": "0a0b3c6bd2a75782894ac4b98f0ea27ec7d5649ddd41eaa42519c5b0b0fc3408"
+      },
+      "archives": [
+        {
+          "filename": "nyc-tron-core-2.0.0-rc.1.tgz",
+          "sha256": "53770fa62410db68f47d26da9cac5cf5ad97672732f5b7d440180ed118fd299f"
+        },
+        {
+          "filename": "nyc-tron-expo-controls-2.0.0-rc.1.tgz",
+          "sha256": "6bd496da269d5023492a5647f58764d1b8fc712fcb0dafd40d31766f48f22d17"
+        },
+        {
+          "filename": "nyc-tron-native-charts-2.0.0-rc.1.tgz",
+          "sha256": "30f9f47e524bbe55448c514be79f2e64ce6eaf3de2b8f59cd381b4f232455e45"
+        },
+        {
+          "filename": "nyc-tron-native-controls-2.0.0-rc.1.tgz",
+          "sha256": "fa53479055053686723d73f78123dfe36ec32cb329d16f67ec2b8157e4d4b324"
+        },
+        {
+          "filename": "nyc-tron-native-navigation-2.0.0-rc.1.tgz",
+          "sha256": "c4a35e61cd532405f6c245daad3b3019ea4922fedea7c5380aebcb01c8049a5d"
+        },
+        {
+          "filename": "nyc-tron-ui-2.0.0-rc.1.tgz",
+          "sha256": "bfc32012c1ad9056f1884cc1cf358302caf1e10f63bf2a155398cb2ccce11237"
+        }
+      ]
+    },
+    {
+      "sourceCommit": "22810552a2dd34bd0574aeb85d89caadf814a850",
+      "jobUrl": "https://github.com/mikevocalz/NYC-Tron-UI/actions/runs/49842333650/job/153579043976",
+      "workflowArtifact": {
+        "id": 17020333750,
+        "sha256": "3013dfd6fe5e5faa65b472664cc9743e359bf5315111f367f541088bedf36d4a"
+      },
+      "archives": [
+        {
+          "filename": "nyc-tron-core-2.0.0-rc.1.tgz",
+          "sha256": "53770fa62410db68f47d26da9cac5cf5ad97672732f5b7d440180ed118fd299f"
+        },
+        {
+          "filename": "nyc-tron-ui-2.0.0-rc.1.tgz",
+          "sha256": "bfc32012c1ad9056f1884cc1cf358302caf1e10f63bf2a155398cb2ccce11237"
+        }
+      ]
+    },
+    {
+      "sourceCommit": "22810552a2dd34bd0574aeb85d89caadf814a850",
+      "jobUrl": "https://github.com/mikevocalz/NYC-Tron-UI/actions/runs/49842333719/job/153579043350",
+      "workflowArtifact": {
+        "id": 17019874360,
+        "sha256": "0f88b8085d01bddc99bc901e37df172856d95d3dd5b627e8983263b010e99dbf"
+      },
+      "archives": [
+        {
+          "filename": "nyc-tron-core-2.0.0-rc.1.tgz",
+          "sha256": "53770fa62410db68f47d26da9cac5cf5ad97672732f5b7d440180ed118fd299f"
+        },
+        {
+          "filename": "nyc-tron-ui-2.0.0-rc.1.tgz",
+          "sha256": "bfc32012c1ad9056f1884cc1cf358302caf1e10f63bf2a155398cb2ccce11237"
         }
       ]
     }
