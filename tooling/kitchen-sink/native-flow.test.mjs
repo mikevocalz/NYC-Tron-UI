@@ -83,3 +83,17 @@ for (const mode of MODES) test(`${mode} centers only immediate pre-tap actions a
  for(const text of ['Physical edge: left; text: LTR','Physical edge: left; text: RTL','Physical edge: right; text: RTL',DRAFT])assert.ok(flow.includes(`text: ${JSON.stringify(text)}`));
  assert.match(flow,/leftOf:\n      id: shell-draft/);assert.match(flow,/rightOf:\n      id: shell-draft/);
 });
+
+test('only a Pixel Launcher system hang can select Wait before the required app check', () => {
+  for (const mode of MODES) {
+    const flow = nativeFlow(mode);
+    const launch = flow.slice(flow.indexOf('- launchApp:'), flow.indexOf('id: alias-result'));
+    assert.match(launch, /platform: Android\n +visible:\n +id: "\^android:id\/alertTitle\$"/);
+    const title = new RegExp(launch.match(/text: "([^"]+)"/)[1]);
+    assert.ok(title.test("Pixel Launcher isn't responding"));
+    assert.ok(!title.test("NYC-Tron isn't responding"));
+    assert.match(launch, /id: "\^android:id\/aerr_wait\$"\n +text: "\^Wait\$"/);
+    assert.doesNotMatch(launch, /aerr_close|optional:|retry:/);
+    assert.match(flow, /- extendedWaitUntil:\n +visible:\n +id: alias-result\n +timeout: 90000/);
+  }
+});

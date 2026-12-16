@@ -1,0 +1,339 @@
+{
+  "status": "passed",
+  "platform": "web",
+  "evidenceKinds": [
+    "web",
+    "accessibility"
+  ],
+  "cases": [
+    {
+      "importMode": "direct",
+      "appearance": "light",
+      "viewport": {
+        "width": 320,
+        "height": 900
+      },
+      "assertions": "five component state contracts plus retained draft, physical edge and theme selection",
+      "axeViolations": 0
+    },
+    {
+      "importMode": "direct",
+      "appearance": "dark",
+      "viewport": {
+        "width": 320,
+        "height": 900
+      },
+      "assertions": "five component state contracts plus retained draft, physical edge and theme selection",
+      "axeViolations": 0
+    },
+    {
+      "importMode": "root",
+      "appearance": "light",
+      "viewport": {
+        "width": 320,
+        "height": 900
+      },
+      "assertions": "five component state contracts plus retained draft, physical edge and theme selection",
+      "axeViolations": 0
+    },
+    {
+      "importMode": "root",
+      "appearance": "dark",
+      "viewport": {
+        "width": 320,
+        "height": 900
+      },
+      "assertions": "five component state contracts plus retained draft, physical edge and theme selection",
+      "axeViolations": 0
+    }
+  ],
+  "assertions": {
+    "passed": 124,
+    "failed": 0,
+    "skipped": 0
+  },
+  "components": [
+    {
+      "symbol": "Button",
+      "status": "passed",
+      "imports": [
+        {
+          "path": "@nyc-tron/ui/components/Button",
+          "symbol": "Button",
+          "rendered": true,
+          "assertedStates": [
+            "enabled press",
+            "disabled",
+            "loading",
+            "variants"
+          ]
+        },
+        {
+          "path": "@nyc-tron/ui",
+          "symbol": "Button",
+          "rendered": true,
+          "assertedStates": [
+            "enabled press",
+            "disabled",
+            "loading",
+            "variants"
+          ]
+        }
+      ]
+    },
+    {
+      "symbol": "Card",
+      "status": "passed",
+      "imports": [
+        {
+          "path": "@nyc-tron/ui/components/Card",
+          "symbol": "Card",
+          "rendered": true,
+          "assertedStates": [
+            "raised",
+            "sunken",
+            "transparent"
+          ]
+        },
+        {
+          "path": "@nyc-tron/ui",
+          "symbol": "Card",
+          "rendered": true,
+          "assertedStates": [
+            "raised",
+            "sunken",
+            "transparent"
+          ]
+        }
+      ]
+    },
+    {
+      "symbol": "TextField",
+      "status": "passed",
+      "imports": [
+        {
+          "path": "@nyc-tron/ui/components/TextField",
+          "symbol": "TextField",
+          "rendered": true,
+          "assertedStates": [
+            "editable",
+            "helper",
+            "error",
+            "disabled",
+            "retained draft"
+          ]
+        },
+        {
+          "path": "@nyc-tron/ui",
+          "symbol": "TextField",
+          "rendered": true,
+          "assertedStates": [
+            "editable",
+            "helper",
+            "error",
+            "disabled",
+            "retained draft"
+          ]
+        }
+      ]
+    },
+    {
+      "symbol": "NavigationRail",
+      "status": "passed",
+      "imports": [
+        {
+          "path": "@nyc-tron/ui/components/NavigationRail",
+          "symbol": "NavigationRail",
+          "rendered": true,
+          "assertedStates": [
+            "selected",
+            "disabled item",
+            "collapsed labels",
+            "explicit physical edge"
+          ]
+        },
+        {
+          "path": "@nyc-tron/ui",
+          "symbol": "NavigationRail",
+          "rendered": true,
+          "assertedStates": [
+            "selected",
+            "disabled item",
+            "collapsed labels",
+            "explicit physical edge"
+          ]
+        }
+      ]
+    },
+    {
+      "symbol": "NavigationShell",
+      "status": "passed",
+      "imports": [
+        {
+          "path": "@nyc-tron/ui/components/NavigationRail",
+          "symbol": "NavigationShell",
+          "rendered": true,
+          "assertedStates": [
+            "left edge",
+            "right edge",
+            "RTL",
+            "retained child draft"
+          ]
+        },
+        {
+          "path": "@nyc-tron/ui",
+          "symbol": "NavigationShell",
+          "rendered": true,
+          "assertedStates": [
+            "left edge",
+            "right edge",
+            "RTL",
+            "retained child draft"
+          ]
+        }
+      ]
+    }
+  ],
+  "layoutCases": [
+    {
+      "importMode": "direct",
+      "state": "expanded wide",
+      "viewportWidth": 1100,
+      "rail": {
+        "x": 87,
+        "y": 368,
+        "width": 208,
+        "height": 164
+      },
+      "status": {
+        "x": 311,
+        "y": 368,
+        "width": 702,
+        "height": 56
+      }
+    },
+    {
+      "importMode": "direct",
+      "state": "expanded phone",
+      "viewportWidth": 320,
+      "rail": {
+        "x": 37,
+        "y": 416,
+        "width": 208,
+        "height": 164
+      },
+      "status": {
+        "x": 37,
+        "y": 596,
+        "width": 246,
+        "height": 104
+      },
+      "labelLines": 1
+    },
+    {
+      "importMode": "direct",
+      "state": "collapsed phone",
+      "viewportWidth": 320,
+      "rail": {
+        "x": 37,
+        "y": 416,
+        "width": 64,
+        "height": 164
+      },
+      "status": {
+        "x": 117,
+        "y": 416,
+        "width": 166,
+        "height": 152
+      }
+    },
+    {
+      "importMode": "direct",
+      "state": "expanded narrow pane",
+      "viewportWidth": 1100,
+      "containerWidth": 248,
+      "rail": {
+        "x": 87,
+        "y": 368,
+        "width": 208,
+        "height": 164
+      },
+      "status": {
+        "x": 87,
+        "y": 548,
+        "width": 248,
+        "height": 104
+      }
+    },
+    {
+      "importMode": "root",
+      "state": "expanded wide",
+      "viewportWidth": 1100,
+      "rail": {
+        "x": 87,
+        "y": 368,
+        "width": 208,
+        "height": 164
+      },
+      "status": {
+        "x": 311,
+        "y": 368,
+        "width": 702,
+        "height": 56
+      }
+    },
+    {
+      "importMode": "root",
+      "state": "expanded phone",
+      "viewportWidth": 320,
+      "rail": {
+        "x": 37,
+        "y": 416,
+        "width": 208,
+        "height": 164
+      },
+      "status": {
+        "x": 37,
+        "y": 596,
+        "width": 246,
+        "height": 104
+      },
+      "labelLines": 1
+    },
+    {
+      "importMode": "root",
+      "state": "collapsed phone",
+      "viewportWidth": 320,
+      "rail": {
+        "x": 37,
+        "y": 416,
+        "width": 64,
+        "height": 164
+      },
+      "status": {
+        "x": 117,
+        "y": 416,
+        "width": 166,
+        "height": 152
+      }
+    },
+    {
+      "importMode": "root",
+      "state": "expanded narrow pane",
+      "viewportWidth": 1100,
+      "containerWidth": 248,
+      "rail": {
+        "x": 87,
+        "y": 368,
+        "width": 208,
+        "height": 164
+      },
+      "status": {
+        "x": 87,
+        "y": 548,
+        "width": 248,
+        "height": 104
+      }
+    }
+  ]
+}

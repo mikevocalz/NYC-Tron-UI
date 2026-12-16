@@ -1,0 +1,77 @@
+plugins {
+  id 'com.android.library'
+  id 'expo-module-gradle-plugin'
+}
+
+group = 'com.nyctron'
+version = '0.1.0'
+
+/*
+ * Expo Modules 2, like @nyc-tron/reserved-regions and @nyc-tron/hardware-keys:
+ * `v2 true` applies the io.github.expo.modules.v2 compiler plugin; the runtime
+ * comes through expo-modules-core 58's api(...) dependency.
+ */
+expoModule {
+  canBePublished false
+  v2 true
+}
+
+def reactNativeArchitectures() {
+  def value = rootProject.findProperty('reactNativeArchitectures')
+  return value ? value.split(',') : ['armeabi-v7a', 'x86', 'x86_64', 'arm64-v8a']
+}
+
+android {
+  namespace 'com.nyctron.spatialpico'
+  defaultConfig {
+    versionCode 1
+    versionName '0.1.0'
+    consumerProguardFiles 'consumer-rules.pro'
+    externalNativeBuild {
+      cmake {
+        arguments '-DANDROID_STL=c++_shared'
+        abiFilters(*reactNativeArchitectures())
+      }
+    }
+  }
+  externalNativeBuild {
+    cmake {
+      path 'CMakeLists.txt'
+    }
+  }
+  buildFeatures {
+    prefab true
+  }
+  packaging {
+    jniLibs {
+      // React Native ships its own libc++_shared.so.
+      excludes += ['**/libc++_shared.so']
+    }
+  }
+}
+
+repositories {
+  maven {
+    url 'https://artifact.bytedance.com/repository/Volcengine/'
+    content { includeGroupByRegex 'com[.]pico[.]spatial([.].*)?' }
+  }
+}
+
+dependencies {
+  // LifecycleEventListener, PermissionAwareActivity.
+  implementation 'com.facebook.react:react-android'
+
+  // Khronos OpenXR loader for Android: prefab headers + libopenxr_loader.so.
+  // 1.1.65 is the version ViroCore's renderer ships (viro PR #93), so an app
+  // with both resolves one loader.
+  implementation 'org.khronos.openxr:openxr_loader_for_android:1.1.65'
+
+  // PICO Spatial SDK 6.2.8, compile-time only. These classes reach an APK
+  // only when the app applies this package's config plugin, which adds
+  // com.pico.spatial.ui:platform:6.2.8 to the app together with the Compose
+  // substitutions that keep one Compose graph. Non-transitive: the calls in
+  // PicoSpatialSdkCalls.java touch no Compose type.
+  compileOnly('com.pico.spatial.foundation:foundation:6.2.8') { transitive = false }
+  compileOnly('com.pico.spatial.core:core:6.2.8') { transitive = false }
+  compileOnly('com.pico.spatial.ui:platform:6.2.8') { transitive = false }
+}

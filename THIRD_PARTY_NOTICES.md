@@ -256,3 +256,21 @@ shipped.
 
 No external fonts, icons, branding, binary SDKs or artwork are redistributed
 except where named above.
+
+## Universal Spatial Starter
+
+OptionPicker, StatusDot, SceneFrame, StatCard and Lightbox adapt component
+contracts from Universal Spatial Starter (`mikevocalz/universal-spatial-starter`),
+PRs #118, #120 and #122. DaySchedule adapts the read-only admin schedule
+and layout from PR #94. CalendarDatePicker, CalendarTimePicker and
+LoadingSkeleton adapt the Starter control contracts at
+33ede201399ac3d54e78a3f4e39d8cca9489dc69. Copyright (c) 2026 Michael Allen; Copyright (c) 2025 Gursel Cakar.
+SearchBar and TimezonePicker adapt `packages/ui/SearchBar.tsx` and
+`packages/ui/admin/content.web.tsx` at the same Starter revision, using the
+NYC-Tron text field, button and select.
+CalendarMonthGrid, Pagination, FilterBar, LinkButton, Collapsible, Timestamp
+and MaskedValue adapt `CalendarMonthGrid.tsx`, `calendar-date.ts`,
+`Pagination.tsx`, `FilterBar.tsx`, `LinkButton.tsx`, `Collapsible.web.tsx`,
+`Timestamp.tsx` and `MaskedValue.tsx` at the same Starter revision, using
+NYC-Tron's own buttons, select, semantic link and tokens.
+License: `licenses/UNIVERSAL-SPATIAL-STARTER-MIT.txt`.

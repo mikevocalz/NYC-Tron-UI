@@ -2,14 +2,24 @@ import { spawn, spawnSync } from 'node:child_process';
 import { readFileSync, writeFileSync } from 'node:fs';
 import { join, resolve, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { maestroSessionLimits } from '../native/ui-transport.mjs';
 import { MAESTRO } from '../native/ui-evidence.mjs';
 
 const DIAGNOSTIC_BYTES = 32768;
 const bounded = value => Buffer.from(value ?? '', 'utf8').subarray(0, DIAGNOSTIC_BYTES).toString('utf8');
+// Maestro starts a fresh XCTest runner for each iOS flow and gives up when it
+// is not serving within MAESTRO_DRIVER_STARTUP_TIMEOUT. On the hosted macOS
+// runner the kitchen flows start right after a cold simulator boot. Measured
+// from the retained xctest_runner logs: about 60 to 85 s in passing runs, and
+// 179 s in run 48470853314, where the shared 180 s budget expired one second
+// before the runner reported "Running tests...". The kitchen budget is twice
+// that slowest observed start. A flow still has to pass; this only bounds the
+// wait for the driver. KITCHEN_FLOW_TIMEOUT_MS leaves the flow itself (137 to
+// 217 s in passing runs) the same room after a full driver wait.
+export const KITCHEN_DRIVER_STARTUP_MS = 360000;
+export const KITCHEN_FLOW_TIMEOUT_MS = 900000;
 // Both switches are documented by the pinned CLI's own startup output. Keep
 // HOME and any existing JVM options intact; these suppress telemetry/promotions.
-export const maestroEnvironment = () => ({ ...process.env, MAESTRO_CLI_NO_ANALYTICS: '1', MAESTRO_CLI_ANALYSIS_NOTIFICATION_DISABLED: 'true', MAESTRO_DRIVER_STARTUP_TIMEOUT: String(maestroSessionLimits.driverStartupMs) });
+export const maestroEnvironment = () => ({ ...process.env, MAESTRO_CLI_NO_ANALYTICS: '1', MAESTRO_CLI_ANALYSIS_NOTIFICATION_DISABLED: 'true', MAESTRO_DRIVER_STARTUP_TIMEOUT: String(KITCHEN_DRIVER_STARTUP_MS) });
 
 export const STARTUP_DIAGNOSTIC_DELAY_MS = 40000;
 export function diagnosticWatchdogAllowed({ output, platform = process.platform, env = process.env }) {
@@ -60,7 +70,7 @@ export function verifyMaestroVersion({ maestro, output, timeoutMs = 60000 }) {
     const diagnostics = { command: ['maestro', '--version'], expectedVersion: MAESTRO.version, elapsedMs: Date.now() - started,
       startupWatchdog: { enabled: Boolean(watchdog?.pid), delayMs: STARTUP_DIAGNOSTIC_DELAY_MS },
       timeoutMs, status: result.status, signal: result.signal, error: result.error ? { code: result.error.code, message: bounded(result.error.message) } : null,
-      settings: { MAESTRO_CLI_NO_ANALYTICS: '1', MAESTRO_CLI_ANALYSIS_NOTIFICATION_DISABLED: 'true', MAESTRO_DRIVER_STARTUP_TIMEOUT: String(maestroSessionLimits.driverStartupMs) },
+      settings: { MAESTRO_CLI_NO_ANALYTICS: '1', MAESTRO_CLI_ANALYSIS_NOTIFICATION_DISABLED: 'true', MAESTRO_DRIVER_STARTUP_TIMEOUT: String(KITCHEN_DRIVER_STARTUP_MS) },
       stdout: bounded(result.stdout), stderr: bounded(result.stderr),
       truncated: Buffer.byteLength(result.stdout ?? '') > DIAGNOSTIC_BYTES || Buffer.byteLength(result.stderr ?? '') > DIAGNOSTIC_BYTES };
     writeFileSync(join(output, 'maestro-version.json'), JSON.stringify(diagnostics, null, 2) + '\n');

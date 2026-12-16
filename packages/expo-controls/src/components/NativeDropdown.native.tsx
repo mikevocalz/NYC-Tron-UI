@@ -4,7 +4,7 @@ import { useStore } from "zustand";
 import { createStore, type StoreApi } from "zustand/vanilla";
 import { Host } from "@expo/ui";
 import { Picker as SwiftUIPicker, Section as SwiftUISection, Text as SwiftUIText } from "@expo/ui/swift-ui";
-import { disabled as swiftUIDisabled, pickerStyle, tag } from "@expo/ui/swift-ui/modifiers";
+import { accessibilityHint as swiftUIHint, accessibilityLabel as swiftUILabel, disabled as swiftUIDisabled, pickerStyle, tag } from "@expo/ui/swift-ui/modifiers";
 import {
   DropdownMenuItem, ExposedDropdownMenu, ExposedDropdownMenuBox, HorizontalDivider,
   Text as ComposeText, TextField, type TextFieldRef,
@@ -57,7 +57,7 @@ export { validateDropdownOptions, dropdownOptions } from "./NativeDropdown.types
 export function NativeDropdown(props:NativeDropdownProps){
   const {
     label,value,onValueChange,disabled=false,appearance="menu",colorScheme,
-    className,labelClassName,testID,style,options:_options,groups,...rest
+    className,labelClassName,testID,style,accessibilityLabel,accessibilityHint,options:_options,groups,...rest
   }=props;
   const options=dropdownOptions(props);
   validateDropdownOptions(value,options);
@@ -69,13 +69,16 @@ export function NativeDropdown(props:NativeDropdownProps){
       {...{className:joinDropdownClasses("text-sm text-text",labelClassName)}}>{label}</Text>
     <Host colorScheme={colorScheme} matchContents={{vertical:true}} style={{width:"100%"}}>
       {Platform.OS==="android"
-        ? <ComposeDropdown label={label} value={value} options={options} groups={groups}
+        ? <ComposeDropdown label={accessibilityLabel??label} hint={accessibilityHint} value={value} options={options} groups={groups}
             enabled={enabled} onChoose={choose} testID={testID}/>
         : <SwiftUIPicker label={label} selection={value} testID={testID}
             onSelectionChange={next=>{if(typeof next==="string")choose(next);}}
-            modifiers={enabled
-              ? [pickerStyle(appearance)]
-              : [pickerStyle(appearance),swiftUIDisabled(true)]}>
+            modifiers={[
+              pickerStyle(appearance),
+              ...(accessibilityLabel?[swiftUILabel(accessibilityLabel)]:[]),
+              ...(accessibilityHint?[swiftUIHint(accessibilityHint)]:[]),
+              ...(!enabled?[swiftUIDisabled(true)]:[]),
+            ]}>
             {groups===undefined
               ? options.map(swiftUIOption)
               : groups.map((group,index)=><SwiftUISection key={"group:"+index} title={group.heading}>
@@ -91,6 +94,7 @@ const swiftUIOption=(option:NativeDropdownOption)=>
 
 interface ComposeDropdownProps {
   readonly label:string;
+  readonly hint?:string;
   readonly value:string;
   readonly options:readonly NativeDropdownOption[];
   readonly groups:readonly NativeDropdownGroup[]|undefined;
@@ -100,7 +104,7 @@ interface ComposeDropdownProps {
 }
 type ComposeMenuState={expanded:boolean;visible:boolean};
 /** Material 3 exposed dropdown. `appearance` does not apply: Material has no wheel. */
-function ComposeDropdown({label,value,options,groups,enabled,onChoose,testID}:ComposeDropdownProps){
+function ComposeDropdown({label,hint,value,options,groups,enabled,onChoose,testID}:ComposeDropdownProps){
   const local=useRef<StoreApi<ComposeMenuState>|null>(null);
   if(!local.current)local.current=createStore<ComposeMenuState>(()=>({expanded:false,visible:false}));
   const store=local.current;
@@ -123,7 +127,7 @@ function ComposeDropdown({label,value,options,groups,enabled,onChoose,testID}:Co
       modifiers={[
         menuAnchor(),
         onVisibilityChanged(next=>store.setState({visible:next})),
-        semantics({contentDescription:label}),
+        semantics({contentDescription:hint?label+". "+hint:label}),
         ...(testID?[composeTestID(testID)]:[]),
       ]}/>
     <ExposedDropdownMenu expanded={expanded} onDismissRequest={()=>setExpanded(false)}>

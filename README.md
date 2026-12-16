@@ -7,17 +7,14 @@ independent layout work in NYC-MON, Moyo Learn, the universal spatial starter an
 Nitro Forge. **The app owns the theme; NYC-Tron owns accessible component behavior
 and documented platform contracts.** No NYC-MON palette is imposed on consumers.
 
-> **Status: v1.0.0-rc.2 prerelease.** NYC-Tron UI is an independent UI library
-> of general app components. The release ships
-> sixteen GitHub Release tarballs plus `SHA256SUMS`; nothing is published to npm.
-> Stable 1.0.0 requires the library's own component evidence, documentation and
-> owner distribution approval. [Decision D9](docs/V1_DECISIONS.md#d9-standalone-ui-library-v1)
-> records that scope. Since [D10](docs/V1_DECISIONS.md#d10-editor-controls-move-to-nitro-forge)
-> the editor controls ship from Nitro Forge, not from Tron; rc.2 is the last
-> release that contains them. The manifest, gate migration and docs surface are pending;
-> this documentation change does not make the candidate stable. See
-> [release-gate evidence](docs/completion/reports/V1-RELEASE-GATES.md) and the
-> [Support policy](docs/SUPPORT.md) for commit-specific results and limits.
+> **Source version 2.0.0-rc.1** is a release candidate under verification.
+> The latest v1 tag is [v1.0.0-rc.3](https://github.com/mikevocalz/NYC-Tron-UI/tree/v1.0.0-rc.3).
+> The [v2 release](docs/v2/release-archives.md) requires 21 verified archives
+> and SHA256SUMS. Packages ship through GitHub Releases and remain private on npm.
+> [Expo 59 tests](docs/v2/expo59-adapter-qualification.md) run separately from
+> the default Expo 58 workspace. [NitroUI](docs/v2/nitro-foundation.md) stays
+> a separate host. Editor controls ship from Nitro Forge under
+> [D10](docs/V1_DECISIONS.md#d10-editor-controls-move-to-nitro-forge).
 
 ## Documentation and examples
 
@@ -25,7 +22,8 @@ The [documentation app](website/README.md) builds a page for every exported
 component, with generated props, examples, accessibility notes and platform
 records. Run it locally with `npm --prefix website ci --ignore-scripts`,
 `npm --prefix website run build`, then `npm --prefix website start`. Its
-stability labels remain proposals awaiting owner confirmation.
+stability labels follow the owner-confirmed manifest
+([docs/library/README.md](docs/library/README.md#owner-confirmed-labels)).
 
 ## For AI agents
 

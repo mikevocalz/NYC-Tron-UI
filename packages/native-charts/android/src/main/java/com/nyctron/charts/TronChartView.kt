@@ -5,6 +5,7 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.key
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -67,66 +68,71 @@ fun FunctionalComposableScope.TronChartContent(props: TronChartProps) {
     return
   }
 
-  val modelProducer = remember { CartesianChartModelProducer() }
-  LaunchedEffect(drawn, kind) {
-    modelProducer.runTransaction {
-      if (kind == TronChartKind.Column) {
-        columnSeries { drawn.forEach { s -> series(s.points.map { it.x }, s.points.map { it.y }) } }
-      } else {
-        lineSeries { drawn.forEach { s -> series(s.points.map { it.x }, s.points.map { it.y }) } }
+  // A column layer cannot consume the previous line model while the next
+  // transaction is pending. Replace the host and producer together when
+  // switching model families, retaining state for updates within a family.
+  key(kind == TronChartKind.Column) {
+    val modelProducer = remember { CartesianChartModelProducer() }
+    LaunchedEffect(drawn, kind) {
+      modelProducer.runTransaction {
+        if (kind == TronChartKind.Column) {
+          columnSeries { drawn.forEach { s -> series(s.points.map { it.x }, s.points.map { it.y }) } }
+        } else {
+          lineSeries { drawn.forEach { s -> series(s.points.map { it.x }, s.points.map { it.y }) } }
+        }
       }
     }
-  }
 
-  val labelStyle = TextStyle(color = labelColor)
-  val titleComponent = rememberTextComponent(style = labelStyle)
-  val xTitle = props.xAxisLabel
-  val yTitle = props.yAxisLabel
-  val xTitleProvider = remember(xTitle) { { _: ExtraStore -> xTitle.ifEmpty { null } } }
-  val yTitleProvider = remember(yTitle) { { _: ExtraStore -> yTitle.ifEmpty { null } } }
-  val axisLine = rememberAxisLineComponent(fill = Fill(axisColor))
-  val axisTick = rememberAxisTickComponent(fill = Fill(axisColor))
-  val guideline = rememberAxisGuidelineComponent(fill = Fill(gridColor))
-  val axisLabel = rememberAxisLabelComponent(style = labelStyle)
-  val startAxis = VerticalAxis.rememberStart(
-    line = axisLine, label = axisLabel, tick = axisTick, guideline = guideline,
-    titleComponent = if (yTitle.isEmpty()) null else titleComponent, title = yTitleProvider
-  )
-  val bottomAxis = HorizontalAxis.rememberBottom(
-    line = axisLine, label = axisLabel, tick = axisTick, guideline = guideline,
-    titleComponent = if (xTitle.isEmpty()) null else titleComponent, title = xTitleProvider
-  )
-
-  val layer = if (kind == TronChartKind.Column) {
-    val columns = seriesColors.map { rememberLineComponent(fill = Fill(it), thickness = 10.dp) }
-    rememberColumnCartesianLayer(
-      columnProvider = ColumnCartesianLayer.ColumnProvider.series(columns)
+    val labelStyle = TextStyle(color = labelColor)
+    val titleComponent = rememberTextComponent(style = labelStyle)
+    val xTitle = props.xAxisLabel
+    val yTitle = props.yAxisLabel
+    val xTitleProvider = remember(xTitle) { { _: ExtraStore -> xTitle.ifEmpty { null } } }
+    val yTitleProvider = remember(yTitle) { { _: ExtraStore -> yTitle.ifEmpty { null } } }
+    val axisLine = rememberAxisLineComponent(fill = Fill(axisColor))
+    val axisTick = rememberAxisTickComponent(fill = Fill(axisColor))
+    val guideline = rememberAxisGuidelineComponent(fill = Fill(gridColor))
+    val axisLabel = rememberAxisLabelComponent(style = labelStyle)
+    val startAxis = VerticalAxis.rememberStart(
+      line = axisLine, label = axisLabel, tick = axisTick, guideline = guideline,
+      titleComponent = if (yTitle.isEmpty()) null else titleComponent, title = yTitleProvider
     )
-  } else {
-    val lines = seriesColors.map { color ->
-      LineCartesianLayer.rememberLine(
-        fill = LineCartesianLayer.LineFill.single(Fill(color)),
-        areaFill = if (kind == TronChartKind.Area) {
-          LineCartesianLayer.AreaFill.single(Fill(color.copy(alpha = 0.35f)))
-        } else {
-          null
-        }
+    val bottomAxis = HorizontalAxis.rememberBottom(
+      line = axisLine, label = axisLabel, tick = axisTick, guideline = guideline,
+      titleComponent = if (xTitle.isEmpty()) null else titleComponent, title = xTitleProvider
+    )
+
+    val layer = if (kind == TronChartKind.Column) {
+      val columns = seriesColors.map { rememberLineComponent(fill = Fill(it), thickness = 10.dp) }
+      rememberColumnCartesianLayer(
+        columnProvider = ColumnCartesianLayer.ColumnProvider.series(columns)
+      )
+    } else {
+      val lines = seriesColors.map { color ->
+        LineCartesianLayer.rememberLine(
+          fill = LineCartesianLayer.LineFill.single(Fill(color)),
+          areaFill = if (kind == TronChartKind.Area) {
+            LineCartesianLayer.AreaFill.single(Fill(color.copy(alpha = 0.35f)))
+          } else {
+            null
+          }
+        )
+      }
+      rememberLineCartesianLayer(lineProvider = LineCartesianLayer.LineProvider.series(lines))
+    }
+
+    ProvideVicoTheme(
+      rememberM3VicoTheme(
+        columnCartesianLayerColors = seriesColors,
+        lineColor = axisColor,
+        textColor = labelColor
+      )
+    ) {
+      CartesianChartHost(
+        chart = rememberCartesianChart(layer, startAxis = startAxis, bottomAxis = bottomAxis),
+        modelProducer = modelProducer,
+        modifier = modifier
       )
     }
-    rememberLineCartesianLayer(lineProvider = LineCartesianLayer.LineProvider.series(lines))
-  }
-
-  ProvideVicoTheme(
-    rememberM3VicoTheme(
-      columnCartesianLayerColors = seriesColors,
-      lineColor = axisColor,
-      textColor = labelColor
-    )
-  ) {
-    CartesianChartHost(
-      chart = rememberCartesianChart(layer, startAxis = startAxis, bottomAxis = bottomAxis),
-      modelProducer = modelProducer,
-      modifier = modifier
-    )
   }
 }

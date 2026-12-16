@@ -39,6 +39,14 @@ export function canDismiss(reason:DialogDismissReason,{dismissible=true,closeOnB
   return reason==="escape"||reason==="back";
 }
 
+/** Ignore placeholder text while closed. A visible panel needs an accessible name. */
+export function dialogNaming(title:string|undefined,accessibilityLabel:string|undefined,open=true):{heading:string|undefined;label:string|undefined}{
+  const heading=title?.trim()?title:undefined;
+  const label=accessibilityLabel?.trim()||undefined;
+  if(open&&!heading&&!label)throw new TypeError("Dialog needs a title or accessibilityLabel");
+  return {heading,label};
+}
+
 /** Panel max width in points for each size. The panel is full width below it. */
 export const DIALOG_MAX_WIDTH:Readonly<Record<DialogSize,number>>=Object.freeze({sm:400,md:560,lg:720});
 

@@ -2,10 +2,18 @@
 
 All notable changes to this project are recorded here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions apply to
-all 16 packages together, because `tooling/pack-release.mjs` requires one
+all release packages together, because `tooling/pack-release.mjs` requires one
 version per tag.
 
 ## [Unreleased]
+
+### 2.0.0-rc.1
+
+- Added adaptive layouts and spatial packages for Android XR, PICO, Quest and visionOS alongside shared spatial contracts.
+- Fixed keyboard focus in nested overlays, navigation during text composition and the rendering of collapsed labels.
+- Added packed Expo 59 qualification alongside Expo 58 and verified the v2 inventory of 21 archive identities.
+
+## [1.0.0-rc.3]
 
 ### Removed (breaking): editor controls moved to Nitro Forge
 
@@ -26,12 +34,22 @@ version per tag.
   `components/gestures/{canvas-gesture-relations,adjust-keys,canvas-responder,coordinate-admission,editor-interaction-scope,local-pointer,measured-drop-owner,useEditorPan,useLocalPointer,value-gesture}`,
   `components/shell/{precision,precision-scrubber-model,PrecisionScrubber,useOwnedAction}`,
   `components/local-store`, `components/styles` and `components/useLocalStore`.
-- The library manifest now lists 163 general component exports and no
+- The library manifest now lists 164 general component exports and no
   `professional controls` category. `@nyc-tron/core`'s `advancedNativeCatalog`
   drops the InstrumentKnob, InstrumentXYPad, PatchGraph and ImageCropOverlay
   prototypes, whose sources moved.
 - v1.0.0-rc.2 still contains the removed subpaths. Dated evidence
   (`docs/desktop-support.json`, `docs/qt/`, `docs/completion/`) is unchanged.
+
+### Stability labels
+
+- The owner confirmed the stable/preview labels for all 164 component exports
+  (`docs/library/stability-review.json`). Stable: `Button`, `Card` and
+  `TextField` in `@nyc-tron/ui`, by root and direct import (6 exports).
+  Preview: the other 158, including `NavigationRail` and `NavigationShell`,
+  which the proposal had listed as stable. Reasons and the limits of the stable
+  promise are in [docs/library/README.md](docs/library/README.md#owner-confirmed-labels).
+- No component source, public import or prop signature changes with the labels.
 
 ### Agent documentation
 

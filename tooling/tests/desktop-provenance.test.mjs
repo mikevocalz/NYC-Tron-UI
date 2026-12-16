@@ -1,12 +1,28 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {readFileSync} from 'node:fs';
+import {copyFileSync,mkdirSync,mkdtempSync,readFileSync,rmSync,writeFileSync} from 'node:fs';
+import {tmpdir} from 'node:os';
+import {join} from 'node:path';
 import {collectProof,proveIdentityOnly} from '../desktop-provenance.mjs';
 import {diffApiSignatures} from '../api-signatures.mjs';
-const before=readFileSync('docs/completion/reports/standalone-v1-2026-11-23-desktop-provenance/api-signatures-windows-rc2.json');
-const candidate=readFileSync('docs/api-signatures-windows.json');
+const history='docs/completion/reports/standalone-v1-2026-11-23-desktop-provenance';
+const before=readFileSync(join(history,'api-signatures-windows-rc2.json'));
+const candidate=readFileSync(join(history,'api-signatures-windows-rc3.json'));
 const encoded=value=>Buffer.from(JSON.stringify(value,null,2)+'\n');
 test('both complete original snapshots survive exact scoped release-identity reversal',()=>{assert.ok(collectProof().snapshots.every(s=>s.exactOriginalByteEquality&&s.originalSha256===s.reversedSha256));});
+test('historical proof reads frozen inputs and reproduces the published record without live snapshots',t=>{
+ const root=mkdtempSync(join(tmpdir(),'tron-desktop-provenance-'));
+ t.after(()=>rmSync(root,{recursive:true,force:true}));
+ mkdirSync(join(root,history),{recursive:true});
+ for(const lane of ['windows','macos'])for(const release of ['rc2','rc3']){
+  const file=join(history,'api-signatures-'+lane+'-'+release+'.json');
+  copyFileSync(file,join(root,file));
+ }
+ assert.deepEqual(collectProof(root),JSON.parse(readFileSync(join(history,'proof.json'),'utf8')));
+ const altered=join(root,history,'api-signatures-windows-rc3.json');
+ writeFileSync(altered,Buffer.concat([readFileSync(altered),Buffer.from('\n')]));
+ assert.throws(()=>collectProof(root),/Frozen windows snapshot differs from v1\.0\.0-rc\.3 at f91bd072/);
+});
 for(const [name,mutate] of [
  ['real property type',s=>{const k=Object.keys(s.declarations).find(k=>s.declarations[k].signatures.some(v=>v.includes('readonly selectedId: string | null;')));s.declarations[k].signatures[0]=s.declarations[k].signatures[0].replace('readonly selectedId: string | null;','readonly selectedId: number | null;');}],
  ['public export removal',s=>{const p=Object.values(s.packages)[0];delete p[Object.keys(p)[0]];}],

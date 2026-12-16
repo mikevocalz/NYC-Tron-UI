@@ -24,7 +24,9 @@ for (const mode of ['direct', 'root'] as const) {
   assert.match(busy, /aria-busy="true"/); assert.match(busy, /aria-disabled="true"/);
   assert.match(html(<Action title="Save" disabled />), /aria-disabled="true"/);
   assert.match(html(<Action title="Save" />), /aria-busy="false"/);
-  assert.throws(() => html(<Action title="Invalid target" targetSize={12} />), /at least 44/);
+  const compact = html(<Action title="Compact target" targetSize={12} />);
+  assert.match(compact, /min-width:44px(?:;|")/);
+  assert.match(compact, /min-height:44px(?:;|")/);
   for (const surface of ['raised', 'sunken', 'transparent'] as const) {
     const output = html(<Surface surface={surface}><Text>Content</Text></Surface>);
     assert.match(output, /Content/);

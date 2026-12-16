@@ -65,6 +65,30 @@ explicitly when the native host or module is missing. Values and selection
 remain controlled by the app. Spark's documented props and supported frame
 styles apply; native appearance follows the app's system/light/dark choice.
 
+Use `items` for simple text rows, or `SidebarItem` children for custom row
+content. Do not pass both. The sidebar keeps an app-owned selection in both
+forms, and `selectable={false}` makes a custom row unavailable for selection.
+
+```tsx
+import { Text } from 'react-native';
+import { Sidebar, SidebarItem } from '@nyc-tron/macos-appkit/sidebar';
+
+<Sidebar selectedId={selectedId} onSelectionChange={({ id }) => navigate(id)}>
+  <SidebarItem id="workspace" accessibilityLabel="Workspace">
+    <Text>Workspace</Text>
+  </SidebarItem>
+  <SidebarItem id="preferences" accessibilityLabel="Preferences">
+    <Text>Preferences</Text>
+  </SidebarItem>
+</Sidebar>
+```
+
+The adapter passes each custom row's accessibility label, frame style, ref and
+`testID` to Spark's native row. The installed AppKit example checks its native
+row class, label and controlled selection in both a direct child and a
+fragment. Native screen-reader speech and physical keyboard traversal require
+a separate Mac check.
+
 ## Menus, tooltips and anchored inspectors
 
 | Import | Native surface | Application ownership |

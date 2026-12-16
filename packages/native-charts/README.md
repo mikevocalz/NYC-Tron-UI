@@ -49,9 +49,13 @@ Bar. Y axis: dBFS. Input: 6 points, from -18 to -6."
 
 - iOS and Android: native source, compiled in CI by the example app lanes in
   `.github/workflows/native-controls-port.yml`. Not yet tested on hardware.
-- Web, Windows, macOS: deferred. `NativeChart.web.tsx` renders the text
-  "Charts aren't available on this platform yet." instead of an imitation
-  chart.
+- Web (the `browser` export condition): `NativeChart.web.tsx` draws the same
+  validated series as SVG through React Native Web, with the same spoken
+  summary (`chartSummary` in `chart-geometry.ts`). Rendered and checked with
+  axe in Chromium by the UI browser lane; not checked with a screen reader.
+- Windows and macOS (the `default` target): no chart view yet.
+  `NativeChart.fallback.tsx` renders the text "Charts aren't available on this
+  platform yet." instead of an imitation chart.
 
 ## Vico version
 

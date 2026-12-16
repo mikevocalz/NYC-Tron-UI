@@ -79,3 +79,31 @@ test("selected indicator is a fully rounded pill filled from a theme token on ev
  assert.match(web,/borderRadius:9999/);
  assert.match(web,/accessibilityRole="tab"/);
 });
+
+test("collapsed Compose rail keeps the selected destination named for TalkBack",()=>{
+ // Material 3 drops the icon's semantics when a label slot exists and the item
+ // is selected, so a collapsed rail must pass no label slot at all.
+ const android=readFileSync("packages/native-navigation/android/src/main/java/com/nyctron/navigation/TronNavigationRailView.kt","utf8");
+ assert.match(android,/label = if \(props\.expanded\) \(\{ Text\(label, maxLines = 1\) \}\) else null/);
+ assert.doesNotMatch(android,/label = \{ if \(props\.expanded\)/);
+ assert.match(android,/if \(!props\.expanded\) contentDescription = label/);
+});
+
+
+test("web rail moves vertically across enabled destinations and wraps without flipping for RTL", async()=>{
+ const {nextRailTab,railTabStop}=await import("../src/rail-focus.ts");
+ const enabled=[0,2,4];
+ assert.equal(railTabStop(enabled,2,4),2);
+ assert.equal(railTabStop(enabled,1,4),4);
+ assert.equal(railTabStop(enabled,-1,1),0);
+ assert.equal(railTabStop([],-1,1),undefined);
+ assert.equal(nextRailTab(enabled,0,"ArrowDown"),2);
+ assert.equal(nextRailTab(enabled,0,"ArrowUp"),4);
+ assert.equal(nextRailTab(enabled,4,"ArrowDown"),0);
+ assert.equal(nextRailTab(enabled,2,"Home"),0);
+ assert.equal(nextRailTab(enabled,2,"End"),4);
+ for(const key of ["ArrowLeft","ArrowRight","Tab","Enter"," "]){
+   assert.equal(nextRailTab(enabled,2,key),undefined);
+ }
+ assert.equal(nextRailTab([],2,"End"),undefined);
+});

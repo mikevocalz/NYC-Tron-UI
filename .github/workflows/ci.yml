@@ -7,6 +7,11 @@ on:
   # release.yml calls this workflow so a tag cannot ship without these gates.
   workflow_call:
 
+# Supersede only older revisions of this PR. Keep manual and release runs independent.
+concurrency:
+  group: tron-source-${{ github.event_name == 'pull_request' && github.event.pull_request.number || github.run_id }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
 permissions:
   contents: read
 
@@ -86,6 +91,10 @@ jobs:
         run: node tooling/api-signatures.mjs
       - name: Verify the library inventory against exports and reviewed declarations
         run: node tooling/library-components.mjs
+      - name: Verify each public component has a completeness audit
+        run: node tooling/library-completeness.mjs
+      - name: Verify the installed Expo UI coverage inventory
+        run: node tooling/expo-ui-coverage.mjs
       # The docs catalog reads React Native declarations from the docs
       # tooling install (website/package-lock.json); no website build runs.
       - name: Install the documentation tooling read by the docs catalog
