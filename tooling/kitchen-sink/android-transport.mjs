@@ -35,7 +35,7 @@ function isOfflineStack(stack) {
     trace.some(line => /^\s+at maestro_android\.MaestroDriverGrpc\$MaestroDriverBlockingStub\.viewHierarchy\(/.test(line));
 }
 
-/** The only mid-flow recovery approved here is the interrupted field tap from
+/** Recognize the interrupted field tap from
  * this hosted fixture. A search warning is not a failure if its step completed.
  * All recorded preceding commands must have completed without any error, and
  * both terminal error records must identify this emulator's offline ADB. */
@@ -60,6 +60,49 @@ export function isKitchenAndroidFieldTapOffline({ result, junit = '', debug = ''
     commands.slice(0, -1).some(step => !!step?.command?.assertConditionCommand) &&
     commands.every((step, i) => step?.metadata?.sequenceNumber === i && step.metadata.depth === 0 &&
       !step.metadata.error && step.metadata.status === (i === commands.length - 1 ? 'RUNNING' : 'COMPLETED'));
+}
+
+// A gRPC stream can close for many reasons. Require the emulator's own ADB
+// disconnect during the unfinished tap as well as both Maestro error records.
+export function isRouteDraftTransportLoss({ result, junit = '', debug = '', commands, logcat = '' }) {
+  if (result.error || result.signal || result.status !== 1 || !Array.isArray(commands) || commands.length !== 12 ||
+      (junit.match(/<testcase\b/g) ?? []).length !== 1 || !debug.includes('Selected device emulator-5554 using port ')) return false;
+  const stack = /<testcase\b[^>]*\bname="Kitchen sink android route confirmation"[^>]*\bstatus="ERROR"[^>]*>\s*<failure>([^<]*)<\/failure>\s*<\/testcase>/.exec(junit)?.[1]?.trim();
+  const stream = ': End of stream or IOException';
+  const [head, ...frames] = stack?.split(/\r?\n/) ?? [];
+  const causes = frames.filter(line => line.startsWith('Caused by: '));
+  if (!head?.endsWith(stream) || !deviceServerDeath.test(head.slice(0, -stream.length)) ||
+      causes.length !== 1 || causes[0] !== grpcCause + stream ||
+      !stack.includes('at maestro_android.MaestroDriverGrpc$MaestroDriverBlockingStub.viewHierarchy(')) return false;
+
+  const starts = [...debug.matchAll(/CliConsoleListener\.onCommandStart: ([^\r\n]*)/g)];
+  const fatal = [...debug.matchAll(/\[ERROR\] maestro\.cli\.runner\.TestSuiteInteractor\.runFlow: Failed to complete flow\r?\n/g)];
+  const tap = 'Tap on id: kitchen-alert-route-draft';
+  if (starts.length !== commands.length || starts.at(-1)[1] !== tap + ' RUNNING' ||
+      fatal.length !== 1 || fatal[0].index <= starts.at(-1).index ||
+      debug.includes('CliConsoleListener.onCommandFinished: ' + tap) ||
+      debug.slice(fatal[0].index + fatal[0][0].length).split(/^\d\d:\d\d:\d\d\.\d+ \[/m, 1)[0].trim() !== stack) return false;
+
+  const launch = commands[2]?.command?.launchAppCommand;
+  const request = commands.at(-2)?.command?.assertConditionCommand?.condition?.visible;
+  const draft = commands.at(-1);
+  if (launch?.appId !== APP_ID || launch.clearState !== true ||
+      request?.idRegex !== 'kitchen-alert-request' || request.enabled !== false ||
+      draft?.command?.tapOnElement?.selector?.idRegex !== 'kitchen-alert-route-draft' ||
+      !commands.every(({ command, metadata }, i) => {
+        if (metadata?.sequenceNumber !== i || metadata.depth !== 0 || metadata.error) return false;
+        if (i === 3 || i === 4) return command?.runFlowCommand && metadata.status === 'SKIPPED';
+        return metadata.status === (i === commands.length - 1 ? 'RUNNING' : 'COMPLETED');
+      })) return false;
+
+  // Hosted logcat uses UTC without a year. Ignore disconnects before the tap.
+  const start = draft.metadata.timestamp;
+  if (!Number.isSafeInteger(start) || /FATAL EXCEPTION|ANR in com\.nyctron\.kitchensink|Process com\.nyctron\.kitchensink .*has died/.test(logcat)) return false;
+  const year = new Date(start).getUTCFullYear();
+  return [...logcat.matchAll(/^(\d\d-\d\d) (\d\d:\d\d:\d\d\.\d{3}) I\/adbd\s*\(\s*\d+\): host-\d+: already offline\r?$/gm)].some(([, date, time]) => {
+    const elapsed = Date.parse(year + '-' + date + 'T' + time + 'Z') - start;
+    return elapsed >= 0 && elapsed <= 10_000;
+  });
 }
 
 /** A deliberately opt-in recovery for this job's local, disposable AVD only. */
