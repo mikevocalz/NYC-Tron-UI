@@ -77,7 +77,7 @@ export function DesktopLab({SourceList,...host}:Host) {
   const rows = useMemo(() => filterRows(matrix ? featureRows : all,search,id==='active'),[id,search,all,matrix])
   const count = String(rows.length) + (matrix ? ' components' : ' records')
   return <NavigationContainer>
-    <DesktopShell initialRouteName="Detail" sidebarWidth={228} minimumDetailWidth={360}
+    <DesktopShell sidebarTitle="Collections" detailTitle="Tron Desktop" initialRouteName="Detail" sidebarWidth={228} minimumDetailWidth={360}
       sidebar={show => <SourceList items={folders} selectedId={id}
         onSelect={next => { store.update({id:next,query:'',notice:''}); show() }}/>}
       placeholder={<Text>Choose a folder</Text>}

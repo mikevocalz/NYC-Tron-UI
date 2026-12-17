@@ -107,3 +107,14 @@ foreach ($state in 'light','dark','narrow') {
 }
 if ($widths.narrow -ge $widths.light) { throw 'Window did not narrow.' }
 if ((Get-FileHash "$evidence/light.png").Hash -eq (Get-FileHash "$evidence/dark.png").Hash) { throw 'Theme captures are identical.' }
+
+# A rendered bitmap can still be a blank root. Verify real native focus targets and clean teardown.
+if (!(Test-Path "$evidence/uia.json")) { throw 'No UI Automation tree captured.' }
+$elements = Get-Content -Raw "$evidence/uia.json" | ConvertFrom-Json
+$focusable = @($elements | Where-Object { $_.enabled -and $_.focusable } | ForEach-Object { $_.name })
+foreach ($label in 'All records','Active','Platform support','Details','Pick file','New window','Search by name or status') {
+    if ($label -notin $focusable) { throw "Missing enabled keyboard target $label" }
+}
+if ($log -notmatch 'NITRO_RUNTIME_DESTROYED .*leaked=0 live_views=0 layout_requests=0') {
+    throw 'Windows did not release every view and layout request.'
+}

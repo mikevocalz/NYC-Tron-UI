@@ -27,6 +27,7 @@ cd "$work"
 printf '%s\n' '{"name":"tronlab","type":"module","private":true}' > package.json
 bun add "$work/$archive" react@19.3.0 nitro-ui-renderer@0.6.1 nitro-ui-navigation@0.6.1 \
   nitro-ui-runtime@0.6.1 nitro-ui-macos@0.0.10 nitro-ui-desktop@0.0.10
+node node_modules/@nyc-tron/desktop/macos/install-selection.mjs
 mkdir -p src
 cat >src/index.tsx <<'APP'
 import {registerApp} from 'nitro-ui-renderer'
@@ -98,6 +99,31 @@ extension AppDelegate {
           throw CaptureFailure.bitmap
         }
         view.cacheDisplay(in: view.bounds, to: image)
+        if name != "narrow" {
+          guard let outline = findSources(view), outline.selectedRow == target,
+                let cell = outline.view(atColumn: 0, row: target, makeIfNecessary: false) as? NSTableCellView,
+                let label = cell.textField, !label.stringValue.isEmpty else { throw CaptureFailure.selection }
+          let rect = label.convert(label.bounds, to: view)
+          let sx = CGFloat(image.pixelsWide) / view.bounds.width
+          let sy = CGFloat(image.pixelsHigh) / view.bounds.height
+          let top = view.isFlipped ? rect.minY : view.bounds.height - rect.maxY
+          var levels = [Double]()
+          for y in Int(top*sy)..<Int((top+rect.height)*sy) {
+            for x in Int(rect.minX*sx)..<Int((rect.minX+min(40,rect.width))*sx) {
+              guard let rgb = image.colorAt(x: x, y: y)?.usingColorSpace(.sRGB) else { continue }
+              func linear(_ channel: CGFloat) -> Double {
+                let c = Double(channel)
+                return c <= 0.04045 ? c / 12.92 : pow((c+0.055)/1.055, 2.4)
+              }
+              levels.append(0.2126*linear(rgb.redComponent) + 0.7152*linear(rgb.greenComponent) + 0.0722*linear(rgb.blueComponent))
+            }
+          }
+          levels.sort()
+          guard levels.count > 20 else { throw CaptureFailure.bitmap }
+          let ratio = (levels[levels.count*98/100]+0.05)/(levels[levels.count*2/100]+0.05)
+          print(name, "selected label contrast", ratio)
+          guard ratio >= 4.5 else { throw CaptureFailure.selection }
+        }
         guard let png = image.representation(using: .png, properties: [:]) else {
           throw CaptureFailure.bitmap
         }

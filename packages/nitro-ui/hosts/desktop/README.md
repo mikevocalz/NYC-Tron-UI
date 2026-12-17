@@ -15,6 +15,10 @@ Use this isolated source package with NitroUI 0.6.1, React 19.3.0 and either nit
 
 The Swift package and [Windows library](windows/README.md) are direct native integrations. Neither registers a JavaScript bridge. The C# Windows App SDK 1.8 project cannot be dropped into the NitroUI C++ runtime. The separate C++ adapter mounts native Windows controls in the NitroUI renderer. Check assistive technology before using the preview in production.
 
+## Mac selection contrast
+
+For a Bun Mac app using nitro-ui-desktop 0.0.10 run `node node_modules/@nyc-tron/desktop/macos/install-selection.mjs` in the app before building. Commit the generated Bun patch, package manifest and lockfile together. The patch scopes selection drawing to source-list rows in this host. It uses system colors and keeps the normal AppKit disclosure, focus, keyboard and selection behavior. The installer rejects other versions. The lab tests contrast over the actual selected label in both appearances.
+
 ## Enable the NitroUI Windows bridge
 
 After initializing the Windows app, copy `windows/native/TronDesktop.cpp` from the installed package to the app’s `windows/native/` directory and rebuild. The host compiles this file directly. It uses the renderer internals of nitro-ui-windows 0.0.10. Recheck those headers on every version change.
