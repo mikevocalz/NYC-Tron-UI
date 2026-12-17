@@ -1,3 +1,4 @@
+import type { NativeDocumentSource } from "./FilePicker.types.ts";
 import type { ReactNode } from "react";
 import type { ViewProps } from "react-native";
 
@@ -24,6 +25,9 @@ export interface DropAssets {assets:DropAsset[]}
 
 /** Props for DropZone. Drop-in for Nitro Forge's `StudioDropZoneProps`. */
 export interface DropZoneProps extends Omit<ViewProps,"children"> {
+  /** QNX shell document picker, used when system drag sessions are unavailable. */
+  documentSource?:NativeDocumentSource;
+  onDocumentError?:(error:Error)=>void;
   /** Replaces the default copy and browse control. */
   children?:ReactNode;
   /** One call per drop (or web pick), after `accept` and `allowedMimeTypes` filtering. */

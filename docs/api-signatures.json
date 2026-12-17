@@ -1789,6 +1789,7 @@
           "target": "./dist/index.native.d.ts",
           "conditions": {
             "types": "./dist/index.native.d.ts",
+            "qnx": "./dist/index.qnx.js",
             "browser": "./dist/index.web.js",
             "react-native": "./dist/index.native.js",
             "default": "./dist/index.fallback.js"
@@ -1835,6 +1836,7 @@
           "target": "./dist/NativeChart.native.d.ts",
           "conditions": {
             "types": "./dist/NativeChart.native.d.ts",
+            "qnx": "./dist/NativeChart.qnx.js",
             "browser": "./dist/NativeChart.web.js",
             "react-native": "./dist/NativeChart.native.js",
             "default": "./dist/NativeChart.fallback.js"
@@ -1904,6 +1906,7 @@
           "target": "./dist/index.d.ts",
           "conditions": {
             "types": "./dist/index.d.ts",
+            "qnx": "./dist/index.qnx.js",
             "browser": "./dist/index.web.js",
             "react-native": "./dist/index.js",
             "default": "./dist/index.js"
@@ -1938,6 +1941,7 @@
           "target": "./dist/ArcKnob.d.ts",
           "conditions": {
             "types": "./dist/ArcKnob.d.ts",
+            "qnx": "./dist/ArcKnob.web.js",
             "browser": "./dist/ArcKnob.web.js",
             "react-native": "./dist/ArcKnob.js",
             "default": "./dist/ArcKnob.js"
@@ -1957,6 +1961,7 @@
           "target": "./dist/DisplayP3DiscLayer.d.ts",
           "conditions": {
             "types": "./dist/DisplayP3DiscLayer.d.ts",
+            "qnx": "./dist/DisplayP3DiscLayer.qnx.js",
             "browser": "./dist/DisplayP3DiscLayer.web.js",
             "react-native": "./dist/DisplayP3DiscLayer.js",
             "default": "./dist/DisplayP3DiscLayer.js"
@@ -1976,6 +1981,7 @@
           "target": "./dist/NativePointerInput.d.ts",
           "conditions": {
             "types": "./dist/NativePointerInput.d.ts",
+            "qnx": "./dist/NativePointerInput.qnx.js",
             "browser": "./dist/NativePointerInput.web.js",
             "react-native": "./dist/NativePointerInput.js",
             "default": "./dist/NativePointerInput.js"
@@ -1995,6 +2001,7 @@
           "target": "./dist/NativeVideoPlayer.d.ts",
           "conditions": {
             "types": "./dist/NativeVideoPlayer.d.ts",
+            "qnx": "./dist/NativeVideoPlayer.qnx.js",
             "browser": "./dist/NativeVideoPlayer.web.js",
             "react-native": "./dist/NativeVideoPlayer.js",
             "default": "./dist/NativeVideoPlayer.js"
@@ -2017,6 +2024,7 @@
           "target": "./dist/XYPad.d.ts",
           "conditions": {
             "types": "./dist/XYPad.d.ts",
+            "qnx": "./dist/XYPad.web.js",
             "browser": "./dist/XYPad.web.js",
             "react-native": "./dist/XYPad.js",
             "default": "./dist/XYPad.js"
@@ -2107,6 +2115,7 @@
           "target": "./dist/NativeNavigationRail.native.d.ts",
           "conditions": {
             "types": "./dist/NativeNavigationRail.native.d.ts",
+            "qnx": "./dist/NativeNavigationRail.qnx.js",
             "react-native": "./dist/NativeNavigationRail.native.js",
             "browser": "./dist/NativeNavigationRail.web.js",
             "default": "./dist/NativeNavigationRail.web.js"
@@ -2855,6 +2864,7 @@
           "target": "./dist/index.d.ts",
           "conditions": {
             "types": "./dist/index.d.ts",
+            "qnx": "./dist/index.qnx.js",
             "browser": "./dist/index.js",
             "react-native": "./dist/index.native.js",
             "default": "./dist/index.js"
@@ -4694,6 +4704,7 @@
           "target": "./dist/components/feedback/ProgressBar.web.d.ts",
           "conditions": {
             "types": "./dist/components/feedback/ProgressBar.web.d.ts",
+            "qnx": "./dist/components/feedback/ProgressBar.kit.js",
             "browser": "./dist/components/feedback/ProgressBar.web.js",
             "react-native": "./dist/components/feedback/ProgressBar.native.js",
             "default": "./dist/components/feedback/ProgressBar.web.js"
@@ -4722,6 +4733,7 @@
           "target": "./dist/components/feedback/Spinner.web.d.ts",
           "conditions": {
             "types": "./dist/components/feedback/Spinner.web.d.ts",
+            "qnx": "./dist/components/feedback/Spinner.kit.js",
             "browser": "./dist/components/feedback/Spinner.web.js",
             "react-native": "./dist/components/feedback/Spinner.native.js",
             "default": "./dist/components/feedback/Spinner.web.js"
@@ -4768,6 +4780,7 @@
           "target": "./dist/components/feedback/Toast.web.d.ts",
           "conditions": {
             "types": "./dist/components/feedback/Toast.web.d.ts",
+            "qnx": "./dist/components/feedback/Toast.kit.js",
             "browser": "./dist/components/feedback/Toast.web.js",
             "react-native": "./dist/components/feedback/Toast.native.js",
             "default": "./dist/components/feedback/Toast.web.js"
@@ -4856,6 +4869,7 @@
           "target": "./dist/components/files/DropZone.web.d.ts",
           "conditions": {
             "types": "./dist/components/files/DropZone.web.d.ts",
+            "qnx": "./dist/components/files/DropZone.qnx.js",
             "browser": "./dist/components/files/DropZone.web.js",
             "react-native": "./dist/components/files/DropZone.native.js",
             "default": "./dist/components/files/DropZone.web.js"
@@ -5204,6 +5218,7 @@
           "target": "./dist/components/forms/OptionPicker.web.d.ts",
           "conditions": {
             "types": "./dist/components/forms/OptionPicker.web.d.ts",
+            "qnx": "./dist/components/forms/OptionPicker.kit.js",
             "browser": "./dist/components/forms/OptionPicker.web.js",
             "react-native": "./dist/components/forms/OptionPicker.native.js",
             "default": "./dist/components/forms/OptionPicker.web.js"
@@ -5226,6 +5241,7 @@
           "target": "./dist/components/forms/Radio.web.d.ts",
           "conditions": {
             "types": "./dist/components/forms/Radio.web.d.ts",
+            "qnx": "./dist/components/forms/Radio.kit.js",
             "browser": "./dist/components/forms/Radio.web.js",
             "react-native": "./dist/components/forms/Radio.native.js",
             "default": "./dist/components/forms/Radio.web.js"
@@ -6053,6 +6069,7 @@
           "target": "./dist/components/overlays/AlertDialog.web.d.ts",
           "conditions": {
             "types": "./dist/components/overlays/AlertDialog.web.d.ts",
+            "qnx": "./dist/components/overlays/AlertDialog.web.js",
             "browser": "./dist/components/overlays/AlertDialog.web.js",
             "react-native": "./dist/components/overlays/AlertDialog.native.js",
             "default": "./dist/components/overlays/AlertDialog.web.js"
@@ -6144,6 +6161,7 @@
           "target": "./dist/components/overlays/Dialog.web.d.ts",
           "conditions": {
             "types": "./dist/components/overlays/Dialog.web.d.ts",
+            "qnx": "./dist/components/overlays/Dialog.web.js",
             "browser": "./dist/components/overlays/Dialog.web.js",
             "react-native": "./dist/components/overlays/Dialog.native.js",
             "default": "./dist/components/overlays/Dialog.web.js"
@@ -6172,6 +6190,7 @@
           "target": "./dist/components/overlays/Lightbox.web.d.ts",
           "conditions": {
             "types": "./dist/components/overlays/Lightbox.web.d.ts",
+            "qnx": "./dist/components/overlays/Lightbox.web.js",
             "browser": "./dist/components/overlays/Lightbox.web.js",
             "react-native": "./dist/components/overlays/Lightbox.native.js",
             "default": "./dist/components/overlays/Lightbox.web.js"
@@ -6236,6 +6255,7 @@
           "target": "./dist/components/overlays/Sheet.d.ts",
           "conditions": {
             "types": "./dist/components/overlays/Sheet.d.ts",
+            "qnx": "./dist/components/overlays/Sheet.qnx.js",
             "browser": "./dist/components/overlays/Sheet.js",
             "react-native": "./dist/components/overlays/Sheet.native.js",
             "default": "./dist/components/overlays/Sheet.js"
@@ -8772,7 +8792,7 @@
     },
     "@nyc-tron/core/dist/navigation.d.ts#NativePlatform": {
       "signatures": [
-        "export type NativePlatform = \"android\" | \"ios\" | \"macos\" | \"windows\" | \"visionos\" | \"meta\" | \"pico\";"
+        "export type NativePlatform = \"android\" | \"ios\" | \"macos\" | \"windows\" | \"qnx\" | \"visionos\" | \"meta\" | \"pico\";"
       ],
       "references": []
     },
@@ -14774,10 +14794,11 @@
     },
     "@nyc-tron/ui/dist/components/files/DropZone.types.d.ts#DropZoneProps": {
       "signatures": [
-        "export interface DropZoneProps extends Omit<ViewProps, \"children\"> {\n    children?: ReactNode;\n    onDrop?: (event: DropAssets) => void;\n    onEnter?: () => void;\n    onExit?: () => void;\n    onError?: (error: Error, file: File) => void;\n    multiple?: boolean;\n    accept?: string;\n    allowedMimeTypes?: (string | RegExp)[];\n    includeBase64?: boolean;\n    disableObjectUrl?: boolean;\n    disabled?: boolean;\n    title?: string;\n    description?: string;\n    browseLabel?: string;\n    className?: string;\n    unstyled?: boolean;\n}"
+        "export interface DropZoneProps extends Omit<ViewProps, \"children\"> {\n    documentSource?: NativeDocumentSource;\n    onDocumentError?: (error: Error) => void;\n    children?: ReactNode;\n    onDrop?: (event: DropAssets) => void;\n    onEnter?: () => void;\n    onExit?: () => void;\n    onError?: (error: Error, file: File) => void;\n    multiple?: boolean;\n    accept?: string;\n    allowedMimeTypes?: (string | RegExp)[];\n    includeBase64?: boolean;\n    disableObjectUrl?: boolean;\n    disabled?: boolean;\n    title?: string;\n    description?: string;\n    browseLabel?: string;\n    className?: string;\n    unstyled?: boolean;\n}"
       ],
       "references": [
         "@nyc-tron/ui/dist/components/files/DropZone.types.d.ts#DropAssets",
+        "@nyc-tron/ui/dist/components/files/FilePicker.types.d.ts#NativeDocumentSource",
         "@types/react@19.3.0/index.d.ts#React.ReactNode",
         "react-native@0.88.1/src/types/globals.d.ts#global.File",
         "react-native@0.88.1/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#ViewProps",
@@ -14795,7 +14816,7 @@
     },
     "@nyc-tron/ui/dist/components/files/DropZone.web.d.ts#DropZone": {
       "signatures": [
-        "export declare function DropZone({ children, onDrop, onEnter, onExit, onError, multiple, accept, allowedMimeTypes, includeBase64, disableObjectUrl, disabled, title, description, browseLabel, className, unstyled, ...rest }: DropZoneProps): import(\"react\").JSX.Element;"
+        "export declare function DropZone({ documentSource: _source, onDocumentError: _failure, children, onDrop, onEnter, onExit, onError, multiple, accept, allowedMimeTypes, includeBase64, disableObjectUrl, disabled, title, description, browseLabel, className, unstyled, ...rest }: DropZoneProps): import(\"react\").JSX.Element;"
       ],
       "references": [
         "@nyc-tron/ui/dist/components/files/DropZone.types.d.ts#DropZoneProps",

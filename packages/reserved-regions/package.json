@@ -20,6 +20,7 @@
   "exports": {
     ".": {
       "types": "./dist/index.d.ts",
+      "qnx": "./dist/index.qnx.js",
       "browser": "./dist/index.js",
       "react-native": "./dist/index.native.js",
       "default": "./dist/index.js"
@@ -69,5 +70,10 @@
     "README.md",
     "LICENSE",
     "THIRD_PARTY_NOTICES.md"
-  ]
+  ],
+  "peerDependenciesMeta": {
+    "expo": {
+      "optional": true
+    }
+  }
 }

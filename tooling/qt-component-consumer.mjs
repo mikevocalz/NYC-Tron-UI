@@ -9,7 +9,8 @@ import { dirname, join, relative, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const [packsArgument, rnArgument, outputArgument,mode] = process.argv.slice(2);
-if (!packsArgument || !rnArgument || !outputArgument || mode!==undefined&&mode!=="--render-probe") throw new Error("Usage: node tooling/qt-component-consumer.mjs <packed-tarballs-dir> <rn-qnx-checkout> <new-output-dir> [--render-probe]");
+if (!packsArgument || !rnArgument || !outputArgument || mode!==undefined&&!["--render-probe","--qnx-catalog"].includes(mode)) throw new Error("Usage: node tooling/qt-component-consumer.mjs <packed-tarballs-dir> <rn-qnx-checkout> <new-output-dir> [--render-probe|--qnx-catalog]");
+const catalog=mode==="--qnx-catalog";
 const renderProbe=mode==="--render-probe",tooling=dirname(fileURLToPath(import.meta.url));
 const packs = resolve(packsArgument), rnRoot = realpathSync(resolve(rnArgument)), output = resolve(outputArgument);
 const project = join(output, "consumer");
@@ -20,7 +21,18 @@ const { runBuild } = requireRn("metro");
 const artifacts = [];
 const digest = bytes => createHash("sha256").update(bytes).digest("hex");
 
-for (const name of ["core", "ui", "expo-controls"]) {
+const names = ["core", "ui", "expo-controls"];
+const items = [];
+if (catalog) {
+  const { auditQnx } = await import("./qnx-audit.mjs");
+  const { rows } = auditQnx();
+  assert.ok(rows.every(row => !["native-review","unresolved"].includes(row.category)));
+  const registry = JSON.parse(readFileSync(join(tooling, "../registry/components.json"), "utf8"));
+  const eligible = new Set(rows.filter(row => row.category !== "desktop-only").map(row => row.id));
+  items.push(...registry.items.filter(item => eligible.has(item.id)));
+  names.push("geometry", ...new Set(items.map(item => item.package.split("/")[1]).filter(name => !names.includes(name))));
+}
+for (const name of names) {
   const matches = readdirSync(packs).filter(filename => filename.startsWith(`nyc-tron-${name}-`) && filename.endsWith(".tgz"));
   assert.equal(matches.length, 1, `Expected one packed @nyc-tron/${name} artifact`);
   const archive = join(packs, matches[0]);
@@ -40,6 +52,20 @@ for (const name of ["react", "react-native", "zustand"]) {
 writeFileSync(join(project, "package.json"), JSON.stringify({ name: "tron-packed-qt-consumer", private: true }));
 writeFileSync(join(project, "babel.config.js"), `module.exports = { presets: [${JSON.stringify(requireRn.resolve("babel-preset-expo"))}] };\n`);
 const entry = join(project, "index.js");
+const peerRoots = [];
+if (catalog) {
+  mkdirSync(join(project,"node_modules/@rn-qnx"));
+  symlinkSync(join(rnRoot,"packages/react-native-qnx"),join(project,"node_modules/@rn-qnx/react-native-qnx"),"dir");
+  // The QNX host owns RN, React, gesture-handler and SVG. Get only the
+  // remaining optional JS peers from Tron's pinned development install.
+  for (const name of ["@tanstack/react-table","@tanstack/react-form","uniwind"]) {
+    const path = realpathSync(join(tooling,"../packages/ui/node_modules",name));
+    const dest = join(project,"node_modules",name);
+    mkdirSync(dirname(dest),{recursive:true});
+    symlinkSync(path,dest,"dir");
+    peerRoots.push(realpathSync(join(tooling,"../node_modules/.pnpm")));
+  }
+}
 writeFileSync(entry, renderProbe?readFileSync(join(tooling,"qt-controls-probe.jsx"),"utf8"):`
 import React from 'react';
 import { AppRegistry, View, Text } from 'react-native';
@@ -60,6 +86,17 @@ globalThis.__TRON_QT_PACKED_EXPORTS__ = { RootDropdown, NativeDropdown, Select, 
 AppRegistry.registerComponent('RNQnxPlayground', () => () =>
   React.createElement(View, null, React.createElement(Text, null, 'TRON_QT_PACKED_CONTROLS_READY')));
 `);
+if(catalog){
+  writeFileSync(join(project,"App.tsx"),readFileSync(join(tooling,"../examples/qnx/App.tsx")));
+  const imports = items.map(({symbol,importPath},i) =>
+    `import { ${symbol} as Control${i} } from ${JSON.stringify(importPath)};`);
+  writeFileSync(entry, [
+    "import { AppRegistry } from 'react-native';", "import App from './App';",
+    ...imports,
+    `globalThis.__TRON_QNX_CATALOG__ = [${items.map((_,i)=>"Control"+i).join(",")}];`,
+    "AppRegistry.registerComponent('RNQnxPlayground', () => App);",
+  ].join("\n"));
+}
 if(renderProbe){
   writeFileSync(join(project,"probe-theme.js"),readFileSync(join(tooling,"qt-probe-theme.js")));
   writeFileSync(join(project,"probe-jsx-runtime.js"),`const actual = require(${JSON.stringify(requireRn.resolve("react/jsx-runtime"))});
@@ -70,7 +107,7 @@ module.exports = createProbeJsxRuntime(actual, rn);\n`);
 
 const babelRuntime = dirname(createRequire(requireRn.resolve("react-native/package.json")).resolve("@babel/runtime/package.json"));
 const results = [];
-for (const platform of ["qnx", "marathon"]) {
+for (const platform of (catalog ? ["qnx"] : ["qnx", "marathon"])) {
   const factoryPath = join(rnRoot, `packages/metro-config-${platform}/src/index.js`);
   const factory = requireRn(factoryPath)[platform === "qnx" ? "getQnxMetroConfig" : "getMarathonMetroConfig"];
   const withPublicEntry = requireRn(join(rnRoot, "packages/metro-config-qnx/public-entry.js"));
@@ -78,7 +115,7 @@ for (const platform of ["qnx", "marathon"]) {
   const warnings = [], resolved = new Set();
   const config = withPublicEntry(factory(project, {
     maxWorkers: 1,
-    watchFolders: [project, rnRoot],
+    watchFolders: [project, rnRoot, ...new Set(peerRoots)],
     resolver: {
       nodeModulesPaths: [join(project, "node_modules"), join(rnRoot, "node_modules")],
       extraNodeModules: { "@babel/runtime": babelRuntime },
@@ -99,7 +136,7 @@ for (const platform of ["qnx", "marathon"]) {
   };
   const bundle = await runBuild(config, { entry, platform, dev: false, minify: false });
   assert.deepEqual(warnings, [], "Packed public exports must resolve without fallback warnings");
-  assert.ok(bundle.code.includes(renderProbe?"RNQnxQtControlsProbe":"TRON_QT_PACKED_CONTROLS_READY"));
+  assert.ok(bundle.code.includes(catalog?"__TRON_QNX_CATALOG__":renderProbe?"RNQnxQtControlsProbe":"TRON_QT_PACKED_CONTROLS_READY"));
   const controlSources = [...resolved].filter(path => path.includes("/node_modules/@nyc-tron/expo-controls/dist/")).sort();
   for (const filename of ["NativeDropdown.shared.js", "NativeSliderField.web.js", "NativeActionMenu.web.js", "Tooltip.qt.js"]) {
     assert.ok(controlSources.some(path => path.endsWith("/" + filename)), `Missing expected selected entry ${filename}`);
@@ -107,7 +144,7 @@ for (const platform of ["qnx", "marathon"]) {
   assert.ok(controlSources.every(path => !path.endsWith(".native.js")), "Qt controls must not resolve a mobile native entry");
   writeFileSync(join(output, `${platform}.bundle.js`), bundle.code);
   const result = {
-    platform, status: "bundled", bytes: Buffer.byteLength(bundle.code), sha256: digest(bundle.code),
+    platform, ...(catalog ? {catalogExports:items.length} : {}), status: "bundled", bytes: Buffer.byteLength(bundle.code), sha256: digest(bundle.code),
     publicApiSha256: digest(readFileSync(expectedPublicApi)),
     selectedControlFiles: controlSources.map(path => relative(project, path)),
     resolverWarnings: warnings, nativeExecution: "not-run", deviceAcceptance: "unverified",

@@ -25,6 +25,7 @@
     },
     "./NativeNavigationRail": {
       "types": "./dist/NativeNavigationRail.native.d.ts",
+      "qnx": "./dist/NativeNavigationRail.qnx.js",
       "react-native": "./dist/NativeNavigationRail.native.js",
       "browser": "./dist/NativeNavigationRail.web.js",
       "default": "./dist/NativeNavigationRail.web.js"
@@ -46,6 +47,14 @@
     "expo": ">=58.0.21",
     "react": ">=19.0.0",
     "react-native": ">=0.88.0"
+  },
+  "peerDependenciesMeta": {
+    "@expo/ui": {
+      "optional": true
+    },
+    "expo": {
+      "optional": true
+    }
   },
   "devDependencies": {
     "@expo/ui": "58.0.28",

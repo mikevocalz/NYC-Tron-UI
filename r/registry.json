@@ -1713,6 +1713,11 @@
       ],
       "files": [
         {
+          "path": "tooling/registry/stage/packages/ui/src/components/feedback/ProgressBar.kit.tsx",
+          "type": "registry:ui",
+          "target": "@components/nyc-tron/ui/components/feedback/ProgressBar.kit.tsx"
+        },
+        {
           "path": "tooling/registry/stage/packages/ui/src/components/feedback/ProgressBar.native.tsx",
           "type": "registry:ui",
           "target": "@components/nyc-tron/ui/components/feedback/ProgressBar.native.tsx"
@@ -1775,6 +1780,21 @@
       ],
       "files": [
         {
+          "path": "tooling/registry/stage/packages/ui/src/components/feedback/ProgressBar.shared.tsx",
+          "type": "registry:ui",
+          "target": "@components/nyc-tron/ui/components/feedback/ProgressBar.shared.tsx"
+        },
+        {
+          "path": "tooling/registry/stage/packages/ui/src/components/feedback/ProgressBar.types.ts",
+          "type": "registry:lib",
+          "target": "@components/nyc-tron/ui/components/feedback/ProgressBar.types.ts"
+        },
+        {
+          "path": "tooling/registry/stage/packages/ui/src/components/feedback/Spinner.kit.tsx",
+          "type": "registry:ui",
+          "target": "@components/nyc-tron/ui/components/feedback/Spinner.kit.tsx"
+        },
+        {
           "path": "tooling/registry/stage/packages/ui/src/components/feedback/Spinner.native.tsx",
           "type": "registry:ui",
           "target": "@components/nyc-tron/ui/components/feedback/Spinner.native.tsx"
@@ -1788,6 +1808,11 @@
           "path": "tooling/registry/stage/packages/ui/src/components/feedback/Spinner.web.tsx",
           "type": "registry:ui",
           "target": "@components/nyc-tron/ui/components/feedback/Spinner.web.tsx"
+        },
+        {
+          "path": "tooling/registry/stage/packages/ui/src/components/feedback/progress-model.ts",
+          "type": "registry:lib",
+          "target": "@components/nyc-tron/ui/components/feedback/progress-model.ts"
         }
       ],
       "meta": {
@@ -1855,9 +1880,15 @@
       ],
       "registryDependencies": [
         "@nyc-tron/Button",
+        "@nyc-tron/feedback/announce",
         "@nyc-tron/styles"
       ],
       "files": [
+        {
+          "path": "tooling/registry/stage/packages/ui/src/components/feedback/Toast.kit.tsx",
+          "type": "registry:ui",
+          "target": "@components/nyc-tron/ui/components/feedback/Toast.kit.tsx"
+        },
         {
           "path": "tooling/registry/stage/packages/ui/src/components/feedback/Toast.native.tsx",
           "type": "registry:ui",
@@ -1981,6 +2012,11 @@
           "target": "@components/nyc-tron/ui/components/files/DropZone.native.tsx"
         },
         {
+          "path": "tooling/registry/stage/packages/ui/src/components/files/DropZone.qnx.tsx",
+          "type": "registry:ui",
+          "target": "@components/nyc-tron/ui/components/files/DropZone.qnx.tsx"
+        },
+        {
           "path": "tooling/registry/stage/packages/ui/src/components/files/DropZone.shared.tsx",
           "type": "registry:ui",
           "target": "@components/nyc-tron/ui/components/files/DropZone.shared.tsx"
@@ -1994,6 +2030,11 @@
           "path": "tooling/registry/stage/packages/ui/src/components/files/DropZone.web.tsx",
           "type": "registry:ui",
           "target": "@components/nyc-tron/ui/components/files/DropZone.web.tsx"
+        },
+        {
+          "path": "tooling/registry/stage/packages/ui/src/components/files/FilePicker.types.ts",
+          "type": "registry:lib",
+          "target": "@components/nyc-tron/ui/components/files/FilePicker.types.ts"
         }
       ],
       "meta": {

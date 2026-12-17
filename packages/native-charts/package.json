@@ -20,12 +20,14 @@
   "exports": {
     ".": {
       "types": "./dist/index.native.d.ts",
+      "qnx": "./dist/index.qnx.js",
       "browser": "./dist/index.web.js",
       "react-native": "./dist/index.native.js",
       "default": "./dist/index.fallback.js"
     },
     "./NativeChart": {
       "types": "./dist/NativeChart.native.d.ts",
+      "qnx": "./dist/NativeChart.qnx.js",
       "browser": "./dist/NativeChart.web.js",
       "react-native": "./dist/NativeChart.native.js",
       "default": "./dist/NativeChart.fallback.js"
@@ -46,7 +48,13 @@
     "@expo/ui": "^58.0.0",
     "expo": ">=58.0.21",
     "react": ">=19.0.0",
-    "react-native": ">=0.88.0"
+    "react-native": ">=0.88.0",
+    "react-native-svg": ">=15.16.1 <16"
+  },
+  "peerDependenciesMeta": {
+    "@expo/ui": { "optional": true },
+    "expo": { "optional": true },
+    "react-native-svg": { "optional": true }
   },
   "devDependencies": {
     "@expo/ui": "58.0.28",
@@ -55,6 +63,7 @@
     "react-dom": "19.3.0",
     "@types/react": "~19.3.0",
     "react-native": "0.88.1",
+    "react-native-svg": "15.16.1",
     "typescript": "7.0.2"
   },
   "files": [

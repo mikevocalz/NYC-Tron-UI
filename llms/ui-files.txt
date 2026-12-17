@@ -24,8 +24,10 @@ Props:
 - `description?: string | undefined`
 - `disableObjectUrl?: boolean | undefined`
 - `disabled?: boolean | undefined`
+- `documentSource?: NativeDocumentSource | undefined`
 - `includeBase64?: boolean | undefined`
 - `multiple?: boolean | undefined`
+- `onDocumentError?: ((error: Error) => void) | undefined`
 - `onDrop?: ((event: DropAssets) => void) | undefined`
 - `onEnter?: (() => void) | undefined`
 - `onError?: ((error: Error, file: File) => void) | undefined`

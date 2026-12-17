@@ -1,0 +1,54 @@
+# NYC-Tron on QNX
+
+Mount [App.tsx](App.tsx) as a screen in a React Native QNX app. The app uses
+the existing per-component imports. Keep the QNX Metro config and the patched
+React Native public entry from the QNX starter. Its resolver asserts the
+`qnx` export condition before generic React Native entries in Tron's maps.
+Use React Native Text for ordinary text. The host owns Qt Quick rendering.
+
+Install the core and UI archives and Zustand. Configure the app's semantic
+token stylesheet for class-based controls. The sample uses the light preset
+for explicit style props. The bundle check below does not run a Uniwind
+stylesheet compiler or verify the rendered theme.
+
+## Check the package graph
+
+Use an installed [React Native QNX checkout](https://github.com/mikevocalz/react-native-qnx/tree/e085f55275bac02ee683268663520c5a26da1cf9)
+with Node 26 and the pinned pnpm version in each checkout. From the Tron root
+with its frozen dependencies installed, run the following in a fresh directory
+for outputs.
+
+```sh
+out=$(mktemp -d)
+pnpm build
+node tooling/qnx-audit.mjs --json > "$out/audit.json"
+node tooling/pack-release.mjs "$out/packs" --packages core,ui,expo-controls,geometry,icons,native-charts,native-controls,native-navigation,panes,reserved-regions,spatial
+node tooling/qt-component-consumer.mjs "$out/packs" ../react-native-qnx "$out/catalog" --qnx-catalog
+```
+
+The generated entry imports every registry row except the dedicated AppKit
+and Windows Fabric packages and registers the settings screen as
+`RNQnxPlayground`. The catalog is a dependency stress test. Use individual
+imports in shipping apps. The receipt records archive and bundle hashes.
+The 214 rows include aliases. The source audit covers 175 shared rows,
+19 rows with additional dependencies and 20 desktop-only rows. These counts
+do not measure component behavior.
+
+## Check the host
+
+1. On the Qt host and Pi 400, edit Studio and apply the new name. Clear the
+   field and verify the validation message, disabled action and reset.
+   Toggle visibility using pointer and keyboard. Check focus and text scaling.
+2. Check Tab, Escape, cancel focus in destructive dialogs, sheet drags and
+   dismissal with a physical keyboard and pointer. Check accessibility actions
+   and spoken labels separately. Supply reserved regions through the provider
+   when the shell has fold data.
+3. Enable RNQNX_ENABLE_QT_RNSVG for charts, icons and the sRGB disc preview.
+   Display P3 output is unverified. Enable RNQNX_ENABLE_QT_VIDEO and Qt
+   Multimedia for video. The app must resolve @rn-qnx/react-native-qnx/qt
+   from its QNX checkout. Check seeking, pause, end and unavailable media.
+4. Supply DropZone with a documentSource and onDrop to pick URIs. System
+   drag sessions and base64 reads are unavailable. Touch samples carry no
+   pen predictions, pressure or tilt. Verify keyboard delivery on the host.
+5. Record results per control with the build revision, host flags, target,
+   input method and linked evidence. Keep host and physical results separate.

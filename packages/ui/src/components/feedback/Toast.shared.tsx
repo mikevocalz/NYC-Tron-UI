@@ -8,6 +8,7 @@
  */
 import { createContext, useContext, useEffect, useMemo, useRef, useSyncExternalStore, type ComponentType, type ReactNode } from "react";
 import { AccessibilityInfo, Animated, Easing, Platform, Pressable, Text, View, type ViewProps } from "react-native";
+import { announce } from "./announce.ts";
 import { Button } from "../Button.tsx";
 import { joinClasses } from "../styles.ts";
 import { CloseGlyph, StatusGlyph } from "./glyphs.tsx";
@@ -26,6 +27,9 @@ const screenReader=createSystemFlag(
   receive=>AccessibilityInfo.addEventListener?.("screenReaderChanged",receive),
 );
 const useFlag=(flag:SystemFlag)=>useSyncExternalStore(flag.subscribe,flag.get,()=>false);
+
+const qtHost=String(Platform.OS)==="qnx"||String(Platform.OS)==="marathon";
+const pointerAndKeyboard=Platform.OS==="web"||qtHost;
 
 const ToastContext=createContext<ToastStore|null>(null);
 
@@ -116,22 +120,25 @@ function ToastEnter({children,reduced,placement,onEscape}:{children:ReactNode;re
   };
   const from=placement==="top"?-8:8;
   return (
-    <Animated.View {...(Platform.OS==="web"?{onKeyDown}:{})}
+    <Animated.View {...(pointerAndKeyboard?{onKeyDown}:{})}
       style={{width:"100%",opacity:shown,transform:[{translateY:shown.interpolate({inputRange:[0,1],outputRange:[from,0]})}]}}>
       {children}
     </Animated.View>
   );
 }
 
-/** Announces newly shown or replaced toasts on iOS, where live regions are not read. */
-function useIosAnnouncements(visible:readonly ToastItem[]) {
+/** Announce each revision once on hosts without reliable live regions. */
+function useHostAnnouncements(visible:readonly ToastItem[]) {
   const said=useRef(new Map<string,number>());
   useEffect(()=>{
-    if(Platform.OS!=="ios")return;
+    if(Platform.OS!=="ios"&&!qtHost)return;
     for(const toast of visible){
       if(said.current.get(toast.id)===toast.revision)continue;
       said.current.set(toast.id,toast.revision);
-      AccessibilityInfo.announceForAccessibilityWithOptions?.(toastAnnouncement(toast),{queue:toast.live==="status"});
+      const message=toastAnnouncement(toast);
+      if(!qtHost)AccessibilityInfo.announceForAccessibilityWithOptions?.(message,{queue:toast.live==="status"});
+      else if(toast.live==="alert"&&AccessibilityInfo.announceForAccessibility)AccessibilityInfo.announceForAccessibility(message);
+      else announce(message);
     }
     for(const id of [...said.current.keys()])if(!visible.some(toast=>toast.id===id))said.current.delete(id);
   },[visible]);
@@ -143,8 +150,8 @@ function useIosAnnouncements(visible:readonly ToastItem[]) {
  * area insets you pass. Two persistent live regions (assertive for `alert`
  * toasts, polite for `status`) announce cards as they are added, which is
  * more reliable on web than mounting a new live region per card. Timers pause
- * while the pointer is over the viewport or focus is inside it (web). Escape
- * dismisses the focused toast (web). Toasts never take focus.
+ * while the pointer is over the viewport or focus is inside it (web and Qt). Escape
+ * dismisses the focused toast on hosts that deliver key events. Toasts never take focus.
  */
 export function KitToastViewport({
   placement="bottom",insets,label="Notifications",className,toastClassName,unstyled=false,colorScheme:_colorScheme,style,...rest
@@ -152,7 +159,11 @@ export function KitToastViewport({
   const store=useToastStore();
   const {visible}=useToastSnapshot(store);
   const reduced=useFlag(reducedMotion);
-  useIosAnnouncements(visible);
+  useHostAnnouncements(visible);
+  // A viewport can detach while a toast has focus or is under the pointer.
+  useEffect(()=>()=>{
+    if(pointerAndKeyboard){store.resume("hover");store.resume("focus");}
+  },[store]);
   const edge=12+(placement==="top"?insets?.top??0:insets?.bottom??0);
   const render=(toast:ToastItem)=>(
     <ToastEnter key={toast.id} reduced={reduced} placement={placement} onEscape={()=>store.dismiss(toast.id)}>
@@ -163,7 +174,7 @@ export function KitToastViewport({
         {...(toastClassName===undefined?{}:{className:toastClassName})}/>
     </ToastEnter>
   );
-  const pause=Platform.OS==="web"?{
+  const pause=pointerAndKeyboard?{
     onPointerEnter:()=>store.pause("hover"),onPointerLeave:()=>store.resume("hover"),
     onFocus:()=>store.pause("focus"),onBlur:()=>store.resume("focus"),
   }:{};
