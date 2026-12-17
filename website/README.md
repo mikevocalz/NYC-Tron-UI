@@ -37,3 +37,16 @@ checked-in manifest-to-documentation map used by release tooling.
 
 Stability labels remain proposals until owner confirmation. No documentation
 build, automated accessibility result or example typecheck approves distribution.
+
+## GitHub Pages
+
+In the repository settings, select **Pages → Build and deployment → Source →
+GitHub Actions**. After a change to the documentation or its inputs lands on
+`main`, the Library documentation workflow runs the checks above and publishes
+`website/dist` to [GitHub Pages](https://mikevocalz.github.io/NYC-Tron-UI/).
+Pull requests and manual runs only verify the site.
+
+To check a project URL locally, build the site and run
+`DOCS_PREFIX=/NYC-Tron-UI npm --prefix website start`. Open
+`http://127.0.0.1:4173/NYC-Tron-UI/guides/installation/`, follow a component
+link and reload the page. The same build also works at the domain root.

@@ -1,5 +1,5 @@
 import { readFileSync, writeFileSync, mkdirSync, rmSync, cpSync } from 'node:fs';
-import { resolve, join, dirname } from 'node:path';
+import { resolve, join, dirname, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { createHash } from 'node:crypto';
 import { spawnSync } from 'node:child_process';
@@ -10,8 +10,14 @@ const gen=spawnSync(process.execPath,['tooling/library-docs.mjs'],{cwd:root,stdi
 const catalog=JSON.parse(readFileSync(join(here,'generated/catalog.json'),'utf8'));
 const resolvedGuides=resolveGuides(catalog.ownerConfirmation);
 const dist=join(here,'dist');rmSync(dist,{recursive:true,force:true});mkdirSync(join(dist,'data/components'),{recursive:true});mkdirSync(join(dist,'data/guides'),{recursive:true});mkdirSync(join(here,'generated/examples'),{recursive:true});
-const shell=(title)=>`<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${title.replace(/[<>&"]/g,'')} | NYC-Tron UI</title><meta name="description" content="Independent React Native UI library documentation: imports, generated props, examples and evidence-based platform support."><link rel="stylesheet" href="/theme.css"></head><body><div id="root"></div><script type="module" src="/app.js"></script></body></html>`;
-const page=(path,title)=>{mkdirSync(join(dist,path),{recursive:true});writeFileSync(join(dist,path,'index.html'),shell(title));};page('','Documentation');page('components','Components');
+const shell=(title,assets)=>`<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${title.replace(/[<>&"]/g,'')} | NYC-Tron UI</title><meta name="description" content="Independent React Native UI library documentation: imports, generated props, examples and evidence-based platform support."><link rel="stylesheet" href="${assets}theme.css"></head><body><div id="root"></div><script type="module" src="${assets}app.js"></script></body></html>`;
+// Relative URLs keep the same verified HTML usable under a project site or a custom domain.
+const page=(path,title)=>{
+  const assets='../'.repeat(path ? path.split(sep).length : 0);
+  mkdirSync(join(dist,path),{recursive:true});
+  writeFileSync(join(dist,path,'index.html'),shell(title,assets));
+};
+page('','Documentation');page('components','Components');
 for(const c of catalog.components){writeFileSync(join(dist,'data/components',c.slug+'.json'),JSON.stringify(c));writeFileSync(join(here,'generated/examples',c.slug+'.tsx'),c.example.code);page(join('components',c.slug),c.symbol);}
 for(const g of resolvedGuides){writeFileSync(join(dist,'data/guides',g.slug+'.json'),JSON.stringify(g));page(join('guides',g.slug),g.title);}
 writeFileSync(join(dist,'data/index.json'),JSON.stringify({ownerConfirmation:catalog.ownerConfirmation,components:catalog.components.map(({id,slug,symbol,package:p,importPath,category,proposedStability,stability,ownerConfirmation})=>({id,slug,symbol,package:p,importPath,category,proposedStability,stability,ownerConfirmation})),guides:resolvedGuides.map(({slug,title})=>({slug,title}))}));
