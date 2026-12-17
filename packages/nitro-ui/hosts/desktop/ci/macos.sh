@@ -99,6 +99,11 @@ extension AppDelegate {
           throw CaptureFailure.bitmap
         }
         view.cacheDisplay(in: view.bounds, to: image)
+        guard let png = image.representation(using: .png, properties: [:]) else {
+          throw CaptureFailure.bitmap
+        }
+        try png.write(to: output.appendingPathComponent(name + ".png"), options: .atomic)
+        print(name, image.pixelsWide, image.pixelsHigh)
         if name != "narrow" {
           guard let outline = findSources(view), outline.selectedRow == target,
                 let cell = outline.view(atColumn: 0, row: target, makeIfNecessary: false) as? NSTableCellView,
@@ -107,10 +112,13 @@ extension AppDelegate {
           let sx = CGFloat(image.pixelsWide) / view.bounds.width
           let sy = CGFloat(image.pixelsHigh) / view.bounds.height
           let top = view.isFlipped ? rect.minY : view.bounds.height - rect.maxY
+          let region = CGRect(x: rect.minX*sx, y: top*sy, width: min(40,rect.width)*sx, height:rect.height*sy)
+          guard let crop = image.cgImage?.cropping(to: region.integral) else { throw CaptureFailure.bitmap }
+          let sample = NSBitmapImageRep(cgImage: crop)
           var levels = [Double]()
-          for y in Int(top*sy)..<Int((top+rect.height)*sy) {
-            for x in Int(rect.minX*sx)..<Int((rect.minX+min(40,rect.width))*sx) {
-              guard let rgb = image.colorAt(x: x, y: y)?.usingColorSpace(.sRGB) else { continue }
+          for y in 0..<sample.pixelsHigh {
+            for x in 0..<sample.pixelsWide {
+              guard let rgb = sample.colorAt(x: x, y: y)?.usingColorSpace(.sRGB) else { continue }
               func linear(_ channel: CGFloat) -> Double {
                 let c = Double(channel)
                 return c <= 0.04045 ? c / 12.92 : pow((c+0.055)/1.055, 2.4)
@@ -124,11 +132,6 @@ extension AppDelegate {
           print(name, "selected label contrast", ratio)
           guard ratio >= 4.5 else { throw CaptureFailure.selection }
         }
-        guard let png = image.representation(using: .png, properties: [:]) else {
-          throw CaptureFailure.bitmap
-        }
-        try png.write(to: output.appendingPathComponent(name + ".png"), options: .atomic)
-        print(name, image.pixelsWide, image.pixelsHigh)
       }
       NSApp.terminate(nil)
     } catch {

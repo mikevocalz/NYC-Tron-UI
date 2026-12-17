@@ -15,14 +15,19 @@ if (!source.includes('class TronSourceRow: NSTableRowView')) {
     throw new Error('Unexpected source-list delegate. Review the upstream implementation.')
   }
   const start = 'private final class SourceListDelegateProxy:'
-  if (!source.includes(start)) throw new Error('Missing source-list delegate')
-  const patched = source.replace(start,`// Use an opaque system surface under a subtle accent. Vibrant selection
+  if (!source.includes(start) || !source.includes("outline.style = .sourceList")) throw new Error('Missing source-list delegate')
+  const patched = source.replace('outline.style = .sourceList', `outline.style = .inset
+    outline.selectionHighlightStyle = .none`).replace(start,`// Use an opaque system surface under a subtle accent. Vibrant selection
 // material can draw black in cached views while the cell uses labelColor.
 private final class TronSourceRow: NSTableRowView {
-  override func drawSelection(in dirtyRect: NSRect) {
-    guard selectionHighlightStyle != .none else { return }
+  override var isSelected: Bool {
+    didSet { needsDisplay = true }
+  }
+  override func drawBackground(in dirtyRect: NSRect) {
+    super.drawBackground(in: dirtyRect)
+    guard isSelected else { return }
     let shape = NSBezierPath(roundedRect: bounds.insetBy(dx: 2, dy: 1), xRadius: 6, yRadius: 6)
-    NSColor.windowBackgroundColor.withAlphaComponent(1).setFill()
+    NSColor.textBackgroundColor.withAlphaComponent(1).setFill()
     shape.fill()
     NSColor.controlAccentColor.withAlphaComponent(0.16).setFill()
     shape.fill()
