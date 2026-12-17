@@ -19,7 +19,7 @@ The Swift package and [Windows library](windows/README.md) are direct native int
 
 After initializing the Windows app, copy `windows/native/TronDesktop.cpp` from the installed package to the app’s `windows/native/` directory and rebuild. The host compiles this file directly. It uses the renderer internals of nitro-ui-windows 0.0.10. Recheck those headers on every version change.
 
-The app can read `useWinUI()` to check readiness. The launch hook installs the bindings after the first root appears. Until ready, lists and toolbars use gestures and key listeners, MenuBar uses toolbar actions, and file and window calls throw. Restart after a full JS runtime reload if the one-time launch hook has already run.
+The app can read `useWinUI()` to check readiness. The launch hook installs the bindings after the first root appears. Until ready, lists and toolbars use gestures and key listeners, MenuBar uses toolbar actions, and file and window calls throw. After a full runtime reload, the adapter waits up to five seconds for the replacement root and reattaches. If a slow reload misses that window, restart the app.
 
 Pass `contextMenu={{items,onSelect}}` to a Windows SourceList or WindowToolbar. Use one SystemTray with title, items and onSelect. FilePicker.open selects a single file and FilePicker.save accepts a suggestedName. WindowManager.create accepts a title and render callback. Each window owns a controller and supports focus, close and onClose. Popups, tray events and screen reader behavior require a signed-in Windows session for acceptance.
 

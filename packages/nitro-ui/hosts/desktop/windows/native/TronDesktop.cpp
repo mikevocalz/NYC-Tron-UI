@@ -54,7 +54,7 @@ struct Target {
   std::string token;
   size_t generation;
   void send(const std::string& id, bool context = false) const {
-    Host::after(0, [target = *this, id, context] {
+    winrt::Microsoft::UI::Dispatching::DispatcherQueue::GetForCurrentThread().TryEnqueue([target = *this, id, context] {
       if (!Host::runtime() || Host::reloadCount() != target.generation) return;
       auto& rt = Host::runtime()->runtime();
       try {
@@ -284,21 +284,38 @@ js::Value service(js::Runtime& rt, const js::Value&, const js::Value* args, size
   return js::Value::undefined();
 }
 
-[[maybe_unused]] const bool registered = [] {
-  Host::onLaunched([] {
+void installBindings();
+
+// AppHost runs its launch hooks only once. Its UI queue replaces the JS runtime
+// after the previous window closes. Bind only after the replacement root exists.
+void checkReplacement(size_t prior, int remaining) {
+  auto root = Host::rootWindow();
+  if (root && !root->native().closed && Host::runtime() && Host::reloadCount() > prior) {
+    installBindings();
+  } else if (remaining > 0) {
+    Host::after(100, [prior, remaining] { checkReplacement(prior, remaining - 1); });
+  }
+}
+
+void installBindings() {
     auto& rt = Host::runtime()->runtime();
     rt.global().setProperty(rt, "__tronMount", js::Function::createFromHostFunction(
       rt, js::PropNameID::forAscii(rt, "__tronMount"), 2, mount));
     rt.global().setProperty(rt, "__tronService", js::Function::createFromHostFunction(
       rt, js::PropNameID::forAscii(rt, "__tronService"), 3, service));
     Host::rootWindow()->native().window.Closed([](auto&&, auto&&) {
+      auto generation = Host::reloadCount();
+      Host::after(100, [generation] { checkReplacement(generation, 49); });
       auto open = std::move(windows);
       windows.clear();
       for (auto& entry : open) entry.second.Close();
     });
     auto ready = rt.global().getProperty(rt, "__tronReady");
     if (ready.isObject() && ready.asObject(rt).isFunction(rt)) ready.asObject(rt).asFunction(rt).call(rt);
-  });
+}
+
+[[maybe_unused]] const bool registered = [] {
+  Host::onLaunched(installBindings);
   return true;
 }();
 }

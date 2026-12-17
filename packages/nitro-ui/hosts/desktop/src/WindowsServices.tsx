@@ -66,12 +66,14 @@ export const WindowManager = {
       for (const fn of [...listeners]) fn()
       listeners.clear()
     })
+    let created = false
     try {
       call('window',token,{title:options.title,controller})
+      created = true
       renderRoot(<Root/>,controller)
     } catch (error) {
       stop()
-      handle.close()
+      if (created) handle.close()
       throw error
     }
     return handle
