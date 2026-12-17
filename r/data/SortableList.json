@@ -1,0 +1,43 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "data/SortableList",
+  "title": "SortableList",
+  "description": "React Native source for @nyc-tron/ui/components/data/SortableList.",
+  "registryDependencies": [
+    "@nyc-tron/Button",
+    "@nyc-tron/styles",
+    "@nyc-tron/useLocalStore"
+  ],
+  "files": [
+    {
+      "path": "packages/ui/src/components/data/SortableList.tsx",
+      "content": "import type { ReactNode } from \"react\";\nimport { Text, View } from \"react-native\";\nimport { Button } from \"@/components/nyc-tron/ui/components/Button\";\nimport { joinClasses } from \"@/components/nyc-tron/ui/components/styles\";\nimport { useLocalStore } from \"@/components/nyc-tron/ui/components/useLocalStore\";\nimport { moveById } from \"@/components/nyc-tron/ui/components/data/dashboard-actions-model\";\n\nexport interface SortableItem {\n  readonly id: string;\n  readonly label: string;\n  readonly content?: ReactNode;\n}\n\nexport interface SortableListProps {\n  label: string;\n  items: readonly SortableItem[];\n  onChange: (items: readonly SortableItem[]) => void;\n  disabled?: boolean;\n  className?: string;\n  moveUpLabel?: string;\n  moveDownLabel?: string;\n  moveAnnouncement?: (item: SortableItem, position: number, total: number) => string;\n}\n\n/** A controlled list with explicit touch and keyboard reorder actions. */\nexport function SortableList({\n  label, items, onChange, disabled = false, className, moveUpLabel = \"Move up\", moveDownLabel = \"Move down\",\n  moveAnnouncement,\n}: SortableListProps) {\n  const [message, announcement] = useLocalStore(() => \"\");\n  const move = (item: SortableItem, delta: -1 | 1) => {\n    if (disabled) return;\n    const next = moveById(items, item.id, delta);\n    if (next === items) return;\n    const position = next.findIndex(row => row.id === item.id) + 1;\n    onChange(next);\n    announcement.set(moveAnnouncement?.(item, position, next.length) ?? item.label + \" moved to position \" + position + \" of \" + next.length);\n  };\n  return <View {...{ className: joinClasses(\"gap-2\", className) }}>\n    <View role=\"list\" accessibilityLabel={label} {...{ className: \"gap-2\" }}>\n      {items.map((item, index) => <View key={item.id} role=\"listitem\"\n        {...{ className: \"flex-row flex-wrap items-center justify-between gap-2 rounded-control border border-border p-2\" }}>\n        <View {...{ className: \"min-w-0 flex-1 gap-1\" }}>\n          <Text {...{ className: \"text-text\" }}>{item.label}</Text>\n          {item.content}\n        </View>\n        <View {...{ className: \"flex-row flex-wrap gap-2\" }}>\n          <Button variant=\"secondary\" title={moveUpLabel} accessibilityLabel={moveUpLabel + \": \" + item.label}\n            disabled={disabled || index === 0} onPress={() => move(item, -1)}/>\n          <Button variant=\"secondary\" title={moveDownLabel} accessibilityLabel={moveDownLabel + \": \" + item.label}\n            disabled={disabled || index === items.length - 1} onPress={() => move(item, 1)}/>\n        </View>\n      </View>)}\n    </View>\n    <Text role=\"status\" accessibilityLiveRegion=\"polite\" {...{ className: \"text-sm text-text-muted\" }}>{message}</Text>\n  </View>;\n}\n\n\n/*\nMIT License\n\nCopyright (c) 2026 NYC-Tron UI contributors\n\nPermission is hereby granted, free of charge, to any person obtaining a copy\nof this software and associated documentation files (the \"Software\"), to deal\nin the Software without restriction, including without limitation the rights\nto use, copy, modify, merge, publish, distribute, sublicense, and/or sell\ncopies of the Software, and to permit persons to whom the Software is\nfurnished to do so, subject to the following conditions:\n\nThe above copyright notice and this permission notice shall be included in all\ncopies or substantial portions of the Software.\n\nTHE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\nIMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,\nFITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE\nAUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER\nLIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,\nOUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE\nSOFTWARE.\n*/\n",
+      "type": "registry:ui",
+      "target": "@components/nyc-tron/ui/components/data/SortableList.tsx"
+    },
+    {
+      "path": "packages/ui/src/components/data/dashboard-actions-model.ts",
+      "content": "export function moveById<T extends { readonly id: string }>(items: readonly T[], id: string, delta: -1 | 1): readonly T[] {\n  const from = items.findIndex(item => item.id === id);\n  const to = from + delta;\n  if (from < 0 || to < 0 || to >= items.length || new Set(items.map(item => item.id)).size !== items.length) return items;\n  const next = [...items];\n  const [item] = next.splice(from, 1);\n  next.splice(to, 0, item!);\n  return next;\n}\n\nexport function toggleRelatedId(ids: readonly string[], id: string, limit?: number): readonly string[] {\n  if (!id.trim()) return ids;\n  if (ids.includes(id)) return ids.filter(value => value !== id);\n  if (limit !== undefined && ids.length >= Math.max(0, limit)) return ids;\n  return [...ids, id];\n}\n\nexport function uploadPercent(value?: number): number | undefined {\n  return value === undefined || !Number.isFinite(value) ? undefined : Math.round(Math.max(0, Math.min(1, value)) * 100);\n}\n\n\n/*\nMIT License\n\nCopyright (c) 2026 NYC-Tron UI contributors\n\nPermission is hereby granted, free of charge, to any person obtaining a copy\nof this software and associated documentation files (the \"Software\"), to deal\nin the Software without restriction, including without limitation the rights\nto use, copy, modify, merge, publish, distribute, sublicense, and/or sell\ncopies of the Software, and to permit persons to whom the Software is\nfurnished to do so, subject to the following conditions:\n\nThe above copyright notice and this permission notice shall be included in all\ncopies or substantial portions of the Software.\n\nTHE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\nIMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,\nFITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE\nAUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER\nLIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,\nOUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE\nSOFTWARE.\n*/\n",
+      "type": "registry:lib",
+      "target": "@components/nyc-tron/ui/components/data/dashboard-actions-model.ts"
+    }
+  ],
+  "meta": {
+    "package": "@nyc-tron/ui",
+    "subpath": "@nyc-tron/ui/components/data/SortableList",
+    "exports": [
+      "SortableItem",
+      "SortableList",
+      "SortableListProps"
+    ],
+    "packageDocs": "llms/ui-data.txt",
+    "peers": {
+      "react": ">=19.0.0",
+      "react-native": ">=0.88.0"
+    }
+  },
+  "categories": [
+    "general components"
+  ],
+  "type": "registry:ui"
+}

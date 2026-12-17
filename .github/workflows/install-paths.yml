@@ -302,7 +302,8 @@ jobs:
         run: |
           set -o pipefail
           mkdir -p "$RUNNER_TEMP/ip"
-          npm run build 2>&1 | tee "$RUNNER_TEMP/ip/build.log"
+          log="$RUNNER_TEMP/ip/build.log"
+          bash "$GITHUB_WORKSPACE/tooling/macos-appkit/build-spark.sh" "$log" || { status=$?; tail -c 32768 "$log"; exit "$status"; }
       - name: Render Button in the native app
         run: |
           node tooling/desktop-lane/run-macos.mjs "$RUNNER_TEMP/consumer" "$RUNNER_TEMP/ip/run"
@@ -315,6 +316,7 @@ jobs:
           retention-days: 14
           path: |
             ${{ runner.temp }}/ip/record.json
+            ${{ runner.temp }}/ip/build.log*
             ${{ runner.temp }}/ip/run/
             ${{ runner.temp }}/consumer/package.json
             ${{ runner.temp }}/consumer/package-lock.json
@@ -375,7 +377,7 @@ jobs:
           New-Item -ItemType Directory -Force "$env:RUNNER_TEMP\ip" | Out-Null
           & $msbuild "node_modules\@nyc-tron\windows-fluent-fabric\windows\NYCTronFluentFabric.sln" "/p:Configuration=Release" "/p:Platform=x64" "/p:WindowsTargetPlatformVersion=$($sdk.Name)" "/p:UseExperimentalNuget=true" "/restore" "/m" "/v:minimal"
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
-          npx react-native run-windows --release --arch x64 --no-launch --no-packager --no-autolink --logging --msbuildprops "WindowsTargetPlatformVersion=$($sdk.Name),UseExperimentalNuget=true,RunAutolinkCheck=false" *>&1 | Tee-Object -FilePath "$env:RUNNER_TEMP\ip\build.log"
+          & "$env:GITHUB_WORKSPACE\tooling\desktop-lane\deploy-windows.ps1" -SdkVersion $sdk.Name -LogPath "$env:RUNNER_TEMP\ip\build.log"
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           $package = Get-AppxPackage -Name NYCTronWindowsExample
           if (-not $package) { throw "Packaged app was not registered" }

@@ -41,7 +41,13 @@ for (const [platform, keyboard] of [
     assert.ok(first > wasHidden && wasHidden >= 0);
     assert.equal(flow[first + 1], sawKeyboard);
     assert.ok(flow.includes('- inputText: ' + JSON.stringify(SHEET_DRAFT.departure)));
-    assert.ok(flow.includes('- inputText: ' + JSON.stringify(SHEET_DRAFT.destination)));
+    const destination = flow.indexOf(tap('kitchen-sheet-destination'));
+    assert.ok(destination > first);
+    assert.match(flow[destination - 1], /id: kitchen-sheet-destination[\s\S]*visibilityPercentage: 100/);
+    assert.ok(flow[destination - 1].endsWith('centerElement: ' + (platform === 'ios')));
+    assert.equal(flow[destination + 1], sawKeyboard);
+    assert.equal(flow[destination + 2], '- inputText: ' + JSON.stringify(SHEET_DRAFT.destination));
+    assert.match(flow[destination + 3], /id: kitchen-sheet-destination\n +text: "\^Town Hall\$"/);
     const hiddenAction = flow.indexOf(byId('assertNotVisible', save));
     assert.ok(hiddenAction > first);
     assert.equal(flow[hiddenAction - 1], sawKeyboard);

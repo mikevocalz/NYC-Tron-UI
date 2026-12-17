@@ -13,10 +13,13 @@ eight upstream infrastructure entries, and 71 missing rows with reasons.
 Both Expo versions expose the same 214 named component exports in scope.
 A mapping identifies an owner for the core task. It does not certify parity.
 
-## Drafts and evidence
+## Integrated candidate
 
-- [Rollup #110](https://github.com/mikevocalz/NYC-Tron-UI/pull/110) remains
-  draft pending #98 through #104 in `v2/nitro-ui-port`.
+[PR #123](https://github.com/mikevocalz/NYC-Tron-UI/pull/123) merged the v2 work into main at `874291f5` as 2.0.0-rc.1. All 16 workflows passed on its PR head `52436ca1`. The [adapter run](https://github.com/mikevocalz/NYC-Tron-UI/actions/runs/49337188428) tested Expo 59 separately from the [default kitchen sink](https://github.com/mikevocalz/NYC-Tron-UI/actions/runs/49337188367). The confirmed manifest lists six stable exports (Button, Card and TextField via two import paths each) and 208 preview exports. The earlier audit records its own baseline.
+
+## Historical draft results
+
+- [Rollup #110](https://github.com/mikevocalz/NYC-Tron-UI/pull/110) originally depended on #98 through #104 in `v2/nitro-ui-port`.
 - [TextField #111](https://github.com/mikevocalz/NYC-Tron-UI/pull/111) keeps
   accessible caller names and hints and aligns public root props to the input.
 - [Expo 59 #112](https://github.com/mikevocalz/NYC-Tron-UI/pull/112) uses

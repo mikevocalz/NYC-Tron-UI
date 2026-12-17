@@ -4,7 +4,7 @@ import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "nod
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import test from "node:test";
-import { classifyInitialUiTransportFailure as classify, maestroSessionLimits, recapConfirmationIntervalMs, recoverableUiFlows,
+import { androidActivityProbe, classifyInitialUiTransportFailure as classify, androidSessionLimits, maestroSessionLimits, recapConfirmationIntervalMs, recoverableUiFlows,
   retainInitialUiTransportFailure as retain, withInitialUiTransportRecovery as retry } from "../native/ui-transport.mjs";
 
 const appId = "com.nyctron.instruments.example", deviceId = "emulator-5554";
@@ -465,7 +465,11 @@ test("Pointer retention keeps its own directory and receipt beside Settings and 
 });
 
 test("the hierarchy capture outlives Maestro's own pinned driver startup budget", () => {
-  assert.equal(maestroSessionLimits.driverStartupMs, 180000);
+  assert.equal(maestroSessionLimits.driverStartupMs, 360000);
+  assert.equal(androidSessionLimits.driverStartupMs, 180000);
+  for (const limits of [maestroSessionLimits, androidSessionLimits]) {
+    assert.ok(limits.flowTimeoutMs >= limits.driverStartupMs + 180000);
+  }
   // JVM start, runner install and the dump itself took up to 55 s before the driver budget began.
   assert.ok(maestroSessionLimits.hierarchyTimeoutMs >= maestroSessionLimits.driverStartupMs + 60000);
   assert.deepEqual(recoverableUiFlows, ["settings", "editor", "pointer"]);
@@ -501,4 +505,57 @@ test("only the skipped Android debugger notice guard preserves the iOS Editor co
   guard.metadata.status = "SKIPPED";
   guard.command.runFlowCommand.condition.platform = "IOS";
   assert.equal(classify(input), null);
+});
+
+test("Android readiness resets on offline transport, process change and missing reverse", () => {
+  const deviceId = "emulator-5554", bundle = "com.example.tron";
+  let online = true, resumed = true, mapped = true, pid = "417";
+  const probe = androidActivityProbe({ deviceId, bundle, adb: args => {
+    assert.deepEqual(args.slice(0, 2), ["-s", deviceId]);
+    switch (args.slice(2).join(" ")) {
+      case "get-state": return online ? "device" : "offline";
+      case "shell getprop sys.boot_completed": return "1";
+      case "shell pidof " + bundle: return pid;
+      case "shell dumpsys activity activities": return resumed ? "topResumedActivity " + bundle + "/.MainActivity" : "";
+      case "reverse --list": return mapped ? "host tcp:8081 tcp:8081" : "";
+      case "reverse tcp:8081 tcp:8081": mapped = true; return "";
+      default: assert.fail("unexpected probe " + args);
+    }
+  }});
+  assert.equal(probe(), false); assert.equal(probe(), false);
+  online = false; assert.equal(probe(), false);
+  online = true; assert.equal(probe(), false); assert.equal(probe(), false);
+  pid = "101"; assert.equal(probe(), false); assert.equal(probe(), false);
+  resumed = false; assert.equal(probe(), false);
+  resumed = true; assert.equal(probe(), false); assert.equal(probe(), false);
+  mapped = false; assert.equal(probe(), false); assert.ok(mapped);
+  assert.equal(probe(), false); assert.equal(probe(), false); assert.equal(probe(), true);
+});
+
+test("iOS Settings ignores only the skipped Android Library reconnect guard", () => {
+  const input = ios();
+  const condition = { platform: "ANDROID", visible: { idRegex: "reference-panel-library" } };
+  const guard = command("runFlowCommand", { condition }, "SKIPPED");
+  input.commands.splice(3, 0, guard);
+  assert.equal(classify(input).kind, "ios-initial-navigation-recap-cancelled");
+  guard.metadata.status = "COMPLETED";
+  assert.equal(classify(input), null);
+  guard.metadata.status = "SKIPPED";
+  condition.visible.idRegex = "reference-panel-settings";
+  assert.equal(classify(input), null);
+});
+
+test("a recovered Android launch may retap Settings once only from Library before editing", () => {
+  const read = name => readFileSync(new URL("../native/" + name, import.meta.url), "utf8").replace(/\r\n/g, "\n");
+  const runner = read("run-ui-acceptance.mjs");
+  assert.match(runner, /AFTER_ADB_RECONNECT=.*platform === "android" &&\s+recovery\?\.kind === "android-initial-launch-device-offline" && Boolean\(recovery.readiness\)/);
+  const flow = read("ui-flows/settings.yaml");
+  const [first, guard, rest] = flow.split('- tapOn: "Settings"');
+  assert.equal(flow.match(/tapOn: "Settings"/g).length, 2);
+  assert.match(first, /visible: "Library"/);
+  assert.match(guard, /platform: Android\s+true: \$\{AFTER_ADB_RECONNECT == 'true'\}/);
+  assert.equal(guard.match(/id: "reference-panel-library"/g).length, 2);
+  assert.match(guard, /assertNotVisible: "Workspace preferences"\s+- assertNotVisible:\s+id: "reference-panel-settings"\s+- takeScreenshot: settings-library-after-reconnect/);
+  assert.doesNotMatch(first + guard, /inputText:|eraseText:|Save settings|optional:|repeat:/);
+  assert.match(rest, /^\n- assertVisible: "Workspace preferences"\n- assertVisible: "Workspace name"[\s\S]*tapOn: "Save settings"[\s\S]*assertVisible: "Preferences saved for this session."/);
 });

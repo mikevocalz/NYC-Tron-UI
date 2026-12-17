@@ -46,3 +46,47 @@ test('native probes exercise both root/direct mode labels and actual leaf intera
   }
   assert.throws(() => expo59NativeFlow('unknown'), /Unknown/);
 });
+
+test('Expo 59 exercises the installed UI alongside the default SDK without cancelling it', () => {
+  const adapters = readFileSync(new URL('../../../.github/workflows/expo59-adapters.yml', import.meta.url), 'utf8');
+  assert.match(adapters, /installed-ui:\s+uses: .*kitchen-sink\.yml\s+with:\s+qualification: true/);
+  assert.match(workflow, /workflow_call:\s+inputs:\s+qualification:\s+type: boolean\s+default: false/);
+  assert.match(workflow, /group: tron-kitchen-sink-.*inputs\.qualification/);
+});
+
+test('short native viewports reach the picker and its result in both import modes', () => {
+  for (const mode of ['direct', 'root']) {
+    const steps = expo59NativeFlow(mode).split('\n- ');
+    for (const [selector, action] of [['^JSON format$', 'tapOn'], ['^Format JSON$', 'assertVisible']]) {
+      const at = steps.findIndex(step => step.startsWith(action + ':') && step.includes(selector));
+      assert.ok(at > 0);
+      assert.ok(steps[at - 1].startsWith('scrollUntilVisible:'));
+      assert.ok(steps[at - 1].includes(selector));
+      assert.ok(steps[at - 1].includes('visibilityPercentage: 100'));
+    }
+  }
+  assert.ok(fixture.includes('<ScrollView key={group}'));
+});
+
+test('Android dismisses the IME before locating Finish note and retains the exact text check', () => {
+  for (const mode of ['direct', 'root']) {
+    const flow = expo59NativeFlow(mode);
+    const input = flow.indexOf('- inputText: "Expo59 archive"');
+    const dismiss = flow.indexOf('platform: Android\n    commands:\n      - hideKeyboard', input);
+    const finish = flow.indexOf('id: "ui59-finish-note"');
+    assert.ok(input >= 0 && input < dismiss && dismiss < finish);
+    assert.ok(flow.includes('text: "^Note: Expo59 archive$"', finish));
+  }
+  assert.ok(fixture.includes('noteRef.current?.blur()'));
+});
+
+test('Finish note stays outside the keyboard-obscured form and uses the active Textarea ref', () => {
+  const probe = fixture.slice(fixture.indexOf('function ProbeScreen'));
+  const finish = probe.indexOf('testID="ui59-finish-note"');
+  assert.ok(finish >= 0 && finish < probe.indexOf('<ScrollView'));
+  assert.ok(probe.includes('<Choices noteRef={noteRef}'));
+  assert.ok(fixture.includes('<Textarea ref={noteRef}'));
+  for (const mode of ['direct', 'root']) {
+    assert.match(expo59NativeFlow(mode), /- assertVisible:\n    id: "ui59-finish-note"\n- tapOn:\n    id: "ui59-finish-note"/);
+  }
+});

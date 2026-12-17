@@ -6,6 +6,32 @@ const axe=readFileSync(new URL('../../node_modules/axe-core/axe.min.js',import.m
 test('all manifest component routes render their exact import, generated props, labels and accessibility notes',async({page})=>{
  const routeProof=[];const errors=[];page.on('pageerror',e=>errors.push(e.message));await page.goto('/');await expect(page.getByRole('heading',{level:1})).toContainText('Build with');
  for(const c of index.components){await page.evaluate(route=>{history.pushState({},'',route);dispatchEvent(new PopStateEvent('popstate'));},`/components/${c.slug}/`);await expect(page.getByRole('heading',{level:1})).toHaveText(c.symbol);await expect(page.locator('main')).toHaveAttribute('data-component-id',c.id);await expect(page.locator('main .code').first()).toHaveText(`import { ${c.symbol} } from ${JSON.stringify(c.importPath)};`);await expect(page.getByRole('heading',{level:2,name:'Accessibility',exact:true})).toBeVisible();await expect(page.locator('main')).toContainText(c.ownerConfirmation==='pending'?'Owner confirmation pending':'Owner-confirmed stability');await expect(page.locator('main .badge').first()).toHaveText(c.stability??`Proposed ${c.proposedStability}`);routeProof.push({id:c.id,route:`/components/${c.slug}/`,importPath:c.importPath,symbol:c.symbol,label:c.stability??`Proposed ${c.proposedStability}`,ownerConfirmation:c.ownerConfirmation,status:'passed'});}
+ await test.step('narrow phones can read each export without scrolling sideways', async () => {
+   await page.setViewportSize({width:320,height:720});
+   const directory = page.locator('.directory');
+   const labels = directory.locator('.import-label');
+   await expect(labels.first()).toBeVisible();
+   await expect(labels).toHaveCount(index.components.length);
+   const names = await labels.evaluateAll(items => items.map(item =>
+     item.parentElement.firstChild.textContent + ' / ' + item.textContent));
+   expect(new Set(names).size).toBe(index.components.length);
+   const clipped = await labels.evaluateAll(items => items
+     .filter(item => item.scrollWidth > item.clientWidth + 1).map(item => item.textContent));
+   expect(clipped).toEqual([]);
+   expect(await directory.evaluate(el => el.scrollWidth - el.clientWidth)).toBeLessThanOrEqual(1);
+   for (const c of index.components) {
+     await page.evaluate(slug => {
+       history.pushState({}, '', '/components/' + slug + '/');
+       dispatchEvent(new PopStateEvent('popstate'));
+     }, c.slug);
+     await expect(page.locator('main')).toHaveAttribute('data-component-id', c.id);
+     const title = page.getByRole('heading', {level:1});
+     await expect(title).toHaveAccessibleName(c.symbol);
+     expect(await title.textContent()).toBe(c.symbol);
+     const overflow = await page.evaluate(() => document.documentElement.scrollWidth - innerWidth);
+     expect(overflow, c.id).toBeLessThanOrEqual(1);
+   }
+ });
  expect(errors).toEqual([]);writeFileSync(new URL('../../generated/route-results.json',import.meta.url),JSON.stringify({schemaVersion:1,status:'passed',routes:routeProof},null,2)+'\n');console.log(`PASS: ${index.components.length} component pages rendered in Chromium with exact import bindings.`);
 });
 test('documented example works, search has an empty state, and state survives responsive resizing',async({page})=>{

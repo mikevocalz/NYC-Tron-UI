@@ -114,3 +114,26 @@ test("Metro resolves the typed codegen source; types and default resolve to dist
  assert.equal(p.codegenConfig.jsSrcsDir,"src");
  for(const entry of ["dist","src","windows"])assert.ok(p.files.includes(entry),entry);
 });
+
+test("a stale deadline or cancelled offer cannot cancel a later drag", () => {
+  const broker = read("windows/NYCTronFluentFabric/NativeDragBroker.cpp");
+  const timer = broker.slice(broker.indexOf("timer.Tick("), broker.indexOf("timer.Start()"));
+  assert.match(timer, /self->m_active->timer == sender/);
+  assert.match(broker, /std::exchange\(m_active->timer, nullptr\);\s*if \(timer\) timer.Stop\(\)/);
+  const cancel = broker.slice(broker.indexOf("void NativeDragBroker::CancelOffer("), broker.indexOf("void NativeDragBroker::CancelTarget("));
+  for (const match of ["nonce == nonce", "target == id", "targetGeneration == generation", "dropRequest == request"]) {
+    assert.ok(cancel.includes("m_active->" + match), match);
+  }
+});
+
+test("parent and XAML drops share Escape ownership and retain native window evidence", () => {
+  const surface = read("windows/NYCTronFluentFabric/TronDragSurface.cpp");
+  assert.match(surface, /lease->nonce == nonce && lease->seen/);
+  for (const method of ["ParentDrop", "Hover", "Drop"]) {
+    const start = surface.indexOf(" " + method + "(");
+    assert.ok(start >= 0);
+    assert.match(surface.slice(start, surface.indexOf("\n  }", start)), /EscapeWatch::Seen\(m_owner, nonce\)/);
+  }
+  assert.equal((surface.match(/RecordTraceWindow\(record\);/g) ?? []).length, 2);
+  assert.match(surface, /L"windowHwnd"/);
+});

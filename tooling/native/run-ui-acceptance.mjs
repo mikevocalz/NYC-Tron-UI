@@ -7,7 +7,8 @@ import { fileURLToPath } from "node:url";
 import { MAESTRO, nativeElementCenter, parseHierarchy, requirePassedFlow, requireReferenceHostBounds, requireSemanticLabels } from "./ui-evidence.mjs";
 import { recordNativeArtifact } from "./native-artifact.mjs";
 import { warmNativeBundle } from "./metro-warmup.mjs";
-import { classifyInitialUiTransportFailure, maestroSessionLimits, retainInitialUiTransportFailure, withInitialUiTransportRecovery } from "./ui-transport.mjs";
+import { androidActivityProbe, classifyInitialUiTransportFailure, androidSessionLimits, maestroSessionLimits, retainInitialUiTransportFailure, withInitialUiTransportRecovery } from "./ui-transport.mjs";
+import { workspaceObservation, requireWorkspaceModeContinuity, requireWorkspaceDocumentReturn, requireWorkspacePresetSave } from "./workspace-evidence.mjs";
 
 const [platform, artifactInput, consumerInput] = process.argv.slice(2);
 if (!["ios", "android"].includes(platform) || !artifactInput || !consumerInput) {
@@ -20,9 +21,10 @@ const output = resolve(process.env.NYC_TRON_UI_OUTPUT ?? join(consumer, "runtime
 mkdirSync(output); // A previous run's reports cannot satisfy this one.
 const maestro = process.env.MAESTRO_BIN;
 if (!maestro || !existsSync(maestro)) throw new Error("MAESTRO_BIN must name the verified pinned Maestro installation");
+const limits = platform === "ios" ? maestroSessionLimits : androidSessionLimits;
 const env = { ...process.env, CI: "1", MAESTRO_CLI_NO_ANALYTICS: "1", MAESTRO_CLI_ANALYSIS_NOTIFICATION_DISABLED: "true",
   // Every Maestro CLI session starts its own XCTest runner; see maestroSessionLimits.
-  MAESTRO_DRIVER_STARTUP_TIMEOUT: String(maestroSessionLimits.driverStartupMs) };
+  MAESTRO_DRIVER_STARTUP_TIMEOUT: String(limits.driverStartupMs) };
 const json = file => JSON.parse(readFileSync(file, "utf8"));
 const hash = file => createHash("sha256").update(readFileSync(file)).digest("hex");
 const bundle = "com.nyctron.instruments.example", stages = [], children = [], bundleWarmups = [], transportRecoveries = [];
@@ -109,13 +111,13 @@ function initialTransportFailure(name) {
 }
 function hierarchy(name) {
   const raw = run(maestro, ["--device", deviceId, "--platform", platform, "--no-ansi", "hierarchy", "--no-reinstall-driver"], {
-    timeout: maestroSessionLimits.hierarchyTimeoutMs, log: name + "-hierarchy-command.log",
+    timeout: limits.hierarchyTimeoutMs, log: name + "-hierarchy-command.log",
   });
   const tree = parseHierarchy(raw);
   writeFileSync(join(output, name + "-hierarchy.json"), JSON.stringify(tree, null, 2) + "\n");
   return tree;
 }
-function flow(name, labels, screenshots) {
+function flow(name, labels, screenshots, recovery) {
   const directory = join(output, name), junit = join(directory, "report.xml");
   mkdirSync(directory);
   run(maestro, ["--device", deviceId, "--platform", platform, "--no-ansi", "test",
@@ -123,7 +125,9 @@ function flow(name, labels, screenshots) {
     // default iOS close uninstalls XCTest, whose next startup can take focus.
     "--no-reinstall-driver", "--format", "junit", "--output", junit,
     "--test-output-dir", join(directory, "artifacts"), "--debug-output", join(directory, "debug"),
-    join(repo, "tooling/native/ui-flows", name + ".yaml")], { timeout: 360000, log: name + "-maestro.log" });
+    ...(name === "settings" ? ["-e", "AFTER_ADB_RECONNECT=" + (platform === "android" &&
+      recovery?.kind === "android-initial-launch-device-offline" && Boolean(recovery.readiness))] : []),
+    join(repo, "tooling/native/ui-flows", name + ".yaml")], { timeout: limits.flowTimeoutMs, log: name + "-maestro.log" });
   const result = requirePassedFlow(readFileSync(junit, "utf8"));
   const tree = hierarchy(name);
   requireSemanticLabels(tree, labels);
@@ -148,7 +152,7 @@ try {
   run(process.execPath, [join(repo, "tooling/consumer-release.mjs"), "check-install", consumer]);
   const version = run(maestro, ["--version"], { timeout: 60000, log: "maestro-version.log" }).trim().split(/\r?\n/).at(-1);
   if (version !== MAESTRO.version) throw new Error("Native UI acceptance must use Maestro " + MAESTRO.version);
-  let launch;
+  let launch, awaitAndroidActivity;
   if (platform === "android") {
     const sdk = process.env.ANDROID_HOME ?? process.env.ANDROID_SDK_ROOT;
     if (!sdk) throw new Error("ANDROID_HOME must point to the candidate's SDK");
@@ -161,6 +165,9 @@ try {
     run(adb, [...args, "install", "-r", artifact], { timeout: 120000, log: "install.log" });
     stopApp = () => { run(adb, [...args, "shell", "am", "force-stop", bundle], { optional: true }); };
     launch = () => { stopApp(); run(adb, [...args, "shell", "am", "start", "-n", bundle + "/.MainActivity"]); };
+    awaitAndroidActivity = () => waitFor(androidActivityProbe({
+      deviceId, bundle, adb: command => run(adb, command, { optional: true, timeout: 5000 }),
+    }), "stable Android activity and Metro connection", 60000);
     recoverAndroidTransport = async name => {
       await waitFor(() => run(adb, [...args, "get-state"], { optional: true, timeout: 5000 }).trim() === "device" &&
         run(adb, [...args, "shell", "getprop", "sys.boot_completed"], { optional: true, timeout: 5000 }).trim() === "1",
@@ -171,6 +178,7 @@ try {
       // No force-stop, reinstall or data reset: the first flow never reached an
       // app assertion. Resume the same installed candidate before the full rerun.
       run(adb, [...args, "shell", "am", "start", "-n", bundle + "/.MainActivity"]);
+      await awaitAndroidActivity();
       let pid, activity;
       await waitFor(() => {
         pid = run(adb, [...args, "shell", "pidof", bundle], { optional: true, timeout: 5000 }).trim();
@@ -219,12 +227,13 @@ try {
     capture = () => { run("xcrun", ["simctl", "io", deviceId, "screenshot", join(output, "final.png")], { optional: true }); };
   }
   await startMetro("reference"); launch();
+  if (platform === "android") await awaitAndroidActivity();
   // At most one evidence-bound recovery per flow, each limited to that flow's
   // first tab tap or single stroke (see ui-transport.mjs). Any other failure is final.
   const recoverable = async (name, labels, screenshots) => {
     let recoveryReceipt;
     const tree = await withInitialUiTransportRecovery({
-      attempt: () => flow(name, labels, screenshots),
+      attempt: () => flow(name, labels, screenshots, recoveryReceipt),
       classify: () => initialTransportFailure(name),
       recover: async (eligibility, error) => {
         recoveryReceipt = retainInitialUiTransportFailure({ output, flow: name, eligibility, error, sourceCommit: revision, nativeArtifact });
@@ -241,15 +250,48 @@ try {
   await recoverable("editor", ["Cover headline"], ["editor-draft", "editor-saved"]);
   stopApp(); await stopMetro();
   await startMetro("pointer"); launch();
+  if (platform === "android") await awaitAndroidActivity();
   const pointer = await recoverable("pointer", ["Input drawing surface", "Input source: touch. Last event: up."], ["pointer-touch"]);
   if (platform === "android") {
     host.cancelPointer(pointer);
     flow("pointer-cancel", ["Input source: touch. Last event: cancel."], ["pointer-cancel"]);
   }
+  stopApp(); await stopMetro();
+  await startMetro("library"); launch();
+  // Require each workspace action to succeed on the first attempt.
+  const observations = [];
+  const observeWorkspace = (name, labels, screenshots) => {
+    let tree;
+    try {
+      tree = flow(name, labels, screenshots);
+    } catch (cause) {
+      const logPath = join(output, name + "-maestro.log");
+      const detail = existsSync(logPath) ? readFileSync(logPath, "utf8").trim().slice(-4000) : "";
+      throw new Error(name + " failed: " + cause.message + (detail ? "\n" + detail : ""), { cause });
+    }
+    const state = workspaceObservation(tree);
+    observations.push({ name, hierarchy: name + "-hierarchy.json",
+      hierarchySha256: hash(join(output, name + "-hierarchy.json")), state });
+    writeFileSync(join(output, "workspace-observations.json"), JSON.stringify({ schemaVersion: 1,
+      sourceCommit: revision, platform, observedVia: "Maestro native accessibility hierarchy", observations }, null, 2) + "\n");
+    return state;
+  };
+  const workspaceBefore = observeWorkspace("workspace-baseline", ["Harbor", "Canvas edits 1"], ["workspace-baseline"]);
+  const workspaceColor = observeWorkspace("workspace-color", ["Harbor", "Canvas edits 1"], ["workspace-color"]);
+  requireWorkspaceModeContinuity(workspaceBefore, workspaceColor);
+  const workspaceReturned = observeWorkspace("workspace-return", ["Harbor", "Canvas edits 1"],
+    ["workspace-document-b", "workspace-document-return"]);
+  requireWorkspaceDocumentReturn(workspaceReturned);
+  const workspaceSaved = observeWorkspace("workspace-preset", ["Workspace preset: Custom layout copy", "Canvas edits 1"], ["workspace-preset"]);
+  requireWorkspacePresetSave(workspaceReturned, workspaceSaved);
   const report = {
     schema: 1, status: "passed", platform, revision, stages,
     provenance: { ...host, nativeArtifact, ...(launcher ? { launcherSha256: hash(launcher) } : {}), sourceCommit: revision, maestro: MAESTRO,
       installedPackages: json(join(consumer, "installed-packages.json")), bundleWarmups, transportRecoveries },
+    workspacePilot: { scope: "WorkspaceHost and WorkspacePresetSwitcher in the installed library fixture",
+      checks: ["mode-identity", "document-return", "save-color-layout"],
+      acceptance: "unverified", observations: "workspace-observations.json", observationsSha256: hash(join(output, "workspace-observations.json")),
+      notCovered: ["other modes", "dock targets", "splitters and hinges", "iPad-specific execution"] },
     input: platform === "android" ? "Maestro OS touch plus Android touch-down/Home cancellation" : "Maestro XCTest OS touch",
     manualGates: ["physical pen pressure/tilt/hover", "physical palm rejection", "VoiceOver/TalkBack spoken output",
       ...(platform === "ios" ? ["active iOS touch cancellation by OS interruption"] : [])],

@@ -1,7 +1,7 @@
 {
   "name": "nyc-tron-ui",
   "private": true,
-  "version": "2.0.0-rc.1",
+  "version": "2.0.0",
   "description": "Platform-native-capable and theme-agnostic UI component foundation",
   "type": "module",
   "packageManager": "pnpm@12.18.0",

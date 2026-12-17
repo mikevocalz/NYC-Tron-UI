@@ -1,0 +1,34 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "layout/Collapsible",
+  "title": "Collapsible",
+  "description": "React Native source for @nyc-tron/ui/components/layout/Collapsible.",
+  "registryDependencies": [
+    "@nyc-tron/styles"
+  ],
+  "files": [
+    {
+      "path": "packages/ui/src/components/layout/Collapsible.tsx",
+      "content": "import {useId,type ReactNode} from \"react\";\nimport {Platform,Pressable,Text,View} from \"react-native\";\nimport {joinClasses} from \"@/components/nyc-tron/ui/components/styles\";\n\nexport interface CollapsibleProps {\n  /** Header text and the accessible name of the toggle. */\n  label:string;\n  open:boolean;\n  onOpenChange:(open:boolean)=>void;\n  children?:ReactNode;\n  disabled?:boolean;\n  className?:string;\n  headerClassName?:string;\n  bodyClassName?:string;\n  testID?:string;\n}\n\n/**\n * A disclosure: a header button that shows or hides the content below it.\n * Closed content stays mounted and leaves the layout and the accessibility\n * tree, so a form inside keeps its state.\n */\nexport function Collapsible({label,open,onOpenChange,children,disabled=false,className,headerClassName,bodyClassName,testID}:CollapsibleProps){\n  const bodyId=useId();\n  return (\n    <View testID={testID} {...{className:joinClasses(\"gap-2\",className)}}>\n      <Pressable accessibilityRole=\"button\" aria-expanded={open} accessibilityState={{expanded:open,disabled}}\n        aria-disabled={disabled} disabled={disabled}\n        {...(Platform.OS===\"web\"?{\"aria-controls\":bodyId}:{})}\n        onPress={()=>onOpenChange(!open)}\n        style={{minHeight:44,flexDirection:\"row\",alignItems:\"center\"}}\n        {...{className:joinClasses(\"flex-row items-center gap-3 rounded-control border border-border bg-surface-raised px-3 py-2 hover:bg-surface-sunken focus-visible:ring-2 focus-visible:ring-focus\",disabled&&\"opacity-50\",headerClassName)}}>\n        <View aria-hidden importantForAccessibility=\"no-hide-descendants\"\n          // Right-pointing when closed, down when open. Borders survive forced colors.\n          style={{width:8,height:8,borderTopWidth:2,borderRightWidth:2,transform:[{rotate:open?\"135deg\":\"45deg\"}]}}\n          {...{className:\"border-text-muted motion-reduce:transition-none\"}}/>\n        <Text {...{className:\"flex-1 text-base font-medium text-text\"}}>{label}</Text>\n      </Pressable>\n      <View nativeID={bodyId} {...(Platform.OS===\"web\"?{id:bodyId}:{})}\n        aria-hidden={!open} accessibilityElementsHidden={!open} importantForAccessibility={open?\"auto\":\"no-hide-descendants\"}\n        style={open?undefined:{display:\"none\"}}\n        {...{className:joinClasses(\"gap-2 border-l border-border py-1 pl-4\",bodyClassName)}}>\n        {children}\n      </View>\n    </View>\n  );\n}\n\n/*\n * Contract adapted from Universal Spatial Starter packages/ui/Collapsible.types.ts\n * and Collapsible.web.tsx (33ede201399ac3d54e78a3f4e39d8cca9489dc69, MIT).\n * Copyright (c) 2026 Michael Allen; Copyright (c) 2025 Gursel Cakar.\n * NYC-Tron keeps the controlled open state and the 44pt header, keeps closed\n * content mounted, and uses the app's tokens; no GSAP or Starter preset.\n */\n/*\nMIT License\n\nCopyright (c) 2026 NYC-Tron UI contributors\n\nPermission is hereby granted, free of charge, to any person obtaining a copy\nof this software and associated documentation files (the \"Software\"), to deal\nin the Software without restriction, including without limitation the rights\nto use, copy, modify, merge, publish, distribute, sublicense, and/or sell\ncopies of the Software, and to permit persons to whom the Software is\nfurnished to do so, subject to the following conditions:\n\nThe above copyright notice and this permission notice shall be included in all\ncopies or substantial portions of the Software.\n\nTHE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\nIMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,\nFITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE\nAUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER\nLIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,\nOUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE\nSOFTWARE.\n*/\n",
+      "type": "registry:ui",
+      "target": "@components/nyc-tron/ui/components/layout/Collapsible.tsx"
+    }
+  ],
+  "meta": {
+    "package": "@nyc-tron/ui",
+    "subpath": "@nyc-tron/ui/components/layout/Collapsible",
+    "exports": [
+      "Collapsible",
+      "CollapsibleProps"
+    ],
+    "packageDocs": "llms/ui-layout.txt",
+    "peers": {
+      "react": ">=19.0.0",
+      "react-native": ">=0.88.0"
+    }
+  },
+  "categories": [
+    "general components"
+  ],
+  "type": "registry:ui"
+}

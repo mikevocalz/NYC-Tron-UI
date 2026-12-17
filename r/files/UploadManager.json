@@ -1,0 +1,42 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "files/UploadManager",
+  "title": "UploadManager",
+  "description": "React Native source for @nyc-tron/ui/components/files/UploadManager.",
+  "registryDependencies": [
+    "@nyc-tron/Button"
+  ],
+  "files": [
+    {
+      "path": "packages/ui/src/components/data/dashboard-actions-model.ts",
+      "content": "export function moveById<T extends { readonly id: string }>(items: readonly T[], id: string, delta: -1 | 1): readonly T[] {\n  const from = items.findIndex(item => item.id === id);\n  const to = from + delta;\n  if (from < 0 || to < 0 || to >= items.length || new Set(items.map(item => item.id)).size !== items.length) return items;\n  const next = [...items];\n  const [item] = next.splice(from, 1);\n  next.splice(to, 0, item!);\n  return next;\n}\n\nexport function toggleRelatedId(ids: readonly string[], id: string, limit?: number): readonly string[] {\n  if (!id.trim()) return ids;\n  if (ids.includes(id)) return ids.filter(value => value !== id);\n  if (limit !== undefined && ids.length >= Math.max(0, limit)) return ids;\n  return [...ids, id];\n}\n\nexport function uploadPercent(value?: number): number | undefined {\n  return value === undefined || !Number.isFinite(value) ? undefined : Math.round(Math.max(0, Math.min(1, value)) * 100);\n}\n\n\n/*\nMIT License\n\nCopyright (c) 2026 NYC-Tron UI contributors\n\nPermission is hereby granted, free of charge, to any person obtaining a copy\nof this software and associated documentation files (the \"Software\"), to deal\nin the Software without restriction, including without limitation the rights\nto use, copy, modify, merge, publish, distribute, sublicense, and/or sell\ncopies of the Software, and to permit persons to whom the Software is\nfurnished to do so, subject to the following conditions:\n\nThe above copyright notice and this permission notice shall be included in all\ncopies or substantial portions of the Software.\n\nTHE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\nIMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,\nFITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE\nAUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER\nLIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,\nOUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE\nSOFTWARE.\n*/\n",
+      "type": "registry:lib",
+      "target": "@components/nyc-tron/ui/components/data/dashboard-actions-model.ts"
+    },
+    {
+      "path": "packages/ui/src/components/files/UploadManager.tsx",
+      "content": "import type { ReactNode } from \"react\";\nimport { Text, View } from \"react-native\";\nimport { Button } from \"@/components/nyc-tron/ui/components/Button\";\nimport { uploadPercent } from \"@/components/nyc-tron/ui/components/data/dashboard-actions-model\";\n\nexport type UploadStatus = \"queued\" | \"uploading\" | \"uploaded\" | \"failed\" | \"canceled\";\n\nexport interface UploadRow {\n  readonly id: string;\n  readonly name: string;\n  readonly status: UploadStatus;\n  /** 0..1 from the application's upload provider, never guessed. */\n  readonly progress?: number;\n  readonly detail?: string;\n}\n\nexport interface UploadManagerProps {\n  label: string;\n  rows: readonly UploadRow[];\n  /** Caller-supplied FilePicker or DropZone. Choosing a file is not uploading it. */\n  pickControl?: ReactNode;\n  onRetry?: (id: string) => void;\n  onCancel?: (id: string) => void;\n  onRemove?: (id: string) => void;\n  disabled?: boolean;\n  emptyLabel?: string;\n  statusLabels?: Readonly<Partial<Record<UploadStatus, string>>>;\n}\n\nconst labels: Record<UploadStatus, string> = {\n  queued: \"Queued\", uploading: \"Uploading\", uploaded: \"Uploaded\", failed: \"Upload failed\", canceled: \"Canceled\",\n};\n\n/** Shows provider-owned transfers and offers only the actions supplied by the app. */\nexport function UploadManager({\n  label, rows, pickControl, onRetry, onCancel, onRemove, disabled,\n  emptyLabel = \"No files selected\", statusLabels,\n}: UploadManagerProps) {\n  return <View {...{ className: \"gap-2\" }}>\n    {disabled ? null : pickControl}\n    {!rows.length ? <Text {...{ className: \"text-text-muted\" }}>{emptyLabel}</Text> : null}\n    <View role=\"list\" accessibilityLabel={label} {...{ className: \"gap-2\" }}>\n      {rows.map(row => {\n        const progress = row.status === \"uploading\" ? uploadPercent(row.progress) : undefined;\n        const status = statusLabels?.[row.status] ?? labels[row.status];\n        return <View key={row.id} role=\"listitem\" {...{ className: \"gap-1 rounded-control border border-border p-2\" }}>\n          <Text {...{ className: \"text-text\" }}>{row.name}</Text>\n          <Text accessibilityLiveRegion=\"polite\" {...{ className: \"text-sm text-text-muted\" }}>\n            {progress === undefined ? status : status + \": \" + progress + \"%\"}\n          </Text>\n          {row.detail ? <Text {...{ className: \"text-sm text-text-muted\" }}>{row.detail}</Text> : null}\n          {(onRetry || onCancel || onRemove) ? <View {...{ className: \"flex-row flex-wrap gap-2\" }}>\n            {onRetry && row.status === \"failed\" ? <Button title=\"Retry\" accessibilityLabel={\"Retry \" + row.name}\n              variant=\"secondary\" disabled={disabled} onPress={() => { if (!disabled) onRetry(row.id); }}/> : null}\n            {onCancel && row.status === \"uploading\" ? <Button title=\"Cancel\" accessibilityLabel={\"Cancel \" + row.name}\n              variant=\"secondary\" disabled={disabled} onPress={() => { if (!disabled) onCancel(row.id); }}/> : null}\n            {onRemove && row.status !== \"uploading\" ? <Button title=\"Remove\" accessibilityLabel={\"Remove \" + row.name}\n              variant=\"secondary\" disabled={disabled} onPress={() => { if (!disabled) onRemove(row.id); }}/> : null}\n          </View> : null}\n        </View>;\n      })}\n    </View>\n  </View>;\n}\n\n\n/*\nMIT License\n\nCopyright (c) 2026 NYC-Tron UI contributors\n\nPermission is hereby granted, free of charge, to any person obtaining a copy\nof this software and associated documentation files (the \"Software\"), to deal\nin the Software without restriction, including without limitation the rights\nto use, copy, modify, merge, publish, distribute, sublicense, and/or sell\ncopies of the Software, and to permit persons to whom the Software is\nfurnished to do so, subject to the following conditions:\n\nThe above copyright notice and this permission notice shall be included in all\ncopies or substantial portions of the Software.\n\nTHE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\nIMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,\nFITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE\nAUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER\nLIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,\nOUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE\nSOFTWARE.\n*/\n",
+      "type": "registry:ui",
+      "target": "@components/nyc-tron/ui/components/files/UploadManager.tsx"
+    }
+  ],
+  "meta": {
+    "package": "@nyc-tron/ui",
+    "subpath": "@nyc-tron/ui/components/files/UploadManager",
+    "exports": [
+      "UploadManager",
+      "UploadManagerProps",
+      "UploadRow",
+      "UploadStatus"
+    ],
+    "packageDocs": "llms/ui-files.txt",
+    "peers": {
+      "react": ">=19.0.0",
+      "react-native": ">=0.88.0"
+    }
+  },
+  "categories": [
+    "general components"
+  ],
+  "type": "registry:ui"
+}

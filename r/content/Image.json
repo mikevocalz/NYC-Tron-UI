@@ -1,0 +1,36 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "content/Image",
+  "title": "Image",
+  "description": "React Native source for @nyc-tron/ui/components/content/Image.",
+  "registryDependencies": [
+    "@nyc-tron/styles",
+    "@nyc-tron/useLocalStore"
+  ],
+  "files": [
+    {
+      "path": "packages/ui/src/components/content/Image.tsx",
+      "content": "import type { ReactNode } from \"react\";\nimport { Image as NativeImage, View, useColorScheme, type ImageResizeMode, type ImageSourcePropType, type StyleProp, type ViewStyle } from \"react-native\";\nimport { useLocalStore } from \"@/components/nyc-tron/ui/components/useLocalStore\";\nimport { joinClasses } from \"@/components/nyc-tron/ui/components/styles\";\n\nexport type ContentImageSource = string | number | { readonly src:string; readonly width:number; readonly height:number };\n\nexport interface ImageProps {\n  source:ContentImageSource;\n  /** Empty alt means decorative, such as a swatch beside its own visible name. */\n  alt:string;\n  darkSource?:ContentImageSource;\n  /** Pass the app's explicit scheme for themed SSR or when overriding system appearance. */\n  scheme?:\"light\"|\"dark\";\n  fit?:ImageResizeMode;\n  aspectRatio?:number;\n  placeholder?:ContentImageSource;\n  /** Decorative fallback content. The frame keeps the same accessible name. */\n  fallback?:ReactNode;\n  rounded?:boolean;\n  className?:string;\n  style?:StyleProp<ViewStyle>;\n  testID?:string;\n}\n\nfunction resolveSource(value:ContentImageSource):ImageSourcePropType {\n  if(typeof value===\"number\") return value;\n  return typeof value===\"string\"?{uri:value}:{uri:value.src,width:value.width,height:value.height};\n}\n\nfunction ImageLayers({source,placeholder,fallback,fit}:{source:ContentImageSource;placeholder?:ContentImageSource;fallback?:ReactNode;fit:ImageResizeMode}){\n  const [state,store]=useLocalStore<\"loading\"|\"ready\"|\"failed\">(()=>\"loading\");\n  const fill={position:\"absolute\" as const,width:\"100%\" as const,height:\"100%\" as const};\n  const decorative={accessible:false,accessibilityElementsHidden:true,importantForAccessibility:\"no-hide-descendants\" as const,\"aria-hidden\":true};\n  return <View {...decorative} style={{width:\"100%\",height:\"100%\",alignItems:\"center\",justifyContent:\"center\"}}>\n    {state!==\"ready\"&&placeholder?<NativeImage source={resolveSource(placeholder)} resizeMode={fit} style={fill} accessible={false}/>:null}\n    {state===\"failed\"?fallback:<NativeImage source={resolveSource(source)} resizeMode={fit} style={fill} accessible={false}\n      onLoad={()=>store.set(\"ready\")} onError={()=>store.set(\"failed\")}/>}\n  </View>;\n}\n\n/** Theme-aware content image with one accessible name and stable layout during loading. */\nexport function Image({source,alt,darkSource,scheme,fit=\"cover\",aspectRatio,placeholder,fallback,rounded=true,className,style,testID}:ImageProps){\n  const systemScheme=useColorScheme();\n  const chosen=(scheme??systemScheme)===\"dark\"&&darkSource!==undefined?darkSource:source;\n  const ratio=aspectRatio??(typeof chosen===\"object\"?chosen.width/chosen.height:undefined);\n  if(ratio!==undefined&&(!Number.isFinite(ratio)||ratio<=0))throw new RangeError(\"Image aspectRatio must be positive and finite\");\n  const hidden=alt.trim().length===0;\n  const key=typeof chosen===\"object\"?chosen.src:chosen;\n  return <View testID={testID} accessible={!hidden} accessibilityRole={hidden?undefined:\"image\"}\n    accessibilityLabel={hidden?undefined:alt} aria-hidden={hidden||undefined} accessibilityElementsHidden={hidden}\n    importantForAccessibility={hidden?\"no-hide-descendants\":undefined}\n    style={[ratio===undefined?undefined:{aspectRatio:ratio},style]}\n    {...{className:joinClasses(\"relative overflow-hidden bg-surface-sunken\",rounded&&\"rounded-control\",className)}}>\n    <ImageLayers key={key} source={chosen} placeholder={placeholder} fallback={fallback} fit={fit}/>\n  </View>;\n}\n\n\n/*\nMIT License\n\nCopyright (c) 2026 NYC-Tron UI contributors\n\nPermission is hereby granted, free of charge, to any person obtaining a copy\nof this software and associated documentation files (the \"Software\"), to deal\nin the Software without restriction, including without limitation the rights\nto use, copy, modify, merge, publish, distribute, sublicense, and/or sell\ncopies of the Software, and to permit persons to whom the Software is\nfurnished to do so, subject to the following conditions:\n\nThe above copyright notice and this permission notice shall be included in all\ncopies or substantial portions of the Software.\n\nTHE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\nIMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,\nFITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE\nAUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER\nLIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,\nOUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE\nSOFTWARE.\n*/\n",
+      "type": "registry:ui",
+      "target": "@components/nyc-tron/ui/components/content/Image.tsx"
+    }
+  ],
+  "meta": {
+    "package": "@nyc-tron/ui",
+    "subpath": "@nyc-tron/ui/components/content/Image",
+    "exports": [
+      "ContentImageSource",
+      "Image",
+      "ImageProps"
+    ],
+    "packageDocs": "llms/ui-content.txt",
+    "peers": {
+      "react": ">=19.0.0",
+      "react-native": ">=0.88.0"
+    }
+  },
+  "categories": [
+    "general components"
+  ],
+  "type": "registry:ui"
+}

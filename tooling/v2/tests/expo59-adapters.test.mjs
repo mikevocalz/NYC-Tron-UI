@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import test from 'node:test';
 import { ADAPTER_NAMES, adapterManifest } from '../expo59-adapters-consumer.mjs';
+import { expo59PodConfig } from '../expo59-consumer.mjs';
 import { adapterFlow } from '../expo59-adapters-proof.mjs';
 
 test('native adapter qualification keeps the instrument Expo range and overrides only the archived consumer peers', () => {
@@ -46,6 +47,9 @@ test('the filter probe requires XY coordinates to move, not just a commit callba
 
 test('the dedicated workflow runs both native hosts using producer-bound archives', () => {
   const yaml = readFileSync(new URL('../../../.github/workflows/expo59-adapters.yml', import.meta.url), 'utf8');
+  for (const name of ['core', 'ui', 'expo-controls', 'native-navigation', 'native-controls', 'native-charts']) {
+    assert.ok(yaml.includes("      - 'packages/" + name + "/**'"));
+  }
   const emulator = yaml.match(/android-emulator-runner@v2[\s\S]*?script: \|\r?\n((?: {12}[^\r\n]+\r?\n)+)/)?.[1];
   assert.ok(emulator);
   assert.equal(emulator.trim().split(/\r?\n/).length, 2);
@@ -64,4 +68,16 @@ test('Android builds use the same bounded plugin retry for both installed consum
     const yaml = readFileSync(new URL('../../../.github/workflows/' + workflow + '.yml', import.meta.url), 'utf8');
     assert.ok(yaml.includes('bash "$GITHUB_WORKSPACE/tooling/native/gradle-assemble.sh" assembleRelease'));
   }
+});
+
+test('Expo 59 selects CocoaPods before prebuild and preserves the host configuration', () => {
+  const base = JSON.parse(readFileSync(new URL('../../../examples/kitchen-sink/app.json', import.meta.url))).expo;
+  const app = { ...base, plugins: ['existing'], ios: { ...base.ios, supportsTablet: true } };
+  const result = expo59PodConfig(app);
+  assert.deepEqual(result.ios, { ...app.ios, useCocoaPods: true });
+  assert.deepEqual(result.plugins, ['existing', './plugins/withNitroV1Pods.js']);
+  assert.equal(result.orientation, 'default');
+  assert.deepEqual(result.android, app.android);
+  assert.equal(app.ios.useCocoaPods, undefined);
+  assert.equal(base.ios.useCocoaPods, undefined);
 });

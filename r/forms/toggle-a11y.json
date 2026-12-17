@@ -1,0 +1,28 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "forms/toggle-a11y",
+  "title": "forms toggle a11y",
+  "description": "React Native source for @nyc-tron/ui/components/forms/toggle-a11y.",
+  "files": [
+    {
+      "path": "packages/ui/src/components/forms/toggle-a11y.ts",
+      "content": "import { Platform } from \"react-native\";\n\n/**\n * Web semantics for a toggle button. React Native's `togglebutton` role is\n * right on iOS and Android, but React Native Web passes it through as an\n * unknown ARIA role, so browsers and screen readers see no button. On web\n * this returns `role=\"button\"` plus `aria-pressed`, which React Native Web\n * reads ahead of `accessibilityRole`. Native gets nothing, because `role`\n * would override `togglebutton` there too.\n */\nexport function webToggleProps(pressed: boolean): Record<string, unknown> {\n  return Platform.OS === \"web\" ? { role: \"button\", \"aria-pressed\": pressed } : {};\n}\n\n\n/*\nMIT License\n\nCopyright (c) 2026 NYC-Tron UI contributors\n\nPermission is hereby granted, free of charge, to any person obtaining a copy\nof this software and associated documentation files (the \"Software\"), to deal\nin the Software without restriction, including without limitation the rights\nto use, copy, modify, merge, publish, distribute, sublicense, and/or sell\ncopies of the Software, and to permit persons to whom the Software is\nfurnished to do so, subject to the following conditions:\n\nThe above copyright notice and this permission notice shall be included in all\ncopies or substantial portions of the Software.\n\nTHE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\nIMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,\nFITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE\nAUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER\nLIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,\nOUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE\nSOFTWARE.\n*/\n",
+      "type": "registry:lib",
+      "target": "@components/nyc-tron/ui/components/forms/toggle-a11y.ts"
+    }
+  ],
+  "meta": {
+    "package": "@nyc-tron/ui",
+    "subpath": "@nyc-tron/ui/components/forms/toggle-a11y",
+    "exports": [
+      "webToggleProps"
+    ],
+    "peers": {
+      "react-native": ">=0.88.0"
+    }
+  },
+  "categories": [
+    "utility"
+  ],
+  "type": "registry:lib"
+}

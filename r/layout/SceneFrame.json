@@ -1,0 +1,33 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "layout/SceneFrame",
+  "title": "SceneFrame",
+  "description": "React Native source for @nyc-tron/ui/components/layout/SceneFrame.",
+  "registryDependencies": [
+    "@nyc-tron/styles"
+  ],
+  "files": [
+    {
+      "path": "packages/ui/src/components/layout/SceneFrame.tsx",
+      "content": "// Adapted from Universal Spatial Starter PR #120 (MIT); see THIRD_PARTY_NOTICES.md.\nimport { View, type ViewProps } from \"react-native\";\nimport { joinClasses } from \"@/components/nyc-tron/ui/components/styles\";\n\nexport interface SceneFrameProps extends ViewProps {\n  /** Width divided by height. The app can choose the ratio for its current pane. */\n  aspectRatio?: number;\n  className?: string;\n  /** Remove the default radius and fill, keeping the frame geometry. */\n  unstyled?: boolean;\n}\n\n/** Sizes and clips an app-owned scene. It does not load or control a renderer. */\nexport function SceneFrame({ aspectRatio = 1, className, unstyled = false, style, ...rest }: SceneFrameProps) {\n  if (!Number.isFinite(aspectRatio) || aspectRatio <= 0) {\n    throw new RangeError(\"SceneFrame aspectRatio must be a positive finite number\");\n  }\n  return <View {...rest} style={[{ position: \"relative\", width: \"100%\", minWidth: 0, aspectRatio, overflow: \"hidden\" }, style]}\n    {...{ className: joinClasses(!unstyled && \"rounded-card bg-surface-sunken\", className) }}/>;\n}\n\n\n/*\nMIT License\n\nCopyright (c) 2026 NYC-Tron UI contributors\n\nPermission is hereby granted, free of charge, to any person obtaining a copy\nof this software and associated documentation files (the \"Software\"), to deal\nin the Software without restriction, including without limitation the rights\nto use, copy, modify, merge, publish, distribute, sublicense, and/or sell\ncopies of the Software, and to permit persons to whom the Software is\nfurnished to do so, subject to the following conditions:\n\nThe above copyright notice and this permission notice shall be included in all\ncopies or substantial portions of the Software.\n\nTHE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\nIMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,\nFITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE\nAUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER\nLIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,\nOUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE\nSOFTWARE.\n*/\n",
+      "type": "registry:ui",
+      "target": "@components/nyc-tron/ui/components/layout/SceneFrame.tsx"
+    }
+  ],
+  "meta": {
+    "package": "@nyc-tron/ui",
+    "subpath": "@nyc-tron/ui/components/layout/SceneFrame",
+    "exports": [
+      "SceneFrame",
+      "SceneFrameProps"
+    ],
+    "packageDocs": "llms/ui-layout.txt",
+    "peers": {
+      "react-native": ">=0.88.0"
+    }
+  },
+  "categories": [
+    "general components"
+  ],
+  "type": "registry:ui"
+}

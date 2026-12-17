@@ -171,3 +171,19 @@ test('a v2 prerelease uses twenty-one archive identities without weakening the e
  writeFileSync(path,'tampered archive');
  await assert.rejects(f.validate({requireLibrary:true,review},noApproval),/checksum mismatch/);
 });
+
+test("the owner review prompt uses only a complete stable candidate with no other blockers", async t => {
+  const { candidateReviewSummary } = await import("../candidate-review-summary.mjs");
+  const f = fixture(t, { version: "2.0.0" });
+  let report;
+  await assert.rejects(f.validate({ review: { ...pendingReview(), releaseVersion: "2.0.0" } }), error => {
+    report = error.report;
+    return error.message.includes("owner distribution review is pending");
+  });
+  assert.ok(candidateReviewSummary(report).includes(distributionApprovalStatement("2.0.0", f.review.approval.manifestSha256)));
+  for (const patch of [
+    { version: "2.0.0-rc.1" }, { status: "ready" }, { library: { status: "blocked" } },
+    { inventory: { ...report.inventory, archiveCount: 20 } }, { inventory: null },
+    { blockers: [...report.blockers, "invalid evidence"] },
+  ]) assert.equal(candidateReviewSummary({ ...report, ...patch }), "");
+});

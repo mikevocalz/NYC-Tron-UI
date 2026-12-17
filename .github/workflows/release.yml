@@ -8,6 +8,7 @@ name: NYC-Tron release tarballs
 on:
   push:
     tags: ["v*"]
+    branches: ["v2/verify-candidate"]
   workflow_dispatch:
     inputs:
       version:
@@ -20,8 +21,10 @@ permissions:
   pull-requests: read
 
 concurrency:
-  group: release-${{ github.ref }}
-  cancel-in-progress: false
+  # Obsolete dry runs cannot supply receipts for a newer commit. Keep tag
+  # builds and manual publication outside the cancellable candidate group.
+  group: ${{ github.event_name == 'push' && github.ref == 'refs/heads/v2/verify-candidate' && 'tron-v2-candidate-checks' || format('release-{0}', github.ref) }}
+  cancel-in-progress: ${{ github.event_name == 'push' && github.ref == 'refs/heads/v2/verify-candidate' }}
 
 jobs:
   # The release job needs the same gates a pull request needs: source tests,
@@ -77,9 +80,15 @@ jobs:
     permissions:
       contents: read
 
+  spatial-browser:
+    name: spatial entry and WebXR
+    uses: ./.github/workflows/spatial-browser.yml
+    permissions:
+      contents: read
+
   release:
     name: build, test, pack and upload
-    needs: [ci, ui-browser, menu-browser, native-controls, release-consumers, windows-native, macos-appkit, native-feel, kitchen-sink]
+    needs: [ci, ui-browser, menu-browser, native-controls, release-consumers, windows-native, macos-appkit, native-feel, kitchen-sink, spatial-browser]
     runs-on: ubuntu-24.04
     timeout-minutes: 30
     steps:
@@ -99,6 +108,8 @@ jobs:
         run: |
           if [ "$EVENT" = "workflow_dispatch" ]; then
             version="$INPUT_VERSION"
+          elif [ "$GITHUB_REF" = refs/heads/v2/verify-candidate ]; then
+            version="$(node -p "require('./packages/ui/package.json').version")"
           else
             version="${REF_NAME#v}"
           fi
@@ -200,6 +211,28 @@ jobs:
           node tooling/merge-tested-package.mjs "$RUNNER_TEMP/tested-windows" "$RUNNER_TEMP/release" @nyc-tron/windows-fluent-fabric "$VERSION" "$GITHUB_SHA"
           node tooling/merge-tested-package.mjs "$RUNNER_TEMP/tested-macos" "$RUNNER_TEMP/release" @nyc-tron/macos-appkit "$VERSION" "$GITHUB_SHA"
 
+      - name: Download the native producer manifest and checksums
+        uses: actions/download-artifact@v4
+        with:
+          name: native-workspace-packages
+          path: ${{ runner.temp }}/native-workspace
+      - name: Match all assembled workspace archives to the native build
+        env:
+          VERSION: ${{ steps.version.outputs.version }}
+          WORKSPACE_MANIFEST_SHA256: ${{ needs.native-controls.outputs.workspace_manifest_sha256 }}
+        run: |
+          cp "$RUNNER_TEMP/native-workspace/workspace-packages.json" "$RUNNER_TEMP/release/"
+          cp "$RUNNER_TEMP/native-workspace/SHA256SUMS" "$RUNNER_TEMP/release/workspace-SHA256SUMS"
+          node tooling/workspace-pack-artifact.mjs verify "$RUNNER_TEMP/release" "$WORKSPACE_MANIFEST_SHA256" --expect-version "$VERSION" --release
+          cd "$RUNNER_TEMP/release"
+          {
+            echo "### Archive review for $VERSION"
+            echo "Revision \`$GITHUB_SHA\`"
+            echo '~~~'
+            sha256sum SHA256SUMS
+            echo '~~~'
+          } >> "$GITHUB_STEP_SUMMARY"
+
       # Preserve the concrete candidate archives before D2/D3 can block
       # stable publication. The owner reviews these exact checksums, not a
       # hypothetical package inventory. This action does not create a release.
@@ -212,6 +245,8 @@ jobs:
             ${{ runner.temp }}/release/SHA256SUMS
             ${{ runner.temp }}/release/*-tested-package.json
             ${{ runner.temp }}/release/library-tested-candidate.json
+            ${{ runner.temp }}/release/workspace-packages.json
+            ${{ runner.temp }}/release/workspace-SHA256SUMS
           if-no-files-found: error
           retention-days: 30
       - name: Require actual stable-release acceptance and owner distribution review
@@ -219,6 +254,18 @@ jobs:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           VERSION: ${{ steps.version.outputs.version }}
         run: node tooling/release-readiness.mjs --version "$VERSION" --artifacts "$RUNNER_TEMP/release" --require-library --evidence "$RUNNER_TEMP/tested-library/evidence.json" --output "$RUNNER_TEMP/release/readiness.json"
+      - name: Show the exact review text only when owner approval is the last gate
+        if: failure() && github.event_name == 'push' && github.ref == 'refs/heads/v2/verify-candidate'
+        run: |
+          node --input-type=module <<'NODE'
+          import { appendFileSync, existsSync, readFileSync } from 'node:fs';
+          import { candidateReviewSummary } from './tooling/candidate-review-summary.mjs';
+          const path = process.env.RUNNER_TEMP + '/release/readiness.json';
+          if (existsSync(path)) {
+            const summary = candidateReviewSummary(JSON.parse(readFileSync(path, 'utf8')));
+            if (summary) appendFileSync(process.env.GITHUB_STEP_SUMMARY, summary);
+          }
+          NODE
       - name: Retain the readiness result, including blocked stable candidates
         if: always()
         uses: actions/upload-artifact@v4
@@ -229,6 +276,7 @@ jobs:
           retention-days: 30
 
       - name: Create release and upload tarballs
+        if: github.event_name == 'workflow_dispatch' || startsWith(github.ref, 'refs/tags/v')
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           TAG: ${{ steps.version.outputs.tag }}

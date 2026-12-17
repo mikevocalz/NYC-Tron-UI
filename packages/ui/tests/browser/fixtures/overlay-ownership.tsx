@@ -21,7 +21,13 @@ function App(){const s=useFixture(),set=useFixture.setState,log=(event:string)=>
 <StatusBar scope={s.scope} activity={{kind:'recording',elapsedMs:s.elapsed}} zoom={{value:100,onChange:v=>log(`zoom:${v}`)}} units={{value:'px',options:[{value:'px',label:'Pixels'},{value:'mm',label:'Millimeters'}],onChange:v=>log(`unit:${v}`)}}/>
 <CommandPalette scope={s.scope} open={s.palette} onOpenChange={palette=>set({palette})} onSelect={id=>log(`palette:${id}`)} commands={[{id:'rename',label:'Rename layer'}]} anchor={{x:80,y:80,width:44,height:44}} usableRegions={s.emptyRegions?[]:[{x:0,y:0,width:700,height:800}]}/>
 <KeyboardShortcutHUD {...(s.emptyRegions?{usableRegions:[]}:{})} scope={s.scope} visible={s.shortcuts} onDismiss={()=>set({shortcuts:false})} commands={[{id:'rename',label:'Rename layer',binding:'Mod+R'}]} onRebind={(id,binding)=>log(`binding:${id}:${binding}`)}/>
-<FileImportExportSheet scope={s.scope} visible={s.file} mode="export" formats={formats} destinations={destinations} settings={s.settings} onSettingsChange={settings=>set({settings})} status={{kind:'idle'}} onClose={()=>set({file:false})} usableRegions={[{x:20,y:40,width:380,height:600}]} onExport={request=>{log(`export:${request.filename}`);return new Promise((resolve,reject)=>setTimeout(()=>s.reject?reject(new Error(`Export rejected in ${s.scope}`)):resolve(undefined),400)).finally(()=>set(v=>({settled:v.settled+1})));}}/>
+<FileImportExportSheet scope={s.scope} visible={s.file} mode="export" formats={formats} destinations={destinations} settings={s.settings} onSettingsChange={settings=>set({settings})} status={{kind:'idle'}} onClose={()=>set({file:false})} usableRegions={[{x:20,y:40,width:380,height:600}]} onExport={request=>{log(`export:${request.filename}`);return new Promise<void>((resolve,reject)=>{
+  // The browser test controls settlement so a slow assertion still observes the pending state.
+  window.addEventListener('fixture:finish-export',()=>{
+    if(s.reject)reject(new Error(`Export rejected in ${s.scope}`));
+    else resolve();
+  },{once:true});
+}).finally(()=>set(v=>({settled:v.settled+1})));}}/>
 <NativePopover {...(s.emptyRegions?{usableRegions:[]}:{})} scope={s.scope} open={s.popover} onOpenChange={popover=>set({popover})} accessibilityLabel="Popover inspector" width={250} trigger={state=><Button title="Open native popover" onPress={state.toggle}/>}><Button title="Popover action" onPress={()=>log('popover')}/></NativePopover>
 <Text testID="overlay-state">{JSON.stringify(s)}</Text></View>;}
 document.body.style.margin='0';document.documentElement.dataset.theme='light';AppRegistry.registerComponent('overlay-ownership',()=>App);AppRegistry.runApplication('overlay-ownership',{rootTag:document.getElementById('root')});

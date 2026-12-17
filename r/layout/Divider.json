@@ -1,0 +1,39 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "layout/Divider",
+  "title": "Divider",
+  "description": "React Native source for @nyc-tron/ui/components/layout/Divider.",
+  "registryDependencies": [
+    "@nyc-tron/styles"
+  ],
+  "files": [
+    {
+      "path": "packages/ui/src/components/layout/Divider.tsx",
+      "content": "import { View, type ViewProps, type ViewStyle } from \"react-native\";\nimport { joinClasses } from \"@/components/nyc-tron/ui/components/styles\";\nimport { resolveStackSpace, type StackSpace } from \"@/components/nyc-tron/ui/components/layout/stack-spacing\";\n\nexport interface DividerProps extends Omit<ViewProps, \"children\"> {\n  orientation?: \"horizontal\" | \"vertical\";\n  /** Margin at both ends: horizontal for a horizontal line, vertical for a vertical line. */\n  inset?: StackSpace;\n  className?: string;\n}\n\n/** A decorative one-point line using the app's border color. Explicit style stays last. */\nexport function Divider({ orientation = \"horizontal\", inset, className, style, ...rest }: DividerProps) {\n  const margin = resolveStackSpace(inset);\n  const line: ViewStyle = orientation === \"vertical\"\n    ? { alignSelf: \"stretch\", width: 1, marginVertical: margin }\n    : { alignSelf: \"stretch\", height: 1, marginHorizontal: margin };\n  return <View {...rest} {...{ className: joinClasses(\"bg-border\", className) }} style={[line, style]} />;\n}\n\n\n/*\nMIT License\n\nCopyright (c) 2026 NYC-Tron UI contributors\n\nPermission is hereby granted, free of charge, to any person obtaining a copy\nof this software and associated documentation files (the \"Software\"), to deal\nin the Software without restriction, including without limitation the rights\nto use, copy, modify, merge, publish, distribute, sublicense, and/or sell\ncopies of the Software, and to permit persons to whom the Software is\nfurnished to do so, subject to the following conditions:\n\nThe above copyright notice and this permission notice shall be included in all\ncopies or substantial portions of the Software.\n\nTHE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\nIMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,\nFITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE\nAUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER\nLIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,\nOUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE\nSOFTWARE.\n*/\n",
+      "type": "registry:ui",
+      "target": "@components/nyc-tron/ui/components/layout/Divider.tsx"
+    },
+    {
+      "path": "packages/ui/src/components/layout/stack-spacing.ts",
+      "content": "// The layout spacing keys from NYC-Tron #80. Keep this scale shared with\n// Stack and Row when those primitives land; keys are multiples of four.\nconst steps = [0, 0.25, 0.5, 0.75, 1, 1.5, 2, 2.5, 3, 3.5, 4] as const;\n\nexport type StackSpace = (typeof steps)[number];\n\nexport function resolveStackSpace(step: StackSpace | undefined): number | undefined {\n  return step !== undefined && steps.includes(step) ? step * 4 : undefined;\n}\n\n\n/*\nMIT License\n\nCopyright (c) 2026 NYC-Tron UI contributors\n\nPermission is hereby granted, free of charge, to any person obtaining a copy\nof this software and associated documentation files (the \"Software\"), to deal\nin the Software without restriction, including without limitation the rights\nto use, copy, modify, merge, publish, distribute, sublicense, and/or sell\ncopies of the Software, and to permit persons to whom the Software is\nfurnished to do so, subject to the following conditions:\n\nThe above copyright notice and this permission notice shall be included in all\ncopies or substantial portions of the Software.\n\nTHE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\nIMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,\nFITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE\nAUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER\nLIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,\nOUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE\nSOFTWARE.\n*/\n",
+      "type": "registry:lib",
+      "target": "@components/nyc-tron/ui/components/layout/stack-spacing.ts"
+    }
+  ],
+  "meta": {
+    "package": "@nyc-tron/ui",
+    "subpath": "@nyc-tron/ui/components/layout/Divider",
+    "exports": [
+      "Divider",
+      "DividerProps"
+    ],
+    "packageDocs": "llms/ui-layout.txt",
+    "peers": {
+      "react-native": ">=0.88.0"
+    }
+  },
+  "categories": [
+    "general components"
+  ],
+  "type": "registry:ui"
+}

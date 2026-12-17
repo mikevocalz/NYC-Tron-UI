@@ -7,6 +7,16 @@ version per tag.
 
 ## [Unreleased]
 
+### 2.0.0 under review
+
+- Keep keyboard focus on the Select trigger while scrolling the active option into view.
+- Clip overlapping separating folds and keep the Inspector clear of nested hinges.
+- Check installed spatial exports in four resolution modes and run Expo 59 qualification alongside the default Expo 58 host.
+- Keep calendar keyboard focus on an enabled date when the allowed range changes.
+- Detach Android fold observers from the adapter that registered them.
+- Resize the iOS sheet scroll area with the visible native presentation so actions stay reachable.
+- Check both Android and iOS sheet positions and verify that forms can be saved with the keyboard open.
+
 ### 2.0.0-rc.1
 
 - Added adaptive layouts and spatial packages for Android XR, PICO, Quest and visionOS alongside shared spatial contracts.

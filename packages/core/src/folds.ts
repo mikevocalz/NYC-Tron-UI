@@ -46,14 +46,14 @@ function subtract(region:Rect,blocked:Rect): Rect[] {
 function cutAtFeature(region:Rect,feature:FoldFeature):Rect[] {
   const b=feature.bounds;
   if(feature.orientation==="vertical"){
-    if(bottom(b)<=region.y || b.y>=bottom(region) || b.x<=region.x || b.x>=right(region))return [region];
+    if(bottom(b)<=region.y || b.y>=bottom(region) || right(b)<=region.x || b.x>=right(region))return [region];
     const after=Math.min(right(region),b.x+b.width);
     return [
       {x:region.x,y:region.y,width:b.x-region.x,height:region.height},
       {x:after,y:region.y,width:right(region)-after,height:region.height}
     ].filter(positive);
   }
-  if(right(b)<=region.x || b.x>=right(region) || b.y<=region.y || b.y>=bottom(region))return [region];
+  if(right(b)<=region.x || b.x>=right(region) || bottom(b)<=region.y || b.y>=bottom(region))return [region];
   const after=Math.min(bottom(region),b.y+b.height);
   return [
     {x:region.x,y:region.y,width:region.width,height:b.y-region.y},
@@ -351,15 +351,12 @@ export function resolveTrailingInspectorLayout(input: TrailingInspectorLayoutInp
   const edge: "left" | "right" = isRTL ? "left" : "right";
   let available = rowWidth ?? preferredWidth;
   if (rowWidth !== null) {
-    const vertical = foldLayoutsIntersectingRow(folds, rowWidth)
-      .filter(f => f.separating && f.orientation === "vertical")
-      .sort((a, b) => a.x - b.x);
-    if (vertical.length > 0) {
-      if (isRTL) available = Math.min(Math.max(0, vertical[0]!.x), rowWidth);
-      else {
-        const last = vertical[vertical.length - 1]!;
-        available = Math.max(0, rowWidth - Math.min(rowWidth, Math.max(0, last.x + last.width)));
-      }
+    // A later separator can be nested inside a wider one. The nearest
+    // boundary to the inspector is determined by the edge, not start order.
+    for (const fold of foldLayoutsIntersectingRow(folds, rowWidth)) {
+      if (!fold.separating || fold.orientation !== "vertical") continue;
+      const clearance = isRTL ? fold.x : rowWidth - (fold.x + fold.width);
+      available = Math.min(available, Math.max(0, clearance));
     }
   }
   const width = Math.max(0, Math.min(preferredWidth, available));

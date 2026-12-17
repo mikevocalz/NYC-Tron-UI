@@ -7,7 +7,8 @@ independent layout work in NYC-MON, Moyo Learn, the universal spatial starter an
 Nitro Forge. **The app owns the theme; NYC-Tron owns accessible component behavior
 and documented platform contracts.** No NYC-MON palette is imposed on consumers.
 
-> **Source version 2.0.0-rc.1** is a release candidate under verification.
+> **Source version 2.0.0** is pending archive verification and owner approval.
+> Check [GitHub Releases](https://github.com/mikevocalz/NYC-Tron-UI/releases) for published downloads.
 > The latest v1 tag is [v1.0.0-rc.3](https://github.com/mikevocalz/NYC-Tron-UI/tree/v1.0.0-rc.3).
 > The [v2 release](docs/v2/release-archives.md) requires 21 verified archives
 > and SHA256SUMS. Packages ship through GitHub Releases and remain private on npm.
@@ -49,6 +50,39 @@ node tooling/llms.mjs --write
 
 CI runs `node tooling/llms.mjs --check` and fails when the committed copies are
 stale.
+
+## Copy components with shadcn
+
+The [source registry](r/registry.json) lets an app own a copy of a component.
+For updates through versioned packages, use the release archives instead.
+The [package index](registry/components.json) remains the reference for public
+imports and platform evidence.
+
+In a React Native app with TypeScript, Uniwind and the semantic theme configured,
+merge the `registries` entry from [components.json](components.json) into your
+shadcn configuration. Keep your app's aliases. The URL follows `main`. To pin
+the files, replace `main` in the URL with a commit containing the registry.
+
+```sh
+npx shadcn@4.23.0 add @nyc-tron/Button @nyc-tron/layout/Divider
+```
+
+With the example aliases, import Button from
+`@/components/nyc-tron/ui/components/Button`. Include the copied directory
+in your theme's Tailwind source paths. Keep the license notices in the copied
+files and review [third-party notices](THIRD_PARTY_NOTICES.md).
+
+See [excluded items](registry-excluded.json) for native packages and controls
+that require the package installation. Sheet loads separate platform modules
+at runtime, so copying its static imports would omit those implementations.
+Controls that still use legacy React state hooks also stay package-only.
+Check each item's dependencies before installing. A component that uses a
+native dependency may require rebuilding the app.
+
+After a source change, run `node tooling/registry/build-registry.mjs` and
+`node tooling/registry/check-imports.mjs`. The generator reads the package
+exports, signatures and existing docs. It writes only the copy registry and
+its staging files.
 
 ## Use only the parts you need
 

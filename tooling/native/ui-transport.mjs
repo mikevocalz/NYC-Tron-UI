@@ -62,7 +62,14 @@ export const recapConfirmationIntervalMs = 5000;
 // launching xcodebuild. The harness pins that budget and gives the hierarchy
 // process room for JVM start, runner install and the dump itself, so Maestro's
 // own "iOS driver not ready" diagnostic fires before the harness kills it.
-export const maestroSessionLimits = Object.freeze({ driverStartupMs: 180000, hierarchyTimeoutMs: 300000 });
+// Hosted XCTest sometimes needs longer than three minutes to start after
+// the first flow. Keep the Android budget and all interaction assertions.
+export const maestroSessionLimits = Object.freeze({
+  driverStartupMs: 360000, hierarchyTimeoutMs: 480000, flowTimeoutMs: 540000,
+});
+export const androidSessionLimits = Object.freeze({
+  driverStartupMs: 180000, hierarchyTimeoutMs: 300000, flowTimeoutMs: 360000,
+});
 
 const isSwipe = (entry, status) => commandIs(entry, "swipeCommand", status) &&
   entry.command.swipeCommand.direction === "RIGHT" && isText(entry.command.swipeCommand.elementSelector, iosPointerStroke.surface) &&
@@ -169,6 +176,13 @@ export function classifyInitialUiTransportFailure({ platform, flow, commands, si
       notice.command.runFlowCommand.condition?.platform === "ANDROID" &&
       isText(notice.command.runFlowCommand.condition.visible, "^!, Open debugger to view warnings[.]$")) {
     execution.splice(1, 1);
+  }
+  // A skipped reconnect guard performs no input between the iOS tap and assertion.
+  const reconnect = execution[3];
+  if (platform === "ios" && flow === "settings" && commandIs(reconnect, "runFlowCommand", "SKIPPED") &&
+      reconnect.command.runFlowCommand.condition?.platform === "ANDROID" &&
+      reconnect.command.runFlowCommand.condition.visible?.idRegex === "reference-panel-library") {
+    execution.splice(3, 1);
   }
   if (platform === "android") {
     if (!["settings", "editor"].includes(flow) || execution.length !== 1 || !isLaunch(execution[0], appId, "FAILED") ||
@@ -277,4 +291,28 @@ export function retainInitialUiTransportFailure({ output, flow = "settings", eli
     runnerFailure: { file: path(failure), sha256: digest(failure) } };
   writeFileSync(receipt, JSON.stringify(record, null, 2) + "\n", { flag: "wx" });
   return { file: path(receipt), sha256: digest(receipt), kind: eligibility.kind, retainedDirectory: path(retained) };
+}
+
+// ADB can briefly reconnect and drop again while the emulator is booting.
+// Require consecutive responses from the same app process before handing it
+// to Maestro. This only probes readiness and never replays user input.
+export function androidActivityProbe({ deviceId, bundle, adb }) {
+  let previousPid, samples = 0;
+  return () => {
+    const read = (...args) => adb(["-s", deviceId, ...args]).trim();
+    const reset = () => { samples = 0; previousPid = undefined; return false; };
+    if (read("get-state") !== "device" || read("shell", "getprop", "sys.boot_completed") !== "1") return reset();
+    const pid = read("shell", "pidof", bundle);
+    if (!/^\d+(?:\s+\d+)*$/.test(pid)) return reset();
+    const activity = read("shell", "dumpsys", "activity", "activities");
+    if (!activity.split(/\r?\n/).some(line =>
+      /(?:topResumedActivity|mResumedActivity)/.test(line) && line.includes(bundle + "/.MainActivity"))) return reset();
+    if (!/(?:^|\s)tcp:8081\s+tcp:8081(?:\s|$)/.test(read("reverse", "--list"))) {
+      read("reverse", "tcp:8081", "tcp:8081");
+      return reset();
+    }
+    samples = pid === previousPid ? samples + 1 : 1;
+    previousPid = pid;
+    return samples >= 3;
+  };
 }

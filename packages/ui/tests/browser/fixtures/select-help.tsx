@@ -15,5 +15,11 @@ createRoot(document.getElementById("root")!).render(
       triggerClassName="px-3"
       testID="transit-mode"
     />
+    <Select
+      label="Station"
+      options={Array.from({ length: 50 }, (_, i) => ({ value: String(i), label: `Station ${i}`, disabled: i === 49 }))}
+      value="36"
+      onValueChange={() => {}}
+    />
   </View>,
 );
