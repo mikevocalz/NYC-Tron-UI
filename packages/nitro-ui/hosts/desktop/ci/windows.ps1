@@ -28,19 +28,38 @@ $ErrorActionPreference = 'Stop'
 Add-Type -AssemblyName UIAutomationClient
 Add-Type -AssemblyName UIAutomationTypes
 $app = Get-Process -Id PROCESS_ID
-$window = [Windows.Automation.AutomationElement]::FromHandle($app.MainWindowHandle)
-$nodes = $window.FindAll([Windows.Automation.TreeScope]::Descendants, [Windows.Automation.Condition]::TrueCondition)
-$controls = foreach ($node in $nodes) {
-    $info = $node.Current
-    if ($info.Name -and !$info.IsOffscreen) {
-        [pscustomobject]@{name=$info.Name; role=$info.ControlType.ProgrammaticName; enabled=$info.IsEnabled; focusable=$info.IsKeyboardFocusable}
+$limit = [Diagnostics.Stopwatch]::StartNew()
+$expected = @('All records','Active','Platform support','Details','Pick file','New window','Search by name or status')
+do {
+    $app.Refresh()
+    if ($app.HasExited) { throw 'Desktop app exited before automation was ready.' }
+    if ($app.MainWindowHandle -ne [IntPtr]::Zero) {
+        try {
+            $window = [Windows.Automation.AutomationElement]::FromHandle($app.MainWindowHandle)
+            $nodes = $window.FindAll([Windows.Automation.TreeScope]::Descendants, [Windows.Automation.Condition]::TrueCondition)
+            $controls = foreach ($node in $nodes) {
+                $info = $node.Current
+                if ($info.Name -and !$info.IsOffscreen) {
+                    [pscustomobject]@{name=$info.Name; role=$info.ControlType.ProgrammaticName; enabled=$info.IsEnabled; focusable=$info.IsKeyboardFocusable}
+                }
+            }
+            $available = @($controls | Where-Object { $_.enabled -and $_.focusable } | ForEach-Object { $_.name })
+            $missing = @($expected | Where-Object { $_ -notin $available })
+            if ($missing.Count -eq 0) {
+                ConvertTo-Json -InputObject @($controls) -Compress
+                exit 0
+            }
+        } catch [Windows.Automation.ElementNotAvailableException] {
+            # The native controls replace the startup fallback on the next UI turn.
+        }
     }
-}
-ConvertTo-Json -InputObject @($controls) -Compress
+    Start-Sleep -Milliseconds 250
+} while ($limit.Elapsed.TotalSeconds -lt 15)
+throw "Window or controls did not become ready. Missing $missing"
 '@
     $encoded = [Convert]::ToBase64String([Text.Encoding]::Unicode.GetBytes($probe.Replace('PROCESS_ID', [string]$processId)))
     $result = Start-Process -FilePath 'powershell.exe' -ArgumentList @('-NoProfile','-NonInteractive','-EncodedCommand',$encoded) -PassThru -RedirectStandardOutput "$evidence/uia.json" -RedirectStandardError "$evidence/uia.stderr.log"
-    if (!$result.WaitForExit(6000)) { $result.Kill(); throw 'UI Automation query timed out.' }
+    if (!$result.WaitForExit(22000)) { $result.Kill(); throw 'UI Automation query timed out.' }
     if ($result.ExitCode -ne 0) { throw "UI Automation probe failed ($($result.ExitCode))." }
 }
 
@@ -58,14 +77,22 @@ try {
         '250 resize 1200x800', '500 theme light', '2600 stats',
         "2800 dump $evidence/light.json", "3000 shot $evidence/light.png",
         '5000 theme dark', "6800 dump $evidence/dark.json", "7000 shot $evidence/dark.png",
-        '9000 resize 540x780', "10800 dump $evidence/narrow.json", "11000 shot $evidence/narrow.png",
-        '13000 stats', '14000 exit'
+        '18000 resize 540x780', "19800 dump $evidence/narrow.json", "20000 shot $evidence/narrow.png",
+        '22000 stats', '23000 exit'
     ) -join '; '
     foreach ($attempt in 1,2) {
         $process = Start-Process -FilePath $exe -WorkingDirectory $run -ArgumentList '-NitroUINoDevServer','YES' -RedirectStandardOutput $stdout -RedirectStandardError $stderr -PassThru
-        if (!$process.WaitForExit(3200)) {
-            try { Export-TronLabAutomation $process.Id }
-            catch { Write-Warning "Could not read desktop automation tree. $_" }
+        $ready = [Diagnostics.Stopwatch]::StartNew()
+        while (!$process.WaitForExit(200) -and $ready.Elapsed.TotalSeconds -lt 40) {
+            $process.Refresh()
+            if ($process.MainWindowHandle -ne [IntPtr]::Zero) {
+                try { Export-TronLabAutomation $process.Id }
+                catch {
+                    if (!$process.HasExited) { $process.Kill() }
+                    throw
+                }
+                break
+            }
         }
         if (!$process.WaitForExit(60000)) { $process.Kill(); throw 'TronLab timed out.' }
         $process.WaitForExit()
