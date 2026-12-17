@@ -19,11 +19,13 @@ and documented platform contracts.** No NYC-MON palette is imposed on consumers.
 
 ## Documentation and examples
 
-The [documentation app](website/README.md) builds a page for every exported
-component, with generated props, examples, accessibility notes and platform
-records. Run it locally with `npm --prefix website ci --ignore-scripts`,
-`npm --prefix website run build`, then `npm --prefix website start`. Its
-stability labels follow the owner-confirmed manifest
+[Browse the visual catalog](https://mikevocalz.github.io/NYC-Tron-UI/components/),
+[open Storybook](https://mikevocalz.github.io/NYC-Tron-UI/storybook/) or
+[try the Button playground](https://mikevocalz.github.io/NYC-Tron-UI/components/button/).
+Each page includes example code, props, accessibility notes and platform records.
+See the [documentation build guide](website/README.md) and the
+[on-device Storybook example](examples/storybook-native/README.md).
+Component stability labels follow the owner-confirmed manifest
 ([docs/library/README.md](docs/library/README.md#owner-confirmed-labels)).
 
 ## For AI agents

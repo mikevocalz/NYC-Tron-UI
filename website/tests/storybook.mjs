@@ -1,0 +1,47 @@
+import { chromium } from 'playwright';
+import {spawn} from 'node:child_process';
+import {once} from 'node:events';
+import {readFileSync,mkdirSync} from 'node:fs';
+import {fileURLToPath} from 'node:url';
+process.chdir(fileURLToPath(new URL('..',import.meta.url)));
+const entries=JSON.parse(readFileSync('dist/storybook/index.json')).entries;
+const prefix='/NYC-Tron-UI';
+const host='http://127.0.0.1:4286'+prefix;
+const server=spawn(process.execPath,['server.mjs'],{env:{...process.env,PORT:'4286',DOCS_PREFIX:prefix}});
+const failed=[];
+let browser;
+try{
+ await once(server.stdout,'data');
+ browser=await chromium.launch({executablePath:process.env.DOCS_BROWSER_EXECUTABLE});
+ const queue=Object.keys(entries).filter(id=>entries[id].type==='story');
+ const total=queue.length;
+ if(!total)throw Error("No CSF stories found");
+ mkdirSync('dist/previews',{recursive:true});
+ async function worker(){
+   const page=await browser.newPage({viewport:{width:560,height:340}});
+   const errors=[];
+   page.on('pageerror',err=>errors.push(err.message));
+   while(queue.length){
+     const id=queue.shift();
+     errors.length=0;
+     try{
+       await page.goto(host+'/storybook/iframe.html?viewMode=story&id='+id,{waitUntil:'domcontentloaded'});
+       await page.locator('.tron-sample > *,.sb-show-errordisplay #error-message,.sb-show-errordisplay .sb-errordisplay').first().waitFor({timeout:9000,state:'attached'});
+       if(!await page.locator('.tron-sample > *').count())throw Error((await page.locator('body').innerText()).slice(0,400));
+       await page.evaluate(async()=>Promise.all(Array.from(document.images).map(i=>i.decode())));
+       if(errors.length)throw Error(errors.join(','));
+       if(id.endsWith('--default'))await page.screenshot({path:'dist/previews/'+id.slice(0,-9)+'.jpg',quality:85,animations:'disabled'});
+     }catch(e){
+       const reason=[id,errors[0],e.message.slice(0,220),(await page.locator('body').innerText().catch(()=>'')).slice(0,180)];
+       console.error(reason);failed.push(reason);
+       if(failed.length>12)throw Error('Stopping after repeated story failures');
+     }
+   }
+ }
+ await Promise.all(Array.from({length:6},worker));
+ if(failed.length)throw Error(failed.length+' stories failed');
+ console.log('Rendered '+total+' Storybook examples under '+prefix);
+}finally{
+ await browser?.close();
+ server.kill();
+}

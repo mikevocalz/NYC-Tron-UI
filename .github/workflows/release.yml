@@ -140,6 +140,7 @@ jobs:
       - name: Build and verify exact-source component documentation
         run: |
           npm --prefix website ci --ignore-scripts
+          npm --prefix website/start ci --ignore-scripts
           bash "$GITHUB_WORKSPACE/packages/ui/tests/browser/install-chromium.sh" website
           npm --prefix website run verify
       - name: Follow the published installation guide and run its copied example

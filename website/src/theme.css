@@ -109,3 +109,17 @@
 #root .stage .demo > div:not([role=button]){min-width:0}
 #root .stage .demo:has([role=progressbar]){flex-direction:column;align-items:stretch}
 @media(max-width:700px){#root .top-nav a:last-child{display:none!important}}
+#root .story-panel .lab-title{margin-top:10px}
+#root .story-shell{border:1px solid var(--line);border-radius:14px;overflow:hidden}
+#root .story-shell .choices{padding:8px;margin:0;border-bottom:1px solid var(--line)}
+#root .story-shell .variants{text-transform:capitalize}
+#root .story-shell .snippet{border-radius:0;margin:0}
+#root .story-canvas{align-items:center;background:#edf2fb}
+#root .story-canvas iframe{display:block;width:100%;height:clamp(360px,50vh,560px);border:none;background:white}
+#root .preview-tile{width:100%;height:auto;object-fit:contain;border-radius:12px;border:1px solid var(--line)}
+#root .preview-tile:hover{border-color:var(--blue)}
+@media(max-width:700px){
+ #root .top-nav a:first-child{display:none!important}
+ #root .top-nav{gap:8px}
+ #root .story-shell .choices [role=button]{padding:8px 6px}
+}

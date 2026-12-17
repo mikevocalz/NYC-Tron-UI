@@ -3,7 +3,7 @@ import { readFileSync, existsSync, statSync } from 'node:fs';
 import { resolve, join, dirname, extname, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
 const dist=join(dirname(fileURLToPath(import.meta.url)),'dist');
-const types={'.html':'text/html; charset=utf-8','.js':'text/javascript; charset=utf-8','.css':'text/css; charset=utf-8','.json':'application/json; charset=utf-8','.tsx':'text/plain; charset=utf-8'};
+const types={'.png':'image/png','.jpg':'image/jpeg','.webm':'video/webm','.woff2':'font/woff2','.svg':'image/svg+xml','.mjs':'text/javascript','.html':'text/html; charset=utf-8','.js':'text/javascript; charset=utf-8','.css':'text/css; charset=utf-8','.json':'application/json; charset=utf-8','.tsx':'text/plain; charset=utf-8'};
 const port=Number(process.env.PORT??4173);
 const prefix=process.env.DOCS_PREFIX??'';
 if(!/^(?:\/[\w-]+)*$/.test(prefix))throw Error('Expected a path like /NYC-Tron-UI for DOCS_PREFIX');

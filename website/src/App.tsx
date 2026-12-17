@@ -1,7 +1,7 @@
+import {storyId} from './story-id.mjs';
 import {version as sourceVersion} from "../../packages/ui/package.json";
 import {publishedVersion} from "../guides.mjs";
 import React, { useEffect, useRef } from 'react';
-import { createRoot } from 'react-dom/client';
 import { samples } from './samples.mjs';
 import { Fixture } from './Fixtures';
 import { TextInput, Pressable } from 'react-native';
@@ -38,7 +38,58 @@ function ComponentTitle({symbol}:{symbol:string}) {
     {words.map((word, i) => <Text key={i}>{word}</Text>)}
   </Heading>;
 }
-function ComponentPage({component:c}:any){const hasDemo=c.package==='@nyc-tron/ui'&&(Object.hasOwn(samples,c.symbol)||['Button','Card','TextField','NavigationRail','NavigationShell'].includes(c.symbol));return <><Paragraph className="eyeline">{c.category}</Paragraph><ComponentTitle symbol={c.symbol}/><Paragraph className="intro">{c.description}</Paragraph><View className="badge-row"><Badge>{c.stability??`Proposed ${c.proposedStability}`}</Badge><Badge>{c.ownerConfirmation==='pending'?'Owner confirmation pending':'Owner-confirmed stability'}</Badge></View><Code>{`import { ${c.symbol} } from ${JSON.stringify(c.importPath)};`}</Code><Heading level={2}>Example</Heading>{hasDemo?<Demo name={c.symbol}/>:<Paragraph className="notice">This export needs its documented host and application data. Its example is a declaration-derived starting point; platform runtime verification is not recorded here.</Paragraph>}<Snippet source={c.example.code}/>{c.example.limitations.length?<Section className="notice"><Heading level={3}>Supply application data</Heading>{c.example.limitations.map((p:any)=><Paragraph key={p.prop}>{p.prop}: <Code>{p.type}</Code>. {p.note}</Paragraph>)}</Section>:null}<Paragraph><A href="/guides/installation/">Install in an Expo app</A> · <A href="/guides/theming/">Connect your theme</A> · <A href="/guides/platform-support/">Read platform limits</A></Paragraph><Heading level={2}>Platform support</Heading><View className="platform-list">{Object.entries(c.platforms).map(([p,v]:any)=><Paragraph key={p}><Text className="platform-name">{p}</Text><Badge>{v.status}</Badge></Paragraph>)}</View><Paragraph className="muted">Measured desktop results retain their original archive and date. “Not verified” is an evidence limit; it is separate from the proposed stability promise.</Paragraph><Heading level={2}>Accessibility</Heading>{c.accessibility.notes.map((n:string)=><Paragraph key={n}>{n}</Paragraph>)}<Props variants={c.documentation}/><Heading level={2}>Aliases</Heading>{c.aliases.length?c.aliases.map((a:string)=><Code key={a}>{a}</Code>):<Paragraph>No other public import alias is recorded.</Paragraph>}</>}
+function buttonExample(variant:string){
+  const props:Record<string,string>={
+    default:'title="Save changes"',secondary:'title="Cancel" variant="secondary"',
+    danger:'title="Delete" variant="danger"',ghost:'title="Skip" variant="ghost"',
+    small:'title="Save changes" size="sm"',large:'title="Save changes" size="lg"',
+    disabled:'title="Save changes" disabled',loading:'title="Saving" loading',
+    'with-icon':'title="Add item" icon={<Text accessible={false}>＋</Text>}',
+  };
+  return `import { Button } from "@nyc-tron/ui/components/Button";
+${variant==='with-icon'?'import { Text } from "react-native";\n':''}
+export default function Example() {
+  return <Button ${props[variant]} onPress={() => {}} />;
+}`;
+}
+
+function StoryPanel({component:c}:any){
+  const [variant,setVariant]=React.useState('default');
+  const [dark,setDark]=React.useState(false);
+  const [phone,setPhone]=React.useState(false);
+  const [code,setCode]=React.useState(false);
+  const [revision,reset]=React.useReducer(n=>n+1,0);
+  const id=storyId(c)+'--'+variant;
+  const desktop=['@nyc-tron/macos-appkit','@nyc-tron/windows-fluent-fabric'].includes(c.package);
+  const storybook=base+'/storybook/';
+  const action=(label:string,active:boolean,onPress:()=>void)=>
+    <Pressable key={label} accessibilityRole="button" aria-pressed={active} className={active?'chosen':'option'} onPress={onPress}><Text>{label}</Text></Pressable>;
+  return <Section className="story-panel">
+    <View className="lab-title"><Heading level={2}>{desktop?'Native capture':'Playground'}</Heading>
+      <Link href={storybook+'?path=/story/'+id} target="_blank" rel="noopener noreferrer">Open in Storybook →</Link></View>
+    <View className="story-shell">
+      <View className="choices">
+        {action('Preview',!code,()=>setCode(false))}
+        {action('Code',code,()=>setCode(true))}
+        {!code&&<>
+          {!desktop&&action('Dark',dark,()=>setDark(!dark))}
+          {action('Phone width',phone,()=>setPhone(!phone))}
+          <Pressable accessibilityRole="button" onPress={reset}><Text>Reset</Text></Pressable>
+        </>}
+      </View>
+      {!code&&storyId(c)==='tron-ui-button'&&<View className="choices variants">
+        {['default','secondary','danger','ghost','small','large','disabled','loading','with-icon'].map(v=>action(v.replace('-',' '),v===variant,()=>setVariant(v)))}
+      </View>}
+      <View className={code?'hidden':'story-canvas'}>
+        <iframe key={revision} title={c.symbol+' Storybook preview'} loading="lazy"
+          style={{maxWidth:phone?375:'100%'}}
+          src={storybook+'iframe.html?viewMode=story&id='+id+'&globals=theme:'+(dark?'dark':'light')}/>
+      </View>
+      {code&&<Snippet source={storyId(c)==='tron-ui-button'?buttonExample(variant):c.example.code}/>}
+    </View>
+  </Section>
+}
+function ComponentPage({component:c}:any){return <><Paragraph className="eyeline">{c.category}</Paragraph><ComponentTitle symbol={c.symbol}/><Paragraph className="intro">{c.description}</Paragraph><View className="badge-row"><Badge>{c.stability??`Proposed ${c.proposedStability}`}</Badge><Badge>{c.ownerConfirmation==='pending'?'Owner confirmation pending':'Owner-confirmed stability'}</Badge></View><Code>{`import { ${c.symbol} } from ${JSON.stringify(c.importPath)};`}</Code><StoryPanel key={c.id} component={c}/>{c.example.limitations.length?<Section className="notice"><Heading level={3}>Supply application data</Heading>{c.example.limitations.map((p:any)=><Paragraph key={p.prop}>{p.prop}: <Code>{p.type}</Code>. {p.note}</Paragraph>)}</Section>:null}<Paragraph><A href="/guides/installation/">Install in an Expo app</A> · <A href="/guides/theming/">Connect your theme</A> · <A href="/guides/platform-support/">Read platform limits</A></Paragraph><Heading level={2}>Platform support</Heading><View className="platform-list">{Object.entries(c.platforms).map(([p,v]:any)=><Paragraph key={p}><Text className="platform-name">{p}</Text><Badge>{v.status}</Badge></Paragraph>)}</View><Paragraph className="muted">Measured desktop results retain their original archive and date. “Not verified” is an evidence limit; it is separate from the proposed stability promise.</Paragraph><Heading level={2}>Accessibility</Heading>{c.accessibility.notes.map((n:string)=><Paragraph key={n}>{n}</Paragraph>)}<Props variants={c.documentation}/><Heading level={2}>Aliases</Heading>{c.aliases.length?c.aliases.map((a:string)=><Code key={a}>{a}</Code>):<Paragraph>No other public import alias is recorded.</Paragraph>}</>}
 function Guide({guide:g}:any){return <><Paragraph className="eyeline">Guide</Paragraph><Heading level={1}>{g.title}</Heading><Paragraph className="intro">{g.description}</Paragraph>{g.sections.map((s:any,i:number)=><Section key={i}><Heading level={2}>{s.title}</Heading>{s.paragraphs?.map((p:string)=><Paragraph key={p}>{p}</Paragraph>)}{s.code?<Snippet source={s.code}/>:null}{s.links?.map((l:any)=><Paragraph key={l.href}><A href={l.href}>{l.label}</A></Paragraph>)}</Section>)}</>}
 const buttonSource = `import { useState } from "react";
 import { Button } from "@nyc-tron/ui/components/Button";
@@ -102,7 +153,7 @@ function importLabel(component:{package:string; importPath:string; symbol:string
   const path = component.importPath.slice(component.package.length + 1).replace(/^components\//, '');
   return name + ' · ' + (!path ? 'root' : path === component.symbol ? 'direct' : path);
 }
-function App(){
+export default function App(){
 useEffect(()=>{
   function shortcut(e:KeyboardEvent){
     if((e.metaKey||e.ctrlKey)&&e.key.toLowerCase()==='k'){
@@ -114,5 +165,4 @@ useEffect(()=>{
 const route=select((s:any)=>s.route),index=select((s:any)=>s.index),detail=select((s:any)=>s.detail),query=select((s:any)=>s.query),status=select((s:any)=>s.status),error=select((s:any)=>s.error);const main=useRef<any>(null);
 useEffect(()=>{const pop=()=>state.setState({route:routePath(),detail:null,status:'loading',error:''});addEventListener('popstate',pop);fetch(base+'/data/index.json').then(r=>r.json()).then(index=>state.setState({index})).catch(()=>state.setState({error:'The documentation index could not load. Reload this page.',status:'error'}));return()=>removeEventListener('popstate',pop)},[]);
 useEffect(()=>{const controller=new AbortController();const component=route.match(/^\/components\/([^/]+)\/?$/),guide=route.match(/^\/guides\/([^/]+)\/?$/);if(!component&&!guide){state.setState({status:'ready',detail:null});return()=>controller.abort();}fetch(base+`/data/${component?'components':'guides'}/${(component??guide)![1]}.json`,{signal:controller.signal}).then(r=>{if(!r.ok)throw Error();return r.json()}).then(detail=>{state.setState({detail,status:'ready',error:''});document.title=`${detail.symbol??detail.title} | NYC-Tron UI`;main.current?.focus?.();}).catch(e=>{if(e.name!=='AbortError')state.setState({status:'error',error:'This page could not load. Check the address or browse the component index.'})});return()=>controller.abort();},[route]);
-const q=query.trim().toLowerCase();const rank=(c:any)=>[(q?c.symbol.toLowerCase()===q?0:c.symbol.toLowerCase().startsWith(q)?1:2:(c.stability??c.proposedStability)==='stable'?0:1),c.package==='@nyc-tron/ui'?0:1,c.importPath===c.package?1:0];const components=(index?.components.filter((c:any)=>(c.symbol+' '+c.importPath).toLowerCase().includes(q))??[]).sort((a:any,b:any)=>{const ar=rank(a),br=rank(b);return ar[0]-br[0]||ar[1]-br[1]||ar[2]-br[2]||a.symbol.localeCompare(b.symbol)||a.importPath.localeCompare(b.importPath)});const componentRoute=route.startsWith('/components/');return <Page className="site"><A className="skip-link" href="#content" onPress={undefined}>Skip to content</A><Header className="header"><A className="wordmark" href="/">NYC-Tron <Text>UI</Text></A><Nav className="top-nav" aria-label="Main navigation"><A href="/guides/getting-started/">Guides</A><A href="/components/">Components</A><A href="https://github.com/mikevocalz/NYC-Tron-UI">GitHub</A></Nav><Text className="release">{sourceVersion}</Text></Header><View className="layout"><Aside className="directory"><Paragraph className="directory-label">Documentation</Paragraph><TextInput accessibilityLabel="Search components" placeholder="Search components…" value={query} onChangeText={query=>state.setState({query})} className="search"/><Nav aria-label="Documentation sections" className={query?"hidden":"guide-nav"}>{index?.guides.map((g:any)=><A key={g.slug} href={`/guides/${g.slug}/`}>{g.title}</A>)}</Nav><Paragraph className="directory-label">{query?`${components.length} results`:'Components'}</Paragraph><Nav className="component-nav" aria-label="Component directory">{components.length?components.map((c:any)=><A key={c.id} href={`/components/${c.slug}/`} aria-label={`${c.symbol}, ${c.importPath}`} title={c.importPath} data-current={route===`/components/${c.slug}/`}>{c.symbol}<Text className="import-label">{importLabel(c)}</Text></A>):<Paragraph>No components match. Try a shorter name or clear the search.</Paragraph>}</Nav></Aside><Main id="content" data-component-id={componentRoute?detail?.id:undefined} ref={main} tabIndex={-1} className="content">{error?<><Heading level={1}>Page unavailable</Heading><Paragraph role="alert">{error}</Paragraph><A href="/components/">Browse components</A></>:status==='loading'?<Paragraph aria-live="polite">Loading documentation…</Paragraph>:detail?componentRoute?<ComponentPage component={detail}/>:<Guide guide={detail}/>:route==='/components/'?<><Heading level={1}>Components</Heading><Paragraph className="intro">Browse {index?.components.length??478} public component exports. Aliases stay visible; each page records its {index?.ownerConfirmation==='pending'?'proposed':'confirmed'} stability and measured platforms.</Paragraph><View className="catalog-grid">{components.map((c:any)=><Section key={c.id}><Heading level={2}><A href={`/components/${c.slug}/`}>{c.symbol}</A></Heading><Paragraph className="muted">{c.importPath}</Paragraph><Badge>{c.stability??`Proposed ${c.proposedStability}`}</Badge></Section>)}</View></>:<Home/>}</Main></View><Footer className="footer"><Paragraph>NYC-Tron UI</Paragraph><A href="/guides/versioning/">Versioning policy</A><A href="/guides/changelog/">Changelog</A></Footer><Nav className="mobile-tabs" aria-label="Mobile navigation"><A href="/">Home</A><A href="/guides/getting-started/">Guides</A><A href="/components/">Components</A></Nav></Page>}
-createRoot(document.getElementById('root')!).render(<App/>);
+const q=query.trim().toLowerCase();const rank=(c:any)=>[(q?c.symbol.toLowerCase()===q?0:c.symbol.toLowerCase().startsWith(q)?1:2:(c.stability??c.proposedStability)==='stable'?0:1),c.package==='@nyc-tron/ui'?0:1,c.importPath===c.package?1:0];const components=(index?.components.filter((c:any)=>(c.symbol+' '+c.importPath).toLowerCase().includes(q))??[]).sort((a:any,b:any)=>{const ar=rank(a),br=rank(b);return ar[0]-br[0]||ar[1]-br[1]||ar[2]-br[2]||a.symbol.localeCompare(b.symbol)||a.importPath.localeCompare(b.importPath)});const componentRoute=route.startsWith('/components/');return <Page className="site"><A className="skip-link" href="#content" onPress={undefined}>Skip to content</A><Header className="header"><A className="wordmark" href="/">NYC-Tron <Text>UI</Text></A><Nav className="top-nav" aria-label="Main navigation"><A href="/guides/getting-started/">Guides</A><A href="/components/">Components</A><Link href={base+"/storybook/"}>Storybook</Link><A href="https://github.com/mikevocalz/NYC-Tron-UI">GitHub</A></Nav><Text className="release">{sourceVersion}</Text></Header><View className="layout"><Aside className="directory"><Paragraph className="directory-label">Documentation</Paragraph><TextInput accessibilityLabel="Search components" placeholder="Search components…" value={query} onChangeText={query=>state.setState({query})} className="search"/><Nav aria-label="Documentation sections" className={query?"hidden":"guide-nav"}>{index?.guides.map((g:any)=><A key={g.slug} href={`/guides/${g.slug}/`}>{g.title}</A>)}</Nav><Paragraph className="directory-label">{query?`${components.length} results`:'Components'}</Paragraph><Nav className="component-nav" aria-label="Component directory">{components.length?components.map((c:any)=><A key={c.id} href={`/components/${c.slug}/`} aria-label={`${c.symbol}, ${c.importPath}`} title={c.importPath} data-current={route===`/components/${c.slug}/`}>{c.symbol}<Text className="import-label">{importLabel(c)}</Text></A>):<Paragraph>No components match. Try a shorter name or clear the search.</Paragraph>}</Nav></Aside><Main id="content" data-component-id={componentRoute?detail?.id:undefined} ref={main} tabIndex={-1} className="content">{error?<><Heading level={1}>Page unavailable</Heading><Paragraph role="alert">{error}</Paragraph><A href="/components/">Browse components</A></>:status==='loading'?<Paragraph aria-live="polite">Loading documentation…</Paragraph>:detail?componentRoute?<ComponentPage component={detail}/>:<Guide guide={detail}/>:route==='/components/'?<><Heading level={1}>Components</Heading><Paragraph className="intro">Browse {index?.components.length??478} public component exports. Open a preview to explore the example, source code, {index?.ownerConfirmation==='pending'?'proposed':'confirmed'} stability and measured platforms.</Paragraph><View className="catalog-grid">{components.map((c:any)=><Section key={c.id}><A href={`/components/${c.slug}/`} aria-label={`Preview ${c.symbol} from ${c.importPath}`}><img alt="" loading="lazy" className="preview-tile" width="560" height="340" src={base+"/previews/"+storyId(c)+".jpg"}/></A><Heading level={2}><A href={`/components/${c.slug}/`}>{c.symbol}</A></Heading><Paragraph className="muted">{c.importPath}</Paragraph><Badge>{c.stability??`Proposed ${c.proposedStability}`}</Badge></Section>)}</View></>:<Home/>}</Main></View><Footer className="footer"><Paragraph>NYC-Tron UI</Paragraph><A href="/guides/versioning/">Versioning policy</A><A href="/guides/changelog/">Changelog</A></Footer><Nav className="mobile-tabs" aria-label="Mobile navigation"><A href="/">Home</A><A href="/guides/getting-started/">Guides</A><A href="/components/">Components</A></Nav></Page>}
