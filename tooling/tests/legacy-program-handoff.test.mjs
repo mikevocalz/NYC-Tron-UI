@@ -34,11 +34,23 @@ function preD10Fixture(directory) {
     mkdirSync(join(directory, "packages", name), { recursive: true });
     writeFileSync(join(directory, "packages", name, "package.json"), JSON.stringify(manifest));
   }
+  // The frozen validator resolves W-03 at its historical location. Reconstruct
+  // that one export in this temporary tree using the current window owner.
+  const historicalWindow = "packages/macos-appkit/spark/src/window-chrome.ts";
+  const desktop = "packages/nitro-ui/hosts/desktop";
+  const services = json(desktop + "/package.json").exports["./macos/services"];
+  assert.equal(services.default, "./src/macServices.ts");
+  assert.deepEqual(generateCrossReference(readLegacyProgramSnapshot()).rows["W-03"].importPaths,
+    ["@nyc-tron/desktop/macos/services"]);
   const moved = [];
   const ledger = readLegacyProgramSnapshot();
   for (const source of new Set([...ledger.components, ...ledger.additions].flatMap(row => row.sourceCandidates))) {
     mkdirSync(join(directory, dirname(source)), { recursive: true });
-    if (existsSync(join(root, source))) copyFileSync(join(root, source), join(directory, source));
+    if (source === historicalWindow) {
+      copyFileSync(join(root, desktop, services.default), join(directory, source));
+      writeFileSync(join(directory, dirname(dirname(source)), "package.json"),
+        JSON.stringify({exports: {"./window-chrome": "./dist/window-chrome.js"}}));
+    } else if (existsSync(join(root, source))) copyFileSync(join(root, source), join(directory, source));
     else { moved.push(source); writeFileSync(join(directory, source), "// Moved to @nitro-forge/editor-controls (docs/V1_DECISIONS.md D10).\n"); }
   }
   return moved;

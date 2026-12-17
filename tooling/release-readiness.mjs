@@ -66,7 +66,7 @@ export function verifyReleaseInventory(artifacts, version, { rootDir = root } = 
     .filter(entry => entry.isDirectory() && existsSync(join(packages, entry.name, "package.json")))
     .map(entry => join(packages, entry.name, "package.json"));
   manifests.push(join(packages, "windows-fluent/rnw-fabric/package.json"));
-  manifests.push(join(packages, "macos-appkit/spark/package.json"));
+  manifests.push(join(packages, "nitro-ui/hosts/desktop/package.json"));
   const expected = new Set(manifests.map(path => {
     const manifest = json(path);
     if (!/^@nyc-tron\/[a-z0-9-]+$/.test(manifest.name ?? "") || manifest.version !== version || manifest.private !== true) {

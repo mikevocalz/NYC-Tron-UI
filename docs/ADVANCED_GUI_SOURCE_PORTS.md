@@ -60,7 +60,7 @@ Required adapters: iOS/iPadOS, Android/tablet/Duo, web, macOS, Windows, visionOS
 Meta Quest and PICO. Each has an explicit build + interaction + accessibility + lifecycle
 gate. Browser permission denial and unavailable device hardware must be truthful; required
 editing workflows cannot disappear. Watch and QNX/Linux surfaces need separately scoped APIs.
-Keep Spark (Expo SDK 55 / RN 0.83, per Forge PR #38) separate from the Expo58 host.
+Keep the standalone NitroUI desktop hosts separate from Expo.
 
 For Superlist replace irondash/Flutter engine and message-channel dependencies, implement
 owned native handles, main-thread dispatch, cancellation and teardown. Do not embed Flutter.

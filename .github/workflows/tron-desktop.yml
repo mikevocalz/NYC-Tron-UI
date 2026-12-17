@@ -1,0 +1,133 @@
+name: Tron desktop preview
+on:
+  workflow_call:
+  pull_request:
+    paths:
+      - 'packages/nitro-ui/hosts/desktop/**'
+      - '.github/workflows/tron-desktop.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+defaults:
+  run:
+    working-directory: packages/nitro-ui/hosts/desktop
+jobs:
+  contracts:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+          package-manager-cache: false
+      - run: npm ci --ignore-scripts --legacy-peer-deps
+      - run: npm run typecheck
+      - run: npm test
+      - run: npm run build
+      - run: node ../../../../tooling/api-signatures.mjs --package . --snapshot ../../../../docs/api-signatures-desktop.json
+      - run: node scripts/pack.mjs "$RUNNER_TEMP/desktop-source"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: tron-desktop-source
+          path: ${{ runner.temp }}/desktop-source
+          if-no-files-found: error
+      - run: node tests/bench.mjs > benchmark.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: TronLab-benchmark
+          path: packages/nitro-ui/hosts/desktop/benchmark.json
+          retention-days: 14
+  appkit:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v5
+      - run: swift test --package-path macos
+  fluent:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '10.0.x'
+      - run: dotnet build windows/Smoke/Smoke.csproj -p:Platform=x64 -r win-x64
+  windows-nitro:
+    needs: contracts
+    runs-on: windows-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+          package-manager-cache: false
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: 1.4.5
+      - uses: actions/download-artifact@v4
+        with:
+          name: tron-desktop-source
+          path: ${{ runner.temp }}/desktop-source
+      - name: Build packaged NitroUI app and WinUI bridge
+        shell: pwsh
+        run: |
+          $app = Join-Path $env:RUNNER_TEMP 'TronLab'
+          node scripts/create.mjs windows "$app" "$env:RUNNER_TEMP/desktop-source/nyc-tron-desktop-2.0.0.tgz"
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          Set-Location $app
+          bunx nitro-ui-windows build --jobs 3
+      - name: Launch extracted app and run native checks
+        shell: pwsh
+        run: ./ci/windows.ps1
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: TronLab-Windows
+          path: ${{ runner.temp }}/evidence/windows
+          if-no-files-found: error
+          retention-days: 14
+  macos-nitro:
+    needs: contracts
+    runs-on: xcode-27
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+          package-manager-cache: false
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: 1.4.5
+      - uses: actions/download-artifact@v4
+        with:
+          name: tron-desktop-source
+          path: ${{ runner.temp }}/desktop-source
+      - name: Package release app and exercise AppKit
+        run: bash ci/macos.sh
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: TronLab-macOS
+          path: ${{ runner.temp }}/evidence/mac
+          if-no-files-found: error
+          retention-days: 14
+  tested-package:
+    needs: [contracts, appkit, fluent, windows-nitro, macos-nitro]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+          package-manager-cache: false
+      - uses: actions/download-artifact@v4
+        with:
+          name: tron-desktop-source
+          path: ${{ runner.temp }}/desktop-source
+      - working-directory: .
+        run: node tooling/merge-tested-package.mjs --record-desktop "$RUNNER_TEMP/desktop-source" "$GITHUB_SHA"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: tron-desktop-tested-package
+          path: ${{ runner.temp }}/desktop-source
+          if-no-files-found: error

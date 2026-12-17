@@ -35,7 +35,7 @@ export interface LauncherLabels {
 
 export interface DescribedConfig {
     source: string;
-    kind: "expo" | "spark" | "rnw";
+    kind: "expo" | "nitro-macos" | "rnw";
     platforms: string[];
     identity?: AppIdentity;
     labels: LauncherLabels;
@@ -47,7 +47,7 @@ export interface CheckResult {
     output: string;
 }
 
-/** Reads an Expo app.json or resolved config, a Spark desktop.config.json or an RNW app.json. */
+/** Reads an Expo app.json or resolved config, a NitroUI macos/config.json or an RNW app.json. */
 export declare function describeConfig(path: string): DescribedConfig;
 
 /** Measures each label against every launcher target for its platform. */

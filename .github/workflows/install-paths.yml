@@ -11,11 +11,8 @@ name: NYC-Tron Expo install paths
 # checked-out commit, so the jobs test the candidate's peer ranges. A manual
 # run with a release tag installs that release's tarballs instead.
 #
-# Desktop lanes (V1_DECISIONS D5, decision 2 of 2026-11-12): the Spark and RNW
-# hosts ship React Native below ui's >=0.88 floor. Their consumers install ui
-# with npm and one scoped override, {"@nyc-tron/ui": {"react-native":
-# "$react-native"}}, never --legacy-peer-deps, then build the native app and
-# render Button, which is on both lanes' support lists.
+# The independent RNW consumer tests the scoped React Native override.
+# tron-desktop.yml builds the standalone NitroUI hosts.
 
 on:
   pull_request:
@@ -275,51 +272,6 @@ jobs:
             ${{ runner.temp }}/ip/maestro/
             ${{ runner.temp }}/ip/app/package.json
             ${{ runner.temp }}/ip/app/package-lock.json
-
-  desktop-macos:
-    name: macOS (Spark 0.0.3) npm install with the scoped override, Button rendered
-    needs: packs
-    runs-on: macos-15
-    timeout-minutes: 60
-    env:
-      SPARK_XCODEBUILD_JOBS: '3'
-      DEVELOPER_DIR: /Applications/Xcode_26.2.app/Contents/Developer
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
-        with:
-          node-version: '24.19.0'
-      - uses: actions/download-artifact@v4
-        with:
-          name: install-path-packs
-          path: ${{ runner.temp }}/packs
-      - name: Prepare the Spark consumer with the test driver
-        run: node tooling/macos-appkit/prepare-consumer.mjs "$RUNNER_TEMP/consumer" --native-acceptance --shared-archives "$RUNNER_TEMP/packs"
-      - name: npm install ui with the scoped react-native override; harness renders Button only
-        run: node tooling/desktop-lane/prepare-ui-coverage.mjs "$RUNNER_TEMP/consumer" "$RUNNER_TEMP/packs/nyc-tron-ui-$(node -p "require('./packages/ui/package.json').version").tgz" --lane macos --props "$RUNNER_TEMP/packs/props.json" --install npm --only ./components/Button
-      - name: Build the standalone app
-        working-directory: ${{ runner.temp }}/consumer
-        run: |
-          set -o pipefail
-          mkdir -p "$RUNNER_TEMP/ip"
-          log="$RUNNER_TEMP/ip/build.log"
-          bash "$GITHUB_WORKSPACE/tooling/macos-appkit/build-spark.sh" "$log" || { status=$?; tail -c 32768 "$log"; exit "$status"; }
-      - name: Render Button in the native app
-        run: |
-          node tooling/desktop-lane/run-macos.mjs "$RUNNER_TEMP/consumer" "$RUNNER_TEMP/ip/run"
-          node tooling/install-paths/desktop-render-check.mjs "$RUNNER_TEMP/ip/run" ./components/Button Button "$RUNNER_TEMP/ip/record.json"
-      - uses: actions/upload-artifact@v4
-        if: always()
-        with:
-          name: install-path-spark-0.0.3-macos
-          if-no-files-found: warn
-          retention-days: 14
-          path: |
-            ${{ runner.temp }}/ip/record.json
-            ${{ runner.temp }}/ip/build.log*
-            ${{ runner.temp }}/ip/run/
-            ${{ runner.temp }}/consumer/package.json
-            ${{ runner.temp }}/consumer/package-lock.json
 
   desktop-windows:
     name: Windows (RNW 0.85) npm install with the scoped override, Button rendered

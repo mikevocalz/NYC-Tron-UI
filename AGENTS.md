@@ -25,7 +25,7 @@ native changes. Preserve the existing Moyo and NYC-MON product contracts.
    NavigationView, macOS AppKit controls, iOS SwiftUI and Android Compose are
    separate adapter workstreams. Do not claim them implemented by RN Views.
    Expo Modules v2 only on compatible Expo 58 hosts, Nitro v1 only where ABI
-   verified; Spark SDK 55 desktop must remain isolated.
+   verified. Standalone desktops use NitroUI with one runtime.
 4. **Navigation shell policy, NOT width-only device guesses:**
    ordinary native phone -> bottom tabs; verified foldable/dual-screen/tablet/
    headset -> physical RIGHT rail even in RTL; Windows desktop -> LEFT

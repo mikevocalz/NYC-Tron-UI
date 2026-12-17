@@ -27,7 +27,7 @@ from it.
 | Example | Full name | Launcher name | Config the label comes from |
 | --- | --- | --- | --- |
 | `examples/native-instruments` (Expo, iOS and Android) | NYC-Tron Instruments | Tron Lab | `app.json` `expo.name` |
-| `examples/macos-appkit/spark` (Spark, macOS) | NYC-Tron AppKit Reference | TronAppKit | `desktop.config.json` `name`, which is also the bundle file name (`TronAppKit.app`) that Launchpad and the Dock show; `CFBundleName` "Tron AppKit" only titles the application menu |
+| `examples/nitro-desktop` (macOS) | NYC-Tron Desktop Lab | TronLab | `macos/config.json` product and name |
 | `packages/windows-fluent/rnw-fabric/example` (RNW, Windows) | NYC-Tron WinUI Reference | Tron WinUI | `app.json` `displayName` |
 
 Before this change the instruments app was "NYC-Tron Instruments Demo". It
@@ -35,7 +35,7 @@ measured 162.0 pt on the iOS Home Screen (85 pt box) and 179.1 dp in Launcher3
 (63.6 dp box), and both launchers truncated it: "NYC-TronInstr…" and
 "NYC-Tro…".
 
-Bundle identifiers, the Android package, the Spark `name` (project and bundle
+Bundle identifiers, the Android package, the NitroUI `name` (project and bundle
 name) and the RNW `name` (solution, package and process name) are unchanged.
 CI jobs and evidence receipts look those up.
 
@@ -60,7 +60,7 @@ npx nyc-tron-derive-icons assets/icon.png --out assets/icon --formats android
 ```
 
 Each example keeps only its own formats: native-instruments `android` (iOS
-uses the source directly), Spark `macos`, the RNW example `windows`.
+uses the source directly), NitroUI `macos`, the RNW example `windows`.
 
 | Output | Used by | Notes |
 | --- | --- | --- |
@@ -68,7 +68,7 @@ uses the source directly), Spark `macos`, the RNW example `windows`.
 | `android/adaptive-foreground.png` | Expo `android.adaptiveIcon.foregroundImage` | Source at 72/108 of a transparent 108 dp canvas; set `backgroundColor` to the ground |
 | `android/adaptive-monochrome.png` | `android.adaptiveIcon.monochromeImage` | Glyph only, white, for Android 13 themed icons |
 | `web/favicon.png` | Expo `web.favicon` | 48 px |
-| `macos/AppIcon.icns` | Spark macOS lane | 824 px tile with a 185 px corner on the 1024 grid, 16 to 1024 px |
+| `macos/AppIcon.icns` | NitroUI macOS fixture | 824 px tile with a 185 px corner on the 1024 grid, 16 to 1024 px |
 | `windows/app.ico` | RNW executable | 16, 24, 32, 48, 64, 256 px |
 | `windows/Assets/*.png` | RNW MSIX package | Square44x44Logo (scales and unplated target sizes), Square150x150Logo, Wide310x150Logo, StoreLogo, LockScreenLogo, SplashScreen |
 
@@ -87,18 +87,7 @@ How each lane picks the icon up:
 - **Windows (RNW):** `scripts/prepare-host.mjs` copies the derived files over
   the generated project's images and `.ico` files with the same names, after
   `init-windows`. No generated file is edited by hand.
-- **macOS (Spark 0.0.2): deferred to T4.** Spark's `desktop.config.json` has
-  no icon field, and neither Spark nor `expo-desktop-prebuild-config` 1.1.3
-  sets a macOS icon (`CFBundleIconFile` is written empty). An icon plugin would
-  turn the example into a Spark custom runtime, which changes how the AppKit
-  job builds it. The generated `.icns` stays committed for T4 to wire.
-  Re-checked 2026-11-12 against `@legendapp/spark` 0.0.2 and 0.0.3 (package
-  contents, `schema.json`, the vendored desktop-config validator, whose `macos` keys are
-  `bundleIdentifier`, `buildNumber`, `entitlements`, `infoPlist`,
-  `testDriverInRelease` and `lifecycle`, and the
-  legend.so/spark pages): no icon setting and no `.icns` or asset-catalogue
-  handling exists in either release. The only route is a plugin or a custom
-  runtime, so it stays with T4.
+- **macOS** uses the icon path in the NitroUI fixture. Confirm the generated app separately.
 
 ## Launcher names
 
@@ -116,8 +105,7 @@ Declare both names in the app config. Expo:
 `expo.name` is what Expo writes to `CFBundleDisplayName` and Android
 `app_name`, so it carries the launcher name. Use the full name in store
 listings, About screens and window titles. RNW: a top-level `appIdentity`
-beside `name` and `displayName`. Spark: `desktop.config.json` allows no extra
-keys, so the check reads `appIdentity` from the `app.json` beside it.
+beside `name` and `displayName`. For NitroUI the check reads `macos/config.json` and its parent directory’s `app.json`.
 
 ### Running the check
 
@@ -129,7 +117,7 @@ npx nyc-tron-launcher-check --name "Your Name" --platforms ios,android
 In this repository, `node tooling/app-identity/launcher-label-check.mjs` takes
 the same arguments. It accepts an Expo `app.json`, the output of
 `npx expo config --json` saved to a file (use this when the app has an
-`app.config.js`), a Spark `desktop.config.json` and an RNW `app.json`. Add it
+`app.config.js`), a NitroUI `macos/config.json` and an RNW `app.json`. Add it
 to your CI after installing the archive.
 
 For every launcher the app's platforms reach, it prints PASS with the spare
@@ -201,10 +189,7 @@ How the captures are made (CI only, never on a developer machine):
   Launcher3's all-apps grid, reads frames from `uiautomator dump` and
   measures ink the same way. It also pulls `RobotoStatic-Regular.ttf` from
   the image and checks it against the committed table.
-- **macOS** (`capture/capture-macos.sh`, AppKit job, `continue-on-error`):
-  copies the built Spark app to `/Applications` beside "Tron" and "Tron
-  AppKit Instruments Demo" copies, hovers its Dock icon, pages Launchpad with
-  Cmd-Right and filters it by typing "Tron".
+- **macOS** uses `capture/capture-macos.sh` for manual Dock and launcher measurements. Earlier captures predate TronLab.
 - **Windows** (`capture/capture-windows.ps1`, RNW Fabric job,
   `continue-on-error`): opens Start, clicks All, scrolls to the T entries and
   turns taskbar labels on before launching the packaged example.
@@ -277,18 +262,7 @@ Android boxes came from. They show the old name, not the built app.
   does.
 - **Android:** one line in Launcher3, 63.6 dp at 14 dp Roboto on a 420 dpi
   phone. Other launchers and fonts differ (Pixel Launcher was not measured).
-- **macOS:** Launchpad and the Dock show the bundle file name, which Spark
-  takes from `name` in `desktop.config.json` (`<name>.app`). `CFBundleName`
-  titles the application menu only (Apple caps it at 15 characters). Setting
-  `CFBundleDisplayName` does not help: run 43246515091 (786cb64) built the
-  example with both keys set to "Tron AppKit" and still showed
-  "NYCTr…erence" in Launchpad and "NYCTronAppKitReference" in the Dock
-  tooltip. So the Spark `name` is the launcher label, and it was renamed from
-  `NYCTronAppKitReference` to `TronAppKit` (run 43252017103, b60fddd: one line
-  in both). It cannot hold a space, because `verify-native.mjs` accepts only
-  `[A-Za-z0-9._-]` for the bundle and executable name. The check measures
-  `name` against the 94.5 pt Launchpad box, so a name like
-  `NYCTronAppKitReference` fails with its overflow.
+- **macOS** uses the product name TronLab. Previous Launchpad results describe the former host. The new build needs separate visual verification.
 - **Windows:** Start and the taskbar read the package manifest, not
   `app.json`. `init-windows` writes the project name into both
   `DisplayName` fields of `Package.appxmanifest` and into the window title,

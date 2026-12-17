@@ -5,7 +5,7 @@ import { spawnSync } from 'node:child_process';
 import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { declarationClassifier, generateLibraryManifest, isMainModule, loadCompiler, matchesGeneratedJson, packageDirectories, sourceFingerprint } from '../library-components.mjs';
+import { applyStabilityReview, declarationClassifier, generateLibraryManifest, isMainModule, loadCompiler, matchesGeneratedJson, packageDirectories, sourceFingerprint } from '../library-components.mjs';
 import { workspacePackageNames } from '../workspace-pack-artifact.mjs';
 import { generateCrossReference, movedImports } from '../library-cross-reference.mjs';
 const root = resolve(fileURLToPath(new URL('../..', import.meta.url)));
@@ -15,7 +15,7 @@ const manifest = () => generateLibraryManifest({ rootDir: root, ts });
 
 test('every current component export is inventoried across workspace and desktop packages, without alias loss', () => {
   const m = manifest();
-  const expectedPackages = [...workspacePackageNames(root), '@nyc-tron/macos-appkit', '@nyc-tron/windows-fluent-fabric'].sort();
+  const expectedPackages = [...workspacePackageNames(root), '@nyc-tron/desktop', '@nyc-tron/windows-fluent-fabric'].sort();
   assert.deepEqual(m.packages.map(entry => entry.package).sort(), expectedPackages);
   assert.equal(m.summary.packageCount, expectedPackages.length);
   assert.equal(m.summary.componentCount, m.components.length);
@@ -46,7 +46,21 @@ test('every current component export is inventoried across workspace and desktop
     assert.deepEqual(aa.declarationIdentities, bb.declarationIdentities);
     assert.ok(aa.aliases.includes(bb.id));
   }
-  for (const name of ['@nyc-tron/macos-appkit', '@nyc-tron/windows-fluent-fabric']) assert.ok(m.components.some(e => e.package === name));
+  for (const name of ['@nyc-tron/desktop', '@nyc-tron/windows-fluent-fabric']) assert.ok(m.components.some(e => e.package === name));
+  const desktopIds = m.components.filter(c => c.package === '@nyc-tron/desktop').map(c => c.id);
+  for (const key of ['macos/controls#Button', 'macos/controls#Select', 'macos/controls#TextField',
+    'macos#SystemTray', 'windows#SystemTray', 'KeyboardShortcuts#KeyboardShortcuts']) {
+    assert.ok(desktopIds.includes('@nyc-tron/desktop/' + key), key);
+  }
+  assert.ok(!desktopIds.some(id => id.endsWith('#SplitView') || id.endsWith('#DesktopClipboard')));
+  if (review.v2PreviewScope?.retiredPreviewExports?.length) {
+    const invalid = structuredClone(review);
+    invalid.v2PreviewScope.retiredPreviewExports.push('@nyc-tron/ui#Button');
+    assert.throws(() => applyStabilityReview(m, invalid), /only absent preview exports may be retired/);
+    const duplicate = structuredClone(review);
+    duplicate.v2PreviewScope.retiredPreviewExports.push(duplicate.v2PreviewScope.retiredPreviewExports[0]);
+    assert.throws(() => applyStabilityReview(m, duplicate), /only absent preview exports may be retired/);
+  }
   // docs/desktop-support.json is the dated D5 measurement of the rc.1 archive.
   // Its rows for editor controls stay as recorded; those subpaths left Tron in
   // D10, so they must be absent from the inventory and listed in the migration record.
@@ -140,6 +154,7 @@ test('lookup accounts for baseline and added rows independently and never fabric
     assert.ok(lookup.rows[row.id].ownership.startsWith('external'));
   }
   const recorded = json('docs/library/forge-imports.json');
+  assert.deepEqual(recorded.rows['W-03'].importPaths, ['@nyc-tron/desktop/macos/services']);
   assert.equal(Object.keys(recorded.rows).length, recorded.baselineRows + recorded.addedRows);
   const exports = new Set(packageDirectories(root).flatMap(directory => {
     const pkg = JSON.parse(readFileSync(join(directory, 'package.json')));

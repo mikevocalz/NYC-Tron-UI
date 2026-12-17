@@ -174,7 +174,7 @@ the Android app with Gradle and the iOS app with Xcode, which proves the
 The Expo-backed paths require Expo SDK 58/React Native 0.88 on an actual Expo
 host, with both `expo` and `@expo/ui` installed explicitly. The flat web
 `NativeDropdown` also needs `@expo/ui` for its universal Picker. Never
-install this into the isolated Legend Spark SDK 55/RN0.83 macOS build or RNW
+install this into a standalone NitroUI desktop app or RNW
 0.85/WinUI host; those need their own native adapter packages.
 
 No global theme CSS is installed. The host app keeps its own Tailwind v4,

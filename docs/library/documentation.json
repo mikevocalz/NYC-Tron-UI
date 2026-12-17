@@ -3,11 +3,889 @@
   "verification": {
     "path": "website/generated/verification.json"
   },
-  "manifestSha256": "c1259fe00dd9d0a8cd17d874b49076602fbc6acb7a0aa36c09ee6f9e14cbe42a",
+  "manifestSha256": "ad4b71bfd2d5bcc5aa99e36d07ddc436b18ee6054a08a170f8ac7503f3005f2a",
   "ownerConfirmation": "confirmed",
   "source": "website/src/App.tsx",
-  "componentCount": 214,
+  "componentCount": 234,
   "components": [
+    {
+      "id": "@nyc-tron/desktop/DataGrid#DataGrid",
+      "importPath": "@nyc-tron/desktop/DataGrid",
+      "symbol": "DataGrid",
+      "route": "/components/desktop-datagrid-220d0633e0/",
+      "page": "website/dist/components/desktop-datagrid-220d0633e0/index.html",
+      "pageSource": "website/src/App.tsx",
+      "data": "website/dist/data/components/desktop-datagrid-220d0633e0.json",
+      "propsSources": [
+        {
+          "snapshot": "docs/api-signatures-desktop.json",
+          "declaration": "@nyc-tron/desktop/dist/src/DataGrid.d.ts#DataGrid"
+        }
+      ],
+      "accessibilityNotes": [
+        "Provide a meaningful accessible name for interactive content. Preserve focus order, text scaling and reduced-motion preferences.",
+        "The platform table records measured support, not screen-reader speech or physical input acceptance."
+      ],
+      "stability": "preview",
+      "proposedStability": "preview",
+      "example": "website/generated/examples/desktop-datagrid-220d0633e0.tsx",
+      "pageSha256": "e60b345a42c2f82fdfe6a87b1533beaf76a175f821d7bbb2f3dcf9331d228977",
+      "dataSha256": "7614685a2d51032b12a28f4f256c8b91367c58605e186f4861a143c0ce599f82",
+      "pageSourceSha256": "79839a3811dc064487aba34841b3b57772bfd04f28af27f655ceae168dc8d7cd",
+      "exampleSha256": "56df00eae21c8bb31f2b47c141ad76117ab7ef21720eb2bdf21c9fb96b516a25",
+      "exampleStatus": "platform example; runtime verification pending",
+      "unresolvedExampleProps": []
+    },
+    {
+      "id": "@nyc-tron/desktop/DesktopShell#DesktopShell",
+      "importPath": "@nyc-tron/desktop/DesktopShell",
+      "symbol": "DesktopShell",
+      "route": "/components/desktop-desktopshell-2b0fd745a2/",
+      "page": "website/dist/components/desktop-desktopshell-2b0fd745a2/index.html",
+      "pageSource": "website/src/App.tsx",
+      "data": "website/dist/data/components/desktop-desktopshell-2b0fd745a2.json",
+      "propsSources": [
+        {
+          "snapshot": "docs/api-signatures-desktop.json",
+          "declaration": "@nyc-tron/desktop/dist/src/DesktopShell.d.ts#DesktopShell"
+        }
+      ],
+      "accessibilityNotes": [
+        "Provide a meaningful accessible name for interactive content. Preserve focus order, text scaling and reduced-motion preferences.",
+        "The platform table records measured support, not screen-reader speech or physical input acceptance."
+      ],
+      "stability": "preview",
+      "proposedStability": "preview",
+      "example": "website/generated/examples/desktop-desktopshell-2b0fd745a2.tsx",
+      "pageSha256": "10ba45b2dfadc8ae7b08a5eef5ccc4287dd3dcb27fd9537ef4854823b3cf0e82",
+      "dataSha256": "e6b5547a448de499e40becd1530318b6f1e62f880bb4b78174ba7cb0283b3309",
+      "pageSourceSha256": "79839a3811dc064487aba34841b3b57772bfd04f28af27f655ceae168dc8d7cd",
+      "exampleSha256": "d7b7437d8b62eaaa9e5c8a8c1dc97d27475b8d200064718d1dcd30a8b70bdc9e",
+      "exampleStatus": "platform example; runtime verification pending",
+      "unresolvedExampleProps": []
+    },
+    {
+      "id": "@nyc-tron/desktop/KeyboardShortcuts#KeyboardShortcuts",
+      "importPath": "@nyc-tron/desktop/KeyboardShortcuts",
+      "symbol": "KeyboardShortcuts",
+      "route": "/components/desktop-keyboardshortcuts-47381c0210/",
+      "page": "website/dist/components/desktop-keyboardshortcuts-47381c0210/index.html",
+      "pageSource": "website/src/App.tsx",
+      "data": "website/dist/data/components/desktop-keyboardshortcuts-47381c0210.json",
+      "propsSources": [
+        {
+          "snapshot": "docs/api-signatures-desktop.json",
+          "declaration": "@nyc-tron/desktop/dist/src/KeyboardShortcuts.d.ts#KeyboardShortcuts"
+        }
+      ],
+      "accessibilityNotes": [
+        "Provide a meaningful accessible name for interactive content. Preserve focus order, text scaling and reduced-motion preferences.",
+        "The platform table records measured support, not screen-reader speech or physical input acceptance."
+      ],
+      "stability": "preview",
+      "proposedStability": "preview",
+      "example": "website/generated/examples/desktop-keyboardshortcuts-47381c0210.tsx",
+      "pageSha256": "d9943d898d583023c8e2976d4894cbcb5196eec43d732b28148a293469765c3b",
+      "dataSha256": "2a0c4533e563c1c2b69e6afe21aa5a17dee72095ea0c6e44aaa804c7657fca8e",
+      "pageSourceSha256": "79839a3811dc064487aba34841b3b57772bfd04f28af27f655ceae168dc8d7cd",
+      "exampleSha256": "57ab3fba640c6a97f3637ce42a2f295e287a15893d62bf420df84219fea7a8d5",
+      "exampleStatus": "platform example; runtime verification pending",
+      "unresolvedExampleProps": []
+    },
+    {
+      "id": "@nyc-tron/desktop/lab#DesktopLab",
+      "importPath": "@nyc-tron/desktop/lab",
+      "symbol": "DesktopLab",
+      "route": "/components/desktop-desktoplab-4ec96128b0/",
+      "page": "website/dist/components/desktop-desktoplab-4ec96128b0/index.html",
+      "pageSource": "website/src/App.tsx",
+      "data": "website/dist/data/components/desktop-desktoplab-4ec96128b0.json",
+      "propsSources": [
+        {
+          "snapshot": "docs/api-signatures-desktop.json",
+          "declaration": "@nyc-tron/desktop/dist/lab/index.d.ts#DesktopLab"
+        }
+      ],
+      "accessibilityNotes": [
+        "Provide a meaningful accessible name for interactive content. Preserve focus order, text scaling and reduced-motion preferences.",
+        "The platform table records measured support, not screen-reader speech or physical input acceptance."
+      ],
+      "stability": "preview",
+      "proposedStability": "preview",
+      "example": "website/generated/examples/desktop-desktoplab-4ec96128b0.tsx",
+      "pageSha256": "642e578e5032ce8d1efb004509d823a1ca3716ccb2d61c285dc4317ec53ce129",
+      "dataSha256": "9d57668b3120964863073507214219a8a3c1c3555820bb60051e595aebcfab95",
+      "pageSourceSha256": "79839a3811dc064487aba34841b3b57772bfd04f28af27f655ceae168dc8d7cd",
+      "exampleSha256": "3d9ca05cca34252c3292f3546fedd06e2dfc64b465c4b6b6df5fe0436861bd6f",
+      "exampleStatus": "platform example; runtime verification pending",
+      "unresolvedExampleProps": []
+    },
+    {
+      "id": "@nyc-tron/desktop/macos#MenuBar",
+      "importPath": "@nyc-tron/desktop/macos",
+      "symbol": "MenuBar",
+      "route": "/components/desktop-menubar-8a6ab7cb54/",
+      "page": "website/dist/components/desktop-menubar-8a6ab7cb54/index.html",
+      "pageSource": "website/src/App.tsx",
+      "data": "website/dist/data/components/desktop-menubar-8a6ab7cb54.json",
+      "propsSources": [
+        {
+          "snapshot": "docs/api-signatures-desktop.json",
+          "declaration": "@nyc-tron/desktop/dist/src/macos.d.ts#MenuBar"
+        }
+      ],
+      "accessibilityNotes": [
+        "Provide a meaningful accessible name for interactive content. Preserve focus order, text scaling and reduced-motion preferences.",
+        "The platform table records measured support, not screen-reader speech or physical input acceptance.",
+        "Exercise keyboard focus, activation, disabled state and Escape/dismissal in the consuming app."
+      ],
+      "stability": "preview",
+      "proposedStability": "preview",
+      "example": "website/generated/examples/desktop-menubar-8a6ab7cb54.tsx",
+      "pageSha256": "ba5925374d48f0866c85085129e6ce17963051e1344a5cdec524a4f4cffed343",
+      "dataSha256": "51fc4099dd4cd2b606405ee6ab8edb48651b39eb1e4bcd1f00ec2d574f80d456",
+      "pageSourceSha256": "79839a3811dc064487aba34841b3b57772bfd04f28af27f655ceae168dc8d7cd",
+      "exampleSha256": "6d739b0916549e0cdb8424023a95e8ab21f92248b50311965fb4107122f5e842",
+      "exampleStatus": "platform example; runtime verification pending",
+      "unresolvedExampleProps": []
+    },
+    {
+      "id": "@nyc-tron/desktop/macos#SourceList",
+      "importPath": "@nyc-tron/desktop/macos",
+      "symbol": "SourceList",
+      "route": "/components/desktop-sourcelist-288561368c/",
+      "page": "website/dist/components/desktop-sourcelist-288561368c/index.html",
+      "pageSource": "website/src/App.tsx",
+      "data": "website/dist/data/components/desktop-sourcelist-288561368c.json",
+      "propsSources": [
+        {
+          "snapshot": "docs/api-signatures-desktop.json",
+          "declaration": "@nyc-tron/desktop/dist/src/macos.d.ts#SourceList"
+        }
+      ],
+      "accessibilityNotes": [
+        "Provide a meaningful accessible name for interactive content. Preserve focus order, text scaling and reduced-motion preferences.",
+        "The platform table records measured support, not screen-reader speech or physical input acceptance."
+      ],
+      "stability": "preview",
+      "proposedStability": "preview",
+      "example": "website/generated/examples/desktop-sourcelist-288561368c.tsx",
+      "pageSha256": "5bbbfcedf6b74164bdafbacd323ca2ce53f4deaed4b3d2188d09b63957157541",
+      "dataSha256": "9970d270df29abdfd6b91d1a69535d55ff551fe43c9204c9d173f925f802c187",
+      "pageSourceSha256": "79839a3811dc064487aba34841b3b57772bfd04f28af27f655ceae168dc8d7cd",
+      "exampleSha256": "ceb5545d5a13a3ba916718d3c613220fe483676f5b05c7bec83852a73fc39fd8",
+      "exampleStatus": "platform example; runtime verification pending",
+      "unresolvedExampleProps": []
+    },
+    {
+      "id": "@nyc-tron/desktop/macos#SystemTray",
+      "importPath": "@nyc-tron/desktop/macos",
+      "symbol": "SystemTray",
+      "route": "/components/desktop-systemtray-920e2065f1/",
+      "page": "website/dist/components/desktop-systemtray-920e2065f1/index.html",
+      "pageSource": "website/src/App.tsx",
+      "data": "website/dist/data/components/desktop-systemtray-920e2065f1.json",
+      "propsSources": [
+        {
+          "snapshot": "docs/api-signatures-desktop.json",
+          "declaration": "@nyc-tron/desktop/dist/src/macos.d.ts#SystemTray"
+        }
+      ],
+      "accessibilityNotes": [
+        "Provide a meaningful accessible name for interactive content. Preserve focus order, text scaling and reduced-motion preferences.",
+        "The platform table records measured support, not screen-reader speech or physical input acceptance."
+      ],
+      "stability": "preview",
+      "proposedStability": "preview",
+      "example": "website/generated/examples/desktop-systemtray-920e2065f1.tsx",
+      "pageSha256": "edb4d25a27ecab40280831fb335872f1b649e41055fff49e92125edb3dec0215",
+      "dataSha256": "b4ad1c4bdcef2b1eb3141c6c4182297d3953aa4d470e47b14d7f3ff70fc4f434",
+      "pageSourceSha256": "79839a3811dc064487aba34841b3b57772bfd04f28af27f655ceae168dc8d7cd",
+      "exampleSha256": "d20852354b4eb0b5590e48054809698a040aac9f3a2753fd391293690c18bfad",
+      "exampleStatus": "platform example; runtime verification pending",
+      "unresolvedExampleProps": []
+    },
+    {
+      "id": "@nyc-tron/desktop/macos#WindowToolbar",
+      "importPath": "@nyc-tron/desktop/macos",
+      "symbol": "WindowToolbar",
+      "route": "/components/desktop-windowtoolbar-0e6a45c2bb/",
+      "page": "website/dist/components/desktop-windowtoolbar-0e6a45c2bb/index.html",
+      "pageSource": "website/src/App.tsx",
+      "data": "website/dist/data/components/desktop-windowtoolbar-0e6a45c2bb.json",
+      "propsSources": [
+        {
+          "snapshot": "docs/api-signatures-desktop.json",
+          "declaration": "@nyc-tron/desktop/dist/src/macos.d.ts#WindowToolbar"
+        }
+      ],
+      "accessibilityNotes": [
+        "Provide a meaningful accessible name for interactive content. Preserve focus order, text scaling and reduced-motion preferences.",
+        "The platform table records measured support, not screen-reader speech or physical input acceptance.",
+        "Exercise keyboard focus, activation, disabled state and Escape/dismissal in the consuming app."
+      ],
+      "stability": "preview",
+      "proposedStability": "preview",
+      "example": "website/generated/examples/desktop-windowtoolbar-0e6a45c2bb.tsx",
+      "pageSha256": "46861a4d7fb8cc02b520fbf05774c8526dc454d71e89693006a0c29c9ef72d3d",
+      "dataSha256": "be7881f8c08652af9dfd3b3ebe009c2ca12ddf9115f4090ec9941b3e3c124855",
+      "pageSourceSha256": "79839a3811dc064487aba34841b3b57772bfd04f28af27f655ceae168dc8d7cd",
+      "exampleSha256": "23b8de56f69b975124cfffe20ab05b12465b09e82de29e07e180b0f3d69572b3",
+      "exampleStatus": "platform example; runtime verification pending",
+      "unresolvedExampleProps": []
+    },
+    {
+      "id": "@nyc-tron/desktop/macos/controls#Button",
+      "importPath": "@nyc-tron/desktop/macos/controls",
+      "symbol": "Button",
+      "route": "/components/desktop-button-213753503a/",
+      "page": "website/dist/components/desktop-button-213753503a/index.html",
+      "pageSource": "website/src/App.tsx",
+      "data": "website/dist/data/components/desktop-button-213753503a.json",
+      "propsSources": [
+        {
+          "snapshot": "docs/api-signatures-desktop.json",
+          "declaration": "nitro-ui-desktop@0.0.10/src/controls/Button.tsx#Button"
+        }
+      ],
+      "accessibilityNotes": [
+        "Provide a meaningful accessible name for interactive content. Preserve focus order, text scaling and reduced-motion preferences.",
+        "The platform table records measured support, not screen-reader speech or physical input acceptance.",
+        "Exercise keyboard focus, activation, disabled state and Escape/dismissal in the consuming app."
+      ],
+      "stability": "preview",
+      "proposedStability": "preview",
+      "example": "website/generated/examples/desktop-button-213753503a.tsx",
+      "pageSha256": "ea6ce6db1d2fbda1e7c33d1cd2d91a0f4a94bb229066f24241c7567fffb2c238",
+      "dataSha256": "eab32f1891a9ed8e4a2baba81c02ffbf8b508b0ca552073a857ee4e54049ceb9",
+      "pageSourceSha256": "79839a3811dc064487aba34841b3b57772bfd04f28af27f655ceae168dc8d7cd",
+      "exampleSha256": "52100e91c469ce672adb29b39bc4d015d13b551fd82aef41c4d92e9c9d398c18",
+      "exampleStatus": "platform example; runtime verification pending",
+      "unresolvedExampleProps": []
+    },
+    {
+      "id": "@nyc-tron/desktop/macos/controls#Checkbox",
+      "importPath": "@nyc-tron/desktop/macos/controls",
+      "symbol": "Checkbox",
+      "route": "/components/desktop-checkbox-4d1ea6ce70/",
+      "page": "website/dist/components/desktop-checkbox-4d1ea6ce70/index.html",
+      "pageSource": "website/src/App.tsx",
+      "data": "website/dist/data/components/desktop-checkbox-4d1ea6ce70.json",
+      "propsSources": [
+        {
+          "snapshot": "docs/api-signatures-desktop.json",
+          "declaration": "nitro-ui-desktop@0.0.10/src/controls/SelectionControls.tsx#Checkbox"
+        }
+      ],
+      "accessibilityNotes": [
+        "Provide a meaningful accessible name for interactive content. Preserve focus order, text scaling and reduced-motion preferences.",
+        "The platform table records measured support, not screen-reader speech or physical input acceptance."
+      ],
+      "stability": "preview",
+      "proposedStability": "preview",
+      "example": "website/generated/examples/desktop-checkbox-4d1ea6ce70.tsx",
+      "pageSha256": "d5938f1dbc3cd75d6519b85185b527fdd16b8cc0370d9956e30e8d86bd3f52e4",
+      "dataSha256": "4ce16af0de32f3e3bdebede7194b5c8b82e99a626a9374bcc2fd760ee5459782",
+      "pageSourceSha256": "79839a3811dc064487aba34841b3b57772bfd04f28af27f655ceae168dc8d7cd",
+      "exampleSha256": "cffab3bdd4cc77cbe17099f9807eeb7fca93dee36198078373db51f5c1be19d0",
+      "exampleStatus": "platform example; runtime verification pending",
+      "unresolvedExampleProps": []
+    },
+    {
+      "id": "@nyc-tron/desktop/macos/controls#ColorWell",
+      "importPath": "@nyc-tron/desktop/macos/controls",
+      "symbol": "ColorWell",
+      "route": "/components/desktop-colorwell-85cac2ad73/",
+      "page": "website/dist/components/desktop-colorwell-85cac2ad73/index.html",
+      "pageSource": "website/src/App.tsx",
+      "data": "website/dist/data/components/desktop-colorwell-85cac2ad73.json",
+      "propsSources": [
+        {
+          "snapshot": "docs/api-signatures-desktop.json",
+          "declaration": "nitro-ui-desktop@0.0.10/src/controls/Pickers.tsx#ColorWell"
+        }
+      ],
+      "accessibilityNotes": [
+        "Provide a meaningful accessible name for interactive content. Preserve focus order, text scaling and reduced-motion preferences.",
+        "The platform table records measured support, not screen-reader speech or physical input acceptance."
+      ],
+      "stability": "preview",
+      "proposedStability": "preview",
+      "example": "website/generated/examples/desktop-colorwell-85cac2ad73.tsx",
+      "pageSha256": "5a461044a651ff82ff9bbc8cd2b2c32195504b37125716ea4fcdb51d3326f19a",
+      "dataSha256": "bb5118a3b0e968522a5c10ab65bed93e833ab9f3da5339b2f64b9cc8c612a935",
+      "pageSourceSha256": "79839a3811dc064487aba34841b3b57772bfd04f28af27f655ceae168dc8d7cd",
+      "exampleSha256": "d7d96a7b229424e3cc22fb55566baee4fe11dd883f0b200a60885f73b293893f",
+      "exampleStatus": "platform example; runtime verification pending",
+      "unresolvedExampleProps": []
+    },
+    {
+      "id": "@nyc-tron/desktop/macos/controls#ComboBox",
+      "importPath": "@nyc-tron/desktop/macos/controls",
+      "symbol": "ComboBox",
+      "route": "/components/desktop-combobox-418c4f1665/",
+      "page": "website/dist/components/desktop-combobox-418c4f1665/index.html",
+      "pageSource": "website/src/App.tsx",
+      "data": "website/dist/data/components/desktop-combobox-418c4f1665.json",
+      "propsSources": [
+        {
+          "snapshot": "docs/api-signatures-desktop.json",
+          "declaration": "nitro-ui-desktop@0.0.10/src/controls/Pickers.tsx#ComboBox"
+        }
+      ],
+      "accessibilityNotes": [
+        "Provide a meaningful accessible name for interactive content. Preserve focus order, text scaling and reduced-motion preferences.",
+        "The platform table records measured support, not screen-reader speech or physical input acceptance."
+      ],
+      "stability": "preview",
+      "proposedStability": "preview",
+      "example": "website/generated/examples/desktop-combobox-418c4f1665.tsx",
+      "pageSha256": "61ed458c10459d4fd2b974e634c7e5606489cbb8e7edb963e28410d717e0f216",
+      "dataSha256": "52fdbed0af4270c3dcd8a3944cb7131fa2bf007b8b767e18c119d69724d8544d",
+      "pageSourceSha256": "79839a3811dc064487aba34841b3b57772bfd04f28af27f655ceae168dc8d7cd",
+      "exampleSha256": "cc286eba41095d022216d9d6f176f854b6a85d8118e459d1867c55d40d476cc6",
+      "exampleStatus": "platform example; runtime verification pending",
+      "unresolvedExampleProps": []
+    },
+    {
+      "id": "@nyc-tron/desktop/macos/controls#DatePicker",
+      "importPath": "@nyc-tron/desktop/macos/controls",
+      "symbol": "DatePicker",
+      "route": "/components/desktop-datepicker-6ac8027190/",
+      "page": "website/dist/components/desktop-datepicker-6ac8027190/index.html",
+      "pageSource": "website/src/App.tsx",
+      "data": "website/dist/data/components/desktop-datepicker-6ac8027190.json",
+      "propsSources": [
+        {
+          "snapshot": "docs/api-signatures-desktop.json",
+          "declaration": "nitro-ui-desktop@0.0.10/src/controls/Pickers.tsx#DatePicker"
+        }
+      ],
+      "accessibilityNotes": [
+        "Provide a meaningful accessible name for interactive content. Preserve focus order, text scaling and reduced-motion preferences.",
+        "The platform table records measured support, not screen-reader speech or physical input acceptance.",
+        "Keep the visible label associated with the control. Announce value and validation changes; offer a keyboard or non-drag alternative."
+      ],
+      "stability": "preview",
+      "proposedStability": "preview",
+      "example": "website/generated/examples/desktop-datepicker-6ac8027190.tsx",
+      "pageSha256": "6d56c1e1e5944e0c802f308a42d83d66cfb5630866d001171e74282906528218",
+      "dataSha256": "e3bf326efae3c8c7425c139384cf6ba1ee7607d24b42f31266426a8a74109692",
+      "pageSourceSha256": "79839a3811dc064487aba34841b3b57772bfd04f28af27f655ceae168dc8d7cd",
+      "exampleSha256": "be6563e5cb26650051f2277cafa7bf914e3944d5c194d6e8b01de127bb51dbed",
+      "exampleStatus": "platform example; runtime verification pending",
+      "unresolvedExampleProps": []
+    },
+    {
+      "id": "@nyc-tron/desktop/macos/controls#DragDropView",
+      "importPath": "@nyc-tron/desktop/macos/controls",
+      "symbol": "DragDropView",
+      "route": "/components/desktop-dragdropview-b6183cd0c1/",
+      "page": "website/dist/components/desktop-dragdropview-b6183cd0c1/index.html",
+      "pageSource": "website/src/App.tsx",
+      "data": "website/dist/data/components/desktop-dragdropview-b6183cd0c1.json",
+      "propsSources": [
+        {
+          "snapshot": "docs/api-signatures-desktop.json",
+          "declaration": "@nyc-tron/desktop/dist/src/macControls.d.ts#DragDropView"
+        }
+      ],
+      "accessibilityNotes": [
+        "Provide a meaningful accessible name for interactive content. Preserve focus order, text scaling and reduced-motion preferences.",
+        "The platform table records measured support, not screen-reader speech or physical input acceptance."
+      ],
+      "stability": "preview",
+      "proposedStability": "preview",
+      "example": "website/generated/examples/desktop-dragdropview-b6183cd0c1.tsx",
+      "pageSha256": "fcb0c09d333f166cb06d7f252aafe8cdc3f78178e5b8354a34b39774d1080830",
+      "dataSha256": "1513d05a19978fa18bbc3a45825d25b425b53a0ee65fbb069f0c968b00c00db9",
+      "pageSourceSha256": "79839a3811dc064487aba34841b3b57772bfd04f28af27f655ceae168dc8d7cd",
+      "exampleSha256": "aeb62503294958f566db83928428a3ace5c9d59aa2bc53c0e41daf04b9a6c008",
+      "exampleStatus": "platform example; runtime verification pending",
+      "unresolvedExampleProps": []
+    },
+    {
+      "id": "@nyc-tron/desktop/macos/controls#ProgressIndicator",
+      "importPath": "@nyc-tron/desktop/macos/controls",
+      "symbol": "ProgressIndicator",
+      "route": "/components/desktop-progressindicator-e5ec5747ad/",
+      "page": "website/dist/components/desktop-progressindicator-e5ec5747ad/index.html",
+      "pageSource": "website/src/App.tsx",
+      "data": "website/dist/data/components/desktop-progressindicator-e5ec5747ad.json",
+      "propsSources": [
+        {
+          "snapshot": "docs/api-signatures-desktop.json",
+          "declaration": "nitro-ui-desktop@0.0.10/src/controls/ValueControls.tsx#ProgressIndicator"
+        }
+      ],
+      "accessibilityNotes": [
+        "Provide a meaningful accessible name for interactive content. Preserve focus order, text scaling and reduced-motion preferences.",
+        "The platform table records measured support, not screen-reader speech or physical input acceptance."
+      ],
+      "stability": "preview",
+      "proposedStability": "preview",
+      "example": "website/generated/examples/desktop-progressindicator-e5ec5747ad.tsx",
+      "pageSha256": "c68c958074e98047bc9e3bbc19474cf6d0ce2ab8eb6e0f10ba91cffcada7b5c4",
+      "dataSha256": "b72b4a42190feb048c09805609310978bbcd9bb4c45b5ffe4e70aa15501b2f98",
+      "pageSourceSha256": "79839a3811dc064487aba34841b3b57772bfd04f28af27f655ceae168dc8d7cd",
+      "exampleSha256": "f6807ca52414431bf89c7ebf90f9759551923a1a7c408abb9e694a0572d5b240",
+      "exampleStatus": "platform example; runtime verification pending",
+      "unresolvedExampleProps": []
+    },
+    {
+      "id": "@nyc-tron/desktop/macos/controls#RadioGroup",
+      "importPath": "@nyc-tron/desktop/macos/controls",
+      "symbol": "RadioGroup",
+      "route": "/components/desktop-radiogroup-eb79f6b3ea/",
+      "page": "website/dist/components/desktop-radiogroup-eb79f6b3ea/index.html",
+      "pageSource": "website/src/App.tsx",
+      "data": "website/dist/data/components/desktop-radiogroup-eb79f6b3ea.json",
+      "propsSources": [
+        {
+          "snapshot": "docs/api-signatures-desktop.json",
+          "declaration": "nitro-ui-desktop@0.0.10/src/controls/SelectionControls.tsx#RadioGroup"
+        }
+      ],
+      "accessibilityNotes": [
+        "Provide a meaningful accessible name for interactive content. Preserve focus order, text scaling and reduced-motion preferences.",
+        "The platform table records measured support, not screen-reader speech or physical input acceptance."
+      ],
+      "stability": "preview",
+      "proposedStability": "preview",
+      "example": "website/generated/examples/desktop-radiogroup-eb79f6b3ea.tsx",
+      "pageSha256": "4bbd1fe66521ceaba11ec2d481bcc16af7f0dce6df8c63f3ac006ecd84683773",
+      "dataSha256": "40d8b998e39b011b7a96eca8c160e52355a939fd7c46487b87828cd3eb682307",
+      "pageSourceSha256": "79839a3811dc064487aba34841b3b57772bfd04f28af27f655ceae168dc8d7cd",
+      "exampleSha256": "83d60b2a7328504e76334940a940d9817ecaa9c50494f35efc482b3868939ace",
+      "exampleStatus": "platform example; runtime verification pending",
+      "unresolvedExampleProps": []
+    },
+    {
+      "id": "@nyc-tron/desktop/macos/controls#SearchField",
+      "importPath": "@nyc-tron/desktop/macos/controls",
+      "symbol": "SearchField",
+      "route": "/components/desktop-searchfield-20d88b0105/",
+      "page": "website/dist/components/desktop-searchfield-20d88b0105/index.html",
+      "pageSource": "website/src/App.tsx",
+      "data": "website/dist/data/components/desktop-searchfield-20d88b0105.json",
+      "propsSources": [
+        {
+          "snapshot": "docs/api-signatures-desktop.json",
+          "declaration": "nitro-ui-desktop@0.0.10/src/controls/Pickers.tsx#SearchField"
+        }
+      ],
+      "accessibilityNotes": [
+        "Provide a meaningful accessible name for interactive content. Preserve focus order, text scaling and reduced-motion preferences.",
+        "The platform table records measured support, not screen-reader speech or physical input acceptance.",
+        "Keep the visible label associated with the control. Announce value and validation changes; offer a keyboard or non-drag alternative."
+      ],
+      "stability": "preview",
+      "proposedStability": "preview",
+      "example": "website/generated/examples/desktop-searchfield-20d88b0105.tsx",
+      "pageSha256": "a32f97af633fa99ff053659a2501abe2d957f522b0a217de233848c8bf980db8",
+      "dataSha256": "d1d41113550718318f3d77ca89946e720f15d613b183de9f660984dbe214d6a4",
+      "pageSourceSha256": "79839a3811dc064487aba34841b3b57772bfd04f28af27f655ceae168dc8d7cd",
+      "exampleSha256": "956bbc0a6d018dce78feec6ccd9ecaffb079cdd63a822d8ed8b6a2d687a00292",
+      "exampleStatus": "platform example; runtime verification pending",
+      "unresolvedExampleProps": []
+    },
+    {
+      "id": "@nyc-tron/desktop/macos/controls#SegmentedControl",
+      "importPath": "@nyc-tron/desktop/macos/controls",
+      "symbol": "SegmentedControl",
+      "route": "/components/desktop-segmentedcontrol-0e56af8876/",
+      "page": "website/dist/components/desktop-segmentedcontrol-0e56af8876/index.html",
+      "pageSource": "website/src/App.tsx",
+      "data": "website/dist/data/components/desktop-segmentedcontrol-0e56af8876.json",
+      "propsSources": [
+        {
+          "snapshot": "docs/api-signatures-desktop.json",
+          "declaration": "nitro-ui-desktop@0.0.10/src/controls/SegmentedControl.tsx#SegmentedControl"
+        }
+      ],
+      "accessibilityNotes": [
+        "Provide a meaningful accessible name for interactive content. Preserve focus order, text scaling and reduced-motion preferences.",
+        "The platform table records measured support, not screen-reader speech or physical input acceptance."
+      ],
+      "stability": "preview",
+      "proposedStability": "preview",
+      "example": "website/generated/examples/desktop-segmentedcontrol-0e56af8876.tsx",
+      "pageSha256": "934f3d8405b9fa6bba4e50e7ad68aa4a73cba8aee395bf2860fb2be0eef8b305",
+      "dataSha256": "f39a87c09ad969c767e4d1d1af7b4dd8b003325a59427d902e59ca01a4696afd",
+      "pageSourceSha256": "79839a3811dc064487aba34841b3b57772bfd04f28af27f655ceae168dc8d7cd",
+      "exampleSha256": "32aaed591fdd1da7733f80d760b7facbb0ebdd374f51f1161aeb9ea2ccfcec6f",
+      "exampleStatus": "platform example; runtime verification pending",
+      "unresolvedExampleProps": []
+    },
+    {
+      "id": "@nyc-tron/desktop/macos/controls#Select",
+      "importPath": "@nyc-tron/desktop/macos/controls",
+      "symbol": "Select",
+      "route": "/components/desktop-select-f9f49d4d65/",
+      "page": "website/dist/components/desktop-select-f9f49d4d65/index.html",
+      "pageSource": "website/src/App.tsx",
+      "data": "website/dist/data/components/desktop-select-f9f49d4d65.json",
+      "propsSources": [
+        {
+          "snapshot": "docs/api-signatures-desktop.json",
+          "declaration": "nitro-ui-desktop@0.0.10/src/controls/Pickers.tsx#PopUpButton"
+        }
+      ],
+      "accessibilityNotes": [
+        "Provide a meaningful accessible name for interactive content. Preserve focus order, text scaling and reduced-motion preferences.",
+        "The platform table records measured support, not screen-reader speech or physical input acceptance.",
+        "Exercise keyboard focus, activation, disabled state and Escape/dismissal in the consuming app."
+      ],
+      "stability": "preview",
+      "proposedStability": "preview",
+      "example": "website/generated/examples/desktop-select-f9f49d4d65.tsx",
+      "pageSha256": "3fbd66373251dd6641268031e74aa5a3db439b4629c2746df6c972134b31a2ad",
+      "dataSha256": "69a8cef743ce44aa58c9886d283a22b2aa1c49cfe6b99c72404b80c36d2404be",
+      "pageSourceSha256": "79839a3811dc064487aba34841b3b57772bfd04f28af27f655ceae168dc8d7cd",
+      "exampleSha256": "f7dce63165a39e06318e3c6274339c7d3065de55e6507c0d342b08108c59a86e",
+      "exampleStatus": "platform example; runtime verification pending",
+      "unresolvedExampleProps": []
+    },
+    {
+      "id": "@nyc-tron/desktop/macos/controls#Sidebar",
+      "importPath": "@nyc-tron/desktop/macos/controls",
+      "symbol": "Sidebar",
+      "route": "/components/desktop-sidebar-0fd62a7cde/",
+      "page": "website/dist/components/desktop-sidebar-0fd62a7cde/index.html",
+      "pageSource": "website/src/App.tsx",
+      "data": "website/dist/data/components/desktop-sidebar-0fd62a7cde.json",
+      "propsSources": [
+        {
+          "snapshot": "docs/api-signatures-desktop.json",
+          "declaration": "@nyc-tron/desktop/dist/src/macos.d.ts#SourceList"
+        }
+      ],
+      "accessibilityNotes": [
+        "Provide a meaningful accessible name for interactive content. Preserve focus order, text scaling and reduced-motion preferences.",
+        "The platform table records measured support, not screen-reader speech or physical input acceptance."
+      ],
+      "stability": "preview",
+      "proposedStability": "preview",
+      "example": "website/generated/examples/desktop-sidebar-0fd62a7cde.tsx",
+      "pageSha256": "1d8d5a57766efbc9f1727aecb923ea8c76f5e870040c6a7356845b7488234a10",
+      "dataSha256": "6d6e15a10a1e7837f9b6a9b559a9bf4e75d328c85cf45c1e73ad289aa2f3e5f3",
+      "pageSourceSha256": "79839a3811dc064487aba34841b3b57772bfd04f28af27f655ceae168dc8d7cd",
+      "exampleSha256": "10b68b51064fb23266ba1339d54968272fbbca4f5a88aed93982ac40a002d248",
+      "exampleStatus": "platform example; runtime verification pending",
+      "unresolvedExampleProps": []
+    },
+    {
+      "id": "@nyc-tron/desktop/macos/controls#Slider",
+      "importPath": "@nyc-tron/desktop/macos/controls",
+      "symbol": "Slider",
+      "route": "/components/desktop-slider-378134d460/",
+      "page": "website/dist/components/desktop-slider-378134d460/index.html",
+      "pageSource": "website/src/App.tsx",
+      "data": "website/dist/data/components/desktop-slider-378134d460.json",
+      "propsSources": [
+        {
+          "snapshot": "docs/api-signatures-desktop.json",
+          "declaration": "nitro-ui-desktop@0.0.10/src/controls/ValueControls.tsx#Slider"
+        }
+      ],
+      "accessibilityNotes": [
+        "Provide a meaningful accessible name for interactive content. Preserve focus order, text scaling and reduced-motion preferences.",
+        "The platform table records measured support, not screen-reader speech or physical input acceptance.",
+        "Keep the visible label associated with the control. Announce value and validation changes; offer a keyboard or non-drag alternative."
+      ],
+      "stability": "preview",
+      "proposedStability": "preview",
+      "example": "website/generated/examples/desktop-slider-378134d460.tsx",
+      "pageSha256": "9a3867dbcc4a18407f73c6f4dd09f6df5f574e26c0a501e69c8fdcb3ae10ae3a",
+      "dataSha256": "b4989f2df86cc6362dde640be61df5e4803276ccc23bc1eae12d90ce7ed85580",
+      "pageSourceSha256": "79839a3811dc064487aba34841b3b57772bfd04f28af27f655ceae168dc8d7cd",
+      "exampleSha256": "7b41e7bf64facc390019665d9294d19d2d0af958b65887ff5f4d4322d2a34b45",
+      "exampleStatus": "platform example; runtime verification pending",
+      "unresolvedExampleProps": []
+    },
+    {
+      "id": "@nyc-tron/desktop/macos/controls#Stepper",
+      "importPath": "@nyc-tron/desktop/macos/controls",
+      "symbol": "Stepper",
+      "route": "/components/desktop-stepper-81458405bb/",
+      "page": "website/dist/components/desktop-stepper-81458405bb/index.html",
+      "pageSource": "website/src/App.tsx",
+      "data": "website/dist/data/components/desktop-stepper-81458405bb.json",
+      "propsSources": [
+        {
+          "snapshot": "docs/api-signatures-desktop.json",
+          "declaration": "nitro-ui-desktop@0.0.10/src/controls/ValueControls.tsx#Stepper"
+        }
+      ],
+      "accessibilityNotes": [
+        "Provide a meaningful accessible name for interactive content. Preserve focus order, text scaling and reduced-motion preferences.",
+        "The platform table records measured support, not screen-reader speech or physical input acceptance."
+      ],
+      "stability": "preview",
+      "proposedStability": "preview",
+      "example": "website/generated/examples/desktop-stepper-81458405bb.tsx",
+      "pageSha256": "add20db4a6aed5e176395bc54a7c07a6dac9d3125bdc085bdea045021362dfa8",
+      "dataSha256": "115323a11cbb857e3768f94da196bcb9147709fbff7051c8766b4f8e7734bf62",
+      "pageSourceSha256": "79839a3811dc064487aba34841b3b57772bfd04f28af27f655ceae168dc8d7cd",
+      "exampleSha256": "7297a5dfc51a2b9505fcb7ad33b691b62d2fcbdde82df2d6e77aba6e3ac5e921",
+      "exampleStatus": "platform example; runtime verification pending",
+      "unresolvedExampleProps": []
+    },
+    {
+      "id": "@nyc-tron/desktop/macos/controls#Switch",
+      "importPath": "@nyc-tron/desktop/macos/controls",
+      "symbol": "Switch",
+      "route": "/components/desktop-switch-ebc21509c1/",
+      "page": "website/dist/components/desktop-switch-ebc21509c1/index.html",
+      "pageSource": "website/src/App.tsx",
+      "data": "website/dist/data/components/desktop-switch-ebc21509c1.json",
+      "propsSources": [
+        {
+          "snapshot": "docs/api-signatures-desktop.json",
+          "declaration": "nitro-ui-desktop@0.0.10/src/controls/SelectionControls.tsx#Switch"
+        }
+      ],
+      "accessibilityNotes": [
+        "Provide a meaningful accessible name for interactive content. Preserve focus order, text scaling and reduced-motion preferences.",
+        "The platform table records measured support, not screen-reader speech or physical input acceptance."
+      ],
+      "stability": "preview",
+      "proposedStability": "preview",
+      "example": "website/generated/examples/desktop-switch-ebc21509c1.tsx",
+      "pageSha256": "7df8ba83bc715c76e461fd6f728dbf922f21dd977a23624bab5d2098397b6444",
+      "dataSha256": "5b87406543996041314b012960a19726dda3bf8d79c973b38abe7862062e1b97",
+      "pageSourceSha256": "79839a3811dc064487aba34841b3b57772bfd04f28af27f655ceae168dc8d7cd",
+      "exampleSha256": "a90b91b88388a421ab5cdcd80f7ba95ab14216f72a0a82c282c5a3ebfbdd0a53",
+      "exampleStatus": "platform example; runtime verification pending",
+      "unresolvedExampleProps": []
+    },
+    {
+      "id": "@nyc-tron/desktop/macos/controls#TextField",
+      "importPath": "@nyc-tron/desktop/macos/controls",
+      "symbol": "TextField",
+      "route": "/components/desktop-textfield-d3e177922a/",
+      "page": "website/dist/components/desktop-textfield-d3e177922a/index.html",
+      "pageSource": "website/src/App.tsx",
+      "data": "website/dist/data/components/desktop-textfield-d3e177922a.json",
+      "propsSources": [
+        {
+          "snapshot": "docs/api-signatures-desktop.json",
+          "declaration": "nitro-ui-renderer@0.6.1/src/components/TextInput/TextInput.tsx#TextInput"
+        }
+      ],
+      "accessibilityNotes": [
+        "Provide a meaningful accessible name for interactive content. Preserve focus order, text scaling and reduced-motion preferences.",
+        "The platform table records measured support, not screen-reader speech or physical input acceptance.",
+        "Keep the visible label associated with the control. Announce value and validation changes; offer a keyboard or non-drag alternative."
+      ],
+      "stability": "preview",
+      "proposedStability": "preview",
+      "example": "website/generated/examples/desktop-textfield-d3e177922a.tsx",
+      "pageSha256": "c7dea424fe2f646b3a20e5962e04a6587a636f8c4d765b51233426f3591cb463",
+      "dataSha256": "61068e8989e5b165d4bef2f8186b88907cb1531acc848f5d5f8f99e258605388",
+      "pageSourceSha256": "79839a3811dc064487aba34841b3b57772bfd04f28af27f655ceae168dc8d7cd",
+      "exampleSha256": "815dca87e413b11e4446bf62665e843f52715d597589e80f0d6ff0e303a952b7",
+      "exampleStatus": "platform example; runtime verification pending",
+      "unresolvedExampleProps": []
+    },
+    {
+      "id": "@nyc-tron/desktop/macos/controls#Tooltip",
+      "importPath": "@nyc-tron/desktop/macos/controls",
+      "symbol": "Tooltip",
+      "route": "/components/desktop-tooltip-86131543fe/",
+      "page": "website/dist/components/desktop-tooltip-86131543fe/index.html",
+      "pageSource": "website/src/App.tsx",
+      "data": "website/dist/data/components/desktop-tooltip-86131543fe.json",
+      "propsSources": [
+        {
+          "snapshot": "docs/api-signatures-desktop.json",
+          "declaration": "@nyc-tron/desktop/dist/src/macControls.d.ts#Tooltip"
+        }
+      ],
+      "accessibilityNotes": [
+        "Provide a meaningful accessible name for interactive content. Preserve focus order, text scaling and reduced-motion preferences.",
+        "The platform table records measured support, not screen-reader speech or physical input acceptance."
+      ],
+      "stability": "preview",
+      "proposedStability": "preview",
+      "example": "website/generated/examples/desktop-tooltip-86131543fe.tsx",
+      "pageSha256": "07ae75a8ba11d18f3c629672308fdc9a58cd48d207f39b1ce18ac77cc997ecd4",
+      "dataSha256": "ff688585b0441c5483d9c35c4cae1101c29aa8b7e32c4fbf8c7a4f19d218d38e",
+      "pageSourceSha256": "79839a3811dc064487aba34841b3b57772bfd04f28af27f655ceae168dc8d7cd",
+      "exampleSha256": "1d5582668ab56e6220f20baefce2f97c2a9a6769b3407b4adf98b8cf4c73b074",
+      "exampleStatus": "platform example; runtime verification pending",
+      "unresolvedExampleProps": []
+    },
+    {
+      "id": "@nyc-tron/desktop/theme#DesktopTheme",
+      "importPath": "@nyc-tron/desktop/theme",
+      "symbol": "DesktopTheme",
+      "route": "/components/desktop-desktoptheme-de5013888e/",
+      "page": "website/dist/components/desktop-desktoptheme-de5013888e/index.html",
+      "pageSource": "website/src/App.tsx",
+      "data": "website/dist/data/components/desktop-desktoptheme-de5013888e.json",
+      "propsSources": [
+        {
+          "snapshot": "docs/api-signatures-desktop.json",
+          "declaration": "@nyc-tron/desktop/dist/src/theme.d.ts#DesktopTheme"
+        }
+      ],
+      "accessibilityNotes": [
+        "Provide a meaningful accessible name for interactive content. Preserve focus order, text scaling and reduced-motion preferences.",
+        "The platform table records measured support, not screen-reader speech or physical input acceptance."
+      ],
+      "stability": "preview",
+      "proposedStability": "preview",
+      "example": "website/generated/examples/desktop-desktoptheme-de5013888e.tsx",
+      "pageSha256": "64567a2d2ff454acfbe25cde8eabf6a5e43b3e72810eac0899d8c69fc1598c71",
+      "dataSha256": "e74c44cedde13676ed1c891b765d0bbfe061c23239669a6ac10a1e463207bd62",
+      "pageSourceSha256": "79839a3811dc064487aba34841b3b57772bfd04f28af27f655ceae168dc8d7cd",
+      "exampleSha256": "859e959a6bdb13b1095747d91032d42018d4e94c23faaffc3e27bb6d169b97a0",
+      "exampleStatus": "platform example; runtime verification pending",
+      "unresolvedExampleProps": []
+    },
+    {
+      "id": "@nyc-tron/desktop/theme#Label",
+      "importPath": "@nyc-tron/desktop/theme",
+      "symbol": "Label",
+      "route": "/components/desktop-label-3857665206/",
+      "page": "website/dist/components/desktop-label-3857665206/index.html",
+      "pageSource": "website/src/App.tsx",
+      "data": "website/dist/data/components/desktop-label-3857665206.json",
+      "propsSources": [
+        {
+          "snapshot": "docs/api-signatures-desktop.json",
+          "declaration": "@nyc-tron/desktop/dist/src/theme.d.ts#Label"
+        }
+      ],
+      "accessibilityNotes": [
+        "Provide a meaningful accessible name for interactive content. Preserve focus order, text scaling and reduced-motion preferences.",
+        "The platform table records measured support, not screen-reader speech or physical input acceptance."
+      ],
+      "stability": "preview",
+      "proposedStability": "preview",
+      "example": "website/generated/examples/desktop-label-3857665206.tsx",
+      "pageSha256": "8dbf2a41d372f0ffe3873d8b154a95c70f3235e2fde42b914ac7a8355fce73f2",
+      "dataSha256": "19d0850ac1bc2b47cafa8fa33e4aecdf862ead17ebfa7f3366801b310337fef7",
+      "pageSourceSha256": "79839a3811dc064487aba34841b3b57772bfd04f28af27f655ceae168dc8d7cd",
+      "exampleSha256": "08cf720237fa659fc29cfb3231c1e78afb98480814c1c6e0e0eea48ab7e2206e",
+      "exampleStatus": "platform example; runtime verification pending",
+      "unresolvedExampleProps": []
+    },
+    {
+      "id": "@nyc-tron/desktop/windows#MenuBar",
+      "importPath": "@nyc-tron/desktop/windows",
+      "symbol": "MenuBar",
+      "route": "/components/desktop-menubar-29d9e743c8/",
+      "page": "website/dist/components/desktop-menubar-29d9e743c8/index.html",
+      "pageSource": "website/src/App.tsx",
+      "data": "website/dist/data/components/desktop-menubar-29d9e743c8.json",
+      "propsSources": [
+        {
+          "snapshot": "docs/api-signatures-desktop.json",
+          "declaration": "@nyc-tron/desktop/dist/src/windows.d.ts#MenuBar"
+        }
+      ],
+      "accessibilityNotes": [
+        "Provide a meaningful accessible name for interactive content. Preserve focus order, text scaling and reduced-motion preferences.",
+        "The platform table records measured support, not screen-reader speech or physical input acceptance.",
+        "Exercise keyboard focus, activation, disabled state and Escape/dismissal in the consuming app."
+      ],
+      "stability": "preview",
+      "proposedStability": "preview",
+      "example": "website/generated/examples/desktop-menubar-29d9e743c8.tsx",
+      "pageSha256": "ba5925374d48f0866c85085129e6ce17963051e1344a5cdec524a4f4cffed343",
+      "dataSha256": "e792a40d780ea833bae4fda45e0453075999fde1d09733eecf3f0a2089c181a3",
+      "pageSourceSha256": "79839a3811dc064487aba34841b3b57772bfd04f28af27f655ceae168dc8d7cd",
+      "exampleSha256": "442be58b36b8ea326e3a0c68c7f81b20faed665673267fb0666f166716e1dc1e",
+      "exampleStatus": "platform example; runtime verification pending",
+      "unresolvedExampleProps": []
+    },
+    {
+      "id": "@nyc-tron/desktop/windows#SourceList",
+      "importPath": "@nyc-tron/desktop/windows",
+      "symbol": "SourceList",
+      "route": "/components/desktop-sourcelist-e1b1c25a9d/",
+      "page": "website/dist/components/desktop-sourcelist-e1b1c25a9d/index.html",
+      "pageSource": "website/src/App.tsx",
+      "data": "website/dist/data/components/desktop-sourcelist-e1b1c25a9d.json",
+      "propsSources": [
+        {
+          "snapshot": "docs/api-signatures-desktop.json",
+          "declaration": "@nyc-tron/desktop/dist/src/windows.d.ts#SourceList"
+        }
+      ],
+      "accessibilityNotes": [
+        "Provide a meaningful accessible name for interactive content. Preserve focus order, text scaling and reduced-motion preferences.",
+        "The platform table records measured support, not screen-reader speech or physical input acceptance."
+      ],
+      "stability": "preview",
+      "proposedStability": "preview",
+      "example": "website/generated/examples/desktop-sourcelist-e1b1c25a9d.tsx",
+      "pageSha256": "5bbbfcedf6b74164bdafbacd323ca2ce53f4deaed4b3d2188d09b63957157541",
+      "dataSha256": "76bddae9a5e7a696b49f5664d30e45396692634a4dde2794d3a35f8f9abb93e1",
+      "pageSourceSha256": "79839a3811dc064487aba34841b3b57772bfd04f28af27f655ceae168dc8d7cd",
+      "exampleSha256": "16e0270237efbbfc9a84e9ee71ee53f68a222b896930fd6ff5c136f9129261b4",
+      "exampleStatus": "platform example; runtime verification pending",
+      "unresolvedExampleProps": []
+    },
+    {
+      "id": "@nyc-tron/desktop/windows#SystemTray",
+      "importPath": "@nyc-tron/desktop/windows",
+      "symbol": "SystemTray",
+      "route": "/components/desktop-systemtray-f51e059171/",
+      "page": "website/dist/components/desktop-systemtray-f51e059171/index.html",
+      "pageSource": "website/src/App.tsx",
+      "data": "website/dist/data/components/desktop-systemtray-f51e059171.json",
+      "propsSources": [
+        {
+          "snapshot": "docs/api-signatures-desktop.json",
+          "declaration": "@nyc-tron/desktop/dist/src/WindowsServices.d.ts#SystemTray"
+        }
+      ],
+      "accessibilityNotes": [
+        "Provide a meaningful accessible name for interactive content. Preserve focus order, text scaling and reduced-motion preferences.",
+        "The platform table records measured support, not screen-reader speech or physical input acceptance."
+      ],
+      "stability": "preview",
+      "proposedStability": "preview",
+      "example": "website/generated/examples/desktop-systemtray-f51e059171.tsx",
+      "pageSha256": "edb4d25a27ecab40280831fb335872f1b649e41055fff49e92125edb3dec0215",
+      "dataSha256": "8a56d2a375308b23deb6d6e832839a246df4d4e5f47594eb9e1a49003f1a5aa5",
+      "pageSourceSha256": "79839a3811dc064487aba34841b3b57772bfd04f28af27f655ceae168dc8d7cd",
+      "exampleSha256": "4ae47581e691306e18ed33cfc40286402459ab1f8545752c99b388c0303e5adf",
+      "exampleStatus": "platform example; runtime verification pending",
+      "unresolvedExampleProps": []
+    },
+    {
+      "id": "@nyc-tron/desktop/windows#WindowToolbar",
+      "importPath": "@nyc-tron/desktop/windows",
+      "symbol": "WindowToolbar",
+      "route": "/components/desktop-windowtoolbar-b898467c1d/",
+      "page": "website/dist/components/desktop-windowtoolbar-b898467c1d/index.html",
+      "pageSource": "website/src/App.tsx",
+      "data": "website/dist/data/components/desktop-windowtoolbar-b898467c1d.json",
+      "propsSources": [
+        {
+          "snapshot": "docs/api-signatures-desktop.json",
+          "declaration": "@nyc-tron/desktop/dist/src/windows.d.ts#WindowToolbar"
+        }
+      ],
+      "accessibilityNotes": [
+        "Provide a meaningful accessible name for interactive content. Preserve focus order, text scaling and reduced-motion preferences.",
+        "The platform table records measured support, not screen-reader speech or physical input acceptance.",
+        "Exercise keyboard focus, activation, disabled state and Escape/dismissal in the consuming app."
+      ],
+      "stability": "preview",
+      "proposedStability": "preview",
+      "example": "website/generated/examples/desktop-windowtoolbar-b898467c1d.tsx",
+      "pageSha256": "46861a4d7fb8cc02b520fbf05774c8526dc454d71e89693006a0c29c9ef72d3d",
+      "dataSha256": "f0246cf9c151ebaf984a8ee77f2635788b34033e279aa77c0c3aa59ea1d6579e",
+      "pageSourceSha256": "79839a3811dc064487aba34841b3b57772bfd04f28af27f655ceae168dc8d7cd",
+      "exampleSha256": "7c32d9146016541a9e0662d9ec8938477aac388f4532a234c15727cecf7ebe47",
+      "exampleStatus": "platform example; runtime verification pending",
+      "unresolvedExampleProps": []
+    },
     {
       "id": "@nyc-tron/expo-controls#NativeDropdown",
       "importPath": "@nyc-tron/expo-controls",
@@ -617,317 +1495,6 @@
       "dataSha256": "7ecb37ff7a09044935bba23187202c7b365acd8235d0ab3f2cc8c9d0fedca92d",
       "pageSourceSha256": "79839a3811dc064487aba34841b3b57772bfd04f28af27f655ceae168dc8d7cd",
       "exampleSha256": "d38a0a934795e3f89e895b39771bc7899b7702a343474261eb3f9849597c33e5",
-      "exampleStatus": "platform example; runtime verification pending",
-      "unresolvedExampleProps": []
-    },
-    {
-      "id": "@nyc-tron/macos-appkit/anchored-inspector#AnchoredInspector",
-      "importPath": "@nyc-tron/macos-appkit/anchored-inspector",
-      "symbol": "AnchoredInspector",
-      "route": "/components/macos-appkit-anchoredinspector-0def475298/",
-      "page": "website/dist/components/macos-appkit-anchoredinspector-0def475298/index.html",
-      "pageSource": "website/src/App.tsx",
-      "data": "website/dist/data/components/macos-appkit-anchoredinspector-0def475298.json",
-      "propsSources": [
-        {
-          "snapshot": "docs/api-signatures-macos.json",
-          "declaration": "@nyc-tron/macos-appkit/dist/anchored-inspector.d.ts#AnchoredInspector"
-        }
-      ],
-      "accessibilityNotes": [
-        "Provide a meaningful accessible name for interactive content. Preserve focus order, text scaling and reduced-motion preferences.",
-        "The platform table records measured support, not screen-reader speech or physical input acceptance."
-      ],
-      "stability": "preview",
-      "proposedStability": "preview",
-      "example": "website/generated/examples/macos-appkit-anchoredinspector-0def475298.tsx",
-      "pageSha256": "4f69e8e4228f794910398a650cc919a31eb10dbbe71ce0d83df9c06a3892b307",
-      "dataSha256": "b734eb1a8a8fbc744b77d2e8205baa506b6703338ceb0fd1e181015b68991499",
-      "pageSourceSha256": "79839a3811dc064487aba34841b3b57772bfd04f28af27f655ceae168dc8d7cd",
-      "exampleSha256": "9202f6a8bae5a4544e09a736150680d6b8abad4d0b8df7eac9367d905a010cf3",
-      "exampleStatus": "platform example; runtime verification pending",
-      "unresolvedExampleProps": []
-    },
-    {
-      "id": "@nyc-tron/macos-appkit/button#Button",
-      "importPath": "@nyc-tron/macos-appkit/button",
-      "symbol": "Button",
-      "route": "/components/macos-appkit-button-11e7cef07f/",
-      "page": "website/dist/components/macos-appkit-button-11e7cef07f/index.html",
-      "pageSource": "website/src/App.tsx",
-      "data": "website/dist/data/components/macos-appkit-button-11e7cef07f.json",
-      "propsSources": [
-        {
-          "snapshot": "docs/api-signatures-macos.json",
-          "declaration": "@nyc-tron/macos-appkit/dist/button.d.ts#Button"
-        }
-      ],
-      "accessibilityNotes": [
-        "Provide a meaningful accessible name for interactive content. Preserve focus order, text scaling and reduced-motion preferences.",
-        "The platform table records measured support, not screen-reader speech or physical input acceptance.",
-        "Exercise keyboard focus, activation, disabled state and Escape/dismissal in the consuming app."
-      ],
-      "stability": "preview",
-      "proposedStability": "preview",
-      "example": "website/generated/examples/macos-appkit-button-11e7cef07f.tsx",
-      "pageSha256": "ea6ce6db1d2fbda1e7c33d1cd2d91a0f4a94bb229066f24241c7567fffb2c238",
-      "dataSha256": "edc879383aeaa235cfbdf0dfcc3061bdea4d55254a161eda46d6dd33322a14d5",
-      "pageSourceSha256": "79839a3811dc064487aba34841b3b57772bfd04f28af27f655ceae168dc8d7cd",
-      "exampleSha256": "62828703589f72e52c14f57273fcb43f81b678cc21fb18ba6f717bb9ee00fac6",
-      "exampleStatus": "platform example; runtime verification pending",
-      "unresolvedExampleProps": []
-    },
-    {
-      "id": "@nyc-tron/macos-appkit/drag-drop#DragDropView",
-      "importPath": "@nyc-tron/macos-appkit/drag-drop",
-      "symbol": "DragDropView",
-      "route": "/components/macos-appkit-dragdropview-572a9d3a70/",
-      "page": "website/dist/components/macos-appkit-dragdropview-572a9d3a70/index.html",
-      "pageSource": "website/src/App.tsx",
-      "data": "website/dist/data/components/macos-appkit-dragdropview-572a9d3a70.json",
-      "propsSources": [
-        {
-          "snapshot": "docs/api-signatures-macos.json",
-          "declaration": "@nyc-tron/macos-appkit/dist/drag-drop.d.ts#DragDropView"
-        }
-      ],
-      "accessibilityNotes": [
-        "Provide a meaningful accessible name for interactive content. Preserve focus order, text scaling and reduced-motion preferences.",
-        "The platform table records measured support, not screen-reader speech or physical input acceptance."
-      ],
-      "stability": "preview",
-      "proposedStability": "preview",
-      "example": "website/generated/examples/macos-appkit-dragdropview-572a9d3a70.tsx",
-      "pageSha256": "fcb0c09d333f166cb06d7f252aafe8cdc3f78178e5b8354a34b39774d1080830",
-      "dataSha256": "2fe661001aaa2e1f53719f9a4294d0ed898e1679759e4ae03ec9f299ec95285e",
-      "pageSourceSha256": "79839a3811dc064487aba34841b3b57772bfd04f28af27f655ceae168dc8d7cd",
-      "exampleSha256": "2f80b09c5403563f694bd64e0c9fb1b3e009ef7ae49311fe6d3d5c0fb632dede",
-      "exampleStatus": "platform example; runtime verification pending",
-      "unresolvedExampleProps": []
-    },
-    {
-      "id": "@nyc-tron/macos-appkit/popover#Popover",
-      "importPath": "@nyc-tron/macos-appkit/popover",
-      "symbol": "Popover",
-      "route": "/components/macos-appkit-popover-b02485175a/",
-      "page": "website/dist/components/macos-appkit-popover-b02485175a/index.html",
-      "pageSource": "website/src/App.tsx",
-      "data": "website/dist/data/components/macos-appkit-popover-b02485175a.json",
-      "propsSources": [
-        {
-          "snapshot": "docs/api-signatures-macos.json",
-          "declaration": "@nyc-tron/macos-appkit/dist/popover.d.ts#Popover"
-        }
-      ],
-      "accessibilityNotes": [
-        "Provide a meaningful accessible name for interactive content. Preserve focus order, text scaling and reduced-motion preferences.",
-        "The platform table records measured support, not screen-reader speech or physical input acceptance."
-      ],
-      "stability": "preview",
-      "proposedStability": "preview",
-      "example": "website/generated/examples/macos-appkit-popover-b02485175a.tsx",
-      "pageSha256": "9488c425d4226a64b746619f5f7a83652f3d48e544bc0afbae728df2a7d97091",
-      "dataSha256": "5c28623c74c699eacb4670e6c9059210e0a7e8596370d3c3d91f291a4c5362f8",
-      "pageSourceSha256": "79839a3811dc064487aba34841b3b57772bfd04f28af27f655ceae168dc8d7cd",
-      "exampleSha256": "2c4100ab37ac9d96423cadb95a514a1165c4dc806f34c489f42ff46afa731cc2",
-      "exampleStatus": "platform example; runtime verification pending",
-      "unresolvedExampleProps": []
-    },
-    {
-      "id": "@nyc-tron/macos-appkit/segmented-control#SegmentedControl",
-      "importPath": "@nyc-tron/macos-appkit/segmented-control",
-      "symbol": "SegmentedControl",
-      "route": "/components/macos-appkit-segmentedcontrol-e845a4be78/",
-      "page": "website/dist/components/macos-appkit-segmentedcontrol-e845a4be78/index.html",
-      "pageSource": "website/src/App.tsx",
-      "data": "website/dist/data/components/macos-appkit-segmentedcontrol-e845a4be78.json",
-      "propsSources": [
-        {
-          "snapshot": "docs/api-signatures-macos.json",
-          "declaration": "@nyc-tron/macos-appkit/dist/segmented-control.d.ts#SegmentedControl"
-        }
-      ],
-      "accessibilityNotes": [
-        "Provide a meaningful accessible name for interactive content. Preserve focus order, text scaling and reduced-motion preferences.",
-        "The platform table records measured support, not screen-reader speech or physical input acceptance."
-      ],
-      "stability": "preview",
-      "proposedStability": "preview",
-      "example": "website/generated/examples/macos-appkit-segmentedcontrol-e845a4be78.tsx",
-      "pageSha256": "934f3d8405b9fa6bba4e50e7ad68aa4a73cba8aee395bf2860fb2be0eef8b305",
-      "dataSha256": "684e20205655894b3d44b3c7035288ebe4c96dfd69d5bb1f93c84534f7781c76",
-      "pageSourceSha256": "79839a3811dc064487aba34841b3b57772bfd04f28af27f655ceae168dc8d7cd",
-      "exampleSha256": "b998c822da92f0da3af10a33890cc4c557c1e20ad7083c1501c4e6098ce8120d",
-      "exampleStatus": "platform example; runtime verification pending",
-      "unresolvedExampleProps": []
-    },
-    {
-      "id": "@nyc-tron/macos-appkit/select#Select",
-      "importPath": "@nyc-tron/macos-appkit/select",
-      "symbol": "Select",
-      "route": "/components/macos-appkit-select-4e57e78fe4/",
-      "page": "website/dist/components/macos-appkit-select-4e57e78fe4/index.html",
-      "pageSource": "website/src/App.tsx",
-      "data": "website/dist/data/components/macos-appkit-select-4e57e78fe4.json",
-      "propsSources": [
-        {
-          "snapshot": "docs/api-signatures-macos.json",
-          "declaration": "@nyc-tron/macos-appkit/dist/select.d.ts#Select"
-        }
-      ],
-      "accessibilityNotes": [
-        "Provide a meaningful accessible name for interactive content. Preserve focus order, text scaling and reduced-motion preferences.",
-        "The platform table records measured support, not screen-reader speech or physical input acceptance.",
-        "Exercise keyboard focus, activation, disabled state and Escape/dismissal in the consuming app."
-      ],
-      "stability": "preview",
-      "proposedStability": "preview",
-      "example": "website/generated/examples/macos-appkit-select-4e57e78fe4.tsx",
-      "pageSha256": "3fbd66373251dd6641268031e74aa5a3db439b4629c2746df6c972134b31a2ad",
-      "dataSha256": "a04936d911b8e5073cdbbe711a6418c2a7c905b124d9f4caad93c3d5a880e39e",
-      "pageSourceSha256": "79839a3811dc064487aba34841b3b57772bfd04f28af27f655ceae168dc8d7cd",
-      "exampleSha256": "021e68ad177ac8cc036293fbefc65b28665a0e15db8fd2519329bde0178a1bc6",
-      "exampleStatus": "platform example; runtime verification pending",
-      "unresolvedExampleProps": []
-    },
-    {
-      "id": "@nyc-tron/macos-appkit/sidebar#Sidebar",
-      "importPath": "@nyc-tron/macos-appkit/sidebar",
-      "symbol": "Sidebar",
-      "route": "/components/macos-appkit-sidebar-1ec23c0af9/",
-      "page": "website/dist/components/macos-appkit-sidebar-1ec23c0af9/index.html",
-      "pageSource": "website/src/App.tsx",
-      "data": "website/dist/data/components/macos-appkit-sidebar-1ec23c0af9.json",
-      "propsSources": [
-        {
-          "snapshot": "docs/api-signatures-macos.json",
-          "declaration": "@nyc-tron/macos-appkit/dist/sidebar.d.ts#Sidebar"
-        }
-      ],
-      "accessibilityNotes": [
-        "Provide a meaningful accessible name for interactive content. Preserve focus order, text scaling and reduced-motion preferences.",
-        "The platform table records measured support, not screen-reader speech or physical input acceptance."
-      ],
-      "stability": "preview",
-      "proposedStability": "preview",
-      "example": "website/generated/examples/macos-appkit-sidebar-1ec23c0af9.tsx",
-      "pageSha256": "1d8d5a57766efbc9f1727aecb923ea8c76f5e870040c6a7356845b7488234a10",
-      "dataSha256": "eae93401e648b0e8373b51876989fa55e1249f6dfdff3cf0c77d138cb0c2d108",
-      "pageSourceSha256": "79839a3811dc064487aba34841b3b57772bfd04f28af27f655ceae168dc8d7cd",
-      "exampleSha256": "cd1058733596924871fd047b5b4380dadbff17aecc4a9a89a3c53e0e57c92b4c",
-      "exampleStatus": "platform example; runtime verification pending",
-      "unresolvedExampleProps": []
-    },
-    {
-      "id": "@nyc-tron/macos-appkit/sidebar#SidebarItem",
-      "importPath": "@nyc-tron/macos-appkit/sidebar",
-      "symbol": "SidebarItem",
-      "route": "/components/macos-appkit-sidebaritem-e8d92caad7/",
-      "page": "website/dist/components/macos-appkit-sidebaritem-e8d92caad7/index.html",
-      "pageSource": "website/src/App.tsx",
-      "data": "website/dist/data/components/macos-appkit-sidebaritem-e8d92caad7.json",
-      "propsSources": [
-        {
-          "snapshot": "docs/api-signatures-macos.json",
-          "declaration": "@nyc-tron/macos-appkit/dist/sidebar.d.ts#SidebarItem"
-        }
-      ],
-      "accessibilityNotes": [
-        "Provide a meaningful accessible name for interactive content. Preserve focus order, text scaling and reduced-motion preferences.",
-        "The platform table records measured support, not screen-reader speech or physical input acceptance."
-      ],
-      "stability": "preview",
-      "proposedStability": "preview",
-      "example": "website/generated/examples/macos-appkit-sidebaritem-e8d92caad7.tsx",
-      "pageSha256": "6c90c8ea3423a6bc8d955cff67421c15929e550e1c953f137520ea3618584897",
-      "dataSha256": "1d76525fbe3f51904dd4cafbdc0fa6fe2fa0b10af879e4ed6b11e693c7463fe2",
-      "pageSourceSha256": "79839a3811dc064487aba34841b3b57772bfd04f28af27f655ceae168dc8d7cd",
-      "exampleSha256": "65a77859ddde98de549acab65aaf451fab022b0d77a998e8d7474d7740c7284c",
-      "exampleStatus": "platform example; runtime verification pending",
-      "unresolvedExampleProps": []
-    },
-    {
-      "id": "@nyc-tron/macos-appkit/split-view#SplitView",
-      "importPath": "@nyc-tron/macos-appkit/split-view",
-      "symbol": "SplitView",
-      "route": "/components/macos-appkit-splitview-67aeb1edd7/",
-      "page": "website/dist/components/macos-appkit-splitview-67aeb1edd7/index.html",
-      "pageSource": "website/src/App.tsx",
-      "data": "website/dist/data/components/macos-appkit-splitview-67aeb1edd7.json",
-      "propsSources": [
-        {
-          "snapshot": "docs/api-signatures-macos.json",
-          "declaration": "@nyc-tron/macos-appkit/dist/split-view.d.ts#SplitView"
-        }
-      ],
-      "accessibilityNotes": [
-        "Provide a meaningful accessible name for interactive content. Preserve focus order, text scaling and reduced-motion preferences.",
-        "The platform table records measured support, not screen-reader speech or physical input acceptance."
-      ],
-      "stability": "preview",
-      "proposedStability": "preview",
-      "example": "website/generated/examples/macos-appkit-splitview-67aeb1edd7.tsx",
-      "pageSha256": "7fdcb39a640cd43ff1dd2c41a17994085d7df8127055c904867936f8c8f90332",
-      "dataSha256": "88f485fb2c1b7edfab9794ed2e6335eec151e87693aad41895ddb631ca2f6d1e",
-      "pageSourceSha256": "79839a3811dc064487aba34841b3b57772bfd04f28af27f655ceae168dc8d7cd",
-      "exampleSha256": "338a726c15b22e0a646d323623736b2d6166c42b86cff23e222530b24105bf8e",
-      "exampleStatus": "platform example; runtime verification pending",
-      "unresolvedExampleProps": []
-    },
-    {
-      "id": "@nyc-tron/macos-appkit/text-field#TextField",
-      "importPath": "@nyc-tron/macos-appkit/text-field",
-      "symbol": "TextField",
-      "route": "/components/macos-appkit-textfield-4b85490533/",
-      "page": "website/dist/components/macos-appkit-textfield-4b85490533/index.html",
-      "pageSource": "website/src/App.tsx",
-      "data": "website/dist/data/components/macos-appkit-textfield-4b85490533.json",
-      "propsSources": [
-        {
-          "snapshot": "docs/api-signatures-macos.json",
-          "declaration": "@nyc-tron/macos-appkit/dist/text-field.d.ts#TextField"
-        }
-      ],
-      "accessibilityNotes": [
-        "Provide a meaningful accessible name for interactive content. Preserve focus order, text scaling and reduced-motion preferences.",
-        "The platform table records measured support, not screen-reader speech or physical input acceptance.",
-        "Keep the visible label associated with the control. Announce value and validation changes; offer a keyboard or non-drag alternative."
-      ],
-      "stability": "preview",
-      "proposedStability": "preview",
-      "example": "website/generated/examples/macos-appkit-textfield-4b85490533.tsx",
-      "pageSha256": "c7dea424fe2f646b3a20e5962e04a6587a636f8c4d765b51233426f3591cb463",
-      "dataSha256": "5939befdd302c364d6e6a77a38cdaedc90721c4df78262cc1bcaeaecf4a99dc5",
-      "pageSourceSha256": "79839a3811dc064487aba34841b3b57772bfd04f28af27f655ceae168dc8d7cd",
-      "exampleSha256": "d37fd84b3f27702f5c6ef6eabd43fa19a0d957102b850fc1b3cef2d63c53f0f4",
-      "exampleStatus": "platform example; runtime verification pending",
-      "unresolvedExampleProps": []
-    },
-    {
-      "id": "@nyc-tron/macos-appkit/tooltip#Tooltip",
-      "importPath": "@nyc-tron/macos-appkit/tooltip",
-      "symbol": "Tooltip",
-      "route": "/components/macos-appkit-tooltip-6825d3938c/",
-      "page": "website/dist/components/macos-appkit-tooltip-6825d3938c/index.html",
-      "pageSource": "website/src/App.tsx",
-      "data": "website/dist/data/components/macos-appkit-tooltip-6825d3938c.json",
-      "propsSources": [
-        {
-          "snapshot": "docs/api-signatures-macos.json",
-          "declaration": "@nyc-tron/macos-appkit/dist/tooltip.d.ts#Tooltip"
-        }
-      ],
-      "accessibilityNotes": [
-        "Provide a meaningful accessible name for interactive content. Preserve focus order, text scaling and reduced-motion preferences.",
-        "The platform table records measured support, not screen-reader speech or physical input acceptance."
-      ],
-      "stability": "preview",
-      "proposedStability": "preview",
-      "example": "website/generated/examples/macos-appkit-tooltip-6825d3938c.tsx",
-      "pageSha256": "07ae75a8ba11d18f3c629672308fdc9a58cd48d207f39b1ce18ac77cc997ecd4",
-      "dataSha256": "a15aed142999855f925c376c3b47e4b99628975b714e06972ee4d91ec7fa4a84",
-      "pageSourceSha256": "79839a3811dc064487aba34841b3b57772bfd04f28af27f655ceae168dc8d7cd",
-      "exampleSha256": "2d9eeb380a643e23c2e7da8ab54d25e4155fc48ef1f2da07dff836ad01e2452b",
       "exampleStatus": "platform example; runtime verification pending",
       "unresolvedExampleProps": []
     },

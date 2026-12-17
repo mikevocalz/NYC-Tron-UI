@@ -1,0 +1,108 @@
+{
+  "name": "@nyc-tron/desktop",
+  "version": "2.0.0",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "files": [
+    "src",
+    "windows",
+    "macos",
+    "lab",
+    "scripts/runtime.mjs",
+    "LICENSE",
+    "dist"
+  ],
+  "exports": {
+    ".": {
+      "types": "./dist/src/model.d.ts",
+      "default": "./src/model.ts"
+    },
+    "./DesktopShell": {
+      "types": "./dist/src/DesktopShell.d.ts",
+      "default": "./src/DesktopShell.tsx"
+    },
+    "./SplitView": {
+      "types": "./dist/src/SplitView.d.ts",
+      "default": "./src/SplitView.ts"
+    },
+    "./Inspector": {
+      "types": "./dist/src/Inspector.d.ts",
+      "default": "./src/Inspector.ts"
+    },
+    "./DataGrid": {
+      "types": "./dist/src/DataGrid.d.ts",
+      "default": "./src/DataGrid.tsx"
+    },
+    "./KeyboardShortcuts": {
+      "types": "./dist/src/KeyboardShortcuts.d.ts",
+      "default": "./src/KeyboardShortcuts.ts"
+    },
+    "./macos": {
+      "types": "./dist/src/macos.d.ts",
+      "default": "./src/macos.tsx"
+    },
+    "./windows": {
+      "types": "./dist/src/windows.d.ts",
+      "default": "./src/windows.tsx"
+    },
+    "./lab": {
+      "types": "./dist/lab/index.d.ts",
+      "default": "./lab/index.tsx"
+    },
+    "./theme": {
+      "types": "./dist/src/theme.d.ts",
+      "default": "./src/theme.tsx"
+    },
+    "./features": {
+      "types": "./dist/src/features.d.ts",
+      "default": "./src/features.ts"
+    },
+    "./macos/controls": {
+      "types": "./dist/src/macControls.d.ts",
+      "default": "./src/macControls.tsx"
+    },
+    "./macos/services": {
+      "types": "./dist/src/macServices.d.ts",
+      "default": "./src/macServices.ts"
+    }
+  },
+  "scripts": {
+    "test": "node --test tests/*.test.mjs",
+    "typecheck": "tsc --noEmit",
+    "bench": "node tests/bench.mjs",
+    "desktop": "node scripts/create.mjs",
+    "pack:desktop": "node scripts/pack.mjs",
+    "build": "tsc -p tsconfig.build.json"
+  },
+  "peerDependencies": {
+    "nitro-ui-desktop": "0.0.10",
+    "nitro-ui-navigation": "0.6.1",
+    "nitro-ui-renderer": "0.6.1",
+    "react": "19.3.0",
+    "nitro-ui-runtime": "0.6.1",
+    "nitro-core": "1.0.0-alpha.nightly.137.gd4793c40b8b8"
+  },
+  "peerDependenciesMeta": {
+    "nitro-ui-desktop": {
+      "optional": true
+    }
+  },
+  "devDependencies": {
+    "@types/react": "19.3.0",
+    "nitro-ui-desktop": "0.0.10",
+    "nitro-ui-navigation": "0.6.1",
+    "nitro-ui-renderer": "0.6.1",
+    "nitro-ui-runtime": "0.6.1",
+    "react": "19.3.0",
+    "react-test-renderer": "19.3.0",
+    "typescript": "5.9.3",
+    "nitro-core": "1.0.0-alpha.nightly.137.gd4793c40b8b8"
+  },
+  "description": "Standalone NitroUI controls and desktop hosts for AppKit and WinUI",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/mikevocalz/NYC-Tron-UI.git",
+    "directory": "packages/nitro-ui/hosts/desktop"
+  }
+}

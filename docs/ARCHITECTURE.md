@@ -47,8 +47,7 @@ differ; NYC-Tron receives semantic classes at the consuming app boundary.
   `@nyc-tron/*` packages without changing the ergonomic import API.
 - To avoid a duplicate React Native or Nitro runtime, React and RN are peer
   dependencies. Runtime-specific native adapters must use verified version
-  matrices. Expo 58/RN 0.88 is **not compatible by default** with Spark
-  0.0.3's Expo 55/RN 0.83 native host.
+  matrices. Standalone NitroUI desktop apps use a separate package graph.
 - Packages emit `dist/` with declarations and platform conditions; every
   export targets `dist` (checked by `tooling/verify-packages.mjs`).
   One exception: a package that ships a Fabric codegen spec (it has a
@@ -102,7 +101,7 @@ values supported by the OS. It is not accurate to promise that arbitrary
 | Android foldable / dual-screen, including folded cover | Physical RIGHT rail even RTL | Expo Modules 2/WindowManager |
 | Native tablet / headset | Physical RIGHT rail | Existing product bridge / Viro |
 | Windows desktop | LEFT auto/collapsible drawer | WinUI NavigationView / Fluent |
-| macOS desktop | Sidebar, resize/keyboard support | AppKit through Spark |
+| macOS desktop | Sidebar, resize/keyboard support | AppKit through NitroUI |
 | Web | Persistent header, compact bottom tabs, no native side rail | Semantic RN-web |
 | XR scene | World/head/hand/app panels in meters | Viro / visionOS / Meta/PICO |
 
@@ -137,5 +136,4 @@ layout transition using the product's existing Zustand store or engine session.
 
 The only presentational implementations initially authored are RN Views and
 select Expo 58 @expo/ui controls; no native WinUI NavigationView is included.
-Windows preview and Spark macOS integration require their own adapters before
-they can be marked implemented. See ROSTER.
+Standalone desktop builds use the AppKit and WinUI bindings in `@nyc-tron/desktop`.

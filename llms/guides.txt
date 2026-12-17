@@ -147,7 +147,7 @@ Separate component stability from evidence for a runtime, platform and interacti
 
 Tier 1: iOS simulator, Android emulator and web. Every confirmed stable component must pass its individual library evidence packet before stable publication.
 
-Tier 2: publish the measured component lists for Spark macOS and React Native Windows. Their host versions remain isolated and below UI’s React Native peer floor. Use the documented scoped override and only the lane’s support list.
+Tier 2 covers the standalone NitroUI AppKit and WinUI hosts. Check each native build and the desktop support matrix. The separate React Native Windows consumer uses its documented scoped override.
 
 Tier 3: visionOS, Quest, PICO and physical-hardware scenarios are not verified for 1.0.0. This includes pen/palm, fold postures, screen-reader speech and multi-display.
 
