@@ -4,6 +4,7 @@ $build = Join-Path $env:RUNNER_TEMP 'TronLab/windows/build/Debug'
 $evidence = Join-Path $env:RUNNER_TEMP 'evidence/windows'
 $archive = Join-Path $evidence 'TronLab-windows-x64-debug.zip'
 New-Item -ItemType Directory -Path $evidence -Force | Out-Null
+Copy-Item "$env:RUNNER_TEMP/TronLab/runtime.json" $evidence
 if ($evidence.Contains(';')) { throw 'Nitro test paths cannot contain semicolons.' }
 
 function Install-TronLabRuntime {

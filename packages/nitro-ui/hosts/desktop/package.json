@@ -8,31 +8,72 @@
     "src",
     "windows",
     "macos",
-    "lab"
+    "lab",
+    "dist",
+    "scripts/runtime.mjs",
+    "LICENSE"
   ],
   "exports": {
-    ".": "./src/model.ts",
-    "./DesktopShell": "./src/DesktopShell.tsx",
-    "./SplitView": "./src/SplitView.ts",
-    "./Inspector": "./src/Inspector.ts",
-    "./DataGrid": "./src/DataGrid.tsx",
-    "./KeyboardShortcuts": "./src/KeyboardShortcuts.ts",
-    "./macos": "./src/macos.tsx",
-    "./windows": "./src/windows.tsx",
-    "./lab": "./lab/index.tsx",
-    "./theme": "./src/theme.tsx",
-    "./features": "./src/features.ts"
+    ".": {
+      "types": "./dist/src/model.d.ts",
+      "default": "./src/model.ts"
+    },
+    "./DesktopShell": {
+      "types": "./dist/src/DesktopShell.d.ts",
+      "default": "./src/DesktopShell.tsx"
+    },
+    "./SplitView": {
+      "types": "./dist/src/SplitView.d.ts",
+      "default": "./src/SplitView.ts"
+    },
+    "./Inspector": {
+      "types": "./dist/src/Inspector.d.ts",
+      "default": "./src/Inspector.ts"
+    },
+    "./DataGrid": {
+      "types": "./dist/src/DataGrid.d.ts",
+      "default": "./src/DataGrid.tsx"
+    },
+    "./KeyboardShortcuts": {
+      "types": "./dist/src/KeyboardShortcuts.d.ts",
+      "default": "./src/KeyboardShortcuts.ts"
+    },
+    "./macos": {
+      "types": "./dist/src/macos.d.ts",
+      "default": "./src/macos.tsx"
+    },
+    "./windows": {
+      "types": "./dist/src/windows.d.ts",
+      "default": "./src/windows.tsx"
+    },
+    "./lab": {
+      "types": "./dist/lab/index.d.ts",
+      "default": "./lab/index.tsx"
+    },
+    "./theme": {
+      "types": "./dist/src/theme.d.ts",
+      "default": "./src/theme.tsx"
+    },
+    "./features": {
+      "types": "./dist/src/features.d.ts",
+      "default": "./src/features.ts"
+    }
   },
   "scripts": {
     "test": "node --test tests/*.test.mjs",
     "typecheck": "tsc --noEmit",
-    "bench": "node tests/bench.mjs"
+    "bench": "node tests/bench.mjs",
+    "build": "tsc -p tsconfig.build.json",
+    "desktop": "node scripts/create.mjs",
+    "pack:desktop": "node scripts/pack.mjs"
   },
   "peerDependencies": {
     "nitro-ui-desktop": "0.0.10",
     "nitro-ui-navigation": "0.6.1",
     "nitro-ui-renderer": "0.6.1",
-    "react": "19.3.0"
+    "react": "19.3.0",
+    "nitro-core": "1.0.0-alpha.nightly.137.gd4793c40b8b8",
+    "nitro-ui-runtime": "0.6.1"
   },
   "peerDependenciesMeta": {
     "nitro-ui-desktop": {
@@ -47,6 +88,7 @@
     "nitro-ui-runtime": "0.6.1",
     "react": "19.3.0",
     "react-test-renderer": "19.3.0",
-    "typescript": "5.9.3"
+    "typescript": "5.9.3",
+    "nitro-core": "1.0.0-alpha.nightly.137.gd4793c40b8b8"
   }
 }

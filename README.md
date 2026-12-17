@@ -306,48 +306,19 @@ something the install does. The web layout needs nothing. An app from the defaul
 tarballs still declare `>=3.4.0 <4` and fail this step with `ERESOLVE`; with
 them, run `npx expo install react-native-gesture-handler@^3.4.0` first.
 
-**Desktop app (Spark or React Native Windows).** Spark 0.0.3 ships React
-Native 0.83.10 and React Native Windows 0.85 ships 0.85.3, below
-`@nyc-tron/ui`'s `react-native >=0.88` floor. The desktop lanes are below
-ui's React Native floor; only components on the lane's
-[support list](docs/SUPPORT.md#desktop-support-list) are supported. Add this
-override to the app's `package.json`, then run the same command:
+### Desktop apps on macOS and Windows
 
-```json
-"overrides": { "@nyc-tron/ui": { "react-native": "$react-native" } }
+Use the [NitroUI desktop package](packages/nitro-ui/hosts/desktop/README.md) for new desktop apps. It renders AppKit on macOS and WinUI on Windows. Each generated app has a standalone dependency tree. Use Node 24 and Bun 1.4.5.
+
+```sh
+cd packages/nitro-ui/hosts/desktop
+npm ci --ignore-scripts --legacy-peer-deps
+npm run build
 ```
 
-The override applies only to `@nyc-tron/ui`'s `react-native` peer and
-points it at the app's own `react-native` dependency. Do not use
-`--legacy-peer-deps`, which drops every peer check in the tree.
+On macOS run `npm run desktop -- macos ../TronLab`. On Windows run `npm run desktop -- windows ../TronLab`. Choose a new directory outside the workspace for an independent project. The npm command installs development tools only. Bun installs the app and the generator verifies each runtime pin. Check `runtime.json` for the installed versions and archive hash.
 
-`@nyc-tron/ui` needs no config plugin. Native projects come from
-`npx expo prebuild` (or `npx expo run:ios` / `run:android`, which prebuild
-first); no native file is edited by hand. The
-[install-paths workflow](.github/workflows/install-paths.yml) runs both paths
-on clean runners for web, the iOS simulator and the Android emulator, and the
-desktop install in the Spark and React Native Windows lanes, where the native
-app renders `Button`.
-
-### macOS through Spark: three ways to run
-
-The AppKit lane follows Legend Spark's model
-([overview](https://legend.so/spark/overview/)). Spark 0.0.3 requires Expo
-55.0.32 and React Native 0.83.10, so `@nyc-tron/ui` (React Native `>=0.88`)
-installs only with the scoped override above, and only the components in the
-[desktop support list](docs/SUPPORT.md#desktop-support-list) are supported.
-
-| Mode | Command | Use it when |
-|---|---|---|
-| Prebuilt Spark Runner, Fast Refresh | `npm run macos` (`spark dev`) | The app uses only JavaScript and the native modules Spark's Runner already contains. No Xcode build. |
-| Custom development build | `npx --no-install spark build --dev --platform macos` | The app adds native modules such as `@nyc-tron/macos-appkit`, helper executables or URL/document associations. Still served by Metro with Fast Refresh. |
-| Standalone app | `npm run build`, then `npm run package` to sign and notarize | Release: JavaScript embedded, only the native modules production needs. |
-
-Spark checks the project's native requirements against the selected runtime
-and offers to build a development runtime instead of loading an
-incompatible one. Native settings come from `desktop.config.json` and config
-plugins; [examples/macos-appkit/spark](examples/macos-appkit/spark) commits no
-`macos/` project.
+The independent React Native Windows 0.85 consumer of `@nyc-tron/ui` still requires its [scoped peer override](docs/SUPPORT.md#expo-install-paths). The NitroUI app does not use that override.
 
 ## Licensing
 

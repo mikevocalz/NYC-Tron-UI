@@ -4,7 +4,6 @@ cd "$(dirname "$0")/.."
 work="${RUNNER_TEMP:?Set RUNNER_TEMP to an empty CI workspace}/TronLab"
 out="$RUNNER_TEMP/evidence/mac"
 mkdir -p "$out"
-mkdir "$work"
 exec > >(tee "$out/build.log") 2>&1
 
 # The newest installed Xcode may be newer than the runner's default.
@@ -22,20 +21,9 @@ fi
 xcodebuild -version
 swift --version
 bun --version
-archive=$(npm pack --silent --pack-destination "$work")
+node scripts/create.mjs macos "$work" "$RUNNER_TEMP/desktop-source/nyc-tron-desktop-2.0.0-experimental.0.tgz"
+cp "$work/runtime.json" "$out/runtime.json"
 cd "$work"
-printf '%s\n' '{"name":"tronlab","type":"module","private":true}' > package.json
-bun add "$work/$archive" react@19.3.0 nitro-ui-renderer@0.6.1 nitro-ui-navigation@0.6.1 \
-  nitro-ui-runtime@0.6.1 nitro-ui-macos@0.0.10 nitro-ui-desktop@0.0.10
-node node_modules/@nyc-tron/desktop/macos/install-selection.mjs
-mkdir -p src
-cat >src/index.tsx <<'APP'
-import {registerApp} from 'nitro-ui-renderer'
-import {DesktopLab} from '@nyc-tron/desktop/lab'
-import {SourceList,WindowToolbar,FilePicker,WindowManager} from '@nyc-tron/desktop/macos'
-registerApp(() => <DesktopLab SourceList={SourceList} WindowToolbar={WindowToolbar} open={FilePicker.open} newWindow={WindowManager.create}/>)
-APP
-bunx nitro-ui-macos init --name TronLab --bundle-id com.nyctron.desktop.lab
 
 # Keep test code out of the internal app archive. Package the clean build before
 # adding the temporary runner to the generated target for screenshot testing.

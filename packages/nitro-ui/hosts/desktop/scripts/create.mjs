@@ -1,0 +1,48 @@
+import {execFileSync} from 'node:child_process'
+import {createHash} from 'node:crypto'
+import {copyFileSync,existsSync,mkdirSync,readFileSync,writeFileSync} from 'node:fs'
+import {basename,dirname,join,resolve} from 'node:path'
+import {fileURLToPath} from 'node:url'
+import {checkRuntime,dependencies} from './runtime.mjs'
+
+const [target,destination,archive] = process.argv.slice(2)
+if (!destination) throw new Error('Usage: node scripts/create.mjs macos|windows NEW_DIRECTORY [ARCHIVE]')
+const pins = dependencies(target)
+const app = resolve(destination)
+const source = fileURLToPath(new URL('../',import.meta.url))
+if (existsSync(app)) throw new Error('Choose a new directory. Refusing to overwrite '+app)
+mkdirSync(app,{recursive:true})
+const run = (...args)=>execFileSync('bun',args,{cwd:app,stdio:'inherit'})
+const file = archive ? resolve(archive) : join(app,execFileSync(process.execPath,[join(source,'scripts/pack.mjs'),app],{encoding:'utf8',cwd:source}).trim())
+const tarball = 'tron-desktop.tgz'
+const bytes = readFileSync(file)
+const digest = createHash('sha256').update(bytes).digest('hex')
+if (readFileSync(join(dirname(file),'SHA256SUMS'),'utf8').trim() !== digest+'  '+basename(file)) {
+  throw new Error('Desktop archive checksum mismatch')
+}
+writeFileSync(join(app,tarball),bytes)
+writeFileSync(join(app,'package.json'),JSON.stringify({
+  name:'tronlab',private:true,type:'module',
+  dependencies:{...pins,'@nyc-tron/desktop':'file:./'+tarball},
+  scripts:{'verify:runtime':'node node_modules/@nyc-tron/desktop/scripts/runtime.mjs '+target}
+},null,2)+'\n')
+run('install','--linker','hoisted')
+const pkg = join(app,'node_modules/@nyc-tron/desktop')
+if (target==='macos') {
+  execFileSync(process.execPath,[join(pkg,'macos/install-selection.mjs')],{cwd:app,stdio:'inherit'})
+}
+const proof = {...checkRuntime(app,target),sha256:digest}
+writeFileSync(join(app,'runtime.json'),JSON.stringify(proof,null,2)+'\n')
+console.log(proof)
+mkdirSync(join(app,'src'),{recursive:true})
+const entry = readFileSync(join(pkg,'lab',target+'-entry.tsx'),'utf8')
+  .replace('./index.tsx','@nyc-tron/desktop/lab')
+  .replace('../src/'+target+'.tsx','@nyc-tron/desktop/'+target)
+writeFileSync(join(app,'src/index.tsx'),entry)
+if (target==='macos') {
+  run('x','nitro-ui-macos','init','--name','TronLab','--bundle-id','com.nyctron.desktop.lab')
+} else {
+  run('x','nitro-ui-windows','init')
+  mkdirSync(join(app,'windows/native'),{recursive:true})
+  copyFileSync(join(pkg,'windows/native/TronDesktop.cpp'),join(app,'windows/native/TronDesktop.cpp'))
+}

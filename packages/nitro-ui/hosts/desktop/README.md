@@ -1,6 +1,17 @@
 # Tron desktop preview
 
-Use this isolated source package with NitroUI 0.6.1, React 19.3.0 and either nitro-ui-macos 0.0.10 or nitro-ui-windows 0.0.10. Add nitro-ui-desktop 0.0.10 to the Mac target. These hosts resolve nitro-core nightly 137. Keep the host outside Spark, RNW and the main pnpm dependency graph. Do not link two Nitro runtimes into one app. The package is private and has no release approval.
+Use this isolated source package with NitroUI 0.6.1, React 19.3.0 and either nitro-ui-macos 0.0.10 or nitro-ui-windows 0.0.10. Add nitro-ui-desktop 0.0.10 to the Mac target. These hosts resolve nitro-core nightly 137. Use a standalone Bun project outside the main pnpm dependency graph. Do not link two Nitro runtimes into one app. The package is private and has no release approval.
+
+Use Node 24 and Bun 1.4.5.
+
+```sh
+npm ci --ignore-scripts --legacy-peer-deps
+npm run build
+```
+
+On macOS run `npm run desktop -- macos ../TronLab`. On Windows run `npm run desktop -- windows ../TronLab`. Choose a new directory outside the workspace for an independent project. The npm command installs development tools only. Bun installs the app and the generator verifies each runtime pin. Check `runtime.json` for the installed versions and archive hash.
+
+From the generated project, run `bun run verify:runtime` after dependency changes. Build with `bunx nitro-ui-macos build --release` or `bunx nitro-ui-windows build --jobs 3`. The generator applies the Mac selection patch or installs the Windows bridge automatically. The manual instructions below cover custom hosts.
 
 ## Choose the host
 
@@ -29,7 +40,7 @@ Pass `contextMenu={{items,onSelect}}` to a Windows SourceList or WindowToolbar. 
 
 ## Try the lab
 
-From this directory run `npm ci --legacy-peer-deps --ignore-scripts`, then `npm run typecheck`, `npm test` and `npm run bench`. The install tests the TypeScript libraries without installing a native app. In a separate initialized NitroUI app, install a tarball made with `npm pack` here, install its matching peers and register this entry point.
+From this directory run `npm ci --legacy-peer-deps --ignore-scripts`, then `npm run typecheck`, `npm test` and `npm run bench`. The install tests the TypeScript libraries without installing a native app. In a separate initialized NitroUI app, install a tarball made with `npm run build` and `npm run pack:desktop` here, install its matching peers and register this entry point.
 
 ```tsx
 import {registerApp} from 'nitro-ui-renderer'
