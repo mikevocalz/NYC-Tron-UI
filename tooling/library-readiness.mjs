@@ -231,7 +231,7 @@ export function validateLibraryReadiness({ manifest, evidence = { schemaVersion:
   if (receiptErrors.length) blockers.push(...receiptErrors.map(e => 'invalid evidence: ' + e));
   return { status: blockers.length ? 'blocked' : 'passed', ...inventory, stableCount: stable.length, previewCount: preview.length,
     unconfirmedCount: manifest.components.filter(c => c.stability === null).length, planningTargetCount: targets.length, planningOnly: !confirmed, tier1: [...LIBRARY_TIER_ONE],
-    tier2: 'Published historical Spark macOS/RNW Windows lists; unmeasured exports are not verified.',
+    tier2: 'Historical measurements do not verify Nitro desktop exports on macOS or Windows.',
     tier3: 'This report does not verify visionOS, Quest, PICO or physical hardware for ' + version + '.',
     components, blockers, receiptCount: validated.length };
 }

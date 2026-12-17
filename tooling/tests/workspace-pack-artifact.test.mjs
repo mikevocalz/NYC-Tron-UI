@@ -59,7 +59,7 @@ function fixture(t, { revision = "a".repeat(40), spatial = "checkout", version: 
 
 const desktops = [
   ["@nyc-tron/windows-fluent-fabric", "windows-fluent/rnw-fabric"],
-  ["@nyc-tron/macos-appkit", "macos-appkit/spark"],
+  ["@nyc-tron/desktop", "nitro-ui/hosts/desktop"],
 ];
 
 function assembleRelease(f) {
@@ -207,7 +207,7 @@ test("fresh release packing keeps tested archives out and limits spatial provide
   assert.deepEqual(fresh(v2).filter(name => name.startsWith("spatial")), spatialPackages.map(name => name.split("/")[1]));
   assert.equal(fresh(v1).length, 12);
   assert.equal(fresh(v2).length, 17);
-  for (const excluded of ["core", "ui", "nitro-layouts", "windows-fluent-fabric", "macos-appkit"]) {
+  for (const excluded of ["core", "ui", "nitro-layouts", "windows-fluent-fabric", "desktop"]) {
     assert.equal(fresh(v2).includes(excluded), false);
   }
   assert.throws(() => fresh(incomplete), /missing required v2 workspace package/);

@@ -6,8 +6,7 @@ description: Build React Native and Expo screens with NYC-Tron UI (@nyc-tron/*).
 # NYC-Tron UI
 
 NYC-Tron UI is an independent UI library for React Native 0.88 and Expo SDK 58:
-iOS, Android and web, plus isolated Windows (React Native Windows 0.85) and macOS
-(Spark) adapters. Every component has its own package subpath. The consuming
+iOS, Android and web, plus an independent React Native Windows adapter. Use `@nyc-tron/desktop` for standalone NitroUI apps on macOS and Windows. Every component has its own package subpath. The consuming
 app owns fonts, density, motion and state, and can override or replace the
 optional neutral default theme. The current release is a prerelease shipped as GitHub Release
 tarballs, not npm.

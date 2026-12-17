@@ -1,0 +1,1907 @@
+{
+  "format": 1,
+  "typescript": "5.9.3",
+  "packages": {
+    "@nyc-tron/desktop": {
+      ".": [
+        {
+          "target": "./dist/src/model.d.ts",
+          "conditions": {
+            "types": "./dist/src/model.d.ts",
+            "default": "./src/model.ts"
+          },
+          "symbols": {
+            "Action": [
+              "@nyc-tron/desktop/dist/src/model.d.ts#Action"
+            ],
+            "Controls": [
+              "@nyc-tron/desktop/dist/src/model.d.ts#Controls"
+            ],
+            "Row": [
+              "@nyc-tron/desktop/dist/src/model.d.ts#Row"
+            ],
+            "Sources": [
+              "@nyc-tron/desktop/dist/src/model.d.ts#Sources"
+            ],
+            "Toolbar": [
+              "@nyc-tron/desktop/dist/src/model.d.ts#Toolbar"
+            ],
+            "bindKeys": [
+              "@nyc-tron/desktop/dist/src/model.d.ts#bindKeys"
+            ],
+            "dispatcher": [
+              "@nyc-tron/desktop/dist/src/model.d.ts#dispatcher"
+            ],
+            "gridItems": [
+              "@nyc-tron/desktop/dist/src/model.d.ts#gridItems"
+            ],
+            "indexed": [
+              "@nyc-tron/desktop/dist/src/model.d.ts#indexed"
+            ],
+            "prepareListRows": [
+              "@nyc-tron/desktop/dist/src/model.d.ts#prepareListRows"
+            ]
+          }
+        }
+      ],
+      "./DataGrid": [
+        {
+          "target": "./dist/src/DataGrid.d.ts",
+          "conditions": {
+            "types": "./dist/src/DataGrid.d.ts",
+            "default": "./src/DataGrid.tsx"
+          },
+          "symbols": {
+            "DataGrid": [
+              "@nyc-tron/desktop/dist/src/DataGrid.d.ts#DataGrid"
+            ]
+          }
+        }
+      ],
+      "./DesktopShell": [
+        {
+          "target": "./dist/src/DesktopShell.d.ts",
+          "conditions": {
+            "types": "./dist/src/DesktopShell.d.ts",
+            "default": "./src/DesktopShell.tsx"
+          },
+          "symbols": {
+            "DesktopShell": [
+              "@nyc-tron/desktop/dist/src/DesktopShell.d.ts#DesktopShell"
+            ],
+            "ShellProps": [
+              "@nyc-tron/desktop/dist/src/DesktopShell.d.ts#ShellProps"
+            ]
+          }
+        }
+      ],
+      "./Inspector": [
+        {
+          "target": "./dist/src/Inspector.d.ts",
+          "conditions": {
+            "types": "./dist/src/Inspector.d.ts",
+            "default": "./src/Inspector.ts"
+          },
+          "symbols": {
+            "useInspector": [
+              "@nyc-tron/desktop/dist/src/Inspector.d.ts#useInspector"
+            ]
+          }
+        }
+      ],
+      "./KeyboardShortcuts": [
+        {
+          "target": "./dist/src/KeyboardShortcuts.d.ts",
+          "conditions": {
+            "types": "./dist/src/KeyboardShortcuts.d.ts",
+            "default": "./src/KeyboardShortcuts.ts"
+          },
+          "symbols": {
+            "KeyboardShortcuts": [
+              "@nyc-tron/desktop/dist/src/KeyboardShortcuts.d.ts#KeyboardShortcuts"
+            ]
+          }
+        }
+      ],
+      "./SplitView": [
+        {
+          "target": "./dist/src/SplitView.d.ts",
+          "conditions": {
+            "types": "./dist/src/SplitView.d.ts",
+            "default": "./src/SplitView.ts"
+          },
+          "symbols": {
+            "SplitView": [
+              "@nyc-tron/desktop/dist/src/SplitView.d.ts#SplitView"
+            ]
+          }
+        }
+      ],
+      "./features": [
+        {
+          "target": "./dist/src/features.d.ts",
+          "conditions": {
+            "types": "./dist/src/features.d.ts",
+            "default": "./src/features.ts"
+          },
+          "symbols": {
+            "featureRows": [
+              "@nyc-tron/desktop/dist/src/features.d.ts#featureRows"
+            ],
+            "features": [
+              "@nyc-tron/desktop/dist/src/features.d.ts#features"
+            ],
+            "filterRows": [
+              "@nyc-tron/desktop/dist/src/features.d.ts#filterRows"
+            ]
+          }
+        }
+      ],
+      "./lab": [
+        {
+          "target": "./dist/lab/index.d.ts",
+          "conditions": {
+            "types": "./dist/lab/index.d.ts",
+            "default": "./lab/index.tsx"
+          },
+          "symbols": {
+            "DesktopLab": [
+              "@nyc-tron/desktop/dist/lab/index.d.ts#DesktopLab"
+            ]
+          }
+        }
+      ],
+      "./macos": [
+        {
+          "target": "./dist/src/macos.d.ts",
+          "conditions": {
+            "types": "./dist/src/macos.d.ts",
+            "default": "./src/macos.tsx"
+          },
+          "symbols": {
+            "ContextMenu": [
+              "@nyc-tron/desktop/dist/src/macos.d.ts#ContextMenu"
+            ],
+            "DesktopClipboard": [
+              "nitro-ui-desktop@0.0.10/src/clipboard.ts#DesktopClipboard"
+            ],
+            "DesktopNotifications": [
+              "nitro-ui-desktop@0.0.10/src/notifications.ts#DesktopNotifications"
+            ],
+            "DesktopShortcuts": [
+              "nitro-ui-desktop@0.0.10/src/shortcuts.ts#DesktopShortcuts"
+            ],
+            "FilePicker": [
+              "@nyc-tron/desktop/dist/src/macos.d.ts#FilePicker"
+            ],
+            "MenuBar": [
+              "@nyc-tron/desktop/dist/src/macos.d.ts#MenuBar"
+            ],
+            "SourceList": [
+              "@nyc-tron/desktop/dist/src/macos.d.ts#SourceList"
+            ],
+            "SystemTray": [
+              "@nyc-tron/desktop/dist/src/macos.d.ts#SystemTray"
+            ],
+            "WindowManager": [
+              "@nyc-tron/desktop/dist/src/macos.d.ts#WindowManager"
+            ],
+            "WindowToolbar": [
+              "@nyc-tron/desktop/dist/src/macos.d.ts#WindowToolbar"
+            ],
+            "useDesktopInteraction": [
+              "nitro-ui-desktop@0.0.10/src/interaction.ts#useDesktopInteraction"
+            ]
+          }
+        }
+      ],
+      "./macos/controls": [
+        {
+          "target": "./dist/src/macControls.d.ts",
+          "conditions": {
+            "types": "./dist/src/macControls.d.ts",
+            "default": "./src/macControls.tsx"
+          },
+          "symbols": {
+            "Button": [
+              "nitro-ui-desktop@0.0.10/src/controls/Button.tsx#Button"
+            ],
+            "ButtonProps": [
+              "nitro-ui-desktop@0.0.10/src/controls/Button.tsx#ButtonProps"
+            ],
+            "Checkbox": [
+              "nitro-ui-desktop@0.0.10/src/controls/SelectionControls.tsx#Checkbox"
+            ],
+            "CheckboxProps": [
+              "nitro-ui-desktop@0.0.10/src/controls/SelectionControls.tsx#CheckboxProps"
+            ],
+            "ColorWell": [
+              "nitro-ui-desktop@0.0.10/src/controls/Pickers.tsx#ColorWell"
+            ],
+            "ColorWellProps": [
+              "nitro-ui-desktop@0.0.10/src/controls/Pickers.tsx#ColorWellProps"
+            ],
+            "ComboBox": [
+              "nitro-ui-desktop@0.0.10/src/controls/Pickers.tsx#ComboBox"
+            ],
+            "ComboBoxProps": [
+              "nitro-ui-desktop@0.0.10/src/controls/Pickers.tsx#ComboBoxProps"
+            ],
+            "DatePicker": [
+              "nitro-ui-desktop@0.0.10/src/controls/Pickers.tsx#DatePicker"
+            ],
+            "DatePickerProps": [
+              "nitro-ui-desktop@0.0.10/src/controls/Pickers.tsx#DatePickerProps"
+            ],
+            "DragDropPayload": [
+              "nitro-ui-desktop@0.0.10/src/specs/DesktopTypes.ts#DragDropPayload"
+            ],
+            "DragDropView": [
+              "@nyc-tron/desktop/dist/src/macControls.d.ts#DragDropView"
+            ],
+            "DragDropViewProps": [
+              "@nyc-tron/desktop/dist/src/macControls.d.ts#DragDropViewProps"
+            ],
+            "DropEvent": [
+              "nitro-ui-desktop@0.0.10/src/specs/DesktopTypes.ts#DropEvent"
+            ],
+            "ProgressIndicator": [
+              "nitro-ui-desktop@0.0.10/src/controls/ValueControls.tsx#ProgressIndicator"
+            ],
+            "ProgressIndicatorProps": [
+              "nitro-ui-desktop@0.0.10/src/controls/ValueControls.tsx#ProgressIndicatorProps"
+            ],
+            "RadioGroup": [
+              "nitro-ui-desktop@0.0.10/src/controls/SelectionControls.tsx#RadioGroup"
+            ],
+            "RadioGroupProps": [
+              "nitro-ui-desktop@0.0.10/src/controls/SelectionControls.tsx#RadioGroupProps"
+            ],
+            "SearchField": [
+              "nitro-ui-desktop@0.0.10/src/controls/Pickers.tsx#SearchField"
+            ],
+            "SearchFieldProps": [
+              "nitro-ui-desktop@0.0.10/src/controls/Pickers.tsx#SearchFieldProps"
+            ],
+            "SegmentedControl": [
+              "nitro-ui-desktop@0.0.10/src/controls/SegmentedControl.tsx#SegmentedControl"
+            ],
+            "SegmentedControlProps": [
+              "nitro-ui-desktop@0.0.10/src/controls/SegmentedControl.tsx#SegmentedControlProps"
+            ],
+            "Select": [
+              "nitro-ui-desktop@0.0.10/src/controls/Pickers.tsx#PopUpButton"
+            ],
+            "SelectProps": [
+              "nitro-ui-desktop@0.0.10/src/controls/Pickers.tsx#PopUpButtonProps"
+            ],
+            "Sidebar": [
+              "@nyc-tron/desktop/dist/src/macos.d.ts#SourceList"
+            ],
+            "Slider": [
+              "nitro-ui-desktop@0.0.10/src/controls/ValueControls.tsx#Slider"
+            ],
+            "SliderProps": [
+              "nitro-ui-desktop@0.0.10/src/controls/ValueControls.tsx#SliderProps"
+            ],
+            "Stepper": [
+              "nitro-ui-desktop@0.0.10/src/controls/ValueControls.tsx#Stepper"
+            ],
+            "StepperProps": [
+              "nitro-ui-desktop@0.0.10/src/controls/ValueControls.tsx#StepperProps"
+            ],
+            "Switch": [
+              "nitro-ui-desktop@0.0.10/src/controls/SelectionControls.tsx#Switch"
+            ],
+            "SwitchProps": [
+              "nitro-ui-desktop@0.0.10/src/controls/SelectionControls.tsx#SwitchProps"
+            ],
+            "TextField": [
+              "nitro-ui-renderer@0.6.1/src/components/TextInput/TextInput.tsx#TextInput"
+            ],
+            "TextFieldProps": [
+              "nitro-ui-renderer@0.6.1/src/components/TextInput/TextInputProps.ts#TextInputProps"
+            ],
+            "Tooltip": [
+              "@nyc-tron/desktop/dist/src/macControls.d.ts#Tooltip"
+            ],
+            "TooltipProps": [
+              "@nyc-tron/desktop/dist/src/macControls.d.ts#TooltipProps"
+            ]
+          }
+        }
+      ],
+      "./macos/services": [
+        {
+          "target": "./dist/src/macServices.d.ts",
+          "conditions": {
+            "types": "./dist/src/macServices.d.ts",
+            "default": "./src/macServices.ts"
+          },
+          "symbols": {
+            "DesktopApp": [
+              "nitro-ui-desktop@0.0.10/src/app.ts#DesktopApp"
+            ],
+            "DesktopDialog": [
+              "nitro-ui-desktop@0.0.10/src/dialog.ts#DesktopDialog"
+            ],
+            "DesktopMenu": [
+              "nitro-ui-desktop@0.0.10/src/menu.ts#DesktopMenu"
+            ],
+            "DesktopSubscription": [
+              "nitro-ui-desktop@0.0.10/src/specs/DesktopTypes.ts#DesktopSubscription"
+            ],
+            "DesktopWindow": [
+              "nitro-ui-desktop@0.0.10/src/window.ts#DesktopWindow"
+            ],
+            "DesktopWindowManager": [
+              "nitro-ui-desktop@0.0.10/src/window.ts#DesktopWindowManager"
+            ],
+            "DesktopWindowOptions": [
+              "nitro-ui-desktop@0.0.10/src/specs/DesktopTypes.ts#DesktopWindowOptions"
+            ],
+            "DisplayInfo": [
+              "nitro-ui-desktop@0.0.10/src/specs/DesktopTypes.ts#DisplayInfo"
+            ],
+            "HostDisplay": [
+              "@nyc-tron/desktop/dist/src/macServices.d.ts#HostDisplay"
+            ],
+            "MenuItem": [
+              "nitro-ui-desktop@0.0.10/src/menu.ts#MenuItem"
+            ],
+            "SystemShell": [
+              "nitro-ui-desktop@0.0.10/src/shell.ts#DesktopShell"
+            ],
+            "TitleBarStyle": [
+              "nitro-ui-desktop@0.0.10/src/specs/DesktopTypes.ts#TitleBarStyle"
+            ],
+            "WindowControllerOptions": [
+              "@nyc-tron/desktop/dist/src/macServices.d.ts#WindowControllerOptions"
+            ],
+            "WindowFrame": [
+              "nitro-ui-desktop@0.0.10/src/specs/DesktopTypes.ts#WindowFrame"
+            ],
+            "addWindowDragRegion": [
+              "nitro-ui-desktop@0.0.10/src/window.ts#addWindowDragRegion"
+            ],
+            "attachDesktopInteraction": [
+              "nitro-ui-desktop@0.0.10/src/interaction.ts#attachDesktopInteraction"
+            ],
+            "createMacOSWindowHost": [
+              "@nyc-tron/desktop/dist/src/macServices.d.ts#createMacOSWindowHost"
+            ],
+            "getDisplays": [
+              "@nyc-tron/desktop/dist/src/macServices.d.ts#getDisplays"
+            ],
+            "observeDisplays": [
+              "@nyc-tron/desktop/dist/src/macServices.d.ts#observeDisplays"
+            ],
+            "toHostDisplays": [
+              "@nyc-tron/desktop/dist/src/macServices.d.ts#toHostDisplays"
+            ]
+          }
+        }
+      ],
+      "./theme": [
+        {
+          "target": "./dist/src/theme.d.ts",
+          "conditions": {
+            "types": "./dist/src/theme.d.ts",
+            "default": "./src/theme.tsx"
+          },
+          "symbols": {
+            "DesktopTheme": [
+              "@nyc-tron/desktop/dist/src/theme.d.ts#DesktopTheme"
+            ],
+            "Label": [
+              "@nyc-tron/desktop/dist/src/theme.d.ts#Label"
+            ],
+            "usePalette": [
+              "@nyc-tron/desktop/dist/src/theme.d.ts#usePalette"
+            ]
+          }
+        }
+      ],
+      "./windows": [
+        {
+          "target": "./dist/src/windows.d.ts",
+          "conditions": {
+            "types": "./dist/src/windows.d.ts",
+            "default": "./src/windows.tsx"
+          },
+          "symbols": {
+            "FilePicker": [
+              "@nyc-tron/desktop/dist/src/WindowsServices.d.ts#FilePicker"
+            ],
+            "MenuBar": [
+              "@nyc-tron/desktop/dist/src/windows.d.ts#MenuBar"
+            ],
+            "SourceList": [
+              "@nyc-tron/desktop/dist/src/windows.d.ts#SourceList"
+            ],
+            "SystemTray": [
+              "@nyc-tron/desktop/dist/src/WindowsServices.d.ts#SystemTray"
+            ],
+            "WindowManager": [
+              "@nyc-tron/desktop/dist/src/WindowsServices.d.ts#WindowManager"
+            ],
+            "WindowToolbar": [
+              "@nyc-tron/desktop/dist/src/windows.d.ts#WindowToolbar"
+            ],
+            "useWinUI": [
+              "@nyc-tron/desktop/dist/src/WinControl.d.ts#useWinUI"
+            ]
+          }
+        }
+      ]
+    }
+  },
+  "declarations": {
+    "@nyc-tron/desktop/dist/lab/index.d.ts#DesktopLab": {
+      "signatures": [
+        "export declare function DesktopLab({ SourceList, ...host }: Host): import(\"react\").JSX.Element;"
+      ],
+      "references": [
+        "@nyc-tron/desktop/dist/lab/index.d.ts#Host",
+        "@types/react@19.3.0/index.d.ts#$module",
+        "@types/react@19.3.0/index.d.ts#React.JSX",
+        "@types/react@19.3.0/index.d.ts#React.JSX.Element"
+      ]
+    },
+    "@nyc-tron/desktop/dist/lab/index.d.ts#Host": {
+      "signatures": [
+        "type Host = Services & {\n    SourceList: ComponentType<Sources>;\n    WindowToolbar: ComponentType<Toolbar>;\n};"
+      ],
+      "references": [
+        "@nyc-tron/desktop/dist/lab/index.d.ts#Services",
+        "@nyc-tron/desktop/dist/src/model.d.ts#Sources",
+        "@nyc-tron/desktop/dist/src/model.d.ts#Toolbar",
+        "@types/react@19.3.0/index.d.ts#React.ComponentType"
+      ]
+    },
+    "@nyc-tron/desktop/dist/lab/index.d.ts#Services": {
+      "signatures": [
+        "type Services = {\n    open?: () => Promise<{\n        canceled: boolean;\n        paths: string[];\n    }>;\n    newWindow?: (options: {\n        title: string;\n    }, render: () => ReactElement) => unknown;\n};"
+      ],
+      "references": [
+        "@types/react@19.3.0/index.d.ts#React.ReactElement",
+        "typescript@5.9.3/lib/lib.es2015.iterable.d.ts#Promise",
+        "typescript@5.9.3/lib/lib.es2015.promise.d.ts#Promise",
+        "typescript@5.9.3/lib/lib.es2015.symbol.wellknown.d.ts#Promise",
+        "typescript@5.9.3/lib/lib.es2018.promise.d.ts#Promise",
+        "typescript@5.9.3/lib/lib.es5.d.ts#Promise"
+      ]
+    },
+    "@nyc-tron/desktop/dist/src/DataGrid.d.ts#DataGrid": {
+      "signatures": [
+        "export declare function DataGrid({ columns, rows }: {\n    columns: readonly string[];\n    rows: readonly Row[];\n}): import(\"react\").JSX.Element;"
+      ],
+      "references": [
+        "@nyc-tron/desktop/dist/src/model.d.ts#Row",
+        "@types/react@19.3.0/index.d.ts#$module",
+        "@types/react@19.3.0/index.d.ts#React.JSX",
+        "@types/react@19.3.0/index.d.ts#React.JSX.Element"
+      ]
+    },
+    "@nyc-tron/desktop/dist/src/DesktopShell.d.ts#DesktopShell": {
+      "signatures": [
+        "export declare function DesktopShell({ sidebar, detail, inspector, inspectorTitle, sidebarTitle, detailTitle, ...layout }: ShellProps): import(\"react\").JSX.Element;"
+      ],
+      "references": [
+        "@nyc-tron/desktop/dist/src/DesktopShell.d.ts#ShellProps",
+        "@types/react@19.3.0/index.d.ts#$module",
+        "@types/react@19.3.0/index.d.ts#React.JSX",
+        "@types/react@19.3.0/index.d.ts#React.JSX.Element"
+      ]
+    },
+    "@nyc-tron/desktop/dist/src/DesktopShell.d.ts#ShellProps": {
+      "signatures": [
+        "export type ShellProps = {\n    sidebar: (showDetail: () => void) => ReactNode;\n    detail: ReactNode;\n    inspector?: ReactNode;\n    inspectorTitle?: string;\n    sidebarTitle?: string;\n    detailTitle?: string;\n    sidebarWidth?: number;\n    inspectorWidth?: number;\n    minimumDetailWidth?: number;\n    initialRouteName?: \"Sidebar\" | \"Detail\";\n    placeholder?: ReactNode;\n};"
+      ],
+      "references": [
+        "@types/react@19.3.0/index.d.ts#React.ReactNode"
+      ]
+    },
+    "@nyc-tron/desktop/dist/src/Inspector.d.ts#useInspector": {
+      "signatures": [
+        "export declare function useInspector(): {\n    visible: boolean;\n    show: () => void;\n    hide: () => void;\n};"
+      ],
+      "references": []
+    },
+    "@nyc-tron/desktop/dist/src/KeyboardShortcuts.d.ts#KeyboardShortcuts": {
+      "signatures": [
+        "export declare function KeyboardShortcuts({ platform, items, onSelect }: Controls & {\n    platform: 'macos' | 'windows';\n}): null;"
+      ],
+      "references": [
+        "@nyc-tron/desktop/dist/src/model.d.ts#Controls"
+      ]
+    },
+    "@nyc-tron/desktop/dist/src/SplitView.d.ts#SplitView": {
+      "signatures": [
+        "export declare const SplitView: import(\"@react-navigation/core\").TypedNavigator<{\n    ParamList: {\n        Sidebar: undefined;\n        Detail: undefined;\n    };\n    NavigatorID: undefined;\n    State: import(\"@react-navigation/routers\").StackNavigationState<{\n        Sidebar: undefined;\n        Detail: undefined;\n    }>;\n    ScreenOptions: import(\"nitro-ui-navigation\").SplitNavigationOptions;\n    EventMap: {};\n    NavigationList: {\n        Sidebar: import(\"nitro-ui-navigation\").SplitNavigationProp<{\n            Sidebar: undefined;\n            Detail: undefined;\n        }, \"Sidebar\">;\n        Detail: import(\"nitro-ui-navigation\").SplitNavigationProp<{\n            Sidebar: undefined;\n            Detail: undefined;\n        }, \"Detail\">;\n    };\n    Navigator: ({ collapsed, displayMode, onDisplayModeChange, splitBehavior, showsSidebarToggle, sidebarWidth, minimumSidebarWidth, maximumSidebarWidth, inspectorWidth, minimumDetailWidth, placeholder, ...props }: import(\"@react-navigation/routers\").DefaultRouterOptions<string> & {\n        children: React.ReactNode;\n        layout?: ((props: {\n            state: import(\"@react-navigation/routers\").StackNavigationState<import(\"@react-navigation/routers\").ParamListBase>;\n            navigation: import(\"@react-navigation/core\").NavigationHelpers<import(\"@react-navigation/routers\").ParamListBase, {}>;\n            descriptors: Record<string, import(\"@react-navigation/core\").Descriptor<import(\"nitro-ui-navigation\").SplitNavigationOptions, import(\"@react-navigation/core\").NavigationProp<import(\"@react-navigation/routers\").ParamListBase, string, string | undefined, import(\"@react-navigation/routers\").StackNavigationState<import(\"@react-navigation/routers\").ParamListBase>, import(\"nitro-ui-navigation\").SplitNavigationOptions, {}>, import(\"@react-navigation/core\").RouteProp<import(\"@react-navigation/routers\").ParamListBase, string>>>;\n            children: React.ReactNode;\n        }) => React.ReactElement) | undefined;\n        screenListeners?: Partial<{\n            focus: import(\"@react-navigation/core\").EventListenerCallback<import(\"@react-navigation/core\").EventMapCore<import(\"@react-navigation/routers\").StackNavigationState<import(\"@react-navigation/routers\").ParamListBase>>, \"focus\", unknown>;\n            blur: import(\"@react-navigation/core\").EventListenerCallback<import(\"@react-navigation/core\").EventMapCore<import(\"@react-navigation/routers\").StackNavigationState<import(\"@react-navigation/routers\").ParamListBase>>, \"blur\", unknown>;\n            state: import(\"@react-navigation/core\").EventListenerCallback<import(\"@react-navigation/core\").EventMapCore<import(\"@react-navigation/routers\").StackNavigationState<import(\"@react-navigation/routers\").ParamListBase>>, \"state\", unknown>;\n            beforeRemove: import(\"@react-navigation/core\").EventListenerCallback<import(\"@react-navigation/core\").EventMapCore<import(\"@react-navigation/routers\").StackNavigationState<import(\"@react-navigation/routers\").ParamListBase>>, \"beforeRemove\", true>;\n        }> | ((props: {\n            route: import(\"@react-navigation/core\").RouteProp<import(\"@react-navigation/routers\").ParamListBase, string>;\n            navigation: import(\"nitro-ui-navigation\").SplitNavigationProp<import(\"@react-navigation/routers\").ParamListBase>;\n        }) => Partial<{\n            focus: import(\"@react-navigation/core\").EventListenerCallback<import(\"@react-navigation/core\").EventMapCore<import(\"@react-navigation/routers\").StackNavigationState<import(\"@react-navigation/routers\").ParamListBase>>, \"focus\", unknown>;\n            blur: import(\"@react-navigation/core\").EventListenerCallback<import(\"@react-navigation/core\").EventMapCore<import(\"@react-navigation/routers\").StackNavigationState<import(\"@react-navigation/routers\").ParamListBase>>, \"blur\", unknown>;\n            state: import(\"@react-navigation/core\").EventListenerCallback<import(\"@react-navigation/core\").EventMapCore<import(\"@react-navigation/routers\").StackNavigationState<import(\"@react-navigation/routers\").ParamListBase>>, \"state\", unknown>;\n            beforeRemove: import(\"@react-navigation/core\").EventListenerCallback<import(\"@react-navigation/core\").EventMapCore<import(\"@react-navigation/routers\").StackNavigationState<import(\"@react-navigation/routers\").ParamListBase>>, \"beforeRemove\", true>;\n        }>) | undefined;\n        screenOptions?: import(\"nitro-ui-navigation\").SplitNavigationOptions | ((props: {\n            route: import(\"@react-navigation/core\").RouteProp<import(\"@react-navigation/routers\").ParamListBase, string>;\n            navigation: import(\"nitro-ui-navigation\").SplitNavigationProp<import(\"@react-navigation/routers\").ParamListBase>;\n            theme: ReactNavigation.Theme;\n        }) => import(\"nitro-ui-navigation\").SplitNavigationOptions) | undefined;\n        screenLayout?: ((props: import(\"@react-navigation/core\").ScreenLayoutArgs<import(\"@react-navigation/routers\").ParamListBase, string, import(\"nitro-ui-navigation\").SplitNavigationOptions, import(\"nitro-ui-navigation\").SplitNavigationProp<import(\"@react-navigation/routers\").ParamListBase>>) => React.ReactElement) | undefined;\n        UNSTABLE_router?: (<Action extends Readonly<{\n            type: string;\n            payload?: object;\n            source?: string;\n            target?: string;\n        }>>(original: import(\"@react-navigation/routers\").Router<import(\"@react-navigation/routers\").StackNavigationState<import(\"@react-navigation/routers\").ParamListBase>, Action>) => Partial<import(\"@react-navigation/routers\").Router<import(\"@react-navigation/routers\").StackNavigationState<import(\"@react-navigation/routers\").ParamListBase>, Action>>) | undefined;\n        UNSTABLE_routeNamesChangeBehavior?: \"firstMatch\" | \"lastUnhandled\";\n    } & {\n        id?: undefined;\n    } & import(\"@react-navigation/routers\").StackRouterOptions & {\n        collapsed?: boolean;\n        displayMode?: import(\"nitro-ui-navigation\").SplitDisplayMode;\n        onDisplayModeChange?: (displayMode: Exclude<import(\"nitro-ui-navigation\").SplitDisplayMode, \"automatic\">) => void;\n        splitBehavior?: import(\"nitro-ui-navigation\").SplitBehavior;\n        showsSidebarToggle?: boolean;\n        sidebarWidth?: number;\n        minimumSidebarWidth?: number;\n        maximumSidebarWidth?: number;\n        inspectorWidth?: number;\n        minimumDetailWidth?: number;\n        placeholder?: import(\"react\").ReactNode;\n    }) => import(\"react\").JSX.Element;\n}>;"
+      ],
+      "references": [
+        "@react-navigation/core@7.24.0/lib/typescript/src/index.d.ts#$module",
+        "@react-navigation/core@7.24.0/lib/typescript/src/types.d.ts#Descriptor",
+        "@react-navigation/core@7.24.0/lib/typescript/src/types.d.ts#EventListenerCallback",
+        "@react-navigation/core@7.24.0/lib/typescript/src/types.d.ts#EventMapCore",
+        "@react-navigation/core@7.24.0/lib/typescript/src/types.d.ts#NavigationHelpers",
+        "@react-navigation/core@7.24.0/lib/typescript/src/types.d.ts#NavigationProp",
+        "@react-navigation/core@7.24.0/lib/typescript/src/types.d.ts#RouteProp",
+        "@react-navigation/core@7.24.0/lib/typescript/src/types.d.ts#ScreenLayoutArgs",
+        "@react-navigation/core@7.24.0/lib/typescript/src/types.d.ts#TypedNavigator",
+        "@react-navigation/core@7.24.0/lib/typescript/src/types.d.ts#global.ReactNavigation",
+        "@react-navigation/core@7.24.0/lib/typescript/src/types.d.ts#global.ReactNavigation.Theme",
+        "@react-navigation/routers@7.6.5/lib/typescript/src/StackRouter.d.ts#StackNavigationState",
+        "@react-navigation/routers@7.6.5/lib/typescript/src/StackRouter.d.ts#StackRouterOptions",
+        "@react-navigation/routers@7.6.5/lib/typescript/src/index.d.ts#$module",
+        "@react-navigation/routers@7.6.5/lib/typescript/src/types.d.ts#DefaultRouterOptions",
+        "@react-navigation/routers@7.6.5/lib/typescript/src/types.d.ts#ParamListBase",
+        "@react-navigation/routers@7.6.5/lib/typescript/src/types.d.ts#Router",
+        "@types/react@19.3.0/index.d.ts#$module",
+        "@types/react@19.3.0/index.d.ts#React",
+        "@types/react@19.3.0/index.d.ts#React.JSX",
+        "@types/react@19.3.0/index.d.ts#React.JSX.Element",
+        "@types/react@19.3.0/index.d.ts#React.ReactElement",
+        "@types/react@19.3.0/index.d.ts#React.ReactNode",
+        "nitro-ui-navigation@0.6.1/src/SplitNavigationOptions.ts#SplitNavigationOptions",
+        "nitro-ui-navigation@0.6.1/src/SplitNavigationProp.ts#SplitNavigationProp",
+        "nitro-ui-navigation@0.6.1/src/index.ts#$module",
+        "nitro-ui-navigation@0.6.1/src/specs/NavigationSplit.nitro.ts#SplitBehavior",
+        "nitro-ui-navigation@0.6.1/src/specs/NavigationSplit.nitro.ts#SplitDisplayMode",
+        "typescript@5.9.3/lib/lib.es5.d.ts#Exclude",
+        "typescript@5.9.3/lib/lib.es5.d.ts#Partial",
+        "typescript@5.9.3/lib/lib.es5.d.ts#Readonly",
+        "typescript@5.9.3/lib/lib.es5.d.ts#Record"
+      ]
+    },
+    "@nyc-tron/desktop/dist/src/WinControl.d.ts#WindowsProps": {
+      "signatures": [
+        "export type WindowsProps = Sources & {\n    title?: string;\n    contextMenu?: Controls;\n};"
+      ],
+      "references": [
+        "@nyc-tron/desktop/dist/src/model.d.ts#Controls",
+        "@nyc-tron/desktop/dist/src/model.d.ts#Sources"
+      ]
+    },
+    "@nyc-tron/desktop/dist/src/WinControl.d.ts#useWinUI": {
+      "signatures": [
+        "export declare const useWinUI: () => boolean;"
+      ],
+      "references": []
+    },
+    "@nyc-tron/desktop/dist/src/WindowsServices.d.ts#FilePicker": {
+      "signatures": [
+        "export declare const FilePicker: {\n    open(): Promise<{\n        canceled: boolean;\n        paths: string[];\n    }>;\n    save(options?: {\n        suggestedName?: string;\n    }): Promise<{\n        canceled: boolean;\n        path: string | undefined;\n    }>;\n};"
+      ],
+      "references": [
+        "typescript@5.9.3/lib/lib.es2015.iterable.d.ts#Promise",
+        "typescript@5.9.3/lib/lib.es2015.promise.d.ts#Promise",
+        "typescript@5.9.3/lib/lib.es2015.symbol.wellknown.d.ts#Promise",
+        "typescript@5.9.3/lib/lib.es2018.promise.d.ts#Promise",
+        "typescript@5.9.3/lib/lib.es5.d.ts#Promise"
+      ]
+    },
+    "@nyc-tron/desktop/dist/src/WindowsServices.d.ts#Handle": {
+      "signatures": [
+        "type Handle = {\n    close(): void;\n    focus(): void;\n    onClose(fn: () => void): () => void;\n};"
+      ],
+      "references": []
+    },
+    "@nyc-tron/desktop/dist/src/WindowsServices.d.ts#SystemTray": {
+      "signatures": [
+        "export declare function SystemTray({ title, items, onSelect }: Controls & {\n    title: string;\n}): null;"
+      ],
+      "references": [
+        "@nyc-tron/desktop/dist/src/model.d.ts#Controls"
+      ]
+    },
+    "@nyc-tron/desktop/dist/src/WindowsServices.d.ts#WindowManager": {
+      "signatures": [
+        "export declare const WindowManager: {\n    create(options: {\n        title: string;\n    }, render: (handle: Handle) => ReactElement): Handle;\n};"
+      ],
+      "references": [
+        "@nyc-tron/desktop/dist/src/WindowsServices.d.ts#Handle",
+        "@types/react@19.3.0/index.d.ts#React.ReactElement"
+      ]
+    },
+    "@nyc-tron/desktop/dist/src/features.d.ts#featureRows": {
+      "signatures": [
+        "export declare const featureRows: Row[];"
+      ],
+      "references": [
+        "@nyc-tron/desktop/dist/src/model.d.ts#Row"
+      ]
+    },
+    "@nyc-tron/desktop/dist/src/features.d.ts#features": {
+      "signatures": [
+        "export declare const features: readonly [\n    readonly [\n        \"DesktopShell\",\n        \"Split navigator\",\n        \"Split navigator\"\n    ],\n    readonly [\n        \"SourceList\",\n        \"NSOutlineView\",\n        \"ListView\"\n    ],\n    readonly [\n        \"WindowToolbar\",\n        \"NSToolbar\",\n        \"CommandBar\"\n    ],\n    readonly [\n        \"SplitView\",\n        \"Native split\",\n        \"Native split\"\n    ],\n    readonly [\n        \"Inspector\",\n        \"Native pane\",\n        \"Native pane\"\n    ],\n    readonly [\n        \"MenuBar\",\n        \"App menu\",\n        \"MenuBar\"\n    ],\n    readonly [\n        \"ContextMenu\",\n        \"Popup menu\",\n        \"MenuFlyout\"\n    ],\n    readonly [\n        \"DataGrid\",\n        \"Virtual list\",\n        \"Virtual list\"\n    ],\n    readonly [\n        \"FilePicker\",\n        \"Open and save panels\",\n        \"Storage pickers\"\n    ],\n    readonly [\n        \"WindowManager\",\n        \"AppKit window\",\n        \"WinUI window\"\n    ],\n    readonly [\n        \"SystemTray\",\n        \"Status item\",\n        \"Notification icon\"\n    ],\n    readonly [\n        \"KeyboardShortcuts\",\n        \"Command\",\n        \"Control\"\n    ]\n];"
+      ],
+      "references": []
+    },
+    "@nyc-tron/desktop/dist/src/features.d.ts#filterRows": {
+      "signatures": [
+        "export declare function filterRows(rows: readonly Row[], query: string, active: boolean): readonly Row[];"
+      ],
+      "references": [
+        "@nyc-tron/desktop/dist/src/model.d.ts#Row"
+      ]
+    },
+    "@nyc-tron/desktop/dist/src/macControls.d.ts#DragDropView": {
+      "signatures": [
+        "export declare function DragDropView({ interaction, contextMenu, ...view }: DragDropViewProps): import(\"react\").JSX.Element;"
+      ],
+      "references": [
+        "@nyc-tron/desktop/dist/src/macControls.d.ts#DragDropViewProps",
+        "@types/react@19.3.0/index.d.ts#$module",
+        "@types/react@19.3.0/index.d.ts#React.JSX",
+        "@types/react@19.3.0/index.d.ts#React.JSX.Element"
+      ]
+    },
+    "@nyc-tron/desktop/dist/src/macControls.d.ts#DragDropViewProps": {
+      "signatures": [
+        "export type DragDropViewProps = ViewProps & {\n    interaction: DesktopInteractionOptions;\n    contextMenu?: readonly MenuItem[];\n};"
+      ],
+      "references": [
+        "nitro-ui-desktop@0.0.10/src/interaction.ts#DesktopInteractionOptions",
+        "nitro-ui-desktop@0.0.10/src/menu.ts#MenuItem",
+        "nitro-ui-renderer@0.6.1/src/components/View.ts#ViewProps"
+      ]
+    },
+    "@nyc-tron/desktop/dist/src/macControls.d.ts#Tooltip": {
+      "signatures": [
+        "export declare function Tooltip({ label, disabled, ...view }: TooltipProps): import(\"react\").JSX.Element;"
+      ],
+      "references": [
+        "@nyc-tron/desktop/dist/src/macControls.d.ts#TooltipProps",
+        "@types/react@19.3.0/index.d.ts#$module",
+        "@types/react@19.3.0/index.d.ts#React.JSX",
+        "@types/react@19.3.0/index.d.ts#React.JSX.Element"
+      ]
+    },
+    "@nyc-tron/desktop/dist/src/macControls.d.ts#TooltipProps": {
+      "signatures": [
+        "export type TooltipProps = ViewProps & {\n    label: string;\n    disabled?: boolean;\n};"
+      ],
+      "references": [
+        "nitro-ui-renderer@0.6.1/src/components/View.ts#ViewProps"
+      ]
+    },
+    "@nyc-tron/desktop/dist/src/macServices.d.ts#HostDisplay": {
+      "signatures": [
+        "export interface HostDisplay {\n    id: string;\n    primary: boolean;\n    origin: {\n        x: number;\n        y: number;\n    };\n    bounds: WindowFrame;\n    scaleFactor: number;\n}"
+      ],
+      "references": [
+        "nitro-ui-desktop@0.0.10/src/specs/DesktopTypes.ts#WindowFrame"
+      ]
+    },
+    "@nyc-tron/desktop/dist/src/macServices.d.ts#WindowControllerOptions": {
+      "signatures": [
+        "export interface WindowControllerOptions {\n    beforeClose?: (key: string) => boolean | Promise<boolean>;\n    onError?: (error: unknown) => void;\n}"
+      ],
+      "references": [
+        "typescript@5.9.3/lib/lib.es2015.iterable.d.ts#Promise",
+        "typescript@5.9.3/lib/lib.es2015.promise.d.ts#Promise",
+        "typescript@5.9.3/lib/lib.es2015.symbol.wellknown.d.ts#Promise",
+        "typescript@5.9.3/lib/lib.es2018.promise.d.ts#Promise",
+        "typescript@5.9.3/lib/lib.es5.d.ts#Promise"
+      ]
+    },
+    "@nyc-tron/desktop/dist/src/macServices.d.ts#createMacOSWindowHost": {
+      "signatures": [
+        "export declare function createMacOSWindowHost(policy?: WindowControllerOptions): {\n    open: (key: string, options: DesktopWindowOptions, render: (window: DesktopWindow) => ReactElement) => DesktopWindow;\n    get: (key: string) => DesktopWindow | undefined;\n    close: (key: string) => void | undefined;\n    closeAll(): void;\n    getDisplays: typeof getDisplays;\n    observeDisplays: typeof observeDisplays;\n};"
+      ],
+      "references": [
+        "@nyc-tron/desktop/dist/src/macServices.d.ts#WindowControllerOptions",
+        "@nyc-tron/desktop/dist/src/macServices.d.ts#getDisplays",
+        "@nyc-tron/desktop/dist/src/macServices.d.ts#observeDisplays",
+        "@types/react@19.3.0/index.d.ts#React.ReactElement",
+        "nitro-ui-desktop@0.0.10/src/specs/DesktopTypes.ts#DesktopWindowOptions",
+        "nitro-ui-desktop@0.0.10/src/window.ts#DesktopWindow"
+      ]
+    },
+    "@nyc-tron/desktop/dist/src/macServices.d.ts#getDisplays": {
+      "signatures": [
+        "export declare function getDisplays(): HostDisplay[];"
+      ],
+      "references": [
+        "@nyc-tron/desktop/dist/src/macServices.d.ts#HostDisplay"
+      ]
+    },
+    "@nyc-tron/desktop/dist/src/macServices.d.ts#observeDisplays": {
+      "signatures": [
+        "export declare function observeDisplays(listener: (displays: readonly HostDisplay[]) => void): import(\"nitro-ui-desktop\").DesktopSubscription;"
+      ],
+      "references": [
+        "@nyc-tron/desktop/dist/src/macServices.d.ts#HostDisplay",
+        "nitro-ui-desktop@0.0.10/src/index.ts#$module",
+        "nitro-ui-desktop@0.0.10/src/specs/DesktopTypes.ts#DesktopSubscription"
+      ]
+    },
+    "@nyc-tron/desktop/dist/src/macServices.d.ts#toHostDisplays": {
+      "signatures": [
+        "export declare function toHostDisplays(screens: readonly DisplayInfo[]): HostDisplay[];"
+      ],
+      "references": [
+        "@nyc-tron/desktop/dist/src/macServices.d.ts#HostDisplay",
+        "nitro-ui-desktop@0.0.10/src/specs/DesktopTypes.ts#DisplayInfo"
+      ]
+    },
+    "@nyc-tron/desktop/dist/src/macos.d.ts#ContextMenu": {
+      "signatures": [
+        "export declare function ContextMenu(props: Controls, location: Parameters<typeof DesktopMenu.showContextMenu>[1]): void;"
+      ],
+      "references": [
+        "@nyc-tron/desktop/dist/src/model.d.ts#Controls",
+        "nitro-ui-desktop@0.0.10/src/menu.ts#DesktopMenu",
+        "nitro-ui-desktop@0.0.10/src/menu.ts#showContextMenu",
+        "typescript@5.9.3/lib/lib.es5.d.ts#Parameters"
+      ]
+    },
+    "@nyc-tron/desktop/dist/src/macos.d.ts#FilePicker": {
+      "signatures": [
+        "export declare const FilePicker: {\n    open: (options?: Parameters<typeof DesktopDialog.showOpenDialog>[0]) => Promise<import(\"nitro-ui-desktop\").OpenDialogResult>;\n    save: (options?: Parameters<typeof DesktopDialog.showSaveDialog>[0]) => Promise<import(\"nitro-ui-desktop\").SaveDialogResult>;\n};"
+      ],
+      "references": [
+        "nitro-ui-desktop@0.0.10/src/dialog.ts#DesktopDialog",
+        "nitro-ui-desktop@0.0.10/src/dialog.ts#showOpenDialog",
+        "nitro-ui-desktop@0.0.10/src/dialog.ts#showSaveDialog",
+        "nitro-ui-desktop@0.0.10/src/index.ts#$module",
+        "nitro-ui-desktop@0.0.10/src/specs/DesktopTypes.ts#OpenDialogResult",
+        "nitro-ui-desktop@0.0.10/src/specs/DesktopTypes.ts#SaveDialogResult",
+        "typescript@5.9.3/lib/lib.es2015.iterable.d.ts#Promise",
+        "typescript@5.9.3/lib/lib.es2015.promise.d.ts#Promise",
+        "typescript@5.9.3/lib/lib.es2015.symbol.wellknown.d.ts#Promise",
+        "typescript@5.9.3/lib/lib.es2018.promise.d.ts#Promise",
+        "typescript@5.9.3/lib/lib.es5.d.ts#Parameters",
+        "typescript@5.9.3/lib/lib.es5.d.ts#Promise"
+      ]
+    },
+    "@nyc-tron/desktop/dist/src/macos.d.ts#MenuBar": {
+      "signatures": [
+        "export declare function MenuBar({ title, items, onSelect }: Toolbar): null;"
+      ],
+      "references": [
+        "@nyc-tron/desktop/dist/src/model.d.ts#Toolbar"
+      ]
+    },
+    "@nyc-tron/desktop/dist/src/macos.d.ts#SourceList": {
+      "signatures": [
+        "export declare function SourceList(props: Sources): import(\"react\").JSX.Element;"
+      ],
+      "references": [
+        "@nyc-tron/desktop/dist/src/model.d.ts#Sources",
+        "@types/react@19.3.0/index.d.ts#$module",
+        "@types/react@19.3.0/index.d.ts#React.JSX",
+        "@types/react@19.3.0/index.d.ts#React.JSX.Element"
+      ]
+    },
+    "@nyc-tron/desktop/dist/src/macos.d.ts#SystemTray": {
+      "signatures": [
+        "export declare function SystemTray({ options, items, onSelect }: Controls & {\n    options: TrayOptions;\n}): null;"
+      ],
+      "references": [
+        "@nyc-tron/desktop/dist/src/model.d.ts#Controls",
+        "nitro-ui-desktop@0.0.10/src/specs/DesktopTypes.ts#TrayOptions"
+      ]
+    },
+    "@nyc-tron/desktop/dist/src/macos.d.ts#WindowManager": {
+      "signatures": [
+        "export declare const WindowManager: {\n    create: typeof createDesktopWindow;\n    manager: {\n        setLastWindowClosePolicy(policy: import(\"nitro-ui-desktop\").LastWindowClosePolicy): void;\n        getLastWindowClosePolicy(): import(\"nitro-ui-desktop\").LastWindowClosePolicy;\n        getOpenWindowCount(): number;\n        getLiveNativeWindowCount(): number;\n    };\n};"
+      ],
+      "references": [
+        "nitro-ui-desktop@0.0.10/src/index.ts#$module",
+        "nitro-ui-desktop@0.0.10/src/specs/DesktopTypes.ts#LastWindowClosePolicy",
+        "nitro-ui-desktop@0.0.10/src/window.ts#createDesktopWindow"
+      ]
+    },
+    "@nyc-tron/desktop/dist/src/macos.d.ts#WindowToolbar": {
+      "signatures": [
+        "export declare function WindowToolbar(props: Toolbar): import(\"react\").JSX.Element;"
+      ],
+      "references": [
+        "@nyc-tron/desktop/dist/src/model.d.ts#Toolbar",
+        "@types/react@19.3.0/index.d.ts#$module",
+        "@types/react@19.3.0/index.d.ts#React.JSX",
+        "@types/react@19.3.0/index.d.ts#React.JSX.Element"
+      ]
+    },
+    "@nyc-tron/desktop/dist/src/model.d.ts#Action": {
+      "signatures": [
+        "export type Action = {\n    id: string;\n    label: string;\n    disabled?: boolean;\n    symbolName?: string;\n    shortcut?: string;\n};"
+      ],
+      "references": []
+    },
+    "@nyc-tron/desktop/dist/src/model.d.ts#Controls": {
+      "signatures": [
+        "export type Controls = {\n    items: readonly Action[];\n    onSelect: (id: string) => void;\n};"
+      ],
+      "references": [
+        "@nyc-tron/desktop/dist/src/model.d.ts#Action"
+      ]
+    },
+    "@nyc-tron/desktop/dist/src/model.d.ts#KeyHost": {
+      "signatures": [
+        "type KeyHost = {\n    addOnKeyPressedListener(key: string, modifiers: Modifier[], run: () => void): {\n        remove(): void;\n    };\n};"
+      ],
+      "references": [
+        "@nyc-tron/desktop/dist/src/model.d.ts#Modifier"
+      ]
+    },
+    "@nyc-tron/desktop/dist/src/model.d.ts#Modifier": {
+      "signatures": [
+        "type Modifier = 'command' | 'control' | 'alternate' | 'shift';"
+      ],
+      "references": []
+    },
+    "@nyc-tron/desktop/dist/src/model.d.ts#Row": {
+      "signatures": [
+        "export type Row = {\n    id: string;\n    cells: readonly string[];\n};"
+      ],
+      "references": []
+    },
+    "@nyc-tron/desktop/dist/src/model.d.ts#Sources": {
+      "signatures": [
+        "export type Sources = Controls & {\n    selectedId?: string;\n};"
+      ],
+      "references": [
+        "@nyc-tron/desktop/dist/src/model.d.ts#Controls"
+      ]
+    },
+    "@nyc-tron/desktop/dist/src/model.d.ts#Toolbar": {
+      "signatures": [
+        "export type Toolbar = Controls & {\n    title: string;\n};"
+      ],
+      "references": [
+        "@nyc-tron/desktop/dist/src/model.d.ts#Controls"
+      ]
+    },
+    "@nyc-tron/desktop/dist/src/model.d.ts#bindKeys": {
+      "signatures": [
+        "export declare function bindKeys(host: KeyHost, platform: 'macos' | 'windows', controls: Controls): () => void;"
+      ],
+      "references": [
+        "@nyc-tron/desktop/dist/src/model.d.ts#Controls",
+        "@nyc-tron/desktop/dist/src/model.d.ts#KeyHost"
+      ]
+    },
+    "@nyc-tron/desktop/dist/src/model.d.ts#dispatcher": {
+      "signatures": [
+        "export declare function dispatcher({ items, onSelect }: Controls): (id: string) => void;"
+      ],
+      "references": [
+        "@nyc-tron/desktop/dist/src/model.d.ts#Controls"
+      ]
+    },
+    "@nyc-tron/desktop/dist/src/model.d.ts#gridItems": {
+      "signatures": [
+        "export declare function gridItems(rows: readonly Row[], count: number): {\n    key: string;\n    type: \"row\";\n    data: Row;\n}[];"
+      ],
+      "references": [
+        "@nyc-tron/desktop/dist/src/model.d.ts#Row"
+      ]
+    },
+    "@nyc-tron/desktop/dist/src/model.d.ts#indexed": {
+      "signatures": [
+        "export declare function indexed<T extends {\n    id: string;\n}>(items: readonly T[]): Map<string, T>;"
+      ],
+      "references": [
+        "typescript@5.9.3/lib/lib.es2015.collection.d.ts#Map",
+        "typescript@5.9.3/lib/lib.es2015.iterable.d.ts#Map",
+        "typescript@5.9.3/lib/lib.es2015.symbol.wellknown.d.ts#Map"
+      ]
+    },
+    "@nyc-tron/desktop/dist/src/model.d.ts#prepareListRows": {
+      "signatures": [
+        "export declare function prepareListRows(rows: readonly Row[], count: number): {\n    key: string;\n    type: \"row\";\n    data: Row;\n}[];"
+      ],
+      "references": [
+        "@nyc-tron/desktop/dist/src/model.d.ts#Row"
+      ]
+    },
+    "@nyc-tron/desktop/dist/src/theme.d.ts#DesktopTheme": {
+      "signatures": [
+        "export declare const DesktopTheme: import(\"react\").Context<{\n    light: Palette;\n    dark: Palette;\n}>;"
+      ],
+      "references": [
+        "@nyc-tron/desktop/dist/src/theme.d.ts#Palette",
+        "@types/react@19.3.0/index.d.ts#$module",
+        "@types/react@19.3.0/index.d.ts#React.Context"
+      ]
+    },
+    "@nyc-tron/desktop/dist/src/theme.d.ts#Label": {
+      "signatures": [
+        "export declare function Label(props: ComponentProps<typeof Text>): import(\"react\").JSX.Element;"
+      ],
+      "references": [
+        "@types/react@19.3.0/index.d.ts#$module",
+        "@types/react@19.3.0/index.d.ts#React.ComponentProps",
+        "@types/react@19.3.0/index.d.ts#React.JSX",
+        "@types/react@19.3.0/index.d.ts#React.JSX.Element",
+        "nitro-ui-renderer@0.6.1/src/components/Text.tsx#Text"
+      ]
+    },
+    "@nyc-tron/desktop/dist/src/theme.d.ts#Palette": {
+      "signatures": [
+        "type Palette = {\n    surface: ColorValue;\n    foreground: ColorValue;\n    muted: ColorValue;\n};"
+      ],
+      "references": [
+        "nitro-ui-renderer@0.6.1/src/ColorValue.ts#ColorValue"
+      ]
+    },
+    "@nyc-tron/desktop/dist/src/theme.d.ts#usePalette": {
+      "signatures": [
+        "export declare function usePalette(): Palette;"
+      ],
+      "references": [
+        "@nyc-tron/desktop/dist/src/theme.d.ts#Palette"
+      ]
+    },
+    "@nyc-tron/desktop/dist/src/windows.d.ts#MenuBar": {
+      "signatures": [
+        "export declare function MenuBar(props: Toolbar): import(\"react\").JSX.Element;"
+      ],
+      "references": [
+        "@nyc-tron/desktop/dist/src/model.d.ts#Toolbar",
+        "@types/react@19.3.0/index.d.ts#$module",
+        "@types/react@19.3.0/index.d.ts#React.JSX",
+        "@types/react@19.3.0/index.d.ts#React.JSX.Element"
+      ]
+    },
+    "@nyc-tron/desktop/dist/src/windows.d.ts#SourceList": {
+      "signatures": [
+        "export declare function SourceList(props: WindowsProps): import(\"react\").JSX.Element;"
+      ],
+      "references": [
+        "@nyc-tron/desktop/dist/src/WinControl.d.ts#WindowsProps",
+        "@types/react@19.3.0/index.d.ts#$module",
+        "@types/react@19.3.0/index.d.ts#React.JSX",
+        "@types/react@19.3.0/index.d.ts#React.JSX.Element"
+      ]
+    },
+    "@nyc-tron/desktop/dist/src/windows.d.ts#WindowToolbar": {
+      "signatures": [
+        "export declare function WindowToolbar(props: Toolbar & WindowsProps): import(\"react\").JSX.Element;"
+      ],
+      "references": [
+        "@nyc-tron/desktop/dist/src/WinControl.d.ts#WindowsProps",
+        "@nyc-tron/desktop/dist/src/model.d.ts#Toolbar",
+        "@types/react@19.3.0/index.d.ts#$module",
+        "@types/react@19.3.0/index.d.ts#React.JSX",
+        "@types/react@19.3.0/index.d.ts#React.JSX.Element"
+      ]
+    }
+  },
+  "externalTypes": {
+    "@react-navigation/core@7.24.0/lib/typescript/src/index.d.ts#$module": {
+      "package": "@react-navigation/core",
+      "version": "7.24.0",
+      "file": "lib/typescript/src/index.d.ts",
+      "symbol": "$module",
+      "signatures": []
+    },
+    "@react-navigation/core@7.24.0/lib/typescript/src/types.d.ts#Descriptor": {
+      "package": "@react-navigation/core",
+      "version": "7.24.0",
+      "file": "lib/typescript/src/types.d.ts",
+      "symbol": "Descriptor",
+      "signatures": [
+        "export type Descriptor<ScreenOptions extends {}, Navigation extends NavigationProp<any, any, any, any, any, any>, Route extends RouteProp<any, any>> = {\n    render(): React.JSX.Element;\n    options: ScreenOptions;\n    route: Route;\n    navigation: Navigation;\n};"
+      ]
+    },
+    "@react-navigation/core@7.24.0/lib/typescript/src/types.d.ts#EventListenerCallback": {
+      "package": "@react-navigation/core",
+      "version": "7.24.0",
+      "file": "lib/typescript/src/types.d.ts",
+      "symbol": "EventListenerCallback",
+      "signatures": [
+        "export type EventListenerCallback<EventMap extends EventMapBase, EventName extends keyof EventMap, EventCanPreventDefault extends boolean | undefined = EventMap[EventName]['canPreventDefault']> = (e: EventArg<EventName, undefined extends EventCanPreventDefault ? false : EventCanPreventDefault, EventMap[EventName]['data']>) => void;"
+      ]
+    },
+    "@react-navigation/core@7.24.0/lib/typescript/src/types.d.ts#EventMapCore": {
+      "package": "@react-navigation/core",
+      "version": "7.24.0",
+      "file": "lib/typescript/src/types.d.ts",
+      "symbol": "EventMapCore",
+      "signatures": [
+        "export type EventMapCore<State extends NavigationState> = {\n    focus: {\n        data: undefined;\n    };\n    blur: {\n        data: undefined;\n    };\n    state: {\n        data: {\n            state: State;\n        };\n    };\n    beforeRemove: {\n        data: {\n            action: NavigationAction;\n        };\n        canPreventDefault: true;\n    };\n};"
+      ]
+    },
+    "@react-navigation/core@7.24.0/lib/typescript/src/types.d.ts#NavigationHelpers": {
+      "package": "@react-navigation/core",
+      "version": "7.24.0",
+      "file": "lib/typescript/src/types.d.ts",
+      "symbol": "NavigationHelpers",
+      "signatures": [
+        "export type NavigationHelpers<ParamList extends ParamListBase, EventMap extends EventMapBase = {}> = NavigationHelpersCommon<ParamList> & EventEmitter<EventMap> & NavigationHelpersRoute<ParamList, keyof ParamList>;"
+      ]
+    },
+    "@react-navigation/core@7.24.0/lib/typescript/src/types.d.ts#NavigationProp": {
+      "package": "@react-navigation/core",
+      "version": "7.24.0",
+      "file": "lib/typescript/src/types.d.ts",
+      "symbol": "NavigationProp",
+      "signatures": [
+        "export type NavigationProp<ParamList extends {}, RouteName extends keyof ParamList = Keyof<ParamList>, NavigatorID extends string | undefined = string | undefined, State extends NavigationState = NavigationState<ParamList>, ScreenOptions extends {} = {}, EventMap extends EventMapBase = {}> = Omit<NavigationHelpersCommon<ParamList, State>, 'getParent'> & {\n    getParent<T = NavigationProp<ParamListBase> | undefined>(id?: NavigatorID): T;\n    setOptions(options: Partial<ScreenOptions>): void;\n} & NavigationHelpersRoute<ParamList, RouteName> & EventConsumer<EventMap & EventMapCore<State>> & PrivateValueStore<[\n    ParamList,\n    RouteName,\n    EventMap\n]>;"
+      ]
+    },
+    "@react-navigation/core@7.24.0/lib/typescript/src/types.d.ts#RouteProp": {
+      "package": "@react-navigation/core",
+      "version": "7.24.0",
+      "file": "lib/typescript/src/types.d.ts",
+      "symbol": "RouteProp",
+      "signatures": [
+        "export type RouteProp<ParamList extends ParamListBase, RouteName extends keyof ParamList = Keyof<ParamList>> = Route<Extract<RouteName, string>, ParamList[RouteName]>;"
+      ]
+    },
+    "@react-navigation/core@7.24.0/lib/typescript/src/types.d.ts#ScreenLayoutArgs": {
+      "package": "@react-navigation/core",
+      "version": "7.24.0",
+      "file": "lib/typescript/src/types.d.ts",
+      "symbol": "ScreenLayoutArgs",
+      "signatures": [
+        "export type ScreenLayoutArgs<ParamList extends ParamListBase, RouteName extends keyof ParamList, ScreenOptions extends {}, Navigation> = {\n    route: ScreenRouteProp<ParamList, RouteName>;\n    options: ScreenOptions;\n    navigation: Navigation;\n    theme: ReactNavigation.Theme;\n    children: React.ReactElement;\n};"
+      ]
+    },
+    "@react-navigation/core@7.24.0/lib/typescript/src/types.d.ts#TypedNavigator": {
+      "package": "@react-navigation/core",
+      "version": "7.24.0",
+      "file": "lib/typescript/src/types.d.ts",
+      "symbol": "TypedNavigator",
+      "signatures": [
+        "export type TypedNavigator<Bag extends NavigatorTypeBagBase, Config = unknown> = (undefined extends Config ? TypedNavigatorInternal<Bag['ParamList'], Bag['NavigatorID'], Bag['State'], Bag['ScreenOptions'], Bag['EventMap'], Bag['NavigationList'], Bag['Navigator']> : TypedNavigatorStatic<Bag, Config>) & PrivateValueStore<[\n    Bag['ParamList'],\n    Bag['NavigationList'],\n    unknown\n]>;"
+      ]
+    },
+    "@react-navigation/core@7.24.0/lib/typescript/src/types.d.ts#global.ReactNavigation": {
+      "package": "@react-navigation/core",
+      "version": "7.24.0",
+      "file": "lib/typescript/src/types.d.ts",
+      "symbol": "global.ReactNavigation",
+      "signatures": []
+    },
+    "@react-navigation/core@7.24.0/lib/typescript/src/types.d.ts#global.ReactNavigation.Theme": {
+      "package": "@react-navigation/core",
+      "version": "7.24.0",
+      "file": "lib/typescript/src/types.d.ts",
+      "symbol": "global.ReactNavigation.Theme",
+      "signatures": [
+        "interface Theme extends RootTheme {\n}"
+      ]
+    },
+    "@react-navigation/routers@7.6.5/lib/typescript/src/StackRouter.d.ts#StackNavigationState": {
+      "package": "@react-navigation/routers",
+      "version": "7.6.5",
+      "file": "lib/typescript/src/StackRouter.d.ts",
+      "symbol": "StackNavigationState",
+      "signatures": [
+        "export type StackNavigationState<ParamList extends ParamListBase> = NavigationState<ParamList> & {\n    type: 'stack';\n    preloadedRoutes: NavigationRoute<ParamList, keyof ParamList>[];\n};"
+      ]
+    },
+    "@react-navigation/routers@7.6.5/lib/typescript/src/StackRouter.d.ts#StackRouterOptions": {
+      "package": "@react-navigation/routers",
+      "version": "7.6.5",
+      "file": "lib/typescript/src/StackRouter.d.ts",
+      "symbol": "StackRouterOptions",
+      "signatures": [
+        "export type StackRouterOptions = DefaultRouterOptions;"
+      ]
+    },
+    "@react-navigation/routers@7.6.5/lib/typescript/src/index.d.ts#$module": {
+      "package": "@react-navigation/routers",
+      "version": "7.6.5",
+      "file": "lib/typescript/src/index.d.ts",
+      "symbol": "$module",
+      "signatures": []
+    },
+    "@react-navigation/routers@7.6.5/lib/typescript/src/types.d.ts#DefaultRouterOptions": {
+      "package": "@react-navigation/routers",
+      "version": "7.6.5",
+      "file": "lib/typescript/src/types.d.ts",
+      "symbol": "DefaultRouterOptions",
+      "signatures": [
+        "export type DefaultRouterOptions<RouteName extends string = string> = {\n    initialRouteName?: RouteName;\n};"
+      ]
+    },
+    "@react-navigation/routers@7.6.5/lib/typescript/src/types.d.ts#ParamListBase": {
+      "package": "@react-navigation/routers",
+      "version": "7.6.5",
+      "file": "lib/typescript/src/types.d.ts",
+      "symbol": "ParamListBase",
+      "signatures": [
+        "export type ParamListBase = Record<string, object | undefined>;"
+      ]
+    },
+    "@react-navigation/routers@7.6.5/lib/typescript/src/types.d.ts#Router": {
+      "package": "@react-navigation/routers",
+      "version": "7.6.5",
+      "file": "lib/typescript/src/types.d.ts",
+      "symbol": "Router",
+      "signatures": [
+        "export type Router<State extends NavigationState, Action extends NavigationAction> = {\n    type: State['type'];\n    getInitialState(options: RouterConfigOptions): State;\n    getRehydratedState(partialState: PartialState<State> | State, options: RouterConfigOptions): State;\n    getStateForRouteNamesChange(state: State, options: RouterConfigOptions & {\n        routeKeyChanges: string[];\n    }): State;\n    getStateForRouteFocus(state: State, key: string): State;\n    getStateForAction(state: State, action: Action, options: RouterConfigOptions): State | PartialState<State> | null;\n    shouldActionChangeFocus(action: NavigationAction): boolean;\n    actionCreators?: ActionCreators<Action>;\n};"
+      ]
+    },
+    "@types/react@19.3.0/index.d.ts#$module": {
+      "package": "@types/react",
+      "version": "19.3.0",
+      "file": "index.d.ts",
+      "symbol": "$module",
+      "signatures": []
+    },
+    "@types/react@19.3.0/index.d.ts#React": {
+      "package": "@types/react",
+      "version": "19.3.0",
+      "file": "index.d.ts",
+      "symbol": "React",
+      "signatures": []
+    },
+    "@types/react@19.3.0/index.d.ts#React.ComponentProps": {
+      "package": "@types/react",
+      "version": "19.3.0",
+      "file": "index.d.ts",
+      "symbol": "React.ComponentProps",
+      "signatures": [
+        "type ComponentProps<T extends keyof JSX.IntrinsicElements | JSXElementConstructor<any>> = T extends JSXElementConstructor<infer Props> ? Props : T extends keyof JSX.IntrinsicElements ? JSX.IntrinsicElements[T] : {};"
+      ]
+    },
+    "@types/react@19.3.0/index.d.ts#React.ComponentType": {
+      "package": "@types/react",
+      "version": "19.3.0",
+      "file": "index.d.ts",
+      "symbol": "React.ComponentType",
+      "signatures": [
+        "type ComponentType<P = {}> = ComponentClass<P> | FunctionComponent<P>;"
+      ]
+    },
+    "@types/react@19.3.0/index.d.ts#React.Context": {
+      "package": "@types/react",
+      "version": "19.3.0",
+      "file": "index.d.ts",
+      "symbol": "React.Context",
+      "signatures": [
+        "interface Context<T> extends Provider<T> {\n    Provider: Provider<T>;\n    Consumer: Consumer<T>;\n    displayName?: string | undefined;\n}"
+      ]
+    },
+    "@types/react@19.3.0/index.d.ts#React.JSX": {
+      "package": "@types/react",
+      "version": "19.3.0",
+      "file": "index.d.ts",
+      "symbol": "React.JSX",
+      "signatures": []
+    },
+    "@types/react@19.3.0/index.d.ts#React.JSX.Element": {
+      "package": "@types/react",
+      "version": "19.3.0",
+      "file": "index.d.ts",
+      "symbol": "React.JSX.Element",
+      "signatures": [
+        "interface Element extends React.ReactElement<any, any> {\n}"
+      ]
+    },
+    "@types/react@19.3.0/index.d.ts#React.ReactElement": {
+      "package": "@types/react",
+      "version": "19.3.0",
+      "file": "index.d.ts",
+      "symbol": "React.ReactElement",
+      "signatures": [
+        "interface ReactElement<P = unknown, T extends string | JSXElementConstructor<any> = string | JSXElementConstructor<any>> {\n    type: T;\n    props: P;\n    key: string | null;\n}"
+      ]
+    },
+    "@types/react@19.3.0/index.d.ts#React.ReactNode": {
+      "package": "@types/react",
+      "version": "19.3.0",
+      "file": "index.d.ts",
+      "symbol": "React.ReactNode",
+      "signatures": [
+        "type ReactNode = ReactElement | string | number | bigint | Iterable<ReactNode> | ReactPortal | boolean | null | undefined | DO_NOT_USE_OR_YOU_WILL_BE_FIRED_EXPERIMENTAL_REACT_NODES[keyof DO_NOT_USE_OR_YOU_WILL_BE_FIRED_EXPERIMENTAL_REACT_NODES] | Promise<AwaitedReactNode>;"
+      ]
+    },
+    "nitro-ui-desktop@0.0.10/src/app.ts#DesktopApp": {
+      "package": "nitro-ui-desktop",
+      "version": "0.0.10",
+      "file": "src/app.ts",
+      "symbol": "DesktopApp",
+      "signatures": [
+        "export declare const DesktopApp: {\n    setDockBadge(label: string): void;\n    getDockBadge(): string;\n    bounceDock(type?: BounceType): number;\n    cancelBounceDock(requestId: number): void;\n    hide(): void;\n    show(): void;\n    activate(): void;\n    getActivationPolicy(): ActivationPolicy;\n    setActivationPolicy(policy: ActivationPolicy): boolean;\n    quit(): void;\n    getLaunchAtLoginStatus(): LaunchAtLoginStatus;\n    setLaunchAtLogin(enabled: boolean): boolean;\n    requestSingleInstanceLock(lockName: string): boolean;\n    releaseSingleInstanceLock(): void;\n    onSecondInstance(listener: (args: string[]) => void): DesktopSubscription;\n    onOpenFiles(listener: (paths: string[]) => void): DesktopSubscription;\n    onOpenUrl(listener: (url: string) => void): DesktopSubscription;\n    setShouldQuitHandler(handler?: () => boolean): void;\n    addRecentDocument(path: string): void;\n    clearRecentDocuments(): void;\n    getPath(name: SystemPathName): string;\n    getLocale(): string;\n    getPreferredLanguages(): string[];\n    isReducedMotionEnabled(): boolean;\n    getAccentColor(): number;\n    getScreens(): DisplayInfo[];\n    onScreensChanged(listener: (screens: DisplayInfo[]) => void): DesktopSubscription;\n    onPowerEvent(listener: (event: PowerEventType) => void): DesktopSubscription;\n};"
+      ]
+    },
+    "nitro-ui-desktop@0.0.10/src/clipboard.ts#DesktopClipboard": {
+      "package": "nitro-ui-desktop",
+      "version": "0.0.10",
+      "file": "src/clipboard.ts",
+      "symbol": "DesktopClipboard",
+      "signatures": [
+        "export declare class DesktopClipboard {\n    private readonly nativeClipboard;\n    constructor(pasteboardName?: string);\n    get changeCount(): number;\n    getText(): string | undefined;\n    setText(text: string): void;\n    getHtml(): string | undefined;\n    setHtml(html: string, fallbackText?: string): void;\n    getImage(): Image | undefined;\n    setImage(image: Image): void;\n    getFiles(): string[];\n    setFiles(paths: string[]): void;\n    clear(): void;\n    release(): void;\n}"
+      ]
+    },
+    "nitro-ui-desktop@0.0.10/src/controls/Button.tsx#Button": {
+      "package": "nitro-ui-desktop",
+      "version": "0.0.10",
+      "file": "src/controls/Button.tsx",
+      "symbol": "Button",
+      "signatures": [
+        "export declare function Button(props: ButtonProps): import(\"react\").JSX.Element;"
+      ]
+    },
+    "nitro-ui-desktop@0.0.10/src/controls/Button.tsx#ButtonProps": {
+      "package": "nitro-ui-desktop",
+      "version": "0.0.10",
+      "file": "src/controls/Button.tsx",
+      "symbol": "ButtonProps",
+      "signatures": [
+        "export interface ButtonProps extends Omit<SharedViewProps, 'children'> {\n    title?: string;\n    symbolName?: string;\n    variant?: DesktopButtonVariant;\n    role?: DesktopButtonRole;\n    pressed?: boolean;\n    disabled?: boolean;\n    size?: ControlSize;\n    tintColor?: ColorValue;\n    tooltip?: string;\n    accessibilityLabel?: string;\n    onPress?: () => void;\n    onPressedChange?: (pressed: boolean) => void;\n}"
+      ]
+    },
+    "nitro-ui-desktop@0.0.10/src/controls/Pickers.tsx#ColorWell": {
+      "package": "nitro-ui-desktop",
+      "version": "0.0.10",
+      "file": "src/controls/Pickers.tsx",
+      "symbol": "ColorWell",
+      "signatures": [
+        "export declare function ColorWell(props: ColorWellProps): import(\"react\").JSX.Element;"
+      ]
+    },
+    "nitro-ui-desktop@0.0.10/src/controls/Pickers.tsx#ColorWellProps": {
+      "package": "nitro-ui-desktop",
+      "version": "0.0.10",
+      "file": "src/controls/Pickers.tsx",
+      "symbol": "ColorWellProps",
+      "signatures": [
+        "export interface ColorWellProps extends Omit<SharedViewProps, 'children'> {\n    color: ColorValue;\n    supportsAlpha?: boolean;\n    wellStyle?: ColorWellStyle;\n    disabled?: boolean;\n    size?: ControlSize;\n    tooltip?: string;\n    accessibilityLabel?: string;\n    onColorChange?: (rgba: number, hex: string) => void;\n}"
+      ]
+    },
+    "nitro-ui-desktop@0.0.10/src/controls/Pickers.tsx#ComboBox": {
+      "package": "nitro-ui-desktop",
+      "version": "0.0.10",
+      "file": "src/controls/Pickers.tsx",
+      "symbol": "ComboBox",
+      "signatures": [
+        "export declare function ComboBox(props: ComboBoxProps): import(\"react\").JSX.Element;"
+      ]
+    },
+    "nitro-ui-desktop@0.0.10/src/controls/Pickers.tsx#ComboBoxProps": {
+      "package": "nitro-ui-desktop",
+      "version": "0.0.10",
+      "file": "src/controls/Pickers.tsx",
+      "symbol": "ComboBoxProps",
+      "signatures": [
+        "export interface ComboBoxProps extends Omit<SharedViewProps, 'children'> {\n    items: string[];\n    value: string;\n    placeholder?: string;\n    completes?: boolean;\n    editable?: boolean;\n    disabled?: boolean;\n    size?: ControlSize;\n    tooltip?: string;\n    accessibilityLabel?: string;\n    onValueChange?: (value: string) => void;\n    onSubmit?: (value: string) => void;\n}"
+      ]
+    },
+    "nitro-ui-desktop@0.0.10/src/controls/Pickers.tsx#DatePicker": {
+      "package": "nitro-ui-desktop",
+      "version": "0.0.10",
+      "file": "src/controls/Pickers.tsx",
+      "symbol": "DatePicker",
+      "signatures": [
+        "export declare function DatePicker(props: DatePickerProps): import(\"react\").JSX.Element;"
+      ]
+    },
+    "nitro-ui-desktop@0.0.10/src/controls/Pickers.tsx#DatePickerProps": {
+      "package": "nitro-ui-desktop",
+      "version": "0.0.10",
+      "file": "src/controls/Pickers.tsx",
+      "symbol": "DatePickerProps",
+      "signatures": [
+        "export interface DatePickerProps extends Omit<SharedViewProps, 'children'> {\n    timestampMs: number;\n    minTimestampMs?: number;\n    maxTimestampMs?: number;\n    mode?: DatePickerMode;\n    pickerStyle?: DatePickerStyle;\n    disabled?: boolean;\n    size?: ControlSize;\n    tintColor?: ColorValue;\n    tooltip?: string;\n    accessibilityLabel?: string;\n    onValueChange?: (timestampMs: number) => void;\n}"
+      ]
+    },
+    "nitro-ui-desktop@0.0.10/src/controls/Pickers.tsx#PopUpButton": {
+      "package": "nitro-ui-desktop",
+      "version": "0.0.10",
+      "file": "src/controls/Pickers.tsx",
+      "symbol": "PopUpButton",
+      "signatures": [
+        "export declare function PopUpButton(props: PopUpButtonProps): import(\"react\").JSX.Element;"
+      ]
+    },
+    "nitro-ui-desktop@0.0.10/src/controls/Pickers.tsx#PopUpButtonProps": {
+      "package": "nitro-ui-desktop",
+      "version": "0.0.10",
+      "file": "src/controls/Pickers.tsx",
+      "symbol": "PopUpButtonProps",
+      "signatures": [
+        "export interface PopUpButtonProps extends Omit<SharedViewProps, 'children'> {\n    options: SelectOption[];\n    selectedId?: string;\n    placeholder?: string;\n    pullsDown?: boolean;\n    disabled?: boolean;\n    size?: ControlSize;\n    tintColor?: ColorValue;\n    tooltip?: string;\n    accessibilityLabel?: string;\n    onSelect?: (id: string, index: number) => void;\n}"
+      ]
+    },
+    "nitro-ui-desktop@0.0.10/src/controls/Pickers.tsx#SearchField": {
+      "package": "nitro-ui-desktop",
+      "version": "0.0.10",
+      "file": "src/controls/Pickers.tsx",
+      "symbol": "SearchField",
+      "signatures": [
+        "export declare function SearchField(props: SearchFieldProps): import(\"react\").JSX.Element;"
+      ]
+    },
+    "nitro-ui-desktop@0.0.10/src/controls/Pickers.tsx#SearchFieldProps": {
+      "package": "nitro-ui-desktop",
+      "version": "0.0.10",
+      "file": "src/controls/Pickers.tsx",
+      "symbol": "SearchFieldProps",
+      "signatures": [
+        "export interface SearchFieldProps extends Omit<SharedViewProps, 'children'>, RefAttributes<SearchFieldHandle> {\n    value: string;\n    placeholder?: string;\n    sendsWholeSearchString?: boolean;\n    disabled?: boolean;\n    size?: ControlSize;\n    tooltip?: string;\n    accessibilityLabel?: string;\n    onValueChange?: (value: string) => void;\n    onSubmit?: (value: string) => void;\n    onCancel?: () => void;\n}"
+      ]
+    },
+    "nitro-ui-desktop@0.0.10/src/controls/SegmentedControl.tsx#SegmentedControl": {
+      "package": "nitro-ui-desktop",
+      "version": "0.0.10",
+      "file": "src/controls/SegmentedControl.tsx",
+      "symbol": "SegmentedControl",
+      "signatures": [
+        "export declare function SegmentedControl(props: SegmentedControlProps): import(\"react\").JSX.Element;"
+      ]
+    },
+    "nitro-ui-desktop@0.0.10/src/controls/SegmentedControl.tsx#SegmentedControlProps": {
+      "package": "nitro-ui-desktop",
+      "version": "0.0.10",
+      "file": "src/controls/SegmentedControl.tsx",
+      "symbol": "SegmentedControlProps",
+      "signatures": [
+        "export interface SegmentedControlProps extends Omit<SharedViewProps, 'children'> {\n    segments: SegmentedSegment[];\n    selectedIndex?: number;\n    selectedIndices?: number[];\n    trackingMode?: SegmentedTrackingMode;\n    disabled?: boolean;\n    size?: ControlSize;\n    tintColor?: ColorValue;\n    tooltip?: string;\n    accessibilityLabel?: string;\n    onSelect?: (index: number, segmentId: string) => void;\n    onSelectedIndicesChange?: (indices: number[]) => void;\n}"
+      ]
+    },
+    "nitro-ui-desktop@0.0.10/src/controls/SelectionControls.tsx#Checkbox": {
+      "package": "nitro-ui-desktop",
+      "version": "0.0.10",
+      "file": "src/controls/SelectionControls.tsx",
+      "symbol": "Checkbox",
+      "signatures": [
+        "export declare function Checkbox(props: CheckboxProps): import(\"react\").JSX.Element;"
+      ]
+    },
+    "nitro-ui-desktop@0.0.10/src/controls/SelectionControls.tsx#CheckboxProps": {
+      "package": "nitro-ui-desktop",
+      "version": "0.0.10",
+      "file": "src/controls/SelectionControls.tsx",
+      "symbol": "CheckboxProps",
+      "signatures": [
+        "export interface CheckboxProps extends Omit<SharedViewProps, 'children'> {\n    label: string;\n    checked: boolean;\n    mixed?: boolean;\n    disabled?: boolean;\n    size?: ControlSize;\n    tintColor?: ColorValue;\n    tooltip?: string;\n    accessibilityLabel?: string;\n    onChange?: (checked: boolean) => void;\n}"
+      ]
+    },
+    "nitro-ui-desktop@0.0.10/src/controls/SelectionControls.tsx#RadioGroup": {
+      "package": "nitro-ui-desktop",
+      "version": "0.0.10",
+      "file": "src/controls/SelectionControls.tsx",
+      "symbol": "RadioGroup",
+      "signatures": [
+        "export declare function RadioGroup(props: RadioGroupProps): import(\"react\").JSX.Element;"
+      ]
+    },
+    "nitro-ui-desktop@0.0.10/src/controls/SelectionControls.tsx#RadioGroupProps": {
+      "package": "nitro-ui-desktop",
+      "version": "0.0.10",
+      "file": "src/controls/SelectionControls.tsx",
+      "symbol": "RadioGroupProps",
+      "signatures": [
+        "export interface RadioGroupProps extends Omit<SharedViewProps, 'children'> {\n    options: RadioOption[];\n    selectedId?: string;\n    orientation?: RadioOrientation;\n    spacing?: number;\n    disabled?: boolean;\n    size?: ControlSize;\n    tintColor?: ColorValue;\n    tooltip?: string;\n    accessibilityLabel?: string;\n    onSelect?: (id: string) => void;\n}"
+      ]
+    },
+    "nitro-ui-desktop@0.0.10/src/controls/SelectionControls.tsx#Switch": {
+      "package": "nitro-ui-desktop",
+      "version": "0.0.10",
+      "file": "src/controls/SelectionControls.tsx",
+      "symbol": "Switch",
+      "signatures": [
+        "export declare function Switch(props: SwitchProps): import(\"react\").JSX.Element;"
+      ]
+    },
+    "nitro-ui-desktop@0.0.10/src/controls/SelectionControls.tsx#SwitchProps": {
+      "package": "nitro-ui-desktop",
+      "version": "0.0.10",
+      "file": "src/controls/SelectionControls.tsx",
+      "symbol": "SwitchProps",
+      "signatures": [
+        "export interface SwitchProps extends Omit<SharedViewProps, 'children'> {\n    value: boolean;\n    disabled?: boolean;\n    size?: ControlSize;\n    tooltip?: string;\n    accessibilityLabel?: string;\n    onValueChange?: (value: boolean) => void;\n}"
+      ]
+    },
+    "nitro-ui-desktop@0.0.10/src/controls/ValueControls.tsx#ProgressIndicator": {
+      "package": "nitro-ui-desktop",
+      "version": "0.0.10",
+      "file": "src/controls/ValueControls.tsx",
+      "symbol": "ProgressIndicator",
+      "signatures": [
+        "export declare function ProgressIndicator(props: ProgressIndicatorProps): import(\"react\").JSX.Element;"
+      ]
+    },
+    "nitro-ui-desktop@0.0.10/src/controls/ValueControls.tsx#ProgressIndicatorProps": {
+      "package": "nitro-ui-desktop",
+      "version": "0.0.10",
+      "file": "src/controls/ValueControls.tsx",
+      "symbol": "ProgressIndicatorProps",
+      "signatures": [
+        "export interface ProgressIndicatorProps extends Omit<SharedViewProps, 'children'> {\n    variant?: ProgressVariant;\n    indeterminate?: boolean;\n    value?: number;\n    min?: number;\n    max?: number;\n    size?: ControlSize;\n    tooltip?: string;\n    accessibilityLabel?: string;\n}"
+      ]
+    },
+    "nitro-ui-desktop@0.0.10/src/controls/ValueControls.tsx#Slider": {
+      "package": "nitro-ui-desktop",
+      "version": "0.0.10",
+      "file": "src/controls/ValueControls.tsx",
+      "symbol": "Slider",
+      "signatures": [
+        "export declare function Slider(props: SliderProps): import(\"react\").JSX.Element;"
+      ]
+    },
+    "nitro-ui-desktop@0.0.10/src/controls/ValueControls.tsx#SliderProps": {
+      "package": "nitro-ui-desktop",
+      "version": "0.0.10",
+      "file": "src/controls/ValueControls.tsx",
+      "symbol": "SliderProps",
+      "signatures": [
+        "export interface SliderProps extends Omit<SharedViewProps, 'children'> {\n    value: number;\n    min?: number;\n    max?: number;\n    tickMarks?: number;\n    allowsTickMarkValuesOnly?: boolean;\n    continuous?: boolean;\n    disabled?: boolean;\n    size?: ControlSize;\n    tintColor?: ColorValue;\n    tooltip?: string;\n    accessibilityLabel?: string;\n    onValueChange?: (value: number) => void;\n}"
+      ]
+    },
+    "nitro-ui-desktop@0.0.10/src/controls/ValueControls.tsx#Stepper": {
+      "package": "nitro-ui-desktop",
+      "version": "0.0.10",
+      "file": "src/controls/ValueControls.tsx",
+      "symbol": "Stepper",
+      "signatures": [
+        "export declare function Stepper(props: StepperProps): import(\"react\").JSX.Element;"
+      ]
+    },
+    "nitro-ui-desktop@0.0.10/src/controls/ValueControls.tsx#StepperProps": {
+      "package": "nitro-ui-desktop",
+      "version": "0.0.10",
+      "file": "src/controls/ValueControls.tsx",
+      "symbol": "StepperProps",
+      "signatures": [
+        "export interface StepperProps extends Omit<SharedViewProps, 'children'> {\n    value: number;\n    min?: number;\n    max?: number;\n    step?: number;\n    wraps?: boolean;\n    autorepeat?: boolean;\n    disabled?: boolean;\n    size?: ControlSize;\n    tooltip?: string;\n    accessibilityLabel?: string;\n    onValueChange?: (value: number) => void;\n}"
+      ]
+    },
+    "nitro-ui-desktop@0.0.10/src/dialog.ts#DesktopDialog": {
+      "package": "nitro-ui-desktop",
+      "version": "0.0.10",
+      "file": "src/dialog.ts",
+      "symbol": "DesktopDialog",
+      "signatures": [
+        "export declare const DesktopDialog: {\n    showOpenDialog(params?: OpenDialogParams): Promise<OpenDialogResult>;\n    showSaveDialog(params?: SaveDialogParams): Promise<SaveDialogResult>;\n    showMessageBox(params: MessageBoxParams): Promise<MessageBoxResult>;\n};"
+      ]
+    },
+    "nitro-ui-desktop@0.0.10/src/dialog.ts#showOpenDialog": {
+      "package": "nitro-ui-desktop",
+      "version": "0.0.10",
+      "file": "src/dialog.ts",
+      "symbol": "showOpenDialog",
+      "signatures": [
+        "export declare const DesktopDialog: {\n    showOpenDialog(params?: OpenDialogParams): Promise<OpenDialogResult>;\n    showSaveDialog(params?: SaveDialogParams): Promise<SaveDialogResult>;\n    showMessageBox(params: MessageBoxParams): Promise<MessageBoxResult>;\n};"
+      ]
+    },
+    "nitro-ui-desktop@0.0.10/src/dialog.ts#showSaveDialog": {
+      "package": "nitro-ui-desktop",
+      "version": "0.0.10",
+      "file": "src/dialog.ts",
+      "symbol": "showSaveDialog",
+      "signatures": [
+        "export declare const DesktopDialog: {\n    showOpenDialog(params?: OpenDialogParams): Promise<OpenDialogResult>;\n    showSaveDialog(params?: SaveDialogParams): Promise<SaveDialogResult>;\n    showMessageBox(params: MessageBoxParams): Promise<MessageBoxResult>;\n};"
+      ]
+    },
+    "nitro-ui-desktop@0.0.10/src/index.ts#$module": {
+      "package": "nitro-ui-desktop",
+      "version": "0.0.10",
+      "file": "src/index.ts",
+      "symbol": "$module",
+      "signatures": []
+    },
+    "nitro-ui-desktop@0.0.10/src/interaction.ts#DesktopInteractionOptions": {
+      "package": "nitro-ui-desktop",
+      "version": "0.0.10",
+      "file": "src/interaction.ts",
+      "symbol": "DesktopInteractionOptions",
+      "signatures": [
+        "export interface DesktopInteractionOptions {\n    cursor?: CursorStyle;\n    tooltip?: string;\n    focusable?: boolean;\n    showsFocusRing?: boolean;\n    acceptsDrop?: boolean;\n    dragSource?: DragDropPayload;\n    onHoverChange?: (hovered: boolean, x: number, y: number) => void;\n    onPointerMove?: (x: number, y: number) => void;\n    onSecondaryClick?: (event: DesktopPointerEvent) => void;\n    onMiddleClick?: (event: DesktopPointerEvent) => void;\n    onFocusChange?: (focused: boolean) => void;\n    onKeyDown?: (event: DesktopKeyEvent) => boolean;\n    onKeyUp?: (event: DesktopKeyEvent) => void;\n    onDragHoverChange?: (draggingOver: boolean) => void;\n    onDrop?: (event: DropEvent) => void;\n    onDragStart?: () => void;\n    onDragEnd?: (succeeded: boolean) => void;\n}"
+      ]
+    },
+    "nitro-ui-desktop@0.0.10/src/interaction.ts#attachDesktopInteraction": {
+      "package": "nitro-ui-desktop",
+      "version": "0.0.10",
+      "file": "src/interaction.ts",
+      "symbol": "attachDesktopInteraction",
+      "signatures": [
+        "export declare function attachDesktopInteraction(view: ViewSpec, options?: DesktopInteractionOptions): DesktopViewAttachment;"
+      ]
+    },
+    "nitro-ui-desktop@0.0.10/src/interaction.ts#useDesktopInteraction": {
+      "package": "nitro-ui-desktop",
+      "version": "0.0.10",
+      "file": "src/interaction.ts",
+      "symbol": "useDesktopInteraction",
+      "signatures": [
+        "export declare function useDesktopInteraction(viewRef: RefObject<ViewSpec | null>, options: DesktopInteractionOptions): RefObject<DesktopViewAttachment | null>;"
+      ]
+    },
+    "nitro-ui-desktop@0.0.10/src/menu.ts#DesktopMenu": {
+      "package": "nitro-ui-desktop",
+      "version": "0.0.10",
+      "file": "src/menu.ts",
+      "symbol": "DesktopMenu",
+      "signatures": [
+        "export declare const DesktopMenu: {\n    setApplicationMenu(items: readonly MenuItem[], options?: SetApplicationMenuOptions): void;\n    resetApplicationMenu(): void;\n    updateMenuItem(id: string, patch: {\n        label?: string;\n        enabled?: boolean;\n        checked?: boolean;\n    }): boolean;\n    showContextMenu(items: readonly MenuItem[], location: {\n        x: number;\n        y: number;\n        view?: ViewSpec;\n    }): void;\n    setDockMenu(items: readonly MenuItem[]): void;\n    clearDockMenu(): void;\n};"
+      ]
+    },
+    "nitro-ui-desktop@0.0.10/src/menu.ts#MenuItem": {
+      "package": "nitro-ui-desktop",
+      "version": "0.0.10",
+      "file": "src/menu.ts",
+      "symbol": "MenuItem",
+      "signatures": [
+        "export interface MenuItem {\n    id?: string;\n    type?: MenuItemType;\n    label?: string;\n    role?: MenuItemRole;\n    shortcut?: string;\n    enabled?: boolean;\n    checked?: boolean;\n    submenu?: MenuItem[];\n    onClick?: () => void;\n}"
+      ]
+    },
+    "nitro-ui-desktop@0.0.10/src/menu.ts#showContextMenu": {
+      "package": "nitro-ui-desktop",
+      "version": "0.0.10",
+      "file": "src/menu.ts",
+      "symbol": "showContextMenu",
+      "signatures": [
+        "export declare const DesktopMenu: {\n    setApplicationMenu(items: readonly MenuItem[], options?: SetApplicationMenuOptions): void;\n    resetApplicationMenu(): void;\n    updateMenuItem(id: string, patch: {\n        label?: string;\n        enabled?: boolean;\n        checked?: boolean;\n    }): boolean;\n    showContextMenu(items: readonly MenuItem[], location: {\n        x: number;\n        y: number;\n        view?: ViewSpec;\n    }): void;\n    setDockMenu(items: readonly MenuItem[]): void;\n    clearDockMenu(): void;\n};"
+      ]
+    },
+    "nitro-ui-desktop@0.0.10/src/notifications.ts#DesktopNotifications": {
+      "package": "nitro-ui-desktop",
+      "version": "0.0.10",
+      "file": "src/notifications.ts",
+      "symbol": "DesktopNotifications",
+      "signatures": [
+        "export declare const DesktopNotifications: {\n    getPermissionStatus(): Promise<NotificationPermission>;\n    requestPermission(): Promise<NotificationPermission>;\n    show(options: NotificationOptions): Promise<string>;\n    cancel(id: string): void;\n    onClick(listener: (event: NotificationClickEvent) => void): DesktopSubscription;\n};"
+      ]
+    },
+    "nitro-ui-desktop@0.0.10/src/shell.ts#DesktopShell": {
+      "package": "nitro-ui-desktop",
+      "version": "0.0.10",
+      "file": "src/shell.ts",
+      "symbol": "DesktopShell",
+      "signatures": [
+        "export declare const DesktopShell: {\n    openUrl(url: string): Promise<boolean>;\n    openPath(path: string): Promise<boolean>;\n    revealInFileManager(path: string): void;\n    moveToTrash(path: string): Promise<string>;\n};"
+      ]
+    },
+    "nitro-ui-desktop@0.0.10/src/shortcuts.ts#DesktopShortcuts": {
+      "package": "nitro-ui-desktop",
+      "version": "0.0.10",
+      "file": "src/shortcuts.ts",
+      "symbol": "DesktopShortcuts",
+      "signatures": [
+        "export declare const DesktopShortcuts: {\n    register(accelerator: string, onTrigger: () => void): string;\n    unregister(id: string): void;\n    unregisterAll(): void;\n    isRegistered(accelerator: string): boolean;\n};"
+      ]
+    },
+    "nitro-ui-desktop@0.0.10/src/specs/DesktopTypes.ts#DesktopSubscription": {
+      "package": "nitro-ui-desktop",
+      "version": "0.0.10",
+      "file": "src/specs/DesktopTypes.ts",
+      "symbol": "DesktopSubscription",
+      "signatures": [
+        "export type DesktopSubscription = {\n    remove: () => void;\n};"
+      ]
+    },
+    "nitro-ui-desktop@0.0.10/src/specs/DesktopTypes.ts#DesktopWindowOptions": {
+      "package": "nitro-ui-desktop",
+      "version": "0.0.10",
+      "file": "src/specs/DesktopTypes.ts",
+      "symbol": "DesktopWindowOptions",
+      "signatures": [
+        "export type DesktopWindowOptions = {\n    title?: string;\n    width?: number;\n    height?: number;\n    x?: number;\n    y?: number;\n    minWidth?: number;\n    minHeight?: number;\n    maxWidth?: number;\n    maxHeight?: number;\n    resizable?: boolean;\n    closable?: boolean;\n    minimizable?: boolean;\n    fullscreen?: boolean;\n    alwaysOnTop?: boolean;\n    titleBarStyle?: TitleBarStyle;\n    vibrancy?: WindowVibrancy;\n    frameAutosaveName?: string;\n    show?: boolean;\n};"
+      ]
+    },
+    "nitro-ui-desktop@0.0.10/src/specs/DesktopTypes.ts#DisplayInfo": {
+      "package": "nitro-ui-desktop",
+      "version": "0.0.10",
+      "file": "src/specs/DesktopTypes.ts",
+      "symbol": "DisplayInfo",
+      "signatures": [
+        "export type DisplayInfo = {\n    id: string;\n    name: string;\n    frame: WindowFrame;\n    visibleFrame: WindowFrame;\n    scaleFactor: number;\n    isPrimary: boolean;\n};"
+      ]
+    },
+    "nitro-ui-desktop@0.0.10/src/specs/DesktopTypes.ts#DragDropPayload": {
+      "package": "nitro-ui-desktop",
+      "version": "0.0.10",
+      "file": "src/specs/DesktopTypes.ts",
+      "symbol": "DragDropPayload",
+      "signatures": [
+        "export type DragDropPayload = {\n    text?: string;\n    files: string[];\n};"
+      ]
+    },
+    "nitro-ui-desktop@0.0.10/src/specs/DesktopTypes.ts#DropEvent": {
+      "package": "nitro-ui-desktop",
+      "version": "0.0.10",
+      "file": "src/specs/DesktopTypes.ts",
+      "symbol": "DropEvent",
+      "signatures": [
+        "export type DropEvent = {\n    x: number;\n    y: number;\n    text?: string;\n    files: string[];\n};"
+      ]
+    },
+    "nitro-ui-desktop@0.0.10/src/specs/DesktopTypes.ts#LastWindowClosePolicy": {
+      "package": "nitro-ui-desktop",
+      "version": "0.0.10",
+      "file": "src/specs/DesktopTypes.ts",
+      "symbol": "LastWindowClosePolicy",
+      "signatures": [
+        "export type LastWindowClosePolicy = 'keepRunning' | 'quit';"
+      ]
+    },
+    "nitro-ui-desktop@0.0.10/src/specs/DesktopTypes.ts#OpenDialogResult": {
+      "package": "nitro-ui-desktop",
+      "version": "0.0.10",
+      "file": "src/specs/DesktopTypes.ts",
+      "symbol": "OpenDialogResult",
+      "signatures": [
+        "export type OpenDialogResult = {\n    canceled: boolean;\n    paths: string[];\n};"
+      ]
+    },
+    "nitro-ui-desktop@0.0.10/src/specs/DesktopTypes.ts#SaveDialogResult": {
+      "package": "nitro-ui-desktop",
+      "version": "0.0.10",
+      "file": "src/specs/DesktopTypes.ts",
+      "symbol": "SaveDialogResult",
+      "signatures": [
+        "export type SaveDialogResult = {\n    canceled: boolean;\n    path?: string;\n};"
+      ]
+    },
+    "nitro-ui-desktop@0.0.10/src/specs/DesktopTypes.ts#TitleBarStyle": {
+      "package": "nitro-ui-desktop",
+      "version": "0.0.10",
+      "file": "src/specs/DesktopTypes.ts",
+      "symbol": "TitleBarStyle",
+      "signatures": [
+        "export type TitleBarStyle = 'default' | 'hidden' | 'transparent' | 'hiddenInset';"
+      ]
+    },
+    "nitro-ui-desktop@0.0.10/src/specs/DesktopTypes.ts#TrayOptions": {
+      "package": "nitro-ui-desktop",
+      "version": "0.0.10",
+      "file": "src/specs/DesktopTypes.ts",
+      "symbol": "TrayOptions",
+      "signatures": [
+        "export type TrayOptions = {\n    title?: string;\n    tooltip?: string;\n    iconPath?: string;\n    symbolName?: string;\n    isTemplate?: boolean;\n};"
+      ]
+    },
+    "nitro-ui-desktop@0.0.10/src/specs/DesktopTypes.ts#WindowFrame": {
+      "package": "nitro-ui-desktop",
+      "version": "0.0.10",
+      "file": "src/specs/DesktopTypes.ts",
+      "symbol": "WindowFrame",
+      "signatures": [
+        "export type WindowFrame = {\n    x: number;\n    y: number;\n    width: number;\n    height: number;\n};"
+      ]
+    },
+    "nitro-ui-desktop@0.0.10/src/window.ts#DesktopWindow": {
+      "package": "nitro-ui-desktop",
+      "version": "0.0.10",
+      "file": "src/window.ts",
+      "symbol": "DesktopWindow",
+      "signatures": [
+        "export declare class DesktopWindow {\n    private readonly nativeWindow;\n    private readonly unmountChannel;\n    private closeSubscription;\n    private isClosed;\n    constructor(nativeWindow: NativeDesktopWindow, unmountChannel: RootUnmountChannel);\n    getNativeWindow(): NativeDesktopWindow;\n    get id(): string;\n    get title(): string;\n    set title(value: string);\n    get isVisible(): boolean;\n    get isFocused(): boolean;\n    get isFullscreen(): boolean;\n    get isMinimized(): boolean;\n    get alwaysOnTop(): boolean;\n    set alwaysOnTop(value: boolean);\n    get resizable(): boolean;\n    set resizable(value: boolean);\n    get closable(): boolean;\n    set closable(value: boolean);\n    get minimizable(): boolean;\n    set minimizable(value: boolean);\n    get vibrancy(): WindowVibrancy;\n    set vibrancy(value: WindowVibrancy);\n    get titleBarStyle(): TitleBarStyle;\n    set titleBarStyle(value: TitleBarStyle);\n    getFrame(): WindowFrame;\n    setFrame(frame: WindowFrame): void;\n    setSize(width: number, height: number): void;\n    setPosition(x: number, y: number): void;\n    setMinSize(width: number, height: number): void;\n    setMaxSize(width: number, height: number): void;\n    show(): void;\n    hide(): void;\n    focus(): void;\n    minimize(): void;\n    setFullscreen(fullscreen: boolean): void;\n    close(): void;\n    destroy(): void;\n    addDragRegion(view: ViewSpec): DesktopSubscription;\n    setShouldCloseHandler(handler?: () => boolean): void;\n    onFocus(listener: () => void): DesktopSubscription;\n    onBlur(listener: () => void): DesktopSubscription;\n    onMove(listener: (position: WindowPosition) => void): DesktopSubscription;\n    onResize(listener: (size: WindowSize) => void): DesktopSubscription;\n    onClose(listener: () => void): DesktopSubscription;\n    onFullscreenChange(listener: (isFullscreen: boolean) => void): DesktopSubscription;\n    private handleNativeClose;\n}"
+      ]
+    },
+    "nitro-ui-desktop@0.0.10/src/window.ts#DesktopWindowManager": {
+      "package": "nitro-ui-desktop",
+      "version": "0.0.10",
+      "file": "src/window.ts",
+      "symbol": "DesktopWindowManager",
+      "signatures": [
+        "export declare const DesktopWindowManager: {\n    setLastWindowClosePolicy(policy: LastWindowClosePolicy): void;\n    getLastWindowClosePolicy(): LastWindowClosePolicy;\n    getOpenWindowCount(): number;\n    getLiveNativeWindowCount(): number;\n};"
+      ]
+    },
+    "nitro-ui-desktop@0.0.10/src/window.ts#addWindowDragRegion": {
+      "package": "nitro-ui-desktop",
+      "version": "0.0.10",
+      "file": "src/window.ts",
+      "symbol": "addWindowDragRegion",
+      "signatures": [
+        "export declare function addWindowDragRegion(view: ViewSpec): DesktopSubscription;"
+      ]
+    },
+    "nitro-ui-desktop@0.0.10/src/window.ts#createDesktopWindow": {
+      "package": "nitro-ui-desktop",
+      "version": "0.0.10",
+      "file": "src/window.ts",
+      "symbol": "createDesktopWindow",
+      "signatures": [
+        "export declare function createDesktopWindow(options: DesktopWindowOptions, render: (win: DesktopWindow) => ReactElement): DesktopWindow;"
+      ]
+    },
+    "nitro-ui-navigation@0.6.1/src/SplitNavigationOptions.ts#SplitNavigationOptions": {
+      "package": "nitro-ui-navigation",
+      "version": "0.6.1",
+      "file": "src/SplitNavigationOptions.ts",
+      "symbol": "SplitNavigationOptions",
+      "signatures": [
+        "export interface SplitNavigationOptions {\n    headerShown?: boolean;\n    onAndroidBackPress?: () => void;\n    title?: string;\n    headerTintColor?: ColorValue;\n    inspector?: ReactNode;\n    inspectorTitle?: string;\n}"
+      ]
+    },
+    "nitro-ui-navigation@0.6.1/src/SplitNavigationProp.ts#SplitNavigationProp": {
+      "package": "nitro-ui-navigation",
+      "version": "0.6.1",
+      "file": "src/SplitNavigationProp.ts",
+      "symbol": "SplitNavigationProp",
+      "signatures": [
+        "export type SplitNavigationProp<ParamList extends ParamListBase, RouteName extends keyof ParamList = keyof ParamList> = NavigationProp<ParamList, RouteName, undefined, StackNavigationState<ParamList>, SplitNavigationOptions, {}> & StackActionHelpers<ParamList> & SplitActionHelpers<ParamList>;"
+      ]
+    },
+    "nitro-ui-navigation@0.6.1/src/index.ts#$module": {
+      "package": "nitro-ui-navigation",
+      "version": "0.6.1",
+      "file": "src/index.ts",
+      "symbol": "$module",
+      "signatures": []
+    },
+    "nitro-ui-navigation@0.6.1/src/specs/NavigationSplit.nitro.ts#SplitBehavior": {
+      "package": "nitro-ui-navigation",
+      "version": "0.6.1",
+      "file": "src/specs/NavigationSplit.nitro.ts",
+      "symbol": "SplitBehavior",
+      "signatures": [
+        "export type SplitBehavior = 'automatic' | 'tile' | 'overlay' | 'displace';"
+      ]
+    },
+    "nitro-ui-navigation@0.6.1/src/specs/NavigationSplit.nitro.ts#SplitDisplayMode": {
+      "package": "nitro-ui-navigation",
+      "version": "0.6.1",
+      "file": "src/specs/NavigationSplit.nitro.ts",
+      "symbol": "SplitDisplayMode",
+      "signatures": [
+        "export type SplitDisplayMode = 'automatic' | 'detailOnly' | 'sidebarBesideDetail' | 'sidebarOverDetail';"
+      ]
+    },
+    "nitro-ui-renderer@0.6.1/src/ColorValue.ts#ColorValue": {
+      "package": "nitro-ui-renderer",
+      "version": "0.6.1",
+      "file": "src/ColorValue.ts",
+      "symbol": "ColorValue",
+      "signatures": [
+        "export type ColorValue = number | string;"
+      ]
+    },
+    "nitro-ui-renderer@0.6.1/src/components/Text.tsx#Text": {
+      "package": "nitro-ui-renderer",
+      "version": "0.6.1",
+      "file": "src/components/Text.tsx",
+      "symbol": "Text",
+      "signatures": [
+        "export declare const Text: import(\"react\").ComponentClass<TextProps & import(\"react\").RefAttributes<Label>, any> | import(\"react\").FunctionComponent<TextProps & import(\"react\").RefAttributes<Label>>;"
+      ]
+    },
+    "nitro-ui-renderer@0.6.1/src/components/TextInput/TextInput.tsx#TextInput": {
+      "package": "nitro-ui-renderer",
+      "version": "0.6.1",
+      "file": "src/components/TextInput/TextInput.tsx",
+      "symbol": "TextInput",
+      "signatures": [
+        "export declare function TextInput(props: TextInputProps): import(\"react\").JSX.Element;"
+      ]
+    },
+    "nitro-ui-renderer@0.6.1/src/components/TextInput/TextInputProps.ts#TextInputProps": {
+      "package": "nitro-ui-renderer",
+      "version": "0.6.1",
+      "file": "src/components/TextInput/TextInputProps.ts",
+      "symbol": "TextInputProps",
+      "signatures": [
+        "export type TextInputProps = Omit<SharedViewProps, 'children'> & RefAttributes<TextInput> & {\n    multiline?: boolean;\n    placeholder?: string;\n    onTextChanged?: (change: TextInputChange) => void;\n    onSelectionChanged?: (change: TextInputChange) => void;\n    defaultValue?: string;\n    onBeforeTextChange?: (edit: TextInputEdit) => string;\n};"
+      ]
+    },
+    "nitro-ui-renderer@0.6.1/src/components/View.ts#ViewProps": {
+      "package": "nitro-ui-renderer",
+      "version": "0.6.1",
+      "file": "src/components/View.ts",
+      "symbol": "ViewProps",
+      "signatures": [
+        "export type ViewProps<Background = ColorValue | LinearGradientBackground> = Omit<SharedViewProps, \"style\"> & {\n    style?: StyleProps<Background>;\n};"
+      ]
+    },
+    "typescript@5.9.3/lib/lib.es2015.collection.d.ts#Map": {
+      "package": "typescript",
+      "version": "5.9.3",
+      "file": "lib/lib.es2015.collection.d.ts",
+      "symbol": "Map",
+      "signatures": [
+        "interface Map<K, V> {\n    clear(): void;\n    delete(key: K): boolean;\n    forEach(callbackfn: (value: V, key: K, map: Map<K, V>) => void, thisArg?: any): void;\n    get(key: K): V | undefined;\n    has(key: K): boolean;\n    set(key: K, value: V): this;\n    readonly size: number;\n}",
+        "Map: MapConstructor"
+      ]
+    },
+    "typescript@5.9.3/lib/lib.es2015.iterable.d.ts#Map": {
+      "package": "typescript",
+      "version": "5.9.3",
+      "file": "lib/lib.es2015.iterable.d.ts",
+      "symbol": "Map",
+      "signatures": [
+        "interface Map<K, V> {\n    [Symbol.iterator](): MapIterator<[\n        K,\n        V\n    ]>;\n    entries(): MapIterator<[\n        K,\n        V\n    ]>;\n    keys(): MapIterator<K>;\n    values(): MapIterator<V>;\n}"
+      ]
+    },
+    "typescript@5.9.3/lib/lib.es2015.iterable.d.ts#Promise": {
+      "package": "typescript",
+      "version": "5.9.3",
+      "file": "lib/lib.es2015.iterable.d.ts",
+      "symbol": "Promise",
+      "signatures": [
+        "interface Promise<T> {\n}"
+      ]
+    },
+    "typescript@5.9.3/lib/lib.es2015.promise.d.ts#Promise": {
+      "package": "typescript",
+      "version": "5.9.3",
+      "file": "lib/lib.es2015.promise.d.ts",
+      "symbol": "Promise",
+      "signatures": [
+        "Promise: PromiseConstructor"
+      ]
+    },
+    "typescript@5.9.3/lib/lib.es2015.symbol.wellknown.d.ts#Map": {
+      "package": "typescript",
+      "version": "5.9.3",
+      "file": "lib/lib.es2015.symbol.wellknown.d.ts",
+      "symbol": "Map",
+      "signatures": [
+        "interface Map<K, V> {\n    readonly [Symbol.toStringTag]: string;\n}"
+      ]
+    },
+    "typescript@5.9.3/lib/lib.es2015.symbol.wellknown.d.ts#Promise": {
+      "package": "typescript",
+      "version": "5.9.3",
+      "file": "lib/lib.es2015.symbol.wellknown.d.ts",
+      "symbol": "Promise",
+      "signatures": [
+        "interface Promise<T> {\n    readonly [Symbol.toStringTag]: string;\n}"
+      ]
+    },
+    "typescript@5.9.3/lib/lib.es2018.promise.d.ts#Promise": {
+      "package": "typescript",
+      "version": "5.9.3",
+      "file": "lib/lib.es2018.promise.d.ts",
+      "symbol": "Promise",
+      "signatures": [
+        "interface Promise<T> {\n    finally(onfinally?: (() => void) | undefined | null): Promise<T>;\n}"
+      ]
+    },
+    "typescript@5.9.3/lib/lib.es5.d.ts#Exclude": {
+      "package": "typescript",
+      "version": "5.9.3",
+      "file": "lib/lib.es5.d.ts",
+      "symbol": "Exclude",
+      "signatures": [
+        "type Exclude<T, U> = T extends U ? never : T;"
+      ]
+    },
+    "typescript@5.9.3/lib/lib.es5.d.ts#Parameters": {
+      "package": "typescript",
+      "version": "5.9.3",
+      "file": "lib/lib.es5.d.ts",
+      "symbol": "Parameters",
+      "signatures": [
+        "type Parameters<T extends (...args: any) => any> = T extends (...args: infer P) => any ? P : never;"
+      ]
+    },
+    "typescript@5.9.3/lib/lib.es5.d.ts#Partial": {
+      "package": "typescript",
+      "version": "5.9.3",
+      "file": "lib/lib.es5.d.ts",
+      "symbol": "Partial",
+      "signatures": [
+        "type Partial<T> = {\n    [P in keyof T]?: T[P];\n};"
+      ]
+    },
+    "typescript@5.9.3/lib/lib.es5.d.ts#Promise": {
+      "package": "typescript",
+      "version": "5.9.3",
+      "file": "lib/lib.es5.d.ts",
+      "symbol": "Promise",
+      "signatures": [
+        "interface Promise<T> {\n    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): Promise<TResult1 | TResult2>;\n    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): Promise<T | TResult>;\n}"
+      ]
+    },
+    "typescript@5.9.3/lib/lib.es5.d.ts#Readonly": {
+      "package": "typescript",
+      "version": "5.9.3",
+      "file": "lib/lib.es5.d.ts",
+      "symbol": "Readonly",
+      "signatures": [
+        "type Readonly<T> = {\n    readonly [P in keyof T]: T[P];\n};"
+      ]
+    },
+    "typescript@5.9.3/lib/lib.es5.d.ts#Record": {
+      "package": "typescript",
+      "version": "5.9.3",
+      "file": "lib/lib.es5.d.ts",
+      "symbol": "Record",
+      "signatures": [
+        "type Record<K extends keyof any, T> = {\n    [P in K]: T;\n};"
+      ]
+    }
+  }
+}

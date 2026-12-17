@@ -1,14 +1,1688 @@
 {
   "schemaVersion": 1,
   "sourceCommit": "6c944e66dfe7686324aa7fca9bd95ad0db1db5ff",
-  "exportProposalSha256": "a20389f356308e845039fedb014d9bfe10c283a7d347f1943ad456bc81501cb1",
+  "exportProposalSha256": "05a2c73f78950bdb82f0d0127b16f69f649d19ad8e6374436c7e9b7e18244717",
   "summary": {
-    "exports": 214,
+    "exports": 234,
     "complete": 0,
-    "open": 214,
-    "openChecks": 2455
+    "open": 234,
+    "openChecks": 2721
   },
   "components": [
+    {
+      "id": "@nyc-tron/desktop/DataGrid#DataGrid",
+      "status": "open",
+      "checks": {
+        "platforms": {
+          "status": "open",
+          "reason": "Verify DataGrid on macOS and Windows with the Nitro runtime."
+        },
+        "api": {
+          "status": "open",
+          "reason": "Review the installed @nyc-tron/desktop/DataGrid entry and its DataGrid contract."
+        },
+        "states": {
+          "status": "open",
+          "reason": "Exercise the applicable empty, active, disabled and failure states."
+        },
+        "sizesAndVariants": {
+          "status": "open",
+          "reason": "Check supported variants at compact and expanded window sizes."
+        },
+        "theming": {
+          "status": "open",
+          "reason": "Measure contrast and verify light, dark and high-contrast settings."
+        },
+        "accessibility": {
+          "status": "open",
+          "reason": "Check native accessibility announcements, keyboard focus and scaled text."
+        },
+        "composition": {
+          "status": "open",
+          "reason": "Exercise mounting, updates and cleanup when the host window closes."
+        },
+        "spatial": {
+          "status": "open",
+          "reason": "Review whether this desktop entry has a supported spatial use case."
+        },
+        "tests": {
+          "status": "open",
+          "reason": "Record interactions through the exact package import on the intended host."
+        },
+        "docs": {
+          "status": "open",
+          "reason": "Validate the generated usage example with a native consumer."
+        },
+        "kitchenSink": {
+          "status": "open",
+          "reason": "Demonstrate applicable states in the native desktop lab."
+        },
+        "evidence": {
+          "status": "open",
+          "reason": "No receipt for the new desktop entry in the baseline audit. Record the candidate commit and native artifacts."
+        }
+      }
+    },
+    {
+      "id": "@nyc-tron/desktop/DesktopShell#DesktopShell",
+      "status": "open",
+      "checks": {
+        "platforms": {
+          "status": "open",
+          "reason": "Verify DesktopShell on macOS and Windows with the Nitro runtime."
+        },
+        "api": {
+          "status": "open",
+          "reason": "Review the installed @nyc-tron/desktop/DesktopShell entry and its DesktopShell contract."
+        },
+        "states": {
+          "status": "open",
+          "reason": "Exercise the applicable empty, active, disabled and failure states."
+        },
+        "sizesAndVariants": {
+          "status": "open",
+          "reason": "Check supported variants at compact and expanded window sizes."
+        },
+        "theming": {
+          "status": "open",
+          "reason": "Measure contrast and verify light, dark and high-contrast settings."
+        },
+        "accessibility": {
+          "status": "open",
+          "reason": "Check native accessibility announcements, keyboard focus and scaled text."
+        },
+        "composition": {
+          "status": "open",
+          "reason": "Exercise mounting, updates and cleanup when the host window closes."
+        },
+        "spatial": {
+          "status": "open",
+          "reason": "Review whether this desktop entry has a supported spatial use case."
+        },
+        "tests": {
+          "status": "open",
+          "reason": "Record interactions through the exact package import on the intended host."
+        },
+        "docs": {
+          "status": "open",
+          "reason": "Validate the generated usage example with a native consumer."
+        },
+        "kitchenSink": {
+          "status": "open",
+          "reason": "Demonstrate applicable states in the native desktop lab."
+        },
+        "evidence": {
+          "status": "open",
+          "reason": "No receipt for the new desktop entry in the baseline audit. Record the candidate commit and native artifacts."
+        }
+      }
+    },
+    {
+      "id": "@nyc-tron/desktop/KeyboardShortcuts#KeyboardShortcuts",
+      "status": "open",
+      "checks": {
+        "platforms": {
+          "status": "open",
+          "reason": "Verify KeyboardShortcuts on macOS and Windows with the Nitro runtime."
+        },
+        "api": {
+          "status": "open",
+          "reason": "Review the installed @nyc-tron/desktop/KeyboardShortcuts entry and its KeyboardShortcuts contract."
+        },
+        "states": {
+          "status": "open",
+          "reason": "Exercise the applicable empty, active, disabled and failure states."
+        },
+        "sizesAndVariants": {
+          "status": "open",
+          "reason": "Check supported variants at compact and expanded window sizes."
+        },
+        "theming": {
+          "status": "open",
+          "reason": "Measure contrast and verify light, dark and high-contrast settings."
+        },
+        "accessibility": {
+          "status": "open",
+          "reason": "Check native accessibility announcements, keyboard focus and scaled text."
+        },
+        "composition": {
+          "status": "open",
+          "reason": "Exercise mounting, updates and cleanup when the host window closes."
+        },
+        "spatial": {
+          "status": "open",
+          "reason": "Review whether this desktop entry has a supported spatial use case."
+        },
+        "tests": {
+          "status": "open",
+          "reason": "Record interactions through the exact package import on the intended host."
+        },
+        "docs": {
+          "status": "open",
+          "reason": "Validate the generated usage example with a native consumer."
+        },
+        "kitchenSink": {
+          "status": "open",
+          "reason": "Demonstrate applicable states in the native desktop lab."
+        },
+        "evidence": {
+          "status": "open",
+          "reason": "No receipt for the new desktop entry in the baseline audit. Record the candidate commit and native artifacts."
+        }
+      }
+    },
+    {
+      "id": "@nyc-tron/desktop/lab#DesktopLab",
+      "status": "open",
+      "checks": {
+        "platforms": {
+          "status": "open",
+          "reason": "Verify DesktopLab on macOS and Windows with the Nitro runtime."
+        },
+        "api": {
+          "status": "open",
+          "reason": "Review the installed @nyc-tron/desktop/lab entry and its DesktopLab contract."
+        },
+        "states": {
+          "status": "open",
+          "reason": "Exercise the applicable empty, active, disabled and failure states."
+        },
+        "sizesAndVariants": {
+          "status": "open",
+          "reason": "Check supported variants at compact and expanded window sizes."
+        },
+        "theming": {
+          "status": "open",
+          "reason": "Measure contrast and verify light, dark and high-contrast settings."
+        },
+        "accessibility": {
+          "status": "open",
+          "reason": "Check native accessibility announcements, keyboard focus and scaled text."
+        },
+        "composition": {
+          "status": "open",
+          "reason": "Exercise mounting, updates and cleanup when the host window closes."
+        },
+        "spatial": {
+          "status": "open",
+          "reason": "Review whether this desktop entry has a supported spatial use case."
+        },
+        "tests": {
+          "status": "open",
+          "reason": "Record interactions through the exact package import on the intended host."
+        },
+        "docs": {
+          "status": "open",
+          "reason": "Validate the generated usage example with a native consumer."
+        },
+        "kitchenSink": {
+          "status": "open",
+          "reason": "Demonstrate applicable states in the native desktop lab."
+        },
+        "evidence": {
+          "status": "open",
+          "reason": "No receipt for the new desktop entry in the baseline audit. Record the candidate commit and native artifacts."
+        }
+      }
+    },
+    {
+      "id": "@nyc-tron/desktop/macos#MenuBar",
+      "status": "open",
+      "checks": {
+        "platforms": {
+          "status": "open",
+          "reason": "Verify MenuBar on macOS with the Nitro runtime."
+        },
+        "api": {
+          "status": "open",
+          "reason": "Review the installed @nyc-tron/desktop/macos entry and its MenuBar contract."
+        },
+        "states": {
+          "status": "open",
+          "reason": "Exercise the applicable empty, active, disabled and failure states."
+        },
+        "sizesAndVariants": {
+          "status": "open",
+          "reason": "Check supported variants at compact and expanded window sizes."
+        },
+        "theming": {
+          "status": "open",
+          "reason": "Measure contrast and verify light, dark and high-contrast settings."
+        },
+        "accessibility": {
+          "status": "open",
+          "reason": "Check native accessibility announcements, keyboard focus and scaled text."
+        },
+        "composition": {
+          "status": "open",
+          "reason": "Exercise mounting, updates and cleanup when the host window closes."
+        },
+        "spatial": {
+          "status": "open",
+          "reason": "Review whether this desktop entry has a supported spatial use case."
+        },
+        "tests": {
+          "status": "open",
+          "reason": "Record interactions through the exact package import on the intended host."
+        },
+        "docs": {
+          "status": "open",
+          "reason": "Validate the generated usage example with a native consumer."
+        },
+        "kitchenSink": {
+          "status": "open",
+          "reason": "Demonstrate applicable states in the native desktop lab."
+        },
+        "evidence": {
+          "status": "open",
+          "reason": "No receipt for the new desktop entry in the baseline audit. Record the candidate commit and native artifacts."
+        }
+      }
+    },
+    {
+      "id": "@nyc-tron/desktop/macos#SourceList",
+      "status": "open",
+      "checks": {
+        "platforms": {
+          "status": "open",
+          "reason": "Verify SourceList on macOS with the Nitro runtime."
+        },
+        "api": {
+          "status": "open",
+          "reason": "Review the installed @nyc-tron/desktop/macos entry and its SourceList contract."
+        },
+        "states": {
+          "status": "open",
+          "reason": "Exercise the applicable empty, active, disabled and failure states."
+        },
+        "sizesAndVariants": {
+          "status": "open",
+          "reason": "Check supported variants at compact and expanded window sizes."
+        },
+        "theming": {
+          "status": "open",
+          "reason": "Measure contrast and verify light, dark and high-contrast settings."
+        },
+        "accessibility": {
+          "status": "open",
+          "reason": "Check native accessibility announcements, keyboard focus and scaled text."
+        },
+        "composition": {
+          "status": "open",
+          "reason": "Exercise mounting, updates and cleanup when the host window closes."
+        },
+        "spatial": {
+          "status": "open",
+          "reason": "Review whether this desktop entry has a supported spatial use case."
+        },
+        "tests": {
+          "status": "open",
+          "reason": "Record interactions through the exact package import on the intended host."
+        },
+        "docs": {
+          "status": "open",
+          "reason": "Validate the generated usage example with a native consumer."
+        },
+        "kitchenSink": {
+          "status": "open",
+          "reason": "Demonstrate applicable states in the native desktop lab."
+        },
+        "evidence": {
+          "status": "open",
+          "reason": "No receipt for the new desktop entry in the baseline audit. Record the candidate commit and native artifacts."
+        }
+      }
+    },
+    {
+      "id": "@nyc-tron/desktop/macos#SystemTray",
+      "status": "open",
+      "checks": {
+        "platforms": {
+          "status": "open",
+          "reason": "Verify SystemTray on macOS with the Nitro runtime."
+        },
+        "api": {
+          "status": "open",
+          "reason": "Review the installed @nyc-tron/desktop/macos entry and its SystemTray contract."
+        },
+        "states": {
+          "status": "open",
+          "reason": "Exercise the applicable empty, active, disabled and failure states."
+        },
+        "sizesAndVariants": {
+          "status": "open",
+          "reason": "Check supported variants at compact and expanded window sizes."
+        },
+        "theming": {
+          "status": "open",
+          "reason": "Measure contrast and verify light, dark and high-contrast settings."
+        },
+        "accessibility": {
+          "status": "open",
+          "reason": "Check native accessibility announcements, keyboard focus and scaled text."
+        },
+        "composition": {
+          "status": "open",
+          "reason": "Exercise mounting, updates and cleanup when the host window closes."
+        },
+        "spatial": {
+          "status": "open",
+          "reason": "Review whether this desktop entry has a supported spatial use case."
+        },
+        "tests": {
+          "status": "open",
+          "reason": "Record interactions through the exact package import on the intended host."
+        },
+        "docs": {
+          "status": "open",
+          "reason": "Validate the generated usage example with a native consumer."
+        },
+        "kitchenSink": {
+          "status": "open",
+          "reason": "Demonstrate applicable states in the native desktop lab."
+        },
+        "evidence": {
+          "status": "open",
+          "reason": "No receipt for the new desktop entry in the baseline audit. Record the candidate commit and native artifacts."
+        }
+      }
+    },
+    {
+      "id": "@nyc-tron/desktop/macos#WindowToolbar",
+      "status": "open",
+      "checks": {
+        "platforms": {
+          "status": "open",
+          "reason": "Verify WindowToolbar on macOS with the Nitro runtime."
+        },
+        "api": {
+          "status": "open",
+          "reason": "Review the installed @nyc-tron/desktop/macos entry and its WindowToolbar contract."
+        },
+        "states": {
+          "status": "open",
+          "reason": "Exercise the applicable empty, active, disabled and failure states."
+        },
+        "sizesAndVariants": {
+          "status": "open",
+          "reason": "Check supported variants at compact and expanded window sizes."
+        },
+        "theming": {
+          "status": "open",
+          "reason": "Measure contrast and verify light, dark and high-contrast settings."
+        },
+        "accessibility": {
+          "status": "open",
+          "reason": "Check native accessibility announcements, keyboard focus and scaled text."
+        },
+        "composition": {
+          "status": "open",
+          "reason": "Exercise mounting, updates and cleanup when the host window closes."
+        },
+        "spatial": {
+          "status": "open",
+          "reason": "Review whether this desktop entry has a supported spatial use case."
+        },
+        "tests": {
+          "status": "open",
+          "reason": "Record interactions through the exact package import on the intended host."
+        },
+        "docs": {
+          "status": "open",
+          "reason": "Validate the generated usage example with a native consumer."
+        },
+        "kitchenSink": {
+          "status": "open",
+          "reason": "Demonstrate applicable states in the native desktop lab."
+        },
+        "evidence": {
+          "status": "open",
+          "reason": "No receipt for the new desktop entry in the baseline audit. Record the candidate commit and native artifacts."
+        }
+      }
+    },
+    {
+      "id": "@nyc-tron/desktop/macos/controls#Button",
+      "status": "open",
+      "checks": {
+        "platforms": {
+          "status": "open",
+          "reason": "Verify Button on macOS with the Nitro runtime."
+        },
+        "api": {
+          "status": "open",
+          "reason": "Review the installed @nyc-tron/desktop/macos/controls entry and its Button contract."
+        },
+        "states": {
+          "status": "open",
+          "reason": "Exercise the applicable empty, active, disabled and failure states."
+        },
+        "sizesAndVariants": {
+          "status": "open",
+          "reason": "Check supported variants at compact and expanded window sizes."
+        },
+        "theming": {
+          "status": "open",
+          "reason": "Measure contrast and verify light, dark and high-contrast settings."
+        },
+        "accessibility": {
+          "status": "open",
+          "reason": "Check native accessibility announcements, keyboard focus and scaled text."
+        },
+        "composition": {
+          "status": "open",
+          "reason": "Exercise mounting, updates and cleanup when the host window closes."
+        },
+        "spatial": {
+          "status": "open",
+          "reason": "Review whether this desktop entry has a supported spatial use case."
+        },
+        "tests": {
+          "status": "open",
+          "reason": "Record interactions through the exact package import on the intended host."
+        },
+        "docs": {
+          "status": "open",
+          "reason": "Validate the generated usage example with a native consumer."
+        },
+        "kitchenSink": {
+          "status": "open",
+          "reason": "Demonstrate applicable states in the native desktop lab."
+        },
+        "evidence": {
+          "status": "open",
+          "reason": "No receipt for the new desktop entry in the baseline audit. Record the candidate commit and native artifacts."
+        }
+      }
+    },
+    {
+      "id": "@nyc-tron/desktop/macos/controls#Checkbox",
+      "status": "open",
+      "checks": {
+        "platforms": {
+          "status": "open",
+          "reason": "Verify Checkbox on macOS with the Nitro runtime."
+        },
+        "api": {
+          "status": "open",
+          "reason": "Review the installed @nyc-tron/desktop/macos/controls entry and its Checkbox contract."
+        },
+        "states": {
+          "status": "open",
+          "reason": "Exercise the applicable empty, active, disabled and failure states."
+        },
+        "sizesAndVariants": {
+          "status": "open",
+          "reason": "Check supported variants at compact and expanded window sizes."
+        },
+        "theming": {
+          "status": "open",
+          "reason": "Measure contrast and verify light, dark and high-contrast settings."
+        },
+        "accessibility": {
+          "status": "open",
+          "reason": "Check native accessibility announcements, keyboard focus and scaled text."
+        },
+        "composition": {
+          "status": "open",
+          "reason": "Exercise mounting, updates and cleanup when the host window closes."
+        },
+        "spatial": {
+          "status": "open",
+          "reason": "Review whether this desktop entry has a supported spatial use case."
+        },
+        "tests": {
+          "status": "open",
+          "reason": "Record interactions through the exact package import on the intended host."
+        },
+        "docs": {
+          "status": "open",
+          "reason": "Validate the generated usage example with a native consumer."
+        },
+        "kitchenSink": {
+          "status": "open",
+          "reason": "Demonstrate applicable states in the native desktop lab."
+        },
+        "evidence": {
+          "status": "open",
+          "reason": "No receipt for the new desktop entry in the baseline audit. Record the candidate commit and native artifacts."
+        }
+      }
+    },
+    {
+      "id": "@nyc-tron/desktop/macos/controls#ColorWell",
+      "status": "open",
+      "checks": {
+        "platforms": {
+          "status": "open",
+          "reason": "Verify ColorWell on macOS with the Nitro runtime."
+        },
+        "api": {
+          "status": "open",
+          "reason": "Review the installed @nyc-tron/desktop/macos/controls entry and its ColorWell contract."
+        },
+        "states": {
+          "status": "open",
+          "reason": "Exercise the applicable empty, active, disabled and failure states."
+        },
+        "sizesAndVariants": {
+          "status": "open",
+          "reason": "Check supported variants at compact and expanded window sizes."
+        },
+        "theming": {
+          "status": "open",
+          "reason": "Measure contrast and verify light, dark and high-contrast settings."
+        },
+        "accessibility": {
+          "status": "open",
+          "reason": "Check native accessibility announcements, keyboard focus and scaled text."
+        },
+        "composition": {
+          "status": "open",
+          "reason": "Exercise mounting, updates and cleanup when the host window closes."
+        },
+        "spatial": {
+          "status": "open",
+          "reason": "Review whether this desktop entry has a supported spatial use case."
+        },
+        "tests": {
+          "status": "open",
+          "reason": "Record interactions through the exact package import on the intended host."
+        },
+        "docs": {
+          "status": "open",
+          "reason": "Validate the generated usage example with a native consumer."
+        },
+        "kitchenSink": {
+          "status": "open",
+          "reason": "Demonstrate applicable states in the native desktop lab."
+        },
+        "evidence": {
+          "status": "open",
+          "reason": "No receipt for the new desktop entry in the baseline audit. Record the candidate commit and native artifacts."
+        }
+      }
+    },
+    {
+      "id": "@nyc-tron/desktop/macos/controls#ComboBox",
+      "status": "open",
+      "checks": {
+        "platforms": {
+          "status": "open",
+          "reason": "Verify ComboBox on macOS with the Nitro runtime."
+        },
+        "api": {
+          "status": "open",
+          "reason": "Review the installed @nyc-tron/desktop/macos/controls entry and its ComboBox contract."
+        },
+        "states": {
+          "status": "open",
+          "reason": "Exercise the applicable empty, active, disabled and failure states."
+        },
+        "sizesAndVariants": {
+          "status": "open",
+          "reason": "Check supported variants at compact and expanded window sizes."
+        },
+        "theming": {
+          "status": "open",
+          "reason": "Measure contrast and verify light, dark and high-contrast settings."
+        },
+        "accessibility": {
+          "status": "open",
+          "reason": "Check native accessibility announcements, keyboard focus and scaled text."
+        },
+        "composition": {
+          "status": "open",
+          "reason": "Exercise mounting, updates and cleanup when the host window closes."
+        },
+        "spatial": {
+          "status": "open",
+          "reason": "Review whether this desktop entry has a supported spatial use case."
+        },
+        "tests": {
+          "status": "open",
+          "reason": "Record interactions through the exact package import on the intended host."
+        },
+        "docs": {
+          "status": "open",
+          "reason": "Validate the generated usage example with a native consumer."
+        },
+        "kitchenSink": {
+          "status": "open",
+          "reason": "Demonstrate applicable states in the native desktop lab."
+        },
+        "evidence": {
+          "status": "open",
+          "reason": "No receipt for the new desktop entry in the baseline audit. Record the candidate commit and native artifacts."
+        }
+      }
+    },
+    {
+      "id": "@nyc-tron/desktop/macos/controls#DatePicker",
+      "status": "open",
+      "checks": {
+        "platforms": {
+          "status": "open",
+          "reason": "Verify DatePicker on macOS with the Nitro runtime."
+        },
+        "api": {
+          "status": "open",
+          "reason": "Review the installed @nyc-tron/desktop/macos/controls entry and its DatePicker contract."
+        },
+        "states": {
+          "status": "open",
+          "reason": "Exercise the applicable empty, active, disabled and failure states."
+        },
+        "sizesAndVariants": {
+          "status": "open",
+          "reason": "Check supported variants at compact and expanded window sizes."
+        },
+        "theming": {
+          "status": "open",
+          "reason": "Measure contrast and verify light, dark and high-contrast settings."
+        },
+        "accessibility": {
+          "status": "open",
+          "reason": "Check native accessibility announcements, keyboard focus and scaled text."
+        },
+        "composition": {
+          "status": "open",
+          "reason": "Exercise mounting, updates and cleanup when the host window closes."
+        },
+        "spatial": {
+          "status": "open",
+          "reason": "Review whether this desktop entry has a supported spatial use case."
+        },
+        "tests": {
+          "status": "open",
+          "reason": "Record interactions through the exact package import on the intended host."
+        },
+        "docs": {
+          "status": "open",
+          "reason": "Validate the generated usage example with a native consumer."
+        },
+        "kitchenSink": {
+          "status": "open",
+          "reason": "Demonstrate applicable states in the native desktop lab."
+        },
+        "evidence": {
+          "status": "open",
+          "reason": "No receipt for the new desktop entry in the baseline audit. Record the candidate commit and native artifacts."
+        }
+      }
+    },
+    {
+      "id": "@nyc-tron/desktop/macos/controls#DragDropView",
+      "status": "open",
+      "checks": {
+        "platforms": {
+          "status": "open",
+          "reason": "Verify DragDropView on macOS with the Nitro runtime."
+        },
+        "api": {
+          "status": "open",
+          "reason": "Review the installed @nyc-tron/desktop/macos/controls entry and its DragDropView contract."
+        },
+        "states": {
+          "status": "open",
+          "reason": "Exercise the applicable empty, active, disabled and failure states."
+        },
+        "sizesAndVariants": {
+          "status": "open",
+          "reason": "Check supported variants at compact and expanded window sizes."
+        },
+        "theming": {
+          "status": "open",
+          "reason": "Measure contrast and verify light, dark and high-contrast settings."
+        },
+        "accessibility": {
+          "status": "open",
+          "reason": "Check native accessibility announcements, keyboard focus and scaled text."
+        },
+        "composition": {
+          "status": "open",
+          "reason": "Exercise mounting, updates and cleanup when the host window closes."
+        },
+        "spatial": {
+          "status": "open",
+          "reason": "Review whether this desktop entry has a supported spatial use case."
+        },
+        "tests": {
+          "status": "open",
+          "reason": "Record interactions through the exact package import on the intended host."
+        },
+        "docs": {
+          "status": "open",
+          "reason": "Validate the generated usage example with a native consumer."
+        },
+        "kitchenSink": {
+          "status": "open",
+          "reason": "Demonstrate applicable states in the native desktop lab."
+        },
+        "evidence": {
+          "status": "open",
+          "reason": "No receipt for the new desktop entry in the baseline audit. Record the candidate commit and native artifacts."
+        }
+      }
+    },
+    {
+      "id": "@nyc-tron/desktop/macos/controls#ProgressIndicator",
+      "status": "open",
+      "checks": {
+        "platforms": {
+          "status": "open",
+          "reason": "Verify ProgressIndicator on macOS with the Nitro runtime."
+        },
+        "api": {
+          "status": "open",
+          "reason": "Review the installed @nyc-tron/desktop/macos/controls entry and its ProgressIndicator contract."
+        },
+        "states": {
+          "status": "open",
+          "reason": "Exercise the applicable empty, active, disabled and failure states."
+        },
+        "sizesAndVariants": {
+          "status": "open",
+          "reason": "Check supported variants at compact and expanded window sizes."
+        },
+        "theming": {
+          "status": "open",
+          "reason": "Measure contrast and verify light, dark and high-contrast settings."
+        },
+        "accessibility": {
+          "status": "open",
+          "reason": "Check native accessibility announcements, keyboard focus and scaled text."
+        },
+        "composition": {
+          "status": "open",
+          "reason": "Exercise mounting, updates and cleanup when the host window closes."
+        },
+        "spatial": {
+          "status": "open",
+          "reason": "Review whether this desktop entry has a supported spatial use case."
+        },
+        "tests": {
+          "status": "open",
+          "reason": "Record interactions through the exact package import on the intended host."
+        },
+        "docs": {
+          "status": "open",
+          "reason": "Validate the generated usage example with a native consumer."
+        },
+        "kitchenSink": {
+          "status": "open",
+          "reason": "Demonstrate applicable states in the native desktop lab."
+        },
+        "evidence": {
+          "status": "open",
+          "reason": "No receipt for the new desktop entry in the baseline audit. Record the candidate commit and native artifacts."
+        }
+      }
+    },
+    {
+      "id": "@nyc-tron/desktop/macos/controls#RadioGroup",
+      "status": "open",
+      "checks": {
+        "platforms": {
+          "status": "open",
+          "reason": "Verify RadioGroup on macOS with the Nitro runtime."
+        },
+        "api": {
+          "status": "open",
+          "reason": "Review the installed @nyc-tron/desktop/macos/controls entry and its RadioGroup contract."
+        },
+        "states": {
+          "status": "open",
+          "reason": "Exercise the applicable empty, active, disabled and failure states."
+        },
+        "sizesAndVariants": {
+          "status": "open",
+          "reason": "Check supported variants at compact and expanded window sizes."
+        },
+        "theming": {
+          "status": "open",
+          "reason": "Measure contrast and verify light, dark and high-contrast settings."
+        },
+        "accessibility": {
+          "status": "open",
+          "reason": "Check native accessibility announcements, keyboard focus and scaled text."
+        },
+        "composition": {
+          "status": "open",
+          "reason": "Exercise mounting, updates and cleanup when the host window closes."
+        },
+        "spatial": {
+          "status": "open",
+          "reason": "Review whether this desktop entry has a supported spatial use case."
+        },
+        "tests": {
+          "status": "open",
+          "reason": "Record interactions through the exact package import on the intended host."
+        },
+        "docs": {
+          "status": "open",
+          "reason": "Validate the generated usage example with a native consumer."
+        },
+        "kitchenSink": {
+          "status": "open",
+          "reason": "Demonstrate applicable states in the native desktop lab."
+        },
+        "evidence": {
+          "status": "open",
+          "reason": "No receipt for the new desktop entry in the baseline audit. Record the candidate commit and native artifacts."
+        }
+      }
+    },
+    {
+      "id": "@nyc-tron/desktop/macos/controls#SearchField",
+      "status": "open",
+      "checks": {
+        "platforms": {
+          "status": "open",
+          "reason": "Verify SearchField on macOS with the Nitro runtime."
+        },
+        "api": {
+          "status": "open",
+          "reason": "Review the installed @nyc-tron/desktop/macos/controls entry and its SearchField contract."
+        },
+        "states": {
+          "status": "open",
+          "reason": "Exercise the applicable empty, active, disabled and failure states."
+        },
+        "sizesAndVariants": {
+          "status": "open",
+          "reason": "Check supported variants at compact and expanded window sizes."
+        },
+        "theming": {
+          "status": "open",
+          "reason": "Measure contrast and verify light, dark and high-contrast settings."
+        },
+        "accessibility": {
+          "status": "open",
+          "reason": "Check native accessibility announcements, keyboard focus and scaled text."
+        },
+        "composition": {
+          "status": "open",
+          "reason": "Exercise mounting, updates and cleanup when the host window closes."
+        },
+        "spatial": {
+          "status": "open",
+          "reason": "Review whether this desktop entry has a supported spatial use case."
+        },
+        "tests": {
+          "status": "open",
+          "reason": "Record interactions through the exact package import on the intended host."
+        },
+        "docs": {
+          "status": "open",
+          "reason": "Validate the generated usage example with a native consumer."
+        },
+        "kitchenSink": {
+          "status": "open",
+          "reason": "Demonstrate applicable states in the native desktop lab."
+        },
+        "evidence": {
+          "status": "open",
+          "reason": "No receipt for the new desktop entry in the baseline audit. Record the candidate commit and native artifacts."
+        }
+      }
+    },
+    {
+      "id": "@nyc-tron/desktop/macos/controls#SegmentedControl",
+      "status": "open",
+      "checks": {
+        "platforms": {
+          "status": "open",
+          "reason": "Verify SegmentedControl on macOS with the Nitro runtime."
+        },
+        "api": {
+          "status": "open",
+          "reason": "Review the installed @nyc-tron/desktop/macos/controls entry and its SegmentedControl contract."
+        },
+        "states": {
+          "status": "open",
+          "reason": "Exercise the applicable empty, active, disabled and failure states."
+        },
+        "sizesAndVariants": {
+          "status": "open",
+          "reason": "Check supported variants at compact and expanded window sizes."
+        },
+        "theming": {
+          "status": "open",
+          "reason": "Measure contrast and verify light, dark and high-contrast settings."
+        },
+        "accessibility": {
+          "status": "open",
+          "reason": "Check native accessibility announcements, keyboard focus and scaled text."
+        },
+        "composition": {
+          "status": "open",
+          "reason": "Exercise mounting, updates and cleanup when the host window closes."
+        },
+        "spatial": {
+          "status": "open",
+          "reason": "Review whether this desktop entry has a supported spatial use case."
+        },
+        "tests": {
+          "status": "open",
+          "reason": "Record interactions through the exact package import on the intended host."
+        },
+        "docs": {
+          "status": "open",
+          "reason": "Validate the generated usage example with a native consumer."
+        },
+        "kitchenSink": {
+          "status": "open",
+          "reason": "Demonstrate applicable states in the native desktop lab."
+        },
+        "evidence": {
+          "status": "open",
+          "reason": "No receipt for the new desktop entry in the baseline audit. Record the candidate commit and native artifacts."
+        }
+      }
+    },
+    {
+      "id": "@nyc-tron/desktop/macos/controls#Select",
+      "status": "open",
+      "checks": {
+        "platforms": {
+          "status": "open",
+          "reason": "Verify Select on macOS with the Nitro runtime."
+        },
+        "api": {
+          "status": "open",
+          "reason": "Review the installed @nyc-tron/desktop/macos/controls entry and its Select contract."
+        },
+        "states": {
+          "status": "open",
+          "reason": "Exercise the applicable empty, active, disabled and failure states."
+        },
+        "sizesAndVariants": {
+          "status": "open",
+          "reason": "Check supported variants at compact and expanded window sizes."
+        },
+        "theming": {
+          "status": "open",
+          "reason": "Measure contrast and verify light, dark and high-contrast settings."
+        },
+        "accessibility": {
+          "status": "open",
+          "reason": "Check native accessibility announcements, keyboard focus and scaled text."
+        },
+        "composition": {
+          "status": "open",
+          "reason": "Exercise mounting, updates and cleanup when the host window closes."
+        },
+        "spatial": {
+          "status": "open",
+          "reason": "Review whether this desktop entry has a supported spatial use case."
+        },
+        "tests": {
+          "status": "open",
+          "reason": "Record interactions through the exact package import on the intended host."
+        },
+        "docs": {
+          "status": "open",
+          "reason": "Validate the generated usage example with a native consumer."
+        },
+        "kitchenSink": {
+          "status": "open",
+          "reason": "Demonstrate applicable states in the native desktop lab."
+        },
+        "evidence": {
+          "status": "open",
+          "reason": "No receipt for the new desktop entry in the baseline audit. Record the candidate commit and native artifacts."
+        }
+      }
+    },
+    {
+      "id": "@nyc-tron/desktop/macos/controls#Sidebar",
+      "status": "open",
+      "checks": {
+        "platforms": {
+          "status": "open",
+          "reason": "Verify Sidebar on macOS with the Nitro runtime."
+        },
+        "api": {
+          "status": "open",
+          "reason": "Review the installed @nyc-tron/desktop/macos/controls entry and its Sidebar contract."
+        },
+        "states": {
+          "status": "open",
+          "reason": "Exercise the applicable empty, active, disabled and failure states."
+        },
+        "sizesAndVariants": {
+          "status": "open",
+          "reason": "Check supported variants at compact and expanded window sizes."
+        },
+        "theming": {
+          "status": "open",
+          "reason": "Measure contrast and verify light, dark and high-contrast settings."
+        },
+        "accessibility": {
+          "status": "open",
+          "reason": "Check native accessibility announcements, keyboard focus and scaled text."
+        },
+        "composition": {
+          "status": "open",
+          "reason": "Exercise mounting, updates and cleanup when the host window closes."
+        },
+        "spatial": {
+          "status": "open",
+          "reason": "Review whether this desktop entry has a supported spatial use case."
+        },
+        "tests": {
+          "status": "open",
+          "reason": "Record interactions through the exact package import on the intended host."
+        },
+        "docs": {
+          "status": "open",
+          "reason": "Validate the generated usage example with a native consumer."
+        },
+        "kitchenSink": {
+          "status": "open",
+          "reason": "Demonstrate applicable states in the native desktop lab."
+        },
+        "evidence": {
+          "status": "open",
+          "reason": "No receipt for the new desktop entry in the baseline audit. Record the candidate commit and native artifacts."
+        }
+      }
+    },
+    {
+      "id": "@nyc-tron/desktop/macos/controls#Slider",
+      "status": "open",
+      "checks": {
+        "platforms": {
+          "status": "open",
+          "reason": "Verify Slider on macOS with the Nitro runtime."
+        },
+        "api": {
+          "status": "open",
+          "reason": "Review the installed @nyc-tron/desktop/macos/controls entry and its Slider contract."
+        },
+        "states": {
+          "status": "open",
+          "reason": "Exercise the applicable empty, active, disabled and failure states."
+        },
+        "sizesAndVariants": {
+          "status": "open",
+          "reason": "Check supported variants at compact and expanded window sizes."
+        },
+        "theming": {
+          "status": "open",
+          "reason": "Measure contrast and verify light, dark and high-contrast settings."
+        },
+        "accessibility": {
+          "status": "open",
+          "reason": "Check native accessibility announcements, keyboard focus and scaled text."
+        },
+        "composition": {
+          "status": "open",
+          "reason": "Exercise mounting, updates and cleanup when the host window closes."
+        },
+        "spatial": {
+          "status": "open",
+          "reason": "Review whether this desktop entry has a supported spatial use case."
+        },
+        "tests": {
+          "status": "open",
+          "reason": "Record interactions through the exact package import on the intended host."
+        },
+        "docs": {
+          "status": "open",
+          "reason": "Validate the generated usage example with a native consumer."
+        },
+        "kitchenSink": {
+          "status": "open",
+          "reason": "Demonstrate applicable states in the native desktop lab."
+        },
+        "evidence": {
+          "status": "open",
+          "reason": "No receipt for the new desktop entry in the baseline audit. Record the candidate commit and native artifacts."
+        }
+      }
+    },
+    {
+      "id": "@nyc-tron/desktop/macos/controls#Stepper",
+      "status": "open",
+      "checks": {
+        "platforms": {
+          "status": "open",
+          "reason": "Verify Stepper on macOS with the Nitro runtime."
+        },
+        "api": {
+          "status": "open",
+          "reason": "Review the installed @nyc-tron/desktop/macos/controls entry and its Stepper contract."
+        },
+        "states": {
+          "status": "open",
+          "reason": "Exercise the applicable empty, active, disabled and failure states."
+        },
+        "sizesAndVariants": {
+          "status": "open",
+          "reason": "Check supported variants at compact and expanded window sizes."
+        },
+        "theming": {
+          "status": "open",
+          "reason": "Measure contrast and verify light, dark and high-contrast settings."
+        },
+        "accessibility": {
+          "status": "open",
+          "reason": "Check native accessibility announcements, keyboard focus and scaled text."
+        },
+        "composition": {
+          "status": "open",
+          "reason": "Exercise mounting, updates and cleanup when the host window closes."
+        },
+        "spatial": {
+          "status": "open",
+          "reason": "Review whether this desktop entry has a supported spatial use case."
+        },
+        "tests": {
+          "status": "open",
+          "reason": "Record interactions through the exact package import on the intended host."
+        },
+        "docs": {
+          "status": "open",
+          "reason": "Validate the generated usage example with a native consumer."
+        },
+        "kitchenSink": {
+          "status": "open",
+          "reason": "Demonstrate applicable states in the native desktop lab."
+        },
+        "evidence": {
+          "status": "open",
+          "reason": "No receipt for the new desktop entry in the baseline audit. Record the candidate commit and native artifacts."
+        }
+      }
+    },
+    {
+      "id": "@nyc-tron/desktop/macos/controls#Switch",
+      "status": "open",
+      "checks": {
+        "platforms": {
+          "status": "open",
+          "reason": "Verify Switch on macOS with the Nitro runtime."
+        },
+        "api": {
+          "status": "open",
+          "reason": "Review the installed @nyc-tron/desktop/macos/controls entry and its Switch contract."
+        },
+        "states": {
+          "status": "open",
+          "reason": "Exercise the applicable empty, active, disabled and failure states."
+        },
+        "sizesAndVariants": {
+          "status": "open",
+          "reason": "Check supported variants at compact and expanded window sizes."
+        },
+        "theming": {
+          "status": "open",
+          "reason": "Measure contrast and verify light, dark and high-contrast settings."
+        },
+        "accessibility": {
+          "status": "open",
+          "reason": "Check native accessibility announcements, keyboard focus and scaled text."
+        },
+        "composition": {
+          "status": "open",
+          "reason": "Exercise mounting, updates and cleanup when the host window closes."
+        },
+        "spatial": {
+          "status": "open",
+          "reason": "Review whether this desktop entry has a supported spatial use case."
+        },
+        "tests": {
+          "status": "open",
+          "reason": "Record interactions through the exact package import on the intended host."
+        },
+        "docs": {
+          "status": "open",
+          "reason": "Validate the generated usage example with a native consumer."
+        },
+        "kitchenSink": {
+          "status": "open",
+          "reason": "Demonstrate applicable states in the native desktop lab."
+        },
+        "evidence": {
+          "status": "open",
+          "reason": "No receipt for the new desktop entry in the baseline audit. Record the candidate commit and native artifacts."
+        }
+      }
+    },
+    {
+      "id": "@nyc-tron/desktop/macos/controls#TextField",
+      "status": "open",
+      "checks": {
+        "platforms": {
+          "status": "open",
+          "reason": "Verify TextField on macOS with the Nitro runtime."
+        },
+        "api": {
+          "status": "open",
+          "reason": "Review the installed @nyc-tron/desktop/macos/controls entry and its TextField contract."
+        },
+        "states": {
+          "status": "open",
+          "reason": "Exercise the applicable empty, active, disabled and failure states."
+        },
+        "sizesAndVariants": {
+          "status": "open",
+          "reason": "Check supported variants at compact and expanded window sizes."
+        },
+        "theming": {
+          "status": "open",
+          "reason": "Measure contrast and verify light, dark and high-contrast settings."
+        },
+        "accessibility": {
+          "status": "open",
+          "reason": "Check native accessibility announcements, keyboard focus and scaled text."
+        },
+        "composition": {
+          "status": "open",
+          "reason": "Exercise mounting, updates and cleanup when the host window closes."
+        },
+        "spatial": {
+          "status": "open",
+          "reason": "Review whether this desktop entry has a supported spatial use case."
+        },
+        "tests": {
+          "status": "open",
+          "reason": "Record interactions through the exact package import on the intended host."
+        },
+        "docs": {
+          "status": "open",
+          "reason": "Validate the generated usage example with a native consumer."
+        },
+        "kitchenSink": {
+          "status": "open",
+          "reason": "Demonstrate applicable states in the native desktop lab."
+        },
+        "evidence": {
+          "status": "open",
+          "reason": "No receipt for the new desktop entry in the baseline audit. Record the candidate commit and native artifacts."
+        }
+      }
+    },
+    {
+      "id": "@nyc-tron/desktop/macos/controls#Tooltip",
+      "status": "open",
+      "checks": {
+        "platforms": {
+          "status": "open",
+          "reason": "Verify Tooltip on macOS with the Nitro runtime."
+        },
+        "api": {
+          "status": "open",
+          "reason": "Review the installed @nyc-tron/desktop/macos/controls entry and its Tooltip contract."
+        },
+        "states": {
+          "status": "open",
+          "reason": "Exercise the applicable empty, active, disabled and failure states."
+        },
+        "sizesAndVariants": {
+          "status": "open",
+          "reason": "Check supported variants at compact and expanded window sizes."
+        },
+        "theming": {
+          "status": "open",
+          "reason": "Measure contrast and verify light, dark and high-contrast settings."
+        },
+        "accessibility": {
+          "status": "open",
+          "reason": "Check native accessibility announcements, keyboard focus and scaled text."
+        },
+        "composition": {
+          "status": "open",
+          "reason": "Exercise mounting, updates and cleanup when the host window closes."
+        },
+        "spatial": {
+          "status": "open",
+          "reason": "Review whether this desktop entry has a supported spatial use case."
+        },
+        "tests": {
+          "status": "open",
+          "reason": "Record interactions through the exact package import on the intended host."
+        },
+        "docs": {
+          "status": "open",
+          "reason": "Validate the generated usage example with a native consumer."
+        },
+        "kitchenSink": {
+          "status": "open",
+          "reason": "Demonstrate applicable states in the native desktop lab."
+        },
+        "evidence": {
+          "status": "open",
+          "reason": "No receipt for the new desktop entry in the baseline audit. Record the candidate commit and native artifacts."
+        }
+      }
+    },
+    {
+      "id": "@nyc-tron/desktop/theme#DesktopTheme",
+      "status": "open",
+      "checks": {
+        "platforms": {
+          "status": "open",
+          "reason": "Verify DesktopTheme on macOS and Windows with the Nitro runtime."
+        },
+        "api": {
+          "status": "open",
+          "reason": "Review the installed @nyc-tron/desktop/theme entry and its DesktopTheme contract."
+        },
+        "states": {
+          "status": "open",
+          "reason": "Exercise the applicable empty, active, disabled and failure states."
+        },
+        "sizesAndVariants": {
+          "status": "open",
+          "reason": "Check supported variants at compact and expanded window sizes."
+        },
+        "theming": {
+          "status": "open",
+          "reason": "Measure contrast and verify light, dark and high-contrast settings."
+        },
+        "accessibility": {
+          "status": "open",
+          "reason": "Check native accessibility announcements, keyboard focus and scaled text."
+        },
+        "composition": {
+          "status": "open",
+          "reason": "Exercise mounting, updates and cleanup when the host window closes."
+        },
+        "spatial": {
+          "status": "open",
+          "reason": "Review whether this desktop entry has a supported spatial use case."
+        },
+        "tests": {
+          "status": "open",
+          "reason": "Record interactions through the exact package import on the intended host."
+        },
+        "docs": {
+          "status": "open",
+          "reason": "Validate the generated usage example with a native consumer."
+        },
+        "kitchenSink": {
+          "status": "open",
+          "reason": "Demonstrate applicable states in the native desktop lab."
+        },
+        "evidence": {
+          "status": "open",
+          "reason": "No receipt for the new desktop entry in the baseline audit. Record the candidate commit and native artifacts."
+        }
+      }
+    },
+    {
+      "id": "@nyc-tron/desktop/theme#Label",
+      "status": "open",
+      "checks": {
+        "platforms": {
+          "status": "open",
+          "reason": "Verify Label on macOS and Windows with the Nitro runtime."
+        },
+        "api": {
+          "status": "open",
+          "reason": "Review the installed @nyc-tron/desktop/theme entry and its Label contract."
+        },
+        "states": {
+          "status": "open",
+          "reason": "Exercise the applicable empty, active, disabled and failure states."
+        },
+        "sizesAndVariants": {
+          "status": "open",
+          "reason": "Check supported variants at compact and expanded window sizes."
+        },
+        "theming": {
+          "status": "open",
+          "reason": "Measure contrast and verify light, dark and high-contrast settings."
+        },
+        "accessibility": {
+          "status": "open",
+          "reason": "Check native accessibility announcements, keyboard focus and scaled text."
+        },
+        "composition": {
+          "status": "open",
+          "reason": "Exercise mounting, updates and cleanup when the host window closes."
+        },
+        "spatial": {
+          "status": "open",
+          "reason": "Review whether this desktop entry has a supported spatial use case."
+        },
+        "tests": {
+          "status": "open",
+          "reason": "Record interactions through the exact package import on the intended host."
+        },
+        "docs": {
+          "status": "open",
+          "reason": "Validate the generated usage example with a native consumer."
+        },
+        "kitchenSink": {
+          "status": "open",
+          "reason": "Demonstrate applicable states in the native desktop lab."
+        },
+        "evidence": {
+          "status": "open",
+          "reason": "No receipt for the new desktop entry in the baseline audit. Record the candidate commit and native artifacts."
+        }
+      }
+    },
+    {
+      "id": "@nyc-tron/desktop/windows#MenuBar",
+      "status": "open",
+      "checks": {
+        "platforms": {
+          "status": "open",
+          "reason": "Verify MenuBar on Windows with the Nitro runtime."
+        },
+        "api": {
+          "status": "open",
+          "reason": "Review the installed @nyc-tron/desktop/windows entry and its MenuBar contract."
+        },
+        "states": {
+          "status": "open",
+          "reason": "Exercise the applicable empty, active, disabled and failure states."
+        },
+        "sizesAndVariants": {
+          "status": "open",
+          "reason": "Check supported variants at compact and expanded window sizes."
+        },
+        "theming": {
+          "status": "open",
+          "reason": "Measure contrast and verify light, dark and high-contrast settings."
+        },
+        "accessibility": {
+          "status": "open",
+          "reason": "Check native accessibility announcements, keyboard focus and scaled text."
+        },
+        "composition": {
+          "status": "open",
+          "reason": "Exercise mounting, updates and cleanup when the host window closes."
+        },
+        "spatial": {
+          "status": "open",
+          "reason": "Review whether this desktop entry has a supported spatial use case."
+        },
+        "tests": {
+          "status": "open",
+          "reason": "Record interactions through the exact package import on the intended host."
+        },
+        "docs": {
+          "status": "open",
+          "reason": "Validate the generated usage example with a native consumer."
+        },
+        "kitchenSink": {
+          "status": "open",
+          "reason": "Demonstrate applicable states in the native desktop lab."
+        },
+        "evidence": {
+          "status": "open",
+          "reason": "No receipt for the new desktop entry in the baseline audit. Record the candidate commit and native artifacts."
+        }
+      }
+    },
+    {
+      "id": "@nyc-tron/desktop/windows#SourceList",
+      "status": "open",
+      "checks": {
+        "platforms": {
+          "status": "open",
+          "reason": "Verify SourceList on Windows with the Nitro runtime."
+        },
+        "api": {
+          "status": "open",
+          "reason": "Review the installed @nyc-tron/desktop/windows entry and its SourceList contract."
+        },
+        "states": {
+          "status": "open",
+          "reason": "Exercise the applicable empty, active, disabled and failure states."
+        },
+        "sizesAndVariants": {
+          "status": "open",
+          "reason": "Check supported variants at compact and expanded window sizes."
+        },
+        "theming": {
+          "status": "open",
+          "reason": "Measure contrast and verify light, dark and high-contrast settings."
+        },
+        "accessibility": {
+          "status": "open",
+          "reason": "Check native accessibility announcements, keyboard focus and scaled text."
+        },
+        "composition": {
+          "status": "open",
+          "reason": "Exercise mounting, updates and cleanup when the host window closes."
+        },
+        "spatial": {
+          "status": "open",
+          "reason": "Review whether this desktop entry has a supported spatial use case."
+        },
+        "tests": {
+          "status": "open",
+          "reason": "Record interactions through the exact package import on the intended host."
+        },
+        "docs": {
+          "status": "open",
+          "reason": "Validate the generated usage example with a native consumer."
+        },
+        "kitchenSink": {
+          "status": "open",
+          "reason": "Demonstrate applicable states in the native desktop lab."
+        },
+        "evidence": {
+          "status": "open",
+          "reason": "No receipt for the new desktop entry in the baseline audit. Record the candidate commit and native artifacts."
+        }
+      }
+    },
+    {
+      "id": "@nyc-tron/desktop/windows#SystemTray",
+      "status": "open",
+      "checks": {
+        "platforms": {
+          "status": "open",
+          "reason": "Verify SystemTray on Windows with the Nitro runtime."
+        },
+        "api": {
+          "status": "open",
+          "reason": "Review the installed @nyc-tron/desktop/windows entry and its SystemTray contract."
+        },
+        "states": {
+          "status": "open",
+          "reason": "Exercise the applicable empty, active, disabled and failure states."
+        },
+        "sizesAndVariants": {
+          "status": "open",
+          "reason": "Check supported variants at compact and expanded window sizes."
+        },
+        "theming": {
+          "status": "open",
+          "reason": "Measure contrast and verify light, dark and high-contrast settings."
+        },
+        "accessibility": {
+          "status": "open",
+          "reason": "Check native accessibility announcements, keyboard focus and scaled text."
+        },
+        "composition": {
+          "status": "open",
+          "reason": "Exercise mounting, updates and cleanup when the host window closes."
+        },
+        "spatial": {
+          "status": "open",
+          "reason": "Review whether this desktop entry has a supported spatial use case."
+        },
+        "tests": {
+          "status": "open",
+          "reason": "Record interactions through the exact package import on the intended host."
+        },
+        "docs": {
+          "status": "open",
+          "reason": "Validate the generated usage example with a native consumer."
+        },
+        "kitchenSink": {
+          "status": "open",
+          "reason": "Demonstrate applicable states in the native desktop lab."
+        },
+        "evidence": {
+          "status": "open",
+          "reason": "No receipt for the new desktop entry in the baseline audit. Record the candidate commit and native artifacts."
+        }
+      }
+    },
+    {
+      "id": "@nyc-tron/desktop/windows#WindowToolbar",
+      "status": "open",
+      "checks": {
+        "platforms": {
+          "status": "open",
+          "reason": "Verify WindowToolbar on Windows with the Nitro runtime."
+        },
+        "api": {
+          "status": "open",
+          "reason": "Review the installed @nyc-tron/desktop/windows entry and its WindowToolbar contract."
+        },
+        "states": {
+          "status": "open",
+          "reason": "Exercise the applicable empty, active, disabled and failure states."
+        },
+        "sizesAndVariants": {
+          "status": "open",
+          "reason": "Check supported variants at compact and expanded window sizes."
+        },
+        "theming": {
+          "status": "open",
+          "reason": "Measure contrast and verify light, dark and high-contrast settings."
+        },
+        "accessibility": {
+          "status": "open",
+          "reason": "Check native accessibility announcements, keyboard focus and scaled text."
+        },
+        "composition": {
+          "status": "open",
+          "reason": "Exercise mounting, updates and cleanup when the host window closes."
+        },
+        "spatial": {
+          "status": "open",
+          "reason": "Review whether this desktop entry has a supported spatial use case."
+        },
+        "tests": {
+          "status": "open",
+          "reason": "Record interactions through the exact package import on the intended host."
+        },
+        "docs": {
+          "status": "open",
+          "reason": "Validate the generated usage example with a native consumer."
+        },
+        "kitchenSink": {
+          "status": "open",
+          "reason": "Demonstrate applicable states in the native desktop lab."
+        },
+        "evidence": {
+          "status": "open",
+          "reason": "No receipt for the new desktop entry in the baseline audit. Record the candidate commit and native artifacts."
+        }
+      }
+    },
     {
       "id": "@nyc-tron/expo-controls#NativeDropdown",
       "status": "open",
@@ -2253,600 +3927,6 @@
             "docs/library/evidence.json",
             "docs/v2/component-web-parity.md"
           ]
-        }
-      }
-    },
-    {
-      "id": "@nyc-tron/macos-appkit/anchored-inspector#AnchoredInspector",
-      "status": "open",
-      "checks": {
-        "platforms": {
-          "status": "exception",
-          "reason": "Isolated Spark 0.0.3 macOS host with real AppKit, intentionally not browser/mobile/headset and not an Expo UI control. packages/macos-appkit/spark/README.md and src/native-availability.ts explain the ABI/Platform.OS boundary."
-        },
-        "api": {
-          "status": "open",
-          "reason": "Same controlled-only API as Popover. testID targets the native anchor host; public ref/className/style are absent."
-        },
-        "states": {
-          "status": "open",
-          "reason": "Open, resize while editing, dismiss and reopen asserted."
-        },
-        "sizesAndVariants": {
-          "status": "open",
-          "reason": "Popover sizing uses raw 320/420 and fallback margin 16 rather than tokens."
-        },
-        "theming": {
-          "status": "open",
-          "reason": "Host light/dark appearance demonstrated historically; no measured 4.5:1 pairings or increased contrast verification at audited head."
-        },
-        "accessibility": {
-          "status": "open",
-          "reason": "Name, Escape/dismissal, retained editor and responder restoration covered. Native focus trap, keyboard path, RTL and target sizes need checks. Native respects system Reduce Motion."
-        },
-        "composition": {
-          "status": "open",
-          "reason": "Rendered inside same owner window; no public imperative handle or modal-route proof."
-        },
-        "spatial": {
-          "status": "exception",
-          "reason": "Flat-only: package rejects non-macOS runtime and binds native AppKit windows/views in the isolated Spark host."
-        },
-        "tests": {
-          "status": "open",
-          "reason": "native-popover bounds, content identity, editor and focus assertions; fixture uses AnchoredInspector and thus transitively Popover. No rendered browser test is possible for the AppKit export. Need an explicit native-host equivalence rule and meaningful model coverage where applicable."
-        },
-        "docs": {
-          "status": "open",
-          "reason": "Generated component page and signature-indexed props sources exist, as does llms/macos-appkit.txt. Confirm executable usage, and add a component entry to skills/nyc-tron-ui rather than relying solely on its registry lookup."
-        },
-        "kitchenSink": {
-          "status": "open",
-          "reason": "AppKit is excluded from the Expo 58 kitchen sink by design. The isolated Spark reference exercises some states, not every applicable state."
-        },
-        "evidence": {
-          "status": "open",
-          "reason": "No receipt in docs/library/evidence.json at this head. Historical macOS ARM64 runner proof is dated to 23e7455b, run 47177687335, not 6c944e66. Synthetic input on macOS is not physical-device proof."
-        }
-      }
-    },
-    {
-      "id": "@nyc-tron/macos-appkit/button#Button",
-      "status": "open",
-      "checks": {
-        "platforms": {
-          "status": "exception",
-          "reason": "Isolated Spark 0.0.3 macOS host with real AppKit, intentionally not browser/mobile/headset and not an Expo UI control. packages/macos-appkit/spark/README.md and src/native-availability.ts explain the ABI/Platform.OS boundary."
-        },
-        "api": {
-          "status": "open",
-          "reason": "Spark typed props spread to a single native control; reference passes ref to trigger for measured anchoring. Need explicit root className/style/testID contract and ref assertions. Controlled state is not applicable to a command."
-        },
-        "states": {
-          "status": "open",
-          "reason": "Default, press and disabled are demonstrated; no exhaustive loading/invalid/hover/focus/pressed visual-state checks."
-        },
-        "sizesAndVariants": {
-          "status": "open",
-          "reason": "Spark owns default/bordered/borderless native chrome; no token-driven sizes or 44pt measurement."
-        },
-        "theming": {
-          "status": "open",
-          "reason": "Host light/dark appearance demonstrated historically; no measured 4.5:1 pairings or increased contrast verification at audited head."
-        },
-        "accessibility": {
-          "status": "open",
-          "reason": "Action and AppKit NSButton are asserted. Need full keyboard/focus path, rendered AX name/state assertions, target and RTL evidence."
-        },
-        "composition": {
-          "status": "not-applicable",
-          "reason": "Leaf action, no overlay/scroll contract."
-        },
-        "spatial": {
-          "status": "exception",
-          "reason": "Flat-only: package rejects non-macOS runtime and binds native AppKit windows/views in the isolated Spark host."
-        },
-        "tests": {
-          "status": "open",
-          "reason": "native-appkit-controls-and-display-module and control target/action activating the context menu/inspector. No rendered browser test is possible for the AppKit export. Need an explicit native-host equivalence rule and meaningful model coverage where applicable."
-        },
-        "docs": {
-          "status": "open",
-          "reason": "Generated component page and signature-indexed props sources exist, as does llms/macos-appkit.txt. Confirm executable usage, and add a component entry to skills/nyc-tron-ui rather than relying solely on its registry lookup."
-        },
-        "kitchenSink": {
-          "status": "open",
-          "reason": "AppKit is excluded from the Expo 58 kitchen sink by design. The isolated Spark reference exercises some states, not every applicable state."
-        },
-        "evidence": {
-          "status": "open",
-          "reason": "No receipt in docs/library/evidence.json at this head. Historical macOS ARM64 runner proof is dated to 23e7455b, run 47177687335, not 6c944e66. Synthetic input on macOS is not physical-device proof."
-        }
-      }
-    },
-    {
-      "id": "@nyc-tron/macos-appkit/drag-drop#DragDropView",
-      "status": "open",
-      "checks": {
-        "platforms": {
-          "status": "exception",
-          "reason": "Isolated Spark 0.0.3 macOS host with real AppKit, intentionally not browser/mobile/headset and not an Expo UI control. packages/macos-appkit/spark/README.md and src/native-availability.ts explain the ABI/Platform.OS boundary."
-        },
-        "api": {
-          "status": "open",
-          "reason": "Explicit upstream props spread; testID and accessible label reach the native fixture. No documented className/style/testID/ref mapping. Source and app approval belong to caller."
-        },
-        "states": {
-          "status": "open",
-          "reason": "Acceptance, rejection, cancellation and actual AppKit drag session are in the native test. Disabled, hover/drag-enter styling and focus states not exhaustively tested."
-        },
-        "sizesAndVariants": {
-          "status": "open",
-          "reason": "Native interaction container; app owns child size/style. Need token/style boundary documentation."
-        },
-        "theming": {
-          "status": "open",
-          "reason": "Host light/dark appearance demonstrated historically; no measured 4.5:1 pairings or increased contrast verification at audited head."
-        },
-        "accessibility": {
-          "status": "open",
-          "reason": "Named fixture; pointer transfer and cancel are asserted. Need keyboard alternative, native speech, RTL, and target measurement."
-        },
-        "composition": {
-          "status": "not-applicable",
-          "reason": "Composition keeps app state and caller content; no overlay/scroll obligations."
-        },
-        "spatial": {
-          "status": "exception",
-          "reason": "Flat-only: package rejects non-macOS runtime and binds native AppKit windows/views in the isolated Spark host."
-        },
-        "tests": {
-          "status": "open",
-          "reason": "native drag protocols and CGEvent-posted AppKit drag session in verify-native.mjs. No rendered browser test is possible for the AppKit export. Need an explicit native-host equivalence rule and meaningful model coverage where applicable."
-        },
-        "docs": {
-          "status": "open",
-          "reason": "Generated component page and signature-indexed props sources exist, as does llms/macos-appkit.txt. Confirm executable usage, and add a component entry to skills/nyc-tron-ui rather than relying solely on its registry lookup."
-        },
-        "kitchenSink": {
-          "status": "open",
-          "reason": "AppKit is excluded from the Expo 58 kitchen sink by design. The isolated Spark reference exercises some states, not every applicable state."
-        },
-        "evidence": {
-          "status": "open",
-          "reason": "No receipt in docs/library/evidence.json at this head. Historical macOS ARM64 runner proof is dated to 23e7455b, run 47177687335, not 6c944e66. Synthetic input on macOS is not physical-device proof."
-        }
-      }
-    },
-    {
-      "id": "@nyc-tron/macos-appkit/popover#Popover",
-      "status": "open",
-      "checks": {
-        "platforms": {
-          "status": "exception",
-          "reason": "Isolated Spark 0.0.3 macOS host with real AppKit, intentionally not browser/mobile/headset and not an Expo UI control. packages/macos-appkit/spark/README.md and src/native-availability.ts explain the ABI/Platform.OS boundary."
-        },
-        "api": {
-          "status": "open",
-          "reason": "Controlled open requires onOpenChange. testID targets native anchor host; public ref/className/style absent."
-        },
-        "states": {
-          "status": "open",
-          "reason": "Open/close/resize/safe region/focus behavior asserted indirectly through AnchoredInspector."
-        },
-        "sizesAndVariants": {
-          "status": "open",
-          "reason": "Sizing uses raw 320/420 and fallback margin 16 rather than tokens."
-        },
-        "theming": {
-          "status": "open",
-          "reason": "Host light/dark appearance demonstrated historically; no measured 4.5:1 pairings or increased contrast verification at audited head."
-        },
-        "accessibility": {
-          "status": "open",
-          "reason": "Required label, escape and focus restoration; closure retains content and respects system Reduce Motion. Need focus trap, keyboard, RTL and target measurements."
-        },
-        "composition": {
-          "status": "open",
-          "reason": "No ref-based present/dismiss or modal-route proof. Children retained, but no keyboard-avoidance/scroll proof."
-        },
-        "spatial": {
-          "status": "exception",
-          "reason": "Flat-only: package rejects non-macOS runtime and binds native AppKit windows/views in the isolated Spark host."
-        },
-        "tests": {
-          "status": "open",
-          "reason": "AnchoredInspector fixture transitively runs Popover; no direct Popover import in fixture. No rendered browser test is possible for the AppKit export. Need an explicit native-host equivalence rule and meaningful model coverage where applicable."
-        },
-        "docs": {
-          "status": "open",
-          "reason": "Generated component page and signature-indexed props sources exist, as does llms/macos-appkit.txt. Confirm executable usage, and add a component entry to skills/nyc-tron-ui rather than relying solely on its registry lookup."
-        },
-        "kitchenSink": {
-          "status": "open",
-          "reason": "AppKit is excluded from the Expo 58 kitchen sink by design. The isolated Spark reference exercises some states, not every applicable state."
-        },
-        "evidence": {
-          "status": "open",
-          "reason": "No receipt in docs/library/evidence.json at this head. Historical macOS ARM64 runner proof is dated to 23e7455b, run 47177687335, not 6c944e66. Synthetic input on macOS is not physical-device proof."
-        }
-      }
-    },
-    {
-      "id": "@nyc-tron/macos-appkit/segmented-control#SegmentedControl",
-      "status": "open",
-      "checks": {
-        "platforms": {
-          "status": "exception",
-          "reason": "Isolated Spark 0.0.3 macOS host with real AppKit, intentionally not browser/mobile/headset and not an Expo UI control. packages/macos-appkit/spark/README.md and src/native-availability.ts explain the ABI/Platform.OS boundary."
-        },
-        "api": {
-          "status": "open",
-          "reason": "Spark SelectProps require value and onValueChange. Native prop spread is present, but no uncontrolled value, documented targeting or ref assertion."
-        },
-        "states": {
-          "status": "open",
-          "reason": "Selection and dark appearance demonstrated; need disabled/focus/hover/press and remaining applicable states."
-        },
-        "sizesAndVariants": {
-          "status": "open",
-          "reason": "Native control metrics and variants remain AppKit-owned; token override/size contract unverified."
-        },
-        "theming": {
-          "status": "open",
-          "reason": "Host light/dark appearance demonstrated historically; no measured 4.5:1 pairings or increased contrast verification at audited head."
-        },
-        "accessibility": {
-          "status": "open",
-          "reason": "Historical AXRadioButton reported selected; full keyboard progression, target, spoken labels and RTL need evidence."
-        },
-        "composition": {
-          "status": "not-applicable",
-          "reason": "Selection control; no overlay/scroll obligations."
-        },
-        "spatial": {
-          "status": "exception",
-          "reason": "Flat-only: package rejects non-macOS runtime and binds native AppKit windows/views in the isolated Spark host."
-        },
-        "tests": {
-          "status": "open",
-          "reason": "controlled-sidebar-and-native-appearance. No rendered browser test is possible for the AppKit export. Need an explicit native-host equivalence rule and meaningful model coverage where applicable."
-        },
-        "docs": {
-          "status": "open",
-          "reason": "Generated component page and signature-indexed props sources exist, as does llms/macos-appkit.txt. Confirm executable usage, and add a component entry to skills/nyc-tron-ui rather than relying solely on its registry lookup."
-        },
-        "kitchenSink": {
-          "status": "open",
-          "reason": "AppKit is excluded from the Expo 58 kitchen sink by design. The isolated Spark reference exercises some states, not every applicable state."
-        },
-        "evidence": {
-          "status": "open",
-          "reason": "No receipt in docs/library/evidence.json at this head. Historical macOS ARM64 runner proof is dated to 23e7455b, run 47177687335, not 6c944e66. Synthetic input on macOS is not physical-device proof."
-        }
-      }
-    },
-    {
-      "id": "@nyc-tron/macos-appkit/select#Select",
-      "status": "open",
-      "checks": {
-        "platforms": {
-          "status": "exception",
-          "reason": "Isolated Spark 0.0.3 macOS host with real AppKit, intentionally not browser/mobile/headset and not an Expo UI control. packages/macos-appkit/spark/README.md and src/native-availability.ts explain the ABI/Platform.OS boundary."
-        },
-        "api": {
-          "status": "open",
-          "reason": "Spark SelectProps require value and onValueChange. Native prop spread is present, but no uncontrolled value, documented targeting or ref assertion."
-        },
-        "states": {
-          "status": "open",
-          "reason": "Selection/open menu shown historically; disabled/focus/hover/press and remaining applicable states not exhausted."
-        },
-        "sizesAndVariants": {
-          "status": "open",
-          "reason": "Native chrome/metrics, no token mapping or measurements for targets."
-        },
-        "theming": {
-          "status": "open",
-          "reason": "Host light/dark appearance demonstrated historically; no measured 4.5:1 pairings or increased contrast verification at audited head."
-        },
-        "accessibility": {
-          "status": "open",
-          "reason": "Historical named AXPopUpButton opens real menu. Need complete keyboard/focus restoration, target, and RTL proof."
-        },
-        "composition": {
-          "status": "open",
-          "reason": "Native menu is exposed through selection API, with no documented imperative menu open/close or modal-host proof."
-        },
-        "spatial": {
-          "status": "exception",
-          "reason": "Flat-only: package rejects non-macOS runtime and binds native AppKit windows/views in the isolated Spark host."
-        },
-        "tests": {
-          "status": "open",
-          "reason": "controlled-native-text-and-selection. No rendered browser test is possible for the AppKit export. Need an explicit native-host equivalence rule and meaningful model coverage where applicable."
-        },
-        "docs": {
-          "status": "open",
-          "reason": "Generated component page and signature-indexed props sources exist, as does llms/macos-appkit.txt. Confirm executable usage, and add a component entry to skills/nyc-tron-ui rather than relying solely on its registry lookup."
-        },
-        "kitchenSink": {
-          "status": "open",
-          "reason": "AppKit is excluded from the Expo 58 kitchen sink by design. The isolated Spark reference exercises some states, not every applicable state."
-        },
-        "evidence": {
-          "status": "open",
-          "reason": "No receipt in docs/library/evidence.json at this head. Historical macOS ARM64 runner proof is dated to 23e7455b, run 47177687335, not 6c944e66. Synthetic input on macOS is not physical-device proof."
-        }
-      }
-    },
-    {
-      "id": "@nyc-tron/macos-appkit/sidebar#Sidebar",
-      "status": "open",
-      "checks": {
-        "platforms": {
-          "status": "exception",
-          "reason": "Isolated Spark 0.0.3 macOS host with real AppKit, intentionally not browser/mobile/headset and not an Expo UI control. packages/macos-appkit/spark/README.md and src/native-availability.ts explain the ABI/Platform.OS boundary."
-        },
-        "api": {
-          "status": "open",
-          "reason": "Selection is deliberately router-controlled; Spark supports items or child slots. Explicit uncontrolled/ref and className/style/testID target contract not established."
-        },
-        "states": {
-          "status": "open",
-          "reason": "Asserted selected and rejected controlled changes. Need applicable disabled/pressed/hover/focus state tests."
-        },
-        "sizesAndVariants": {
-          "status": "open",
-          "reason": "AppKit row metrics; no token-driven size proof."
-        },
-        "theming": {
-          "status": "open",
-          "reason": "Host light/dark appearance demonstrated historically; no measured 4.5:1 pairings or increased contrast verification at audited head."
-        },
-        "accessibility": {
-          "status": "open",
-          "reason": "Named sidebar/navigation with selected AXRow. Need traversal, RTL, size and complete keyboard assertions."
-        },
-        "composition": {
-          "status": "open",
-          "reason": "Uses native sidebar and app-owned route; scrolling/keyboard accommodation not demonstrated."
-        },
-        "spatial": {
-          "status": "exception",
-          "reason": "Flat-only: package rejects non-macOS runtime and binds native AppKit windows/views in the isolated Spark host."
-        },
-        "tests": {
-          "status": "open",
-          "reason": "controlled-sidebar-and-native-appearance. No rendered browser test is possible for the AppKit export. Need an explicit native-host equivalence rule and meaningful model coverage where applicable."
-        },
-        "docs": {
-          "status": "open",
-          "reason": "Generated component page and signature-indexed props sources exist, as does llms/macos-appkit.txt. Confirm executable usage, and add a component entry to skills/nyc-tron-ui rather than relying solely on its registry lookup."
-        },
-        "kitchenSink": {
-          "status": "open",
-          "reason": "AppKit is excluded from the Expo 58 kitchen sink by design. The isolated Spark reference exercises some states, not every applicable state."
-        },
-        "evidence": {
-          "status": "open",
-          "reason": "No receipt in docs/library/evidence.json at this head. Historical macOS ARM64 runner proof is dated to 23e7455b, run 47177687335, not 6c944e66. Synthetic input on macOS is not physical-device proof."
-        }
-      }
-    },
-    {
-      "id": "@nyc-tron/macos-appkit/sidebar#SidebarItem",
-      "status": "open",
-      "checks": {
-        "platforms": {
-          "status": "exception",
-          "reason": "Isolated Spark 0.0.3 macOS host with real AppKit, intentionally not browser/mobile/headset and not an Expo UI control. packages/macos-appkit/spark/README.md and src/native-availability.ts explain the ABI/Platform.OS boundary."
-        },
-        "api": {
-          "status": "open",
-          "reason": "Typed Spark child-slot export with id/rowHeight/selectable; not used by reference which supplies items array. Parent owns selection. Need direct ref and root-target proof."
-        },
-        "states": {
-          "status": "open",
-          "reason": "No direct import in native reference. Data-driven AXRow selection does not prove SidebarItem rendering/state handling."
-        },
-        "sizesAndVariants": {
-          "status": "open",
-          "reason": "Native row heights exposed, not shown token-driven."
-        },
-        "theming": {
-          "status": "open",
-          "reason": "Host light/dark appearance demonstrated historically; no measured 4.5:1 pairings or increased contrast verification at audited head."
-        },
-        "accessibility": {
-          "status": "open",
-          "reason": "Need direct-slot native role, name, state, keyboard, size and RTL tests."
-        },
-        "composition": {
-          "status": "open",
-          "reason": "Expected to compose under Sidebar; no independently exercised slot."
-        },
-        "spatial": {
-          "status": "exception",
-          "reason": "Flat-only: package rejects non-macOS runtime and binds native AppKit windows/views in the isolated Spark host."
-        },
-        "tests": {
-          "status": "open",
-          "reason": "No direct export test; Sidebar items array uses data instead of this component. No rendered browser test is possible for the AppKit export. Need an explicit native-host equivalence rule and meaningful model coverage where applicable."
-        },
-        "docs": {
-          "status": "open",
-          "reason": "Generated component page, props source and llms entry exist; add executable direct-slot usage and skill entry."
-        },
-        "kitchenSink": {
-          "status": "open",
-          "reason": "Isolated Spark reference supplies Sidebar.items rather than rendering this slot. Add a direct SidebarItem state fixture."
-        },
-        "evidence": {
-          "status": "open",
-          "reason": "No receipt or direct historical assertion for this export."
-        }
-      }
-    },
-    {
-      "id": "@nyc-tron/macos-appkit/split-view#SplitView",
-      "status": "open",
-      "checks": {
-        "platforms": {
-          "status": "exception",
-          "reason": "Isolated Spark 0.0.3 macOS host with real AppKit, intentionally not browser/mobile/headset and not an Expo UI control. packages/macos-appkit/spark/README.md and src/native-availability.ts explain the ABI/Platform.OS boundary."
-        },
-        "api": {
-          "status": "open",
-          "reason": "Typed native named slots, widths and collapse callback; initialPaneMetrics and sidebarCollapsed exist, but control/ref and className/style/testID target behavior unverified."
-        },
-        "states": {
-          "status": "open",
-          "reason": "Native split class asserted. Width/resize are exercised at native window level; need initial/controlled/collapsed and keyboard divider state coverage."
-        },
-        "sizesAndVariants": {
-          "status": "open",
-          "reason": "Caller-supplied dimensions flow to AppKit; no semantic token configuration demonstrated."
-        },
-        "theming": {
-          "status": "open",
-          "reason": "Host light/dark appearance demonstrated historically; no measured 4.5:1 pairings or increased contrast verification at audited head."
-        },
-        "accessibility": {
-          "status": "open",
-          "reason": "Native split exists and host window preserves focus; need splitter naming, keyboard resizing, RTL and target measurements."
-        },
-        "composition": {
-          "status": "open",
-          "reason": "Named sidebar/list/content composition present. Need fixtures for mounted scrollable children and usable-area changes."
-        },
-        "spatial": {
-          "status": "exception",
-          "reason": "Flat-only: package rejects non-macOS runtime and binds native AppKit windows/views in the isolated Spark host."
-        },
-        "tests": {
-          "status": "open",
-          "reason": "native-appkit-controls-and-display-module (NSSplitView present); resize-identity proof is on the native window, not all panes. No rendered browser test is possible for the AppKit export. Need an explicit native-host equivalence rule and meaningful model coverage where applicable."
-        },
-        "docs": {
-          "status": "open",
-          "reason": "Generated component page and signature-indexed props sources exist, as does llms/macos-appkit.txt. Confirm executable usage, and add a component entry to skills/nyc-tron-ui rather than relying solely on its registry lookup."
-        },
-        "kitchenSink": {
-          "status": "open",
-          "reason": "AppKit is excluded from the Expo 58 kitchen sink by design. The isolated Spark reference exercises some states, not every applicable state."
-        },
-        "evidence": {
-          "status": "open",
-          "reason": "No receipt in docs/library/evidence.json at this head. Historical macOS ARM64 runner proof is dated to 23e7455b, run 47177687335, not 6c944e66. Synthetic input on macOS is not physical-device proof."
-        }
-      }
-    },
-    {
-      "id": "@nyc-tron/macos-appkit/text-field#TextField",
-      "status": "open",
-      "checks": {
-        "platforms": {
-          "status": "exception",
-          "reason": "Isolated Spark 0.0.3 macOS host with real AppKit, intentionally not browser/mobile/headset and not an Expo UI control. packages/macos-appkit/spark/README.md and src/native-availability.ts explain the ABI/Platform.OS boundary."
-        },
-        "api": {
-          "status": "open",
-          "reason": "Spark TextInputProps has typed controlled and uncontrolled branches. Tests are controlled only; need ref and unified className/style/testID target proof."
-        },
-        "states": {
-          "status": "open",
-          "reason": "Default/editing and controlled invalid-input rollback are asserted. Disabled/read-only/focus styling and other applicable states need fixtures."
-        },
-        "sizesAndVariants": {
-          "status": "open",
-          "reason": "Spark owns native chrome; no token variants or target dimensions proven."
-        },
-        "theming": {
-          "status": "open",
-          "reason": "Host light/dark appearance demonstrated historically; no measured 4.5:1 pairings or increased contrast verification at audited head."
-        },
-        "accessibility": {
-          "status": "open",
-          "reason": "Named AXTextField and historical actual keyboard typing. Need traversal, 44pt size, focus, RTL and speech evidence."
-        },
-        "composition": {
-          "status": "not-applicable",
-          "reason": "Leaf input; no overlay/scroll obligations."
-        },
-        "spatial": {
-          "status": "exception",
-          "reason": "Flat-only: package rejects non-macOS runtime and binds native AppKit windows/views in the isolated Spark host."
-        },
-        "tests": {
-          "status": "open",
-          "reason": "controlled-native-text-and-selection plus inspector editor identity and focus proof. No rendered browser test is possible for the AppKit export. Need an explicit native-host equivalence rule and meaningful model coverage where applicable."
-        },
-        "docs": {
-          "status": "open",
-          "reason": "Generated component page and signature-indexed props sources exist, as does llms/macos-appkit.txt. Confirm executable usage, and add a component entry to skills/nyc-tron-ui rather than relying solely on its registry lookup."
-        },
-        "kitchenSink": {
-          "status": "open",
-          "reason": "AppKit is excluded from the Expo 58 kitchen sink by design. The isolated Spark reference exercises some states, not every applicable state."
-        },
-        "evidence": {
-          "status": "open",
-          "reason": "No receipt in docs/library/evidence.json at this head. Historical macOS ARM64 runner proof is dated to 23e7455b, run 47177687335, not 6c944e66. Synthetic input on macOS is not physical-device proof."
-        }
-      }
-    },
-    {
-      "id": "@nyc-tron/macos-appkit/tooltip#Tooltip",
-      "status": "open",
-      "checks": {
-        "platforms": {
-          "status": "exception",
-          "reason": "Isolated Spark 0.0.3 macOS host with real AppKit, intentionally not browser/mobile/headset and not an Expo UI control. packages/macos-appkit/spark/README.md and src/native-availability.ts explain the ABI/Platform.OS boundary."
-        },
-        "api": {
-          "status": "open",
-          "reason": "Typed View props spread onto one View with toolTip and accessibilityHint; no separately controlled or imperative tooltip state, no documented className/ref target."
-        },
-        "states": {
-          "status": "open",
-          "reason": "Real CGEvent hover and leave assert visible help tag/text and removal; disabled and keyboard-trigger equivalence not covered."
-        },
-        "sizesAndVariants": {
-          "status": "open",
-          "reason": "Native system tooltip appearance/timing; no token or density evidence."
-        },
-        "theming": {
-          "status": "open",
-          "reason": "Host light/dark appearance demonstrated historically; no measured 4.5:1 pairings or increased contrast verification at audited head."
-        },
-        "accessibility": {
-          "status": "open",
-          "reason": "Fallback hint is present when enabled. Need keyboard and speech proof, reduced-motion/RTL observation, and trigger target checks."
-        },
-        "composition": {
-          "status": "open",
-          "reason": "OS-owned hover overlay. No imperative present/dismiss or modal window fixture; author an explicit reason if system behavior limits this."
-        },
-        "spatial": {
-          "status": "exception",
-          "reason": "Flat-only: package rejects non-macOS runtime and binds native AppKit windows/views in the isolated Spark host."
-        },
-        "tests": {
-          "status": "open",
-          "reason": "native-tooltip-property-and-accessibility-help and CGEvent hover/dismiss. No rendered browser test is possible for the AppKit export. Need an explicit native-host equivalence rule and meaningful model coverage where applicable."
-        },
-        "docs": {
-          "status": "open",
-          "reason": "Generated component page and signature-indexed props sources exist, as does llms/macos-appkit.txt. Confirm executable usage, and add a component entry to skills/nyc-tron-ui rather than relying solely on its registry lookup."
-        },
-        "kitchenSink": {
-          "status": "open",
-          "reason": "AppKit is excluded from the Expo 58 kitchen sink by design. The isolated Spark reference exercises some states, not every applicable state."
-        },
-        "evidence": {
-          "status": "open",
-          "reason": "No receipt in docs/library/evidence.json at this head. Historical macOS ARM64 runner proof is dated to 23e7455b, run 47177687335, not 6c944e66. Synthetic input on macOS is not physical-device proof."
         }
       }
     },

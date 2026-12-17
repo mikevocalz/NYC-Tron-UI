@@ -21,7 +21,7 @@ fi
 xcodebuild -version
 swift --version
 bun --version
-node scripts/create.mjs macos "$work" "$RUNNER_TEMP/desktop-source/nyc-tron-desktop-2.0.0-experimental.0.tgz"
+node scripts/create.mjs macos "$work" "$RUNNER_TEMP/desktop-source/nyc-tron-desktop-2.0.0.tgz"
 cp "$work/runtime.json" "$out/runtime.json"
 cd "$work"
 

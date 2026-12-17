@@ -81,7 +81,7 @@ import { FRAME_RATES } from '@nitro-forge/editor-controls/timebase';
 ```
 
 NativeSeekBar requires the *optional* `@expo/ui` Expo SDK 58 adapter; it
-is not available on an unverified Windows / Spark desktop host. `actualPeaks`
+is not available on an unverified NitroUI desktop host. `actualPeaks`
 must be produced by an audio analyzer; the component does not synthesize them.
 
 ## Tailwind/Uniwind + native OS controls

@@ -5,7 +5,7 @@ import {
 
 /**
  * Window title bar and window-control contract. Pure TypeScript, no React and
- * no native code. Renderers in `@nyc-tron/ui`, `@nyc-tron/macos-appkit` and
+ * no native code. Renderers in `@nyc-tron/ui` and
  * `@nyc-tron/windows-fluent-fabric` read {@linkcode describeTitleBar} and send
  * commands through {@linkcode createWindowChromeController}; the actual window
  * state lives in the app's `@nyc-tron/core/window-lifecycle` registry.

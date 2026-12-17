@@ -1,6 +1,6 @@
 {
   "name": "@nyc-tron/desktop",
-  "version": "2.0.0-experimental.0",
+  "version": "2.0.0",
   "private": true,
   "type": "module",
   "license": "MIT",
@@ -9,9 +9,9 @@
     "windows",
     "macos",
     "lab",
-    "dist",
     "scripts/runtime.mjs",
-    "LICENSE"
+    "LICENSE",
+    "dist"
   ],
   "exports": {
     ".": {
@@ -57,23 +57,31 @@
     "./features": {
       "types": "./dist/src/features.d.ts",
       "default": "./src/features.ts"
+    },
+    "./macos/controls": {
+      "types": "./dist/src/macControls.d.ts",
+      "default": "./src/macControls.tsx"
+    },
+    "./macos/services": {
+      "types": "./dist/src/macServices.d.ts",
+      "default": "./src/macServices.ts"
     }
   },
   "scripts": {
     "test": "node --test tests/*.test.mjs",
     "typecheck": "tsc --noEmit",
     "bench": "node tests/bench.mjs",
-    "build": "tsc -p tsconfig.build.json",
     "desktop": "node scripts/create.mjs",
-    "pack:desktop": "node scripts/pack.mjs"
+    "pack:desktop": "node scripts/pack.mjs",
+    "build": "tsc -p tsconfig.build.json"
   },
   "peerDependencies": {
     "nitro-ui-desktop": "0.0.10",
     "nitro-ui-navigation": "0.6.1",
     "nitro-ui-renderer": "0.6.1",
     "react": "19.3.0",
-    "nitro-core": "1.0.0-alpha.nightly.137.gd4793c40b8b8",
-    "nitro-ui-runtime": "0.6.1"
+    "nitro-ui-runtime": "0.6.1",
+    "nitro-core": "1.0.0-alpha.nightly.137.gd4793c40b8b8"
   },
   "peerDependenciesMeta": {
     "nitro-ui-desktop": {
@@ -90,5 +98,11 @@
     "react-test-renderer": "19.3.0",
     "typescript": "5.9.3",
     "nitro-core": "1.0.0-alpha.nightly.137.gd4793c40b8b8"
+  },
+  "description": "Standalone NitroUI controls and desktop hosts for AppKit and WinUI",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/mikevocalz/NYC-Tron-UI.git",
+    "directory": "packages/nitro-ui/hosts/desktop"
   }
 }

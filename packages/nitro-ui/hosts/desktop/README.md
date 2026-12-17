@@ -26,6 +26,10 @@ From the generated project, run `bun run verify:runtime` after dependency change
 
 The Swift package and [Windows library](windows/README.md) are direct native integrations. Neither registers a JavaScript bridge. The C# Windows App SDK 1.8 project cannot be dropped into the NitroUI C++ runtime. The separate C++ adapter mounts native Windows controls in the NitroUI renderer. Check assistive technology before using the preview in production.
 
+## AppKit controls and window services
+
+Import native form controls, Sidebar, DragDropView and Tooltip from `@nyc-tron/desktop/macos/controls`. Use `@nyc-tron/desktop/macos/services` for display observation and keyed secondary windows. The window owner can veto closure while an asynchronous save finishes. These are new APIs. Drag sources offer copies only. Anchored popovers and automatic title bar inset measurement have no equivalent in this package.
+
 ## Mac selection contrast
 
 For a Bun Mac app using nitro-ui-desktop 0.0.10 run `node node_modules/@nyc-tron/desktop/macos/install-selection.mjs` in the app before building. Commit the generated Bun patch, package manifest and lockfile together. The patch scopes selection drawing to source-list rows in this host. It uses system colors and keeps the normal AppKit disclosure, focus, keyboard and selection behavior. The installer rejects other versions. The lab tests contrast over the actual selected label in both appearances.

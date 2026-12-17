@@ -4256,7 +4256,7 @@
       "name": "MacOSWindowChrome",
       "kind": "addition",
       "importPaths": [
-        "@nyc-tron/macos-appkit/window-chrome"
+        "@nyc-tron/desktop/macos/services"
       ],
       "ownership": "Tron source lookup",
       "evidence": [
