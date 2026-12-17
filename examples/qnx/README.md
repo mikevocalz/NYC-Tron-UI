@@ -39,6 +39,8 @@ do not measure component behavior.
 
 ## Check the host
 
+Use Qt 6.12.1 LTS for current host acceptance. Record the SDK and device runtime versions separately.
+
 1. On the Qt host and Pi 400, edit Studio and apply the new name. Clear the
    field and verify the validation message, disabled action and reset.
    Toggle visibility using pointer and keyboard. Check focus and text scaling.
