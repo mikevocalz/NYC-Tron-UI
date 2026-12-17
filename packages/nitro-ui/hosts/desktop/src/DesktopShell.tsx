@@ -9,6 +9,7 @@ export type ShellProps = {
   sidebarWidth?: number
   inspectorWidth?: number
   minimumDetailWidth?: number
+  initialRouteName?: "Sidebar" | "Detail"
   placeholder?: ReactNode
 }
 

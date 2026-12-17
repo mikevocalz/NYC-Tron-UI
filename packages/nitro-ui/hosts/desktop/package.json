@@ -19,7 +19,9 @@
     "./KeyboardShortcuts": "./src/KeyboardShortcuts.ts",
     "./macos": "./src/macos.tsx",
     "./windows": "./src/windows.tsx",
-    "./lab": "./lab/index.tsx"
+    "./lab": "./lab/index.tsx",
+    "./theme": "./src/theme.tsx",
+    "./features": "./src/features.ts"
   },
   "scripts": {
     "test": "node --test tests/*.test.mjs",

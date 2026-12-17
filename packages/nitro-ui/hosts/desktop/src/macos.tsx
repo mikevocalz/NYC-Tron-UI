@@ -1,3 +1,4 @@
+import {KeyboardShortcuts} from './KeyboardShortcuts.ts'
 import {useEffect} from 'react'
 import {
   DesktopDialog, DesktopMenu, DesktopTray, DesktopWindowManager, createDesktopWindow,
@@ -8,15 +9,15 @@ import {dispatcher, type Controls, type Sources, type Toolbar} from './model.ts'
 
 export function SourceList(props: Sources) {
   assertMacOSSupported('SourceList')
-  return <NativeSources layout={{flex:1}} items={[...props.items]} selectedId={props.selectedId}
-    onSelect={dispatcher(props)}/>
+  return <><KeyboardShortcuts platform="macos" {...props}/><NativeSources layout={{flex:1}} items={[...props.items]} selectedId={props.selectedId}
+    onSelect={dispatcher(props)}/></>
 }
 
 export function WindowToolbar(props: Toolbar) {
   assertMacOSSupported('WindowToolbar')
-  return <NativeToolbar title={props.title} displayMode="iconAndLabel"
+  return <><KeyboardShortcuts platform="macos" {...props}/><NativeToolbar title={props.title} displayMode="iconAndLabel"
     items={props.items.map(item => ({...item,kind:'button'}))}
-    onItemPress={dispatcher(props)}/>
+    onItemPress={dispatcher(props)}/></>
 }
 
 function menu(props: Controls): MenuItem[] {

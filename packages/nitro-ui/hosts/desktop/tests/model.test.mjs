@@ -50,3 +50,14 @@ test('real NitroUI source keeps stable keys through a 100,000-row filter and res
   source.release()
   assert.equal(source.itemCount,0)
 })
+
+test('renderer rejects duplicate IDs atomically without a second index',async()=>{
+  const {prepareListRows} = await import('../src/model.ts')
+  const source = new ListDataSource()
+  const rows = records(2)
+  source.replaceData(prepareListRows(rows,2))
+  assert.throws(()=>source.replaceData(prepareListRows([rows[0],rows[0]],2)),/duplicate/i)
+  assert.equal(source.getItem(1).data,rows[1])
+  assert.throws(()=>prepareListRows([{id:' ',cells:['','']}],2),/Missing/)
+  source.release()
+})

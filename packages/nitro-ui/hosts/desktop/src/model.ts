@@ -68,9 +68,16 @@ export function bindKeys(host: KeyHost, platform: 'macos' | 'windows', controls:
 
 export type Row = {id:string, cells:readonly string[]}
 export function gridItems(rows: readonly Row[], count: number) {
-  if (!Number.isInteger(count) || count < 1) throw new Error('Columns required')
   indexed(rows)
+  return prepareListRows(rows,count)
+}
+
+// ListDataSource already rejects duplicate (type,key) pairs before updating its snapshot.
+// The renderer path avoids building a second 100,000-entry index.
+export function prepareListRows(rows: readonly Row[], count: number) {
+  if (!Number.isInteger(count) || count < 1) throw new Error('Columns required')
   return rows.map(data => {
+    if (!data.id.trim()) throw new Error("Missing row ID")
     if (data.cells.length !== count) throw new Error('Incorrect cell count: ' + data.id)
     return { key:data.id, type:'row' as const, data }
   })

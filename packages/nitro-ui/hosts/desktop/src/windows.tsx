@@ -1,5 +1,6 @@
+import {Label as Text} from './theme.tsx'
 import {useLayoutEffect, useMemo} from 'react'
-import {ScrollView, ScrollViewContent, TapGestureRecognizer, Text, View} from 'nitro-ui-renderer'
+import {ScrollView, ScrollViewContent, TapGestureRecognizer, View} from 'nitro-ui-renderer'
 import {WinControl,useWinUI,type WindowsProps} from './WinControl.tsx'
 import {KeyboardShortcuts} from './KeyboardShortcuts.ts'
 import {dispatcher,type Toolbar,type Action} from './model.ts'

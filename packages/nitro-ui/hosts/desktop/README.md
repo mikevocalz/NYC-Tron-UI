@@ -30,9 +30,9 @@ From this directory run `npm ci --legacy-peer-deps --ignore-scripts`, then `npm 
 ```tsx
 import {registerApp} from 'nitro-ui-renderer'
 import {DesktopLab} from '@nyc-tron/desktop/lab'
-import {SourceList, WindowToolbar} from '@nyc-tron/desktop/windows'
+import {SourceList, WindowToolbar, FilePicker, WindowManager} from '@nyc-tron/desktop/windows'
 
-registerApp(() => <DesktopLab SourceList={SourceList} WindowToolbar={WindowToolbar}/>)
+registerApp(() => <DesktopLab SourceList={SourceList} WindowToolbar={WindowToolbar} open={FilePicker.open} newWindow={WindowManager.create}/>)
 ```
 
 For macOS change the last import to `@nyc-tron/desktop/macos`. Use separate entry points so the Windows bundle never imports AppKit. Choose All records or Active, toggle the inspector, hide and restore folders, then resize the window. Confirm 100,000 and 50,000 rows respectively. The benchmark times JS preparation and NitroUI source replacement only. Measure frame time, startup and memory on release builds separately.
@@ -44,3 +44,13 @@ Mount DesktopShell under the app's NavigationContainer. Commit the app route bef
 On macOS keep one MenuBar and SystemTray above secondary roots. ContextMenu accepts commands and a view-relative location. FilePicker.open and FilePicker.save preserve native cancellation results. WindowManager.create accepts window options and a render callback. Keep global shortcuts opt-in. Use one owner per shortcut to avoid collisions between menus and root listeners. On Windows the renderer controls bind their own shortcuts. Supported local chords use CmdOrCtrl, Alt or Shift with one letter or digit.
 
 Run `swift test --package-path macos` on a Mac and the Windows smoke app on a signed-in Windows machine. Before release, test keyboard-only navigation, VoiceOver and Narrator, large text, high contrast, RTL, drag cancellation, file cancellation, repeated window close and tray disposal. Record the host and OS version for each result.
+
+## Acceptance and comparison
+
+The lab opens with 100,000 records. Choose Active to keep 50,000, then search for a name. Platform support lists the twelve controls and their host implementations. Pick file reports the number of selections without reading contents. New window opens the comparison independently. Use Command on Mac or Control on Windows with 1, 2 and 3 for the sidebar, B for folders, I for details, O for the picker and N for a second window. In narrow layouts the folders command returns to the source list.
+
+Use DesktopTheme.Provider from the theme subpath to supply light and dark surface, foreground and muted colors. Explicit text color takes precedence.
+
+The desktop workflow installs the packed source into fresh apps. The Windows job extracts a debug ZIP before launching it. The Mac job packages the clean ad hoc signed Release app before adding a test-only AppKit capture harness. The workflow retains internal archives, build logs, light, dark and narrow images for 14 days. These builds are for testing. They have no public distribution signature or notarization. Windows requires the Windows App Runtime. The Mac test exercises sidebar selection. An automated appearance check cannot establish VoiceOver or Narrator usability.
+
+The benchmark artifact contains raw millisecond samples, median and 95th percentile across 20 paired runs. NitroUI and Tron receive the same immutable fixture, filter and restore operations, and real ListDataSource. They alternate order after two warmups. Compare each pair on the same runner. Native startup measurements from a Windows debug build are separate from JavaScript timings and from Mac Release performance.
