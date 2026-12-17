@@ -14,7 +14,7 @@
   "inputs": [
     {
       "path": "docs/library/components.json",
-      "sha256": "d71c26b19dbac12a3007997acfc678c372c78d8fcef2c10e14c1036299a6bcbe"
+      "sha256": "0fd3d6da0bd27a172288ae118cba2220cdf390e6ec066618cd672bae2ddc4111"
     }
   ],
   "ownerConfirmation": "confirmed",
@@ -20789,6 +20789,11 @@
           "required": false
         },
         {
+          "name": "tree",
+          "type": "{ readonly expandedIds: readonly string[]; readonly onExpandedIdsChange: (ids: readonly string[]) => void; } | undefined",
+          "required": false
+        },
+        {
           "name": "unstyled",
           "type": "boolean | undefined",
           "required": false
@@ -20807,7 +20812,7 @@
       },
       "otherContracts": [],
       "signatures": [
-        "export declare function AssetBrowser({ locationId, revision, entries, path, selectedIds, selectionMode, onSelectionChange, onOpen, onNavigate, loading, error, height, header: before, footer: after, emptyState, className, unstyled, style, ...rest }: AssetBrowserProps): import(\"react\").JSX.Element;"
+        "export declare function AssetBrowser({ locationId, revision, entries, tree, path, selectedIds, selectionMode, onSelectionChange, onOpen, onNavigate, loading, error, height, header: before, footer: after, emptyState, className, unstyled, style, ...rest }: AssetBrowserProps): import(\"react\").JSX.Element;"
       ],
       "example": {
         "status": "platform example; runtime verification pending",
@@ -20817,7 +20822,7 @@
       "accessibility": [
         "Provide a meaningful accessible name for interactive content. Preserve focus order, text scaling and reduced-motion preferences.",
         "The platform table records measured support, not screen-reader speech or physical input acceptance.",
-        "Source-declared roles: toolbar. Verify the active role, name and value in the mounted host; source inspection is not assistive-technology output."
+        "Source-declared roles: button, toolbar. Verify the active role, name and value in the mounted host; source inspection is not assistive-technology output."
       ],
       "declarationIdentities": [
         "@nyc-tron/ui/dist/components/shell/AssetBrowser.d.ts#AssetBrowser"

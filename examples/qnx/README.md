@@ -55,7 +55,40 @@ do not measure component behavior.
    returns a detach function. Set includeBase64 and pass readDataURL to
    read filtered URIs. The shell supplies these native services. Verify
    disposal during reads and cancellation on blur. GestureHandlerDrag
-   uses Fabric responder events on QNX. Touch samples carry no pen
-   predictions, pressure or tilt. Verify keyboard delivery on the host.
+   uses Fabric responder events on QNX. NativePointerInput can receive
+   pressure and tilt from a capable tablet host. Predictions are unavailable.
 5. Record results per control with the build revision, host flags, target,
    input method and linked evidence. Keep host and physical results separate.
+
+## Optional Qt host features
+
+The [companion host](https://github.com/mikevocalz/react-native-qnx/pull/276) adds three opt-in CMake flags. Use
+`RNQNX_ENABLE_CUTE_KEYBOARD` for the pinned software keyboard,
+`RNQNX_ENABLE_TABLET_INPUT` for pen events and
+`RNQNX_ENABLE_QT_DOCUMENTS` for local file selection and drops.
+The latter requires the standalone single-thread host. Create one owner
+per mounted screen and call `owner.dispose()` during cleanup.
+
+```tsx
+import { useEffect, useState } from 'react';
+import { DropZone, type DropZoneProps } from '@nyc-tron/ui/components/files/DropZone';
+import { createQtDocumentSources } from '@rn-qnx/react-native-qnx/qt/documents';
+
+function ImportFiles({ onDrop }: Pick<DropZoneProps, 'onDrop'>) {
+  const [owner, setOwner] = useState<ReturnType<typeof createQtDocumentSources>>();
+  useEffect(() => {
+    const sources = createQtDocumentSources();
+    setOwner(sources);
+    return () => sources.dispose();
+  }, []);
+  return owner ? (
+    <DropZone documentSource={owner.documentSource} dropSource={owner.dropSource} onDrop={onDrop} />
+  ) : null;
+}
+```
+
+Calendar and time controls use Tron components, with interaction patterns
+reviewed against KDE Kirigami Addons. AssetBrowser supports a virtualized
+folder tree. Neither requires KDE libraries. Charts retain the existing SVG
+path. KQuickCharts and KDDockWidgets are excluded pending target rendering
+and licensing review. Desktop docking remains a separate capability.

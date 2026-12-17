@@ -1072,7 +1072,7 @@
           "target": "./dist/components/CalendarDatePicker.web.d.ts",
           "conditions": {
             "types": "./dist/components/CalendarDatePicker.web.d.ts",
-            "qnx": "./dist/components/CalendarDatePicker.fallback.js",
+            "qnx": "./dist/components/CalendarDatePicker.qnx.js",
             "marathon": "./dist/components/CalendarDatePicker.fallback.js",
             "windows": "./dist/components/CalendarDatePicker.fallback.js",
             "macos": "./dist/components/CalendarDatePicker.fallback.js",
@@ -1101,7 +1101,7 @@
           "target": "./dist/components/CalendarDateRangePicker.web.d.ts",
           "conditions": {
             "types": "./dist/components/CalendarDateRangePicker.web.d.ts",
-            "qnx": "./dist/components/CalendarDateRangePicker.fallback.js",
+            "qnx": "./dist/components/CalendarDateRangePicker.qnx.js",
             "marathon": "./dist/components/CalendarDateRangePicker.fallback.js",
             "windows": "./dist/components/CalendarDateRangePicker.fallback.js",
             "macos": "./dist/components/CalendarDateRangePicker.fallback.js",
@@ -7305,6 +7305,9 @@
             ],
             "assetDisplayName": [
               "@nyc-tron/ui/dist/components/shell/asset-browser-model.d.ts#assetDisplayName"
+            ],
+            "assetTree": [
+              "@nyc-tron/ui/dist/components/shell/asset-browser-model.d.ts#assetTree"
             ],
             "filterAssets": [
               "@nyc-tron/ui/dist/components/shell/asset-browser-model.d.ts#filterAssets"
@@ -17372,7 +17375,7 @@
     },
     "@nyc-tron/ui/dist/components/shell/AssetBrowser.d.ts#AssetBrowser": {
       "signatures": [
-        "export declare function AssetBrowser({ locationId, revision, entries, path, selectedIds, selectionMode, onSelectionChange, onOpen, onNavigate, loading, error, height, header: before, footer: after, emptyState, className, unstyled, style, ...rest }: AssetBrowserProps): import(\"react\").JSX.Element;"
+        "export declare function AssetBrowser({ locationId, revision, entries, tree, path, selectedIds, selectionMode, onSelectionChange, onOpen, onNavigate, loading, error, height, header: before, footer: after, emptyState, className, unstyled, style, ...rest }: AssetBrowserProps): import(\"react\").JSX.Element;"
       ],
       "references": [
         "@nyc-tron/ui/dist/components/shell/AssetBrowser.d.ts#AssetBrowserProps",
@@ -17383,7 +17386,7 @@
     },
     "@nyc-tron/ui/dist/components/shell/AssetBrowser.d.ts#AssetBrowserProps": {
       "signatures": [
-        "export interface AssetBrowserProps extends Omit<ViewProps, \"children\"> {\n    readonly locationId: string;\n    readonly revision: string;\n    readonly entries: readonly AssetEntry[];\n    readonly path: readonly AssetLocation[];\n    readonly selectedIds: readonly string[];\n    readonly selectionMode?: \"single\" | \"multiple\";\n    readonly onSelectionChange: (ids: readonly string[]) => void;\n    readonly onOpen: (request: AssetRequest, signal: AbortSignal) => void | Promise<void>;\n    readonly onNavigate: (locationId: string, signal: AbortSignal) => void | Promise<void>;\n    readonly loading?: boolean;\n    readonly error?: string;\n    readonly height?: number | \"fill\";\n    readonly header?: ReactNode;\n    readonly footer?: ReactNode;\n    readonly emptyState?: ReactNode;\n    readonly className?: string;\n    readonly unstyled?: boolean;\n}"
+        "export interface AssetBrowserProps extends Omit<ViewProps, \"children\"> {\n    readonly locationId: string;\n    readonly revision: string;\n    readonly entries: readonly AssetEntry[];\n    readonly tree?: {\n        readonly expandedIds: readonly string[];\n        readonly onExpandedIdsChange: (ids: readonly string[]) => void;\n    };\n    readonly path: readonly AssetLocation[];\n    readonly selectedIds: readonly string[];\n    readonly selectionMode?: \"single\" | \"multiple\";\n    readonly onSelectionChange: (ids: readonly string[]) => void;\n    readonly onOpen: (request: AssetRequest, signal: AbortSignal) => void | Promise<void>;\n    readonly onNavigate: (locationId: string, signal: AbortSignal) => void | Promise<void>;\n    readonly loading?: boolean;\n    readonly error?: string;\n    readonly height?: number | \"fill\";\n    readonly header?: ReactNode;\n    readonly footer?: ReactNode;\n    readonly emptyState?: ReactNode;\n    readonly className?: string;\n    readonly unstyled?: boolean;\n}"
       ],
       "references": [
         "@nyc-tron/ui/dist/components/shell/asset-browser-model.d.ts#AssetEntry",
@@ -18253,7 +18256,7 @@
     },
     "@nyc-tron/ui/dist/components/shell/asset-browser-model.d.ts#AssetEntry": {
       "signatures": [
-        "export interface AssetEntry {\n    readonly id: string;\n    readonly name: string;\n    readonly kind: \"file\" | \"folder\";\n    readonly mediaType?: string;\n    readonly byteLength?: number;\n    readonly modifiedMs?: number;\n    readonly thumbnailUri?: string;\n}"
+        "export interface AssetEntry {\n    readonly id: string;\n    readonly name: string;\n    readonly kind: \"file\" | \"folder\";\n    readonly parentId?: string;\n    readonly mediaType?: string;\n    readonly byteLength?: number;\n    readonly modifiedMs?: number;\n    readonly thumbnailUri?: string;\n}"
       ],
       "references": []
     },
@@ -18277,11 +18280,30 @@
       ],
       "references": []
     },
+    "@nyc-tron/ui/dist/components/shell/asset-browser-model.d.ts#TreeInfo": {
+      "signatures": [
+        "type TreeInfo = {\n    level: number;\n    position: number;\n    count: number;\n    expanded?: boolean;\n};"
+      ],
+      "references": []
+    },
     "@nyc-tron/ui/dist/components/shell/asset-browser-model.d.ts#assetDisplayName": {
       "signatures": [
         "export declare const assetDisplayName: (name: string) => string;"
       ],
       "references": []
+    },
+    "@nyc-tron/ui/dist/components/shell/asset-browser-model.d.ts#assetTree": {
+      "signatures": [
+        "export declare function assetTree(entries: readonly AssetEntry[], expandedIds: readonly string[], sort: AssetSort): {\n    visible: AssetEntry[];\n    info: Map<string, TreeInfo>;\n};"
+      ],
+      "references": [
+        "@nyc-tron/ui/dist/components/shell/asset-browser-model.d.ts#AssetEntry",
+        "@nyc-tron/ui/dist/components/shell/asset-browser-model.d.ts#AssetSort",
+        "@nyc-tron/ui/dist/components/shell/asset-browser-model.d.ts#TreeInfo",
+        "typescript@6.0.3/lib/lib.es2015.collection.d.ts#Map",
+        "typescript@6.0.3/lib/lib.es2015.iterable.d.ts#Map",
+        "typescript@6.0.3/lib/lib.es2015.symbol.wellknown.d.ts#Map"
+      ]
     },
     "@nyc-tron/ui/dist/components/shell/asset-browser-model.d.ts#filterAssets": {
       "signatures": [
@@ -20734,6 +20756,16 @@
         "File: {\n    prototype: File;\n    new (fileBits: BlobPart[], fileName: string, options?: FilePropertyBag): File;\n}"
       ]
     },
+    "typescript@6.0.3/lib/lib.es2015.collection.d.ts#Map": {
+      "package": "typescript",
+      "version": "6.0.3",
+      "file": "lib/lib.es2015.collection.d.ts",
+      "symbol": "Map",
+      "signatures": [
+        "interface Map<K, V> {\n    clear(): void;\n    delete(key: K): boolean;\n    forEach(callbackfn: (value: V, key: K, map: Map<K, V>) => void, thisArg?: any): void;\n    get(key: K): V | undefined;\n    has(key: K): boolean;\n    set(key: K, value: V): this;\n    readonly size: number;\n}",
+        "Map: MapConstructor"
+      ]
+    },
     "typescript@6.0.3/lib/lib.es2015.collection.d.ts#ReadonlySet": {
       "package": "typescript",
       "version": "6.0.3",
@@ -20797,6 +20829,15 @@
         "interface Float32Array<TArrayBuffer extends ArrayBufferLike> {\n    [Symbol.iterator](): ArrayIterator<number>;\n    entries(): ArrayIterator<[\n        number,\n        number\n    ]>;\n    keys(): ArrayIterator<number>;\n    values(): ArrayIterator<number>;\n}"
       ]
     },
+    "typescript@6.0.3/lib/lib.es2015.iterable.d.ts#Map": {
+      "package": "typescript",
+      "version": "6.0.3",
+      "file": "lib/lib.es2015.iterable.d.ts",
+      "symbol": "Map",
+      "signatures": [
+        "interface Map<K, V> {\n    [Symbol.iterator](): MapIterator<[\n        K,\n        V\n    ]>;\n    entries(): MapIterator<[\n        K,\n        V\n    ]>;\n    keys(): MapIterator<K>;\n    values(): MapIterator<V>;\n}"
+      ]
+    },
     "typescript@6.0.3/lib/lib.es2015.iterable.d.ts#Promise": {
       "package": "typescript",
       "version": "6.0.3",
@@ -20858,6 +20899,15 @@
       "symbol": "Float32Array",
       "signatures": [
         "interface Float32Array<TArrayBuffer extends ArrayBufferLike> {\n    readonly [Symbol.toStringTag]: \"Float32Array\";\n}"
+      ]
+    },
+    "typescript@6.0.3/lib/lib.es2015.symbol.wellknown.d.ts#Map": {
+      "package": "typescript",
+      "version": "6.0.3",
+      "file": "lib/lib.es2015.symbol.wellknown.d.ts",
+      "symbol": "Map",
+      "signatures": [
+        "interface Map<K, V> {\n    readonly [Symbol.toStringTag]: string;\n}"
       ]
     },
     "typescript@6.0.3/lib/lib.es2015.symbol.wellknown.d.ts#Promise": {

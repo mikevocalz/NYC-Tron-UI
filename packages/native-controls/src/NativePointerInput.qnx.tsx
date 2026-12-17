@@ -1,5 +1,6 @@
-import {useEffect, useRef} from 'react';
-import {View, type GestureResponderEvent, type ViewProps} from 'react-native';
+import {useLayoutEffect, useRef, type ComponentRef} from 'react';
+import {DeviceEventEmitter, findNodeHandle, View, type GestureResponderEvent, type ViewProps} from 'react-native';
+import {createTabletSession} from './qt-tablet.ts';
 import type {NativePointerInputProps} from './NativePointerInput.types.js';
 import type {PointerKeyEvent, PointerSample} from './pointer-input.js';
 export type {NativePointerInputProps} from './NativePointerInput.types.js';
@@ -16,9 +17,26 @@ export function NativePointerInput({width, height, label, onBatch, onKey}: Nativ
   const contacts = useRef(new Map<number, PointerSample>());
   const keys = useRef(new Map<string, PointerKeyEvent>());
   const callbacks = useRef({onBatch, onKey});
-  callbacks.current = {onBatch, onKey};
+  useLayoutEffect(() => { callbacks.current = {onBatch, onKey}; });
+  const host = useRef<ComponentRef<typeof View>>(null);
+  const tablet = useRef<ReturnType<typeof createTabletSession> | null>(null);
+
+  // No tablet events are emitted on hosts built without the opt-in Qt bridge.
+  useLayoutEffect(() => {
+    const tag = findNodeHandle(host.current);
+    if (tag == null) return;
+    const session = createTabletSession(tag, batch => callbacks.current.onBatch(batch));
+    tablet.current = session;
+    const subscription = DeviceEventEmitter.addListener('rnqnxTablet', session.receive);
+    return () => {
+      subscription.remove();
+      tablet.current = null;
+      session.dispose();
+    };
+  }, []);
 
   function cancel() {
+    tablet.current?.cancel();
     const pending = [...contacts.current.values()];
     const held = [...keys.current.values()];
     contacts.current.clear();
@@ -28,7 +46,7 @@ export function NativePointerInput({width, height, label, onBatch, onKey}: Nativ
     }
     for (const key of held) callbacks.current.onKey?.({...key, phase: 'up', repeat: false});
   }
-  useEffect(() => cancel, []);
+  useLayoutEffect(() => cancel, []);
 
   function touch(phase: 'down' | 'move' | 'up' | 'cancel', event: GestureResponderEvent) {
     const {nativeEvent} = event;
@@ -60,7 +78,7 @@ export function NativePointerInput({width, height, label, onBatch, onKey}: Nativ
     throw new RangeError('NativePointerInput needs positive dimensions up to 16384 and an accessible label.');
   }
   return (
-    <View collapsable={false} accessible accessibilityLabel={label} focusable tabIndex={0}
+    <View ref={host} nativeID="rnqnx-tablet-surface" collapsable={false} accessible accessibilityLabel={label} focusable tabIndex={0}
       style={{width, height}} onStartShouldSetResponder={() => true}
       onTouchStart={event => touch('down', event)} onTouchMove={event => touch('move', event)}
       onTouchEnd={event => touch('up', event)} onTouchCancel={event => touch('cancel', event)}

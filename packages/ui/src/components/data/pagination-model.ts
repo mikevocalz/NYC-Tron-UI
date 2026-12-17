@@ -34,3 +34,8 @@ export function pageWindow({page,pageSize,totalCount}:PageWindowInput):PageWindo
   const last=Math.min(totalCount,current*pageSize);
   return {page:current,pageCount,first,last,totalCount,hasPrevious:current>1,hasNext:current<pageCount};
 }
+
+export function pageNumberFormatter(locale?:string):(count:number)=>string{
+  return typeof Intl!=="undefined"&&typeof Intl.NumberFormat==="function"
+    ?new Intl.NumberFormat(locale).format:String;
+}

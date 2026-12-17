@@ -60,7 +60,7 @@ test("installed Qt root and every subpath win over the generic native condition"
 // native menu module, GPU library or gesture-handler installed. The harness
 // models refs/effect cleanup so controlled callbacks can be exercised. This
 // is JavaScript behavior evidence, not a Qt renderer or device acceptance run.
-function harness(os,{deferMeasurement=false,accessibilityInfo={}}={}){
+function harness(os,{deferMeasurement=false,accessibilityInfo={},intl=Intl}={}){
   const frames=new Map(),hosts=new Map(),cache=new Map(),imports=new Set(),focus=[];
   const timers=new Map(),measurements=[],stores=[];
   const dimensions={width:900,height:700,scale:1,fontScale:1};
@@ -92,6 +92,12 @@ function harness(os,{deferMeasurement=false,accessibilityInfo={}}={}){
       use:context=>context.value,
       useRef:value=>{const [slots,index]=slot();return slots[index]??=( {current:value} );},
       useEffect:effect,useLayoutEffect:effect,
+      useSyncExternalStore:(_subscribe,get)=>get(),
+      useState:initial=>{
+        const [slots,index]=slot();
+        if(!(index in slots))slots[index]=initial;
+        return [slots[index],next=>{slots[index]=typeof next==="function"?next(slots[index]):next;}];
+      },
       useMemo:(fn,deps)=>{const [slots,index]=slot(),before=slots[index];if(!before||!deps||deps.some((dep,i)=>!Object.is(dep,before.deps[i])))slots[index]={deps,value:fn()};return slots[index].value;},
       useId:()=>{const [slots,index]=slot();return slots[index]??="control-"+frames.size+"-"+index;},
       cloneElement:(child,props)=>({...child,props:{...child.props,...props}}),
@@ -105,7 +111,7 @@ function harness(os,{deferMeasurement=false,accessibilityInfo={}}={}){
     if(cache.has(path))return cache.get(path);
     const exports={};cache.set(path,exports);
     const code=ts.transpileModule(readFileSync(path,"utf8"),{compilerOptions:{module:ts.ModuleKind.CommonJS,target:ts.ScriptTarget.ES2022,jsx:ts.JsxEmit.ReactJSX}}).outputText;
-    runInNewContext(code,{exports,AbortController,setTimeout:setTimer,clearTimeout:id=>timers.delete(id),require:name=>{
+    runInNewContext(code,{exports,Intl:intl??undefined,AbortController,setTimeout:setTimer,clearTimeout:id=>timers.delete(id),require:name=>{
       imports.add(name);
       if(name in mocks)return mocks[name];
       for(const [prefix,root,publicManifest] of [["@nyc-tron/ui/",uiRoot,uiManifest],["@nyc-tron/core/",coreRoot,coreManifest]]){
@@ -449,3 +455,72 @@ for(const os of ["qnx","marathon"]){
     assert.deepEqual(closed,[false]);
   });
 }
+
+test("QNX date grid renders at both civil limits without ICU and only submits on Apply",()=>{
+  const h=harness("qnx",{intl:null}), changes=[];
+  const {CalendarDatePicker}=h.leaf("CalendarDatePicker");
+  const props={label:"Day",testID:"day",value:"0001-01-01",min:"0001-01-01",max:"0001-01-02",onChange:value=>changes.push(value)};
+  const render=()=>h.render(CalendarDatePicker,props);
+  const button=id=>find(render(),node=>node.props.testID==="day-"+id);
+  const byLabel=label=>find(render(),node=>node.props.accessibilityLabel===label);
+  button("open").props.onPress();
+  assert.equal(byLabel("Previous month").props.disabled,true);
+  assert.equal(byLabel("Wednesday, January 3, 1").props.disabled,true);
+  byLabel("Tuesday, January 2, 1").props.onPress();
+  assert.deepEqual(changes,[]);
+  button("cancel").props.onPress();
+  button("open").props.onPress();
+  assert.equal(byLabel("Monday, January 1, 1").props.accessibilityState.selected,true);
+  byLabel("Tuesday, January 2, 1").props.onPress();
+  const apply=button("apply");
+  apply.props.onPress();
+  apply.props.onPress();
+  assert.deepEqual(changes,["0001-01-02"]);
+  props.value="9999-12-31";props.max="9999-12-31";
+  button("open").props.onPress();
+  assert.equal(byLabel("Next month").props.disabled,true);
+  assert.equal(byLabel("Friday, December 31, 9999").props.accessibilityState.selected,true);
+  props.disabled=true;
+  assert.equal(button("open").props.disabled,true);
+  assert.equal(button("picker"),undefined);
+  assert.equal([...h.imports].some(name=>name.startsWith("@expo/")),false);
+});
+
+test("QNX hour and minute drafts commit together and a caller update dismisses the draft",()=>{
+  const h=harness("qnx"), changes=[];
+  const {CalendarTimePicker}=h.leaf("CalendarDatePicker");
+  const props={label:"Time",testID:"time",value:"09:00",onChange:value=>changes.push(value)};
+  const render=()=>h.render(CalendarTimePicker,props);
+  const button=id=>find(render(),node=>node.props.testID==="time-"+id);
+  const pick=(part,value)=>{
+    button(part).props.onPress();
+    find(render(),node=>node.props.role==="option"&&find(node,text=>text.props.children===value)).props.onPress();
+  };
+  button("open").props.onPress();
+  pick("hour","23");
+  pick("minute","59");
+  assert.deepEqual(changes,[]);
+  button("apply").props.onPress();
+  assert.deepEqual(changes,["23:59"]);
+  button("open").props.onPress();
+  pick("minute","30");
+  props.value="13:45";
+  render();
+  assert.equal(button("apply"),undefined);
+  assert.deepEqual(changes,["23:59"]);
+});
+
+test("QNX range picker enforces start and end bounds",()=>{
+  const h=harness("qnx",{intl:null}), changes=[];
+  const {CalendarDateRangePicker}=h.leaf("CalendarDateRangePicker");
+  const props={label:"Visit",testID:"range",value:{start:"2028-02-28",end:null},maximumDate:"2028-02-29",onChange:value=>changes.push({...value})};
+  const render=()=>h.render(CalendarDateRangePicker,props);
+  const button=id=>find(render(),node=>node.props.testID==="range-end-"+id);
+  button("open").props.onPress();
+  const byLabel=label=>find(render(),node=>node.props.accessibilityLabel===label);
+  assert.equal(byLabel("Sunday, February 27, 2028").props.disabled,true);
+  assert.equal(byLabel("Wednesday, March 1, 2028").props.disabled,true);
+  byLabel("Tuesday, February 29, 2028").props.onPress();
+  button("apply").props.onPress();
+  assert.deepEqual(changes,[{start:"2028-02-28",end:"2028-02-29"}]);
+});

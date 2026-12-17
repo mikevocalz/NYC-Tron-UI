@@ -5448,6 +5448,7 @@
           "AssetRequest",
           "AssetSort",
           "assetDisplayName",
+          "assetTree",
           "filterAssets",
           "formatAssetBytes",
           "selectAsset"

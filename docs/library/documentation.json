@@ -3,7 +3,7 @@
   "verification": {
     "path": "website/generated/verification.json"
   },
-  "manifestSha256": "d71c26b19dbac12a3007997acfc678c372c78d8fcef2c10e14c1036299a6bcbe",
+  "manifestSha256": "0fd3d6da0bd27a172288ae118cba2220cdf390e6ec066618cd672bae2ddc4111",
   "ownerConfirmation": "confirmed",
   "source": "website/src/App.tsx",
   "componentCount": 214,
@@ -4962,13 +4962,13 @@
       "accessibilityNotes": [
         "Provide a meaningful accessible name for interactive content. Preserve focus order, text scaling and reduced-motion preferences.",
         "The platform table records measured support, not screen-reader speech or physical input acceptance.",
-        "Source-declared roles: toolbar. Verify the active role, name and value in the mounted host; source inspection is not assistive-technology output."
+        "Source-declared roles: button, toolbar. Verify the active role, name and value in the mounted host; source inspection is not assistive-technology output."
       ],
       "stability": "preview",
       "proposedStability": "preview",
       "example": "website/generated/examples/ui-assetbrowser-f3ae7c58af.tsx",
       "pageSha256": "7fd5a96a7d2fc34f0adcf84c1c4fc6a45660a107b686cb4fc82727afd15b0a47",
-      "dataSha256": "73a3ef737fe7e7a4b17c89e902454c9e49e70f8506b1c86ca5aac67e69fba30a",
+      "dataSha256": "cf5c8a905822e23bd97142a4c4ed0a124edf15fb84801e531635114574a98316",
       "pageSourceSha256": "79839a3811dc064487aba34841b3b57772bfd04f28af27f655ceae168dc8d7cd",
       "exampleSha256": "be6df72a041fb2f25a67955736d054be4399a06e25213f9483248fe70ec87fbc",
       "exampleStatus": "platform example; runtime verification pending",
