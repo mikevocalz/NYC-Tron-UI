@@ -564,6 +564,7 @@
     },
     "./components/gestures/GestureHandlerDrag": {
       "types": "./dist/components/gestures/GestureHandlerDrag.d.ts",
+      "qnx": "./dist/components/gestures/GestureHandlerDrag.kit.js",
       "react-native": "./dist/components/gestures/GestureHandlerDrag.js",
       "default": "./dist/components/gestures/GestureHandlerDrag.js"
     },

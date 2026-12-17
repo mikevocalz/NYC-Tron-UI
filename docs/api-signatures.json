@@ -5522,6 +5522,7 @@
           "target": "./dist/components/gestures/GestureHandlerDrag.d.ts",
           "conditions": {
             "types": "./dist/components/gestures/GestureHandlerDrag.d.ts",
+            "qnx": "./dist/components/gestures/GestureHandlerDrag.kit.js",
             "react-native": "./dist/components/gestures/GestureHandlerDrag.js",
             "default": "./dist/components/gestures/GestureHandlerDrag.js"
           },
@@ -14794,29 +14795,36 @@
     },
     "@nyc-tron/ui/dist/components/files/DropZone.types.d.ts#DropZoneProps": {
       "signatures": [
-        "export interface DropZoneProps extends Omit<ViewProps, \"children\"> {\n    documentSource?: NativeDocumentSource;\n    onDocumentError?: (error: Error) => void;\n    children?: ReactNode;\n    onDrop?: (event: DropAssets) => void;\n    onEnter?: () => void;\n    onExit?: () => void;\n    onError?: (error: Error, file: File) => void;\n    multiple?: boolean;\n    accept?: string;\n    allowedMimeTypes?: (string | RegExp)[];\n    includeBase64?: boolean;\n    disableObjectUrl?: boolean;\n    disabled?: boolean;\n    title?: string;\n    description?: string;\n    browseLabel?: string;\n    className?: string;\n    unstyled?: boolean;\n}"
+        "export interface DropZoneProps extends Omit<ViewProps, \"children\"> {\n    dropSource?: {\n        subscribe(target: ComponentRef<typeof View>, events: {\n            enter(): void;\n            leave(): void;\n            drop(event: DropAssets): void;\n            error(error: Error): void;\n        }): () => void;\n    };\n    readDataURL?: (uri: string) => Promise<string>;\n    documentSource?: NativeDocumentSource;\n    onDocumentError?: (error: Error) => void;\n    children?: ReactNode;\n    onDrop?: (event: DropAssets) => void;\n    onEnter?: () => void;\n    onExit?: () => void;\n    onError?: (error: Error, file: File) => void;\n    multiple?: boolean;\n    accept?: string;\n    allowedMimeTypes?: (string | RegExp)[];\n    includeBase64?: boolean;\n    disableObjectUrl?: boolean;\n    disabled?: boolean;\n    title?: string;\n    description?: string;\n    browseLabel?: string;\n    className?: string;\n    unstyled?: boolean;\n}"
       ],
       "references": [
         "@nyc-tron/ui/dist/components/files/DropZone.types.d.ts#DropAssets",
         "@nyc-tron/ui/dist/components/files/FilePicker.types.d.ts#NativeDocumentSource",
+        "@types/react@19.3.0/index.d.ts#React.ComponentRef",
         "@types/react@19.3.0/index.d.ts#React.ReactNode",
         "react-native@0.88.1/src/types/globals.d.ts#global.File",
+        "react-native@0.88.1/types_generated/Libraries/Components/View/View.d.ts#$$View",
         "react-native@0.88.1/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#ViewProps",
         "typescript@6.0.3/lib/lib.dom.d.ts#File",
         "typescript@6.0.3/lib/lib.es2015.core.d.ts#RegExp",
+        "typescript@6.0.3/lib/lib.es2015.iterable.d.ts#Promise",
+        "typescript@6.0.3/lib/lib.es2015.promise.d.ts#Promise",
+        "typescript@6.0.3/lib/lib.es2015.symbol.wellknown.d.ts#Promise",
         "typescript@6.0.3/lib/lib.es2015.symbol.wellknown.d.ts#RegExp",
+        "typescript@6.0.3/lib/lib.es2018.promise.d.ts#Promise",
         "typescript@6.0.3/lib/lib.es2018.regexp.d.ts#RegExp",
         "typescript@6.0.3/lib/lib.es2020.symbol.wellknown.d.ts#RegExp",
         "typescript@6.0.3/lib/lib.es2022.error.d.ts#Error",
         "typescript@6.0.3/lib/lib.es2022.regexp.d.ts#RegExp",
         "typescript@6.0.3/lib/lib.es5.d.ts#Error",
         "typescript@6.0.3/lib/lib.es5.d.ts#Omit",
+        "typescript@6.0.3/lib/lib.es5.d.ts#Promise",
         "typescript@6.0.3/lib/lib.es5.d.ts#RegExp"
       ]
     },
     "@nyc-tron/ui/dist/components/files/DropZone.web.d.ts#DropZone": {
       "signatures": [
-        "export declare function DropZone({ documentSource: _source, onDocumentError: _failure, children, onDrop, onEnter, onExit, onError, multiple, accept, allowedMimeTypes, includeBase64, disableObjectUrl, disabled, title, description, browseLabel, className, unstyled, ...rest }: DropZoneProps): import(\"react\").JSX.Element;"
+        "export declare function DropZone({ documentSource: _source, onDocumentError: _failure, dropSource: _drop, readDataURL: _reader, children, onDrop, onEnter, onExit, onError, multiple, accept, allowedMimeTypes, includeBase64, disableObjectUrl, disabled, title, description, browseLabel, className, unstyled, ...rest }: DropZoneProps): import(\"react\").JSX.Element;"
       ],
       "references": [
         "@nyc-tron/ui/dist/components/files/DropZone.types.d.ts#DropZoneProps",

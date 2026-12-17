@@ -9,7 +9,8 @@ import { dirname, join, relative, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const [packsArgument, rnArgument, outputArgument,mode] = process.argv.slice(2);
-if (!packsArgument || !rnArgument || !outputArgument || mode!==undefined&&!["--render-probe","--qnx-catalog"].includes(mode)) throw new Error("Usage: node tooling/qt-component-consumer.mjs <packed-tarballs-dir> <rn-qnx-checkout> <new-output-dir> [--render-probe|--qnx-catalog]");
+if (!packsArgument || !rnArgument || !outputArgument || mode!==undefined&&!["--render-probe","--qnx-catalog","--qnx-example"].includes(mode)) throw new Error("Usage: node tooling/qt-component-consumer.mjs <packed-tarballs-dir> <rn-qnx-checkout> <new-output-dir> [--render-probe|--qnx-catalog|--qnx-example]");
+const example=mode==="--qnx-example";
 const catalog=mode==="--qnx-catalog";
 const renderProbe=mode==="--render-probe",tooling=dirname(fileURLToPath(import.meta.url));
 const packs = resolve(packsArgument), rnRoot = realpathSync(resolve(rnArgument)), output = resolve(outputArgument);
@@ -21,7 +22,7 @@ const { runBuild } = requireRn("metro");
 const artifacts = [];
 const digest = bytes => createHash("sha256").update(bytes).digest("hex");
 
-const names = ["core", "ui", "expo-controls"];
+const names = example ? ["core", "ui"] : ["core", "ui", "expo-controls"];
 const items = [];
 if (catalog) {
   const { auditQnx } = await import("./qnx-audit.mjs");
@@ -86,18 +87,21 @@ globalThis.__TRON_QT_PACKED_EXPORTS__ = { RootDropdown, NativeDropdown, Select, 
 AppRegistry.registerComponent('RNQnxPlayground', () => () =>
   React.createElement(View, null, React.createElement(Text, null, 'TRON_QT_PACKED_CONTROLS_READY')));
 `);
-if(catalog){
+if(catalog || example){
   writeFileSync(join(project,"App.tsx"),readFileSync(join(tooling,"../examples/qnx/App.tsx")));
   const imports = items.map(({symbol,importPath},i) =>
     `import { ${symbol} as Control${i} } from ${JSON.stringify(importPath)};`);
   writeFileSync(entry, [
     "import { AppRegistry } from 'react-native';", "import App from './App';",
     ...imports,
-    `globalThis.__TRON_QNX_CATALOG__ = [${items.map((_,i)=>"Control"+i).join(",")}];`,
+    ...(catalog ? [
+      `globalThis.__TRON_QNX_CATALOG__ = [${items.map((_,i)=>"Control"+i).join(",")}];`,
+      "if (globalThis.__TRON_QNX_CATALOG__.some(value => value == null)) throw new Error('Missing QNX component export');",
+    ] : []),
     "AppRegistry.registerComponent('RNQnxPlayground', () => App);",
   ].join("\n"));
 }
-if(renderProbe){
+if(renderProbe || example){
   writeFileSync(join(project,"probe-theme.js"),readFileSync(join(tooling,"qt-probe-theme.js")));
   writeFileSync(join(project,"probe-jsx-runtime.js"),`const actual = require(${JSON.stringify(requireRn.resolve("react/jsx-runtime"))});
 const rn = require('react-native');
@@ -107,7 +111,7 @@ module.exports = createProbeJsxRuntime(actual, rn);\n`);
 
 const babelRuntime = dirname(createRequire(requireRn.resolve("react-native/package.json")).resolve("@babel/runtime/package.json"));
 const results = [];
-for (const platform of (catalog ? ["qnx"] : ["qnx", "marathon"])) {
+for (const platform of (catalog || example ? ["qnx"] : ["qnx", "marathon"])) {
   const factoryPath = join(rnRoot, `packages/metro-config-${platform}/src/index.js`);
   const factory = requireRn(factoryPath)[platform === "qnx" ? "getQnxMetroConfig" : "getMarathonMetroConfig"];
   const withPublicEntry = requireRn(join(rnRoot, "packages/metro-config-qnx/public-entry.js"));
@@ -124,8 +128,11 @@ for (const platform of (catalog ? ["qnx"] : ["qnx", "marathon"])) {
   }), platform);
   const fallback = config.resolver.resolveRequest;
   config.resolver.resolveRequest = (context, moduleName, requestedPlatform) => {
-    if(renderProbe&&moduleName==="react/jsx-runtime")return {type:"sourceFile",filePath:join(project,"probe-jsx-runtime.js")};
-    const result = fallback(context, moduleName, requestedPlatform);
+    if((renderProbe || example)&&moduleName==="react/jsx-runtime")return {type:"sourceFile",filePath:join(project,"probe-jsx-runtime.js")};
+    // Linked JS peers live under a different pnpm store. Resolve their
+    // React and RN imports from the app to preserve hook and host identity.
+    const hostPeer = catalog && /^(react|react-native|zustand)(\/|$)/.test(moduleName);
+    const result = fallback(hostPeer ? { ...context, originModulePath: entry } : context, moduleName, requestedPlatform);
     if (result?.type === "sourceFile") {
       const path = realpathSync(result.filePath);
       resolved.add(path);
@@ -136,15 +143,25 @@ for (const platform of (catalog ? ["qnx"] : ["qnx", "marathon"])) {
   };
   const bundle = await runBuild(config, { entry, platform, dev: false, minify: false });
   assert.deepEqual(warnings, [], "Packed public exports must resolve without fallback warnings");
-  assert.ok(bundle.code.includes(catalog?"__TRON_QNX_CATALOG__":renderProbe?"RNQnxQtControlsProbe":"TRON_QT_PACKED_CONTROLS_READY"));
+  assert.ok(bundle.code.includes(example?"qnx-show-name":catalog?"__TRON_QNX_CATALOG__":renderProbe?"RNQnxQtControlsProbe":"TRON_QT_PACKED_CONTROLS_READY"));
   const controlSources = [...resolved].filter(path => path.includes("/node_modules/@nyc-tron/expo-controls/dist/")).sort();
-  for (const filename of ["NativeDropdown.shared.js", "NativeSliderField.web.js", "NativeActionMenu.web.js", "Tooltip.qt.js"]) {
+  if (catalog || example) {
+    const runtimes = [...resolved].filter(path => path.endsWith("/react/cjs/react.production.js"));
+    assert.equal(runtimes.length, 1, "Expected one React runtime: " + runtimes.join(", "));
+    assert.ok([...resolved].some(path => path.endsWith("/forms/Switch.kit.js")), "QNX switch missing");
+    if (example) {
+      assert.equal(controlSources.length, 0, "Example must remain independent of Expo controls");
+      assert.ok(bundle.code.includes("createProbeJsxRuntime"), "Example lost its fixture theme");
+    }
+    assert.ok(!bundle.code.includes("RNGestureHandlerModule"), "Basic Qt gestures require an optional native module");
+  }
+  if (!example) for (const filename of ["NativeDropdown.shared.js", "NativeSliderField.web.js", "NativeActionMenu.web.js", "Tooltip.qt.js"]) {
     assert.ok(controlSources.some(path => path.endsWith("/" + filename)), `Missing expected selected entry ${filename}`);
   }
   assert.ok(controlSources.every(path => !path.endsWith(".native.js")), "Qt controls must not resolve a mobile native entry");
   writeFileSync(join(output, `${platform}.bundle.js`), bundle.code);
   const result = {
-    platform, ...(catalog ? {catalogExports:items.length} : {}), status: "bundled", bytes: Buffer.byteLength(bundle.code), sha256: digest(bundle.code),
+    platform, ...(example ? {example:"Workspace settings",themeSha256:digest(readFileSync(join(tooling,"qt-probe-theme.js")))} : {}), ...(catalog ? {catalogExports:items.length} : {}), status: "bundled", bytes: Buffer.byteLength(bundle.code), sha256: digest(bundle.code),
     publicApiSha256: digest(readFileSync(expectedPublicApi)),
     selectedControlFiles: controlSources.map(path => relative(project, path)),
     resolverWarnings: warnings, nativeExecution: "not-run", deviceAcceptance: "unverified",

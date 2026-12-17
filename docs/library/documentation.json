@@ -3,7 +3,7 @@
   "verification": {
     "path": "website/generated/verification.json"
   },
-  "manifestSha256": "c1259fe00dd9d0a8cd17d874b49076602fbc6acb7a0aa36c09ee6f9e14cbe42a",
+  "manifestSha256": "d71c26b19dbac12a3007997acfc678c372c78d8fcef2c10e14c1036299a6bcbe",
   "ownerConfirmation": "confirmed",
   "source": "website/src/App.tsx",
   "componentCount": 214,
@@ -3005,7 +3005,7 @@
       "proposedStability": "preview",
       "example": "website/generated/examples/ui-dropzone-dfc59896e7.tsx",
       "pageSha256": "a24258a0e51f670493143a59cd6407ad8fc22f5907e47407525719ea9f09dd72",
-      "dataSha256": "d8faab3953b03c895d105474c50a63a8a7d8f6c02fb633f1cb2587ff3583920a",
+      "dataSha256": "16d95ac4b50d1caf67b94436eb11c252483665277e5aed3d913925ab68368108",
       "pageSourceSha256": "79839a3811dc064487aba34841b3b57772bfd04f28af27f655ceae168dc8d7cd",
       "exampleSha256": "87082d88498b3618c3119f8f71d5d22a1277f84be7637d06c3bcfaecc9e05a77",
       "exampleStatus": "platform example; runtime verification pending",

@@ -23,15 +23,18 @@ out=$(mktemp -d)
 pnpm build
 node tooling/qnx-audit.mjs --json > "$out/audit.json"
 node tooling/pack-release.mjs "$out/packs" --packages core,ui,expo-controls,geometry,icons,native-charts,native-controls,native-navigation,panes,reserved-regions,spatial
+node tooling/qt-component-consumer.mjs "$out/packs" ../react-native-qnx "$out/example" --qnx-example
 node tooling/qt-component-consumer.mjs "$out/packs" ../react-native-qnx "$out/catalog" --qnx-catalog
 ```
 
-The generated entry imports every registry row except the dedicated AppKit
+Run the smaller `example/qnx.bundle.js` on the host as `RNQnxPlayground`.
+It uses only core and UI archives and a test-only theme for class names.
+The catalog entry imports every registry row except the dedicated AppKit
 and Windows Fabric packages and registers the settings screen as
 `RNQnxPlayground`. The catalog is a dependency stress test. Use individual
 imports in shipping apps. The receipt records archive and bundle hashes.
-The 214 rows include aliases. The source audit covers 175 shared rows,
-19 rows with additional dependencies and 20 desktop-only rows. These counts
+The 214 rows include aliases. The source audit covers 176 shared rows,
+18 rows with additional dependencies and 20 desktop-only rows. These counts
 do not measure component behavior.
 
 ## Check the host
@@ -47,8 +50,12 @@ do not measure component behavior.
    Display P3 output is unverified. Enable RNQNX_ENABLE_QT_VIDEO and Qt
    Multimedia for video. The app must resolve @rn-qnx/react-native-qnx/qt
    from its QNX checkout. Check seeking, pause, end and unavailable media.
-4. Supply DropZone with a documentSource and onDrop to pick URIs. System
-   drag sessions and base64 reads are unavailable. Touch samples carry no
-   pen predictions, pressure or tilt. Verify keyboard delivery on the host.
+4. Supply DropZone with a documentSource and onDrop to pick URIs. For
+   system drags, pass a dropSource that subscribes to the mounted view and
+   returns a detach function. Set includeBase64 and pass readDataURL to
+   read filtered URIs. The shell supplies these native services. Verify
+   disposal during reads and cancellation on blur. GestureHandlerDrag
+   uses Fabric responder events on QNX. Touch samples carry no pen
+   predictions, pressure or tilt. Verify keyboard delivery on the host.
 5. Record results per control with the build revision, host flags, target,
    input method and linked evidence. Keep host and physical results separate.

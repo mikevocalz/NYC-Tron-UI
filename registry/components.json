@@ -14,7 +14,7 @@
   "inputs": [
     {
       "path": "docs/library/components.json",
-      "sha256": "83abdb0e5525b9439317667701dc748af09f6c1a8a2297f014d0fa9d2063df56"
+      "sha256": "d71c26b19dbac12a3007997acfc678c372c78d8fcef2c10e14c1036299a6bcbe"
     }
   ],
   "ownerConfirmation": "confirmed",
@@ -12452,6 +12452,11 @@
           "required": false
         },
         {
+          "name": "dropSource",
+          "type": "{ subscribe(target: ComponentRef<typeof View>, events: { enter(): void; leave(): void; drop(event: DropAssets): void; error(error: Error): void; }): () => void; } | undefined",
+          "required": false
+        },
+        {
           "name": "includeBase64",
           "type": "boolean | undefined",
           "required": false
@@ -12487,6 +12492,11 @@
           "required": false
         },
         {
+          "name": "readDataURL",
+          "type": "((uri: string) => Promise<string>) | undefined",
+          "required": false
+        },
+        {
           "name": "title",
           "type": "string | undefined",
           "required": false
@@ -12510,7 +12520,7 @@
       },
       "otherContracts": [],
       "signatures": [
-        "export declare function DropZone({ documentSource: _source, onDocumentError: _failure, children, onDrop, onEnter, onExit, onError, multiple, accept, allowedMimeTypes, includeBase64, disableObjectUrl, disabled, title, description, browseLabel, className, unstyled, ...rest }: DropZoneProps): import(\"react\").JSX.Element;"
+        "export declare function DropZone({ documentSource: _source, onDocumentError: _failure, dropSource: _drop, readDataURL: _reader, children, onDrop, onEnter, onExit, onError, multiple, accept, allowedMimeTypes, includeBase64, disableObjectUrl, disabled, title, description, browseLabel, className, unstyled, ...rest }: DropZoneProps): import(\"react\").JSX.Element;"
       ],
       "example": {
         "status": "platform example; runtime verification pending",

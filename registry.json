@@ -2003,7 +2003,8 @@
       "registryDependencies": [
         "@nyc-tron/files/FilePicker",
         "@nyc-tron/files/drop-model",
-        "@nyc-tron/styles"
+        "@nyc-tron/styles",
+        "@nyc-tron/useLocalStore"
       ],
       "files": [
         {
@@ -2015,6 +2016,11 @@
           "path": "tooling/registry/stage/packages/ui/src/components/files/DropZone.qnx.tsx",
           "type": "registry:ui",
           "target": "@components/nyc-tron/ui/components/files/DropZone.qnx.tsx"
+        },
+        {
+          "path": "tooling/registry/stage/packages/ui/src/components/files/DropZone.session.ts",
+          "type": "registry:lib",
+          "target": "@components/nyc-tron/ui/components/files/DropZone.session.ts"
         },
         {
           "path": "tooling/registry/stage/packages/ui/src/components/files/DropZone.shared.tsx",
@@ -2715,9 +2721,15 @@
         "react-native-gesture-handler@>=3.3.0 <4"
       ],
       "registryDependencies": [
+        "@nyc-tron/gestures/PanResponderDrag",
         "@nyc-tron/gestures/drag-transport"
       ],
       "files": [
+        {
+          "path": "tooling/registry/stage/packages/ui/src/components/gestures/GestureHandlerDrag.kit.tsx",
+          "type": "registry:ui",
+          "target": "@components/nyc-tron/ui/components/gestures/GestureHandlerDrag.kit.tsx"
+        },
         {
           "path": "tooling/registry/stage/packages/ui/src/components/gestures/GestureHandlerDrag.tsx",
           "type": "registry:ui",

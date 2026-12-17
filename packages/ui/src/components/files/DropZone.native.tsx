@@ -20,7 +20,7 @@ type DropState={active:boolean};
  * `accept` is applied to the dropped assets' names and types after the drop.
  */
 export function DropZone({
-  documentSource:_source,onDocumentError:_failure,
+  documentSource:_source,onDocumentError:_failure,dropSource:_drop,readDataURL:_reader,
   children,onDrop,onEnter,onExit,accept,allowedMimeTypes,includeBase64=false,
   disableObjectUrl:_disableObjectUrl,browseLabel:_browseLabel,onError:_onError,multiple:_multiple,disabled=false,
   title="Drop a file here",description,className,unstyled=false,style,...rest
