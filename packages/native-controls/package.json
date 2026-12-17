@@ -20,30 +20,35 @@
   "exports": {
     ".": {
       "types": "./dist/index.d.ts",
+      "qnx": "./dist/index.qnx.js",
       "browser": "./dist/index.web.js",
       "react-native": "./dist/index.js",
       "default": "./dist/index.js"
     },
     "./ArcKnob": {
       "types": "./dist/ArcKnob.d.ts",
+      "qnx": "./dist/ArcKnob.web.js",
       "browser": "./dist/ArcKnob.web.js",
       "react-native": "./dist/ArcKnob.js",
       "default": "./dist/ArcKnob.js"
     },
     "./XYPad": {
       "types": "./dist/XYPad.d.ts",
+      "qnx": "./dist/XYPad.web.js",
       "browser": "./dist/XYPad.web.js",
       "react-native": "./dist/XYPad.js",
       "default": "./dist/XYPad.js"
     },
     "./DisplayP3DiscLayer": {
       "types": "./dist/DisplayP3DiscLayer.d.ts",
+      "qnx": "./dist/DisplayP3DiscLayer.qnx.js",
       "browser": "./dist/DisplayP3DiscLayer.web.js",
       "react-native": "./dist/DisplayP3DiscLayer.js",
       "default": "./dist/DisplayP3DiscLayer.js"
     },
     "./NativeVideoPlayer": {
       "types": "./dist/NativeVideoPlayer.d.ts",
+      "qnx": "./dist/NativeVideoPlayer.qnx.js",
       "browser": "./dist/NativeVideoPlayer.web.js",
       "react-native": "./dist/NativeVideoPlayer.js",
       "default": "./dist/NativeVideoPlayer.js"
@@ -55,6 +60,7 @@
     },
     "./NativePointerInput": {
       "types": "./dist/NativePointerInput.d.ts",
+      "qnx": "./dist/NativePointerInput.qnx.js",
       "browser": "./dist/NativePointerInput.web.js",
       "react-native": "./dist/NativePointerInput.js",
       "default": "./dist/NativePointerInput.js"
@@ -72,7 +78,8 @@
     "react": ">=19.0.0",
     "react-native": ">=0.88.0",
     "@nyc-tron/ui": "workspace:^",
-    "zustand": "^5.0.0"
+    "zustand": "^5.0.0",
+    "react-native-svg": ">=15.16.1 <16"
   },
   "devDependencies": {
     "@expo/ui": "58.0.28",
@@ -84,7 +91,8 @@
     "react-native": "0.88.1",
     "typescript": "7.0.2",
     "@nyc-tron/ui": "workspace:*",
-    "zustand": "5.1.0"
+    "zustand": "5.1.0",
+    "react-native-svg": "15.16.1"
   },
   "files": [
     "dist",
@@ -102,6 +110,9 @@
       "optional": true
     },
     "zustand": {
+      "optional": true
+    },
+    "react-native-svg": {
       "optional": true
     }
   }

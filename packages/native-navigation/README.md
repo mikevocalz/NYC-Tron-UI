@@ -5,8 +5,12 @@ navigation rail through real Android **Material3 NavigationRail/NavigationRailIt
 and iOS **SwiftUI Button** controls. It uses the verified SDK 58
 `ExpoUIView` native-view DSL, not yet-unsupported Expo Modules v2 view macros.
 
-Use `@nyc-tron/native-navigation/NativeNavigationRail` only in a verified
-Expo SDK 58 development app. The consuming app still decides device family,
+On iOS and Android, `@nyc-tron/native-navigation/NativeNavigationRail` requires
+Expo and `@expo/ui` in an SDK 58 development app. The QNX Metro condition
+selects a scrollable React Native rail rendered through Qt Quick with the same
+controlled props. It needs neither Expo peer. The host supplies theme colors,
+focus traversal and the selected route. Verify keyboard activation and
+accessibility on the target device before shipping. The consuming app still decides device family,
 navigation shell and **physical edge**: ordinary phones keep bottom tabs;
 foldables (including covers), tablets and headsets keep the rail physically
 RIGHT even with RTL content, per the pinned foldable layout skill.

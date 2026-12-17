@@ -107,6 +107,8 @@ export function Dialog({
   const focusInitial=()=>{
     if(!latest.current.open)return;
     if(Platform.OS!=="web"){
+      const preferred=initialFocusRef?.current;
+      if(preferred?.focus){preferred.focus();return;}
       // Native fallback focuses the heading or the separate name anchor.
       const target=heading.current??fallbackAnchor.current;
       if(target)try{AccessibilityInfo.sendAccessibilityEvent(target,"focus");}catch{/* not supported on this host */}

@@ -38,6 +38,7 @@ type DropState={active:boolean};
  * ships JSX in a .js file, which Vite/Rolldown parse as plain JavaScript.
  */
 export function DropZone({
+  documentSource:_source,onDocumentError:_failure,dropSource:_drop,readDataURL:_reader,
   children,onDrop,onEnter,onExit,onError,multiple=false,accept,allowedMimeTypes,includeBase64=false,
   disableObjectUrl=false,disabled=false,title="Drop a file here",description,
   browseLabel="Choose a file",className,unstyled=false,...rest
