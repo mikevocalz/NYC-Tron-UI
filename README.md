@@ -2,6 +2,8 @@
 
 **Themeable, independently maintained UI for React Native and Expo on iOS, Android and web, with isolated Windows and macOS adapters under native acceptance.**
 
+[Desktop preview](packages/nitro-ui/hosts/desktop/README.md) covers NitroUI for macOS and Windows, the AppKit grid and the WinUI controls.
+
 This library is extracted from the NYC-MON / NeonBlade UI work and the
 independent layout work in NYC-MON, Moyo Learn, the universal spatial starter and
 Nitro Forge. **The app owns the theme; NYC-Tron owns accessible component behavior

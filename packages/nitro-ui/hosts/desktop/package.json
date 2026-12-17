@@ -1,0 +1,40 @@
+{
+  "name": "@nyc-tron/desktop",
+  "version": "2.0.0-experimental.0",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "files": ["src", "windows", "macos", "lab"],
+  "exports": {
+    ".": "./src/model.ts",
+    "./DesktopShell": "./src/DesktopShell.tsx",
+    "./SplitView": "./src/SplitView.ts",
+    "./Inspector": "./src/Inspector.ts",
+    "./DataGrid": "./src/DataGrid.tsx",
+    "./KeyboardShortcuts": "./src/KeyboardShortcuts.ts",
+    "./macos": "./src/macos.tsx",
+    "./windows": "./src/windows.tsx",
+    "./lab": "./lab/index.tsx"
+  },
+  "scripts": {
+    "test": "node --test tests/*.test.mjs",
+    "typecheck": "tsc --noEmit",
+    "bench": "node tests/bench.mjs"
+  },
+  "peerDependencies": {
+    "nitro-ui-desktop": "0.0.10",
+    "nitro-ui-renderer": "0.6.1",
+    "nitro-ui-navigation": "0.6.1",
+    "react": "19.3.0"
+  },
+  "peerDependenciesMeta": {"nitro-ui-desktop":{"optional":true}},
+  "devDependencies": {
+    "@types/react": "19.3.0",
+    "nitro-ui-desktop": "0.0.10",
+    "nitro-ui-renderer": "0.6.1",
+    "nitro-ui-navigation": "0.6.1",
+    "nitro-ui-runtime": "0.6.1",
+    "react": "19.3.0",
+    "typescript": "5.9.3"
+  }
+}

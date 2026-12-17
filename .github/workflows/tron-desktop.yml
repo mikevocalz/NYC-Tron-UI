@@ -1,0 +1,37 @@
+name: Tron desktop preview
+on:
+  pull_request:
+    paths:
+      - 'packages/nitro-ui/hosts/desktop/**'
+      - '.github/workflows/tron-desktop.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+defaults:
+  run:
+    working-directory: packages/nitro-ui/hosts/desktop
+jobs:
+  contracts:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: npm ci --ignore-scripts --legacy-peer-deps
+      - run: npm run typecheck
+      - run: npm test
+      - run: npm run bench
+  appkit:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: swift test --package-path macos
+  fluent:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '10.0.x'
+      - run: dotnet build windows/Smoke/Smoke.csproj -p:Platform=x64 -r win-x64
