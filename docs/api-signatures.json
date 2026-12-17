@@ -8444,7 +8444,7 @@
     },
     "@nyc-tron/app-identity/dist/index.d.ts#DescribedConfig": {
       "signatures": [
-        "export interface DescribedConfig {\n    source: string;\n    kind: \"expo\" | \"spark\" | \"rnw\";\n    platforms: string[];\n    identity?: AppIdentity;\n    labels: LauncherLabels;\n}"
+        "export interface DescribedConfig {\n    source: string;\n    kind: \"expo\" | \"nitro-macos\" | \"rnw\";\n    platforms: string[];\n    identity?: AppIdentity;\n    labels: LauncherLabels;\n}"
       ],
       "references": [
         "@nyc-tron/app-identity/dist/index.d.ts#AppIdentity",
