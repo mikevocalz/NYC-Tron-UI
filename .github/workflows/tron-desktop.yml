@@ -35,3 +35,30 @@ jobs:
         with:
           dotnet-version: '10.0.x'
       - run: dotnet build windows/Smoke/Smoke.csproj -p:Platform=x64 -r win-x64
+  windows-nitro:
+    runs-on: windows-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: latest
+      - name: Build packaged NitroUI app and WinUI bridge
+        shell: pwsh
+        run: |
+          $archive = npm pack --silent
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          $file = (Resolve-Path $archive).Path
+          $app = Join-Path $env:RUNNER_TEMP 'TronLab'
+          New-Item -ItemType Directory -Path "$app/src" -Force
+          Set-Location $app
+          '{"name":"tronlab","private":true,"type":"module"}' | Set-Content package.json
+          bun add $file react@19.3.0 nitro-ui-renderer@0.6.1 nitro-ui-navigation@0.6.1 nitro-ui-runtime@0.6.1 nitro-ui-windows@0.0.10
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          bunx nitro-ui-windows init
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          New-Item -ItemType Directory -Path windows/native -Force
+          Copy-Item node_modules/@nyc-tron/desktop/windows/native/TronDesktop.cpp windows/native/
+          Copy-Item node_modules/@nyc-tron/desktop/lab/windows-entry.tsx src/index.tsx
+          (Get-Content src/index.tsx -Raw).Replace('./index.tsx','@nyc-tron/desktop/lab').Replace('../src/windows.tsx','@nyc-tron/desktop/windows') | Set-Content src/index.tsx
+          bunx nitro-ui-windows build --jobs 3

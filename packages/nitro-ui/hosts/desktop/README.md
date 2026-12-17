@@ -7,13 +7,21 @@ Use this isolated source package with NitroUI 0.6.1, React 19.3.0 and either nit
 | Feature | NitroUI Mac | NitroUI Windows preview | Additional native host |
 | --- | --- | --- | --- |
 | DesktopShell, SplitView, Inspector | Native split navigator | Native split navigator | Fluent shell reuses NavigationView |
-| SourceList, WindowToolbar | AppKit controls | Renderer gestures and key bindings | Fluent NavigationView and CommandBar |
+| SourceList, WindowToolbar | AppKit controls | WinUI ListView and CommandBar via C++ | Fluent NavigationView and CommandBar |
 | DataGrid | Read-only recycled List | Read-only recycled List | Swift NSTableView or WinUI.TableView |
 | KeyboardShortcuts | Root listener or menu accelerator | Root listener | WinUI KeyboardAccelerator |
-| MenuBar, ContextMenu | DesktopMenu | No JS binding | Fluent MenuBar and MenuFlyout |
-| FilePicker, WindowManager, SystemTray | DesktopDialog, window roots and DesktopTray | No JS binding | C# pickers, windows and NotifyIcon |
+| MenuBar, ContextMenu | DesktopMenu | MenuBar and MenuFlyout via C++ | Fluent MenuBar and MenuFlyout |
+| FilePicker, WindowManager, SystemTray | DesktopDialog, window roots and DesktopTray | WinRT pickers, secondary React roots and shell icon | C# pickers, windows and NotifyIcon |
 
-The Swift package and [Windows library](windows/README.md) are direct native integrations. Neither registers a JavaScript bridge. The C# Windows App SDK 1.8 project cannot be dropped into the NitroUI C++ runtime. Do not present the Windows renderer commands as native WinUI buttons. Check assistive technology before using the preview in production.
+The Swift package and [Windows library](windows/README.md) are direct native integrations. Neither registers a JavaScript bridge. The C# Windows App SDK 1.8 project cannot be dropped into the NitroUI C++ runtime. The separate C++ adapter mounts native Windows controls in the NitroUI renderer. Check assistive technology before using the preview in production.
+
+## Enable the NitroUI Windows bridge
+
+After initializing the Windows app, copy `windows/native/TronDesktop.cpp` from the installed package to the app’s `windows/native/` directory and rebuild. The host compiles this file directly. It uses the renderer internals of nitro-ui-windows 0.0.10. Recheck those headers on every version change.
+
+The app can read `useWinUI()` to check readiness. The launch hook installs the bindings after the first root appears. Until ready, lists and toolbars use gestures and key listeners, MenuBar uses toolbar actions, and file and window calls throw. Restart after a full JS runtime reload if the one-time launch hook has already run.
+
+Pass `contextMenu={{items,onSelect}}` to a Windows SourceList or WindowToolbar. Use one SystemTray with title, items and onSelect. FilePicker.open selects a single file and FilePicker.save accepts a suggestedName. WindowManager.create accepts a title and render callback. Each window owns a controller and supports focus, close and onClose. Popups, tray events and screen reader behavior require a signed-in Windows session for acceptance.
 
 ## Try the lab
 

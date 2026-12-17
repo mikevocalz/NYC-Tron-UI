@@ -14,7 +14,7 @@ export type ShellProps = {
 
 // Mount inside the host's NavigationContainer. The consumer owns route IDs and session state.
 export function DesktopShell({sidebar,detail,inspector,inspectorTitle,...layout}: ShellProps) {
-  const options = {inspector, inspectorTitle, headerShown:false}
+  const options = {inspector, inspectorTitle, headerShown:true}
   return <SplitView.Navigator {...layout}>
     <SplitView.Screen name="Sidebar" options={options}>
       {({navigation}) => <>{sidebar(() => navigation.showDetail('Detail'))}</>}

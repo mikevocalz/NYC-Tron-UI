@@ -4,7 +4,12 @@
   "private": true,
   "type": "module",
   "license": "MIT",
-  "files": ["src", "windows", "macos", "lab"],
+  "files": [
+    "src",
+    "windows",
+    "macos",
+    "lab"
+  ],
   "exports": {
     ".": "./src/model.ts",
     "./DesktopShell": "./src/DesktopShell.tsx",
@@ -23,18 +28,23 @@
   },
   "peerDependencies": {
     "nitro-ui-desktop": "0.0.10",
-    "nitro-ui-renderer": "0.6.1",
     "nitro-ui-navigation": "0.6.1",
+    "nitro-ui-renderer": "0.6.1",
     "react": "19.3.0"
   },
-  "peerDependenciesMeta": {"nitro-ui-desktop":{"optional":true}},
+  "peerDependenciesMeta": {
+    "nitro-ui-desktop": {
+      "optional": true
+    }
+  },
   "devDependencies": {
     "@types/react": "19.3.0",
     "nitro-ui-desktop": "0.0.10",
-    "nitro-ui-renderer": "0.6.1",
     "nitro-ui-navigation": "0.6.1",
+    "nitro-ui-renderer": "0.6.1",
     "nitro-ui-runtime": "0.6.1",
     "react": "19.3.0",
+    "react-test-renderer": "19.3.0",
     "typescript": "5.9.3"
   }
 }

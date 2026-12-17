@@ -39,3 +39,7 @@ Call FilePicker.OpenAsync(window, ".txt"), FolderAsync(window) or SaveAsync(wind
 Keep one WindowManager per UI thread. Show(id, title, factory) creates content once and activates the existing window on subsequent calls. Call Close(id) or CloseAll() as appropriate. Keep SystemTray alive until the owning window closes, dispose it on the UI thread, then release the caller-owned icon. The tray uses Windows Forms NotifyIcon and the Windows notification area. Double-click invokes the supplied activation callback.
 
 Verify file picker cancellation, tray removal and activation, Narrator labels, high contrast, keyboard invocation and dismissal, RTL layout and pane resizing on Windows. The smoke app does not automate those checks.
+
+## NitroUI target
+
+The separate C++ integration in [native/TronDesktop.cpp](native/TronDesktop.cpp) is built by nitro-ui-windows, outside this C# project. See the [package instructions](../README.md) for installation.
