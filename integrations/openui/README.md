@@ -4,26 +4,77 @@ Use the upstream [OpenUI Lang](https://github.com/thesysdev/openui) engine (1.3.
 
 This is an opt-in **0.1.0 preview**, outside the fixed NYC-Tron v2 release workspace and its existing archive / owner-approval gates. Do not count this preview as a published v2 archive. An explicit follow-up can promote it into the release inventory after qualification.
 
-## Install and build
+## Before you install
 
-From the repository root, on the existing Node/pnpm toolchain:
+This adapter is **not on npm and has no published GitHub Release asset**.
+The source lives in [PR #131](https://github.com/mikevocalz/NYC-Tron-UI/pull/131).
+It requires `@nyc-tron/ui ^2.0.0`, React 19+ and React Native 0.88+.
+Do not pair it with the published v1 rc.3 UI package. Both peer tarballs
+must be from a compatible v2 candidate built from the same revision.
+
+The preview depends on `@openuidev/lang-core@1.3.1`,
+`@openuidev/react-lang@1.3.1` and `zod@4.6.7`. It does not use
+`@openuidev/react-ui`, the stock visual kit, or require an AI provider SDK.
+Ordinary Tron apps install none of these OpenUI dependencies.
+
+## Build matching local preview archives
+
+The following is the source-build procedure, not a published-install command.
+Check out the PR revision in a clean clone. Run from its repository root
+with the documented Node and pnpm toolchain:
 
 ```sh
 corepack enable
 pnpm install --frozen-lockfile
 pnpm --filter @nyc-tron/core build
 pnpm --filter @nyc-tron/ui build
+node tooling/pack-release.mjs .build/openui-preview --packages core,ui
 cd integrations/openui
 pnpm --ignore-workspace install --no-frozen-lockfile --ignore-scripts
 pnpm --ignore-workspace typecheck
 pnpm --ignore-workspace build
 pnpm --ignore-workspace test
-pnpm --ignore-workspace pack
+pnpm --ignore-workspace pack --pack-destination ../../.build/openui-preview
 ```
 
-Install the resulting preview tarball alongside matching Tron 2.x core/UI tarballs in the consumer. The development dependency on the local Tron UI is just a link for development, not a published runtime dependency. The app supplies React, React Native and its installed Tron UI. The preview has exact direct versions of upstream Lang Core, React Lang and Zod. Until the separate dependency lock is resolved, the preview install is not a frozen reproducible install; do not treat it as a release.
+Stop if any step fails. Verify the files actually produced in
+`.build/openui-preview`; the preview's own separate dependency lock and clean
+pack/install qualification are still outstanding. This procedure is not a
+stable-release or reproducible-build claim.
 
-If using Tailwind v4/Uniwind, include the installed preview's `dist` in the existing semantic-token CSS source paths (adjust relative paths to the host). No default OpenUI component package or theme is imported.
+## Install into a compatible test app
+
+After a successful build, change to the consuming app workspace. Replace
+the path below with the absolute archive directory; use the real filenames
+emitted by the pack commands:
+
+```sh
+TRON_PREVIEW_DIR=/absolute/path/to/NYC-Tron-UI/.build/openui-preview
+pnpm add "$TRON_PREVIEW_DIR/nyc-tron-core-2.0.0.tgz" "$TRON_PREVIEW_DIR/nyc-tron-ui-2.0.0.tgz" "$TRON_PREVIEW_DIR/nyc-tron-openui-0.1.0.tgz"
+```
+
+The adapter's development link to local UI is not a consumer runtime
+dependency. The app supplies React, React Native, and the matching UI package.
+Use the consumer's own theme and check peer resolution and native host
+compatibility. Do not bypass peer errors.
+
+## Styling
+
+The OpenUI engine provides the language and renderer; Tron supplies the
+component implementation. No separate visual theme is added. With Tailwind
+v4 and Uniwind, scan the existing UI output and preview output in the host CSS:
+
+```css
+@source "../node_modules/@nyc-tron/ui/dist/components";
+@source "../node_modules/@nyc-tron/openui/dist";
+```
+
+Adjust paths to match the real host and use its own semantic tokens.
+Generated content cannot choose arbitrary brand classes. The preview's
+renderers use semantic class names today. An app using Unistyles may evaluate
+native style props/third-party wrappers for eligible components, but a
+class-free OpenUI renderer is not qualified. See the
+[styling guide](../../docs/STYLING.md) for the supported choices.
 
 ## Server: the component vocabulary
 

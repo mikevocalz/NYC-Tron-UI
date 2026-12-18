@@ -17,6 +17,62 @@ and documented platform contracts.** No NYC-MON palette is imposed on consumers.
 > a separate host. Editor controls ship from Nitro Forge under
 > [D10](docs/V1_DECISIONS.md#d10-editor-controls-move-to-nitro-forge).
 
+## Start here — install only what you need
+
+Tron is a modular React Native component library, **not a required app
+framework**. Choose the release compatible with the host, then choose its
+packages and import individual component subpaths.
+
+| I want to… | Install / read |
+| --- | --- |
+| Build an ordinary app | `@nyc-tron/core` (theme and layout) + `@nyc-tron/ui` (general components) |
+| Add only a few components | Install the UI package and use component subpaths, or [copy eligible source components](#copy-components-with-shadcn) |
+| Add adaptive panes, native controls or charts | Add only the corresponding packages and required peers; see [package selector](docs/INSTALLATION.md#choose-your-packages) |
+| Use my own brand, styling library or design tokens | [Styling guide](docs/STYLING.md) |
+| Stream AI-generated UI in chat | Optional [OpenUI preview](integrations/openui/README.md) — source only, not a released package |
+| Build an editor | Use `@nitro-forge/editor-controls` in addition to needed Tron UI packages |
+
+### Quick install: published prerelease
+
+For an existing compatible RN 0.88 / Expo 58 host, use the documented v1 rc.3
+release archives (confirm the assets on the [release page](https://github.com/mikevocalz/NYC-Tron-UI/releases/tag/v1.0.0-rc.3)):
+
+```sh
+pnpm add \
+  https://github.com/mikevocalz/NYC-Tron-UI/releases/download/v1.0.0-rc.3/nyc-tron-core-1.0.0-rc.3.tgz \
+  https://github.com/mikevocalz/NYC-Tron-UI/releases/download/v1.0.0-rc.3/nyc-tron-ui-1.0.0-rc.3.tgz
+```
+
+Use the same URLs with `npm install --allow-remote=all` on npm 12. A Bun
+consumer may use `bun add` with those URLs after confirming its peer and
+native build compatibility. The repository's own qualified toolchain remains
+pnpm. Do not install these private packages by bare npm names or mix releases.
+See the [complete install guide](docs/INSTALLATION.md) for checksum verification,
+host requirements, source installs and additional packages.
+
+```tsx
+import { Button } from "@nyc-tron/ui/components/Button";
+
+export function Welcome() {
+  return <Button title="Continue" onPress={() => { /* app action */ }} />;
+}
+```
+
+The download includes the selected package's distribution files; subpath
+imports keep unrelated components and optional peers outside the reachable
+module graph. A subpath is not a separately downloaded package.
+
+### Styling is app-owned
+
+The default recipes use semantic Tailwind v4 + Uniwind classes. The host
+can provide its own colors, fonts, radii, spacing, dark mode and motion.
+Supported React Native `style` props and `unstyled` variants allow custom
+presentation. Unistyles can be evaluated through those style props or its
+third-party wrappers; **complete class-free Unistyles parity is not currently
+qualified**. Tron does not require Unistyles, and adding it does not resolve
+Tron's existing class recipes. See the [styling guide](docs/STYLING.md) for
+exact choices and limitations.
+
 ## Documentation and examples
 
 The [documentation app](website/README.md) builds a page for every exported
@@ -86,10 +142,30 @@ its staging files.
 
 ## Generative UI integration preview
 
-The optional [OpenUI adapter](integrations/openui/README.md) maps streamed
-OpenUI Lang to NYC-Tron components using the consumer's existing theme.
-It is an independently qualified preview, not part of the fixed v2 release
-archive inventory. No AI renderer is added to the core UI dependencies.
+The optional [`@nyc-tron/openui` adapter](integrations/openui/README.md)
+uses upstream OpenUI Lang and React Lang 1.3.1, **not the stock OpenUI visual
+kit or a fork of its engine**. It maps the stream to Tron's own Card,
+StatCard, Badge and Button, plus React Native text and layout. The existing
+application theme, transport, model, state, permissions and navigation
+remain authoritative.
+
+```text
+Application AI endpoint -> OpenUI Lang deltas -> @nyc-tron/openui
+                                                -> Tron component registry
+                                                -> app theme / platform view
+```
+
+The preview has three independent entry points: `/schema` for the backend,
+`/StreamingResponse` for chat messages and `/library` for the client registry.
+The host owns the allowlist and must authorize any action. No AI renderer is
+added to core or UI package dependencies.
+
+**Availability:** preview PR #131, source-built alongside v2 core/UI,
+not a published tarball. Its peer range requires UI 2.x (not v1 rc.3).
+It remains outside the 21-archive v2 release inventory. See the
+[build and install walkthrough](integrations/openui/README.md) and
+[demo](integrations/openui/DEMO.md). Charts, tables, forms, maps and XR
+are future registry entries, not claimed preview capabilities.
 
 ## Use only the parts you need
 
@@ -175,7 +251,8 @@ native accessibility, focus/hit geometry, and the OS's essential behaviors.
 The default recipes need the semantic variables listed in
 [Theme tokens](docs/THEME_TOKENS.md), defined for light and dark.
 
-See [Architecture](docs/ARCHITECTURE.md), [Component ownership](docs/COMPONENT_OWNERSHIP.md),
+See the [styling choices and Unistyles limitations](docs/STYLING.md),
+[Architecture](docs/ARCHITECTURE.md), [Component ownership](docs/COMPONENT_OWNERSHIP.md),
 [Source provenance](THIRD_PARTY_NOTICES.md), [Readiness](docs/ROSTER.md).
 
 ## Responsive data and spreadsheet views
@@ -226,14 +303,14 @@ https://github.com/mikevocalz/NYC-Tron-UI/releases/download/v<version>/nyc-tron-
 `nyc-tron-reserved-regions-1.0.0.tgz` and
 `nyc-tron-windows-fluent-fabric-1.0.0.tgz`.
 
-For a published v1.0.0 release (these candidate URLs become usable after release):
+For the documented published prerelease v1.0.0-rc.3 (confirm the assets on its release page):
 
 ```json
 {
   "dependencies": {
-    "@nyc-tron/core": "https://github.com/mikevocalz/NYC-Tron-UI/releases/download/v1.0.0/nyc-tron-core-1.0.0.tgz",
-    "@nyc-tron/ui": "https://github.com/mikevocalz/NYC-Tron-UI/releases/download/v1.0.0/nyc-tron-ui-1.0.0.tgz",
-    "@nyc-tron/panes": "https://github.com/mikevocalz/NYC-Tron-UI/releases/download/v1.0.0/nyc-tron-panes-1.0.0.tgz"
+    "@nyc-tron/core": "https://github.com/mikevocalz/NYC-Tron-UI/releases/download/v1.0.0-rc.3/nyc-tron-core-1.0.0-rc.3.tgz",
+    "@nyc-tron/ui": "https://github.com/mikevocalz/NYC-Tron-UI/releases/download/v1.0.0-rc.3/nyc-tron-ui-1.0.0-rc.3.tgz",
+    "@nyc-tron/panes": "https://github.com/mikevocalz/NYC-Tron-UI/releases/download/v1.0.0-rc.3/nyc-tron-panes-1.0.0-rc.3.tgz"
   }
 }
 ```
@@ -258,7 +335,7 @@ To check the tarballs before pinning them, download them with the release's
 `SHA256SUMS` and verify:
 
 ```sh
-gh release download v1.0.0 --repo mikevocalz/NYC-Tron-UI \
+gh release download v1.0.0-rc.3 --repo mikevocalz/NYC-Tron-UI \
   -p SHA256SUMS -p 'nyc-tron-core-*.tgz' -p 'nyc-tron-ui-*.tgz'
 shasum -a 256 -c SHA256SUMS --ignore-missing
 ```
@@ -274,13 +351,12 @@ icon tool and the launcher label check you can run on your own app config.
 
 ### Add NYC-Tron UI to an Expo app
 
-Both paths use one command with the release tarball URLs. `<v>` is the
-release version without the leading `v`:
+Both paths use one command with the release tarball URLs. This example uses the documented rc.3 prerelease:
 
 ```sh
 npm install --allow-remote=all \
-  https://github.com/mikevocalz/NYC-Tron-UI/releases/download/v<v>/nyc-tron-core-<v>.tgz \
-  https://github.com/mikevocalz/NYC-Tron-UI/releases/download/v<v>/nyc-tron-ui-<v>.tgz
+  https://github.com/mikevocalz/NYC-Tron-UI/releases/download/v1.0.0-rc.3/nyc-tron-core-1.0.0-rc.3.tgz \
+  https://github.com/mikevocalz/NYC-Tron-UI/releases/download/v1.0.0-rc.3/nyc-tron-ui-1.0.0-rc.3.tgz
 ```
 
 npm 12 refuses remote tarballs unless `--allow-remote` permits them; npm 11

@@ -21,6 +21,16 @@ Replace `@nyc-tron/ui/components/forge/<path>` with
 This applies from the first release after v1.0.0-rc.2, the last one that
 contains the editor controls.
 
+## Installation and styling
+
+Install the matching versioned UI archive and only the sibling/optional peers
+used by your selected components. See [installation](../../docs/INSTALLATION.md)
+and [styling](../../docs/STYLING.md). Semantic Tailwind v4/Uniwind recipes are
+the default; components with a standard `style` prop and `unstyled` support
+may be individually customized. Unistyles integration is not blanket-qualified.
+The separate [OpenUI preview](../../integrations/openui/README.md) uses these
+components; normal UI does not depend on its runtime.
+
 ## Peer dependencies
 
 `react` (>=19) and `react-native` (>=0.88) are required. The rest are optional
