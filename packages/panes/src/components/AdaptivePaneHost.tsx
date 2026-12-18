@@ -216,9 +216,12 @@ export function AdaptivePaneHost({
     );
     return () => subscription.remove();
   }, [backActive]);
-  const progress = useRef(new Animated.Value(1)).current;
+  const motion = useRef<Animated.Value | null>(null);
+  if (presentation && !motion.current) motion.current = new Animated.Value(1);
+  const progress = motion.current;
+  const Pane = Animated?.View ?? View;
   useEffect(() => {
-    if (!presentation || !inspectorVisible) return;
+    if (!progress || !presentation || !inspectorVisible) return;
     let active = true;
     progress.setValue(0);
     AccessibilityInfo.isReduceMotionEnabled()
@@ -253,7 +256,7 @@ export function AdaptivePaneHost({
     closeLabel?: string,
     closeEdge: "left" | "right" = "right",
   ) => (
-    <Animated.View
+    <Pane
       accessibilityLabel={label}
       accessibilityViewIsModal={modal}
       onAccessibilityEscape={visible && !a11yHidden ? dismiss : undefined}
@@ -273,9 +276,9 @@ export function AdaptivePaneHost({
         position,
         { zIndex: rank, display: visible ? "flex" : "none" },
         paneRoot,
-        presentation && rank === 4 && plan && plan.regions.length > 1
+        progress && presentation && rank === 4 && plan && plan.regions.length > 1
           ? { opacity: progress }
-          : presentation && rank === 4 && plan
+          : progress && presentation && rank === 4 && plan
             ? {
                 transform: [
                   {
@@ -320,7 +323,7 @@ export function AdaptivePaneHost({
           </Text>
         </Pressable>
       ) : null}
-    </Animated.View>
+    </Pane>
   );
 
   return (

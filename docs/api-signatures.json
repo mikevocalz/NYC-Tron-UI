@@ -14921,6 +14921,7 @@
       ],
       "references": [
         "react-native@0.88.1/src/types/globals.d.ts#global.File",
+        "react-native@0.89.1/src/types/globals.d.ts#global.File",
         "typescript@6.0.3/lib/lib.dom.d.ts#File"
       ]
     },
@@ -14941,6 +14942,7 @@
         "@types/react@19.3.0/index.d.ts#React.ReactNode",
         "react-native@0.88.1/src/types/globals.d.ts#global.File",
         "react-native@0.88.1/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#ViewProps",
+        "react-native@0.89.1/src/types/globals.d.ts#global.File",
         "typescript@6.0.3/lib/lib.dom.d.ts#File",
         "typescript@6.0.3/lib/lib.es2015.core.d.ts#RegExp",
         "typescript@6.0.3/lib/lib.es2015.symbol.wellknown.d.ts#RegExp",
@@ -15004,6 +15006,7 @@
         "@nyc-tron/ui/dist/components/files/FilePicker.types.d.ts#NativeDocument",
         "@nyc-tron/ui/dist/components/files/FilePicker.types.d.ts#NativeDocumentSource",
         "react-native@0.88.1/src/types/globals.d.ts#global.File",
+        "react-native@0.89.1/src/types/globals.d.ts#global.File",
         "typescript@6.0.3/lib/lib.dom.d.ts#File",
         "typescript@6.0.3/lib/lib.es2022.error.d.ts#Error",
         "typescript@6.0.3/lib/lib.es5.d.ts#Error"
@@ -20879,6 +20882,16 @@
       "symbol": "GestureResponderEvent",
       "signatures": [
         "export type GestureResponderEvent = ResponderSyntheticEvent<NativeTouchEvent>;"
+      ]
+    },
+    "react-native@0.89.1/src/types/globals.d.ts#global.File": {
+      "package": "react-native",
+      "version": "0.89.1",
+      "file": "src/types/globals.d.ts",
+      "symbol": "global.File",
+      "signatures": [
+        "interface File extends Blob {\n    readonly name: string;\n    readonly lastModified: number;\n}",
+        "File: {\n    prototype: File;\n    new (fileParts: BlobPart[], name: string, options?: FilePropertyBag): File;\n}"
       ]
     },
     "react-native@0.89.1/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#ViewProps": {
