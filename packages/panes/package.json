@@ -31,6 +31,11 @@
       "react-native": "./dist/components/SafeAreaFoldableLayout.js",
       "default": "./dist/components/SafeAreaFoldableLayout.js"
     },
+    "./SplitView": {
+      "types": "./dist/components/SplitView.d.ts",
+      "react-native": "./dist/components/SplitView.js",
+      "default": "./dist/components/SplitView.js"
+    },
     "./window-lifecycle": {
       "types": "./dist/window-lifecycle.d.ts",
       "react-native": "./dist/window-lifecycle.js",

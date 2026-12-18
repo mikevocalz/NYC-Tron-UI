@@ -2164,6 +2164,15 @@
             ],
             "AdaptivePaneHostProps": [
               "@nyc-tron/panes/dist/components/AdaptivePaneHost.d.ts#AdaptivePaneHostProps"
+            ],
+            "SplitView": [
+              "@nyc-tron/panes/dist/components/SplitView.d.ts#SplitView"
+            ],
+            "SplitViewColumnProps": [
+              "@nyc-tron/panes/dist/components/SplitView.d.ts#SplitViewColumnProps"
+            ],
+            "SplitViewProps": [
+              "@nyc-tron/panes/dist/components/SplitView.d.ts#SplitViewProps"
             ]
           }
         }
@@ -2200,6 +2209,27 @@
             ],
             "SafeAreaFoldableLayoutProps": [
               "@nyc-tron/panes/dist/components/SafeAreaFoldableLayout.d.ts#SafeAreaFoldableLayoutProps"
+            ]
+          }
+        }
+      ],
+      "./SplitView": [
+        {
+          "target": "./dist/components/SplitView.d.ts",
+          "conditions": {
+            "types": "./dist/components/SplitView.d.ts",
+            "react-native": "./dist/components/SplitView.js",
+            "default": "./dist/components/SplitView.js"
+          },
+          "symbols": {
+            "SplitView": [
+              "@nyc-tron/panes/dist/components/SplitView.d.ts#SplitView"
+            ],
+            "SplitViewColumnProps": [
+              "@nyc-tron/panes/dist/components/SplitView.d.ts#SplitViewColumnProps"
+            ],
+            "SplitViewProps": [
+              "@nyc-tron/panes/dist/components/SplitView.d.ts#SplitViewProps"
             ]
           }
         }
@@ -10957,7 +10987,7 @@
     },
     "@nyc-tron/panes/dist/components/AdaptivePaneHost.d.ts#AdaptivePaneHost": {
       "signatures": [
-        "export declare function AdaptivePaneHost({ master, detail, inspector, masterConfig, detailConfig, inspectorConfig, masterOpenOnCompact, inspectorOpen, onDismissMaster, onDismissInspector, posture: postureProp, isRTL, container, features: featuresProp, regions, includeOcclusions, className, masterClassName, detailClassName, inspectorClassName, onPlanChange, onLayout, style, ...rest }: AdaptivePaneHostProps): import(\"react\").JSX.Element;"
+        "export declare function AdaptivePaneHost({ master, detail, inspector, masterConfig, detailConfig, inspectorConfig, compactPrimary, masterOpenOnCompact, inspectorOpen, onDismissMaster, onDismissInspector, posture: postureProp, isRTL, container, features: featuresProp, regions, includeOcclusions, className, masterClassName, detailClassName, inspectorClassName, onPlanChange, onLayout, style, ...rest }: AdaptivePaneHostProps): import(\"react\").JSX.Element;"
       ],
       "references": [
         "@nyc-tron/panes/dist/components/AdaptivePaneHost.d.ts#AdaptivePaneHostProps",
@@ -10968,7 +10998,7 @@
     },
     "@nyc-tron/panes/dist/components/AdaptivePaneHost.d.ts#AdaptivePaneHostProps": {
       "signatures": [
-        "export interface AdaptivePaneHostProps extends Omit<ViewProps, \"children\"> {\n    readonly master: ReactNode;\n    readonly detail: ReactNode;\n    readonly inspector?: ReactNode;\n    readonly masterConfig: Omit<Master, \"openOnCompact\">;\n    readonly detailConfig: Detail;\n    readonly inspectorConfig?: Omit<Inspector, \"open\">;\n    readonly masterOpenOnCompact?: boolean;\n    readonly inspectorOpen?: boolean;\n    readonly onDismissMaster?: () => void;\n    readonly onDismissInspector?: () => void;\n    readonly posture?: PanePlanInput[\"posture\"];\n    readonly isRTL?: boolean;\n    readonly container?: Rect;\n    readonly features?: readonly FoldFeature[];\n    readonly regions?: readonly ReservedRegion[];\n    readonly includeOcclusions?: boolean;\n    readonly className?: string;\n    readonly masterClassName?: string;\n    readonly detailClassName?: string;\n    readonly inspectorClassName?: string;\n    readonly onPlanChange?: (plan: PanePlan) => void;\n}"
+        "export interface AdaptivePaneHostProps extends Omit<ViewProps, \"children\"> {\n    readonly master: ReactNode;\n    readonly detail: ReactNode;\n    readonly inspector?: ReactNode;\n    readonly masterConfig: Omit<Master, \"openOnCompact\">;\n    readonly detailConfig: Detail;\n    readonly inspectorConfig?: Omit<Inspector, \"open\">;\n    readonly compactPrimary?: boolean;\n    readonly masterOpenOnCompact?: boolean;\n    readonly inspectorOpen?: boolean;\n    readonly onDismissMaster?: () => void;\n    readonly onDismissInspector?: () => void;\n    readonly posture?: PanePlanInput[\"posture\"];\n    readonly isRTL?: boolean;\n    readonly container?: Rect;\n    readonly features?: readonly FoldFeature[];\n    readonly regions?: readonly ReservedRegion[];\n    readonly includeOcclusions?: boolean;\n    readonly className?: string;\n    readonly masterClassName?: string;\n    readonly detailClassName?: string;\n    readonly inspectorClassName?: string;\n    readonly onPlanChange?: (plan: PanePlan) => void;\n}"
       ],
       "references": [
         "@nyc-tron/core/dist/folds.d.ts#FoldFeature",
@@ -11030,6 +11060,70 @@
         "react-native@0.88.1/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#onLayout",
         "react-native@0.88.1/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#style",
         "typescript@6.0.3/lib/lib.es5.d.ts#NonNullable",
+        "typescript@6.0.3/lib/lib.es5.d.ts#Omit"
+      ]
+    },
+    "@nyc-tron/panes/dist/components/SplitView.d.ts#Column": {
+      "signatures": [
+        "declare function Column(_props: SplitViewColumnProps): null;"
+      ],
+      "references": [
+        "@nyc-tron/panes/dist/components/SplitView.d.ts#SplitViewColumnProps"
+      ]
+    },
+    "@nyc-tron/panes/dist/components/SplitView.d.ts#Content": {
+      "signatures": [
+        "declare function Content(_props: SplitViewColumnProps): null;"
+      ],
+      "references": [
+        "@nyc-tron/panes/dist/components/SplitView.d.ts#SplitViewColumnProps"
+      ]
+    },
+    "@nyc-tron/panes/dist/components/SplitView.d.ts#Inspector": {
+      "signatures": [
+        "declare function Inspector(_props: SplitViewColumnProps): null;"
+      ],
+      "references": [
+        "@nyc-tron/panes/dist/components/SplitView.d.ts#SplitViewColumnProps"
+      ]
+    },
+    "@nyc-tron/panes/dist/components/SplitView.d.ts#SplitRoot": {
+      "signatures": [
+        "declare function SplitRoot({ children, detail, topColumnForCollapsing, showInspector, onCollapse, onExpand, onPlanChange, style, ...host }: SplitViewProps): import(\"react\").JSX.Element;"
+      ],
+      "references": [
+        "@nyc-tron/panes/dist/components/SplitView.d.ts#SplitViewProps",
+        "@types/react@19.3.0/index.d.ts#$module",
+        "@types/react@19.3.0/index.d.ts#React.JSX",
+        "@types/react@19.3.0/index.d.ts#React.JSX.Element"
+      ]
+    },
+    "@nyc-tron/panes/dist/components/SplitView.d.ts#SplitView": {
+      "signatures": [
+        "export declare const SplitView: typeof SplitRoot & {\n    Column: typeof Column;\n    Content: typeof Content;\n    Inspector: typeof Inspector;\n};"
+      ],
+      "references": [
+        "@nyc-tron/panes/dist/components/SplitView.d.ts#Column",
+        "@nyc-tron/panes/dist/components/SplitView.d.ts#Content",
+        "@nyc-tron/panes/dist/components/SplitView.d.ts#Inspector",
+        "@nyc-tron/panes/dist/components/SplitView.d.ts#SplitRoot"
+      ]
+    },
+    "@nyc-tron/panes/dist/components/SplitView.d.ts#SplitViewColumnProps": {
+      "signatures": [
+        "export interface SplitViewColumnProps {\n    readonly children?: ReactNode;\n    readonly minWidth?: number;\n    readonly preferredWidth?: number;\n    readonly minHeight?: number;\n}"
+      ],
+      "references": [
+        "@types/react@19.3.0/index.d.ts#React.ReactNode"
+      ]
+    },
+    "@nyc-tron/panes/dist/components/SplitView.d.ts#SplitViewProps": {
+      "signatures": [
+        "export interface SplitViewProps extends Omit<AdaptivePaneHostProps, \"master\" | \"detail\" | \"masterConfig\" | \"detailConfig\" | \"inspector\" | \"inspectorConfig\" | \"masterOpenOnCompact\" | \"compactPrimary\" | \"inspectorOpen\" | \"onDismissMaster\"> {\n    readonly children: ReactNode;\n    readonly detail?: ReactNode;\n    readonly topColumnForCollapsing?: \"primary\" | \"supplementary\" | \"secondary\";\n    readonly showInspector?: boolean;\n    readonly onCollapse?: () => void;\n    readonly onExpand?: () => void;\n}"
+      ],
+      "references": [
+        "@nyc-tron/panes/dist/components/AdaptivePaneHost.d.ts#AdaptivePaneHostProps",
+        "@types/react@19.3.0/index.d.ts#React.ReactNode",
         "typescript@6.0.3/lib/lib.es5.d.ts#Omit"
       ]
     },

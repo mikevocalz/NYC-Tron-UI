@@ -23,6 +23,8 @@ export interface AdaptivePaneHostProps extends Omit<ViewProps, "children"> {
   readonly masterConfig: Omit<Master, "openOnCompact">;
   readonly detailConfig: Detail;
   readonly inspectorConfig?: Omit<Inspector, "open">;
+  /** Display the full master in place of detail on single-pane plans. */
+  readonly compactPrimary?: boolean;
   readonly masterOpenOnCompact?: boolean;
   readonly inspectorOpen?: boolean;
   readonly onDismissMaster?: () => void;
@@ -65,7 +67,7 @@ function rectStyle(rect: Rect): ViewStyle {
 }
 export function AdaptivePaneHost({
   master, detail, inspector, masterConfig, detailConfig,
-  inspectorConfig, masterOpenOnCompact = false, inspectorOpen = false,
+  inspectorConfig, compactPrimary = false, masterOpenOnCompact = false, inspectorOpen = false,
   onDismissMaster, onDismissInspector, posture: postureProp, isRTL = false,
   container, features: featuresProp, regions, includeOcclusions = false,
   className, masterClassName, detailClassName,
@@ -89,7 +91,7 @@ export function AdaptivePaneHost({
   const ready = bounds.width > 0 && bounds.height > 0;
   const plan: PanePlan | null = ready ? resolvePanePlan({
     container: bounds, features, posture, isRTL,
-    master: { ...masterConfig, openOnCompact: masterOpenOnCompact },
+    master: { ...masterConfig, openOnCompact: !compactPrimary && masterOpenOnCompact },
     detail: detailConfig,
     inspector: inspectorConfig ? { ...inspectorConfig, open: inspectorOpen } : undefined,
   }) : null;
@@ -111,7 +113,8 @@ export function AdaptivePaneHost({
     onLayout?.(event);
   };
 
-  const masterVisible = Boolean(plan && plan.master.placement !== "hidden");
+  const primaryOnly = compactPrimary && (!plan || plan.arrangement === "single");
+  const masterVisible = primaryOnly || Boolean(plan && plan.master.placement !== "hidden");
   const inspectorVisible = Boolean(plan && inspector && plan.inspector.placement !== "closed");
   const isMasterOverlay = plan?.master.placement === "overlay";
   const isInspectorSheet = inspectorVisible && plan?.inspector.placement === "contained-sheet";
@@ -171,7 +174,7 @@ export function AdaptivePaneHost({
       style={[{ position: "relative", direction: "ltr", overflow: "hidden" }, style]}>
       {content(detail, "Detail pane", detailClassName,
         plan ? rectStyle(plan.detail.rect) : { position: "absolute", top: 0, bottom: 0, left: 0, right: 0 },
-        true, 1, detailCovered)}
+        !primaryOnly, 1, primaryOnly || detailCovered)}
       {isMasterOverlay && plan ? (
         <Pressable
           accessibilityRole="button"
@@ -186,7 +189,7 @@ export function AdaptivePaneHost({
         />
       ) : null}
       {content(master, "Master pane", masterClassName,
-        plan ? rectStyle(plan.master.rect) : { display: "none" },
+        plan ? rectStyle(primaryOnly ? plan.detail.rect : plan.master.rect) : { position: "absolute", inset: 0 },
         masterVisible, 3, !masterVisible || isInspectorModal, isMasterOverlay && !isInspectorModal,
         isMasterOverlay ? onDismissMaster : undefined, "Close master pane", isRTL ? "left" : "right")}
       {inspector ? content(inspector, "Inspector pane", inspectorClassName,

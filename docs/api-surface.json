@@ -75,6 +75,7 @@
     ".",
     "./AdaptivePaneHost",
     "./SafeAreaFoldableLayout",
+    "./SplitView",
     "./window-lifecycle"
   ],
   "@nyc-tron/platform-services": [
