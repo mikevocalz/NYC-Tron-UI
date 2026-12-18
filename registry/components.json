@@ -14,7 +14,7 @@
   "inputs": [
     {
       "path": "docs/library/components.json",
-      "sha256": "e6989e92e64cfddb5f1f866f53ecb8c316e98048b20cb76fb75c5c123a5132f3"
+      "sha256": "9b189e0d89117347a6e7406e0b98b18f45981a9426e021cb3884b0b458bb3b73"
     }
   ],
   "ownerConfirmation": "confirmed",
@@ -5764,12 +5764,11 @@
       ],
       "propsFrom": "./dist/index.d.ts",
       "inheritedProps": {
-        "count": 113,
+        "count": 12,
         "from": [
           "ViewProps"
         ],
         "sources": [
-          "react-native@0.88.1 declarations",
           "react-native@0.88.1/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#GestureResponderHandlers"
         ]
       },
@@ -5833,12 +5832,12 @@
         },
         {
           "name": "className",
-          "type": "string | undefined",
+          "type": "string",
           "required": false
         },
         {
           "name": "container",
-          "type": "Rect | undefined",
+          "type": "Rect",
           "required": false
         },
         {
@@ -5848,32 +5847,32 @@
         },
         {
           "name": "detailClassName",
-          "type": "string | undefined",
+          "type": "string",
           "required": false
         },
         {
           "name": "features",
-          "type": "readonly FoldFeature[] | undefined",
+          "type": "readonly FoldFeature[]",
           "required": false
         },
         {
           "name": "includeOcclusions",
-          "type": "boolean | undefined",
+          "type": "boolean",
           "required": false
         },
         {
           "name": "inspectorClassName",
-          "type": "string | undefined",
+          "type": "string",
           "required": false
         },
         {
           "name": "isRTL",
-          "type": "boolean | undefined",
+          "type": "boolean",
           "required": false
         },
         {
           "name": "masterClassName",
-          "type": "string | undefined",
+          "type": "string",
           "required": false
         },
         {
@@ -5883,7 +5882,7 @@
         },
         {
           "name": "onDismissInspector",
-          "type": "(() => void) | undefined",
+          "type": "() => void",
           "required": false
         },
         {
@@ -5893,22 +5892,22 @@
         },
         {
           "name": "onPlanChange",
-          "type": "((plan: PanePlan) => void) | undefined",
+          "type": "(plan: PanePlan) => void",
           "required": false
         },
         {
           "name": "posture",
-          "type": "\"flat\" | \"book\" | \"tabletop\" | undefined",
+          "type": "PanePlanInput[\"posture\"]",
           "required": false
         },
         {
           "name": "presentation",
-          "type": "Presentation | undefined",
+          "type": "Presentation",
           "required": false
         },
         {
           "name": "regions",
-          "type": "readonly ReservedRegion[] | undefined",
+          "type": "readonly ReservedRegion[]",
           "required": false
         },
         {
@@ -5924,12 +5923,11 @@
       ],
       "propsFrom": "./dist/index.d.ts",
       "inheritedProps": {
-        "count": 113,
+        "count": 12,
         "from": [
           "ViewProps"
         ],
         "sources": [
-          "react-native@0.88.1 declarations",
           "react-native@0.88.1/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#GestureResponderHandlers"
         ]
       },
@@ -6103,12 +6101,11 @@
       ],
       "propsFrom": "./dist/components/AdaptivePaneHost.d.ts",
       "inheritedProps": {
-        "count": 113,
+        "count": 12,
         "from": [
           "ViewProps"
         ],
         "sources": [
-          "react-native@0.88.1 declarations",
           "react-native@0.88.1/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#GestureResponderHandlers"
         ]
       },
@@ -6172,12 +6169,12 @@
         },
         {
           "name": "className",
-          "type": "string | undefined",
+          "type": "string",
           "required": false
         },
         {
           "name": "container",
-          "type": "Rect | undefined",
+          "type": "Rect",
           "required": false
         },
         {
@@ -6187,32 +6184,32 @@
         },
         {
           "name": "detailClassName",
-          "type": "string | undefined",
+          "type": "string",
           "required": false
         },
         {
           "name": "features",
-          "type": "readonly FoldFeature[] | undefined",
+          "type": "readonly FoldFeature[]",
           "required": false
         },
         {
           "name": "includeOcclusions",
-          "type": "boolean | undefined",
+          "type": "boolean",
           "required": false
         },
         {
           "name": "inspectorClassName",
-          "type": "string | undefined",
+          "type": "string",
           "required": false
         },
         {
           "name": "isRTL",
-          "type": "boolean | undefined",
+          "type": "boolean",
           "required": false
         },
         {
           "name": "masterClassName",
-          "type": "string | undefined",
+          "type": "string",
           "required": false
         },
         {
@@ -6222,7 +6219,7 @@
         },
         {
           "name": "onDismissInspector",
-          "type": "(() => void) | undefined",
+          "type": "() => void",
           "required": false
         },
         {
@@ -6232,22 +6229,22 @@
         },
         {
           "name": "onPlanChange",
-          "type": "((plan: PanePlan) => void) | undefined",
+          "type": "(plan: PanePlan) => void",
           "required": false
         },
         {
           "name": "posture",
-          "type": "\"flat\" | \"book\" | \"tabletop\" | undefined",
+          "type": "PanePlanInput[\"posture\"]",
           "required": false
         },
         {
           "name": "presentation",
-          "type": "Presentation | undefined",
+          "type": "Presentation",
           "required": false
         },
         {
           "name": "regions",
-          "type": "readonly ReservedRegion[] | undefined",
+          "type": "readonly ReservedRegion[]",
           "required": false
         },
         {
@@ -6263,12 +6260,11 @@
       ],
       "propsFrom": "./dist/components/AdaptiveSplitView.d.ts",
       "inheritedProps": {
-        "count": 113,
+        "count": 12,
         "from": [
           "ViewProps"
         ],
         "sources": [
-          "react-native@0.88.1 declarations",
           "react-native@0.88.1/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#GestureResponderHandlers"
         ]
       },
@@ -6324,12 +6320,12 @@
       "props": [
         {
           "name": "className",
-          "type": "string | undefined",
+          "type": "string",
           "required": false
         },
         {
           "name": "compactPrimary",
-          "type": "boolean | undefined",
+          "type": "boolean",
           "required": false
         },
         {
@@ -6339,107 +6335,107 @@
         },
         {
           "name": "detail",
-          "type": "React.ReactNode",
+          "type": "ReactNode",
           "required": true
         },
         {
           "name": "detailClassName",
-          "type": "string | undefined",
+          "type": "string",
           "required": false
         },
         {
           "name": "detailConfig",
-          "type": "{ readonly minWidth: number; readonly minHeight?: number; }",
+          "type": "Detail",
           "required": true
         },
         {
           "name": "features",
-          "type": "readonly FoldFeature[] | undefined",
+          "type": "readonly FoldFeature[]",
           "required": false
         },
         {
           "name": "includeOcclusions",
-          "type": "boolean | undefined",
+          "type": "boolean",
           "required": false
         },
         {
           "name": "inspector",
-          "type": "React.ReactNode",
+          "type": "ReactNode",
           "required": false
         },
         {
           "name": "inspectorClassName",
-          "type": "string | undefined",
+          "type": "string",
           "required": false
         },
         {
           "name": "inspectorConfig",
-          "type": "Omit<{ readonly open: boolean; readonly preferredWidth: number; readonly minWidth: number; }, \"open\"> | undefined",
+          "type": "Omit<Inspector, \"open\">",
           "required": false
         },
         {
           "name": "inspectorOpen",
-          "type": "boolean | undefined",
+          "type": "boolean",
           "required": false
         },
         {
           "name": "isRTL",
-          "type": "boolean | undefined",
+          "type": "boolean",
           "required": false
         },
         {
           "name": "master",
-          "type": "React.ReactNode",
+          "type": "ReactNode",
           "required": true
         },
         {
           "name": "masterClassName",
-          "type": "string | undefined",
+          "type": "string",
           "required": false
         },
         {
           "name": "masterConfig",
-          "type": "Omit<{ readonly present: boolean; readonly openOnCompact?: boolean; readonly minWidth: number; readonly preferredWidth: number; readonly minHeight?: number; }, \"openOnCompact\">",
+          "type": "Omit<Master, \"openOnCompact\">",
           "required": true
         },
         {
           "name": "masterOpenOnCompact",
-          "type": "boolean | undefined",
+          "type": "boolean",
           "required": false
         },
         {
           "name": "onDismissInspector",
-          "type": "(() => void) | undefined",
+          "type": "() => void",
           "required": false
         },
         {
           "name": "onDismissMaster",
-          "type": "(() => void) | undefined",
+          "type": "() => void",
           "required": false
         },
         {
           "name": "onLayout",
-          "type": "((event: LayoutChangeEvent) => unknown) | undefined",
+          "type": "any",
           "required": false
         },
         {
           "name": "onPlanChange",
-          "type": "((plan: PanePlan) => void) | undefined",
+          "type": "(plan: PanePlan) => void",
           "required": false
         },
         {
           "name": "posture",
-          "type": "\"flat\" | \"book\" | \"tabletop\" | undefined",
+          "type": "PanePlanInput[\"posture\"]",
           "required": false
         },
         {
           "name": "presentation",
-          "type": "Presentation | undefined",
+          "type": "Presentation",
           "required": false
         },
         {
           "name": "regions",
-          "type": "readonly ReservedRegion[] | undefined",
+          "type": "readonly ReservedRegion[]",
           "required": false
         },
         {
@@ -6449,18 +6445,17 @@
         },
         {
           "name": "style",
-          "type": "____ViewStyleProp_Internal | undefined",
+          "type": "any",
           "required": false
         }
       ],
       "propsFrom": "./dist/components/SafeAreaFoldableLayout.d.ts",
       "inheritedProps": {
-        "count": 111,
+        "count": 12,
         "from": [
           "ViewProps"
         ],
         "sources": [
-          "react-native@0.88.1 declarations",
           "react-native@0.88.1/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#GestureResponderHandlers"
         ]
       },
@@ -6470,7 +6465,7 @@
       ],
       "example": {
         "status": "platform example; runtime verification pending",
-        "code": "import * as React from \"react\";\nimport { Text } from \"react-native\";\nimport { SafeAreaFoldableLayout as Component } from \"@nyc-tron/panes/SafeAreaFoldableLayout\";\n\n// Minimal controlled data. Connect callbacks to your app's Zustand store.\nconst props = {\n    \"container\": {x:0,y:0,width:800,height:600},\n    \"detail\": <Text>Example content</Text>,\n    \"detailConfig\": { \"minWidth\": 240 },\n    \"master\": <Text>Example content</Text>,\n    \"masterConfig\": { \"present\": false, \"minWidth\": 240, \"preferredWidth\": 240 },\n    \"safeAreaInsets\": { \"top\": 1, \"right\": 1, \"bottom\": 1, \"left\": 1 },\n} satisfies React.ComponentProps<typeof Component>;\n\nexport default function Example() {\n  return <Component {...props} />;\n}\n",
+        "code": "import * as React from \"react\";\nimport { Text } from \"react-native\";\nimport { SafeAreaFoldableLayout as Component } from \"@nyc-tron/panes/SafeAreaFoldableLayout\";\n\n// Minimal controlled data. Connect callbacks to your app's Zustand store.\nconst props = {\n    \"container\": {x:0,y:0,width:800,height:600},\n    \"detail\": <Text>Example content</Text>,\n    \"detailConfig\": { \"minWidth\": 240 },\n    \"master\": <Text>Example content</Text>,\n    \"masterConfig\": {  },\n    \"safeAreaInsets\": { \"top\": 1, \"right\": 1, \"bottom\": 1, \"left\": 1 },\n} satisfies React.ComponentProps<typeof Component>;\n\nexport default function Example() {\n  return <Component {...props} />;\n}\n",
         "limitations": []
       },
       "accessibility": [
@@ -6513,135 +6508,12 @@
         "pico": "not verified"
       },
       "platformEvidence": [],
-      "props": [
-        {
-          "name": "activityEnabled",
-          "type": "boolean | undefined",
-          "required": false
-        },
-        {
-          "name": "colorScheme",
-          "type": "\"light\" | \"dark\" | \"inherit\" | undefined",
-          "required": false
-        },
-        {
-          "name": "columnMetrics",
-          "type": "Partial<Record<\"minimumPrimaryColumnWidth\" | \"minimumSupplementaryColumnWidth\" | \"minimumInspectorColumnWidth\" | \"minimumSecondaryColumnWidth\" | \"maximumPrimaryColumnWidth\" | \"maximumSupplementaryColumnWidth\" | \"maximumInspectorColumnWidth\" | \"preferredPrimaryColumnWidthOrFraction\" | \"preferredSupplementaryColumnWidthOrFraction\" | \"preferredInspectorColumnWidthOrFraction\" | \"preferredSecondaryColumnWidthOrFraction\", number>> | undefined",
-          "required": false
-        },
-        {
-          "name": "container",
-          "type": "Rect | undefined",
-          "required": false
-        },
-        {
-          "name": "displayModeButtonVisibility",
-          "type": "\"always\" | \"never\" | \"automatic\" | undefined",
-          "required": false
-        },
-        {
-          "name": "features",
-          "type": "readonly FoldFeature[] | undefined",
-          "required": false
-        },
-        {
-          "name": "horizontalSafeAreaInsets",
-          "type": "\"expanded\" | \"always\" | \"never\" | undefined",
-          "required": false
-        },
-        {
-          "name": "includeOcclusions",
-          "type": "boolean | undefined",
-          "required": false
-        },
-        {
-          "name": "onCollapse",
-          "type": "Notify<Record<string, never>> | undefined",
-          "required": false
-        },
-        {
-          "name": "onDisplayModeWillChange",
-          "type": "Notify<{ currentDisplayMode: Mode; nextDisplayMode: Mode; }> | undefined",
-          "required": false
-        },
-        {
-          "name": "onExpand",
-          "type": "Notify<Record<string, never>> | undefined",
-          "required": false
-        },
-        {
-          "name": "onInspectorHide",
-          "type": "Notify<Record<string, never>> | undefined",
-          "required": false
-        },
-        {
-          "name": "orientation",
-          "type": "\"all\" | \"allButUpsideDown\" | \"portrait\" | \"portraitUp\" | \"portraitDown\" | \"landscape\" | \"landscapeLeft\" | \"landscapeRight\" | \"inherit\" | undefined",
-          "required": false
-        },
-        {
-          "name": "posture",
-          "type": "\"flat\" | \"book\" | \"tabletop\" | undefined",
-          "required": false
-        },
-        {
-          "name": "preferredDisplayMode",
-          "type": "Mode | undefined",
-          "required": false
-        },
-        {
-          "name": "preferredSplitBehavior",
-          "type": "\"automatic\" | \"tile\" | \"overlay\" | \"displace\" | undefined",
-          "required": false
-        },
-        {
-          "name": "presentsWithGesture",
-          "type": "boolean | undefined",
-          "required": false
-        },
-        {
-          "name": "primaryBackgroundStyle",
-          "type": "\"none\" | \"default\" | \"sidebar\" | undefined",
-          "required": false
-        },
-        {
-          "name": "primaryEdge",
-          "type": "\"leading\" | \"trailing\" | undefined",
-          "required": false
-        },
-        {
-          "name": "ref",
-          "type": "React.Ref<SplitHostCommands> | undefined",
-          "required": false
-        },
-        {
-          "name": "regions",
-          "type": "readonly ReservedRegion[] | undefined",
-          "required": false
-        },
-        {
-          "name": "showInspector",
-          "type": "boolean | undefined",
-          "required": false
-        },
-        {
-          "name": "showSecondaryToggleButton",
-          "type": "boolean | undefined",
-          "required": false
-        },
-        {
-          "name": "topColumnForCollapsing",
-          "type": "Destination | undefined",
-          "required": false
-        }
-      ],
+      "props": [],
       "propsFrom": "./dist/components/SplitView.d.ts",
       "inheritedProps": {
-        "count": 114,
+        "count": 0,
         "from": [],
-        "sources": [
-          "react-native@0.88.1 declarations"
-        ]
+        "sources": []
       },
       "otherContracts": [
         {

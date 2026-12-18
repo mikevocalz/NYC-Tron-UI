@@ -7,9 +7,7 @@ import {
   useEffect,
   useImperativeHandle,
   useRef,
-  type ComponentType,
   type ReactNode,
-  type Ref,
   type ReactElement,
 } from "react";
 import {
@@ -21,7 +19,6 @@ import {
   Text,
   View,
   type NativeSyntheticEvent,
-  type ViewProps,
 } from "react-native";
 import { createStore } from "zustand/vanilla";
 import { useStore } from "zustand";
@@ -30,124 +27,44 @@ import {
   type AdaptivePaneHostProps,
 } from "./AdaptivePaneHost.tsx";
 
-type Sidebar = "primary" | "supplementary";
-type Destination = Sidebar | "secondary";
-type Mode =
-  | "automatic"
-  | "secondaryOnly"
-  | "oneBesideSecondary"
-  | "twoBesideSecondary"
-  | "oneOverSecondary"
-  | "twoOverSecondary"
-  | "twoDisplaceSecondary";
-type MetricName = "Primary" | "Supplementary" | "Inspector" | "Secondary";
-type Metrics = Partial<
-  Record<
-    | `minimum${MetricName}ColumnWidth`
-    | `maximum${Exclude<MetricName, "Secondary">}ColumnWidth`
-    | `preferred${MetricName}ColumnWidthOrFraction`,
-    number
-  >
->;
-type Notify<T = Record<string, never>> = (
-  event: NativeSyntheticEvent<T>,
-) => void;
-export interface SplitHostCommands {
-  show(column: Destination): void;
-  hide(column: Sidebar): void;
-}
-export interface SplitViewProps
-  extends
-    ViewProps,
-    Pick<
-      AdaptivePaneHostProps,
-      "container" | "regions" | "features" | "posture" | "includeOcclusions"
-    > {
-  ref?: Ref<SplitHostCommands>;
-  activityEnabled?: boolean;
-  horizontalSafeAreaInsets?: "expanded" | "always" | "never";
-  columnMetrics?: Metrics;
-  topColumnForCollapsing?: Destination;
-  showInspector?: boolean;
-  onInspectorHide?: Notify;
-  onCollapse?: Notify;
-  onExpand?: Notify;
-  onDisplayModeWillChange?: Notify<{
-    currentDisplayMode: Mode;
-    nextDisplayMode: Mode;
-  }>;
-  primaryEdge?: "leading" | "trailing";
-  preferredDisplayMode?: Mode;
-  preferredSplitBehavior?: "automatic" | "tile" | "overlay" | "displace";
-  displayModeButtonVisibility?: "automatic" | "always" | "never";
-  showSecondaryToggleButton?: boolean;
-  presentsWithGesture?: boolean;
-  primaryBackgroundStyle?: "default" | "none" | "sidebar";
-  orientation?:
-    | "all"
-    | "allButUpsideDown"
-    | "portrait"
-    | "portraitUp"
-    | "portraitDown"
-    | "landscape"
-    | "landscapeLeft"
-    | "landscapeRight"
-    | "inherit";
-  colorScheme?: "inherit" | "dark" | "light";
-}
-export interface SplitViewColumnProps {
-  children?: ReactNode;
-  header?: object;
-}
-export interface SplitViewContentProps {
-  header?: object;
-  stackIntegration?: boolean;
-}
-type Navigator = ((props: SplitViewProps) => ReactElement) & {
-  Column: ComponentType<SplitViewColumnProps>;
-  Content: ComponentType<SplitViewContentProps>;
-  Inspector: ComponentType<SplitViewColumnProps>;
-};
+import { Slot, router } from "expo-router";
+import {
+  SplitView as Expo,
+  type SplitViewProps as ExpoProps,
+  type SplitViewColumnProps,
+  type SplitViewContentProps,
+  type SplitViewHeader,
+} from "expo-router/unstable-split-view";
+import {
+  Stack,
+  type SplitDisplayMode as Mode,
+  type SplitNavigableColumn as Destination,
+  type SplitSidebarColumn as Sidebar,
+  type SplitHostCommands,
+} from "react-native-screens";
+import { SafeAreaView, SafeAreaProvider } from "react-native-safe-area-context";
+import * as api from "expo-screen-orientation";
 
-// Metro resolves these optional peers only for this entry point. The package
-// barrel and AdaptiveSplitView remain usable without an Expo installation.
-declare function require(id: "expo-router/unstable-split-view"): {
-  SplitView: Navigator;
+// The public types track the installed SDK. Only Android fold inputs extend Expo.
+export type {
+  SplitViewColumnProps,
+  SplitViewContentProps,
+  SplitViewHeader,
+  SplitHostCommands,
 };
-declare function require(id: "expo-router"): {
-  Slot: ComponentType<{ activityEnabled?: boolean }>;
-  router: { canGoBack(): boolean };
-};
-declare function require(id: "react-native-screens"): {
-  Stack: {
-    Host: ComponentType<ViewProps & { colorScheme?: string }>;
-    Screen: ComponentType<
-      ViewProps & { screenKey: string; activityMode: string }
-    >;
-    HeaderConfig: ComponentType<object>;
-  };
-};
-declare function require(id: "react-native-safe-area-context"): {
-  SafeAreaView: ComponentType<ViewProps & { edges: string[] }>;
-  SafeAreaProvider: ComponentType<ViewProps>;
-};
-declare function require(id: "expo-screen-orientation"): {
-  OrientationLock: Record<string, number>;
-  getPlatformOrientationLockAsync(): Promise<object>;
-  lockPlatformAsync(value: object): Promise<void>;
-  lockAsync(value: number): Promise<void>;
-};
-const { SplitView: Expo } = require("expo-router/unstable-split-view");
-const { Slot, router } = require("expo-router");
-const {
-  SafeAreaView,
-  SafeAreaProvider,
-} = require("react-native-safe-area-context");
+export type SplitViewProps = ExpoProps &
+  Pick<
+    AdaptivePaneHostProps,
+    "container" | "features" | "posture" | "regions" | "includeOcclusions"
+  >;
+type Navigator = ((props: SplitViewProps) => ReactElement) &
+  Pick<typeof Expo, "Column" | "Content" | "Inspector">;
+type Notify<T> = (event: NativeSyntheticEvent<T>) => void;
 const Nested = createContext(false);
 
 function pane(
   content: ReactNode,
-  header: object | undefined,
+  header: SplitViewHeader | undefined,
   key: string,
   inset: boolean,
   scheme: SplitViewProps["colorScheme"],
@@ -158,7 +75,6 @@ function pane(
     </SafeAreaView>
   );
   if (Platform.OS !== "android" || !header) return body;
-  const { Stack } = require("react-native-screens");
   return (
     <Stack.Host colorScheme={scheme}>
       <Stack.Screen screenKey={key} activityMode="attached">
@@ -185,18 +101,21 @@ let orientationQueue = Promise.resolve();
 function useOrientation(value: SplitViewProps["orientation"]) {
   useEffect(() => {
     if (Platform.OS !== "android" || !value || value === "inherit") return;
-    const api = require("expo-screen-orientation");
-    const key = {
-      all: "ALL",
-      allButUpsideDown: "DEFAULT",
-      portrait: "PORTRAIT",
-      portraitUp: "PORTRAIT_UP",
-      portraitDown: "PORTRAIT_DOWN",
-      landscape: "LANDSCAPE",
-      landscapeLeft: "LANDSCAPE_LEFT",
-      landscapeRight: "LANDSCAPE_RIGHT",
-    }[value];
-    let before: object | undefined;
+    const key = (
+      {
+        all: "ALL",
+        allButUpsideDown: "DEFAULT",
+        portrait: "PORTRAIT",
+        portraitUp: "PORTRAIT_UP",
+        portraitDown: "PORTRAIT_DOWN",
+        landscape: "LANDSCAPE",
+        landscapeLeft: "LANDSCAPE_LEFT",
+        landscapeRight: "LANDSCAPE_RIGHT",
+      } as const
+    )[value];
+    let before:
+      | Awaited<ReturnType<typeof api.getPlatformOrientationLockAsync>>
+      | undefined;
     let mounted = true;
     orientationQueue = orientationQueue
       .then(async () => {
@@ -333,7 +252,10 @@ function AndroidSplit({
         ? preferredSplitBehavior
         : "tile";
   const available = host.container?.width ?? width;
-  function sizes(key: Exclude<MetricName, "Secondary">, present: boolean) {
+  function sizes(
+    key: "Primary" | "Supplementary" | "Inspector",
+    present: boolean,
+  ) {
     const minWidth = metrics[`minimum${key}ColumnWidth`] ?? 260;
     const max = Math.max(
       minWidth,

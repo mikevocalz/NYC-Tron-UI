@@ -2244,16 +2244,19 @@
           },
           "symbols": {
             "SplitHostCommands": [
-              "@nyc-tron/panes/dist/components/SplitView.d.ts#SplitHostCommands"
+              "react-native-screens@5.0.0-beta.2/lib/typescript/components/split/SplitHost.types.d.ts#SplitHostCommands"
             ],
             "SplitView": [
               "@nyc-tron/panes/dist/components/SplitView.d.ts#SplitView"
             ],
             "SplitViewColumnProps": [
-              "@nyc-tron/panes/dist/components/SplitView.d.ts#SplitViewColumnProps"
+              "expo-router@59.0.4/build/split-view/elements.d.ts#SplitViewColumnProps"
             ],
             "SplitViewContentProps": [
-              "@nyc-tron/panes/dist/components/SplitView.d.ts#SplitViewContentProps"
+              "expo-router@59.0.4/build/split-view/elements.d.ts#SplitViewContentProps"
+            ],
+            "SplitViewHeader": [
+              "expo-router@59.0.4/build/split-view/elements.d.ts#SplitViewHeader"
             ],
             "SplitViewProps": [
               "@nyc-tron/panes/dist/components/SplitView.d.ts#SplitViewProps"
@@ -11038,7 +11041,7 @@
         "@nyc-tron/panes/dist/components/AdaptivePaneHost.d.ts#Master",
         "@nyc-tron/panes/dist/components/split-presentation.d.ts#Presentation",
         "@types/react@19.3.0/index.d.ts#React.ReactNode",
-        "react-native@0.88.1/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#ViewProps",
+        "react-native@0.89.1/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#ViewProps",
         "typescript@6.0.3/lib/lib.es5.d.ts#Omit"
       ]
     },
@@ -11148,78 +11151,22 @@
       ],
       "references": [
         "@nyc-tron/panes/dist/components/AdaptivePaneHost.d.ts#AdaptivePaneHostProps",
-        "react-native@0.88.1/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#ViewProps",
-        "react-native@0.88.1/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#onLayout",
-        "react-native@0.88.1/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#style",
+        "react-native@0.89.1/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#ViewProps",
+        "react-native@0.89.1/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#onLayout",
+        "react-native@0.89.1/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#style",
         "typescript@6.0.3/lib/lib.es5.d.ts#NonNullable",
         "typescript@6.0.3/lib/lib.es5.d.ts#Omit"
       ]
     },
-    "@nyc-tron/panes/dist/components/SplitView.d.ts#Destination": {
-      "signatures": [
-        "type Destination = Sidebar | \"secondary\";"
-      ],
-      "references": [
-        "@nyc-tron/panes/dist/components/SplitView.d.ts#Sidebar"
-      ]
-    },
-    "@nyc-tron/panes/dist/components/SplitView.d.ts#MetricName": {
-      "signatures": [
-        "type MetricName = \"Primary\" | \"Supplementary\" | \"Inspector\" | \"Secondary\";"
-      ],
-      "references": []
-    },
-    "@nyc-tron/panes/dist/components/SplitView.d.ts#Metrics": {
-      "signatures": [
-        "type Metrics = Partial<Record<`minimum${MetricName}ColumnWidth` | `maximum${Exclude<MetricName, \"Secondary\">}ColumnWidth` | `preferred${MetricName}ColumnWidthOrFraction`, number>>;"
-      ],
-      "references": [
-        "@nyc-tron/panes/dist/components/SplitView.d.ts#MetricName",
-        "typescript@6.0.3/lib/lib.es5.d.ts#Exclude",
-        "typescript@6.0.3/lib/lib.es5.d.ts#Partial",
-        "typescript@6.0.3/lib/lib.es5.d.ts#Record"
-      ]
-    },
-    "@nyc-tron/panes/dist/components/SplitView.d.ts#Mode": {
-      "signatures": [
-        "type Mode = \"automatic\" | \"secondaryOnly\" | \"oneBesideSecondary\" | \"twoBesideSecondary\" | \"oneOverSecondary\" | \"twoOverSecondary\" | \"twoDisplaceSecondary\";"
-      ],
-      "references": []
-    },
     "@nyc-tron/panes/dist/components/SplitView.d.ts#Navigator": {
       "signatures": [
-        "type Navigator = ((props: SplitViewProps) => ReactElement) & {\n    Column: ComponentType<SplitViewColumnProps>;\n    Content: ComponentType<SplitViewContentProps>;\n    Inspector: ComponentType<SplitViewColumnProps>;\n};"
+        "type Navigator = ((props: SplitViewProps) => ReactElement) & Pick<typeof Expo, \"Column\" | \"Content\" | \"Inspector\">;"
       ],
       "references": [
-        "@nyc-tron/panes/dist/components/SplitView.d.ts#SplitViewColumnProps",
-        "@nyc-tron/panes/dist/components/SplitView.d.ts#SplitViewContentProps",
         "@nyc-tron/panes/dist/components/SplitView.d.ts#SplitViewProps",
-        "@types/react@19.3.0/index.d.ts#React.ComponentType",
-        "@types/react@19.3.0/index.d.ts#React.ReactElement"
-      ]
-    },
-    "@nyc-tron/panes/dist/components/SplitView.d.ts#Notify": {
-      "signatures": [
-        "type Notify<T = Record<string, never>> = (event: NativeSyntheticEvent<T>) => void;"
-      ],
-      "references": [
-        "react-native@0.88.1/types_generated/Libraries/Types/CoreEventTypes.d.ts#NativeSyntheticEvent",
-        "typescript@6.0.3/lib/lib.es5.d.ts#Record"
-      ]
-    },
-    "@nyc-tron/panes/dist/components/SplitView.d.ts#Sidebar": {
-      "signatures": [
-        "type Sidebar = \"primary\" | \"supplementary\";"
-      ],
-      "references": []
-    },
-    "@nyc-tron/panes/dist/components/SplitView.d.ts#SplitHostCommands": {
-      "signatures": [
-        "export interface SplitHostCommands {\n    show(column: Destination): void;\n    hide(column: Sidebar): void;\n}"
-      ],
-      "references": [
-        "@nyc-tron/panes/dist/components/SplitView.d.ts#Destination",
-        "@nyc-tron/panes/dist/components/SplitView.d.ts#Sidebar"
+        "@types/react@19.3.0/index.d.ts#React.ReactElement",
+        "expo-router@59.0.4/build/split-view/split-view.d.ts#SplitView",
+        "typescript@6.0.3/lib/lib.es5.d.ts#Pick"
       ]
     },
     "@nyc-tron/panes/dist/components/SplitView.d.ts#SplitView": {
@@ -11230,33 +11177,13 @@
         "@nyc-tron/panes/dist/components/SplitView.d.ts#Navigator"
       ]
     },
-    "@nyc-tron/panes/dist/components/SplitView.d.ts#SplitViewColumnProps": {
-      "signatures": [
-        "export interface SplitViewColumnProps {\n    children?: ReactNode;\n    header?: object;\n}"
-      ],
-      "references": [
-        "@types/react@19.3.0/index.d.ts#React.ReactNode"
-      ]
-    },
-    "@nyc-tron/panes/dist/components/SplitView.d.ts#SplitViewContentProps": {
-      "signatures": [
-        "export interface SplitViewContentProps {\n    header?: object;\n    stackIntegration?: boolean;\n}"
-      ],
-      "references": []
-    },
     "@nyc-tron/panes/dist/components/SplitView.d.ts#SplitViewProps": {
       "signatures": [
-        "export interface SplitViewProps extends ViewProps, Pick<AdaptivePaneHostProps, \"container\" | \"regions\" | \"features\" | \"posture\" | \"includeOcclusions\"> {\n    ref?: Ref<SplitHostCommands>;\n    activityEnabled?: boolean;\n    horizontalSafeAreaInsets?: \"expanded\" | \"always\" | \"never\";\n    columnMetrics?: Metrics;\n    topColumnForCollapsing?: Destination;\n    showInspector?: boolean;\n    onInspectorHide?: Notify;\n    onCollapse?: Notify;\n    onExpand?: Notify;\n    onDisplayModeWillChange?: Notify<{\n        currentDisplayMode: Mode;\n        nextDisplayMode: Mode;\n    }>;\n    primaryEdge?: \"leading\" | \"trailing\";\n    preferredDisplayMode?: Mode;\n    preferredSplitBehavior?: \"automatic\" | \"tile\" | \"overlay\" | \"displace\";\n    displayModeButtonVisibility?: \"automatic\" | \"always\" | \"never\";\n    showSecondaryToggleButton?: boolean;\n    presentsWithGesture?: boolean;\n    primaryBackgroundStyle?: \"default\" | \"none\" | \"sidebar\";\n    orientation?: \"all\" | \"allButUpsideDown\" | \"portrait\" | \"portraitUp\" | \"portraitDown\" | \"landscape\" | \"landscapeLeft\" | \"landscapeRight\" | \"inherit\";\n    colorScheme?: \"inherit\" | \"dark\" | \"light\";\n}"
+        "export type SplitViewProps = ExpoProps & Pick<AdaptivePaneHostProps, \"container\" | \"features\" | \"posture\" | \"regions\" | \"includeOcclusions\">;"
       ],
       "references": [
         "@nyc-tron/panes/dist/components/AdaptivePaneHost.d.ts#AdaptivePaneHostProps",
-        "@nyc-tron/panes/dist/components/SplitView.d.ts#Destination",
-        "@nyc-tron/panes/dist/components/SplitView.d.ts#Metrics",
-        "@nyc-tron/panes/dist/components/SplitView.d.ts#Mode",
-        "@nyc-tron/panes/dist/components/SplitView.d.ts#Notify",
-        "@nyc-tron/panes/dist/components/SplitView.d.ts#SplitHostCommands",
-        "@types/react@19.3.0/index.d.ts#React.Ref",
-        "react-native@0.88.1/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#ViewProps",
+        "expo-router@59.0.4/build/split-view/split-view.d.ts#SplitViewProps",
         "typescript@6.0.3/lib/lib.es5.d.ts#Pick"
       ]
     },
@@ -20662,6 +20589,51 @@
         "interface RefObject<T> {\n    current: T;\n}"
       ]
     },
+    "expo-router@59.0.4/build/split-view/elements.d.ts#SplitViewColumnProps": {
+      "package": "expo-router",
+      "version": "59.0.4",
+      "file": "build/split-view/elements.d.ts",
+      "symbol": "SplitViewColumnProps",
+      "signatures": [
+        "export interface SplitViewColumnProps {\n    children?: React.ReactNode;\n    header?: SplitViewHeader;\n}"
+      ]
+    },
+    "expo-router@59.0.4/build/split-view/elements.d.ts#SplitViewContentProps": {
+      "package": "expo-router",
+      "version": "59.0.4",
+      "file": "build/split-view/elements.d.ts",
+      "symbol": "SplitViewContentProps",
+      "signatures": [
+        "export interface SplitViewContentProps {\n    header?: SplitViewHeader;\n    stackIntegration?: boolean;\n}"
+      ]
+    },
+    "expo-router@59.0.4/build/split-view/elements.d.ts#SplitViewHeader": {
+      "package": "expo-router",
+      "version": "59.0.4",
+      "file": "build/split-view/elements.d.ts",
+      "symbol": "SplitViewHeader",
+      "signatures": [
+        "export type SplitViewHeader = ComponentProps<typeof StackV5.HeaderConfig>;"
+      ]
+    },
+    "expo-router@59.0.4/build/split-view/split-view.d.ts#SplitView": {
+      "package": "expo-router",
+      "version": "59.0.4",
+      "file": "build/split-view/split-view.d.ts",
+      "symbol": "SplitView",
+      "signatures": [
+        "SplitView: typeof SplitViewNavigator & {\n    Column: typeof SplitViewColumn;\n    Content: typeof SplitViewContent;\n    Inspector: typeof SplitViewInspector;\n}"
+      ]
+    },
+    "expo-router@59.0.4/build/split-view/split-view.d.ts#SplitViewProps": {
+      "package": "expo-router",
+      "version": "59.0.4",
+      "file": "build/split-view/split-view.d.ts",
+      "symbol": "SplitViewProps",
+      "signatures": [
+        "export interface SplitViewProps extends Omit<SplitHostProps, 'children'> {\n    children?: ReactNode;\n    activityEnabled?: boolean;\n    horizontalSafeAreaInsets?: 'expanded' | 'always' | 'never';\n}"
+      ]
+    },
     "react-native-gesture-handler@3.5.0/lib/typescript/index.d.ts#$module": {
       "package": "react-native-gesture-handler",
       "version": "3.5.0",
@@ -20685,6 +20657,15 @@
       "symbol": "PinchGesture",
       "signatures": [
         "export type PinchGesture = SingleGesture<PinchGestureProperties, PinchHandlerData, PinchExtendedHandlerData>;"
+      ]
+    },
+    "react-native-screens@5.0.0-beta.2/lib/typescript/components/split/SplitHost.types.d.ts#SplitHostCommands": {
+      "package": "react-native-screens",
+      "version": "5.0.0-beta.2",
+      "file": "lib/typescript/components/split/SplitHost.types.d.ts",
+      "symbol": "SplitHostCommands",
+      "signatures": [
+        "export type SplitHostCommands = {\n    show: (column: SplitNavigableColumn) => void;\n    hide: (column: SplitSidebarColumn) => void;\n};"
       ]
     },
     "react-native@0.88.1/src/types/globals.d.ts#global.File": {
@@ -20788,24 +20769,6 @@
       "symbol": "ViewProps",
       "signatures": [
         "export interface ViewProps extends Readonly<Omit<DirectEventProps, keyof GestureResponderHandlers | keyof MouseEventProps | keyof PointerEventProps | keyof FocusEventProps | keyof KeyEventProps | keyof TouchEventProps | keyof ViewPropsAndroid | keyof ViewPropsIOS | keyof AccessibilityProps | keyof ViewBaseProps | keyof {}> & Omit<GestureResponderHandlers, keyof MouseEventProps | keyof PointerEventProps | keyof FocusEventProps | keyof KeyEventProps | keyof TouchEventProps | keyof ViewPropsAndroid | keyof ViewPropsIOS | keyof AccessibilityProps | keyof ViewBaseProps | keyof {}> & Omit<MouseEventProps, keyof PointerEventProps | keyof FocusEventProps | keyof KeyEventProps | keyof TouchEventProps | keyof ViewPropsAndroid | keyof ViewPropsIOS | keyof AccessibilityProps | keyof ViewBaseProps | keyof {}> & Omit<PointerEventProps, keyof FocusEventProps | keyof KeyEventProps | keyof TouchEventProps | keyof ViewPropsAndroid | keyof ViewPropsIOS | keyof AccessibilityProps | keyof ViewBaseProps | keyof {}> & Omit<FocusEventProps, keyof KeyEventProps | keyof TouchEventProps | keyof ViewPropsAndroid | keyof ViewPropsIOS | keyof AccessibilityProps | keyof ViewBaseProps | keyof {}> & Omit<KeyEventProps, keyof TouchEventProps | keyof ViewPropsAndroid | keyof ViewPropsIOS | keyof AccessibilityProps | keyof ViewBaseProps | keyof {}> & Omit<TouchEventProps, keyof ViewPropsAndroid | keyof ViewPropsIOS | keyof AccessibilityProps | keyof ViewBaseProps | keyof {}> & Omit<ViewPropsAndroid, keyof ViewPropsIOS | keyof AccessibilityProps | keyof ViewBaseProps | keyof {}> & Omit<ViewPropsIOS, keyof AccessibilityProps | keyof ViewBaseProps | keyof {}> & Omit<AccessibilityProps, keyof ViewBaseProps | keyof {}> & Omit<ViewBaseProps, keyof {}>> {\n}"
-      ]
-    },
-    "react-native@0.88.1/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#onLayout": {
-      "package": "react-native",
-      "version": "0.88.1",
-      "file": "types_generated/Libraries/Components/View/ViewPropTypes.d.ts",
-      "symbol": "onLayout",
-      "signatures": [
-        "onLayout?: ((event: LayoutChangeEvent) => unknown) | undefined;"
-      ]
-    },
-    "react-native@0.88.1/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#style": {
-      "package": "react-native",
-      "version": "0.88.1",
-      "file": "types_generated/Libraries/Components/View/ViewPropTypes.d.ts",
-      "symbol": "style",
-      "signatures": [
-        "style?: ViewStyleProp | undefined;"
       ]
     },
     "react-native@0.88.1/types_generated/Libraries/Image/ImageProps.d.ts#ImageSourcePropType": {
@@ -20918,13 +20881,31 @@
         "export type GestureResponderEvent = ResponderSyntheticEvent<NativeTouchEvent>;"
       ]
     },
-    "react-native@0.88.1/types_generated/Libraries/Types/CoreEventTypes.d.ts#NativeSyntheticEvent": {
+    "react-native@0.89.1/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#ViewProps": {
       "package": "react-native",
-      "version": "0.88.1",
-      "file": "types_generated/Libraries/Types/CoreEventTypes.d.ts",
-      "symbol": "NativeSyntheticEvent",
+      "version": "0.89.1",
+      "file": "types_generated/Libraries/Components/View/ViewPropTypes.d.ts",
+      "symbol": "ViewProps",
       "signatures": [
-        "export type NativeSyntheticEvent<T> = Readonly<{\n    bubbles: boolean | undefined;\n    cancelable: boolean | undefined;\n    currentTarget: number | HostInstance;\n    defaultPrevented: boolean | undefined;\n    dispatchConfig: Readonly<{\n        registrationName: string;\n    }>;\n    eventPhase: number | undefined;\n    preventDefault: () => void;\n    isDefaultPrevented: () => boolean;\n    stopPropagation: () => void;\n    isPropagationStopped: () => boolean;\n    isTrusted: boolean | undefined;\n    nativeEvent: T;\n    persist: () => void;\n    target: (number | undefined) | HostInstance;\n    timeStamp: number;\n    type: string | undefined;\n}>;"
+        "export interface ViewProps extends Readonly<Omit<DirectEventProps, keyof GestureResponderHandlers | keyof MouseEventProps | keyof PointerEventProps | keyof FocusEventProps | keyof KeyEventProps | keyof TouchEventProps | keyof ViewPropsAndroid | keyof ViewPropsIOS | keyof AccessibilityProps | keyof ViewBaseProps | keyof {}> & Omit<GestureResponderHandlers, keyof MouseEventProps | keyof PointerEventProps | keyof FocusEventProps | keyof KeyEventProps | keyof TouchEventProps | keyof ViewPropsAndroid | keyof ViewPropsIOS | keyof AccessibilityProps | keyof ViewBaseProps | keyof {}> & Omit<MouseEventProps, keyof PointerEventProps | keyof FocusEventProps | keyof KeyEventProps | keyof TouchEventProps | keyof ViewPropsAndroid | keyof ViewPropsIOS | keyof AccessibilityProps | keyof ViewBaseProps | keyof {}> & Omit<PointerEventProps, keyof FocusEventProps | keyof KeyEventProps | keyof TouchEventProps | keyof ViewPropsAndroid | keyof ViewPropsIOS | keyof AccessibilityProps | keyof ViewBaseProps | keyof {}> & Omit<FocusEventProps, keyof KeyEventProps | keyof TouchEventProps | keyof ViewPropsAndroid | keyof ViewPropsIOS | keyof AccessibilityProps | keyof ViewBaseProps | keyof {}> & Omit<KeyEventProps, keyof TouchEventProps | keyof ViewPropsAndroid | keyof ViewPropsIOS | keyof AccessibilityProps | keyof ViewBaseProps | keyof {}> & Omit<TouchEventProps, keyof ViewPropsAndroid | keyof ViewPropsIOS | keyof AccessibilityProps | keyof ViewBaseProps | keyof {}> & Omit<ViewPropsAndroid, keyof ViewPropsIOS | keyof AccessibilityProps | keyof ViewBaseProps | keyof {}> & Omit<ViewPropsIOS, keyof AccessibilityProps | keyof ViewBaseProps | keyof {}> & Omit<AccessibilityProps, keyof ViewBaseProps | keyof {}> & Omit<ViewBaseProps, keyof {}>> {\n}"
+      ]
+    },
+    "react-native@0.89.1/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#onLayout": {
+      "package": "react-native",
+      "version": "0.89.1",
+      "file": "types_generated/Libraries/Components/View/ViewPropTypes.d.ts",
+      "symbol": "onLayout",
+      "signatures": [
+        "onLayout?: ((event: LayoutChangeEvent) => unknown) | undefined;"
+      ]
+    },
+    "react-native@0.89.1/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#style": {
+      "package": "react-native",
+      "version": "0.89.1",
+      "file": "types_generated/Libraries/Components/View/ViewPropTypes.d.ts",
+      "symbol": "style",
+      "signatures": [
+        "style?: ViewStyleProp | undefined;"
       ]
     },
     "typescript@6.0.3/lib/lib.dom.d.ts#AbortSignal": {

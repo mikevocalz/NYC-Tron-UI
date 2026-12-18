@@ -50,7 +50,7 @@
   "inputs": [
     {
       "path": "docs/api-signatures.json",
-      "sha256": "cd3b5874fe7a8ac34b44b93732748dcbf416fb5b35657c86d8f7887e6a424319"
+      "sha256": "c13c8f065a7fe5e60c05ea4950d96a1a9ed1d0301741f28c0066439dec7470e4"
     },
     {
       "path": "docs/api-signatures-windows.json",
@@ -71,7 +71,7 @@
   ],
   "summary": {
     "packageCount": 21,
-    "publicSymbolExportCount": 1896,
+    "publicSymbolExportCount": 1897,
     "componentCount": 217,
     "declarationIdentityCount": 195,
     "proposedStable": 10,
@@ -16714,27 +16714,6 @@
       ]
     },
     {
-      "declarationIdentity": "@nyc-tron/panes/dist/components/SplitView.d.ts#SplitHostCommands",
-      "reason": "type-only declaration",
-      "exports": [
-        "@nyc-tron/panes/SplitView#SplitHostCommands"
-      ]
-    },
-    {
-      "declarationIdentity": "@nyc-tron/panes/dist/components/SplitView.d.ts#SplitViewColumnProps",
-      "reason": "type-only declaration",
-      "exports": [
-        "@nyc-tron/panes/SplitView#SplitViewColumnProps"
-      ]
-    },
-    {
-      "declarationIdentity": "@nyc-tron/panes/dist/components/SplitView.d.ts#SplitViewContentProps",
-      "reason": "type-only declaration",
-      "exports": [
-        "@nyc-tron/panes/SplitView#SplitViewContentProps"
-      ]
-    },
-    {
       "declarationIdentity": "@nyc-tron/panes/dist/components/SplitView.d.ts#SplitViewProps",
       "reason": "type-only declaration",
       "exports": [
@@ -23146,6 +23125,34 @@
       "exports": [
         "@nyc-tron/windows-fluent#validateWindowsNavigationState",
         "@nyc-tron/windows-fluent/types#validateWindowsNavigationState"
+      ]
+    },
+    {
+      "declarationIdentity": "expo-router@59.0.4/build/split-view/elements.d.ts#SplitViewColumnProps",
+      "reason": "external type-only declaration; not a React component value",
+      "exports": [
+        "@nyc-tron/panes/SplitView#SplitViewColumnProps"
+      ]
+    },
+    {
+      "declarationIdentity": "expo-router@59.0.4/build/split-view/elements.d.ts#SplitViewContentProps",
+      "reason": "external type-only declaration; not a React component value",
+      "exports": [
+        "@nyc-tron/panes/SplitView#SplitViewContentProps"
+      ]
+    },
+    {
+      "declarationIdentity": "expo-router@59.0.4/build/split-view/elements.d.ts#SplitViewHeader",
+      "reason": "external type-only declaration; not a React component value",
+      "exports": [
+        "@nyc-tron/panes/SplitView#SplitViewHeader"
+      ]
+    },
+    {
+      "declarationIdentity": "react-native-screens@5.0.0-beta.2/lib/typescript/components/split/SplitHost.types.d.ts#SplitHostCommands",
+      "reason": "external type-only declaration; not a React component value",
+      "exports": [
+        "@nyc-tron/panes/SplitView#SplitHostCommands"
       ]
     }
   ],
