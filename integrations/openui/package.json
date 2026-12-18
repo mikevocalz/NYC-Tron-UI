@@ -1,0 +1,59 @@
+{
+  "name": "@nyc-tron/openui",
+  "version": "0.1.0",
+  "private": true,
+  "license": "MIT",
+  "type": "module",
+  "sideEffects": false,
+  "description": "Optional OpenUI Lang streaming renderer for NYC-Tron UI",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/mikevocalz/NYC-Tron-UI.git",
+    "directory": "integrations/openui"
+  },
+  "exports": {
+    "./schema": {
+      "types": "./dist/schema.d.ts",
+      "default": "./dist/schema.js"
+    },
+    "./library": {
+      "types": "./dist/library.d.ts",
+      "default": "./dist/library.js"
+    },
+    "./StreamingResponse": {
+      "types": "./dist/StreamingResponse.d.ts",
+      "default": "./dist/StreamingResponse.js"
+    }
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "DEMO.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "node --experimental-strip-types --test tests/*.test.mjs",
+    "prepack": "pnpm build"
+  },
+  "dependencies": {
+    "@openuidev/lang-core": "1.3.1",
+    "@openuidev/react-lang": "1.3.1",
+    "zod": "4.6.7"
+  },
+  "peerDependencies": {
+    "@nyc-tron/ui": "^2.0.0",
+    "react": ">=19.0.0",
+    "react-native": ">=0.88.0"
+  },
+  "devDependencies": {
+    "@nyc-tron/ui": "link:../../packages/ui",
+    "@types/react": "19.3.0",
+    "react": "19.3.0",
+    "react-dom": "19.3.0",
+    "react-native": "0.88.1",
+    "typescript": "6.0.3"
+  },
+  "packageManager": "pnpm@12.18.0"
+}

@@ -44,6 +44,16 @@ packages you import. In `@nyc-tron/ui`, every peer other than `react` and
 peer mismatch. The Windows packages sit on the React Native 0.85 lane and
 cannot share an app with the 0.88 packages.
 
+Install only the packages required by reachable components and their peers.
+Use [the installation guide](../../docs/INSTALLATION.md) for package selection,
+published prerelease URLs, source registry tradeoffs and v2 candidate status.
+
+For AI chat, the separately scoped [OpenUI preview](../../integrations/openui/README.md)
+requires a locally built matching v2 UI peer, not a published rc.3 package.
+Use its `/schema` on the server and guarded `/StreamingResponse` on the client.
+Do not add OpenUI to regular UI dependencies, promise unsupported model widgets,
+or dispatch an action without host authorization.
+
 ## Import one component per subpath
 
 ```tsx
@@ -88,6 +98,11 @@ import { Dialog } from "@nyc-tron/ui/components/overlays/Dialog";
   React Native styles.
 - `themeCssVariables(theme)` from `@nyc-tron/core/theme` returns the
   variables for a validated theme object.
+
+- See the [styling guide](../../docs/STYLING.md) for native `style` props and
+  Unistyles. Unistyles is not required; use it only where the component has the
+  style contract you need. It does not resolve Tailwind classes and full
+  class-free parity (including OpenUI) is not qualified.
 
 ## State
 

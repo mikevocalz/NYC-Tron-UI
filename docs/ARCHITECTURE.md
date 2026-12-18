@@ -60,6 +60,18 @@ differ; NYC-Tron receives semantic classes at the consuming app boundary.
   `packages/windows-fluent/rnw-fabric` outside the tooling's
   `packages/*` scan; release.yml packs and checks it separately.
 
+### Optional generative UI
+
+`@nyc-tron/openui` is a source-only, independent integration preview. It
+depends on the existing UI component subpaths, upstream OpenUI Lang and
+React Lang; ordinary Tron components have no dependency on this renderer.
+The server generates a typed vocabulary and the host streams raw language
+to the client. The guarded renderer maps the six registered contracts to
+Tron presentation and passes only permitted explicit action IDs back to the
+host. It does not own model SDKs, routes, auth or chat persistence. Keep
+app-owned themes and native renderer boundaries; see
+[OpenUI](../integrations/openui/README.md) and [styling](STYLING.md).
+
 ### Component API
 
 Every reusable component supplies accessibility semantics and supported slots:

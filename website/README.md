@@ -1,7 +1,7 @@
 # NYC-Tron documentation
 
 This private documentation application builds one permalink for each public
-component in `docs/library/components.json`, plus nine guides. The site uses
+component in `docs/library/components.json`, plus ten guides. The site uses
 Tron's existing semantic web primitives and real React Native Web controls.
 Its Tailwind theme belongs only to this app. The private host uses Tailwind’s
 documented important import flag so utility recipes take precedence over React
@@ -19,6 +19,7 @@ npm --prefix website start
 Open `http://127.0.0.1:4173`. Routes are static entry documents with lazy-loaded
 per-component data, so the initial app does not download every props table.
 The current bundle is built from the workspace's real component sources.
+The installation guide distinguishes published tarballs, source candidates and individual source-copy components. The OpenUI guide describes the separate source preview without adding it to the release catalog.
 Native-only component examples name their required host; the docs do not
 mount Windows or AppKit native controls in a web fallback.
 
