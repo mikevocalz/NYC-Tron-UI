@@ -50,7 +50,7 @@
   "inputs": [
     {
       "path": "docs/api-signatures.json",
-      "sha256": "b45f117380685157316e2a9106bd62d9bbee8bc9d52cfccce62910f6fe074308"
+      "sha256": "8ed3306771db8f2e80dc82fb23e4ace5e29c357baef4d4123bf6a9545009e13c"
     },
     {
       "path": "docs/api-signatures-windows.json",
@@ -62,7 +62,7 @@
     },
     {
       "path": "docs/api-surface.json",
-      "sha256": "162b55d8b44189ba68325f7b94a9657dbb3900812d1247caf7ddc3245da29d24"
+      "sha256": "78d0a63912d20403711ece331fc82f307f7227aeaf04c0c771b9a2afdd9cf45e"
     },
     {
       "path": "docs/desktop-support.json",
@@ -71,11 +71,11 @@
   ],
   "summary": {
     "packageCount": 21,
-    "publicSymbolExportCount": 1885,
-    "componentCount": 214,
-    "declarationIdentityCount": 193,
+    "publicSymbolExportCount": 1897,
+    "componentCount": 217,
+    "declarationIdentityCount": 195,
     "proposedStable": 10,
-    "proposedPreview": 204,
+    "proposedPreview": 207,
     "proposedStableIdentityCount": 5
   },
   "packages": [
@@ -141,8 +141,8 @@
     },
     {
       "package": "@nyc-tron/panes",
-      "exportCount": 4,
-      "componentExposureCount": 3,
+      "exportCount": 6,
+      "componentExposureCount": 6,
       "snapshot": "docs/api-signatures.json"
     },
     {
@@ -2730,6 +2730,64 @@
       ]
     },
     {
+      "id": "@nyc-tron/panes#AdaptiveSplitView",
+      "package": "@nyc-tron/panes",
+      "importPath": "@nyc-tron/panes",
+      "subpath": ".",
+      "symbol": "AdaptiveSplitView",
+      "category": "general components",
+      "stability": "preview",
+      "proposedStability": "preview",
+      "ownerConfirmation": "confirmed",
+      "stabilityReason": "v2-only export starts in preview under the v2 completion brief.",
+      "declarationIdentities": [
+        "@nyc-tron/panes/dist/components/AdaptiveSplitView.d.ts#AdaptiveSplitView"
+      ],
+      "variants": [
+        {
+          "target": "./dist/index.d.ts",
+          "snapshot": "docs/api-signatures.json",
+          "declarationIdentity": "@nyc-tron/panes/dist/components/AdaptiveSplitView.d.ts#AdaptiveSplitView"
+        }
+      ],
+      "aliases": [
+        "@nyc-tron/panes/AdaptiveSplitView#AdaptiveSplitView"
+      ],
+      "platforms": {
+        "ios": {
+          "status": "not verified"
+        },
+        "android": {
+          "status": "not verified"
+        },
+        "web": {
+          "status": "not verified"
+        },
+        "macos": {
+          "status": "not verified"
+        },
+        "windows": {
+          "status": "not verified"
+        },
+        "visionos": {
+          "status": "not verified"
+        },
+        "quest": {
+          "status": "not verified"
+        },
+        "pico": {
+          "status": "not verified"
+        }
+      },
+      "evidence": [
+        {
+          "path": "docs/api-signatures.json",
+          "declaration": "@nyc-tron/panes/dist/components/AdaptiveSplitView.d.ts#AdaptiveSplitView",
+          "kind": "public declaration snapshot; not runtime acceptance"
+        }
+      ]
+    },
+    {
       "id": "@nyc-tron/panes/AdaptivePaneHost#AdaptivePaneHost",
       "package": "@nyc-tron/panes",
       "importPath": "@nyc-tron/panes/AdaptivePaneHost",
@@ -2788,6 +2846,64 @@
       ]
     },
     {
+      "id": "@nyc-tron/panes/AdaptiveSplitView#AdaptiveSplitView",
+      "package": "@nyc-tron/panes",
+      "importPath": "@nyc-tron/panes/AdaptiveSplitView",
+      "subpath": "./AdaptiveSplitView",
+      "symbol": "AdaptiveSplitView",
+      "category": "general components",
+      "stability": "preview",
+      "proposedStability": "preview",
+      "ownerConfirmation": "confirmed",
+      "stabilityReason": "v2-only export starts in preview under the v2 completion brief.",
+      "declarationIdentities": [
+        "@nyc-tron/panes/dist/components/AdaptiveSplitView.d.ts#AdaptiveSplitView"
+      ],
+      "variants": [
+        {
+          "target": "./dist/components/AdaptiveSplitView.d.ts",
+          "snapshot": "docs/api-signatures.json",
+          "declarationIdentity": "@nyc-tron/panes/dist/components/AdaptiveSplitView.d.ts#AdaptiveSplitView"
+        }
+      ],
+      "aliases": [
+        "@nyc-tron/panes#AdaptiveSplitView"
+      ],
+      "platforms": {
+        "ios": {
+          "status": "not verified"
+        },
+        "android": {
+          "status": "not verified"
+        },
+        "web": {
+          "status": "not verified"
+        },
+        "macos": {
+          "status": "not verified"
+        },
+        "windows": {
+          "status": "not verified"
+        },
+        "visionos": {
+          "status": "not verified"
+        },
+        "quest": {
+          "status": "not verified"
+        },
+        "pico": {
+          "status": "not verified"
+        }
+      },
+      "evidence": [
+        {
+          "path": "docs/api-signatures.json",
+          "declaration": "@nyc-tron/panes/dist/components/AdaptiveSplitView.d.ts#AdaptiveSplitView",
+          "kind": "public declaration snapshot; not runtime acceptance"
+        }
+      ]
+    },
+    {
       "id": "@nyc-tron/panes/SafeAreaFoldableLayout#SafeAreaFoldableLayout",
       "package": "@nyc-tron/panes",
       "importPath": "@nyc-tron/panes/SafeAreaFoldableLayout",
@@ -2839,6 +2955,62 @@
         {
           "path": "docs/api-signatures.json",
           "declaration": "@nyc-tron/panes/dist/components/SafeAreaFoldableLayout.d.ts#SafeAreaFoldableLayout",
+          "kind": "public declaration snapshot; not runtime acceptance"
+        }
+      ]
+    },
+    {
+      "id": "@nyc-tron/panes/SplitView#SplitView",
+      "package": "@nyc-tron/panes",
+      "importPath": "@nyc-tron/panes/SplitView",
+      "subpath": "./SplitView",
+      "symbol": "SplitView",
+      "category": "general components",
+      "stability": "preview",
+      "proposedStability": "preview",
+      "ownerConfirmation": "confirmed",
+      "stabilityReason": "v2-only export starts in preview under the v2 completion brief.",
+      "declarationIdentities": [
+        "@nyc-tron/panes/dist/components/SplitView.d.ts#SplitView"
+      ],
+      "variants": [
+        {
+          "target": "./dist/components/SplitView.d.ts",
+          "snapshot": "docs/api-signatures.json",
+          "declarationIdentity": "@nyc-tron/panes/dist/components/SplitView.d.ts#SplitView"
+        }
+      ],
+      "aliases": [],
+      "platforms": {
+        "ios": {
+          "status": "not verified"
+        },
+        "android": {
+          "status": "not verified"
+        },
+        "web": {
+          "status": "not verified"
+        },
+        "macos": {
+          "status": "not verified"
+        },
+        "windows": {
+          "status": "not verified"
+        },
+        "visionos": {
+          "status": "not verified"
+        },
+        "quest": {
+          "status": "not verified"
+        },
+        "pico": {
+          "status": "not verified"
+        }
+      },
+      "evidence": [
+        {
+          "path": "docs/api-signatures.json",
+          "declaration": "@nyc-tron/panes/dist/components/SplitView.d.ts#SplitView",
           "kind": "public declaration snapshot; not runtime acceptance"
         }
       ]
@@ -16519,10 +16691,33 @@
       ]
     },
     {
+      "declarationIdentity": "@nyc-tron/panes/dist/components/AdaptiveSplitView.d.ts#AdaptiveSplitViewColumnProps",
+      "reason": "type-only declaration",
+      "exports": [
+        "@nyc-tron/panes#AdaptiveSplitViewColumnProps",
+        "@nyc-tron/panes/AdaptiveSplitView#AdaptiveSplitViewColumnProps"
+      ]
+    },
+    {
+      "declarationIdentity": "@nyc-tron/panes/dist/components/AdaptiveSplitView.d.ts#AdaptiveSplitViewProps",
+      "reason": "type-only declaration",
+      "exports": [
+        "@nyc-tron/panes#AdaptiveSplitViewProps",
+        "@nyc-tron/panes/AdaptiveSplitView#AdaptiveSplitViewProps"
+      ]
+    },
+    {
       "declarationIdentity": "@nyc-tron/panes/dist/components/SafeAreaFoldableLayout.d.ts#SafeAreaFoldableLayoutProps",
       "reason": "type-only declaration",
       "exports": [
         "@nyc-tron/panes/SafeAreaFoldableLayout#SafeAreaFoldableLayoutProps"
+      ]
+    },
+    {
+      "declarationIdentity": "@nyc-tron/panes/dist/components/SplitView.d.ts#SplitViewProps",
+      "reason": "type-only declaration",
+      "exports": [
+        "@nyc-tron/panes/SplitView#SplitViewProps"
       ]
     },
     {
@@ -22931,12 +23126,40 @@
         "@nyc-tron/windows-fluent#validateWindowsNavigationState",
         "@nyc-tron/windows-fluent/types#validateWindowsNavigationState"
       ]
+    },
+    {
+      "declarationIdentity": "expo-router@59.0.4/build/split-view/elements.d.ts#SplitViewColumnProps",
+      "reason": "external type-only declaration; not a React component value",
+      "exports": [
+        "@nyc-tron/panes/SplitView#SplitViewColumnProps"
+      ]
+    },
+    {
+      "declarationIdentity": "expo-router@59.0.4/build/split-view/elements.d.ts#SplitViewContentProps",
+      "reason": "external type-only declaration; not a React component value",
+      "exports": [
+        "@nyc-tron/panes/SplitView#SplitViewContentProps"
+      ]
+    },
+    {
+      "declarationIdentity": "expo-router@59.0.4/build/split-view/elements.d.ts#SplitViewHeader",
+      "reason": "external type-only declaration; not a React component value",
+      "exports": [
+        "@nyc-tron/panes/SplitView#SplitViewHeader"
+      ]
+    },
+    {
+      "declarationIdentity": "react-native-screens@5.0.0-beta.2/lib/typescript/components/split/SplitHost.types.d.ts#SplitHostCommands",
+      "reason": "external type-only declaration; not a React component value",
+      "exports": [
+        "@nyc-tron/panes/SplitView#SplitHostCommands"
+      ]
     }
   ],
   "stabilityReview": {
     "reviewer": "mikevocalz",
     "decision": "Owner delegated the readiness judgement in a Claude session on 2026-12-09 ('Look at it and if you feel its reqdy than yea'); independent review at f3cf985 found Button, Card and TextField ready and NavigationRail and NavigationShell not ready; recorded in the pull request that adds this file's confirmation",
-    "proposalSha256": "a20389f356308e845039fedb014d9bfe10c283a7d347f1943ad456bc81501cb1",
+    "proposalSha256": "7b8caa9dff9ff9f471681cc4d26316a9014aa59c5cdcce1833c94128c553c4ec",
     "inheritedProposalSha256": "15985e10df57473baba5460c56285cd473a90674c145dcbfa119446fd753a7a9"
   }
 }
