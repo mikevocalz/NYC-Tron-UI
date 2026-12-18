@@ -1,0 +1,38 @@
+name: OpenUI integration preview
+
+on:
+  pull_request:
+    paths:
+      - "integrations/openui/**"
+      - "packages/ui/**"
+      - "packages/core/**"
+      - "pnpm-lock.yaml"
+      - ".github/workflows/openui-preview.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  preview:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24.19.0"
+      - name: Build the existing Tron peer packages
+        run: |
+          corepack enable
+          corepack pnpm install --frozen-lockfile
+          corepack pnpm --filter @nyc-tron/core build
+          corepack pnpm --filter @nyc-tron/ui build
+      - name: Qualify the isolated preview
+        working-directory: integrations/openui
+        run: |
+          corepack pnpm --ignore-workspace install --no-frozen-lockfile --ignore-scripts
+          corepack pnpm --ignore-workspace typecheck
+          corepack pnpm --ignore-workspace build
+          corepack pnpm --ignore-workspace test
+          corepack pnpm --ignore-workspace pack

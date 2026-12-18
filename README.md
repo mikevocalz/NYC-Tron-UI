@@ -84,6 +84,13 @@ After a source change, run `node tooling/registry/build-registry.mjs` and
 exports, signatures and existing docs. It writes only the copy registry and
 its staging files.
 
+## Generative UI integration preview
+
+The optional [OpenUI adapter](integrations/openui/README.md) maps streamed
+OpenUI Lang to NYC-Tron components using the consumer's existing theme.
+It is an independently qualified preview, not part of the fixed v2 release
+archive inventory. No AI renderer is added to the core UI dependencies.
+
 ## Use only the parts you need
 
 For the Expo Exact-inspired presentation direction, read
