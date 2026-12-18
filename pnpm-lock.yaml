@@ -784,6 +784,10 @@ importers:
         version: 7.0.2
 
   packages/ui:
+    optionalDependencies:
+      '@nyc-tron/native-navigation':
+        specifier: workspace:^
+        version: link:../native-navigation
     devDependencies:
       '@expo/ui':
         specifier: 58.0.28

@@ -14,7 +14,7 @@
   },
   "type": "module",
   "sideEffects": false,
-  "description": "Optional Expo SDK58 native SwiftUI/Compose navigation rail",
+  "description": "Optional Expo SDK 58/59 native SwiftUI/Compose navigation rail",
   "main": "./dist/index.js",
   "types": "./dist/index.d.ts",
   "exports": {
@@ -42,7 +42,7 @@
     "test": "node --test tests/*.test.mjs"
   },
   "peerDependencies": {
-    "@expo/ui": "^58.0.0",
+    "@expo/ui": "^58.0.0 || ^59.0.0",
     "expo": ">=58.0.21",
     "react": ">=19.0.0",
     "react-native": ">=0.88.0"

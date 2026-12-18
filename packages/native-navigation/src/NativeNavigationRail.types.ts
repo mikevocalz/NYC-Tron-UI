@@ -6,6 +6,7 @@ export interface NativeRailProps {
   readonly selectedId: string | null;
   readonly onSelectionChange: (id: string) => void;
   readonly expanded?: boolean;
+  readonly alignTop?: boolean;
   readonly enabled?: boolean;
   readonly width?: number;
   readonly height?: number;

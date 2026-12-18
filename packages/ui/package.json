@@ -896,6 +896,7 @@
     "build": "tsc --project tsconfig.build.json",
     "prepack": "pnpm build"
   },
+  "optionalDependencies": { "@nyc-tron/native-navigation": "workspace:^" },
   "peerDependencies": {
     "@nyc-tron/core": "workspace:^",
     "@expo/ui": "^58.0.0",

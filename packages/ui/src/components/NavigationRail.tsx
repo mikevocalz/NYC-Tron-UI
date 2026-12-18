@@ -3,7 +3,7 @@ import {
   type ComponentRef,type ReactNode,type Ref
 } from "react";
 import {
-  I18nManager,Platform,Pressable,StyleSheet,Text,View,
+  I18nManager,Platform,Pressable,ScrollView,StyleSheet,Text,View,
   type ViewProps
 } from "react-native";
 import { domIsRTL,isModified,nextChoiceIndex,rovingStop,webKey } from "./forms/choice-keys.ts";
@@ -64,10 +64,19 @@ export interface NavigationItem {
   readonly id:string;
   readonly label:string;
   readonly icon?:ReactNode;
+  /** Android vector drawable name. The cross-platform icon remains the fallback. */
+  readonly androidDrawable?:string;
+  readonly glyph?:string;
   readonly disabled?:boolean;
 }
 export interface NavigationRailProps extends Omit<ViewProps,"children"> {
   items:readonly NavigationItem[];
+  /** Shells that account for system insets can align the first action below their header. */
+  alignTop?:boolean;
+  indicatorColor?:string;
+  activeColor?:string;
+  foregroundColor?:string;
+  backgroundColor?:string;
   /** The active destination. Omit to let the rail own selection. */
   selectedId?:string|null;
   defaultSelectedId?:string|null;
@@ -85,9 +94,19 @@ export interface NavigationRailProps extends Omit<ViewProps,"children"> {
   ref?:Ref<ComponentRef<typeof View>>;
 }
 
+// Resolve the optional renderer only on Android. Web, iOS and clients
+// without the module keep React icons, focus handling and custom styles.
+function androidRenderer() {
+  if (Platform.OS !== "android") return null;
+  try {
+    const adapter = require("@nyc-tron/native-navigation/NativeNavigationRail");
+    return adapter.materialRailAvailable ? adapter.NativeNavigationRail : null;
+  } catch { return null; }
+}
+
 /** Shared semantic rail; never determines hardware identity from width. */
 export function NavigationRail({
-  items,selectedId,defaultSelectedId=null,onSelectionChange,collapsed=false,edge,
+  items,alignTop=false,indicatorColor,activeColor,foregroundColor,backgroundColor,selectedId,defaultSelectedId=null,onSelectionChange,collapsed=false,edge,
   className,unstyled=false,itemClassName,selectedItemClassName,labelClassName,style,ref,onBlur,...rest
 }:NavigationRailProps) {
   const placement=useContext(RailPlacement), physicalEdge=placement?.edge??edge??"left";
@@ -152,7 +171,21 @@ export function NavigationRail({
     refs.current[next]?.focus();
   };
 
-  return (
+  const MaterialRail = items.length > 0 && items.length <= 20 &&
+    (typeof authored?.width!=="number" || authored.width>=64) &&
+    items.every(item=>!item.icon || item.androidDrawable || item.glyph)
+    ? androidRenderer() : null;
+  if(MaterialRail) {
+    return <View {...rest} ref={connect} onBlur={onBlur} {...{className}}
+      style={[{width:collapsed?80:208,flexShrink:0},nativeBorder,style,{paddingHorizontal:0}]}>
+      <MaterialRail items={items} expanded={!collapsed} alignTop={alignTop}
+        width={typeof authored?.width==="number"?authored.width:undefined}
+        activeColor={activeColor} foregroundColor={foregroundColor}
+        backgroundColor={backgroundColor} indicatorColor={indicatorColor}
+        selectedId={activeIndex<0?null:selected} onSelectionChange={press}/>
+    </View>;
+  }
+  const portable = (
     <View
       {...rest}
       ref={connect}
@@ -192,7 +225,10 @@ export function NavigationRail({
           aria-disabled={item.disabled}
           {...(web?{onKeyDown:onKeyDown(index),tabIndex:index===stop?0:-1,
             onFocus:()=>rememberFocus(item.id)}:null)}
-          style={{minHeight:44,minWidth:44}}
+          style={[{minHeight:44,minWidth:44}, !web && unstyled && {
+            alignItems:"center",justifyContent:"center",width:"100%",gap:3,
+            paddingVertical:6,borderRadius:22,backgroundColor:active?indicatorColor:undefined
+          }]}
           {...{className:joinClasses(
             "w-full flex-row items-center",collapsed&&"justify-center",
             !unstyled&&"gap-2 rounded-control px-3 focus-visible:ring-2 focus-visible:ring-focus",
@@ -217,6 +253,13 @@ export function NavigationRail({
       })}
     </View>
   );
+  if (!web && alignTop) return <ScrollView
+    contentInsetAdjustmentBehavior="never" automaticallyAdjustContentInsets={false}
+    automaticallyAdjustsScrollIndicatorInsets={false} scrollsToTop={false}
+    keyboardShouldPersistTaps="handled" style={{width:"100%",flex:1}}>
+    {portable}
+  </ScrollView>;
+  return portable;
 }
 export interface NavigationShellProps extends Omit<ViewProps,"children"> {
   children:ReactNode;
