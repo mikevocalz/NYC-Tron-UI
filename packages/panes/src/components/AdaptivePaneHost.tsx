@@ -1,13 +1,28 @@
+import { presentSplit, type Presentation } from "./split-presentation.ts";
 import { useEffect, useRef, type ReactNode } from "react";
 import {
-  BackHandler, Pressable, Text, View, type ViewProps, type ViewStyle,
+  AccessibilityInfo,
+  Animated,
+  BackHandler,
+  Pressable,
+  Text,
+  View,
+  type ViewProps,
+  type ViewStyle,
 } from "react-native";
 import { createStore, type StoreApi } from "zustand/vanilla";
 import { useStore } from "zustand";
-import { resolvePanePlan, type PanePlanInput, type PanePlan } from "@nyc-tron/core/pane-plan";
 import {
-  foldFeaturesFromRegions, foldPostureFromRegions,
-  type FoldFeature, type Rect, type ReservedRegion,
+  resolvePanePlan,
+  type PanePlanInput,
+  type PanePlan,
+} from "@nyc-tron/core/pane-plan";
+import {
+  foldFeaturesFromRegions,
+  foldPostureFromRegions,
+  type FoldFeature,
+  type Rect,
+  type ReservedRegion,
 } from "@nyc-tron/core/folds";
 
 type Size = { width: number; height: number };
@@ -24,6 +39,7 @@ export interface AdaptivePaneHostProps extends Omit<ViewProps, "children"> {
   readonly detailConfig: Detail;
   readonly inspectorConfig?: Omit<Inspector, "open">;
   /** Display the full master in place of detail on single-pane plans. */
+  readonly presentation?: Presentation;
   readonly compactPrimary?: boolean;
   readonly masterOpenOnCompact?: boolean;
   readonly inspectorOpen?: boolean;
@@ -61,120 +77,274 @@ function css(...values: Array<string | false | undefined>) {
 function rectStyle(rect: Rect): ViewStyle {
   return {
     position: "absolute",
-    left: rect.x, top: rect.y,
-    width: rect.width, height: rect.height,
+    left: rect.x,
+    top: rect.y,
+    width: rect.width,
+    height: rect.height,
   };
 }
 export function AdaptivePaneHost({
-  master, detail, inspector, masterConfig, detailConfig,
-  inspectorConfig, compactPrimary = false, masterOpenOnCompact = false, inspectorOpen = false,
-  onDismissMaster, onDismissInspector, posture: postureProp, isRTL = false,
-  container, features: featuresProp, regions, includeOcclusions = false,
-  className, masterClassName, detailClassName,
-  inspectorClassName, onPlanChange, onLayout, style, ...rest
+  presentation,
+  master,
+  detail,
+  inspector,
+  masterConfig,
+  detailConfig,
+  inspectorConfig,
+  compactPrimary = false,
+  masterOpenOnCompact = false,
+  inspectorOpen = false,
+  onDismissMaster,
+  onDismissInspector,
+  posture: postureProp,
+  isRTL = false,
+  container,
+  features: featuresProp,
+  regions,
+  includeOcclusions = false,
+  className,
+  masterClassName,
+  detailClassName,
+  inspectorClassName,
+  onPlanChange,
+  onLayout,
+  style,
+  ...rest
 }: AdaptivePaneHostProps) {
   const sizeStore = useRef<StoreApi<Size> | null>(null);
-  if (!sizeStore.current) sizeStore.current = createStore<Size>(() => ({ width: 0, height: 0 }));
+  if (!sizeStore.current)
+    sizeStore.current = createStore<Size>(() => ({ width: 0, height: 0 }));
   const store = sizeStore.current;
-  const width = useStore(store, state => state.width);
-  const height = useStore(store, state => state.height);
+  const width = useStore(store, (state) => state.width);
+  const height = useStore(store, (state) => state.height);
 
-  const features = featuresProp ??
+  const features =
+    featuresProp ??
     (regions ? foldFeaturesFromRegions(regions, { includeOcclusions }) : []);
-  const posture = postureProp ?? (regions ? foldPostureFromRegions(regions) : "flat");
+  const posture =
+    postureProp ?? (regions ? foldPostureFromRegions(regions) : "flat");
   // A flat, non-separating crease changes no region (resolveUsableRegions
   // skips it), so only features that cut or occlude need window coordinates.
-  if (features.some(f => f.separating || f.occlusion === "full") && !container) {
-    throw new Error("AdaptivePaneHost requires window-space container coordinates with fold features");
+  if (
+    features.some((f) => f.separating || f.occlusion === "full") &&
+    !container
+  ) {
+    throw new Error(
+      "AdaptivePaneHost requires window-space container coordinates with fold features",
+    );
   }
   const bounds = container ?? { x: 0, y: 0, width, height };
   const ready = bounds.width > 0 && bounds.height > 0;
-  const plan: PanePlan | null = ready ? resolvePanePlan({
-    container: bounds, features, posture, isRTL,
-    master: { ...masterConfig, openOnCompact: !compactPrimary && masterOpenOnCompact },
-    detail: detailConfig,
-    inspector: inspectorConfig ? { ...inspectorConfig, open: inspectorOpen } : undefined,
-  }) : null;
+  const resolved: PanePlan | null = ready
+    ? resolvePanePlan({
+        container: bounds,
+        features,
+        posture,
+        isRTL,
+        master: {
+          ...masterConfig,
+          openOnCompact: !compactPrimary && masterOpenOnCompact,
+        },
+        detail: detailConfig,
+        inspector: inspectorConfig
+          ? { ...inspectorConfig, open: inspectorOpen }
+          : undefined,
+      })
+    : null;
 
+  const plan =
+    resolved && presentation
+      ? presentSplit(resolved, presentation, detailConfig.minWidth)
+      : resolved;
   const onPlanChangeRef = useRef(onPlanChange);
   onPlanChangeRef.current = onPlanChange;
-  const planKey = plan ? JSON.stringify(plan) : "";
+  const planKey = plan
+    ? JSON.stringify([plan, presentation?.supplementaryMinimum])
+    : "";
   // Notify only after React commits geometry; never set parent state in render.
   useEffect(() => {
     if (plan) onPlanChangeRef.current?.(plan);
   }, [planKey]);
-  const measured = (event: Parameters<NonNullable<ViewProps["onLayout"]>>[0]) => {
+  const measured = (
+    event: Parameters<NonNullable<ViewProps["onLayout"]>>[0],
+  ) => {
     const next = event.nativeEvent.layout;
-    if (Number.isFinite(next.width) && Number.isFinite(next.height) &&
-        next.width >= 0 && next.height >= 0 &&
-        (next.width !== store.getState().width || next.height !== store.getState().height)) {
+    if (
+      Number.isFinite(next.width) &&
+      Number.isFinite(next.height) &&
+      next.width >= 0 &&
+      next.height >= 0 &&
+      (next.width !== store.getState().width ||
+        next.height !== store.getState().height)
+    ) {
       store.setState({ width: next.width, height: next.height });
     }
     onLayout?.(event);
   };
 
-  const primaryOnly = compactPrimary && (!plan || plan.arrangement === "single");
-  const masterVisible = primaryOnly || Boolean(plan && plan.master.placement !== "hidden");
-  const inspectorVisible = Boolean(plan && inspector && plan.inspector.placement !== "closed");
+  const primaryOnly =
+    compactPrimary && (!plan || plan.arrangement === "single");
+  const masterVisible =
+    primaryOnly || Boolean(plan && plan.master.placement !== "hidden");
+  const inspectorVisible = Boolean(
+    plan && inspector && plan.inspector.placement !== "closed",
+  );
   const isMasterOverlay = plan?.master.placement === "overlay";
-  const isInspectorSheet = inspectorVisible && plan?.inspector.placement === "contained-sheet";
-  const isInspectorModal = inspectorVisible && (isInspectorSheet || isMasterOverlay);
+  const isInspectorSheet =
+    inspectorVisible && plan?.inspector.placement === "contained-sheet";
+  const isInspectorModal =
+    inspectorVisible && (isInspectorSheet || isMasterOverlay);
   // A compact master overlay or a full-width inspector sheet covers the
   // detail pane, so screen readers must not reach the content behind it.
   const detailCovered = isMasterOverlay || isInspectorSheet;
-  const dismissTop = inspectorVisible ? onDismissInspector :
-    isMasterOverlay ? onDismissMaster : undefined;
+  const dismissTop = inspectorVisible
+    ? onDismissInspector
+    : isMasterOverlay
+      ? onDismissMaster
+      : undefined;
   const dismissRef = useRef(dismissTop);
   dismissRef.current = dismissTop;
   const backActive = Boolean(dismissTop);
   useEffect(() => {
     if (!backActive) return;
-    const subscription = BackHandler.addEventListener("hardwareBackPress", () => {
-      dismissRef.current?.();
-      return true;
-    });
+    const subscription = BackHandler.addEventListener(
+      "hardwareBackPress",
+      () => {
+        dismissRef.current?.();
+        return true;
+      },
+    );
     return () => subscription.remove();
   }, [backActive]);
-  const dir = isRTL ? "rtl" : "ltr";
+  const progress = useRef(new Animated.Value(1)).current;
+  useEffect(() => {
+    if (!presentation || !inspectorVisible) return;
+    let active = true;
+    progress.setValue(0);
+    AccessibilityInfo.isReduceMotionEnabled()
+      .then((reduced) => {
+        if (!active) return;
+        if (reduced) progress.setValue(1);
+        else
+          Animated.timing(progress, {
+            toValue: 1,
+            duration: 220,
+            useNativeDriver: true,
+          }).start();
+      })
+      .catch(() => progress.setValue(1));
+    return () => {
+      active = false;
+      progress.stopAnimation();
+    };
+  }, [!!presentation, inspectorVisible, progress]);
+  const dir = (presentation?.rtl ?? isRTL) ? "rtl" : "ltr";
   const paneRoot: ViewStyle = { direction: dir, flex: 1 };
-  const content = (child: ReactNode, label: string, classes: string | undefined,
-    position: ViewStyle, visible: boolean, rank: number,
-    a11yHidden = !visible, modal = false, dismiss?: () => void,
-    closeLabel?: string, closeEdge: "left" | "right" = "right") => (
-    <View
+  const content = (
+    child: ReactNode,
+    label: string,
+    classes: string | undefined,
+    position: ViewStyle,
+    visible: boolean,
+    rank: number,
+    a11yHidden = !visible,
+    modal = false,
+    dismiss?: () => void,
+    closeLabel?: string,
+    closeEdge: "left" | "right" = "right",
+  ) => (
+    <Animated.View
       accessibilityLabel={label}
       accessibilityViewIsModal={modal}
       onAccessibilityEscape={visible && !a11yHidden ? dismiss : undefined}
       accessibilityElementsHidden={a11yHidden}
       importantForAccessibility={a11yHidden ? "no-hide-descendants" : "auto"}
       pointerEvents={visible && !a11yHidden ? "auto" : "none"}
-      {...{ className: css("overflow-hidden bg-surface-raised", classes) }}
-      style={[position, { zIndex: rank, display: visible ? "flex" : "none" }, paneRoot]}
+      {...{
+        className: css(
+          "overflow-hidden",
+          label === "Master pane" && presentation?.primaryBackground === "none"
+            ? ""
+            : "bg-surface-raised",
+          classes,
+        ),
+      }}
+      style={[
+        position,
+        { zIndex: rank, display: visible ? "flex" : "none" },
+        paneRoot,
+        presentation && rank === 4 && plan && plan.regions.length > 1
+          ? { opacity: progress }
+          : presentation && rank === 4 && plan
+            ? {
+                transform: [
+                  {
+                    translateX: progress.interpolate({
+                      inputRange: [0, 1],
+                      outputRange: [
+                        (plan.inspector.edge === "left" ? -1 : 1) *
+                          plan.inspector.rect.width,
+                        0,
+                      ],
+                    }),
+                  },
+                ],
+              }
+            : undefined,
+      ]}
     >
       {child}
       {visible && !a11yHidden && dismiss && closeLabel ? (
-        <Pressable accessibilityRole="button" accessibilityLabel={closeLabel}
+        <Pressable
+          accessibilityRole="button"
+          accessibilityLabel={closeLabel}
           onPress={dismiss}
           // Dismissal must be inside the modal accessibility subtree.
           style={{
-            position: "absolute", zIndex: 1, top: 4,
-            [closeEdge]: 4, minWidth: 44, minHeight: 44,
-            alignItems: "center", justifyContent: "center",
+            position: "absolute",
+            zIndex: 1,
+            top: 4,
+            [closeEdge]: 4,
+            minWidth: 44,
+            minHeight: 44,
+            alignItems: "center",
+            justifyContent: "center",
             backgroundColor: "rgba(0,0,0,0.12)",
           }}
-        ><Text accessibilityElementsHidden importantForAccessibility="no-hide-descendants">×</Text></Pressable>
+        >
+          <Text
+            accessibilityElementsHidden
+            importantForAccessibility="no-hide-descendants"
+          >
+            ×
+          </Text>
+        </Pressable>
       ) : null}
-    </View>
+    </Animated.View>
   );
 
   return (
-    <View {...rest} onLayout={measured}
+    <View
+      {...rest}
+      onLayout={measured}
       {...{ className: css("flex-1", className) }}
       // Physical positions remain LTR; content restores RTL independently.
-      style={[{ position: "relative", direction: "ltr", overflow: "hidden" }, style]}>
-      {content(detail, "Detail pane", detailClassName,
-        plan ? rectStyle(plan.detail.rect) : { position: "absolute", top: 0, bottom: 0, left: 0, right: 0 },
-        !primaryOnly, 1, primaryOnly || detailCovered)}
+      style={[
+        { position: "relative", direction: "ltr", overflow: "hidden" },
+        style,
+      ]}
+    >
+      {content(
+        detail,
+        "Detail pane",
+        detailClassName,
+        plan
+          ? rectStyle(plan.detail.rect)
+          : { position: "absolute", top: 0, bottom: 0, left: 0, right: 0 },
+        !primaryOnly,
+        1,
+        primaryOnly || detailCovered,
+      )}
       {isMasterOverlay && plan ? (
         <Pressable
           accessibilityRole="button"
@@ -184,18 +354,43 @@ export function AdaptivePaneHost({
           importantForAccessibility="no-hide-descendants"
           onPress={onDismissMaster}
           disabled={!onDismissMaster}
-          style={{ ...rectStyle(plan.detail.rect), zIndex: 2,
-            backgroundColor: "rgba(0,0,0,0.18)" }}
+          style={{
+            ...rectStyle(plan.detail.rect),
+            zIndex: 2,
+            backgroundColor: "rgba(0,0,0,0.18)",
+          }}
         />
       ) : null}
-      {content(master, "Master pane", masterClassName,
-        plan ? rectStyle(primaryOnly ? plan.detail.rect : plan.master.rect) : { position: "absolute", inset: 0 },
-        masterVisible, 3, !masterVisible || isInspectorModal, isMasterOverlay && !isInspectorModal,
-        isMasterOverlay ? onDismissMaster : undefined, "Close master pane", isRTL ? "left" : "right")}
-      {inspector ? content(inspector, "Inspector pane", inspectorClassName,
-        plan ? rectStyle(plan.inspector.rect) : { display: "none" },
-        inspectorVisible, 4, !inspectorVisible, isInspectorModal,
-        onDismissInspector, "Close inspector", plan?.inspector.edge) : null}
+      {content(
+        master,
+        "Master pane",
+        masterClassName,
+        plan
+          ? rectStyle(primaryOnly ? plan.detail.rect : plan.master.rect)
+          : { position: "absolute", inset: 0 },
+        masterVisible,
+        3,
+        !masterVisible || isInspectorModal,
+        isMasterOverlay && !isInspectorModal,
+        isMasterOverlay ? onDismissMaster : undefined,
+        "Close master pane",
+        isRTL ? "left" : "right",
+      )}
+      {inspector
+        ? content(
+            inspector,
+            "Inspector pane",
+            inspectorClassName,
+            plan ? rectStyle(plan.inspector.rect) : { display: "none" },
+            inspectorVisible,
+            4,
+            !inspectorVisible,
+            isInspectorModal,
+            onDismissInspector,
+            "Close inspector",
+            plan?.inspector.edge,
+          )
+        : null}
     </View>
   );
 }

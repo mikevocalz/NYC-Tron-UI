@@ -751,6 +751,23 @@
       }
     },
     {
+      "id": "@nyc-tron/panes#AdaptiveSplitView",
+      "checks": {
+        "platforms": {"status": "open", "reason": "Verify pane layout on an Android foldable, iPad and web."},
+        "api": {"status": "open", "reason": "Review the compound column, content and inspector contracts with a consuming app."},
+        "states": {"status": "open", "reason": "Check selection and focus retention across compact and expanded layouts."},
+        "sizesAndVariants": {"status": "open", "reason": "Measure column sizing with the keyboard open and with separating hinges."},
+        "theming": {"status": "open", "reason": "Check light, dark and high contrast themes with app-owned content."},
+        "accessibility": {"status": "open", "reason": "Verify screen reader traversal, focus restoration and text scaling."},
+        "composition": {"status": "open", "reason": "Check primary and supplementary columns together with the inspector."},
+        "spatial": {"status": "open", "reason": "Evaluate pane visibility and focus before claiming spatial support."},
+        "tests": {"status": "open", "reason": "Collect component-specific runtime results for the supported hosts."},
+        "docs": {"status": "open", "reason": "Collect the published documentation verification receipt for this export."},
+        "kitchenSink": {"status": "open", "reason": "Add a runnable split layout fixture and capture its interaction results."},
+        "evidence": {"status": "open", "reason": "Collect platform-specific evidence for this preview export."}
+      }
+    },
+    {
       "id": "@nyc-tron/panes/AdaptivePaneHost#AdaptivePaneHost",
       "checks": {
         "platforms": {"status": "open", "reason": "React Native View layout shared with React Native Web rather than a native control. Native and default exports point to the same JS. Document shared implementation and validate both platforms; this is not the separate NitroUI pane host."},
@@ -768,6 +785,23 @@
       }
     },
     {
+      "id": "@nyc-tron/panes/AdaptiveSplitView#AdaptiveSplitView",
+      "checks": {
+        "platforms": {"status": "open", "reason": "Verify pane layout on an Android foldable, iPad and web."},
+        "api": {"status": "open", "reason": "Review the compound column, content and inspector contracts with a consuming app."},
+        "states": {"status": "open", "reason": "Check selection and focus retention across compact and expanded layouts."},
+        "sizesAndVariants": {"status": "open", "reason": "Measure column sizing with the keyboard open and with separating hinges."},
+        "theming": {"status": "open", "reason": "Check light, dark and high contrast themes with app-owned content."},
+        "accessibility": {"status": "open", "reason": "Verify screen reader traversal, focus restoration and text scaling."},
+        "composition": {"status": "open", "reason": "Check primary and supplementary columns together with the inspector."},
+        "spatial": {"status": "open", "reason": "Evaluate pane visibility and focus before claiming spatial support."},
+        "tests": {"status": "open", "reason": "Collect component-specific runtime results for the supported hosts."},
+        "docs": {"status": "open", "reason": "Collect the published documentation verification receipt for this export."},
+        "kitchenSink": {"status": "open", "reason": "Add a runnable split layout fixture and capture its interaction results."},
+        "evidence": {"status": "open", "reason": "Collect platform-specific evidence for this preview export."}
+      }
+    },
+    {
       "id": "@nyc-tron/panes/SafeAreaFoldableLayout#SafeAreaFoldableLayout",
       "checks": {
         "platforms": {"status": "open", "reason": "React Native View layout shared with React Native Web rather than a native control. Native and default exports point to the same JS. Document shared implementation and validate both platforms; this is not the separate NitroUI pane host."},
@@ -782,6 +816,23 @@
         "docs": {"status": "open", "reason": "Generated route, signature-derived props and llms/panes.txt exist. Runtime usage is pending in docs catalog. Add actionable safe-area/no-double-consumption and focus examples to skills/nyc-tron-ui."},
         "kitchenSink": {"status": "open", "reason": "No kitchen-sink screen that exercises this export. Browser catalog fixture is separate and only mounts the default example."},
         "evidence": {"status": "open", "reason": "No checksum-bound receipt in docs/library/evidence.json at 6c944e66. Existing browser/fixture test source is not an executed candidate receipt. Native results in docs/v2/adaptive-native-layouts.md test @nyc-tron/nitro-layouts, not @nyc-tron/panes."}
+      }
+    },
+    {
+      "id": "@nyc-tron/panes/SplitView#SplitView",
+      "checks": {
+        "platforms": {"status": "open", "reason": "Verify the optional Expo Router adapter in an SDK 59 host on iOS, Android and web."},
+        "api": {"status": "open", "reason": "Check route registration, focus and back behavior in an Expo Router project."},
+        "states": {"status": "open", "reason": "Exercise deep links and restoration across collapse and expansion."},
+        "sizesAndVariants": {"status": "open", "reason": "Measure column sizing with the keyboard open and with separating hinges."},
+        "theming": {"status": "open", "reason": "Check light, dark and high contrast themes with app-owned content."},
+        "accessibility": {"status": "open", "reason": "Verify screen reader traversal, focus restoration and text scaling."},
+        "composition": {"status": "open", "reason": "Check nested routes with the optional Expo peer installed."},
+        "spatial": {"status": "open", "reason": "Evaluate pane visibility and focus before claiming spatial support."},
+        "tests": {"status": "open", "reason": "Collect component-specific runtime results for the supported hosts."},
+        "docs": {"status": "open", "reason": "Collect the published documentation verification receipt for this export."},
+        "kitchenSink": {"status": "open", "reason": "Add a runnable split layout fixture and capture its interaction results."},
+        "evidence": {"status": "open", "reason": "Collect platform-specific evidence for this preview export."}
       }
     },
     {

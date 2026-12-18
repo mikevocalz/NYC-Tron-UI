@@ -26,6 +26,11 @@
       "react-native": "./dist/components/AdaptivePaneHost.js",
       "default": "./dist/components/AdaptivePaneHost.js"
     },
+    "./AdaptiveSplitView": {
+      "types": "./dist/components/AdaptiveSplitView.d.ts",
+      "react-native": "./dist/components/AdaptiveSplitView.js",
+      "default": "./dist/components/AdaptiveSplitView.js"
+    },
     "./SafeAreaFoldableLayout": {
       "types": "./dist/components/SafeAreaFoldableLayout.d.ts",
       "react-native": "./dist/components/SafeAreaFoldableLayout.js",
@@ -60,7 +65,11 @@
     "@nyc-tron/core": "workspace:^",
     "react": ">=19.0.0",
     "react-native": ">=0.85.0",
-    "zustand": "^5.0.0"
+    "zustand": "^5.0.0",
+    "expo-router": "^59.0.0",
+    "react-native-screens": ">=5.0.0-beta.2",
+    "react-native-safe-area-context": ">=5",
+    "expo-screen-orientation": "^59.0.0"
   },
   "devDependencies": {
     "@nyc-tron/core": "workspace:*",
@@ -71,5 +80,19 @@
     "react-native": "0.88.1",
     "typescript": "7.0.2",
     "zustand": "5.1.0"
+  },
+  "peerDependenciesMeta": {
+    "expo-router": {
+      "optional": true
+    },
+    "react-native-screens": {
+      "optional": true
+    },
+    "react-native-safe-area-context": {
+      "optional": true
+    },
+    "expo-screen-orientation": {
+      "optional": true
+    }
   }
 }

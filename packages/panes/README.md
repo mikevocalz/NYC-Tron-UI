@@ -53,40 +53,53 @@ import { AdaptivePaneHost } from "@nyc-tron/panes/AdaptivePaneHost";
 Android/iOS/Windows/macOS compilation, Surface Duo hardware book/tabletop
 and RTL acceptance, and actual XR rendering remain unverified.
 
-## SplitView
+## Expo Router SplitView
 
-Use the compound layout for inline selection or a caller-owned route slot on
-Android, iOS and web. Give the parent a bounded height. Keep the navigation
-rail and drawer outside this host.
+Use the dedicated subpath in an Expo SDK 59 app with expo-router 59,
+react-native-screens 5.0.0-beta.2 or newer, expo-screen-orientation 59
+and react-native-safe-area-context 5. Rebuild the native client.
+These peers are optional for apps using only the inline hosts.
+
+Put one navigator at the root or beneath a Slot. Its Content marker
+configures the active file route. A second Column adds a supplementary
+sidebar. Keep screen selection in the router. With stackIntegration,
+the content layout must render ExperimentalStack at its root.
 
 ```tsx
-import { SplitView } from "@nyc-tron/panes/SplitView";
+import { SplitView, type SplitHostCommands } from "@nyc-tron/panes/SplitView";
+import { useRef, useState } from "react";
+import { Button, Text } from "react-native";
 
-<SplitView
-  container={measuredHostInWindow}
-  regions={regions}
-  topColumnForCollapsing={selected ? "secondary" : "primary"}
-  showInspector={inspecting}
-  onDismissInspector={closeInspector}
->
-  <SplitView.Column minWidth={260} preferredWidth={316}>
-    <Directory onSelect={select} />
-  </SplitView.Column>
-  <SplitView.Content minWidth={320}>
-    {selected ? <RecordDetail id={selected} /> : null}
-  </SplitView.Content>
-  <SplitView.Inspector><Filters /></SplitView.Inspector>
-</SplitView>
+export default function Layout() {
+  const ref = useRef<SplitHostCommands>(null);
+  const [open, setOpen] = useState(false);
+  return (
+    <SplitView ref={ref} topColumnForCollapsing="primary"
+      showInspector={open} onInspectorHide={() => setOpen(false)}
+      columnMetrics={{minimumPrimaryColumnWidth:260, minimumSecondaryColumnWidth:320}}>
+      <SplitView.Column header={{title:"Directory"}}>
+        <Button title="Show detail" onPress={() => ref.current?.show("secondary")} />
+        <Button title="Inspect" onPress={() => setOpen(true)} />
+      </SplitView.Column>
+      <SplitView.Content header={{title:"Record"}} />
+      <SplitView.Inspector><Text>Details</Text></SplitView.Inspector>
+    </SplitView>
+  );
+}
 ```
 
-A null detail leaves the primary in one usable region. For three columns,
-put a second Column before Content. It shares the secondary region and can
-be selected with topColumnForCollapsing="supplementary". The outer host
-reports transitions through onCollapse and onExpand after initial layout.
-The inspector uses the existing host's accessibility and Android Back handling.
-The caller handles record selection, history and Back for the detail.
+On iOS this is the original [Expo SDK 59 navigator](https://docs.expo.dev/versions/v59.0.0/sdk/router/split-view/).
+The native inspector requires iOS 26. Android uses Expo's markers and one
+Slot with Tron's pane planner. Use show to focus a column and hide to remove
+a sidebar. Android Back dismisses the inspector first. A wide detail shares
+space with the inspector. A narrow detail uses a modal accessibility subtree
+in its own usable region. Header platform options use the native screens
+android and ios fields. Platform-specific toolbar appearance differs.
+Pass measured container and native regions on Android as described above.
+A separating hinge takes priority over overlay and displace preferences.
 
-For Expo Router, pass detail={<Slot />} to render one existing child route.
-This layout does not register routes or install a native navigation controller.
-Keep Expo's own SplitView in route layouts that require its native headers,
-inspector hooks or navigator identity. Content here renders inline children.
+## Inline selection
+
+Import AdaptiveSplitView from @nyc-tron/panes/AdaptiveSplitView for a
+non-navigating list and inline Content children. This host can live inside a
+detail route. Never mount another SplitView in a SplitView route.
