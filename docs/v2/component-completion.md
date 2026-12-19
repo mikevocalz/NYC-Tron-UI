@@ -5,9 +5,10 @@ rc.3 at `7f320572`. The audit counts public import-and-symbol pairs, not unique
 components. No new component export has been added. The before and after
 inventory is 214 exports across 11 component-producing packages.
 
-The [completeness report](../library/completeness.json) retains all 214 audit
-rows and names the outstanding work. Its source commit is the integrated
-baseline. The [Expo UI report](../library/expo-ui-coverage.json) compares the
+The [completeness report](../library/completeness.json) has 214 open rows.
+Its source commit identifies the original audit. The follow-up below updates
+the consumer regressions, documentation and historical run references.
+The [Expo UI report](../library/expo-ui-coverage.json) compares the
 installed 58.0.28 sources with 59.0.0: 120 mapped exports, 15 layout mappings,
 eight upstream infrastructure entries, and 71 missing rows with reasons.
 Both Expo versions expose the same 214 named component exports in scope.
@@ -17,14 +18,95 @@ A mapping identifies an owner for the core task. It does not certify parity.
 
 [PR #123](https://github.com/mikevocalz/NYC-Tron-UI/pull/123) merged the v2 work into main at `874291f5` as 2.0.0-rc.1. All 16 workflows passed on its PR head `52436ca1`. The [adapter run](https://github.com/mikevocalz/NYC-Tron-UI/actions/runs/49337188428) tested Expo 59 separately from the [default kitchen sink](https://github.com/mikevocalz/NYC-Tron-UI/actions/runs/49337188367). The confirmed manifest lists six stable exports (Button, Card and TextField via two import paths each) and 208 preview exports. The earlier audit records its own baseline.
 
-## Historical draft results
+## Verified integration
 
-- [Rollup #110](https://github.com/mikevocalz/NYC-Tron-UI/pull/110) originally depended on #98 through #104 in `v2/nitro-ui-port`.
+[PR #123](https://github.com/mikevocalz/NYC-Tron-UI/pull/123) combined all
+twelve family branches. The completion branch advanced to its head
+`52436ca1` after all 46 checks passed. The original draft rollup and family
+PRs were closed separately. The tested checkout `3556efbf` has the same
+source tree. The [evidence index](../library/evidence.json) links the
+installed archives, job logs and artifact digests.
+
+- The [Expo 58 kitchen sink](https://github.com/mikevocalz/NYC-Tron-UI/actions/runs/49337188367)
+  exercised five components through both import paths on Chromium, an iOS
+  simulator and an Android emulator. Direct overlay tests covered a route-local
+  AlertDialog, Sheet controls and keyboard interaction, and a titleless Dialog.
+  Consumers must mount the alert host inside the active full-screen route.
+- The [Expo 59 adapter probe](https://github.com/mikevocalz/NYC-Tron-UI/actions/runs/49337188428)
+  exercised six direct exports on the simulator and emulator with peer
+  overrides. It checked the knob name and chart summaries. It did not check
+  knob gestures or chart pixels.
+- The [skill index](../../skills/nyc-tron-ui/references/components.md)
+  maps every export to its preferred import and reference. Chromium rendered
+  214 documentation pages. All 214 examples passed declaration checks.
+  Ten import paths have a live documentation fixture. The other examples
+  still need runtime verification.
+
+[PR #126](https://github.com/mikevocalz/NYC-Tron-UI/pull/126) added the
+installed UI and 13 Expo UI leaf paths to the Expo 59 workflow.
+[PR #125](https://github.com/mikevocalz/NYC-Tron-UI/pull/125) incorporated
+that change before #126 closed. Its cancelled native checks supply no pass.
+The [separate qualification run](https://github.com/mikevocalz/NYC-Tron-UI/actions/runs/49737938293)
+passed the Expo 59 adapter probes, Android UI tests and Chromium. On iOS,
+the main kitchen and overlay flows passed. The extra UI flow tried to tap
+a switcher card after the simulator had already opened the app.
+
+[PR #127](https://github.com/mikevocalz/NYC-Tron-UI/pull/127) landed at
+`cf72b101` after 32 checks passed. The
+[installed Chromium suite](https://github.com/mikevocalz/NYC-Tron-UI/actions/runs/49738721068)
+covers delayed focus handoff between dialogs. A separate local run at
+`5b548f9b` passed 315 installed Chromium tests and 40 repeated focus checks.
+The [Expo 58 kitchen sink](https://github.com/mikevocalz/NYC-Tron-UI/actions/runs/49738720788)
+at checkout `a6348c3b` passed on Chromium, the iPhone Duo simulator and
+the Android emulator. The evidence index records the downloaded archive and
+test artifact hashes for each platform.
+
+[PR #128](https://github.com/mikevocalz/NYC-Tron-UI/pull/128) qualified
+[Expo 59](https://github.com/mikevocalz/NYC-Tron-UI/actions/runs/49820809291)
+and [Expo 58](https://github.com/mikevocalz/NYC-Tron-UI/actions/runs/49820809217)
+at checkout `819def94` from PR head `971d4cb2`. The archive hashes for core
+and UI matched across all three consumers. The Expo 59 app used React Native
+0.89.0 and Nitro `1.0.0-nightly.141.gd8c0fd3b1c0d`. Both kitchen sinks passed
+on Chromium, the iPhone Duo simulator and the Android emulator. The Expo 59
+supplement exercised 13 direct UI subpaths with each base import mode.
+Six direct adapter probes passed on both native hosts. The Android root
+flow recovered from an ADB disconnect before its first app interaction.
+
+These runs used test-only peer overrides. The five qualified packages
+now admit Expo UI 59.0.0 alongside SDK 58. Expo Controls also admits
+Expo 59.0.0. Both qualification consumers now install without Tron peer
+overrides. The SDK 58 workspace and separate NitroUI target retain their pins.
+The [support table](../SUPPORT.md) describes the runtime limits.
+
+See the [design review](component-design-review.md) for the later Mobbin
+comparisons and the limits of screenshot evidence.
+
+## Installed export evidence
+
+At `c0b42710`, the [browser consumer](../library/evidence/v2-packed-browser/browser-candidate.json)
+installed ten archives. A diagnostic matched the imported symbols against
+React's committed component types. All 194 browser-compatible export identities
+appeared on [21 routes](../library/evidence/v2-packed-browser/mounts.json).
+Aliases can share a component instance. The same identities appeared under
+SpatialEntry at five [WebXR stages](../library/evidence/v2-packed-browser/xr-mounts.json)
+with an emulated host and session. These measurements cover rendering only.
+The interaction suite separately exposed a nested dialog focus failure.
+
+[Desktop evidence](../library/evidence/v2-desktop.json) accounts for the
+other 20 exports at `3556efbf`. The native fixtures mounted nine direct
+AppKit exports and seven direct Windows exports. SidebarItem declarations
+became native Spark rows. AppKit Popover and Windows TronNavigationView were
+used internally. WindowsPopover was exercised through WindowsInspector.
+The audit keeps those four direct mount checks open.
+
+## Historical drafts and evidence
+
+- [Rollup #110](https://github.com/mikevocalz/NYC-Tron-UI/pull/110) was closed after #123 combined the family work.
 - [TextField #111](https://github.com/mikevocalz/NYC-Tron-UI/pull/111) keeps
   accessible caller names and hints and aligns public root props to the input.
 - [Expo 59 #112](https://github.com/mikevocalz/NYC-Tron-UI/pull/112) uses
   the original packed core/UI bytes in a strict qualification consumer.
-  The SDK 58 public peer ranges stay unchanged.
+  That draft retained the SDK 58 peer ranges.
 - [Navigation #113](https://github.com/mikevocalz/NYC-Tron-UI/pull/113)
   covers roving focus, disabled and removed destinations, collapsed text
   fallback, and physical edge placement independent of content direction.
@@ -95,8 +177,8 @@ SDK 59 runtime for the Android qualification build only. The [revised Android
 job](https://github.com/mikevocalz/NYC-Tron-UI/actions/runs/48556481625/job/149200708138)
 compiled successfully and passed both emulator flows at checkout
 `495f9008f0eff538bbc040ae62499e3536793ec9` (PR head `5537e446`).
-That leaves the revised iOS run and the supplemental Expo UI-backed controls
-unverified. The SDK 58 public peer ranges remain unchanged.
+That draft left the revised iOS run and the supplemental Expo UI controls
+unverified. It retained the SDK 58 peer ranges.
 
 The local assembly at clean commit `fcd019df` passed `pnpm verify` with 1,101
 tests passing and two skipped. Packed Chromium passed 147 assertions: 124
@@ -110,16 +192,9 @@ to throw below 44 points. The repaired fixture in #115 tests both rendered
 dimensions and passed 74 assertions across its two packed import modes.
 These results are not a rollup merge, native proof, or a release receipt.
 
-## Work still needed
+## Release evidence
 
-Close and verify consumer regressions first. Verify overlays inside a modal
-route and with the actual keyboard, then work through forms, navigation, data
-and remaining families using the audit. Revisit Expo UI missing rows after
-existing owners meet the contract. Use one semantic owner where several Expo
-exports express one task. Extend existing owners before adding components.
-
-Keep historical, fixture, browser, simulator/emulator and hardware evidence
-separate. A browser alert rendered in a named portal host does not demonstrate
-global iOS presentation above an arbitrary native route. Use the route-local
-host example and verify it on the iOS simulator. Do not cut the alpha before
-the native, archive, family and catalog gates pass. No npm publication.
+The release workflow collects fresh evidence from the versioned archives.
+Historical results do not satisfy that gate. Keep the owner-confirmed
+stability labels and the remaining audit checks separate from prerelease
+packaging.

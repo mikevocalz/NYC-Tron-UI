@@ -3,7 +3,8 @@ import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'nod
 import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
 import { test } from 'node:test';
-import { isInitialKitchenAndroidOffline, isKitchenAndroidFieldTapOffline, kitchenAndroidTransport } from './android-transport.mjs';
+import { isInitialKitchenAndroidOffline, isKitchenAndroidFieldTapOffline, isRouteDraftTransportLoss, kitchenAndroidTransport } from './android-transport.mjs';
+import { routeAlertNativeFlow } from './native-flow-route-alert.mjs';
 import { runMaestroFlow } from './native-proof.mjs';
 
 const device = 'emulator-5554', platform = 'android', sdk = resolve('/sdk');
@@ -88,7 +89,7 @@ test('mid-flow recovery requires matching terminal root causes and an unfailed M
   ]) assert.equal(isKitchenAndroidFieldTapOffline({ ...fieldFailure, ...patch }), false, JSON.stringify(patch));
 });
 
-function harness(t, { permanent = false, initialState = 'device', avd = 'test', devices, missingApp = false, boot = '1' } = {}) {
+function harness(t, { appId, permanent = false, initialState = 'device', avd = 'test', devices, missingApp = false, boot = '1' } = {}) {
   const dir = mkdtempSync(join(tmpdir(), 'kitchen-android-'));
   t.after(() => rmSync(dir, { force: true, recursive: true }));
   let clock = 0, state = initialState;
@@ -106,6 +107,7 @@ function harness(t, { permanent = false, initialState = 'device', avd = 'test', 
       case 'emu avd name': stdout = avd + '\nOK'; break;
       case 'get-state': stdout = state; break;
       case 'shell getprop sys.boot_completed': stdout = boot; break;
+      case 'shell pm path com.nyctron.expo59adapters':
       case 'shell pm path com.nyctron.kitchensink': stdout = missingApp ? '' : 'package:/data/app/install/base.apk'; break;
       case 'reconnect': if (!permanent) state = 'device'; stdout = 'reconnecting emulator-5554 [offline]'; break;
       default: assert.fail(suffix);
@@ -113,7 +115,7 @@ function harness(t, { permanent = false, initialState = 'device', avd = 'test', 
     return { status: 0, stdout };
   };
   return { calls, dir, setOffline: () => { state = 'offline'; },
-    transport: kitchenAndroidTransport({ adb, platform, device, host: 'linux', env, run, now: () => clock, sleep: ms => { clock += ms; }, timeout: 2_000 }) };
+    transport: kitchenAndroidTransport({ adb, platform, device, appId, host: 'linux', env, run, now: () => clock, sleep: ms => { clock += ms; }, timeout: 2_000 }) };
 }
 
 test('readiness checks the SDK adb, named AVD, boot and installed app', t => {
@@ -122,10 +124,20 @@ test('readiness checks the SDK adb, named AVD, boot and installed app', t => {
   transport.ready(evidence);
   assert.equal(evidence.status, 'ready');
   assert.deepEqual(calls, ['devices -l', 'emu avd name', 'get-state', 'shell getprop sys.boot_completed', 'shell pm path com.nyctron.kitchensink']);
-  for (const extra of [{ device: 'emulator-5556' }, { platform: 'ios' }, { host: 'darwin' }, { env: {} },
+  for (const extra of [{ appId: 'com.example.other' }, { device: 'emulator-5556' }, { platform: 'ios' }, { host: 'darwin' }, { env: {} },
     { adb: '/foreign/adb' }, { env: { ...env, ADB_SERVER_SOCKET: 'tcp:other-host:5037' } }]) {
     assert.throws(() => kitchenAndroidTransport({ adb, platform, device, host: 'linux', env, ...extra }), /hosted local kitchen emulator/);
   }
+});
+
+test('adapter readiness probes the installed adapter package on the same hosted emulator', t => {
+  const appId = 'com.nyctron.expo59adapters';
+  const { calls, transport } = harness(t, { appId });
+  transport.ready({});
+  assert.equal(calls.at(-1), 'shell pm path ' + appId);
+  assert.equal(transport.appId, appId);
+  assert.equal(isInitialKitchenAndroidOffline({ result, junit, debug }, appId), false);
+  assert.equal(isInitialKitchenAndroidOffline({ result, junit, debug: debug.replace('com.nyctron.kitchensink', appId) }), false);
 });
 
 test('unbooted or wrong targets cannot use the recovery path', t => {
@@ -152,12 +164,13 @@ test('an already-healed transport is rechecked without any kick', t => {
 });
 
 function runFakeFlow(h, { classify = true, retryFails = false, retryBadXml = false, mode = 'direct', failure = { debug, junit } } = {}) {
+  const source = mode === 'route-alert' ? routeAlertNativeFlow(platform) : `source for ${mode}`;
   let attempts = 0;
   const run = () => runMaestroFlow({ device, platform, directory: join(h.dir, mode), maestro: 'mock',
-    label: `android/${mode}`, source: `source for ${mode}`, transport: h.transport, spawn: (_program, args, { cwd }) => {
+    label: `android/${mode}`, source, transport: h.transport, spawn: (_program, args, { cwd }) => {
       const report = args[args.indexOf('--output') + 1];
       assert.equal(cwd, join(h.dir, mode));
-      assert.equal(readFileSync(args.at(-1), 'utf8'), `source for ${mode}`);
+      assert.equal(readFileSync(args.at(-1), 'utf8'), source);
       attempts++;
       if (attempts === 1) h.setOffline();
       if (attempts === 1 || retryFails) {
@@ -165,9 +178,13 @@ function runFakeFlow(h, { classify = true, retryFails = false, retryBadXml = fal
         mkdirSync(folder, { recursive: true });
         writeFileSync(join(folder, 'maestro.log'), classify ? failure.debug : failure.debug.replace(offline, 'Observable UI assertion failed'));
         if (failure.commands) {
-          const timeline = join(cwd, 'artifacts', '2026-12-10', 'Kitchen sink direct imports');
+          const timeline = join(cwd, 'artifacts', '2026-12-10', mode === 'route-alert' ? routeName : 'Kitchen sink direct imports');
           mkdirSync(timeline, { recursive: true });
           writeFileSync(join(timeline, 'commands.json'), JSON.stringify(failure.commands));
+          if (failure.logcat) {
+            mkdirSync(join(timeline, 'logs'));
+            writeFileSync(join(timeline, 'logs', 'device-logcat.txt'), failure.logcat);
+          }
         }
         writeFileSync(report, failure.junit);
         return result;
@@ -244,4 +261,73 @@ test('confirmed field-tap interruption reruns the whole stage once and keeps its
   assert.equal(retry.attempts(), 2);
   assert.equal(next.calls.filter(command => command === 'reconnect').length, 1);
   assert.equal(recovery(next).status, 'retry-failed');
+});
+
+const routeName = 'Kitchen sink android route confirmation';
+const routeTrace = [
+  "maestro.android.DeviceServerDiedException: Device server died during 'viewHierarchy' on emulator-5554 (525ms since last byte, connection age 18092ms): StatusRuntimeException: UNAVAILABLE: End of stream or IOException",
+  '\tat maestro.android.AndroidDeviceConnection.onGrpcDeath(AndroidDeviceConnection.kt:319)',
+  'Caused by: io.grpc.StatusRuntimeException: UNAVAILABLE: End of stream or IOException',
+  '\tat maestro_android.MaestroDriverGrpc$MaestroDriverBlockingStub.viewHierarchy(MaestroDriverGrpc.java:747)',
+].join('\n');
+const tap = idRegex => ({ tapOnElement: { selector: { idRegex, optional: false }, optional: false } });
+const visible = (idRegex, enabled) => ({ assertConditionCommand: { condition: { visible: { idRegex, enabled, optional: false } }, optional: false } });
+const routeFailure = {
+  result, junit: junit.replace('Kitchen sink direct imports', routeName).replace('Unknown error', routeTrace),
+  debug: [
+    debug.split('\n')[0],
+    ...[
+      'Define variables', 'Apply configuration', launch, 'Run flow when Platform is ANDROID', 'Run flow when Platform is IOS',
+      'Assert that id: alias-result is visible', 'Tap on id: jump-alerts',
+      'Assert that id: kitchen-alert-route-open, enabled is visible', 'Tap on id: kitchen-alert-route-open',
+      'Assert that id: kitchen-alert-route is visible', 'Assert that id: kitchen-alert-request, disabled is visible',
+      'Tap on id: kitchen-alert-route-draft',
+    ].map(step => 'maestro.cli.runner.CliConsoleListener.onCommandStart: ' + step + ' RUNNING'),
+    '20:18:55.836 [ERROR] maestro.cli.runner.TestSuiteInteractor.runFlow: Failed to complete flow',
+    routeTrace,
+  ].join('\n'),
+  logcat: '12-16 20:18:54.332 I/adbd    (  442): host-17: already offline',
+  commands: [
+    { defineVariablesCommand: {} }, { applyConfigurationCommand: {} },
+    { launchAppCommand: { appId: 'com.nyctron.kitchensink', clearState: true } },
+    { runFlowCommand: { condition: { platform: 'ANDROID' } } }, { runFlowCommand: { condition: { platform: 'IOS' } } },
+    visible('alias-result'), tap('jump-alerts'), visible('kitchen-alert-route-open', true), tap('kitchen-alert-route-open'),
+    visible('kitchen-alert-route'), visible('kitchen-alert-request', false), tap('kitchen-alert-route-draft'),
+  ].map((command, i) => ({ command, metadata: { sequenceNumber: i, depth: 0, timestamp: 1797452331978 + i,
+    status: i === 11 ? 'RUNNING' : command.runFlowCommand ? 'SKIPPED' : 'COMPLETED' } })),
+};
+
+test('only the interrupted draft tap with a contemporaneous ADB disconnect qualifies', () => {
+  assert.equal(isRouteDraftTransportLoss(routeFailure), true);
+  const { junit, debug, logcat } = routeFailure;
+  for (const patch of [
+    { result: { status: 0 } }, { junit: junit.replace(routeName, 'Kitchen sink direct imports') },
+    { junit: junit.replace(routeTrace, 'Assertion failed') }, { debug: debug.replace('viewHierarchy', 'deviceInfo') },
+    { debug: debug.replace('kitchen-alert-route-draft', 'field-editable') },
+    { logcat: logcat + '\nFATAL EXCEPTION: main' }, { logcat: logcat + '\nANR in com.nyctron.kitchensink' },
+    { logcat: '' }, { logcat: logcat.replace('20:18:54', '20:18:50') }, { logcat: logcat.replace('20:18:54', '20:19:05') },
+  ]) assert.equal(isRouteDraftTransportLoss({ ...routeFailure, ...patch }), false);
+  for (const mutate of [
+    steps => { steps[2].command.launchAppCommand.clearState = false; },
+    steps => { steps[9].metadata.status = 'FAILED'; },
+    steps => { steps[10].command.assertConditionCommand.condition.visible.enabled = true; },
+    steps => { steps[11].metadata.status = 'COMPLETED'; },
+  ]) {
+    const commands = structuredClone(routeFailure.commands);
+    mutate(commands);
+    assert.equal(isRouteDraftTransportLoss({ ...routeFailure, commands }), false);
+  }
+});
+
+test('the route restarts once, retains the interrupted attempt and requires a full pass', t => {
+  for (const retryFails of [false, true]) {
+    const h = harness(t), flow = runFakeFlow(h, { mode: 'route-alert', failure: routeFailure, retryFails });
+    if (retryFails) assert.throws(flow.run, /flow failed/);
+    else assert.equal(flow.run().verdict.executed, 1);
+    assert.equal(flow.attempts(), 2);
+    const record = JSON.parse(readFileSync(join(h.dir, 'route-alert-android-transport.json'), 'utf8'));
+    assert.equal(record.reason, 'adb-stream-lost-during-route-draft');
+    assert.equal(record.status, retryFails ? 'retry-failed' : 'retry-passed');
+    assert.ok(record.initial.some(file => file.path.endsWith('/device-logcat.txt')));
+  }
 });

@@ -167,7 +167,8 @@ jobs:
     name: Android installed-tarball compile, media and native UI
     needs: source
     runs-on: ubuntu-latest
-    timeout-minutes: 90
+    # A 67-minute cold Gradle build must still leave time for both runtime suites.
+    timeout-minutes: 120
     env:
       NYC_TRON_ACCEPTANCE: reference
     steps:

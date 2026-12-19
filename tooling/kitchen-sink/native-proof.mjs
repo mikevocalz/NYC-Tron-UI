@@ -4,10 +4,10 @@ import { basename, dirname, join, relative, resolve, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { isMainModule, sourceFingerprint } from '../library-components.mjs';
 import { MAESTRO, requirePassedFlow } from '../native/ui-evidence.mjs';
-import { isInitialKitchenAndroidOffline, isKitchenAndroidFieldTapOffline, kitchenAndroidTransport } from './android-transport.mjs';
-import { isInitialXCTestDisconnect } from './ios-transport.mjs';
+import { isInitialKitchenAndroidOffline, isKitchenAndroidFieldTapOffline, isRouteDraftTransportLoss, kitchenAndroidTransport } from './android-transport.mjs';
+import { isInitialXCTestDisconnect, isXCTestBootstrapCrash } from './ios-transport.mjs';
 import { requireKitchenIosExecutionTarget } from './ios-execution-target.mjs';
-import { COMPONENT_CONTRACTS, MODES, importFor } from './contracts.mjs';
+import { APP_ID, COMPONENT_CONTRACTS, MODES, importFor } from './contracts.mjs';
 import { nativeFlow } from './native-flow.mjs';
 import { ROUTE_ALERT_SCREENSHOTS, routeAlertNativeFlow } from './native-flow-route-alert.mjs';
 import { decodePng } from '../app-identity/png.mjs';
@@ -62,7 +62,8 @@ const evidenceFiles = (directory, path) => files(path).sort().map(file => ({
 }));
 
 /** Keeps the original failed attempt separate; the canonical stage must still pass in full. */
-export function runMaestroFlow({ device, platform, directory, maestro, source, label, transport, spawn = spawnSync }) {
+export function runMaestroFlow({ device, platform, directory, maestro, source, label, transport, appId = APP_ID, spawn = spawnSync }) {
+  if (transport?.appId && transport.appId !== appId) throw new Error('Unexpected Android transport application');
   const attempt = () => {
     mkdirSync(directory);
     if (transport) writeReadiness(transport, join(directory, 'android-readiness.json'), false);
@@ -93,20 +94,35 @@ export function runMaestroFlow({ device, platform, directory, maestro, source, l
   };
   const initial = attempt();
   if (!failed(initial)) return finish(initial);
-  if (platform === 'ios') {
-    let disconnected = false;
+  if (platform === 'ios' && appId === APP_ID) {
+    let reason;
     try {
       const logs = files(initial.debug).filter(path => basename(path) === 'maestro.log');
-      disconnected = logs.length === 1 && isInitialXCTestDisconnect({
-        device, result: initial.result, junit: readFileSync(initial.junit, 'utf8'), debug: readFileSync(logs[0], 'utf8'),
-      });
+      if (logs.length === 1) {
+        const debug = readFileSync(logs[0], 'utf8');
+        const entries = files(directory);
+        if (entries.includes(initial.junit)) {
+          if (isInitialXCTestDisconnect({ device, result: initial.result, junit: readFileSync(initial.junit, 'utf8'), debug })) {
+            reason = 'xctest-disconnected-before-launch';
+          }
+        } else {
+          // Only our flow and CLI log, the debug log and one XCTest log may
+          // exist. A command timeline, screenshot or any other output vetoes recovery.
+          const extra = entries.filter(path => ![initial.flow, initial.log, logs[0]].includes(path));
+          if (extra.length === 1 && extra[0].startsWith(join(directory, 'artifacts') + sep) &&
+              /^xctest_runner_\d{4}-\d{2}-\d{2}_\d{6}\.log$/.test(basename(extra[0])) &&
+              isXCTestBootstrapCrash({ device, ...initial, debug, runner: readFileSync(extra[0], 'utf8') })) {
+            reason = 'xctest-runner-crashed-before-session';
+          }
+        }
+      }
     } catch {} // Incomplete evidence cannot authorize a retry.
-    if (!disconnected) return finish(initial);
+    if (!reason) return finish(initial);
     report(initial);
-    const original = directory + '-initial-xctest-disconnect';
+    const original = directory + (reason === 'xctest-disconnected-before-launch' ? '-initial-xctest-disconnect' : '-initial-xctest-bootstrap-failure');
     renameSync(directory, original);
     const transportRecovery = directory + '-ios-transport.json';
-    json(transportRecovery, { device, reason: 'xctest-disconnected-before-launch', initial: evidenceFiles(dirname(directory), original) });
+    json(transportRecovery, { device, reason, initial: evidenceFiles(dirname(directory), original) });
     // A fresh Maestro process reinstalls its XCTest driver on the same UDID.
     // finish validates the complete, independent second result, with no loop.
     return { ...finish(attempt()), transportRecovery };
@@ -118,12 +134,17 @@ export function runMaestroFlow({ device, platform, directory, maestro, source, l
     const logs = files(initial.debug).filter(path => basename(path) === 'maestro.log');
     if (logs.length === 1) {
       const observed = { result: initial.result, junit: readFileSync(initial.junit, 'utf8'), debug: readFileSync(logs[0], 'utf8') };
-      if (isInitialKitchenAndroidOffline(observed)) reason = 'adb-offline-at-initial-launch';
-      else {
+      if (isInitialKitchenAndroidOffline(observed, appId)) reason = 'adb-offline-at-initial-launch';
+      else if (appId === APP_ID) {
         const timelines = files(join(directory, 'artifacts')).filter(path => basename(path) === 'commands.json');
-        if (timelines.length === 1 && isKitchenAndroidFieldTapOffline({
-          ...observed, commands: JSON.parse(readFileSync(timelines[0], 'utf8')),
-        })) reason = 'adb-offline-during-field-tap';
+        if (timelines.length === 1) {
+          const evidence = { ...observed, commands: JSON.parse(readFileSync(timelines[0], 'utf8')) };
+          if (isKitchenAndroidFieldTapOffline(evidence)) reason = 'adb-offline-during-field-tap';
+          else if (label === 'android/route-alert' && source === routeAlertNativeFlow('android')) {
+            const logcat = readFileSync(join(dirname(timelines[0]), 'logs', 'device-logcat.txt'), 'utf8');
+            if (isRouteDraftTransportLoss({ ...evidence, logcat })) reason = 'adb-stream-lost-during-route-draft';
+          }
+        }
       }
     }
   } catch {} // Missing or unreadable evidence is not a transport diagnosis.
@@ -258,7 +279,7 @@ export function proveNative({ consumer, platform, device, app, after, maestro, o
   if (sheetDialog) return proveSheetDialog({ device, platform, maestro, output, candidate, transport });
   for (const mode of MODES) {
     const directory = join(output, mode);
-    const run = runMaestroFlow({ device, platform, directory, maestro, transport, source: nativeFlow(mode, { hostedAndroid: Boolean(transport) }), label: `${platform}/${mode}` });
+    const run = runMaestroFlow({ device, platform, directory, maestro, transport, source: nativeFlow(mode, { platform, hostedAndroid: Boolean(transport) }), label: `${platform}/${mode}` });
     const { executionTarget } = run;
     const image = screenshot(directory, `kitchen-${mode}-retained-shell`);
     stages.push({ importMode: mode, ...run.verdict, ...(executionTarget ? { executionTarget } : {}),

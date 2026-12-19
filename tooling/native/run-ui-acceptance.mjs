@@ -5,6 +5,7 @@ import { appendFileSync, closeSync, existsSync, mkdirSync, openSync, readFileSyn
 import { dirname, join, resolve, sep } from "node:path";
 import { fileURLToPath } from "node:url";
 import { MAESTRO, nativeElementCenter, parseHierarchy, requirePassedFlow, requireReferenceHostBounds, requireSemanticLabels } from "./ui-evidence.mjs";
+import { waitForAndroidBoot } from "./android-boot.mjs";
 import { recordNativeArtifact } from "./native-artifact.mjs";
 import { warmNativeBundle } from "./metro-warmup.mjs";
 import { androidActivityProbe, classifyInitialUiTransportFailure, androidSessionLimits, maestroSessionLimits, retainInitialUiTransportFailure, withInitialUiTransportRecovery } from "./ui-transport.mjs";
@@ -159,7 +160,7 @@ try {
     const adb = join(sdk, "platform-tools/adb");
     deviceId = process.env.NYC_TRON_ANDROID_SERIAL ?? "emulator-5554";
     const args = ["-s", deviceId];
-    await waitFor(() => run(adb, [...args, "shell", "getprop", "sys.boot_completed"], { optional: true, timeout: 10000 }).trim() === "1", "Android boot", 180000);
+    await waitForAndroidBoot({ waitFor, run, adb, serial: deviceId });
     host = { serial: deviceId, sdk: run(adb, [...args, "shell", "getprop", "ro.build.version.sdk"]).trim() };
     run(adb, [...args, "reverse", "tcp:8081", "tcp:8081"]);
     run(adb, [...args, "install", "-r", artifact], { timeout: 120000, log: "install.log" });

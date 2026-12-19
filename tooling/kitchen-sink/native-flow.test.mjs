@@ -4,6 +4,15 @@ import { nativeFlow } from './native-flow.mjs';
 import { DRAFT, MODES } from './contracts.mjs';
 
 for (const mode of MODES) {
+  test(`${mode} iOS can finish a slow scroll to the editable field without changing the interaction`, () => {
+    const ios = nativeFlow(mode, { platform: 'ios' });
+    const android = nativeFlow(mode, { platform: 'android' });
+    assert.equal(android, nativeFlow(mode));
+    const seek = 'id: field-editable\n    direction: DOWN\n    timeout: 120000';
+    assert.ok(ios.includes(seek + '\n    visibilityPercentage: 100\n    centerElement: true\n- tapOn:\n    id: field-editable\n- inputText:'));
+    assert.equal(ios.replace(seek, seek.replace('120000', '30000')), android);
+  });
+
   test(`${mode} rail actions scroll to the actual accessible item rather than a clipped container`, () => {
     const steps = nativeFlow(mode).split(/\n(?=- )/);
     const editorTap = steps.findIndex(step => step === '- tapOn:\n    text: ^Editor$');

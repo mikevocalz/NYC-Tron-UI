@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import test from "node:test";
+import { waitForAndroidBoot } from "../native/android-boot.mjs";
 import { MAESTRO, nativeElementCenter, parseHierarchy, requirePassedFlow, requireReferenceHostBounds, requireSemanticLabels } from "../native/ui-evidence.mjs";
 
 const report = '<testsuites><testsuite name="Native UI" tests="1" failures="0"><testcase name="Settings" status="SUCCESS"/></testsuite></testsuites>';
@@ -116,6 +117,30 @@ test("edited workspace flow titles match the native dirty-document accessibility
   }
 });
 
+test("the Android boot budget covers a slow cold start without admitting an offline device", () => {
+  const replies = ["", "0", "offline", "10", "1\r\n"];
+  const run = (adb, args, options) => {
+    assert.equal(adb, "/sdk/platform-tools/adb");
+    assert.deepEqual(args, ["-s", "emulator-5556", "shell", "getprop", "sys.boot_completed"]);
+    assert.deepEqual(options, { optional: true, timeout: 10000 });
+    return replies.shift();
+  };
+  const waitFor = (check, label, timeout) => {
+    assert.equal(label, "Android boot");
+    assert.ok(timeout > 367210 && timeout <= 600000);
+    for (let i = 0; i < 4; i++) assert.equal(check(), false);
+    return check();
+  };
+  assert.equal(waitForAndroidBoot({ waitFor, run, adb: "/sdk/platform-tools/adb", serial: "emulator-5556" }), true);
+  for (const suite of ["media", "ui"]) {
+    const runner = readFileSync(new URL("../native/run-" + suite + "-acceptance.mjs", import.meta.url), "utf8");
+    assert.ok(runner.includes("await waitForAndroidBoot("));
+  }
+  const workflow = readFileSync(new URL("../../.github/workflows/native-controls-port.yml", import.meta.url), "utf8");
+  const android = workflow.split("  android:")[1].split("  ios:")[0];
+  assert.match(android, /timeout-minutes: 120\b/);
+});
+
 test("both installed native jobs require the real UI runner and retain semantic and image artifacts", () => {
   const workflow = readFileSync(new URL("../../.github/workflows/native-controls-port.yml", import.meta.url), "utf8");
   for (const platform of ["ios", "android"]) {
@@ -151,4 +176,24 @@ test("the workspace preset flow taps the named native save control, not the dial
   assert.doesNotMatch(flow, /- tapOn: "Save preset"/);
   assert.match(switcher, /<Button testID=\{named\.kind==="save"\?"workspace-preset-save":undefined\} title=\{named\.kind==="save"\?"Save preset":"Rename"\} onPress=\{submitName\}\/>/);
   assert.match(button, /<Pressable\s+\{\.\.\.rest\}/);
+});
+
+test("only iOS Settings can tap Done again, before the keyboard and save assertions", () => {
+  const flow = name => readFileSync(new URL("../native/ui-flows/" + name + ".yaml", import.meta.url), "utf8");
+  const keyboard = flow("subflows/dismiss-text-keyboard").replace(/\r\n/g, "\n");
+  const [ios, android] = keyboard.split("\n- runFlow:").slice(1);
+  assert.match(ios, /platform: iOS/);
+  assert.equal(ios.match(/- tapOn:/g).length, 2);
+  assert.doesNotMatch(ios, /optional:|repeat:|retry:|hideKeyboard/);
+  const [open, retry, closed] = ios.split(/- tapOn:\s+id: "Done"/);
+  assert.match(open, /- assertVisible:\s+id: "delete"/);
+  assert.match(retry, /when:\s+visible:\s+id: "reference-workspace-name"\s+commands:\s+- waitForAnimationToEnd:/);
+  assert.match(retry, /when:\s+visible:\s+id: "Done"\s+commands:\s+- assertVisible:\s+id: "delete"/);
+  assert.match(retry, /- assertVisible:\s+id: "reference-workspace-name"\s+text: "Native UI workspace"/);
+  assert.match(retry, /- assertVisible:\s+id: "reference-workspace-title"\s+- assertNotVisible:\s+id: "reference-workspace-title"\s+text: "Native UI workspace"/);
+  assert.match(retry, /- takeScreenshot: settings-keyboard-still-open\s*$/);
+  assert.match(closed, /^\n      - assertNotVisible:\n          id: "delete"\n      - assertNotVisible:\n          id: "Done"\s*$/);
+  assert.match(android, /platform: Android\s+commands:\s+- hideKeyboard\s*$/);
+  assert.match(flow("settings"), /inputText: "Native UI workspace"[\s\S]+dismiss-text-keyboard\.yaml[\s\S]+tapOn: "Save settings"[\s\S]+assertVisible: "Preferences saved for this session\."[\s\S]+id: "reference-workspace-title"\s+text: "Native UI workspace"/);
+  assert.doesNotMatch(flow("editor"), /reference-workspace-name/);
 });
