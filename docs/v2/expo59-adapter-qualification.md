@@ -18,3 +18,7 @@ Expo Controls accepts `^58.0.0 || 59.0.0` for its optional `expo` and `@expo/ui`
 When checking the same archives against SDK 58 and React 19.3.0, Expo CLI can resolve Router’s optional `react-server-dom-webpack` peer to 19.3.1. That release requires React 19.3.1. For a strict install with React 19.3.0, set `overrides.react-server-dom-webpack` to `19.3.0` in the test app and leave all Tron peers alone.
 
 The original checks with test-only peer overrides covered the six-package build and packs, strict external install, TypeScript, Expo dependency validation, the web/iOS/Android JavaScript exports, and Android prebuild. Expo autolinking resolved the installed Native Navigation, Native Controls and Native Charts packages for both Android and Apple. A Chromium smoke exercised the four web fallbacks. These local checks did not compile or launch the native app.
+
+### Current draft fixture
+
+The release draft uses React Native 0.89.1 for its existing SDK 59 consumer fixtures. Resolved Expo Modules Core 59.0.5 invokes the Android redirect-reporting overload missing from RN 0.89.0 and present in 0.89.1. This changes a CI fixture pin, not published peer requirements or component dependencies. The earlier qualification receipts apply only to their original versions. The newly pinned native release builds still need to complete.
