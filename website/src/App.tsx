@@ -7,7 +7,8 @@ import { Fixture, useValue } from './Fixtures';
 
 import { useStore } from 'zustand';
 import { createStore } from 'zustand/vanilla';
-import { InlineFrame, PictureImage, Input, Page, Page as View, Text, Header, Main, Footer, Nav, Aside, Article, Section, Heading, Paragraph, Link } from '../../packages/ui/src/components/html/semantic.web';
+import { InlineFrame, PictureImage } from '../../packages/ui/src/components/html/Document.web';
+import { Input, Page, Page as View, Text, Header, Main, Footer, Nav, Aside, Article, Section, Heading, Paragraph, Link } from '../../packages/ui/src/components/html/semantic.web';
 import { Button } from '../../packages/ui/src/components/Button';
 import { Card } from '../../packages/ui/src/components/Card';
 import { TextField } from '../../packages/ui/src/components/TextField';
@@ -103,15 +104,21 @@ function Guide({guide:g}:any){return <><Paragraph className="eyeline">Guide</Par
 const buttonSource = `import { useMemo } from "react";
 import { createStore, useStore } from "zustand";
 import { Button } from "@nyc-tron/ui/components/Button";
+import { Paragraph } from "@nyc-tron/ui/components/html";
 
 export default function Example() {
   const counter = useMemo(() => createStore(() => 0), []);
   const count = useStore(counter);
   return (
-    <Button
-      title={count ? \`Pressed \${count}\` : "Try Button"}
-      onPress={() => counter.setState(n => n + 1)}
-    />
+    <>
+      <Button title="Try Button"
+        onPress={() => counter.setState(n => n + 1)} />
+      <Paragraph aria-live="polite">
+        Pressed {count} {count === 1 ? "time" : "times"}
+      </Paragraph>
+      <Button title="Disabled" disabled />
+      <Button title="Loading" loading />
+    </>
   );
 }`;
 

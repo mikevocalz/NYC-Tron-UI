@@ -1,4 +1,5 @@
-import {Heading, Link, PictureImage, Section} from '../../../packages/ui/src/components/html/semantic.web';
+import {PictureImage} from '../../../packages/ui/src/components/html/Document.web';
+import {Heading, Link, Section} from '../../../packages/ui/src/components/html/semantic.web';
 import React from 'react';
 
 type Item = {id:string; label:string};

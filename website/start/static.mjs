@@ -27,5 +27,6 @@ export function buildHost(dist) {
   if (!shell.includes('src="/app.js"')) throw Error('Unexpected Start client entry')
   return (title, assets) => shell
     .replaceAll('"/app.js"', `"${assets}app.js"`)
-    .replace('</head>', `<title>${title.replace(/[<>&"]/g, '')} | NYC-Tron UI</title><link rel="stylesheet" href="${assets}theme.css"></head>`)
+    .replaceAll('"/theme.css"', `"${assets}theme.css"`)
+    .replace('Documentation | NYC-Tron UI', () => `${title.replace(/[<>&"]/g, '')} | NYC-Tron UI`)
 }

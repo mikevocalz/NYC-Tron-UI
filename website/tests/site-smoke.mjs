@@ -12,8 +12,13 @@ try{
   browser=await chromium.launch({executablePath:process.env.DOCS_BROWSER_EXECUTABLE});
   const page=await browser.newPage();
   page.setDefaultTimeout(30000);
-  page.on('pageerror',e=>console.error(e.message));
+  const errors=[];
+  page.on('pageerror',e=>errors.push(e.message));
   const base='http://127.0.0.1:4291'+prefix;
+  await page.goto(base+'/components/button/');
+  await page.locator('main[data-component-id="@nyc-tron/ui/components/Button#Button"]').waitFor();
+  assert.equal(await page.title(), 'Button | NYC-Tron UI');
+  assert.ok(await page.evaluate(() => [...document.styleSheets].some(sheet => sheet.href?.endsWith('/NYC-Tron-UI/theme.css'))));
   await page.goto(base+'/');
   await page.getByText('Browse components',{exact:true}).click();
   await page.locator('.preview-tile').first().waitFor();
@@ -27,6 +32,10 @@ try{
   await frame.getByText('Delete',{exact:true}).waitFor();
   await page.getByRole('button',{name:'Dark',exact:true}).click();
   await frame.locator('[data-theme=dark]').waitFor();
+  await page.getByRole('button',{name:'Neon',exact:true}).click();
+  await frame.locator('[data-preset=neon][data-theme=dark]').waitFor();
+  await page.getByRole('button',{name:'Reduce motion',exact:true}).click();
+  await frame.locator('[data-motion=reduced]').waitFor();
   await page.getByRole('button',{name:'Code',exact:true}).click();
   assert.match(await page.locator('.source').innerText(),/Button/);
   const managerLink=await page.getByText('Open in Storybook →').getAttribute('href');
@@ -37,6 +46,7 @@ try{
   await manager.getByRole('link',{name:'Button',exact:true}).click();
   await page.waitForURL(/tron-ui-button--default/);
   await manager.getByText('Save changes',{exact:true}).waitFor();
+  assert.deepEqual(errors,[]);
   console.log('Verified gallery, deep link, variant, theme, code and Storybook manager under '+prefix);
 }finally{
  await browser?.close();

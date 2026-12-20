@@ -1,6 +1,6 @@
 import * as ReactNative from "react-native";
 import { StyleSheet, type StyleProp } from "react-native";
-import type { ComponentProps, FormEvent, ReactElement } from "react";
+import type { FormEvent, ReactElement } from "react";
 import type {
   HeadingProps, LinkProps, SemanticBaseProps, SemanticBlockProps, SemanticTableCellProps, SemanticTableProps,
   SemanticTextProps, TableHeaderCellProps,
@@ -115,12 +115,4 @@ export function Label({htmlFor,numberOfLines:_n,selectable:_s,...props}:Semantic
 }
 export function FormSubmitButton({title,disabled=false,...props}:SemanticSubmitButtonProps) {
   return render("button",{...props,children:title},base.submit,{type:"submit",disabled});
-}
-
-// Web media use the same semantic factory and class mapping as Page.
-export function InlineFrame({title,src,loading,style}: Pick<ComponentProps<"iframe">,"loading"|"style"> & {title:string;src:string}) {
-  return createElement!("iframe", {title,src,loading,style});
-}
-export function PictureImage({className,...props}: Pick<ComponentProps<"img">,"className"|"width"|"height"|"loading"> & {src:string;alt:string}) {
-  return createElement!("img", {...props,style:className?{$$css:true,tw:className}:undefined});
 }

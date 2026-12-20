@@ -35,6 +35,6 @@ writeFileSync(join(dist,'.nojekyll'),'');
 const previews=spawnSync(process.execPath,['tests/storybook.mjs'],{cwd:here,stdio:'inherit'});
 if(previews.status!==0)throw new Error('Storybook previews failed');
 const button=catalog.components.find(c=>c.importPath==='@nyc-tron/ui/components/Button'&&c.symbol==='Button');
-const alias=join(dist,'components/button');
-mkdirSync(alias,{recursive:true});
-writeFileSync(join(alias,'index.html'),`<!doctype html><meta charset="utf-8"><title>Button | NYC-Tron UI</title><meta http-equiv="refresh" content="0;url=../${button.slug}/"><a href="../${button.slug}/">Button</a>`);
+// Keep the short permalink in the same Start shell as all other components.
+page('components/button',button.symbol);
+writeFileSync(join(dist,'data/components/button.json'),JSON.stringify(button));

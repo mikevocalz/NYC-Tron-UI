@@ -1,4 +1,4 @@
-import { DocumentRoot, DocumentHead, DocumentBody, DocumentContainer } from '../../../../packages/ui/src/components/html/Document.web'
+import { DocumentRoot, DocumentTitle, Stylesheet, DocumentHead, DocumentBody, DocumentContainer } from '../../../../packages/ui/src/components/html/Document.web'
 import { ClientOnly, createRootRoute, HeadContent, Outlet, Scripts } from '@tanstack/react-router'
 
 export const Route = createRootRoute({
@@ -12,10 +12,19 @@ export const Route = createRootRoute({
   component: Document,
 })
 
+// Each permalink has its own title and relative asset depth in the static export.
+const title = typeof document === 'undefined' ? 'Documentation | NYC-Tron UI' : document.title
+const stylesheet = typeof document === 'undefined' ? '/theme.css'
+  : document.querySelector('link[rel="stylesheet"][href$="theme.css"]')?.getAttribute('href') ?? '/theme.css'
+
 function Document() {
   return (
     <DocumentRoot lang="en">
-      <DocumentHead><HeadContent /></DocumentHead>
+      <DocumentHead>
+        <HeadContent />
+        <DocumentTitle>{title}</DocumentTitle>
+        <Stylesheet href={stylesheet} />
+      </DocumentHead>
       <DocumentBody><DocumentContainer id="root"><ClientOnly><Outlet /></ClientOnly></DocumentContainer><Scripts /></DocumentBody>
     </DocumentRoot>
   )

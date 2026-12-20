@@ -1,4 +1,6 @@
+import {useRef} from "react";
 import type React from "react";
+import {DownloadLink} from "../../../packages/ui/src/components/html/Document.web";
 import { Text, View } from "react-native";
 import { Button } from "../../../packages/ui/src/components/Button";
 import { Card } from "../../../packages/ui/src/components/Card";
@@ -129,18 +131,21 @@ function Notes() {
 }
 
 function ExportSheet() {
+  const download = useRef<HTMLAnchorElement>(null);
   const [visible, sheet] = useLocalStore(() => false);
   const [settings, state] = useLocalStore<import("../../../packages/ui/src/components/files/file-transfer-model").ExportSettings>(
     () => ({formatId:"text", destination:"download", filename:"stations.txt", metadata:{}}));
   return <>
+    <DownloadLink ref={download} hidden download={settings.filename}
+      href={"data:text/plain;charset=utf-8," + encodeURIComponent(routes.map(r => r.label).join("\n"))} />
     <Button title="Export station list" onPress={() => sheet.set(true)} />
     <FileImportExportSheet mode="export" visible={visible} onClose={() => sheet.set(false)}
       settings={settings} onSettingsChange={state.set} status={{kind:"idle"}}
       formats={[{id:"text",label:"Plain text",extension:"txt",mimeType:"text/plain"}]}
       destinations={[{id:"download",available:true}]}
       onExport={({filename}) => {
-        const link = document.createElement("a");
-        link.href = "data:text/plain;charset=utf-8," + encodeURIComponent(routes.map(r => r.label).join("\n"));
+        const link = download.current;
+        if (!link) return;
         link.download = filename;
         link.click();
         sheet.set(false);
