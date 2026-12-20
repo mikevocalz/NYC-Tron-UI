@@ -33,3 +33,19 @@ test('changed pinned driver bytes fail before writing a patch or receipt', async
   assert.equal(await readFile(join(root, driverRelativePath), 'utf8'), 'Changed upstream bytes must remain unchanged.\n');
   await assert.rejects(access(join(root, 'acceptance-transport')), { code: 'ENOENT' });
 });
+
+test('Spark 0.0.11 discovers both AppKit pods without legacy package settings', async () => {
+  for (const [directory, pod] of [
+    ['packages/macos-appkit/spark', 'NYCTronAppKit'],
+    ['examples/macos-appkit/spark/acceptance-driver', 'NYCTronAcceptanceDriver'],
+  ]) {
+    const root = new URL(`../../${directory}/`, import.meta.url);
+    const pkg = JSON.parse(await readFile(new URL('package.json', root), 'utf8'));
+    assert.deepEqual(pkg.spark, { nativeModules: true });
+    const spec = await readFile(new URL(`${pod}.podspec`, root), 'utf8');
+    assert.match(spec, /s\.platforms\s*=\s*\{\s*:osx\s*=>/);
+    if (pod === 'NYCTronAppKit') {
+      assert.equal(pkg.codegenConfig.ios.modulesProvider.NativeNYCTronDisplays, 'NYCTronDisplays');
+    }
+  }
+});
