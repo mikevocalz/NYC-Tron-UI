@@ -50,7 +50,7 @@
   "inputs": [
     {
       "path": "docs/api-signatures.json",
-      "sha256": "e697e8619c288e425bc827455d5c29c227ec6d59ff08ecae5d9fa0c11978cf64"
+      "sha256": "a664cc0ce0574243fc8c71c97710dfdc7ab5def8e754bc6418d7ebb59fadafe2"
     },
     {
       "path": "docs/api-signatures-windows.json",

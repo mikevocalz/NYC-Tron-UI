@@ -18,7 +18,7 @@ Android XR spatial feature, so this provider answers `not-this-platform` there.
 
 Binding: Expo Modules 2 (`@ExpoModule`, `expoModule { v2 true }`), the same as
 `@nyc-tron/reserved-regions` and `@nyc-tron/hardware-keys`. AGENTS.md rule 3
-allows Expo Modules v2 on Expo 58 hosts and Nitro v1 only where the ABI is
+allows Expo Modules v2 on Expo 59 hosts and Nitro v1 only where the ABI is
 verified; #98 has not verified a Nitro v1 runtime for Expo hosts.
 
 The OpenXR spatial-container policy in

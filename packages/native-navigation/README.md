@@ -1,8 +1,8 @@
-# NYC-Tron native navigation (Expo SDK 58)
+# NYC-Tron native navigation (Expo SDK 59)
 
 **Independent native module** exposing a controlled, vertically centered
 navigation rail through real Android **Material3 NavigationRail/NavigationRailItem**
-and iOS **SwiftUI Button** controls. It uses the verified SDK 58
+and iOS **SwiftUI Button** controls. It uses the
 `ExpoUIView` native-view DSL, not yet-unsupported Expo Modules v2 view macros.
 
 On iOS and Android, `@nyc-tron/native-navigation/NativeNavigationRail` requires

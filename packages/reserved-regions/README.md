@@ -41,7 +41,7 @@ pure TypeScript. This package only reports what the device says.
 One Expo Modules 2 module, `NYCTronReservedRegions`, on both platforms:
 `@ExpoModule` / `@JS` / `@Record` Swift macros, and a Kotlin `@ExpoModule` with
 an `@Event("changed")` built by the `v2 true` Gradle plugin. Requires
-`expo-modules-core` 58 (Expo SDK 58), which ships both. The Android class is
+`expo-modules-core` 59 (Expo SDK 59). The Android class is
 deliberately absent from `android.modules` in `expo-module.config.json`; v2
 modules link through `ExpoModulesV2ModuleList`.
 

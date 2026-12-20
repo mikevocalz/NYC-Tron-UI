@@ -1,7 +1,7 @@
 # Meta Quest (Horizon OS) spatial provider
 
 `@nyc-tron/spatial-quest` implements `SpatialProvider` from
-`@nyc-tron/core/spatial-provider` for an Expo SDK 58 app on Meta Quest.
+`@nyc-tron/core/spatial-provider` for an Expo SDK 59 app on Meta Quest.
 Part of #103 (`v2/spatial-platforms`).
 
 Status: source, unit tests and a packaged Android build. No Quest headset was

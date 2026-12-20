@@ -12,8 +12,8 @@ and documented platform contracts.** No NYC-MON palette is imposed on consumers.
 > The latest v1 tag is [v1.0.0-rc.3](https://github.com/mikevocalz/NYC-Tron-UI/tree/v1.0.0-rc.3).
 > The [v2 release](docs/v2/release-archives.md) requires 21 verified archives
 > and SHA256SUMS. Packages ship through GitHub Releases and remain private on npm.
-> [Expo 59 tests](docs/v2/expo59-adapter-qualification.md) run separately from
-> the default Expo 58 workspace. [NitroUI](docs/v2/nitro-foundation.md) stays
+> The workspace and [native adapter tests](docs/v2/expo59-adapter-qualification.md)
+> target Expo SDK 59 only. [NitroUI](docs/v2/nitro-foundation.md) stays
 > a separate host. Editor controls ship from Nitro Forge under
 > [D10](docs/V1_DECISIONS.md#d10-editor-controls-move-to-nitro-forge).
 
@@ -190,9 +190,9 @@ See [Architecture](docs/ARCHITECTURE.md), [Component ownership](docs/COMPONENT_O
 | `@nyc-tron/icons` | Supported | Original 24px outline/filled icon catalog with native and web renderers |
 | `@nyc-tron/panes` | Supported | Master/Detail/Inspector host over `@nyc-tron/core/pane-plan` |
 | `@nyc-tron/ui` | Supported | React Native components and independent per-component subpaths; inventory in `docs/api-surface.json` |
-| `@nyc-tron/expo-controls` | Supported | Expo 58 SwiftUI/Compose picker, action menus, popovers and tooltips |
+| `@nyc-tron/expo-controls` | Supported | Expo 59 SwiftUI/Compose picker, action menus, popovers and tooltips |
 | `@nyc-tron/native-controls` | Supported | SwiftUI and Jetpack Compose instruments (ArcKnob, XYPad, Display P3 disc, video player) |
-| `@nyc-tron/native-navigation` | Supported | Expo SDK 58 navigation rail: Material3 NavigationRail on Android, SwiftUI on iOS |
+| `@nyc-tron/native-navigation` | Supported | Expo SDK 59 navigation rail: Material3 NavigationRail on Android, SwiftUI on iOS |
 | `@nyc-tron/hardware-keys` | Supported | Hardware keyboard shortcuts: `UIKeyCommand` on iOS, unhandled `KeyEvent` listeners on Android, `document` keydown on web |
 | `@nyc-tron/platform-services` | Supported; media decoding experimental | Haptics, document picking and sharing, audio session lifecycle, checkpoints, media decoding |
 | `@nyc-tron/reserved-regions` | Supported | Fold and hinge geometry: Jetpack WindowManager on Android, `UIView.reservedRegions` on iOS 27.1+, Viewport Segments on web |
@@ -202,7 +202,7 @@ See [Architecture](docs/ARCHITECTURE.md), [Component ownership](docs/COMPONENT_O
 | `@nyc-tron/app-identity` | Stable (see D8 in [v1 decisions](docs/V1_DECISIONS.md)) | Node command-line tools: `nyc-tron-launcher-check` fails a launcher name wider than the measured label box; `nyc-tron-derive-icons` writes every launcher icon format from one 1024 px PNG. See [App identity](docs/APP_IDENTITY.md) |
 
 The two Windows packages sit on the React Native 0.85 lane and cannot be
-installed in the same app as the React Native 0.88 packages. See
+installed in the same app as the React Native 0.89 packages. See
 [Support policy](docs/SUPPORT.md).
 
 ## Installing from a release
@@ -236,7 +236,7 @@ because a tarball cannot fetch `@nyc-tron/*` from a registry: `@nyc-tron/panes`
 needs `@nyc-tron/core` from the same release listed next to it. Workspace package
 exports point at compiled `dist/*.js` and `dist/*.d.ts`. The isolated Windows
 Fabric adapter also ships its typed native codegen source, which RNW needs when
-building its host; it belongs in an RNW 0.85 app, separate from Expo 58.
+building its host; it belongs in an RNW 0.85 app, separate from Expo 59.
 
 Peers: `react` and `react-native` are required by `ui`, `panes` and
 `native-controls`. `panes` also needs `zustand`. `native-controls` needs
@@ -281,7 +281,7 @@ ignores the flag. Do not use `npx expo install` with tarball URLs: with
 Expo CLI 58 and npm 12 it fails with `EALLOWREMOTE` and writes an
 `"undefined"` key into `package.json`.
 
-**New app.** `npx create-expo-app@latest my-app --template blank-typescript`,
+**New app.** `npx create-expo-app@5.0.0 my-app --template blank-typescript@59.0.5`,
 run the command above in `my-app`, then render a component:
 
 ```tsx
@@ -292,17 +292,13 @@ export default function App() {
 }
 ```
 
-**Existing app.** Run the same command in the app and add a screen that
-imports from `@nyc-tron/ui`. The command changes only `package.json` and
-`package-lock.json`. If the app uses Expo Router's `NativeTabs` (the default
-SDK 58 template does), a new route file is not shown on iOS and Android until
-the tab layout has a `NativeTabs.Trigger` for it; that is app code, not
-something the install does. The web layout needs nothing. An app from the default Expo SDK 58 template keeps the
-`react-native-gesture-handler` 3.3.x that Expo pins: from this commit,
-`@nyc-tron/ui` declares the optional peer `>=3.3.0 <4`
-([V1_DECISIONS](docs/V1_DECISIONS.md) D5, decision 1). The `v1.0.0-rc.1`
-tarballs still declare `>=3.4.0 <4` and fail this step with `ERESOLVE`; with
-them, run `npx expo install react-native-gesture-handler@^3.4.0` first.
+**Existing app.** Use an Expo SDK 59 app. The install checks use
+`default@59.0.5` and `blank-typescript@59.0.5`, both with React Native 0.89.1.
+Run the same install command and add a screen importing from `@nyc-tron/ui`.
+With Expo Router's `NativeTabs`, add a `NativeTabs.Trigger` for the screen on
+iOS and Android. The web layout needs no change. Keep the default template's
+gesture handler. A separate [minimum peer check](.github/workflows/gesture-handler-floor.yml)
+exercises 3.3.x on SDK 59.
 
 **Desktop app (Spark or React Native Windows).** Spark 0.0.3 ships React
 Native 0.83.10 and React Native Windows 0.85 ships 0.85.3, below

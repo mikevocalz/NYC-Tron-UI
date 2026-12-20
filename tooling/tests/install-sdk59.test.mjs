@@ -33,3 +33,12 @@ test("installed SDK is checked before iOS prebuild and preserves the template co
   selectIosPods(dir);
   assert.deepEqual(JSON.parse(readFileSync(file)), { expo: { ...expo, ios: { ...expo.ios, useCocoaPods: true } } });
 });
+
+test("only the minimum-peer job requests a gesture handler override before installing Tron", () => {
+  const source = file => readFileSync(new URL(file, import.meta.url), "utf8");
+  const floor = source("../../.github/workflows/gesture-handler-floor.yml");
+  assert.match(floor, /prepare existing .* --gesture --gesture-floor/);
+  assert.doesNotMatch(source("../../.github/workflows/install-paths.yml"), /--gesture-floor/);
+  const harness = source("../install-paths/install-path.mjs");
+  assert.match(harness, /if \(floor\) must\(run\("npm".*"react-native-gesture-handler@~3\.3\.0"[^]*app before NYC-Tron[^]*record.command =/);
+});
