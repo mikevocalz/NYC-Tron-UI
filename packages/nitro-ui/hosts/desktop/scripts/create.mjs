@@ -34,6 +34,22 @@ writeFileSync(join(app,'package.json'),JSON.stringify({
   scripts:{'verify:runtime':'node node_modules/@nyc-tron/desktop/scripts/runtime.mjs '+target}
 },null,2)+'\n')
 run('install','--linker','hoisted')
+// The desktop preview owns this compatibility patch. Keep the CLI's exact
+// package checks and fail if the host changes its version contract.
+const host = 'nitro-ui-'+target
+const spec = host+'@'+pins[host]
+const versions = join(app,'node_modules',host,'src/shared/versions.ts')
+const original = readFileSync(versions,'utf8')
+const pin = "export const SUPPORTED_NITRO_CORE_VERSION = '1.0.0-alpha.nightly.137.gd4793c40b8b8'"
+if (pins[host] !== '0.0.10' || original.split(pin).length !== 2) {
+  throw new Error('Review the desktop preview Nitro pin for '+spec)
+}
+run('patch',spec)
+writeFileSync(versions,original.replace(pin,`export const SUPPORTED_NITRO_CORE_VERSION = '${pins['nitro-core']}'`))
+run('patch','--commit',spec)
+if (!readFileSync(versions,'utf8').includes(`export const SUPPORTED_NITRO_CORE_VERSION = '${pins['nitro-core']}'`)) {
+  throw new Error('Desktop CLI patch did not persist for '+spec)
+}
 const pkg = join(app,'node_modules/@nyc-tron/desktop')
 if (target==='macos') {
   execFileSync(process.execPath,[join(pkg,'macos/install-selection.mjs')],{cwd:app,stdio:'inherit'})

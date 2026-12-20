@@ -1,6 +1,6 @@
 # Tron desktop preview
 
-Use this isolated source package with NitroUI 0.6.1, React 19.3.0 and either nitro-ui-macos 0.0.10 or nitro-ui-windows 0.0.10. Add nitro-ui-desktop 0.0.10 to the Mac target. The generated app pins nitro-core and nitrogen to nightly 145 across both hosts. Run the runtime check after installing the archive. Native builds must pass on each platform before release. Use a standalone Bun project outside the main pnpm dependency graph. Do not link two Nitro runtimes into one app. The package is private and has no release approval.
+Use this isolated source package with NitroUI 0.6.1, React 19.3.0 and either nitro-ui-macos 0.0.10 or nitro-ui-windows 0.0.10. Add nitro-ui-desktop 0.0.10 to the Mac target. The generated app pins nitro-core and nitrogen to nightly 145 across both hosts. Both upstream 0.0.10 CLIs require nightly 137. The preview generator records a Bun patch that changes their exact requirement to nightly 145. Keep the generated patches and lockfile together. This is an experimental host configuration. Run the runtime check after installing the archive. Native builds must pass on each platform before release. Use a standalone Bun project outside the main pnpm dependency graph. Do not link two Nitro runtimes into one app. The package is private and has no release approval.
 
 Use Node 24 and Bun 1.4.5.
 
