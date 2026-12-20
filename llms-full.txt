@@ -8813,6 +8813,7 @@ Props:
 - `onDragEnter?: (event: DropEvent) => void`
 - `onDragLeave?: () => void`
 - `onDragOver?: (event: DragOverEvent) => void`
+- `onDragStart?: () => void`
 - `onDrop?: (event: DropEvent) => void`
 - `onError?: (error: SparkError) => void`
 - `source?: DragPayload`
@@ -8977,6 +8978,7 @@ Props:
 - `children?: never | ReactNode` (one variant of a union)
 - `items?: readonly SidebarItemData[] | never` (one variant of a union)
 - Also accepts `SidebarBaseProps` (external or generic contract retained verbatim).
+- Also accepts `SidebarSelectionProps` (external or generic contract retained verbatim).
 
 Example (platform example; runtime verification pending):
 
@@ -9011,8 +9013,11 @@ import { SidebarItem } from "@nyc-tron/macos-appkit/sidebar";
 - Platforms: not verified: ios, android, web, macos, windows, visionos, quest, pico
 
 Props:
+- `count?: number`
+- `group?: boolean`
 - `id: string` (required)
 - `onContextMenu?: (event: SidebarContextMenuEvent) => void`
+- `parentId?: string`
 - `rowHeight?: SidebarRowHeight`
 - `selectable?: boolean`
 - Also accepts `SpecializedViewProps` (external or generic contract retained verbatim).
@@ -9055,9 +9060,14 @@ Props:
 - `content: ReactNode` (required)
 - `contentMinWidth?: number`
 - `initialPaneMetrics?: SidebarSplitViewPaneMetrics`
+- `inspector?: ReactNode`
+- `inspectorCollapsed?: boolean`
+- `inspectorMinWidth?: number`
+- `inspectorWidth?: number`
 - `list?: ReactNode`
 - `listMinWidth?: number`
 - `listWidth?: number`
+- `onInspectorCollapsedChange?: (collapsed: boolean) => void`
 - `onResize?: (event: SidebarSplitViewResizeEvent) => void`
 - `onSidebarCollapsedChange?: (collapsed: boolean) => void`
 - `sidebar: ReactNode` (required)
