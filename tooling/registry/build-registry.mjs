@@ -47,7 +47,10 @@ const PACKAGES = {
 };
 const sourceFiles = new Set([...walk("packages/ui/src"), ...walk("packages/core/src")]);
 const pkgJson = Object.fromEntries(Object.entries(PACKAGES).map(([k, v]) => [k, readJson(`${v.dir}/package.json`)]));
-const text = (file) => fs.readFileSync(path.join(root, file), "utf8").replaceAll("\r\n", "\n");
+// A source copy cannot link Expo native modules. Use the rail's existing
+// portable path explicitly, keeping the optional Compose loader in packages.
+const railLoader = "packages/ui/src/components/android-rail.ts";
+const text = (file) => fs.readFileSync(path.join(root, file === railLoader ? "tooling/registry/portable-rail.ts" : file), "utf8").replaceAll("\r\n", "\n");
 
 // ---------------------------------------------------------------------------------------
 // Metadata inputs
@@ -292,6 +295,7 @@ for (const name of [...included].sort(cmp)) {
   for (const n of [...analysis.peers].sort(cmp)) peers[n] = peerRange("ui", n);
 
   const meta = { package: PACKAGES[item.pkg].name, subpath, exports: item.symbols };
+  if (analysis.files.includes(railLoader)) meta.renderer = "Portable React Native rail. Install the package for automatic Android Compose support.";
   if (!isUi) meta.support = true;
   if (entry) meta.packageDocs = entry.docs;
   if (Object.keys(peers).length) meta.peers = peers;

@@ -1,3 +1,4 @@
+import { androidRenderer } from "./android-rail.ts";
 import {
   createContext,useCallback,useContext,useLayoutEffect,useRef,useSyncExternalStore,
   type ComponentRef,type ReactNode,type Ref
@@ -92,16 +93,6 @@ export interface NavigationRailProps extends Omit<ViewProps,"children"> {
   edge?:RailEdge;
   /** The same enclosing view receives style, className and testID. */
   ref?:Ref<ComponentRef<typeof View>>;
-}
-
-// Resolve the optional renderer only on Android. Web, iOS and clients
-// without the module keep React icons, focus handling and custom styles.
-function androidRenderer() {
-  if (Platform.OS !== "android") return null;
-  try {
-    const adapter = require("@nyc-tron/native-navigation/NativeNavigationRail");
-    return adapter.materialRailAvailable ? adapter.NativeNavigationRail : null;
-  } catch { return null; }
 }
 
 /** Shared semantic rail; never determines hardware identity from width. */

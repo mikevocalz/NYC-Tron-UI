@@ -258,6 +258,49 @@
       }
     },
     {
+      "name": "NavigationRail",
+      "type": "registry:ui",
+      "title": "NavigationRail",
+      "description": "React Native source for @nyc-tron/ui/components/NavigationRail.",
+      "categories": [
+        "general components"
+      ],
+      "registryDependencies": [
+        "@nyc-tron/forms/choice-keys",
+        "@nyc-tron/local-store",
+        "@nyc-tron/styles"
+      ],
+      "files": [
+        {
+          "path": "tooling/registry/stage/packages/ui/src/components/NavigationRail.tsx",
+          "type": "registry:ui",
+          "target": "@components/nyc-tron/ui/components/NavigationRail.tsx"
+        },
+        {
+          "path": "tooling/registry/stage/packages/ui/src/components/android-rail.ts",
+          "type": "registry:lib",
+          "target": "@components/nyc-tron/ui/components/android-rail.ts"
+        }
+      ],
+      "meta": {
+        "package": "@nyc-tron/ui",
+        "subpath": "@nyc-tron/ui/components/NavigationRail",
+        "exports": [
+          "NavigationItem",
+          "NavigationRail",
+          "NavigationRailProps",
+          "NavigationShell",
+          "NavigationShellProps"
+        ],
+        "renderer": "Portable React Native rail. Install the package for automatic Android Compose support.",
+        "packageDocs": "llms/ui-components.txt",
+        "peers": {
+          "react": ">=19.0.0",
+          "react-native": ">=0.88.0"
+        }
+      }
+    },
+    {
       "name": "SegmentedControl",
       "type": "registry:ui",
       "title": "SegmentedControl",
@@ -4002,6 +4045,47 @@
         },
         "optionalPeers": [
           "zustand"
+        ]
+      }
+    },
+    {
+      "name": "root",
+      "type": "registry:lib",
+      "title": "root",
+      "description": "React Native source for @nyc-tron/ui.",
+      "categories": [
+        "utility"
+      ],
+      "registryDependencies": [
+        "@nyc-tron/Button",
+        "@nyc-tron/Card",
+        "@nyc-tron/NavigationRail",
+        "@nyc-tron/TextField"
+      ],
+      "files": [
+        {
+          "path": "tooling/registry/stage/packages/ui/src/index.ts",
+          "type": "registry:lib",
+          "target": "@components/nyc-tron/ui/index.ts"
+        }
+      ],
+      "meta": {
+        "package": "@nyc-tron/ui",
+        "subpath": "@nyc-tron/ui",
+        "exports": [
+          "Button",
+          "ButtonProps",
+          "ButtonSize",
+          "ButtonVariant",
+          "Card",
+          "CardProps",
+          "NavigationItem",
+          "NavigationRail",
+          "NavigationRailProps",
+          "NavigationShell",
+          "NavigationShellProps",
+          "TextField",
+          "TextFieldProps"
         ]
       }
     },
