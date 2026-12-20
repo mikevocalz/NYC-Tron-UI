@@ -103,3 +103,11 @@ A separating hinge takes priority over overlay and displace preferences.
 Import AdaptiveSplitView from @nyc-tron/panes/AdaptiveSplitView for a
 non-navigating list and inline Content children. This host can live inside a
 detail route. Never mount another SplitView in a SplitView route.
+
+## QNX and Marathon
+
+The QNX and Marathon conditions resolve SplitView to the shared AdaptiveSplitView.
+The host owns navigation and supplies the selected detail as a Content child or
+through the detail prop. The Expo Router Slot and its navigation commands are
+specific to the Expo entry. Use the AdaptiveSplitView subpath for its inline
+TypeScript contract when sharing code between hosts.

@@ -18,6 +18,9 @@ test("SplitView is independently importable and uses the shared host", () => {
   const read = (path) => readFileSync(new URL(path, import.meta.url), "utf8");
   const entry = JSON.parse(read("../package.json")).exports["./SplitView"];
   assert.equal(entry["react-native"], "./dist/components/SplitView.js");
+  assert.equal(entry.qnx, "./dist/components/SplitView.qnx.js");
+  assert.equal(entry.marathon, entry.qnx);
+  assert.match(read("../src/components/SplitView.qnx.ts"), /AdaptiveSplitView as SplitView/);
   assert.match(read("../src/index.ts"), /export \{ AdaptiveSplitView \}/);
   assert.match(read("../src/components/SplitView.tsx"), /<AdaptivePaneHost/);
 });

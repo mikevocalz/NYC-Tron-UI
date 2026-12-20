@@ -3,7 +3,7 @@
   "verification": {
     "path": "website/generated/verification.json"
   },
-  "manifestSha256": "0f14cb30023dcf7cd3dd8a314ba9bd7bf589b09d893a6482fdc0beb0e96bc7e5",
+  "manifestSha256": "3e058f552bc16e878560796e90159dfa0be33f40574e7364c06d7c3c45a2d8a1",
   "ownerConfirmation": "confirmed",
   "source": "website/src/App.tsx",
   "componentCount": 217,

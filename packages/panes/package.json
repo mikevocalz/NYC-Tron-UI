@@ -38,6 +38,8 @@
     },
     "./SplitView": {
       "types": "./dist/components/SplitView.d.ts",
+      "qnx": "./dist/components/SplitView.qnx.js",
+      "marathon": "./dist/components/SplitView.qnx.js",
       "react-native": "./dist/components/SplitView.js",
       "default": "./dist/components/SplitView.js"
     },
