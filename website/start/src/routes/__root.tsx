@@ -1,3 +1,4 @@
+import { DocumentRoot, DocumentHead, DocumentBody, DocumentContainer } from '../../../../packages/ui/src/components/html/Document.web'
 import { ClientOnly, createRootRoute, HeadContent, Outlet, Scripts } from '@tanstack/react-router'
 
 export const Route = createRootRoute({
@@ -13,9 +14,9 @@ export const Route = createRootRoute({
 
 function Document() {
   return (
-    <html lang="en">
-      <head><HeadContent /></head>
-      <body><div id="root"><ClientOnly><Outlet /></ClientOnly></div><Scripts /></body>
-    </html>
+    <DocumentRoot lang="en">
+      <DocumentHead><HeadContent /></DocumentHead>
+      <DocumentBody><DocumentContainer id="root"><ClientOnly><Outlet /></ClientOnly></DocumentContainer><Scripts /></DocumentBody>
+    </DocumentRoot>
   )
 }

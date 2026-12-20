@@ -16,7 +16,7 @@ import { SettingSwitch } from '../../packages/ui/src/components/forms/SettingSwi
 import { YearGrid } from '../../packages/ui/src/components/forms/YearGrid';
 
 // Isolate each preview, even when the same control appears twice on a page.
-function useValue<T>(initial: T) {
+export function useValue<T>(initial: T) {
   const ref = useRef<StoreApi<T> | null>(null);
   const store = ref.current ??= createStore<T>(() => initial);
   return [useStore(store), (next: T) => store.setState(next, true)] as const;

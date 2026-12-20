@@ -3,11 +3,11 @@ import {version as sourceVersion} from "../../packages/ui/package.json";
 import {publishedVersion} from "../guides.mjs";
 import React, { useEffect, useRef } from 'react';
 import { samples } from './samples.mjs';
-import { Fixture } from './Fixtures';
-import { TextInput, Pressable } from 'react-native';
+import { Fixture, useValue } from './Fixtures';
+
 import { useStore } from 'zustand';
 import { createStore } from 'zustand/vanilla';
-import { Page, Page as View, Text, Header, Main, Footer, Nav, Aside, Article, Section, Heading, Paragraph, Link } from '../../packages/ui/src/components/html/semantic.web';
+import { InlineFrame, PictureImage, Input, Page, Page as View, Text, Header, Main, Footer, Nav, Aside, Article, Section, Heading, Paragraph, Link } from '../../packages/ui/src/components/html/semantic.web';
 import { Button } from '../../packages/ui/src/components/Button';
 import { Card } from '../../packages/ui/src/components/Card';
 import { TextField } from '../../packages/ui/src/components/TextField';
@@ -54,16 +54,17 @@ export default function Example() {
 }
 
 function StoryPanel({component:c}:any){
-  const [variant,setVariant]=React.useState('default');
-  const [dark,setDark]=React.useState(false);
-  const [phone,setPhone]=React.useState(false);
-  const [code,setCode]=React.useState(false);
-  const [revision,reset]=React.useReducer(n=>n+1,0);
+  const [variant,setVariant]=useValue('default');
+  const [dark,setDark]=useValue(false);
+  const [phone,setPhone]=useValue(false);
+  const [code,setCode]=useValue(false);
+  const [revision,setRevision]=useValue(0);
+  const reset=()=>setRevision(revision+1);
   const id=storyId(c)+'--'+variant;
   const desktop=['@nyc-tron/macos-appkit','@nyc-tron/windows-fluent-fabric'].includes(c.package);
   const storybook=base+'/storybook/';
   const action=(label:string,active:boolean,onPress:()=>void)=>
-    <Pressable key={label} accessibilityRole="button" aria-pressed={active} className={active?'chosen':'option'} onPress={onPress}><Text>{label}</Text></Pressable>;
+    <Button unstyled key={label} aria-pressed={active} className={active?'chosen':'option'} onPress={onPress} title={label}/>;
   return <Section className="story-panel">
     <View className="lab-title"><Heading level={2}>{desktop?'Native capture':'Playground'}</Heading>
       <Link href={storybook+'?path=/story/'+id} target="_blank" rel="noopener noreferrer">Open in Storybook →</Link></View>
@@ -74,14 +75,14 @@ function StoryPanel({component:c}:any){
         {!code&&<>
           {!desktop&&action('Dark',dark,()=>setDark(!dark))}
           {action('Phone width',phone,()=>setPhone(!phone))}
-          <Pressable accessibilityRole="button" onPress={reset}><Text>Reset</Text></Pressable>
+          <Button unstyled onPress={reset} title="Reset"/>
         </>}
       </View>
       {!code&&storyId(c)==='tron-ui-button'&&<View className="choices variants">
         {['default','secondary','danger','ghost','small','large','disabled','loading','with-icon'].map(v=>action(v.replace('-',' '),v===variant,()=>setVariant(v)))}
       </View>}
       <View className={code?'hidden':'story-canvas'}>
-        <iframe key={revision} title={c.symbol+' Storybook preview'} loading="lazy"
+        <InlineFrame key={revision} title={c.symbol+' Storybook preview'} loading="lazy"
           style={{maxWidth:phone?375:'100%'}}
           src={storybook+'iframe.html?viewMode=story&id='+id+'&globals=theme:'+(dark?'dark':'light')}/>
       </View>
@@ -91,42 +92,44 @@ function StoryPanel({component:c}:any){
 }
 function ComponentPage({component:c}:any){return <><Paragraph className="eyeline">{c.category}</Paragraph><ComponentTitle symbol={c.symbol}/><Paragraph className="intro">{c.description}</Paragraph><View className="badge-row"><Badge>{c.stability??`Proposed ${c.proposedStability}`}</Badge><Badge>{c.ownerConfirmation==='pending'?'Owner confirmation pending':'Owner-confirmed stability'}</Badge></View><Code>{`import { ${c.symbol} } from ${JSON.stringify(c.importPath)};`}</Code><StoryPanel key={c.id} component={c}/>{c.example.limitations.length?<Section className="notice"><Heading level={3}>Supply application data</Heading>{c.example.limitations.map((p:any)=><Paragraph key={p.prop}>{p.prop}: <Code>{p.type}</Code>. {p.note}</Paragraph>)}</Section>:null}<Paragraph><A href="/guides/installation/">Install in an Expo app</A> · <A href="/guides/theming/">Connect your theme</A> · <A href="/guides/platform-support/">Read platform limits</A></Paragraph><Heading level={2}>Platform support</Heading><View className="platform-list">{Object.entries(c.platforms).map(([p,v]:any)=><Paragraph key={p}><Text className="platform-name">{p}</Text><Badge>{v.status}</Badge></Paragraph>)}</View><Paragraph className="muted">Measured desktop results retain their original archive and date. “Not verified” is an evidence limit; it is separate from the proposed stability promise.</Paragraph><Heading level={2}>Accessibility</Heading>{c.accessibility.notes.map((n:string)=><Paragraph key={n}>{n}</Paragraph>)}<Props variants={c.documentation}/><Heading level={2}>Aliases</Heading>{c.aliases.length?c.aliases.map((a:string)=><Code key={a}>{a}</Code>):<Paragraph>No other public import alias is recorded.</Paragraph>}</>}
 function Guide({guide:g}:any){return <><Paragraph className="eyeline">Guide</Paragraph><Heading level={1}>{g.title}</Heading><Paragraph className="intro">{g.description}</Paragraph>{g.sections.map((s:any,i:number)=><Section key={i}><Heading level={2}>{s.title}</Heading>{s.paragraphs?.map((p:string)=><Paragraph key={p}>{p}</Paragraph>)}{s.code?<Snippet source={s.code}/>:null}{s.links?.map((l:any)=><Paragraph key={l.href}><A href={l.href}>{l.label}</A></Paragraph>)}</Section>)}</>}
-const buttonSource = `import { useState } from "react";
+const buttonSource = `import { useMemo } from "react";
+import { createStore, useStore } from "zustand";
 import { Button } from "@nyc-tron/ui/components/Button";
 
 export default function Example() {
-  const [count, setCount] = useState(0);
+  const counter = useMemo(() => createStore(() => 0), []);
+  const count = useStore(counter);
   return (
     <Button
       title={count ? \`Pressed \${count}\` : "Try Button"}
-      onPress={() => setCount(count + 1)}
+      onPress={() => counter.setState(n => n + 1)}
     />
   );
 }`;
 
 function Snippet({source}:{source:string}) {
-  const [label,setLabel]=React.useState("Copy");
+  const [label,setLabel]=useValue("Copy");
   async function copy(){
     try { await navigator.clipboard.writeText(source); setLabel('Copied!') }
     catch { setLabel("Select code to copy") }
     setTimeout(()=>setLabel("Copy"),2200);
   }
   return <View className="snippet">
-    <View className="snippet-head"><Text>App.tsx</Text><Pressable accessibilityRole="button" onPress={copy}><Text aria-live="polite">{label}</Text></Pressable></View>
+    <View className="snippet-head"><Text>App.tsx</Text><Button unstyled onPress={copy} aria-live="polite" title={label}/></View>
     <Text selectable className="source">{source.split(/("[^"\n]*"|'[^'\n]*'|\b(?:import|from|export|default|function|return|const|let|true|false)\b|\b[A-Z]\w*\b)/g).map((t,i)=>
       i%2?<Text key={i} className={/^["']/.test(t)?'str':/^[A-Z]/.test(t)?'tag':'kw'}>{t}</Text>:t)}</Text>
   </View>
 }
 
 function Playground(){
-  const [name,choose]=React.useState("Button");
+  const [name,choose]=useValue("Button");
   const index=select((s:any)=>s.index);
   const entry=index?.components.find((c:any)=>c.package==='@nyc-tron/ui'&&c.symbol===name&&c.importPath!==c.package);
   return <Section className="lab">
     <View className="lab-title"><Heading level={2}>Component playground</Heading>
       {entry&&<A href={`/components/${entry.slug}/`}>Open reference →</A>}</View>
     <View className="choices">{["Button","SegmentedControl","SettingSwitch","SearchBar","ProgressBar"].map(n=>
-      <Pressable key={n} accessibilityRole="button" aria-pressed={n===name} className={n===name?'chosen':'option'} onPress={()=>choose(n)}><Text>{n}</Text></Pressable>)}</View>
+      <Button unstyled key={n} aria-pressed={n===name} className={n===name?'chosen':'option'} onPress={()=>choose(n)} title={n}/>)}</View>
     <View className="workspace">
       <View className="stage"><Text className="live">Live preview</Text><Demo key={name} name={name}/></View>
       <Snippet key={name} source={name==='Button'?buttonSource:samples[name]}/>
@@ -138,7 +141,7 @@ function Home(){
   return <>
     <Section className="hero">
       <Paragraph className="eyeline">React Native &amp; Expo</Paragraph>
-      <Heading level={1}>Build with<br/>NYC-Tron <Text>UI</Text></Heading>
+      <Heading level={1}>Build with{"\n"}NYC-Tron <Text>UI</Text></Heading>
       <Paragraph className="intro">Explore native components, try them in your browser, and copy the code into your app.</Paragraph>
       <View className="actions"><A className="start" href="/guides/installation/">Get started →</A><A href="/components/">Browse components</A></View>
     </Section>
@@ -165,4 +168,4 @@ useEffect(()=>{
 const route=select((s:any)=>s.route),index=select((s:any)=>s.index),detail=select((s:any)=>s.detail),query=select((s:any)=>s.query),status=select((s:any)=>s.status),error=select((s:any)=>s.error);const main=useRef<any>(null);
 useEffect(()=>{const pop=()=>state.setState({route:routePath(),detail:null,status:'loading',error:''});addEventListener('popstate',pop);fetch(base+'/data/index.json').then(r=>r.json()).then(index=>state.setState({index})).catch(()=>state.setState({error:'The documentation index could not load. Reload this page.',status:'error'}));return()=>removeEventListener('popstate',pop)},[]);
 useEffect(()=>{const controller=new AbortController();const component=route.match(/^\/components\/([^/]+)\/?$/),guide=route.match(/^\/guides\/([^/]+)\/?$/);if(!component&&!guide){state.setState({status:'ready',detail:null});return()=>controller.abort();}fetch(base+`/data/${component?'components':'guides'}/${(component??guide)![1]}.json`,{signal:controller.signal}).then(r=>{if(!r.ok)throw Error();return r.json()}).then(detail=>{state.setState({detail,status:'ready',error:''});document.title=`${detail.symbol??detail.title} | NYC-Tron UI`;main.current?.focus?.();}).catch(e=>{if(e.name!=='AbortError')state.setState({status:'error',error:'This page could not load. Check the address or browse the component index.'})});return()=>controller.abort();},[route]);
-const q=query.trim().toLowerCase();const rank=(c:any)=>[(q?c.symbol.toLowerCase()===q?0:c.symbol.toLowerCase().startsWith(q)?1:2:(c.stability??c.proposedStability)==='stable'?0:1),c.package==='@nyc-tron/ui'?0:1,c.importPath===c.package?1:0];const components=(index?.components.filter((c:any)=>(c.symbol+' '+c.importPath).toLowerCase().includes(q))??[]).sort((a:any,b:any)=>{const ar=rank(a),br=rank(b);return ar[0]-br[0]||ar[1]-br[1]||ar[2]-br[2]||a.symbol.localeCompare(b.symbol)||a.importPath.localeCompare(b.importPath)});const componentRoute=route.startsWith('/components/');return <Page className="site"><A className="skip-link" href="#content" onPress={undefined}>Skip to content</A><Header className="header"><A className="wordmark" href="/">NYC-Tron <Text>UI</Text></A><Nav className="top-nav" aria-label="Main navigation"><A href="/guides/getting-started/">Guides</A><A href="/components/">Components</A><Link href={base+"/storybook/"}>Storybook</Link><A href="https://github.com/mikevocalz/NYC-Tron-UI">GitHub</A></Nav><Text className="release">{sourceVersion}</Text></Header><View className="layout"><Aside className="directory"><Paragraph className="directory-label">Documentation</Paragraph><TextInput accessibilityLabel="Search components" placeholder="Search components…" value={query} onChangeText={query=>state.setState({query})} className="search"/><Nav aria-label="Documentation sections" className={query?"hidden":"guide-nav"}>{index?.guides.map((g:any)=><A key={g.slug} href={`/guides/${g.slug}/`}>{g.title}</A>)}</Nav><Paragraph className="directory-label">{query?`${components.length} results`:'Components'}</Paragraph><Nav className="component-nav" aria-label="Component directory">{components.length?components.map((c:any)=><A key={c.id} href={`/components/${c.slug}/`} aria-label={`${c.symbol}, ${c.importPath}`} title={c.importPath} data-current={route===`/components/${c.slug}/`}>{c.symbol}<Text className="import-label">{importLabel(c)}</Text></A>):<Paragraph>No components match. Try a shorter name or clear the search.</Paragraph>}</Nav></Aside><Main id="content" data-component-id={componentRoute?detail?.id:undefined} ref={main} tabIndex={-1} className="content">{error?<><Heading level={1}>Page unavailable</Heading><Paragraph role="alert">{error}</Paragraph><A href="/components/">Browse components</A></>:status==='loading'?<Paragraph aria-live="polite">Loading documentation…</Paragraph>:detail?componentRoute?<ComponentPage component={detail}/>:<Guide guide={detail}/>:route==='/components/'?<><Heading level={1}>Components</Heading><Paragraph className="intro">Browse {index?.components.length??478} public component exports. Open a preview to explore the example, source code, {index?.ownerConfirmation==='pending'?'proposed':'confirmed'} stability and measured platforms.</Paragraph><View className="catalog-grid">{components.map((c:any)=><Section key={c.id}><A href={`/components/${c.slug}/`} aria-label={`Preview ${c.symbol} from ${c.importPath}`}><img alt="" loading="lazy" className="preview-tile" width="560" height="340" src={base+"/previews/"+storyId(c)+".jpg"}/></A><Heading level={2}><A href={`/components/${c.slug}/`}>{c.symbol}</A></Heading><Paragraph className="muted">{c.importPath}</Paragraph><Badge>{c.stability??`Proposed ${c.proposedStability}`}</Badge></Section>)}</View></>:<Home/>}</Main></View><Footer className="footer"><Paragraph>NYC-Tron UI</Paragraph><A href="/guides/versioning/">Versioning policy</A><A href="/guides/changelog/">Changelog</A></Footer><Nav className="mobile-tabs" aria-label="Mobile navigation"><A href="/">Home</A><A href="/guides/getting-started/">Guides</A><A href="/components/">Components</A></Nav></Page>}
+const q=query.trim().toLowerCase();const rank=(c:any)=>[(q?c.symbol.toLowerCase()===q?0:c.symbol.toLowerCase().startsWith(q)?1:2:(c.stability??c.proposedStability)==='stable'?0:1),c.package==='@nyc-tron/ui'?0:1,c.importPath===c.package?1:0];const components=(index?.components.filter((c:any)=>(c.symbol+' '+c.importPath).toLowerCase().includes(q))??[]).sort((a:any,b:any)=>{const ar=rank(a),br=rank(b);return ar[0]-br[0]||ar[1]-br[1]||ar[2]-br[2]||a.symbol.localeCompare(b.symbol)||a.importPath.localeCompare(b.importPath)});const componentRoute=route.startsWith('/components/');return <Page className="site"><A className="skip-link" href="#content" onPress={undefined}>Skip to content</A><Header className="header"><A className="wordmark" href="/">NYC-Tron <Text>UI</Text></A><Nav className="top-nav" aria-label="Main navigation"><A href="/guides/getting-started/">Guides</A><A href="/components/">Components</A><Link href={base+"/storybook/"}>Storybook</Link><A href="https://github.com/mikevocalz/NYC-Tron-UI">GitHub</A></Nav><Text className="release">{sourceVersion}</Text></Header><View className="layout"><Aside className="directory"><Paragraph className="directory-label">Documentation</Paragraph><Input accessibilityLabel="Search components" placeholder="Search components…" value={query} onChangeText={query=>state.setState({query})} className="search"/><Nav aria-label="Documentation sections" className={query?"hidden":"guide-nav"}>{index?.guides.map((g:any)=><A key={g.slug} href={`/guides/${g.slug}/`}>{g.title}</A>)}</Nav><Paragraph className="directory-label">{query?`${components.length} results`:'Components'}</Paragraph><Nav className="component-nav" aria-label="Component directory">{components.length?components.map((c:any)=><A key={c.id} href={`/components/${c.slug}/`} aria-label={`${c.symbol}, ${c.importPath}`} title={c.importPath} data-current={route===`/components/${c.slug}/`}>{c.symbol}<Text className="import-label">{importLabel(c)}</Text></A>):<Paragraph>No components match. Try a shorter name or clear the search.</Paragraph>}</Nav></Aside><Main id="content" data-component-id={componentRoute?detail?.id:undefined} ref={main} tabIndex={-1} className="content">{error?<><Heading level={1}>Page unavailable</Heading><Paragraph role="alert">{error}</Paragraph><A href="/components/">Browse components</A></>:status==='loading'?<Paragraph aria-live="polite">Loading documentation…</Paragraph>:detail?componentRoute?<ComponentPage component={detail}/>:<Guide guide={detail}/>:route==='/components/'?<><Heading level={1}>Components</Heading><Paragraph className="intro">Browse {index?.components.length??478} public component exports. Open a preview to explore the example, source code, {index?.ownerConfirmation==='pending'?'proposed':'confirmed'} stability and measured platforms.</Paragraph><View className="catalog-grid">{components.map((c:any)=><Section key={c.id}><A href={`/components/${c.slug}/`} aria-label={`Preview ${c.symbol} from ${c.importPath}`}><PictureImage alt="" loading="lazy" className="preview-tile" width="560" height="340" src={base+"/previews/"+storyId(c)+".jpg"}/></A><Heading level={2}><A href={`/components/${c.slug}/`}>{c.symbol}</A></Heading><Paragraph className="muted">{c.importPath}</Paragraph><Badge>{c.stability??`Proposed ${c.proposedStability}`}</Badge></Section>)}</View></>:<Home/>}</Main></View><Footer className="footer"><Paragraph>NYC-Tron UI</Paragraph><A href="/guides/versioning/">Versioning policy</A><A href="/guides/changelog/">Changelog</A></Footer><Nav className="mobile-tabs" aria-label="Mobile navigation"><A href="/">Home</A><A href="/guides/getting-started/">Guides</A><A href="/components/">Components</A></Nav></Page>}
