@@ -47,7 +47,7 @@
       "react-native": "0.83.10",
       "react-native-windows": "0.83.2",
       "react-native-macos": "0.83.0",
-      "@legendapp/spark": "0.0.11",
+      "@legendapp/spark": "0.0.3",
       "expo": "55.0.32",
       "zustand": "5.0.8",
       "@nyc-tron/core": "1.0.0-rc.1"

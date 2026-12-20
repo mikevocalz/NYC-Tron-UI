@@ -49,6 +49,24 @@ test('native adapter fixture imports all four scoped adapter families and checks
   assert.equal([...flow.matchAll(/- takeScreenshot:/g)].length, 4);
 });
 
+test('only the hosted emulator closes the Pixel Launcher ANR before testing adapter readiness', () => {
+  const target = { platform: 'android', device: 'emulator-5554', host: 'linux',
+    env: { GITHUB_ACTIONS: 'true', RUNNER_ENVIRONMENT: 'github-hosted' } };
+  const local = adapterFlow();
+  const [launch, checks] = adapterFlow(target).split('- extendedWaitUntil:');
+  assert.ok(launch.includes('platform: Android'));
+  assert.ok(launch.includes('id: "^android:id/alertTitle$"'));
+  assert.ok(launch.includes("text: \"^Pixel Launcher isn't responding$\""));
+  assert.ok(launch.includes('id: "^android:id/aerr_close$"'));
+  assert.ok(launch.includes('text: "^Close app$"'));
+  assert.ok(checks.includes('id: adapter-ready'));
+  assert.equal(checks, local.split('- extendedWaitUntil:')[1]);
+  for (const patch of [{ platform: 'ios' }, { device: 'physical' }, { host: 'darwin' }, { env: {} },
+    { env: { ...target.env, RUNNER_ENVIRONMENT: 'self-hosted' } }]) {
+    assert.equal(adapterFlow({ ...target, ...patch }), local);
+  }
+});
+
 test('the filter probe requires XY coordinates to move, not just a commit callback', () => {
   const source = readFileSync(new URL('../expo59-adapters-app.tsx', import.meta.url), 'utf8');
   assert.match(source, /initialPoint = \{ x: 0\.05, y: 0\.05 \}/);

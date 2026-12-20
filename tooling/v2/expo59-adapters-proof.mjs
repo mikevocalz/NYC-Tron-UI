@@ -6,6 +6,7 @@ import { parseArgs } from 'node:util';
 import { requireKitchenIosExecutionTarget } from '../kitchen-sink/ios-execution-target.mjs';
 import { KITCHEN_FLOW_TIMEOUT_MS, maestroEnvironment, verifyMaestroVersion } from '../kitchen-sink/maestro-version.mjs';
 import { maestroFlowArguments, printFlowFailure } from '../kitchen-sink/native-proof.mjs';
+import { closeHostedPixelLauncher } from '../kitchen-sink/native-launch.mjs';
 import { prepareKitchenIos } from '../kitchen-sink/prepare-ios.mjs';
 import { sha256 } from '../kitchen-sink/prepare-consumer.mjs';
 import { isMainModule } from '../library-components.mjs';
@@ -22,9 +23,13 @@ const coverage = {
   '@nyc-tron/native-charts': ['NativeChart reports Swift Charts / Compose summary before and after line-to-column change; chart pixels not asserted'],
 };
 
-export function adapterFlow() {
+export function adapterFlow({ platform, device, host = process.platform, env = process.env } = {}) {
+  const hostedAndroid = platform === 'android' && host === 'linux' && device === 'emulator-5554' &&
+    env.GITHUB_ACTIONS === 'true' && env.RUNNER_ENVIRONMENT === 'github-hosted';
   const flow = [`appId: ${ADAPTER_APP_ID}`, 'name: Installed Expo 59 native adapters', '---',
-    '- launchApp:', '    clearState: true', '- extendedWaitUntil:', '    visible:', '      id: adapter-ready', '    timeout: 90000'];
+    '- launchApp:', '    clearState: true',
+    ...(hostedAndroid ? closeHostedPixelLauncher : []),
+    '- extendedWaitUntil:', '    visible:', '      id: adapter-ready', '    timeout: 90000'];
   const step = (command, key, value) => flow.push('- ' + command + ':', '    ' + key + ': ' + JSON.stringify(value));
   const tap = (key, value) => step('tapOn', key, value);
   const see = value => step('assertVisible', 'text', exact(value));
@@ -63,7 +68,7 @@ export function proveAdapters({ consumer, manifestHash, platform, device, app, m
   verifyMaestroVersion({ maestro, output });
   if (app) device = prepareKitchenIos({ app }).udid;
   const flow = join(output, 'flow.yaml'), junit = join(output, 'report.xml'), log = join(output, 'maestro.log');
-  writeFileSync(flow, adapterFlow());
+  writeFileSync(flow, adapterFlow({ platform, device }));
   const args = maestroFlowArguments({ device, platform, junit, directory: output, flow });
   const result = spawnSync(maestro, args, { cwd: output, encoding: 'utf8', timeout: KITCHEN_FLOW_TIMEOUT_MS,
     maxBuffer: 32 * 1024 * 1024, env: maestroEnvironment() });

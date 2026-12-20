@@ -58,7 +58,7 @@
     },
     {
       "path": "docs/api-signatures-macos.json",
-      "sha256": "a6c484566affb2c1a6d43becdcbebf84c9430e6d3802724b96d997e47e5b7a5e"
+      "sha256": "4f63b57f290faed83d49001a1cd6402fbd3163912faaaf5cadc8fa2caecafe2c"
     },
     {
       "path": "docs/api-surface.json",
@@ -13906,203 +13906,203 @@
   ],
   "exclusions": [
     {
-      "declarationIdentity": "@legendapp/spark-context-menu@0.0.3/src/index.ts#ContextMenuOptions",
+      "declarationIdentity": "@legendapp/spark-context-menu@0.0.11/src/index.ts#ContextMenuOptions",
       "reason": "external type-only declaration; not a React component value",
       "exports": [
         "@nyc-tron/macos-appkit/context-menu#ContextMenuOptions"
       ]
     },
     {
-      "declarationIdentity": "@legendapp/spark-context-menu@0.0.3/src/index.ts#ContextMenuResult",
+      "declarationIdentity": "@legendapp/spark-context-menu@0.0.11/src/index.ts#ContextMenuResult",
       "reason": "external type-only declaration; not a React component value",
       "exports": [
         "@nyc-tron/macos-appkit/context-menu#ContextMenuResult"
       ]
     },
     {
-      "declarationIdentity": "@legendapp/spark-context-menu@0.0.3/src/index.ts#MenuAction",
+      "declarationIdentity": "@legendapp/spark-context-menu@0.0.11/src/index.ts#MenuAction",
       "reason": "external type-only declaration; not a React component value",
       "exports": [
         "@nyc-tron/macos-appkit/context-menu#MenuAction"
       ]
     },
     {
-      "declarationIdentity": "@legendapp/spark-context-menu@0.0.3/src/index.ts#MenuItem",
+      "declarationIdentity": "@legendapp/spark-context-menu@0.0.11/src/index.ts#MenuItem",
       "reason": "external type-only declaration; not a React component value",
       "exports": [
         "@nyc-tron/macos-appkit/context-menu#MenuItem"
       ]
     },
     {
-      "declarationIdentity": "@legendapp/spark-desktop-app@0.0.3/src/contracts/menu.ts#MenuIcon",
+      "declarationIdentity": "@legendapp/spark-desktop-app@0.0.11/src/contracts/menu.ts#MenuIcon",
       "reason": "external type-only declaration; not a React component value",
       "exports": [
         "@nyc-tron/macos-appkit/menus#MenuIcon"
       ]
     },
     {
-      "declarationIdentity": "@legendapp/spark-desktop-app@0.0.3/src/contracts/menu.ts#MenuLocation",
+      "declarationIdentity": "@legendapp/spark-desktop-app@0.0.11/src/contracts/menu.ts#MenuLocation",
       "reason": "external type-only declaration; not a React component value",
       "exports": [
         "@nyc-tron/macos-appkit/menus#MenuLocation"
       ]
     },
     {
-      "declarationIdentity": "@legendapp/spark-desktop-app@0.0.3/src/contracts/menu.ts#MenuPlacement",
+      "declarationIdentity": "@legendapp/spark-desktop-app@0.0.11/src/contracts/menu.ts#MenuPlacement",
       "reason": "external type-only declaration; not a React component value",
       "exports": [
         "@nyc-tron/macos-appkit/menus#MenuPlacement"
       ]
     },
     {
-      "declarationIdentity": "@legendapp/spark-desktop-app@0.0.3/src/contracts/menu.ts#MenuRole",
+      "declarationIdentity": "@legendapp/spark-desktop-app@0.0.11/src/contracts/menu.ts#MenuRole",
       "reason": "external type-only declaration; not a React component value",
       "exports": [
         "@nyc-tron/macos-appkit/menus#MenuRole"
       ]
     },
     {
-      "declarationIdentity": "@legendapp/spark-desktop-app@0.0.3/src/contracts/menu.ts#MenuTarget",
+      "declarationIdentity": "@legendapp/spark-desktop-app@0.0.11/src/contracts/menu.ts#MenuTarget",
       "reason": "external type-only declaration; not a React component value",
       "exports": [
         "@nyc-tron/macos-appkit/menus#MenuTarget"
       ]
     },
     {
-      "declarationIdentity": "@legendapp/spark-desktop-windows@0.0.3/src/types.ts#WindowInfo",
+      "declarationIdentity": "@legendapp/spark-desktop-windows@0.0.11/src/types.ts#WindowInfo",
       "reason": "external type-only declaration; not a React component value",
       "exports": [
         "@nyc-tron/macos-appkit/windows#WindowInfo"
       ]
     },
     {
-      "declarationIdentity": "@legendapp/spark-desktop-windows@0.0.3/src/types.ts#WindowOpenOptions",
+      "declarationIdentity": "@legendapp/spark-desktop-windows@0.0.11/src/types.ts#WindowOpenOptions",
       "reason": "external type-only declaration; not a React component value",
       "exports": [
         "@nyc-tron/macos-appkit/windows#WindowOpenOptions"
       ]
     },
     {
-      "declarationIdentity": "@legendapp/spark-desktop-windows@0.0.3/src/types.ts#WindowUpdateOptions",
+      "declarationIdentity": "@legendapp/spark-desktop-windows@0.0.11/src/types.ts#WindowUpdateOptions",
       "reason": "external type-only declaration; not a React component value",
       "exports": [
         "@nyc-tron/macos-appkit/windows#WindowUpdateOptions"
       ]
     },
     {
-      "declarationIdentity": "@legendapp/spark-drag-drop@0.0.3/src/contracts.ts#DragEndEvent",
+      "declarationIdentity": "@legendapp/spark-drag-drop@0.0.11/src/contracts.ts#DragEndEvent",
       "reason": "external type-only declaration; not a React component value",
       "exports": [
         "@nyc-tron/macos-appkit/drag-drop#DragEndEvent"
       ]
     },
     {
-      "declarationIdentity": "@legendapp/spark-drag-drop@0.0.3/src/contracts.ts#DragOperation",
+      "declarationIdentity": "@legendapp/spark-drag-drop@0.0.11/src/contracts.ts#DragOperation",
       "reason": "external type-only declaration; not a React component value",
       "exports": [
         "@nyc-tron/macos-appkit/drag-drop#DragOperation"
       ]
     },
     {
-      "declarationIdentity": "@legendapp/spark-drag-drop@0.0.3/src/contracts.ts#DragPayload",
+      "declarationIdentity": "@legendapp/spark-drag-drop@0.0.11/src/contracts.ts#DragPayload",
       "reason": "external type-only declaration; not a React component value",
       "exports": [
         "@nyc-tron/macos-appkit/drag-drop#DragPayload"
       ]
     },
     {
-      "declarationIdentity": "@legendapp/spark-drag-drop@0.0.3/src/contracts.ts#DropEvent",
+      "declarationIdentity": "@legendapp/spark-drag-drop@0.0.11/src/contracts.ts#DropEvent",
       "reason": "external type-only declaration; not a React component value",
       "exports": [
         "@nyc-tron/macos-appkit/drag-drop#DropEvent"
       ]
     },
     {
-      "declarationIdentity": "@legendapp/spark-drag-drop@0.0.3/src/index.tsx#DragDropViewProps",
+      "declarationIdentity": "@legendapp/spark-drag-drop@0.0.11/src/index.tsx#DragDropViewProps",
       "reason": "external type-only declaration; not a React component value",
       "exports": [
         "@nyc-tron/macos-appkit/drag-drop#DragDropViewProps"
       ]
     },
     {
-      "declarationIdentity": "@legendapp/spark-native-menu@0.0.3/src/api.ts#MenuAction",
+      "declarationIdentity": "@legendapp/spark-native-menu@0.0.11/src/api.ts#MenuAction",
       "reason": "external type-only declaration; not a React component value",
       "exports": [
         "@nyc-tron/macos-appkit/menus#MenuAction"
       ]
     },
     {
-      "declarationIdentity": "@legendapp/spark-native-menu@0.0.3/src/api.ts#MenuItem",
+      "declarationIdentity": "@legendapp/spark-native-menu@0.0.11/src/api.ts#MenuItem",
       "reason": "external type-only declaration; not a React component value",
       "exports": [
         "@nyc-tron/macos-appkit/menus#MenuItem"
       ]
     },
     {
-      "declarationIdentity": "@legendapp/spark-native-menu@0.0.3/src/api.ts#MenuLifecycleEvent",
+      "declarationIdentity": "@legendapp/spark-native-menu@0.0.11/src/api.ts#MenuLifecycleEvent",
       "reason": "external type-only declaration; not a React component value",
       "exports": [
         "@nyc-tron/macos-appkit/menus#MenuLifecycleEvent"
       ]
     },
     {
-      "declarationIdentity": "@legendapp/spark-native-menu@0.0.3/src/api.ts#MenuOptions",
+      "declarationIdentity": "@legendapp/spark-native-menu@0.0.11/src/api.ts#MenuOptions",
       "reason": "external type-only declaration; not a React component value",
       "exports": [
         "@nyc-tron/macos-appkit/menus#MenuOptions"
       ]
     },
     {
-      "declarationIdentity": "@legendapp/spark-native-menu@0.0.3/src/api.ts#MenuRootItem",
+      "declarationIdentity": "@legendapp/spark-native-menu@0.0.11/src/api.ts#MenuRootItem",
       "reason": "external type-only declaration; not a React component value",
       "exports": [
         "@nyc-tron/macos-appkit/menus#MenuRootItem"
       ]
     },
     {
-      "declarationIdentity": "@legendapp/spark-native-menu@0.0.3/src/api.ts#MenuUpdate",
+      "declarationIdentity": "@legendapp/spark-native-menu@0.0.11/src/api.ts#MenuUpdate",
       "reason": "external type-only declaration; not a React component value",
       "exports": [
         "@nyc-tron/macos-appkit/menus#MenuUpdate"
       ]
     },
     {
-      "declarationIdentity": "@legendapp/spark-native-menu@0.0.3/src/api.ts#Menu",
+      "declarationIdentity": "@legendapp/spark-native-menu@0.0.11/src/api.ts#Menu",
       "reason": "external type-only declaration; not a React component value",
       "exports": [
         "@nyc-tron/macos-appkit/menus#Menu"
       ]
     },
     {
-      "declarationIdentity": "@legendapp/spark-ui@0.0.3/src/appkit-split-view/index.tsx#SidebarSplitViewResizeEvent",
+      "declarationIdentity": "@legendapp/spark-ui@0.0.11/src/appkit-split-view/index.tsx#SidebarSplitViewResizeEvent",
       "reason": "external type-only declaration; not a React component value",
       "exports": [
         "@nyc-tron/macos-appkit/split-view#SplitViewResizeEvent"
       ]
     },
     {
-      "declarationIdentity": "@legendapp/spark-ui@0.0.3/src/sidebar/index.tsx#SidebarItemData",
+      "declarationIdentity": "@legendapp/spark-ui@0.0.11/src/sidebar/index.tsx#SidebarItemData",
       "reason": "external type-only declaration; not a React component value",
       "exports": [
         "@nyc-tron/macos-appkit/sidebar#SidebarItemData"
       ]
     },
     {
-      "declarationIdentity": "@legendapp/spark-ui@0.0.3/src/sidebar/index.tsx#SidebarItemProps",
+      "declarationIdentity": "@legendapp/spark-ui@0.0.11/src/sidebar/index.tsx#SidebarItemProps",
       "reason": "external type-only declaration; not a React component value",
       "exports": [
         "@nyc-tron/macos-appkit/sidebar#SidebarItemProps"
       ]
     },
     {
-      "declarationIdentity": "@legendapp/spark-ui@0.0.3/src/sidebar/index.tsx#SidebarProps",
+      "declarationIdentity": "@legendapp/spark-ui@0.0.11/src/sidebar/index.tsx#SidebarProps",
       "reason": "external type-only declaration; not a React component value",
       "exports": [
         "@nyc-tron/macos-appkit/sidebar#SidebarProps"
       ]
     },
     {
-      "declarationIdentity": "@legendapp/spark-ui@0.0.3/src/sidebar/index.tsx#SidebarSelectionEvent",
+      "declarationIdentity": "@legendapp/spark-ui@0.0.11/src/sidebar/index.tsx#SidebarSelectionEvent",
       "reason": "external type-only declaration; not a React component value",
       "exports": [
         "@nyc-tron/macos-appkit/sidebar#SidebarSelectionEvent"

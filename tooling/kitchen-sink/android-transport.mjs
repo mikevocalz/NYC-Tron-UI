@@ -122,7 +122,11 @@ export function kitchenAndroidTransport({ adb, platform, device, env = process.e
         evidence.probes.push({ command, status, stdout: value, stderr: stderr?.trim(), error: error?.message });
         if (!error && status === 0) return value;
       };
+      // Two launch-time disconnects were eight seconds apart. Before spending
+      // the only retry, require the same ADB transport to stay app-ready.
+      let stableId, stableSince;
       while (now() < deadline) {
+        let readyId;
         const devices = probe(['devices', '-l'], false)?.split(/\r?\n/).map(row => row.trim()).filter(Boolean);
         if (devices) {
           if (devices.shift() !== 'List of devices attached' || devices.length > 1) throw new Error('Cannot identify a unique local Android emulator');
@@ -137,10 +141,23 @@ export function kitchenAndroidTransport({ adb, platform, device, env = process.e
             } else if (avd !== undefined && state === 'device' && probe(['get-state']) === 'device' &&
                 probe(['shell', 'getprop', 'sys.boot_completed']) === '1' &&
                 /^package:\/[^\r\n]+\.apk$/m.test(probe(['shell', 'pm', 'path', APP_ID]) ?? '')) {
-              evidence.status = 'ready';
-              return;
+              if (!recover) {
+                evidence.status = 'ready';
+                return;
+              }
+              readyId = /(?:^|\s)transport_id:(\d+)(?:\s|$)/.exec(devices[0])?.[1];
             }
           }
+        }
+        if (readyId !== stableId) {
+          stableId = readyId;
+          stableSince = now();
+        }
+        if (stableId && now() - stableSince >= 10_000 && now() < deadline) {
+          evidence.stableTransportId = stableId;
+          evidence.stableForMs = now() - stableSince;
+          evidence.status = 'ready';
+          return;
         }
         const remaining = deadline - now();
         if (remaining > 0) sleep(Math.min(1_000, remaining));
