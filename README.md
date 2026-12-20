@@ -300,7 +300,7 @@ iOS and Android. The web layout needs no change. Keep the default template's
 gesture handler. A separate [minimum peer check](.github/workflows/gesture-handler-floor.yml)
 exercises 3.3.x on SDK 59.
 
-**Desktop app (Spark or React Native Windows).** Spark 0.0.3 ships React
+**Desktop app (Spark or React Native Windows).** Spark 0.0.11 ships React
 Native 0.83.10 and React Native Windows 0.85 ships 0.85.3, below
 `@nyc-tron/ui`'s `react-native >=0.88` floor. The desktop lanes are below
 ui's React Native floor; only components on the lane's
@@ -326,7 +326,7 @@ app renders `Button`.
 ### macOS through Spark: three ways to run
 
 The AppKit lane follows Legend Spark's model
-([overview](https://legend.so/spark/overview/)). Spark 0.0.3 requires Expo
+([overview](https://legend.so/spark/overview/)). Spark 0.0.11 requires Expo
 55.0.32 and React Native 0.83.10, so `@nyc-tron/ui` (React Native `>=0.88`)
 installs only with the scoped override above, and only the components in the
 [desktop support list](docs/SUPPORT.md#desktop-support-list) are supported.
