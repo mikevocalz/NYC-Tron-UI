@@ -118,10 +118,8 @@ export function prepareAdapterConsumer(packs, output, digest, platform) {
   checkInstalledAdapters(output, digest);
   if (platform === 'android') applyAndroidFollyFlags(output);
   if (platform === 'ios') {
-    const patch = new URL('patches/react-native-nitro-modules+1.0.0-alpha.nightly.138.g43e09c161101.patch', fixture);
-    // The shared CocoaPods packaging workaround is still required. Nitro .141
-    // already contains the ReactProp behavior from the older patch.
-    execFileSync('git', ['apply', '--exclude=*ReactProp.hpp', fileURLToPath(patch)], { cwd: output, stdio: 'inherit' });
+    const patch = new URL('patches/nitro-v1-cocoapods.patch', fixture);
+    execFileSync('git', ['apply', fileURLToPath(patch)], { cwd: output, stdio: 'inherit' });
   }
   console.log('Six packed archives verified on Expo 59 with strict Tron peers');
 }

@@ -6,7 +6,7 @@ import { isMainModule } from '../library-components.mjs';
 import { installExpo59UIFixture } from './expo59-ui-fixture.mjs';
 import { prepareConsumer, verifyInstalledConsumer } from '../kitchen-sink/prepare-consumer.mjs';
 
-const nitro = '1.0.0-nightly.141.gd8c0fd3b1c0d';
+const nitro = '1.0.0-nightly.145.g8bde43445887';
 const typescript = '6.0.3';
 const pins = Object.freeze({
   expo: '59.0.0',
@@ -107,10 +107,9 @@ if (isMainModule(import.meta.url)) {
   verifyPinnedGraph(json('package-lock.json'));
   if (platform === '--android') applyAndroidFollyFlags(destination);
   if (process.platform === 'darwin' && platform !== '--android') {
-    const podPatch = new URL('patches/react-native-nitro-modules+1.0.0-alpha.nightly.138.g43e09c161101.patch', fixture);
-    // The nightly still ships an empty podspec. Reuse the existing CocoaPods
-    // adapter only; .141 already handles removed props in ReactProp.hpp.
-    const patch = spawnSync('git', ['apply', '--exclude=*ReactProp.hpp', fileURLToPath(podPatch)], {
+    const podPatch = new URL('patches/nitro-v1-cocoapods.patch', fixture);
+    // The nightly still ships a discovery-only podspec.
+    const patch = spawnSync('git', ['apply', fileURLToPath(podPatch)], {
       cwd: destination, stdio: 'inherit',
     });
     if (patch.error || patch.status !== 0) throw new Error('Could not apply the checked Nitro CocoaPods adapter');

@@ -113,15 +113,11 @@ export function writeConsumer(tarballDir, outDir) {
   copyFileSync(join(fixture, "App.tsx"), join(outDir, "App.tsx"));
   mkdirSync(join(outDir, "plugins"), { recursive: true });
   copyFileSync(join(fixture, "plugins/withNitroV1Pods.js"), join(outDir, "plugins/withNitroV1Pods.js"));
-  // The .141 runtime already includes the ReactProp fix. Keep the two podspec
-  // diffs and add the same Android CMake flags as the SDK 59 adapter consumer.
-  const apple = readFileSync(join(fixture, "patches/react-native-nitro-modules+1.0.0-alpha.nightly.138.g43e09c161101.patch"), "utf8")
-    .split(/^diff --git /m).filter(part => part.split("\n")[0].endsWith(".podspec"));
-  if (apple.length !== 2) throw new Error("Expected the two Nitro CocoaPods patches");
+  const apple = readFileSync(join(fixture, "patches/nitro-v1-cocoapods.patch"), "utf8");
   const android = readFileSync(new URL("../patches/nitro-android-rn089-folly.patch", import.meta.url), "utf8");
   mkdirSync(join(outDir, "patches"), { recursive: true });
   writeFileSync(join(outDir, "patches", "react-native-nitro-modules+" + NITRO_V1 + ".patch"),
-    apple.map(part => "diff --git " + part).join("") + android);
+    apple + android);
   return tarballs;
 }
 
