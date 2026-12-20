@@ -66,7 +66,7 @@ const skyline = "data:image/svg+xml," + encodeURIComponent(`<svg xmlns="http://w
   <path fill="#443777" d="M0 120h37V84h26v49h62V92h31v38h64v-25h24v42h49v-27h38V47h20v70h46V76h23v124H0z"/>
   <path fill="#201c47" d="M0 145h31v-33h31v41h15V86h9V60h7l3-44 4 44h7v26h10v67h23v-38h42v49h23v-25h41v31h57v-34h62V88h28v50h27v62H0z"/>
 </svg>`);
-const imageProps = { alt: "The evening sun behind the Manhattan skyline", style: { width: "100%" as const }, aspectRatio: 2.1 };
+const imageProps = { alt: "The evening sun behind the Manhattan skyline", style: { width: "100%" as const, maxWidth: 640, alignSelf: "center" as const }, aspectRatio: 2.1 };
 
 function Favorite() {
   const [saved, state] = useLocalStore(() => false);

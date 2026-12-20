@@ -75,6 +75,21 @@ function example(c,v){const snapshot=snapshots.get(v?.snapshot);const required=(
  if(c.package==='@nyc-tron/ui'&&c.symbol==='Button')code=`import { Button } from ${JSON.stringify(c.importPath)};\n\nexport default function Example() {\n  return <Button title="Hello" onPress={() => {}} />;\n}\n`;
  if(c.package==='@nyc-tron/ui'&&c.symbol==='Card')code=`import { Text } from "react-native";\nimport { Card } from ${JSON.stringify(c.importPath)};\n\nexport default function Example() {\n  return <Card><Text>App-owned content</Text></Card>;\n}\n`;
  if(c.package==='@nyc-tron/ui'&&c.symbol==='TextField')code=`import { create } from "zustand";\nimport { TextField } from ${JSON.stringify(c.importPath)};\n\nconst useDraft = create<{ value: string; setValue: (value: string) => void }>((set) => ({ value: "", setValue: (value) => set({value}) }));\nexport default function Example() {\n  const value = useDraft(s => s.value);\n  const setValue = useDraft(s => s.setValue);\n  return <TextField id="name" label="Project name" value={value} onChangeText={setValue} />;\n}\n`;
+ if(c.package==='@nyc-tron/ui'&&['Image','Photo'].includes(c.symbol))code=`import { ${c.symbol} } from ${JSON.stringify(c.importPath)};
+
+const skyline = "https://mikevocalz.github.io/NYC-Tron-UI/skyline.png";
+
+export default function Example() {
+  return (
+    <${c.symbol}
+      ${c.symbol==='Image'?'source={skyline}':'image={{ src: skyline }}'}
+      alt="The evening sun behind the Manhattan skyline"
+      aspectRatio={2.1}
+      style={{ width: "100%", maxWidth: 640, alignSelf: "center" }}
+    />
+  );
+}
+`;
  if(c.package==='@nyc-tron/ui'&&c.symbol==='Dialog')code=`import { Text } from "react-native";
 import { create } from "zustand";
 import { Button } from "@nyc-tron/ui/components/Button";

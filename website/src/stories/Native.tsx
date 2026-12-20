@@ -100,7 +100,7 @@ function Instruments({name}:{name:string}) {
           if(status==='ended'||status==='error') playback.set(true);
           report.set(error || status);
         }}/>
-      <Button onPress={()=>playback.set(!paused)}>{paused?'Play':'Pause'}</Button>
+      <Button onPress={()=>playback.set(!paused)} title={paused?'Play':'Pause'} />
       <Text>{event}</Text>
     </>;
   }
@@ -130,7 +130,7 @@ function Expo({name}:{name:string}) {
     case 'FindReplacePopover': return <>
       <Text>{text}</Text>
       <FindReplacePopover document={doc} open={open} onOpenChange={panel.set} initialQuery="Brooklyn"
-        trigger={({toggle,triggerProps})=><Button {...triggerProps} onPress={toggle}>Find and replace</Button>}
+        trigger={({toggle,triggerProps})=><Button {...triggerProps} onPress={toggle} title="Find and replace" />}
         onFind={query=>findLiteralText(text,query)}
         onReplace={request=>{draft.set(replaceLiteralText(doc,request));announce.set('Updated');}}
         onNavigate={(_,match)=>announce.set('Match at character '+(match.start+1))}/>
@@ -142,14 +142,14 @@ function Expo({name}:{name:string}) {
       <NativeDropdown label="Destination" options={options} value={value} onValueChange={picker.set}/>
     </>;
     case 'NativePopover': return <NativePopover accessibilityLabel="Route details" open={open} onOpenChange={panel.set}
-      trigger={({toggle,triggerProps})=><Button {...triggerProps} onPress={toggle}>Route details</Button>}>
+      trigger={({toggle,triggerProps})=><Button {...triggerProps} onPress={toggle} title="Route details" />}>
       <Text>Brooklyn Bridge to City Hall · 25 minutes on foot</Text>
     </NativePopover>;
     case 'NativeSliderField': return <NativeSliderField label="Volume" value={level} min={0} max={100} step={1} unit="%" onCommit={gain.set}/>;
     case 'NativeSplitButton': return <><NativeSplitButton label="Save trip" onPress={()=>announce.set('Saved')} {...menu}/>{feedback}</>;
     case 'Select': return <Select label="Destination" options={options} value={value} onValueChange={picker.set}/>;
     case 'Tooltip': return <><Tooltip label="Save this trip for later">
-      <Button onPress={()=>announce.set('Saved')}>Save</Button></Tooltip>{feedback}</>;
+      <Button onPress={()=>announce.set('Saved')} title="Save" /></Tooltip>{feedback}</>;
   }
 }
 

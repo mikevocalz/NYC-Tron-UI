@@ -157,9 +157,9 @@ function command(render: (act: (id: string) => void) => React.ReactNode) {
 export const shell: Record<string, React.ComponentType<any>> = {
   AdaptiveDock() {
     const [layout, change] = useValue(dock);
-    return <AdaptiveDock style={{ height: 350 }} panels={panels} layout={layout} onLayoutChange={change}>
+    return <View style={{height:280}}><AdaptiveDock panels={panels} layout={layout} onLayoutChange={change}>
       {pane("Cover page")}
-    </AdaptiveDock>;
+    </AdaptiveDock></View>;
   },
   AssetBrowser() {
     const [selected, choose] = useValue<readonly string[]>(["Map.png"]);
@@ -206,8 +206,8 @@ export const shell: Record<string, React.ComponentType<any>> = {
   NumericScrubField: instrument(NumericScrubField),
   PaneSplitter() {
     const [size, commit] = useValue(160);
-    return <PaneSplitter style={{ height: 160 }} axis="horizontal" label="Resize notes"
-      size={size} onCommit={commit} start={pane("Notes")} end={pane("Preview")}/>;
+    return <View style={{height:160}}><PaneSplitter axis="horizontal" label="Resize notes"
+      size={size} onCommit={commit} start={pane("Notes")} end={pane("Preview")}/></View>;
   },
   PrecisionScrubber: instrument(PrecisionScrubber),
   PresetGallery() {

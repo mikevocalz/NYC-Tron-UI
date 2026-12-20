@@ -29,8 +29,26 @@ try{
        await page.locator('.tron-sample > *,.sb-show-errordisplay #error-message,.sb-show-errordisplay .sb-errordisplay').first().waitFor({timeout:9000,state:'attached'});
        if(!await page.locator('.tron-sample > *').count())throw Error((await page.locator('body').innerText()).slice(0,400));
        await page.evaluate(async()=>Promise.all(Array.from(document.images).map(i=>i.decode())));
+       const sample=page.locator('.tron-sample');
+       await sample.waitFor({state:'visible',timeout:3000});
+       const box=await sample.boundingBox();
+       if(!box || box.width < 1 || box.height < 1)throw Error('Empty preview: '+id);
+       if(id==='tron-ui-adaptivedock--default'||id==='tron-ui-panesplitter--default'){
+         const content=sample.getByText(id.includes('dock')?'Cover page':'Notes',{exact:true});
+         await content.waitFor({state:'visible',timeout:3000});
+       }
+       if(/^tron-ui-(image|photo)--/.test(id)){
+         const frame=sample.getByRole('img',{name:'The evening sun behind the Manhattan skyline'});
+         const bounds=await frame.boundingBox();
+         const decoded=await frame.locator('img').evaluate(img=>img.complete && img.naturalWidth>0);
+         if(!decoded || !bounds || bounds.width<200 || Math.abs(bounds.width/bounds.height-2.1)>0.05)throw Error('Skyline missing or incorrectly sized');
+         // Publish the rendered artwork for the native and web copy examples.
+         if(id==='tron-ui-image--default')await frame.screenshot({path:'dist/skyline.png',animations:'disabled'});
+       }
+       const title={'tron-expo-controls-findreplacepopover':'Find and replace','tron-expo-controls-nativepopover':'Route details','tron-expo-controls-tooltip':'Save','tron-native-controls-nativevideoplayer':'Play'}[id.split('--')[0]];
+       if(title)await sample.getByRole('button',{name:title,exact:true}).getByText(title,{exact:true}).waitFor({timeout:3000});
        if(errors.length)throw Error(errors.join(','));
-       if(id.endsWith('--default'))await page.screenshot({path:'dist/previews/'+id.slice(0,-9)+'.jpg',quality:85,animations:'disabled'});
+       if(id.endsWith('--default'))await page.screenshot({path:'dist/previews/'+id.slice(0,-9)+'.jpg',quality:85,animations:'disabled',fullPage:true});
      }catch(e){
        const reason=[id,errors[0],e.message.slice(0,220),(await page.locator('body').innerText().catch(()=>'')).slice(0,180)];
        console.error(reason);failed.push(reason);
