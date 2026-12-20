@@ -21,7 +21,7 @@ Colors come from the app's `TronTheme` through `TronNitroThemeContext`; without 
 
 NitroUI runs its own Hermes runtime and reconciler and mounts UIKit and Android views directly (see #98). It is a separate app target, not something to mount inside Expo/Fabric. This package therefore lives beside the RNW and AppKit desktop archives, outside the fourteen-package release inventory under `packages/*`, and no Expo package imports it. It declares `nitro.json` with `environment: "bare"` so `nitro-ui prepare` discovers it, generates its bindings, links its Swift package and compiles its Kotlin into the NitroUI runtime library.
 
-Pins follow #98: `nitro-core` and `nitrogen` `1.0.0-alpha.nightly.138.g43e09c161101`, NitroUI 0.3.0. NitroUI 0.3.0 itself depends on `.137`, so a NitroUI app overrides `nitro-core` and `nitrogen` to `.138` (the consumer script does this). Nitrogen `.137` and `.138` generate byte-identical bindings for this package.
+The layouts package pins `nitro-core` and `nitrogen` to `1.0.0-nightly.145.g8bde43445887`. NitroUI 0.3.0 depends on `.137`, so the consumer script overrides both packages to `.145`. The measurements below cover earlier builds.
 
 ## Evidence (2026-12-03)
 
