@@ -34,7 +34,7 @@ packages and import individual component subpaths.
 
 ### Quick install: published prerelease
 
-For an existing compatible RN 0.88 / Expo 58 host, use the documented v1 rc.3
+For a host compatible with the published archive’s peer requirements, use the documented v1 rc.3
 release archives (confirm the assets on the [release page](https://github.com/mikevocalz/NYC-Tron-UI/releases/tag/v1.0.0-rc.3)):
 
 ```sh

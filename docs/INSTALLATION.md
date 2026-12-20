@@ -40,8 +40,7 @@ is a selector, not a claim that each package ships in every version.
 | Editor UI | Separate `@nitro-forge/editor-controls`; engine packages only if used |
 | Generative chat | Optional `@nyc-tron/openui` preview, built from source with v2 peers; see [OpenUI](../integrations/openui/README.md) |
 
-The default React Native lane is RN 0.88 / Expo 58; Expo 59 is a separate
-qualification lane, not blanket compatibility. Native adapters may require
+The v2 workspace targets React Native 0.89.1 and Expo SDK 59 only. Native adapters may require
 a development build and exact peer ranges. Windows RNW 0.85, the isolated
 AppKit host, QNX and spatial adapters are not interchangeable with this lane.
 
