@@ -8,7 +8,7 @@ import { isMainModule } from './library-components.mjs';
 export function prepareCleanDocsConsumer(output){
  const target=resolve(output);if(existsSync(target))throw new Error('Clean docs consumer output already exists; choose a new directory.');
  const run=(command,args,cwd)=>{console.log('$ '+command+' '+args.join(' '));const result=spawnSync(command,args,{cwd,stdio:'inherit',env:{...process.env,CI:'1',EXPO_NO_TELEMETRY:'1'}});if(result.status!==0)throw new Error('Docs consumer command failed with exit '+result.status);};
- run('npx',['--yes','create-expo-app@5.0.0',target,'--template','blank-typescript','--yes'],dirname(target));
+ run('npx',['--yes','create-expo-app@5.0.0',target,'--template','blank-typescript@59.0.5','--yes'],dirname(target));
  const install=guides.find(g=>g.slug==='installation').sections.find(s=>s.title==='Install the release').code;
  const urls=install.match(/https:\/\/[^\s\\]+\.tgz/g);if(urls?.length!==2)throw new Error('Installation guide must supply the exact two release URLs.');
  run('npm',['install','--allow-remote=all',...urls],target);
