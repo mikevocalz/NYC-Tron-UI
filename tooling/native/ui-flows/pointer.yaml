@@ -10,6 +10,14 @@ name: Native pointer touch lifecycle
 # a session's first gesture ever drew backboardd's "unknown senderID" (10 of 22
 # first gestures, 0 of 90 later ones), and every stroke that did lost its up.
 # The idle summary below proves the heading tap changed nothing.
+# Let XCTest register the session digitizer on a static label before
+# sending the first action. No application action is retried.
+- runFlow:
+    when:
+      platform: iOS
+    commands:
+      - tapOn: "Pointer input"
+      - assertVisible: "Pointer input"
 - tapOn: "Pointer input"
 - assertVisible: "Committed strokes: 0. Cancelled strokes: 0. Prediction samples: 0."
 - swipe:

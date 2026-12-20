@@ -559,3 +559,21 @@ test("a recovered Android launch may retap Settings once only from Library befor
   assert.doesNotMatch(first + guard, /inputText:|eraseText:|Save settings|optional:|repeat:/);
   assert.match(rest, /^\n- assertVisible: "Workspace preferences"\n- assertVisible: "Workspace name"[\s\S]*tapOn: "Save settings"[\s\S]*assertVisible: "Preferences saved for this session."/);
 });
+
+test("iOS static label guards preserve the original transport evidence requirements", () => {
+  for (const [fixture, offset, label] of [[editor, 1, "A personal workspace"], [pointer, 2, "Pointer input"]]) {
+    const input = fixture();
+    const expected = classify(input);
+    assert.ok(expected);
+    const tap = command("tapOnElement", { selector: { textRegex: label, optional: false }, longPress: false });
+    const checked = visible(label);
+    const guard = command("runFlowCommand", { condition: { platform: "IOS" }, commands: [tap.command, checked.command] });
+    input.commands.splice(offset, 0, guard, tap, checked);
+    assert.deepEqual(classify(input), expected);
+    checked.metadata.status = "FAILED";
+    assert.equal(classify(input), null);
+    checked.metadata.status = "COMPLETED";
+    tap.command.tapOnElement.selector.textRegex = "Editor";
+    assert.equal(classify(input), null);
+  }
+});
