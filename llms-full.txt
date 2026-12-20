@@ -808,22 +808,26 @@ Props:
 - `value: "" | T` (required)
 - Inherits 110 React Native props from ViewProps (react-native@0.89.1, react-native@0.89.1/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#GestureResponderHandlers declarations).
 
-Example (platform example; runtime verification pending):
+Example (interactive fixture available):
 
 ```tsx
-import * as React from "react";
-import { Text } from "react-native";
-import { SegmentedControl as Component } from "@nyc-tron/ui/components/SegmentedControl";
-
-// Minimal controlled data. Connect callbacks to your app's Zustand store.
-const props = {
-    "onChange": () => {},
-    "options": [],
-    "value": "",
-} satisfies React.ComponentProps<typeof Component>;
+import { useMemo } from "react";
+import { createStore, useStore } from "zustand";
+import { SegmentedControl } from "@nyc-tron/ui/components/SegmentedControl";
 
 export default function Example() {
-  return <Component {...props} />;
+  const store = useMemo(() => createStore<string>(() => "Week"), []);
+  const value = useStore(store);
+  const setValue = (next: string) => store.setState(next, true);
+
+  return (
+    <SegmentedControl
+      aria-label="Time range"
+      options={["Day", "Week", "Month"].map(label => ({ label, value: label }))}
+      value={value}
+      onChange={setValue}
+    />
+  );
 }
 ```
 
@@ -860,23 +864,27 @@ Props:
 - `value: string` (required)
 - Inherits 112 React Native props from ViewProps (react-native@0.89.1, react-native@0.89.1/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#GestureResponderHandlers declarations).
 
-Example (platform example; runtime verification pending):
+Example (interactive fixture available):
 
 ```tsx
-import * as React from "react";
-import { Text } from "react-native";
-import { Select as Component } from "@nyc-tron/ui/components/Select";
-
-// Minimal controlled data. Connect callbacks to your app's Zustand store.
-const props = {
-    "label": "Example",
-    "onValueChange": () => {},
-    "value": "sample",
-    "options": [{ value: "sample", label: "Sample" }],
-} satisfies React.ComponentProps<typeof Component>;
+import { useMemo } from "react";
+import { createStore, useStore } from "zustand";
+import { Select } from "@nyc-tron/ui/components/Select";
 
 export default function Example() {
-  return <Component {...props} />;
+  const store = useMemo(() => createStore<string>(() => "Brooklyn"), []);
+  const value = useStore(store);
+  const setValue = (next: string) => store.setState(next, true);
+
+  return (
+    <Select
+      label="Borough"
+      options={["Bronx", "Brooklyn", "Manhattan", "Queens", "Staten Island"]
+        .map(value => ({ value }))}
+      value={value}
+      onValueChange={setValue}
+    />
+  );
 }
 ```
 
@@ -908,20 +916,26 @@ Props:
 - `unstyled?: boolean | undefined`
 - Inherits 111 React Native props from ViewProps (react-native@0.89.1, react-native@0.89.1/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#GestureResponderHandlers declarations).
 
-Example (platform example; runtime verification pending):
+Example (interactive fixture available):
 
 ```tsx
-import * as React from "react";
-import { Text } from "react-native";
-import { TabBar as Component } from "@nyc-tron/ui/components/TabBar";
-
-// Minimal controlled data. Connect callbacks to your app's Zustand store.
-const props = {
-    "tabs": [],
-} satisfies React.ComponentProps<typeof Component>;
+import { useMemo } from "react";
+import { createStore, useStore } from "zustand";
+import { TabBar } from "@nyc-tron/ui/components/TabBar";
 
 export default function Example() {
-  return <Component {...props} />;
+  const store = useMemo(() => createStore<string>(() => "Inbox"), []);
+  const value = useStore(store);
+  const setValue = (next: string) => store.setState(next, true);
+
+  return (
+    <TabBar aria-label="Mail" density="compact"
+      tabs={["Inbox", "Sent", "Drafts"].map(key => ({
+        key, label: key, active: key === value,
+        onPress: () => setValue(key),
+      }))}
+    />
+  );
 }
 ```
 
@@ -3205,20 +3219,15 @@ Props:
 - `unstyled?: boolean | undefined`
 - Inherits 113 React Native props from ViewProps (react-native@0.89.1, react-native@0.89.1/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#GestureResponderHandlers declarations).
 
-Example (platform example; runtime verification pending):
+Example (interactive fixture available):
 
 ```tsx
-import * as React from "react";
-import { Text } from "react-native";
-import { Badge as Component } from "@nyc-tron/ui/components/feedback/Badge";
-
-// Minimal controlled data. Connect callbacks to your app's Zustand store.
-const props = {
-    "label": "Example",
-} satisfies React.ComponentProps<typeof Component>;
+import { Badge } from "@nyc-tron/ui/components/feedback/Badge";
 
 export default function Example() {
-  return <Component {...props} />;
+  return (
+    <Badge label="Connected" tone="success" />
+  );
 }
 ```
 
@@ -3569,20 +3578,26 @@ Props:
 - `valueText?: ((value: number, context: ProgressValueContext) => string) | undefined`
 - Inherits 110 React Native props from ViewProps (react-native@0.89.1, react-native@0.89.1/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#GestureResponderHandlers declarations).
 
-Example (platform example; runtime verification pending):
+Example (interactive fixture available):
 
 ```tsx
-import * as React from "react";
-import { Text } from "react-native";
-import { ProgressBar as Component } from "@nyc-tron/ui/components/feedback/ProgressBar";
-
-// Minimal controlled data. Connect callbacks to your app's Zustand store.
-const props = {
-    ...({  }),
-} satisfies React.ComponentProps<typeof Component>;
+import { useMemo } from "react";
+import { createStore, useStore } from "zustand";
+import { Button } from "@nyc-tron/ui/components/Button";
+import { ProgressBar } from "@nyc-tron/ui/components/feedback/ProgressBar";
 
 export default function Example() {
-  return <Component {...props} />;
+  const store = useMemo(() => createStore<number>(() => 60), []);
+  const value = useStore(store);
+  const setValue = (next: number) => store.setState(next, true);
+
+  return (
+    <>
+      <ProgressBar label="Upload" value={value} showValue />
+      <Button title={value === 100 ? "Reset" : "Advance"}
+        onPress={() => setValue(value === 100 ? 0 : value + 20)} />
+    </>
+  );
 }
 ```
 
@@ -3612,20 +3627,15 @@ Props:
 - `unstyled?: boolean | undefined`
 - Inherits 111 React Native props from ViewProps (react-native@0.89.1, react-native@0.89.1/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#GestureResponderHandlers declarations).
 
-Example (platform example; runtime verification pending):
+Example (interactive fixture available):
 
 ```tsx
-import * as React from "react";
-import { Text } from "react-native";
-import { Spinner as Component } from "@nyc-tron/ui/components/feedback/Spinner";
-
-// Minimal controlled data. Connect callbacks to your app's Zustand store.
-const props = {
-    ...({  }),
-} satisfies React.ComponentProps<typeof Component>;
+import { Spinner } from "@nyc-tron/ui/components/feedback/Spinner";
 
 export default function Example() {
-  return <Component {...props} />;
+  return (
+    <Spinner label="Loading messages" size="lg" />
+  );
 }
 ```
 
@@ -4161,25 +4171,24 @@ Props:
 - `value: string | null` (required)
 - Inherits 174 React Native props from TextInputProps, ViewProps (react-native@0.89.1, react-native@0.89.1/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#GestureResponderHandlers declarations).
 
-Example (platform example; runtime verification pending):
+Example (interactive fixture available):
 
 ```tsx
-import * as React from "react";
-import { Text } from "react-native";
-import { CurrencyInput as Component } from "@nyc-tron/ui/components/forms/CurrencyInput";
-
-// Minimal controlled data. Connect callbacks to your app's Zustand store.
-const props = {
-    "codec": { "format": () => "sample", "parse": () => null },
-    "id": "example",
-    "invalidAmountText": "example",
-    "label": "Example",
-    "onValueChange": () => {},
-    "value": null,
-} satisfies React.ComponentProps<typeof Component>;
+import { useMemo } from "react";
+import { createStore, useStore } from "zustand";
+import { CurrencyInput, decimalCurrencyCodec } from "@nyc-tron/ui/components/forms/CurrencyInput";
 
 export default function Example() {
-  return <Component {...props} />;
+  const store = useMemo(() => createStore<string | null>(() => "1250"), []);
+  const value = useStore(store);
+  const setValue = (next: string | null) => store.setState(next, true);
+
+  return (
+    <CurrencyInput id="price" label="Price (USD)"
+      codec={decimalCurrencyCodec({ fractionDigits: 2 })}
+      invalidAmountText="Enter an amount with up to two decimal places."
+      value={value} onValueChange={setValue} />
+  );
 }
 ```
 
@@ -4354,23 +4363,22 @@ Props:
 - `value: string` (required)
 - Inherits 169 React Native props from TextInputProps, ViewProps (react-native@0.89.1, react-native@0.89.1/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#GestureResponderHandlers declarations).
 
-Example (platform example; runtime verification pending):
+Example (interactive fixture available):
 
 ```tsx
-import * as React from "react";
-import { Text } from "react-native";
-import { OTPInput as Component } from "@nyc-tron/ui/components/forms/OTPInput";
-
-// Minimal controlled data. Connect callbacks to your app's Zustand store.
-const props = {
-    "id": "example",
-    "label": "Example",
-    "onValueChange": () => {},
-    "value": "sample",
-} satisfies React.ComponentProps<typeof Component>;
+import { useMemo } from "react";
+import { createStore, useStore } from "zustand";
+import { OTPInput } from "@nyc-tron/ui/components/forms/OTPInput";
 
 export default function Example() {
-  return <Component {...props} />;
+  const store = useMemo(() => createStore<string>(() => ""), []);
+  const value = useStore(store);
+  const setValue = (next: string) => store.setState(next, true);
+
+  return (
+    <OTPInput id="code" label="Sample code" placeholder="123456"
+      value={value} onValueChange={setValue} />
+  );
 }
 ```
 
@@ -4441,20 +4449,24 @@ Props:
 - `value: string` (required)
 - Inherits 126 React Native props from PressableProps, ViewProps (react-native@0.89.1, react-native@0.89.1/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#GestureResponderHandlers declarations).
 
-Example (platform example; runtime verification pending):
+Example (interactive fixture available):
 
 ```tsx
-import * as React from "react";
-import { Text } from "react-native";
-import { Radio as Component } from "@nyc-tron/ui/components/forms/Radio";
-
-// Minimal controlled data. Connect callbacks to your app's Zustand store.
-const props = {
-    "value": "sample",
-} satisfies React.ComponentProps<typeof Component>;
+import { useMemo } from "react";
+import { createStore, useStore } from "zustand";
+import { RadioGroup, Radio } from "@nyc-tron/ui/components/forms/Radio";
 
 export default function Example() {
-  return <Component {...props} />;
+  const store = useMemo(() => createStore<string>(() => "day"), []);
+  const value = useStore(store);
+  const setValue = (next: string) => store.setState(next, true);
+
+  return (
+    <RadioGroup label="Delivery" value={value} onValueChange={setValue}>
+      <Radio value="day" label="Daytime" />
+      <Radio value="evening" label="Evening" />
+    </RadioGroup>
+  );
 }
 ```
 
@@ -4489,21 +4501,24 @@ Props:
 - `value: string` (required)
 - Inherits 112 React Native props from ViewProps (react-native@0.89.1, react-native@0.89.1/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#GestureResponderHandlers declarations).
 
-Example (platform example; runtime verification pending):
+Example (interactive fixture available):
 
 ```tsx
-import * as React from "react";
-import { Text } from "react-native";
-import { RadioGroup as Component } from "@nyc-tron/ui/components/forms/Radio";
-
-// Minimal controlled data. Connect callbacks to your app's Zustand store.
-const props = {
-    "onValueChange": () => {},
-    "value": "sample",
-} satisfies React.ComponentProps<typeof Component>;
+import { useMemo } from "react";
+import { createStore, useStore } from "zustand";
+import { RadioGroup, RadioGroupItem } from "@nyc-tron/ui/components/forms/Radio";
 
 export default function Example() {
-  return <Component {...props} />;
+  const store = useMemo(() => createStore<string>(() => "day"), []);
+  const value = useStore(store);
+  const setValue = (next: string) => store.setState(next, true);
+
+  return (
+    <RadioGroup label="Delivery" value={value} onValueChange={setValue}>
+      <RadioGroupItem value="day" label="Daytime" />
+      <RadioGroupItem value="evening" label="Evening" />
+    </RadioGroup>
+  );
 }
 ```
 
@@ -4538,20 +4553,24 @@ Props:
 - `value: string` (required)
 - Inherits 126 React Native props from PressableProps, ViewProps (react-native@0.89.1, react-native@0.89.1/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#GestureResponderHandlers declarations).
 
-Example (platform example; runtime verification pending):
+Example (interactive fixture available):
 
 ```tsx
-import * as React from "react";
-import { Text } from "react-native";
-import { RadioGroupItem as Component } from "@nyc-tron/ui/components/forms/Radio";
-
-// Minimal controlled data. Connect callbacks to your app's Zustand store.
-const props = {
-    "value": "sample",
-} satisfies React.ComponentProps<typeof Component>;
+import { useMemo } from "react";
+import { createStore, useStore } from "zustand";
+import { RadioGroup, RadioGroupItem } from "@nyc-tron/ui/components/forms/Radio";
 
 export default function Example() {
-  return <Component {...props} />;
+  const store = useMemo(() => createStore<string>(() => "day"), []);
+  const value = useStore(store);
+  const setValue = (next: string) => store.setState(next, true);
+
+  return (
+    <RadioGroup label="Delivery" value={value} onValueChange={setValue}>
+      <RadioGroupItem value="day" label="Daytime" />
+      <RadioGroupItem value="evening" label="Evening" />
+    </RadioGroup>
+  );
 }
 ```
 
@@ -4586,21 +4605,22 @@ Props:
 - `placeholder?: string | undefined`
 - `value: string` (required)
 
-Example (platform example; runtime verification pending):
+Example (interactive fixture available):
 
 ```tsx
-import * as React from "react";
-import { Text } from "react-native";
-import { SearchBar as Component } from "@nyc-tron/ui/components/forms/SearchBar";
-
-// Minimal controlled data. Connect callbacks to your app's Zustand store.
-const props = {
-    "onChangeText": () => {},
-    "value": "sample",
-} satisfies React.ComponentProps<typeof Component>;
+import { useMemo } from "react";
+import { createStore, useStore } from "zustand";
+import { SearchBar } from "@nyc-tron/ui/components/forms/SearchBar";
 
 export default function Example() {
-  return <Component {...props} />;
+  const store = useMemo(() => createStore<string>(() => ""), []);
+  const value = useStore(store);
+  const setValue = (next: string) => store.setState(next, true);
+
+  return (
+    <SearchBar label="Search stations" placeholder="Grand Central"
+      value={value} onChangeText={setValue} />
+  );
 }
 ```
 
@@ -4628,24 +4648,22 @@ Props:
 - `onChange: (on: boolean) => void` (required)
 - `styled: boolean` (required)
 
-Example (platform example; runtime verification pending):
+Example (interactive fixture available):
 
 ```tsx
-import * as React from "react";
-import { Text } from "react-native";
-import { SettingSwitch as Component } from "@nyc-tron/ui/components/forms/SettingSwitch";
-
-// Minimal controlled data. Connect callbacks to your app's Zustand store.
-const props = {
-    "disabled": false,
-    "label": "Example",
-    "on": false,
-    "onChange": () => {},
-    "styled": false,
-} satisfies React.ComponentProps<typeof Component>;
+import { useMemo } from "react";
+import { createStore, useStore } from "zustand";
+import { SettingSwitch } from "@nyc-tron/ui/components/forms/SettingSwitch";
 
 export default function Example() {
-  return <Component {...props} />;
+  const store = useMemo(() => createStore<boolean>(() => true), []);
+  const value = useStore(store);
+  const setValue = (next: boolean) => store.setState(next, true);
+
+  return (
+    <SettingSwitch label="Push notifications" styled disabled={false}
+      on={value} onChange={setValue} />
+  );
 }
 ```
 
@@ -4831,25 +4849,22 @@ Props:
 - `value: number | null` (required)
 - `yearGroupLabel?: ((decade: number) => string) | undefined`
 
-Example (platform example; runtime verification pending):
+Example (interactive fixture available):
 
 ```tsx
-import * as React from "react";
-import { Text } from "react-native";
-import { YearGrid as Component } from "@nyc-tron/ui/components/forms/YearGrid";
-
-// Minimal controlled data. Connect callbacks to your app's Zustand store.
-const props = {
-    "groupLabel": "Example",
-    "maxYear": 100,
-    "minYear": 0,
-    "onChange": () => {},
-    "step": "decade",
-    "value": null,
-} satisfies React.ComponentProps<typeof Component>;
+import { useMemo } from "react";
+import { createStore, useStore } from "zustand";
+import { YearGrid } from "@nyc-tron/ui/components/forms/YearGrid";
 
 export default function Example() {
-  return <Component {...props} />;
+  const store = useMemo(() => createStore<number>(() => 2026), []);
+  const value = useStore(store);
+  const setValue = (next: number) => store.setState(next, true);
+
+  return (
+    <YearGrid groupLabel="Year" minYear={2020} maxYear={2029}
+      step="year" value={value} onChange={setValue} />
+  );
 }
 ```
 

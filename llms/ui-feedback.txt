@@ -24,20 +24,15 @@ Props:
 - `unstyled?: boolean | undefined`
 - Inherits 113 React Native props from ViewProps (react-native@0.89.1, react-native@0.89.1/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#GestureResponderHandlers declarations).
 
-Example (platform example; runtime verification pending):
+Example (interactive fixture available):
 
 ```tsx
-import * as React from "react";
-import { Text } from "react-native";
-import { Badge as Component } from "@nyc-tron/ui/components/feedback/Badge";
-
-// Minimal controlled data. Connect callbacks to your app's Zustand store.
-const props = {
-    "label": "Example",
-} satisfies React.ComponentProps<typeof Component>;
+import { Badge } from "@nyc-tron/ui/components/feedback/Badge";
 
 export default function Example() {
-  return <Component {...props} />;
+  return (
+    <Badge label="Connected" tone="success" />
+  );
 }
 ```
 
@@ -388,20 +383,26 @@ Props:
 - `valueText?: ((value: number, context: ProgressValueContext) => string) | undefined`
 - Inherits 110 React Native props from ViewProps (react-native@0.89.1, react-native@0.89.1/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#GestureResponderHandlers declarations).
 
-Example (platform example; runtime verification pending):
+Example (interactive fixture available):
 
 ```tsx
-import * as React from "react";
-import { Text } from "react-native";
-import { ProgressBar as Component } from "@nyc-tron/ui/components/feedback/ProgressBar";
-
-// Minimal controlled data. Connect callbacks to your app's Zustand store.
-const props = {
-    ...({  }),
-} satisfies React.ComponentProps<typeof Component>;
+import { useMemo } from "react";
+import { createStore, useStore } from "zustand";
+import { Button } from "@nyc-tron/ui/components/Button";
+import { ProgressBar } from "@nyc-tron/ui/components/feedback/ProgressBar";
 
 export default function Example() {
-  return <Component {...props} />;
+  const store = useMemo(() => createStore<number>(() => 60), []);
+  const value = useStore(store);
+  const setValue = (next: number) => store.setState(next, true);
+
+  return (
+    <>
+      <ProgressBar label="Upload" value={value} showValue />
+      <Button title={value === 100 ? "Reset" : "Advance"}
+        onPress={() => setValue(value === 100 ? 0 : value + 20)} />
+    </>
+  );
 }
 ```
 
@@ -431,20 +432,15 @@ Props:
 - `unstyled?: boolean | undefined`
 - Inherits 111 React Native props from ViewProps (react-native@0.89.1, react-native@0.89.1/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#GestureResponderHandlers declarations).
 
-Example (platform example; runtime verification pending):
+Example (interactive fixture available):
 
 ```tsx
-import * as React from "react";
-import { Text } from "react-native";
-import { Spinner as Component } from "@nyc-tron/ui/components/feedback/Spinner";
-
-// Minimal controlled data. Connect callbacks to your app's Zustand store.
-const props = {
-    ...({  }),
-} satisfies React.ComponentProps<typeof Component>;
+import { Spinner } from "@nyc-tron/ui/components/feedback/Spinner";
 
 export default function Example() {
-  return <Component {...props} />;
+  return (
+    <Spinner label="Loading messages" size="lg" />
+  );
 }
 ```
 

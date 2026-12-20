@@ -8311,8 +8311,8 @@
         "export declare function SegmentedControl<T extends string = string>({ options, value, onChange, disabled, className, segmentClassName, labelClassName, segmentStyle, labelStyle, unstyled, style, \"aria-label\": ariaLabel, \"aria-labelledby\": ariaLabelledBy, ...rest }: SegmentedControlProps<T>): import(\"react\").JSX.Element;"
       ],
       "example": {
-        "status": "platform example; runtime verification pending",
-        "code": "import * as React from \"react\";\nimport { Text } from \"react-native\";\nimport { SegmentedControl as Component } from \"@nyc-tron/ui/components/SegmentedControl\";\n\n// Minimal controlled data. Connect callbacks to your app's Zustand store.\nconst props = {\n    \"onChange\": () => {},\n    \"options\": [],\n    \"value\": \"\",\n} satisfies React.ComponentProps<typeof Component>;\n\nexport default function Example() {\n  return <Component {...props} />;\n}\n",
+        "status": "interactive fixture available",
+        "code": "import { useMemo } from \"react\";\nimport { createStore, useStore } from \"zustand\";\nimport { SegmentedControl } from \"@nyc-tron/ui/components/SegmentedControl\";\n\nexport default function Example() {\n  const store = useMemo(() => createStore<string>(() => \"Week\"), []);\n  const value = useStore(store);\n  const setValue = (next: string) => store.setState(next, true);\n\n  return (\n    <SegmentedControl\n      aria-label=\"Time range\"\n      options={[\"Day\", \"Week\", \"Month\"].map(label => ({ label, value: label }))}\n      value={value}\n      onChange={setValue}\n    />\n  );\n}",
         "limitations": []
       },
       "accessibility": [
@@ -8443,8 +8443,8 @@
         "export declare function Select(props: SelectProps): import(\"react\").JSX.Element;"
       ],
       "example": {
-        "status": "platform example; runtime verification pending",
-        "code": "import * as React from \"react\";\nimport { Text } from \"react-native\";\nimport { Select as Component } from \"@nyc-tron/ui/components/Select\";\n\n// Minimal controlled data. Connect callbacks to your app's Zustand store.\nconst props = {\n    \"label\": \"Example\",\n    \"onValueChange\": () => {},\n    \"value\": \"sample\",\n    \"options\": [{ value: \"sample\", label: \"Sample\" }],\n} satisfies React.ComponentProps<typeof Component>;\n\nexport default function Example() {\n  return <Component {...props} />;\n}\n",
+        "status": "interactive fixture available",
+        "code": "import { useMemo } from \"react\";\nimport { createStore, useStore } from \"zustand\";\nimport { Select } from \"@nyc-tron/ui/components/Select\";\n\nexport default function Example() {\n  const store = useMemo(() => createStore<string>(() => \"Brooklyn\"), []);\n  const value = useStore(store);\n  const setValue = (next: string) => store.setState(next, true);\n\n  return (\n    <Select\n      label=\"Borough\"\n      options={[\"Bronx\", \"Brooklyn\", \"Manhattan\", \"Queens\", \"Staten Island\"]\n        .map(value => ({ value }))}\n      value={value}\n      onValueChange={setValue}\n    />\n  );\n}",
         "limitations": []
       },
       "accessibility": [
@@ -8550,8 +8550,8 @@
         "export declare function TabBar({ tabs, semantics, density, \"aria-label\": ariaLabel, className, tabClassName, labelClassName, unstyled, ...rest }: TabBarProps): import(\"react\").JSX.Element;"
       ],
       "example": {
-        "status": "platform example; runtime verification pending",
-        "code": "import * as React from \"react\";\nimport { Text } from \"react-native\";\nimport { TabBar as Component } from \"@nyc-tron/ui/components/TabBar\";\n\n// Minimal controlled data. Connect callbacks to your app's Zustand store.\nconst props = {\n    \"tabs\": [],\n} satisfies React.ComponentProps<typeof Component>;\n\nexport default function Example() {\n  return <Component {...props} />;\n}\n",
+        "status": "interactive fixture available",
+        "code": "import { useMemo } from \"react\";\nimport { createStore, useStore } from \"zustand\";\nimport { TabBar } from \"@nyc-tron/ui/components/TabBar\";\n\nexport default function Example() {\n  const store = useMemo(() => createStore<string>(() => \"Inbox\"), []);\n  const value = useStore(store);\n  const setValue = (next: string) => store.setState(next, true);\n\n  return (\n    <TabBar aria-label=\"Mail\" density=\"compact\"\n      tabs={[\"Inbox\", \"Sent\", \"Drafts\"].map(key => ({\n        key, label: key, active: key === value,\n        onPress: () => setValue(key),\n      }))}\n    />\n  );\n}",
         "limitations": []
       },
       "accessibility": [
@@ -11024,8 +11024,8 @@
         "export declare function Badge({ label, tone, size, className, labelClassName, unstyled, ...rest }: BadgeProps): import(\"react\").JSX.Element;"
       ],
       "example": {
-        "status": "platform example; runtime verification pending",
-        "code": "import * as React from \"react\";\nimport { Text } from \"react-native\";\nimport { Badge as Component } from \"@nyc-tron/ui/components/feedback/Badge\";\n\n// Minimal controlled data. Connect callbacks to your app's Zustand store.\nconst props = {\n    \"label\": \"Example\",\n} satisfies React.ComponentProps<typeof Component>;\n\nexport default function Example() {\n  return <Component {...props} />;\n}\n",
+        "status": "interactive fixture available",
+        "code": "import { Badge } from \"@nyc-tron/ui/components/feedback/Badge\";\n\nexport default function Example() {\n  return (\n    <Badge label=\"Connected\" tone=\"success\" />\n  );\n}",
         "limitations": []
       },
       "accessibility": [
@@ -11887,8 +11887,8 @@
         "export declare function ProgressBar(props: ProgressBarProps): import(\"react\").JSX.Element;"
       ],
       "example": {
-        "status": "platform example; runtime verification pending",
-        "code": "import * as React from \"react\";\nimport { Text } from \"react-native\";\nimport { ProgressBar as Component } from \"@nyc-tron/ui/components/feedback/ProgressBar\";\n\n// Minimal controlled data. Connect callbacks to your app's Zustand store.\nconst props = {\n    ...({  }),\n} satisfies React.ComponentProps<typeof Component>;\n\nexport default function Example() {\n  return <Component {...props} />;\n}\n",
+        "status": "interactive fixture available",
+        "code": "import { useMemo } from \"react\";\nimport { createStore, useStore } from \"zustand\";\nimport { Button } from \"@nyc-tron/ui/components/Button\";\nimport { ProgressBar } from \"@nyc-tron/ui/components/feedback/ProgressBar\";\n\nexport default function Example() {\n  const store = useMemo(() => createStore<number>(() => 60), []);\n  const value = useStore(store);\n  const setValue = (next: number) => store.setState(next, true);\n\n  return (\n    <>\n      <ProgressBar label=\"Upload\" value={value} showValue />\n      <Button title={value === 100 ? \"Reset\" : \"Advance\"}\n        onPress={() => setValue(value === 100 ? 0 : value + 20)} />\n    </>\n  );\n}",
         "limitations": []
       },
       "accessibility": [
@@ -11989,8 +11989,8 @@
         "export declare function Spinner({ ref, size, label, color, colorClassName, colorScheme: _colorScheme, className, unstyled: _unstyled, style, accessibilityLabel, accessibilityState, ...rest }: SpinnerProps): import(\"react\").JSX.Element;"
       ],
       "example": {
-        "status": "platform example; runtime verification pending",
-        "code": "import * as React from \"react\";\nimport { Text } from \"react-native\";\nimport { Spinner as Component } from \"@nyc-tron/ui/components/feedback/Spinner\";\n\n// Minimal controlled data. Connect callbacks to your app's Zustand store.\nconst props = {\n    ...({  }),\n} satisfies React.ComponentProps<typeof Component>;\n\nexport default function Example() {\n  return <Component {...props} />;\n}\n",
+        "status": "interactive fixture available",
+        "code": "import { Spinner } from \"@nyc-tron/ui/components/feedback/Spinner\";\n\nexport default function Example() {\n  return (\n    <Spinner label=\"Loading messages\" size=\"lg\" />\n  );\n}",
         "limitations": []
       },
       "accessibility": [
@@ -13356,8 +13356,8 @@
         "export declare function CurrencyInput({ value, onValueChange, codec, invalidAmountText, onDraftValidityChange, errorText, onBlur, ...props }: CurrencyInputProps): import(\"react\").JSX.Element;"
       ],
       "example": {
-        "status": "platform example; runtime verification pending",
-        "code": "import * as React from \"react\";\nimport { Text } from \"react-native\";\nimport { CurrencyInput as Component } from \"@nyc-tron/ui/components/forms/CurrencyInput\";\n\n// Minimal controlled data. Connect callbacks to your app's Zustand store.\nconst props = {\n    \"codec\": { \"format\": () => \"sample\", \"parse\": () => null },\n    \"id\": \"example\",\n    \"invalidAmountText\": \"example\",\n    \"label\": \"Example\",\n    \"onValueChange\": () => {},\n    \"value\": null,\n} satisfies React.ComponentProps<typeof Component>;\n\nexport default function Example() {\n  return <Component {...props} />;\n}\n",
+        "status": "interactive fixture available",
+        "code": "import { useMemo } from \"react\";\nimport { createStore, useStore } from \"zustand\";\nimport { CurrencyInput, decimalCurrencyCodec } from \"@nyc-tron/ui/components/forms/CurrencyInput\";\n\nexport default function Example() {\n  const store = useMemo(() => createStore<string | null>(() => \"1250\"), []);\n  const value = useStore(store);\n  const setValue = (next: string | null) => store.setState(next, true);\n\n  return (\n    <CurrencyInput id=\"price\" label=\"Price (USD)\"\n      codec={decimalCurrencyCodec({ fractionDigits: 2 })}\n      invalidAmountText=\"Enter an amount with up to two decimal places.\"\n      value={value} onValueChange={setValue} />\n  );\n}",
         "limitations": []
       },
       "accessibility": [
@@ -13834,8 +13834,8 @@
         "export declare function OTPInput({ value, onValueChange, length, inputClassName, ...props }: OTPInputProps): import(\"react\").JSX.Element;"
       ],
       "example": {
-        "status": "platform example; runtime verification pending",
-        "code": "import * as React from \"react\";\nimport { Text } from \"react-native\";\nimport { OTPInput as Component } from \"@nyc-tron/ui/components/forms/OTPInput\";\n\n// Minimal controlled data. Connect callbacks to your app's Zustand store.\nconst props = {\n    \"id\": \"example\",\n    \"label\": \"Example\",\n    \"onValueChange\": () => {},\n    \"value\": \"sample\",\n} satisfies React.ComponentProps<typeof Component>;\n\nexport default function Example() {\n  return <Component {...props} />;\n}\n",
+        "status": "interactive fixture available",
+        "code": "import { useMemo } from \"react\";\nimport { createStore, useStore } from \"zustand\";\nimport { OTPInput } from \"@nyc-tron/ui/components/forms/OTPInput\";\n\nexport default function Example() {\n  const store = useMemo(() => createStore<string>(() => \"\"), []);\n  const value = useStore(store);\n  const setValue = (next: string) => store.setState(next, true);\n\n  return (\n    <OTPInput id=\"code\" label=\"Sample code\" placeholder=\"123456\"\n      value={value} onValueChange={setValue} />\n  );\n}",
         "limitations": []
       },
       "accessibility": [
@@ -14020,8 +14020,8 @@
         "export declare const Radio: typeof RadioGroupItem;"
       ],
       "example": {
-        "status": "platform example; runtime verification pending",
-        "code": "import * as React from \"react\";\nimport { Text } from \"react-native\";\nimport { Radio as Component } from \"@nyc-tron/ui/components/forms/Radio\";\n\n// Minimal controlled data. Connect callbacks to your app's Zustand store.\nconst props = {\n    \"value\": \"sample\",\n} satisfies React.ComponentProps<typeof Component>;\n\nexport default function Example() {\n  return <Component {...props} />;\n}\n",
+        "status": "interactive fixture available",
+        "code": "import { useMemo } from \"react\";\nimport { createStore, useStore } from \"zustand\";\nimport { RadioGroup, Radio } from \"@nyc-tron/ui/components/forms/Radio\";\n\nexport default function Example() {\n  const store = useMemo(() => createStore<string>(() => \"day\"), []);\n  const value = useStore(store);\n  const setValue = (next: string) => store.setState(next, true);\n\n  return (\n    <RadioGroup label=\"Delivery\" value={value} onValueChange={setValue}>\n      <Radio value=\"day\" label=\"Daytime\" />\n      <Radio value=\"evening\" label=\"Evening\" />\n    </RadioGroup>\n  );\n}",
         "limitations": []
       },
       "accessibility": [
@@ -14143,8 +14143,8 @@
         "export declare function RadioGroup({ ref, value, onValueChange, label, orientation, disabled, colorScheme: _colorScheme, children, className, labelClassName, itemsClassName, unstyled, style, ...rest }: RadioGroupProps): import(\"react\").JSX.Element;"
       ],
       "example": {
-        "status": "platform example; runtime verification pending",
-        "code": "import * as React from \"react\";\nimport { Text } from \"react-native\";\nimport { RadioGroup as Component } from \"@nyc-tron/ui/components/forms/Radio\";\n\n// Minimal controlled data. Connect callbacks to your app's Zustand store.\nconst props = {\n    \"onValueChange\": () => {},\n    \"value\": \"sample\",\n} satisfies React.ComponentProps<typeof Component>;\n\nexport default function Example() {\n  return <Component {...props} />;\n}\n",
+        "status": "interactive fixture available",
+        "code": "import { useMemo } from \"react\";\nimport { createStore, useStore } from \"zustand\";\nimport { RadioGroup, RadioGroupItem } from \"@nyc-tron/ui/components/forms/Radio\";\n\nexport default function Example() {\n  const store = useMemo(() => createStore<string>(() => \"day\"), []);\n  const value = useStore(store);\n  const setValue = (next: string) => store.setState(next, true);\n\n  return (\n    <RadioGroup label=\"Delivery\" value={value} onValueChange={setValue}>\n      <RadioGroupItem value=\"day\" label=\"Daytime\" />\n      <RadioGroupItem value=\"evening\" label=\"Evening\" />\n    </RadioGroup>\n  );\n}",
         "limitations": []
       },
       "accessibility": [
@@ -14267,8 +14267,8 @@
         "export declare function RadioGroupItem({ ref, value, label, description, disabled, style, className, indicatorClassName, dotClassName, labelClassName, descriptionClassName, unstyled, ...rest }: RadioGroupItemProps): import(\"react\").JSX.Element;"
       ],
       "example": {
-        "status": "platform example; runtime verification pending",
-        "code": "import * as React from \"react\";\nimport { Text } from \"react-native\";\nimport { RadioGroupItem as Component } from \"@nyc-tron/ui/components/forms/Radio\";\n\n// Minimal controlled data. Connect callbacks to your app's Zustand store.\nconst props = {\n    \"value\": \"sample\",\n} satisfies React.ComponentProps<typeof Component>;\n\nexport default function Example() {\n  return <Component {...props} />;\n}\n",
+        "status": "interactive fixture available",
+        "code": "import { useMemo } from \"react\";\nimport { createStore, useStore } from \"zustand\";\nimport { RadioGroup, RadioGroupItem } from \"@nyc-tron/ui/components/forms/Radio\";\n\nexport default function Example() {\n  const store = useMemo(() => createStore<string>(() => \"day\"), []);\n  const value = useStore(store);\n  const setValue = (next: string) => store.setState(next, true);\n\n  return (\n    <RadioGroup label=\"Delivery\" value={value} onValueChange={setValue}>\n      <RadioGroupItem value=\"day\" label=\"Daytime\" />\n      <RadioGroupItem value=\"evening\" label=\"Evening\" />\n    </RadioGroup>\n  );\n}",
         "limitations": []
       },
       "accessibility": [
@@ -14390,8 +14390,8 @@
         "export declare function SearchBar({ id, label, value, onChangeText, onSearch, debounceMs, onSubmit, onFocus, onBlur, placeholder, clearLabel, disabled, className, }: SearchBarProps): import(\"react\").JSX.Element;"
       ],
       "example": {
-        "status": "platform example; runtime verification pending",
-        "code": "import * as React from \"react\";\nimport { Text } from \"react-native\";\nimport { SearchBar as Component } from \"@nyc-tron/ui/components/forms/SearchBar\";\n\n// Minimal controlled data. Connect callbacks to your app's Zustand store.\nconst props = {\n    \"onChangeText\": () => {},\n    \"value\": \"sample\",\n} satisfies React.ComponentProps<typeof Component>;\n\nexport default function Example() {\n  return <Component {...props} />;\n}\n",
+        "status": "interactive fixture available",
+        "code": "import { useMemo } from \"react\";\nimport { createStore, useStore } from \"zustand\";\nimport { SearchBar } from \"@nyc-tron/ui/components/forms/SearchBar\";\n\nexport default function Example() {\n  const store = useMemo(() => createStore<string>(() => \"\"), []);\n  const value = useStore(store);\n  const setValue = (next: string) => store.setState(next, true);\n\n  return (\n    <SearchBar label=\"Search stations\" placeholder=\"Grand Central\"\n      value={value} onChangeText={setValue} />\n  );\n}",
         "limitations": []
       },
       "accessibility": [
@@ -14478,8 +14478,8 @@
         "export declare function SettingSwitch({ label, on, onChange, disabled, styled, hint }: {\n    label: string;\n    on: boolean;\n    onChange: (on: boolean) => void;\n    disabled: boolean;\n    styled: boolean;\n    hint?: string | undefined;\n}): import(\"react\").JSX.Element;"
       ],
       "example": {
-        "status": "platform example; runtime verification pending",
-        "code": "import * as React from \"react\";\nimport { Text } from \"react-native\";\nimport { SettingSwitch as Component } from \"@nyc-tron/ui/components/forms/SettingSwitch\";\n\n// Minimal controlled data. Connect callbacks to your app's Zustand store.\nconst props = {\n    \"disabled\": false,\n    \"label\": \"Example\",\n    \"on\": false,\n    \"onChange\": () => {},\n    \"styled\": false,\n} satisfies React.ComponentProps<typeof Component>;\n\nexport default function Example() {\n  return <Component {...props} />;\n}\n",
+        "status": "interactive fixture available",
+        "code": "import { useMemo } from \"react\";\nimport { createStore, useStore } from \"zustand\";\nimport { SettingSwitch } from \"@nyc-tron/ui/components/forms/SettingSwitch\";\n\nexport default function Example() {\n  const store = useMemo(() => createStore<boolean>(() => true), []);\n  const value = useStore(store);\n  const setValue = (next: boolean) => store.setState(next, true);\n\n  return (\n    <SettingSwitch label=\"Push notifications\" styled disabled={false}\n      on={value} onChange={setValue} />\n  );\n}",
         "limitations": []
       },
       "accessibility": [
@@ -14999,8 +14999,8 @@
         "export declare function YearGrid({ value, onChange, minYear, maxYear, step, onStepChange, groupLabel, yearGroupLabel, className }: YearGridProps): import(\"react\").JSX.Element;"
       ],
       "example": {
-        "status": "platform example; runtime verification pending",
-        "code": "import * as React from \"react\";\nimport { Text } from \"react-native\";\nimport { YearGrid as Component } from \"@nyc-tron/ui/components/forms/YearGrid\";\n\n// Minimal controlled data. Connect callbacks to your app's Zustand store.\nconst props = {\n    \"groupLabel\": \"Example\",\n    \"maxYear\": 100,\n    \"minYear\": 0,\n    \"onChange\": () => {},\n    \"step\": \"decade\",\n    \"value\": null,\n} satisfies React.ComponentProps<typeof Component>;\n\nexport default function Example() {\n  return <Component {...props} />;\n}\n",
+        "status": "interactive fixture available",
+        "code": "import { useMemo } from \"react\";\nimport { createStore, useStore } from \"zustand\";\nimport { YearGrid } from \"@nyc-tron/ui/components/forms/YearGrid\";\n\nexport default function Example() {\n  const store = useMemo(() => createStore<number>(() => 2026), []);\n  const value = useStore(store);\n  const setValue = (next: number) => store.setState(next, true);\n\n  return (\n    <YearGrid groupLabel=\"Year\" minYear={2020} maxYear={2029}\n      step=\"year\" value={value} onChange={setValue} />\n  );\n}",
         "limitations": []
       },
       "accessibility": [

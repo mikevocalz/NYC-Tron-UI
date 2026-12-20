@@ -521,22 +521,26 @@ Props:
 - `value: "" | T` (required)
 - Inherits 110 React Native props from ViewProps (react-native@0.89.1, react-native@0.89.1/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#GestureResponderHandlers declarations).
 
-Example (platform example; runtime verification pending):
+Example (interactive fixture available):
 
 ```tsx
-import * as React from "react";
-import { Text } from "react-native";
-import { SegmentedControl as Component } from "@nyc-tron/ui/components/SegmentedControl";
-
-// Minimal controlled data. Connect callbacks to your app's Zustand store.
-const props = {
-    "onChange": () => {},
-    "options": [],
-    "value": "",
-} satisfies React.ComponentProps<typeof Component>;
+import { useMemo } from "react";
+import { createStore, useStore } from "zustand";
+import { SegmentedControl } from "@nyc-tron/ui/components/SegmentedControl";
 
 export default function Example() {
-  return <Component {...props} />;
+  const store = useMemo(() => createStore<string>(() => "Week"), []);
+  const value = useStore(store);
+  const setValue = (next: string) => store.setState(next, true);
+
+  return (
+    <SegmentedControl
+      aria-label="Time range"
+      options={["Day", "Week", "Month"].map(label => ({ label, value: label }))}
+      value={value}
+      onChange={setValue}
+    />
+  );
 }
 ```
 
@@ -573,23 +577,27 @@ Props:
 - `value: string` (required)
 - Inherits 112 React Native props from ViewProps (react-native@0.89.1, react-native@0.89.1/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#GestureResponderHandlers declarations).
 
-Example (platform example; runtime verification pending):
+Example (interactive fixture available):
 
 ```tsx
-import * as React from "react";
-import { Text } from "react-native";
-import { Select as Component } from "@nyc-tron/ui/components/Select";
-
-// Minimal controlled data. Connect callbacks to your app's Zustand store.
-const props = {
-    "label": "Example",
-    "onValueChange": () => {},
-    "value": "sample",
-    "options": [{ value: "sample", label: "Sample" }],
-} satisfies React.ComponentProps<typeof Component>;
+import { useMemo } from "react";
+import { createStore, useStore } from "zustand";
+import { Select } from "@nyc-tron/ui/components/Select";
 
 export default function Example() {
-  return <Component {...props} />;
+  const store = useMemo(() => createStore<string>(() => "Brooklyn"), []);
+  const value = useStore(store);
+  const setValue = (next: string) => store.setState(next, true);
+
+  return (
+    <Select
+      label="Borough"
+      options={["Bronx", "Brooklyn", "Manhattan", "Queens", "Staten Island"]
+        .map(value => ({ value }))}
+      value={value}
+      onValueChange={setValue}
+    />
+  );
 }
 ```
 
@@ -621,20 +629,26 @@ Props:
 - `unstyled?: boolean | undefined`
 - Inherits 111 React Native props from ViewProps (react-native@0.89.1, react-native@0.89.1/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#GestureResponderHandlers declarations).
 
-Example (platform example; runtime verification pending):
+Example (interactive fixture available):
 
 ```tsx
-import * as React from "react";
-import { Text } from "react-native";
-import { TabBar as Component } from "@nyc-tron/ui/components/TabBar";
-
-// Minimal controlled data. Connect callbacks to your app's Zustand store.
-const props = {
-    "tabs": [],
-} satisfies React.ComponentProps<typeof Component>;
+import { useMemo } from "react";
+import { createStore, useStore } from "zustand";
+import { TabBar } from "@nyc-tron/ui/components/TabBar";
 
 export default function Example() {
-  return <Component {...props} />;
+  const store = useMemo(() => createStore<string>(() => "Inbox"), []);
+  const value = useStore(store);
+  const setValue = (next: string) => store.setState(next, true);
+
+  return (
+    <TabBar aria-label="Mail" density="compact"
+      tabs={["Inbox", "Sent", "Drafts"].map(key => ({
+        key, label: key, active: key === value,
+        onPress: () => setValue(key),
+      }))}
+    />
+  );
 }
 ```
 
