@@ -14,7 +14,7 @@ before proposing a WinUI 3 XAML island or Fabric Composition component.
 
 ## Scope
 - Windows native WinUI 3 NavigationView, native menus, toolbars and popovers.
-- Use standalone NitroUI for AppKit and WinUI desktop apps.
+- macOS AppKit via supported Spark host; separately version-gate SDK 55.
 - iOS SwiftUI and Android Compose through verified Expo Modules v2/SDK 58
   or Nitro v1 when the native API genuinely requires it.
 - Typed React Native adapter entry points with platform capability reporting.

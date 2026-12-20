@@ -1,7 +1,7 @@
 import {existsSync, readFileSync, readdirSync, realpathSync} from 'node:fs'
 import {join} from 'node:path'
 
-const core = '1.0.0-alpha.nightly.137.gd4793c40b8b8'
+const core = '1.0.0-nightly.145.g8bde43445887'
 const ui = '0.6.1'
 const host = '0.0.10'
 

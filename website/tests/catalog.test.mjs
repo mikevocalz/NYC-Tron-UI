@@ -13,3 +13,9 @@ test('the Dialog usage shows a named titleless panel with a working close path',
   assert.match(dialog.example.code,/showCloseButton closeButtonLabel="Close export settings"/);
   assert.match(dialog.example.code,/onPress=\{\(\) => setOpen\(true\)\}/);
 });
+
+test('the installation guide selects the SDK 59 blank app template', async () => {
+  const { guides } = await import('../guides.mjs');
+  const install = guides.find(page => page.slug === 'installation');
+  assert.match(install.sections[0].code, /--template blank-typescript@59\.0\.5\n/);
+});

@@ -72,7 +72,7 @@ const icons = {
     ]);
   },
   // AppKit reference: a window with a leading sidebar.
-  "examples/nitro-desktop/assets/icon.png": () => {
+  "examples/macos-appkit/spark/assets/icon.png": () => {
     const accent = hex("#4cc3d9");
     return paint([
       { sdf: (x, y) => stroke(roundedBox(x, y, C, C, 300, 230, 56), W), rgb: accent },

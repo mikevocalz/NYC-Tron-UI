@@ -53,9 +53,8 @@ test('evidence paths cannot escape through traversal or symlinks',t=>{
 });
 test('owner distribution algorithms and exact archive byte binding remain unchanged',()=>{
  const source=readFileSync(new URL('../release-readiness.mjs',import.meta.url),'utf8');
- // The inventory now reads the Nitro desktop manifest. The owner checks remain unchanged.
  const preserved=source.slice(source.indexOf('export function releaseChannel'),source.indexOf('/** Read-only gate.'));
- assert.equal(sourceFingerprint(preserved),'6d388a72b398f273fa299ffdf3c4a1285ce570f509b5981dccdc0fb2f5e4933f');
+ assert.equal(sourceFingerprint(preserved),'8adb0b6e9b39a4b4290b65a13431f9ea4061dea9b362fe08d311b5be94dd6f76');
 });
 
 test('source immutability hash accepts CRLF checkouts but detects changed owner logic',()=>{

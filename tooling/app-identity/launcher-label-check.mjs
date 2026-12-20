@@ -8,10 +8,10 @@
 //   node launcher-label-check.mjs --name "My App" --platforms ios,android
 //
 // Accepted configs: Expo app.json ({ "expo": {...} }) or resolved config
-// (`npx expo config --json`), NitroUI macos/config.json, and React Native
+// (`npx expo config --json`), Spark desktop.config.json, and React Native
 // Windows app.json ({ "name", "displayName" }). Declare both names in
 // `expo.extra.appIdentity = { fullName, launcherName }`; RNW: a top-level
-// `appIdentity`; NitroUI: top-level appIdentity in the project root app.json.
+// `appIdentity`; Spark: in the Expo app.json beside desktop.config.json.
 //
 // Exit codes: 0 every measured target fits; 1 overflow, empty label or identity error;
 // 2 usage error; 3 (--strict only) a target that applies was NOT RUN.
@@ -88,11 +88,24 @@ function readJson(path) {
 export function describeConfig(path) {
   const raw = readJson(path);
   const source = path;
-  if (basename(dirname(path)) === "macos" && basename(path) === "config.json" && typeof raw.bundleId === "string") {
-    // NitroUI builds <name>.app. The optional SwiftPM product names the executable.
-    const app = join(dirname(path), "..", "app.json");
-    const identity = existsSync(app) ? readJson(app).appIdentity : undefined;
-    return { source, kind: "nitro-macos", platforms: ["macos"], identity, labels: { macos: raw.name } };
+  if (raw.projectId !== undefined && (raw.macos || raw.window || raw.platforms)) {
+    // Spark desktop.config.json: Spark builds `<name>.app` and writes `name` to
+    // CFBundleName. Launchpad and the Dock show the bundle file name, not
+    // CFBundleName and not a CFBundleDisplayName (CI run 43246515091 built the
+    // example with both set and still showed the file name), so `name` is the
+    // macOS label. It must stay a plain file name: verify-native.mjs accepts only
+    // [A-Za-z0-9._-]. The file's schema allows no extra keys, so identity is read
+    // from the Expo app.json beside it.
+    const platforms = (raw.platforms ?? ["macos"]).filter((p) => p === "macos" || p === "windows");
+    const sibling = join(dirname(path), "app.json");
+    const identity = existsSync(sibling) ? readJson(sibling).expo?.extra?.appIdentity : undefined;
+    return {
+      source,
+      kind: "spark",
+      platforms,
+      identity,
+      labels: Object.fromEntries(platforms.map((p) => [p, raw.name])),
+    };
   }
   if (raw.expo || raw.slug || (raw.name && (raw.ios || raw.android || raw.platforms))) {
     const expo = raw.expo ?? raw;
@@ -108,7 +121,7 @@ export function describeConfig(path) {
     // React Native Windows app.json: displayName is the Start and taskbar label.
     return { source, kind: "rnw", platforms: ["windows"], identity: raw.appIdentity, labels: { windows: raw.displayName } };
   }
-  throw new Error(`${path}: not an Expo, NitroUI or React Native Windows app config`);
+  throw new Error(`${path}: not an Expo, Spark or React Native Windows app config`);
 }
 
 function identityProblems(config) {

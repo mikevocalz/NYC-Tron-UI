@@ -6,8 +6,17 @@
   "license": "MIT",
   "files": [
     "src",
-    "windows",
-    "macos",
+    "windows/*.cs",
+    "windows/*.csproj",
+    "windows/native",
+    "windows/README.md",
+    "windows/Smoke/*.csproj",
+    "windows/Smoke/*.xaml",
+    "windows/Smoke/*.cs",
+    "macos/Package.swift",
+    "macos/Sources",
+    "macos/Tests",
+    "macos/install-selection.mjs",
     "lab",
     "scripts/runtime.mjs",
     "LICENSE",
@@ -81,7 +90,7 @@
     "nitro-ui-renderer": "0.6.1",
     "react": "19.3.0",
     "nitro-ui-runtime": "0.6.1",
-    "nitro-core": "1.0.0-alpha.nightly.137.gd4793c40b8b8"
+    "nitro-core": "1.0.0-nightly.145.g8bde43445887"
   },
   "peerDependenciesMeta": {
     "nitro-ui-desktop": {
@@ -97,12 +106,16 @@
     "react": "19.3.0",
     "react-test-renderer": "19.3.0",
     "typescript": "5.9.3",
-    "nitro-core": "1.0.0-alpha.nightly.137.gd4793c40b8b8"
+    "nitro-core": "1.0.0-nightly.145.g8bde43445887"
   },
   "description": "Standalone NitroUI controls and desktop hosts for AppKit and WinUI",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/mikevocalz/NYC-Tron-UI.git",
     "directory": "packages/nitro-ui/hosts/desktop"
+  },
+  "overrides": {
+    "nitro-core": "1.0.0-nightly.145.g8bde43445887",
+    "nitrogen": "1.0.0-nightly.145.g8bde43445887"
   }
 }

@@ -13,12 +13,12 @@ npm install --save-dev https://github.com/mikevocalz/NYC-Tron-UI/releases/downlo
 ## Launcher label check
 
 ```sh
-npx nyc-tron-launcher-check app.json [macos/config.json ...] [--strict] [--json]
+npx nyc-tron-launcher-check app.json [desktop.config.json ...] [--strict] [--json]
 npx nyc-tron-launcher-check --name "Tron Lab" --platforms ios,android
 ```
 
 It reads an Expo `app.json` (or `npx expo config --json` saved to a file), a
-NitroUI `macos/config.json` and a React Native Windows `app.json`, and prints
+Spark `desktop.config.json` and a React Native Windows `app.json`, and prints
 one row per launcher target:
 
 - `PASS` with the spare width,
@@ -26,10 +26,6 @@ one row per launcher target:
 - `FAIL` for an empty or whitespace-only label,
 - `NOT RUN` with the reason, when the target has no measured box or the label
   has a character the measuring font lacks.
-
-For NitroUI the checker reads the bundle name from `macos/config.json` and
-compares it with `appIdentity.launcherName` in the project root `app.json`.
-Set `appIdentity.fullName` there too. The SwiftPM `product` can differ.
 
 It never shortens a name. Exit codes: `0` every measured target fits, `1`
 overflow, empty label or identity error, `2` usage error, `3` (`--strict`

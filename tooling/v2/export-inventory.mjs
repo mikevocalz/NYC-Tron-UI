@@ -14,17 +14,22 @@ const json = file => JSON.parse(readFileSync(file, "utf8"));
 
 /** Browser equivalents for the desktop-only hosts, which cannot load in a browser. */
 export const DESKTOP_EQUIVALENTS = {
-  "@nyc-tron/desktop/DesktopShell": "`@nyc-tron/ui/components/NavigationRail` (NavigationShell)",
-  "@nyc-tron/desktop/DataGrid": "`@nyc-tron/ui/components/data/DataTable`",
-  "@nyc-tron/desktop/macos": "`@nyc-tron/ui/components/NavigationRail` for source lists, no system tray",
-  "@nyc-tron/desktop/windows": "`@nyc-tron/ui/components/NavigationRail` for source lists, no system tray",
-  "@nyc-tron/desktop/macos/controls": "`@nyc-tron/ui/components/Button`, `TextField`, `Select`, `SegmentedControl`, `files/DropZone`, `@nyc-tron/expo-controls/Tooltip`",
+  "@nyc-tron/macos-appkit/anchored-inspector": "`@nyc-tron/ui/components/shell/InspectorPanel` in `overlays/AnchoredPopover`",
+  "@nyc-tron/macos-appkit/button": "`@nyc-tron/ui/components/Button`",
+  "@nyc-tron/macos-appkit/drag-drop": "`@nyc-tron/ui/components/files/DropZone`",
+  "@nyc-tron/macos-appkit/popover": "`@nyc-tron/ui/components/overlays/AnchoredPopover`",
+  "@nyc-tron/macos-appkit/segmented-control": "`@nyc-tron/ui/components/SegmentedControl`",
+  "@nyc-tron/macos-appkit/select": "`@nyc-tron/ui/components/Select`",
+  "@nyc-tron/macos-appkit/sidebar": "`@nyc-tron/ui/components/NavigationRail`",
+  "@nyc-tron/macos-appkit/split-view": "`@nyc-tron/ui/components/shell/PaneSplitter`",
+  "@nyc-tron/macos-appkit/text-field": "`@nyc-tron/ui/components/TextField`",
+  "@nyc-tron/macos-appkit/tooltip": "`@nyc-tron/expo-controls/Tooltip`",
   "@nyc-tron/windows-fluent-fabric": "`@nyc-tron/ui/components/NavigationRail`",
   "@nyc-tron/windows-fluent-fabric/navigation-host": "`@nyc-tron/ui/components/NavigationRail` (NavigationShell)",
   "@nyc-tron/windows-fluent-fabric/drag-drop": "`@nyc-tron/ui/components/DragGrabHandle` and `files/DropZone`",
   "@nyc-tron/windows-fluent-fabric/overlays": "`shell/ContextMenu`, `shell/InspectorPanel`, `shell/MenuButton`, `overlays/AnchoredPopover`, `@nyc-tron/expo-controls/Tooltip`",
 };
-const DESKTOP = new Set(["@nyc-tron/desktop", "@nyc-tron/windows-fluent-fabric", "@nyc-tron/windows-fluent"]);
+const DESKTOP = new Set(["@nyc-tron/macos-appkit", "@nyc-tron/windows-fluent-fabric", "@nyc-tron/windows-fluent"]);
 
 export function workspacePackages(base = root) {
   const dirs = [];
@@ -32,7 +37,7 @@ export function workspacePackages(base = root) {
     if (!entry.isDirectory()) continue;
     const dir = join(base, "packages", entry.name);
     if (existsSync(join(dir, "package.json"))) dirs.push(dir);
-    for (const nested of ["hosts/desktop", "rnw-fabric"]) if (existsSync(join(dir, nested, "package.json"))) dirs.push(join(dir, nested));
+    for (const nested of ["spark", "rnw-fabric"]) if (existsSync(join(dir, nested, "package.json"))) dirs.push(join(dir, nested));
   }
   return dirs.map(dir => ({ dir, manifest: json(join(dir, "package.json")) })).filter(p => p.manifest.exports);
 }
@@ -65,7 +70,7 @@ export function inventoryRows({ base = root, coverage } = {}) {
       let browser, status;
       if (desktop) {
         browser = components.length ? (DESKTOP_EQUIVALENTS[specifier] ?? "none recorded") : "not applicable (desktop host module)";
-        status = components.length ? DESKTOP_EQUIVALENTS[specifier] ? "desktop host; browser equivalent listed" : "desktop only" : "module, no UI";
+        status = components.length ? "desktop host; browser equivalent listed" : "module, no UI";
       } else {
         browser = browserTarget === nativeTarget ? `${short(browserTarget)} (shared through React Native Web)` : short(browserTarget);
         if (!components.length) status = "module, no UI";
@@ -75,7 +80,7 @@ export function inventoryRows({ base = root, coverage } = {}) {
             : rendered.length ? `partly rendered (${rendered.length}/${components.length})` : "not rendered";
         }
       }
-      rows.push({ specifier, components: components.map(c => c.symbol), native: desktop ? short(nativeTarget) + (manifest.name === "@nyc-tron/desktop" ? " (Nitro Desktop)" : " (WinUI via RNW 0.85)") : short(nativeTarget), browser, status });
+      rows.push({ specifier, components: components.map(c => c.symbol), native: desktop ? short(nativeTarget) + (manifest.name.includes("macos") ? " (AppKit via Spark)" : " (WinUI via RNW 0.85)") : short(nativeTarget), browser, status });
     }
   }
   return rows;

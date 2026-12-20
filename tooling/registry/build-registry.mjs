@@ -348,7 +348,6 @@ function packageDirs() {
       if (s.isDirectory() && s.name !== "node_modules" && fs.existsSync(path.join(root, d, s.name, "package.json"))) dirs.push(`${d}/${s.name}`);
     }
   }
-  dirs.push("packages/nitro-ui/hosts/desktop");
   return dirs.sort(cmp);
 }
 

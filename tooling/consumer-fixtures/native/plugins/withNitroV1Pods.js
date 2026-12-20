@@ -1,6 +1,6 @@
 // Adds the SimdUTF pod that the patched NitroModules podspec depends on.
 // margelo/simdutf-swift is SwiftPM-only, so the patch ships a CocoaPods spec
-// for it (patches/react-native-nitro-modules+...patch). Taken from the
+// for it (patches/nitro-v1-cocoapods.patch). Taken from the
 // Universal Spatial Starter's apps/mobile/plugins/withNitroV1Pods.js at
 // 2de06946, without its Rive pod.
 const { withDangerousMod } = require('expo/config-plugins');

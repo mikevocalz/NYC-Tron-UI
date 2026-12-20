@@ -38,7 +38,7 @@ test("supported exports need a clean build, load and every component", () => {
 
 // Mirrors metro-runtime 0.83 guardedLoadModule: outside a module factory an
 // evaluation error goes to ErrorUtils.reportFatalError and require returns
-// undefined. That is how the historical macOS lane aborted and the RNW lane recorded
+// undefined. That is how the Spark lane aborted and the RNW lane recorded
 // failing exports as loaded with no components.
 function metroLike(factory) {
   let handler = () => {};

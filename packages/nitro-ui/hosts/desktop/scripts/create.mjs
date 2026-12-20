@@ -23,6 +23,7 @@ if (readFileSync(join(dirname(file),'SHA256SUMS'),'utf8').trim() !== digest+'  '
 writeFileSync(join(app,tarball),bytes)
 writeFileSync(join(app,'package.json'),JSON.stringify({
   name:'tronlab',private:true,type:'module',
+  overrides:{'nitro-core':pins['nitro-core'],nitrogen:pins['nitro-core']},
   dependencies:{...pins,'@nyc-tron/desktop':'file:./'+tarball},
   scripts:{'verify:runtime':'node node_modules/@nyc-tron/desktop/scripts/runtime.mjs '+target}
 },null,2)+'\n')

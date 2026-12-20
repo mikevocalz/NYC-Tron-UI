@@ -23,8 +23,8 @@ test('publication requires the reusable installed-library producer with all nati
   const needs = header.match(/needs: \[([^\]]+)\]/)?.[1].split(',').map(value => value.trim());
   assert.ok(needs?.includes('kitchen-sink'));
   assert.deepEqual(needs?.sort(), [
-    'ci', 'kitchen-sink', 'menu-browser', 'native-controls', 'native-feel',
-    'release-consumers', 'spatial-browser', 'tron-desktop', 'ui-browser', 'windows-native',
+    'ci', 'kitchen-sink', 'macos-appkit', 'menu-browser', 'native-controls', 'native-feel',
+    'release-consumers', 'spatial-browser', 'ui-browser', 'windows-native',
   ]);
   assert.match(release, /spatial-browser:\n +name: spatial entry and WebXR\n +uses: \.\/\.github\/workflows\/spatial-browser\.yml/);
   assert.match(read('.github/workflows/spatial-browser.yml'), /^  workflow_call:/m);
@@ -57,7 +57,7 @@ test('downloaded artifact names and the seven expected receipt paths match actua
 test('exact tested library and desktop archive merges bind this version and source before the gate', () => {
   const gate = step(gateName), library = step('Reuse the installed core and UI archive bytes'), desktop = step('Verify and retain the exact tested desktop archives');
   assert.match(library.text, /collect-library-evidence\.mjs merge "\$RUNNER_TEMP\/tested-library\/archives" "\$RUNNER_TEMP\/release" "\$VERSION" "\$GITHUB_SHA"/);
-  for (const [directory, name] of [['tested-windows', 'windows-fluent-fabric'], ['tested-nitro', 'desktop']]) {
+  for (const [directory, name] of [['tested-windows', 'windows-fluent-fabric'], ['tested-macos', 'macos-appkit']]) {
     assert.ok(desktop.text.includes(`merge-tested-package.mjs "$RUNNER_TEMP/${directory}" "$RUNNER_TEMP/release" @nyc-tron/${name} "$VERSION" "$GITHUB_SHA"`));
   }
   assert.ok(library.start < gate.start && desktop.start < gate.start);

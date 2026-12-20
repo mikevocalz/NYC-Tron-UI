@@ -59,7 +59,7 @@ so no run above covers them.
 | iOS / Android native overlays | 28-step scenario passed twice on an iOS target and twice on Android `emulator-5554` (`docs/completion/P04-native-overlays-proof.json`); no screen-reader speech |
 | Windows Fluent NavigationView (Fabric) | Actual candidate consumer compilation, deployment and keyboard UIA passed in run 42765513976. Wider Narrator/high-contrast/RTL/resize/physical-input acceptance remains unverified |
 | Windows host-shell transport | RNW Fabric navigation binding implemented in the isolated Windows package; new native consumer evidence required for this revision |
-| macOS AppKit native adapter | NitroUI controls and window services in `@nyc-tron/desktop`. See the desktop host matrix for preview limits. |
+| macOS AppKit native adapter | Spark/AppKit package and clean consumer implemented in a separate Expo 55 / RN macOS lane; native control/window evidence required for this revision |
 | Native multi-window bridge | Native desktop adapters connect window ownership, display geometry and lifecycle to the shared registry; physical cross-window dragging/display changes retain separate acceptance |
 | Moyo / NYC-MON theme consumption | Example contracts written, **not visually tested** |
 | Forge suite real consumer and packaging | Actual MMKV/Yjs and generated native object receipts are retained from the owning Forge workflow; see the candidate report |

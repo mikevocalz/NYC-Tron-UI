@@ -1,4 +1,4 @@
-# NYC-Tron Expo Controls (SDK 58)
+# NYC-Tron Expo Controls (SDK 59)
 
 Optional native-control leaf package. It is not installed when an app imports
 `@nyc-tron/ui/components/Button`. It is not linked to Nitro Forge engines.
@@ -16,6 +16,8 @@ the compatible React Native target, Zustand and `@nyc-tron/ui`. Expo and
 
 | Import from `@nyc-tron/expo-controls/` | QNX / Marathon implementation |
 | --- | --- |
+| `CalendarDatePicker` | QNX offers keyboard entry and a calendar dialog. The same subpath exports `CalendarTimePicker` with hour and minute selectors. Marathon keeps text entry. |
+| `CalendarDateRangePicker` | QNX uses the calendar dialog for each endpoint, preserves app-defined presets and disables dates outside the current range. Marathon keeps text entry. |
 | `NativeDropdown` | Shared `Select`; controlled flat or grouped choices, in-flow scrolling list, disabled state and app caption classes. |
 | `Select` | Shared selector with placeholder, disabled options, arrows/Home/End/typeahead, Enter/Space selection and Escape/Tab dismissal. |
 | `NativeActionMenu` | RN Modal menu with action groups, checked and disabled items, dismissal and focus requests to host refs. |
@@ -26,6 +28,11 @@ the compatible React Native target, Zustand and `@nyc-tron/ui`. Expo and
 | `FindReplacePopover` | Shared search/replace UI; the app still supplies the document search and mutation callbacks. |
 | `menu-model` | Pure menu validation and traversal helpers. |
 | `Tooltip` | Measured RN surface after hover, keyboard focus or stationary touch; Escape/leave/blur/touch movement dismisses it. App tokens supply appearance; the child keeps its own handlers and receives the full accessibility hint. |
+
+On QNX, Apply commits one local date or time and Cancel discards the draft.
+The month grid uses English names when Hermes ships without Intl.
+The interaction follows the [Kirigami Addons date and time controls](https://github.com/KDE/kirigami-addons/tree/master/src/dateandtime).
+Tron supplies the shared calendar, selector and dialog. No KDE modules are required.
 
 The root entry preserves its existing API: the `NativeDropdown` value and the
 existing prop types. Other controls remain independent subpath imports. Some
@@ -171,10 +178,10 @@ The `NYC-Tron native controls` workflow runs `expo prebuild` on it and compiles
 the Android app with Gradle and the iOS app with Xcode, which proves the
 @expo/ui views link. It does not run the app.
 
-The Expo-backed paths require Expo SDK 58/React Native 0.88 on an actual Expo
+The Expo-backed paths require Expo SDK 59/React Native 0.89 on an actual Expo
 host, with both `expo` and `@expo/ui` installed explicitly. The flat web
 `NativeDropdown` also needs `@expo/ui` for its universal Picker. Never
-install this into a standalone NitroUI desktop app or RNW
+install this into the isolated Legend Spark SDK 55/RN0.83 macOS build or RNW
 0.85/WinUI host; those need their own native adapter packages.
 
 No global theme CSS is installed. The host app keeps its own Tailwind v4,
@@ -203,7 +210,7 @@ Token-styled web fallbacks, grouped web dropdowns and surrounding RN content
 use the app's CSS/theme as before; this prop does not install a global theme.
 On iOS `Tooltip` only adds an accessibility hint, so it draws no surface to
 theme. `NativeActionMenu` and `ContextMenu` retain platform appearance:
-the pinned Expo 58.0.27 iOS `MenuView` does not forward a color scheme to its
+the previously tested Expo 58.0.27 iOS `MenuView` does not forward a color scheme to its
 Host. They therefore do not expose an override that would only work on Android.
 
 Forwarding is checked against the installed Expo types and mocked render

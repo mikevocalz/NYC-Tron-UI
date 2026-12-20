@@ -14,7 +14,7 @@
   "inputs": [
     {
       "path": "docs/library/components.json",
-      "sha256": "ad4b71bfd2d5bcc5aa99e36d07ddc436b18ee6054a08a170f8ac7503f3005f2a"
+      "sha256": "f28a8fc551f9fee24c20842d3ec03f6bd125d1e8496f6da73ea828d875ca3511"
     }
   ],
   "ownerConfirmation": "confirmed",
@@ -63,11 +63,11 @@
     }
   },
   "summary": {
-    "componentCount": 234,
-    "preferredImportCount": 222,
+    "componentCount": 214,
+    "preferredImportCount": 202,
     "groupCount": 23,
     "proposedStable": 10,
-    "proposedPreview": 224
+    "proposedPreview": 204
   },
   "guides": [
     {
@@ -109,9 +109,9 @@
         {
           "title": "Create an app",
           "paragraphs": [
-            "If you already have an Expo app, skip creation and run the install command from its root. Keep the existing runtime, navigation and window contract."
+            "The v2 workspace targets Expo SDK 59. If you already have an SDK 59 app, skip creation and run the install command from its root. Keep the existing runtime, navigation and window contract."
           ],
-          "code": "npx create-expo-app@5.0.0 my-app --template blank-typescript\ncd my-app",
+          "code": "npx create-expo-app@5.0.0 my-app --template blank-typescript@59.0.5\ncd my-app",
           "links": []
         },
         {
@@ -206,7 +206,7 @@
           "title": "Proposed library tiers",
           "paragraphs": [
             "Tier 1: iOS simulator, Android emulator and web. Every confirmed stable component must pass its individual library evidence packet before stable publication.",
-            "Tier 2 covers the standalone NitroUI AppKit and WinUI hosts. Check each native build and the desktop support matrix. The separate React Native Windows consumer uses its documented scoped override.",
+            "Tier 2: publish the measured component lists for Spark macOS and React Native Windows. Their host versions remain isolated and below UI’s React Native peer floor. Use the documented scoped override and only the lane’s support list.",
             "Tier 3: visionOS, Quest, PICO and physical-hardware scenarios are not verified for 1.0.0. This includes pen/palm, fold postures, screen-reader speech and multi-display."
           ],
           "links": []
@@ -699,46 +699,6 @@
       ]
     },
     {
-      "id": "desktop",
-      "title": "@nyc-tron/desktop",
-      "importPrefix": "@nyc-tron/desktop",
-      "categories": [
-        "general components"
-      ],
-      "docs": "llms/desktop.txt",
-      "count": 31,
-      "preferredCount": 31,
-      "symbols": [
-        "Button",
-        "Checkbox",
-        "ColorWell",
-        "ComboBox",
-        "DataGrid",
-        "DatePicker",
-        "DesktopLab",
-        "DesktopShell",
-        "DesktopTheme",
-        "DragDropView",
-        "KeyboardShortcuts",
-        "Label",
-        "MenuBar",
-        "ProgressIndicator",
-        "RadioGroup",
-        "SearchField",
-        "SegmentedControl",
-        "Select",
-        "Sidebar",
-        "Slider",
-        "SourceList",
-        "Stepper",
-        "Switch",
-        "SystemTray",
-        "TextField",
-        "Tooltip",
-        "WindowToolbar"
-      ]
-    },
-    {
       "id": "expo-controls",
       "title": "@nyc-tron/expo-controls",
       "importPrefix": "@nyc-tron/expo-controls",
@@ -778,6 +738,30 @@
         "ForgeIconButton",
         "TronIcon",
         "TronIconButton"
+      ]
+    },
+    {
+      "id": "macos-appkit",
+      "title": "@nyc-tron/macos-appkit",
+      "importPrefix": "@nyc-tron/macos-appkit",
+      "categories": [
+        "general components"
+      ],
+      "docs": "llms/macos-appkit.txt",
+      "count": 11,
+      "preferredCount": 11,
+      "symbols": [
+        "AnchoredInspector",
+        "Button",
+        "DragDropView",
+        "Popover",
+        "SegmentedControl",
+        "Select",
+        "Sidebar",
+        "SidebarItem",
+        "SplitView",
+        "TextField",
+        "Tooltip"
       ]
     },
     {
@@ -894,2845 +878,6 @@
   ],
   "items": [
     {
-      "name": "desktop-datagrid-220d0633e0",
-      "id": "@nyc-tron/desktop/DataGrid#DataGrid",
-      "title": "DataGrid",
-      "symbol": "DataGrid",
-      "description": "DataGrid is a general component exported by @nyc-tron/desktop. Its public contract is shown below; the consuming app owns its appearance and state.",
-      "package": "@nyc-tron/desktop",
-      "importPath": "@nyc-tron/desktop/DataGrid",
-      "import": "import { DataGrid } from \"@nyc-tron/desktop/DataGrid\";",
-      "preferred": true,
-      "preferredId": null,
-      "aliases": [],
-      "category": "general components",
-      "group": "desktop",
-      "docs": "llms/desktop.txt",
-      "stability": {
-        "label": "preview",
-        "proposed": "preview",
-        "ownerConfirmation": "confirmed",
-        "reason": "v2-only export starts in preview under the v2 completion brief."
-      },
-      "platforms": {
-        "ios": "not verified",
-        "android": "not verified",
-        "web": "not verified",
-        "macos": "not verified",
-        "windows": "not verified",
-        "visionos": "not verified",
-        "quest": "not verified",
-        "pico": "not verified"
-      },
-      "platformEvidence": [],
-      "props": [
-        {
-          "name": "columns",
-          "type": "readonly string[]",
-          "required": true
-        },
-        {
-          "name": "rows",
-          "type": "readonly Row[]",
-          "required": true
-        }
-      ],
-      "propsFrom": "./dist/src/DataGrid.d.ts",
-      "inheritedProps": {
-        "count": 0,
-        "from": [],
-        "sources": []
-      },
-      "otherContracts": [],
-      "signatures": [
-        "export declare function DataGrid({ columns, rows }: {\n    columns: readonly string[];\n    rows: readonly Row[];\n}): import(\"react\").JSX.Element;"
-      ],
-      "example": {
-        "status": "platform example; runtime verification pending",
-        "code": "import * as React from \"react\";\nimport { DataGrid as Component } from \"@nyc-tron/desktop/DataGrid\";\n\n// Minimal controlled data. Connect callbacks to your app's Zustand store.\nconst props = {\n    \"columns\": [],\n    \"rows\": [],\n} satisfies React.ComponentProps<typeof Component>;\n\nexport default function Example() {\n  return <Component {...props} />;\n}\n",
-        "limitations": []
-      },
-      "accessibility": [
-        "Provide a meaningful accessible name for interactive content. Preserve focus order, text scaling and reduced-motion preferences.",
-        "The platform table records measured support, not screen-reader speech or physical input acceptance."
-      ],
-      "declarationIdentities": [
-        "@nyc-tron/desktop/dist/src/DataGrid.d.ts#DataGrid"
-      ]
-    },
-    {
-      "name": "desktop-desktopshell-2b0fd745a2",
-      "id": "@nyc-tron/desktop/DesktopShell#DesktopShell",
-      "title": "DesktopShell",
-      "symbol": "DesktopShell",
-      "description": "DesktopShell is a general component exported by @nyc-tron/desktop. Its public contract is shown below; the consuming app owns its appearance and state.",
-      "package": "@nyc-tron/desktop",
-      "importPath": "@nyc-tron/desktop/DesktopShell",
-      "import": "import { DesktopShell } from \"@nyc-tron/desktop/DesktopShell\";",
-      "preferred": true,
-      "preferredId": null,
-      "aliases": [],
-      "category": "general components",
-      "group": "desktop",
-      "docs": "llms/desktop.txt",
-      "stability": {
-        "label": "preview",
-        "proposed": "preview",
-        "ownerConfirmation": "confirmed",
-        "reason": "v2-only export starts in preview under the v2 completion brief."
-      },
-      "platforms": {
-        "ios": "not verified",
-        "android": "not verified",
-        "web": "not verified",
-        "macos": "not verified",
-        "windows": "not verified",
-        "visionos": "not verified",
-        "quest": "not verified",
-        "pico": "not verified"
-      },
-      "platformEvidence": [],
-      "props": [
-        {
-          "name": "detail",
-          "type": "React.ReactNode",
-          "required": true
-        },
-        {
-          "name": "detailTitle",
-          "type": "string | undefined",
-          "required": false
-        },
-        {
-          "name": "initialRouteName",
-          "type": "\"Sidebar\" | \"Detail\" | undefined",
-          "required": false
-        },
-        {
-          "name": "inspector",
-          "type": "React.ReactNode",
-          "required": false
-        },
-        {
-          "name": "inspectorTitle",
-          "type": "string | undefined",
-          "required": false
-        },
-        {
-          "name": "inspectorWidth",
-          "type": "number | undefined",
-          "required": false
-        },
-        {
-          "name": "minimumDetailWidth",
-          "type": "number | undefined",
-          "required": false
-        },
-        {
-          "name": "placeholder",
-          "type": "React.ReactNode",
-          "required": false
-        },
-        {
-          "name": "sidebar",
-          "type": "(showDetail: () => void) => ReactNode",
-          "required": true
-        },
-        {
-          "name": "sidebarTitle",
-          "type": "string | undefined",
-          "required": false
-        },
-        {
-          "name": "sidebarWidth",
-          "type": "number | undefined",
-          "required": false
-        }
-      ],
-      "propsFrom": "./dist/src/DesktopShell.d.ts",
-      "inheritedProps": {
-        "count": 0,
-        "from": [],
-        "sources": []
-      },
-      "otherContracts": [],
-      "signatures": [
-        "export declare function DesktopShell({ sidebar, detail, inspector, inspectorTitle, sidebarTitle, detailTitle, ...layout }: ShellProps): import(\"react\").JSX.Element;"
-      ],
-      "example": {
-        "status": "platform example; runtime verification pending",
-        "code": "import * as React from \"react\";\nimport { DesktopShell as Component } from \"@nyc-tron/desktop/DesktopShell\";\n\n// Minimal controlled data. Connect callbacks to your app's Zustand store.\nconst props = {\n    \"detail\": <React.Fragment />,\n    \"sidebar\": () => <React.Fragment />,\n} satisfies React.ComponentProps<typeof Component>;\n\nexport default function Example() {\n  return <Component {...props} />;\n}\n",
-        "limitations": []
-      },
-      "accessibility": [
-        "Provide a meaningful accessible name for interactive content. Preserve focus order, text scaling and reduced-motion preferences.",
-        "The platform table records measured support, not screen-reader speech or physical input acceptance."
-      ],
-      "declarationIdentities": [
-        "@nyc-tron/desktop/dist/src/DesktopShell.d.ts#DesktopShell"
-      ]
-    },
-    {
-      "name": "desktop-keyboardshortcuts-47381c0210",
-      "id": "@nyc-tron/desktop/KeyboardShortcuts#KeyboardShortcuts",
-      "title": "KeyboardShortcuts",
-      "symbol": "KeyboardShortcuts",
-      "description": "KeyboardShortcuts is a general component exported by @nyc-tron/desktop. Its public contract is shown below; the consuming app owns its appearance and state.",
-      "package": "@nyc-tron/desktop",
-      "importPath": "@nyc-tron/desktop/KeyboardShortcuts",
-      "import": "import { KeyboardShortcuts } from \"@nyc-tron/desktop/KeyboardShortcuts\";",
-      "preferred": true,
-      "preferredId": null,
-      "aliases": [],
-      "category": "general components",
-      "group": "desktop",
-      "docs": "llms/desktop.txt",
-      "stability": {
-        "label": "preview",
-        "proposed": "preview",
-        "ownerConfirmation": "confirmed",
-        "reason": "v2-only export starts in preview under the v2 completion brief."
-      },
-      "platforms": {
-        "ios": "not verified",
-        "android": "not verified",
-        "web": "not verified",
-        "macos": "not verified",
-        "windows": "not verified",
-        "visionos": "not verified",
-        "quest": "not verified",
-        "pico": "not verified"
-      },
-      "platformEvidence": [],
-      "props": [
-        {
-          "name": "items",
-          "type": "readonly Action[]",
-          "required": true
-        },
-        {
-          "name": "onSelect",
-          "type": "(id: string) => void",
-          "required": true
-        },
-        {
-          "name": "platform",
-          "type": "\"macos\" | \"windows\"",
-          "required": true
-        }
-      ],
-      "propsFrom": "./dist/src/KeyboardShortcuts.d.ts",
-      "inheritedProps": {
-        "count": 0,
-        "from": [],
-        "sources": []
-      },
-      "otherContracts": [],
-      "signatures": [
-        "export declare function KeyboardShortcuts({ platform, items, onSelect }: Controls & {\n    platform: 'macos' | 'windows';\n}): null;"
-      ],
-      "example": {
-        "status": "platform example; runtime verification pending",
-        "code": "import * as React from \"react\";\nimport { KeyboardShortcuts as Component } from \"@nyc-tron/desktop/KeyboardShortcuts\";\n\n// Minimal controlled data. Connect callbacks to your app's Zustand store.\nconst props = {\n    \"items\": [],\n    \"onSelect\": () => {},\n    \"platform\": \"macos\",\n} satisfies React.ComponentProps<typeof Component>;\n\nexport default function Example() {\n  return <Component {...props} />;\n}\n",
-        "limitations": []
-      },
-      "accessibility": [
-        "Provide a meaningful accessible name for interactive content. Preserve focus order, text scaling and reduced-motion preferences.",
-        "The platform table records measured support, not screen-reader speech or physical input acceptance."
-      ],
-      "declarationIdentities": [
-        "@nyc-tron/desktop/dist/src/KeyboardShortcuts.d.ts#KeyboardShortcuts"
-      ]
-    },
-    {
-      "name": "desktop-desktoplab-4ec96128b0",
-      "id": "@nyc-tron/desktop/lab#DesktopLab",
-      "title": "DesktopLab",
-      "symbol": "DesktopLab",
-      "description": "DesktopLab is a general component exported by @nyc-tron/desktop. Its public contract is shown below; the consuming app owns its appearance and state.",
-      "package": "@nyc-tron/desktop",
-      "importPath": "@nyc-tron/desktop/lab",
-      "import": "import { DesktopLab } from \"@nyc-tron/desktop/lab\";",
-      "preferred": true,
-      "preferredId": null,
-      "aliases": [],
-      "category": "general components",
-      "group": "desktop",
-      "docs": "llms/desktop.txt",
-      "stability": {
-        "label": "preview",
-        "proposed": "preview",
-        "ownerConfirmation": "confirmed",
-        "reason": "v2-only export starts in preview under the v2 completion brief."
-      },
-      "platforms": {
-        "ios": "not verified",
-        "android": "not verified",
-        "web": "not verified",
-        "macos": "not verified",
-        "windows": "not verified",
-        "visionos": "not verified",
-        "quest": "not verified",
-        "pico": "not verified"
-      },
-      "platformEvidence": [],
-      "props": [
-        {
-          "name": "SourceList",
-          "type": "ComponentType<Sources>",
-          "required": true
-        },
-        {
-          "name": "WindowToolbar",
-          "type": "ComponentType<Toolbar>",
-          "required": true
-        },
-        {
-          "name": "newWindow",
-          "type": "((options: { title: string; }, render: () => ReactElement) => unknown) | undefined",
-          "required": false
-        },
-        {
-          "name": "open",
-          "type": "(() => Promise<{ canceled: boolean; paths: string[]; }>) | undefined",
-          "required": false
-        }
-      ],
-      "propsFrom": "./dist/lab/index.d.ts",
-      "inheritedProps": {
-        "count": 0,
-        "from": [],
-        "sources": []
-      },
-      "otherContracts": [],
-      "signatures": [
-        "export declare function DesktopLab({ SourceList, ...host }: Host): import(\"react\").JSX.Element;"
-      ],
-      "example": {
-        "status": "platform example; runtime verification pending",
-        "code": "import { DesktopLab } from \"@nyc-tron/desktop/lab\";\n// For macOS, import the same controls from @nyc-tron/desktop/macos.\nimport { SourceList, WindowToolbar } from \"@nyc-tron/desktop/windows\";\n\nexport default function Example() {\n  return <DesktopLab SourceList={SourceList} WindowToolbar={WindowToolbar} />;\n}\n",
-        "limitations": []
-      },
-      "accessibility": [
-        "Provide a meaningful accessible name for interactive content. Preserve focus order, text scaling and reduced-motion preferences.",
-        "The platform table records measured support, not screen-reader speech or physical input acceptance."
-      ],
-      "declarationIdentities": [
-        "@nyc-tron/desktop/dist/lab/index.d.ts#DesktopLab"
-      ]
-    },
-    {
-      "name": "desktop-menubar-8a6ab7cb54",
-      "id": "@nyc-tron/desktop/macos#MenuBar",
-      "title": "MenuBar",
-      "symbol": "MenuBar",
-      "description": "MenuBar is a general component exported by @nyc-tron/desktop. Its public contract is shown below; the consuming app owns its appearance and state.",
-      "package": "@nyc-tron/desktop",
-      "importPath": "@nyc-tron/desktop/macos",
-      "import": "import { MenuBar } from \"@nyc-tron/desktop/macos\";",
-      "preferred": true,
-      "preferredId": null,
-      "aliases": [],
-      "category": "general components",
-      "group": "desktop",
-      "docs": "llms/desktop.txt",
-      "stability": {
-        "label": "preview",
-        "proposed": "preview",
-        "ownerConfirmation": "confirmed",
-        "reason": "v2-only export starts in preview under the v2 completion brief."
-      },
-      "platforms": {
-        "ios": "not verified",
-        "android": "not verified",
-        "web": "not verified",
-        "macos": "not verified",
-        "windows": "not verified",
-        "visionos": "not verified",
-        "quest": "not verified",
-        "pico": "not verified"
-      },
-      "platformEvidence": [],
-      "props": [
-        {
-          "name": "items",
-          "type": "readonly Action[]",
-          "required": true
-        },
-        {
-          "name": "onSelect",
-          "type": "(id: string) => void",
-          "required": true
-        },
-        {
-          "name": "title",
-          "type": "string",
-          "required": true
-        }
-      ],
-      "propsFrom": "./dist/src/macos.d.ts",
-      "inheritedProps": {
-        "count": 0,
-        "from": [],
-        "sources": []
-      },
-      "otherContracts": [],
-      "signatures": [
-        "export declare function MenuBar({ title, items, onSelect }: Toolbar): null;"
-      ],
-      "example": {
-        "status": "platform example; runtime verification pending",
-        "code": "import * as React from \"react\";\nimport { MenuBar as Component } from \"@nyc-tron/desktop/macos\";\n\n// Minimal controlled data. Connect callbacks to your app's Zustand store.\nconst props = {\n    \"items\": [],\n    \"onSelect\": () => {},\n    \"title\": \"Example\",\n} satisfies React.ComponentProps<typeof Component>;\n\nexport default function Example() {\n  return <Component {...props} />;\n}\n",
-        "limitations": []
-      },
-      "accessibility": [
-        "Provide a meaningful accessible name for interactive content. Preserve focus order, text scaling and reduced-motion preferences.",
-        "The platform table records measured support, not screen-reader speech or physical input acceptance.",
-        "Exercise keyboard focus, activation, disabled state and Escape/dismissal in the consuming app."
-      ],
-      "declarationIdentities": [
-        "@nyc-tron/desktop/dist/src/macos.d.ts#MenuBar"
-      ]
-    },
-    {
-      "name": "desktop-sourcelist-288561368c",
-      "id": "@nyc-tron/desktop/macos#SourceList",
-      "title": "SourceList",
-      "symbol": "SourceList",
-      "description": "SourceList is a general component exported by @nyc-tron/desktop. Its public contract is shown below; the consuming app owns its appearance and state.",
-      "package": "@nyc-tron/desktop",
-      "importPath": "@nyc-tron/desktop/macos",
-      "import": "import { SourceList } from \"@nyc-tron/desktop/macos\";",
-      "preferred": true,
-      "preferredId": null,
-      "aliases": [
-        "@nyc-tron/desktop/macos/controls#Sidebar"
-      ],
-      "category": "general components",
-      "group": "desktop",
-      "docs": "llms/desktop.txt",
-      "stability": {
-        "label": "preview",
-        "proposed": "preview",
-        "ownerConfirmation": "confirmed",
-        "reason": "v2-only export starts in preview under the v2 completion brief."
-      },
-      "platforms": {
-        "ios": "not verified",
-        "android": "not verified",
-        "web": "not verified",
-        "macos": "not verified",
-        "windows": "not verified",
-        "visionos": "not verified",
-        "quest": "not verified",
-        "pico": "not verified"
-      },
-      "platformEvidence": [],
-      "props": [
-        {
-          "name": "items",
-          "type": "readonly Action[]",
-          "required": true
-        },
-        {
-          "name": "onSelect",
-          "type": "(id: string) => void",
-          "required": true
-        },
-        {
-          "name": "selectedId",
-          "type": "string | undefined",
-          "required": false
-        }
-      ],
-      "propsFrom": "./dist/src/macos.d.ts",
-      "inheritedProps": {
-        "count": 0,
-        "from": [],
-        "sources": []
-      },
-      "otherContracts": [],
-      "signatures": [
-        "export declare function SourceList(props: Sources): import(\"react\").JSX.Element;"
-      ],
-      "example": {
-        "status": "platform example; runtime verification pending",
-        "code": "import * as React from \"react\";\nimport { SourceList as Component } from \"@nyc-tron/desktop/macos\";\n\n// Minimal controlled data. Connect callbacks to your app's Zustand store.\nconst props = {\n    \"items\": [],\n    \"onSelect\": () => {},\n} satisfies React.ComponentProps<typeof Component>;\n\nexport default function Example() {\n  return <Component {...props} />;\n}\n",
-        "limitations": []
-      },
-      "accessibility": [
-        "Provide a meaningful accessible name for interactive content. Preserve focus order, text scaling and reduced-motion preferences.",
-        "The platform table records measured support, not screen-reader speech or physical input acceptance."
-      ],
-      "declarationIdentities": [
-        "@nyc-tron/desktop/dist/src/macos.d.ts#SourceList"
-      ]
-    },
-    {
-      "name": "desktop-systemtray-920e2065f1",
-      "id": "@nyc-tron/desktop/macos#SystemTray",
-      "title": "SystemTray",
-      "symbol": "SystemTray",
-      "description": "SystemTray is a general component exported by @nyc-tron/desktop. Its public contract is shown below; the consuming app owns its appearance and state.",
-      "package": "@nyc-tron/desktop",
-      "importPath": "@nyc-tron/desktop/macos",
-      "import": "import { SystemTray } from \"@nyc-tron/desktop/macos\";",
-      "preferred": true,
-      "preferredId": null,
-      "aliases": [],
-      "category": "general components",
-      "group": "desktop",
-      "docs": "llms/desktop.txt",
-      "stability": {
-        "label": "preview",
-        "proposed": "preview",
-        "ownerConfirmation": "confirmed",
-        "reason": "v2-only export starts in preview under the v2 completion brief."
-      },
-      "platforms": {
-        "ios": "not verified",
-        "android": "not verified",
-        "web": "not verified",
-        "macos": "not verified",
-        "windows": "not verified",
-        "visionos": "not verified",
-        "quest": "not verified",
-        "pico": "not verified"
-      },
-      "platformEvidence": [],
-      "props": [
-        {
-          "name": "items",
-          "type": "readonly Action[]",
-          "required": true
-        },
-        {
-          "name": "onSelect",
-          "type": "(id: string) => void",
-          "required": true
-        },
-        {
-          "name": "options",
-          "type": "TrayOptions",
-          "required": true
-        }
-      ],
-      "propsFrom": "./dist/src/macos.d.ts",
-      "inheritedProps": {
-        "count": 0,
-        "from": [],
-        "sources": []
-      },
-      "otherContracts": [],
-      "signatures": [
-        "export declare function SystemTray({ options, items, onSelect }: Controls & {\n    options: TrayOptions;\n}): null;"
-      ],
-      "example": {
-        "status": "platform example; runtime verification pending",
-        "code": "import * as React from \"react\";\nimport { SystemTray as Component } from \"@nyc-tron/desktop/macos\";\n\n// Minimal controlled data. Connect callbacks to your app's Zustand store.\nconst props = {\n    \"items\": [],\n    \"onSelect\": () => {},\n    \"options\": {  },\n} satisfies React.ComponentProps<typeof Component>;\n\nexport default function Example() {\n  return <Component {...props} />;\n}\n",
-        "limitations": []
-      },
-      "accessibility": [
-        "Provide a meaningful accessible name for interactive content. Preserve focus order, text scaling and reduced-motion preferences.",
-        "The platform table records measured support, not screen-reader speech or physical input acceptance."
-      ],
-      "declarationIdentities": [
-        "@nyc-tron/desktop/dist/src/macos.d.ts#SystemTray"
-      ]
-    },
-    {
-      "name": "desktop-windowtoolbar-0e6a45c2bb",
-      "id": "@nyc-tron/desktop/macos#WindowToolbar",
-      "title": "WindowToolbar",
-      "symbol": "WindowToolbar",
-      "description": "WindowToolbar is a general component exported by @nyc-tron/desktop. Its public contract is shown below; the consuming app owns its appearance and state.",
-      "package": "@nyc-tron/desktop",
-      "importPath": "@nyc-tron/desktop/macos",
-      "import": "import { WindowToolbar } from \"@nyc-tron/desktop/macos\";",
-      "preferred": true,
-      "preferredId": null,
-      "aliases": [],
-      "category": "general components",
-      "group": "desktop",
-      "docs": "llms/desktop.txt",
-      "stability": {
-        "label": "preview",
-        "proposed": "preview",
-        "ownerConfirmation": "confirmed",
-        "reason": "v2-only export starts in preview under the v2 completion brief."
-      },
-      "platforms": {
-        "ios": "not verified",
-        "android": "not verified",
-        "web": "not verified",
-        "macos": "not verified",
-        "windows": "not verified",
-        "visionos": "not verified",
-        "quest": "not verified",
-        "pico": "not verified"
-      },
-      "platformEvidence": [],
-      "props": [
-        {
-          "name": "items",
-          "type": "readonly Action[]",
-          "required": true
-        },
-        {
-          "name": "onSelect",
-          "type": "(id: string) => void",
-          "required": true
-        },
-        {
-          "name": "title",
-          "type": "string",
-          "required": true
-        }
-      ],
-      "propsFrom": "./dist/src/macos.d.ts",
-      "inheritedProps": {
-        "count": 0,
-        "from": [],
-        "sources": []
-      },
-      "otherContracts": [],
-      "signatures": [
-        "export declare function WindowToolbar(props: Toolbar): import(\"react\").JSX.Element;"
-      ],
-      "example": {
-        "status": "platform example; runtime verification pending",
-        "code": "import * as React from \"react\";\nimport { WindowToolbar as Component } from \"@nyc-tron/desktop/macos\";\n\n// Minimal controlled data. Connect callbacks to your app's Zustand store.\nconst props = {\n    \"items\": [],\n    \"onSelect\": () => {},\n    \"title\": \"Example\",\n} satisfies React.ComponentProps<typeof Component>;\n\nexport default function Example() {\n  return <Component {...props} />;\n}\n",
-        "limitations": []
-      },
-      "accessibility": [
-        "Provide a meaningful accessible name for interactive content. Preserve focus order, text scaling and reduced-motion preferences.",
-        "The platform table records measured support, not screen-reader speech or physical input acceptance.",
-        "Exercise keyboard focus, activation, disabled state and Escape/dismissal in the consuming app."
-      ],
-      "declarationIdentities": [
-        "@nyc-tron/desktop/dist/src/macos.d.ts#WindowToolbar"
-      ]
-    },
-    {
-      "name": "desktop-button-213753503a",
-      "id": "@nyc-tron/desktop/macos/controls#Button",
-      "title": "Button",
-      "symbol": "Button",
-      "description": "Button is a general component exported by @nyc-tron/desktop. Its public contract is shown below; the consuming app owns its appearance and state.",
-      "package": "@nyc-tron/desktop",
-      "importPath": "@nyc-tron/desktop/macos/controls",
-      "import": "import { Button } from \"@nyc-tron/desktop/macos/controls\";",
-      "preferred": true,
-      "preferredId": null,
-      "aliases": [],
-      "category": "general components",
-      "group": "desktop",
-      "docs": "llms/desktop.txt",
-      "stability": {
-        "label": "preview",
-        "proposed": "preview",
-        "ownerConfirmation": "confirmed",
-        "reason": "v2-only export starts in preview under the v2 completion brief."
-      },
-      "platforms": {
-        "ios": "not verified",
-        "android": "not verified",
-        "web": "not verified",
-        "macos": "not verified",
-        "windows": "not verified",
-        "visionos": "not verified",
-        "quest": "not verified",
-        "pico": "not verified"
-      },
-      "platformEvidence": [],
-      "props": [
-        {
-          "name": "accessibilityLabel",
-          "type": "string | undefined",
-          "required": false
-        },
-        {
-          "name": "disabled",
-          "type": "boolean | undefined",
-          "required": false
-        },
-        {
-          "name": "onPress",
-          "type": "(() => void) | undefined",
-          "required": false
-        },
-        {
-          "name": "onPressedChange",
-          "type": "((pressed: boolean) => void) | undefined",
-          "required": false
-        },
-        {
-          "name": "pressed",
-          "type": "boolean | undefined",
-          "required": false
-        },
-        {
-          "name": "role",
-          "type": "any",
-          "required": false
-        },
-        {
-          "name": "size",
-          "type": "any",
-          "required": false
-        },
-        {
-          "name": "symbolName",
-          "type": "string | undefined",
-          "required": false
-        },
-        {
-          "name": "tintColor",
-          "type": "any",
-          "required": false
-        },
-        {
-          "name": "title",
-          "type": "string | undefined",
-          "required": false
-        },
-        {
-          "name": "tooltip",
-          "type": "string | undefined",
-          "required": false
-        },
-        {
-          "name": "variant",
-          "type": "any",
-          "required": false
-        }
-      ],
-      "propsFrom": "./dist/src/macControls.d.ts",
-      "inheritedProps": {
-        "count": 0,
-        "from": [],
-        "sources": []
-      },
-      "otherContracts": [
-        {
-          "type": "SharedViewProps",
-          "reason": "external or generic contract retained verbatim"
-        }
-      ],
-      "signatures": [
-        "export declare function Button(props: ButtonProps): import(\"react\").JSX.Element;"
-      ],
-      "example": {
-        "status": "platform example; runtime verification pending",
-        "code": "import * as React from \"react\";\nimport { Button as Component } from \"@nyc-tron/desktop/macos/controls\";\n\n// Minimal controlled data. Connect callbacks to your app's Zustand store.\nconst props = {\n    ...({  }),\n} satisfies React.ComponentProps<typeof Component>;\n\nexport default function Example() {\n  return <Component {...props} />;\n}\n",
-        "limitations": []
-      },
-      "accessibility": [
-        "Provide a meaningful accessible name for interactive content. Preserve focus order, text scaling and reduced-motion preferences.",
-        "The platform table records measured support, not screen-reader speech or physical input acceptance.",
-        "Exercise keyboard focus, activation, disabled state and Escape/dismissal in the consuming app."
-      ],
-      "declarationIdentities": [
-        "nitro-ui-desktop@0.0.10/src/controls/Button.tsx#Button"
-      ]
-    },
-    {
-      "name": "desktop-checkbox-4d1ea6ce70",
-      "id": "@nyc-tron/desktop/macos/controls#Checkbox",
-      "title": "Checkbox",
-      "symbol": "Checkbox",
-      "description": "Checkbox is a general component exported by @nyc-tron/desktop. Its public contract is shown below; the consuming app owns its appearance and state.",
-      "package": "@nyc-tron/desktop",
-      "importPath": "@nyc-tron/desktop/macos/controls",
-      "import": "import { Checkbox } from \"@nyc-tron/desktop/macos/controls\";",
-      "preferred": true,
-      "preferredId": null,
-      "aliases": [],
-      "category": "general components",
-      "group": "desktop",
-      "docs": "llms/desktop.txt",
-      "stability": {
-        "label": "preview",
-        "proposed": "preview",
-        "ownerConfirmation": "confirmed",
-        "reason": "v2-only export starts in preview under the v2 completion brief."
-      },
-      "platforms": {
-        "ios": "not verified",
-        "android": "not verified",
-        "web": "not verified",
-        "macos": "not verified",
-        "windows": "not verified",
-        "visionos": "not verified",
-        "quest": "not verified",
-        "pico": "not verified"
-      },
-      "platformEvidence": [],
-      "props": [
-        {
-          "name": "accessibilityLabel",
-          "type": "string | undefined",
-          "required": false
-        },
-        {
-          "name": "checked",
-          "type": "boolean",
-          "required": true
-        },
-        {
-          "name": "disabled",
-          "type": "boolean | undefined",
-          "required": false
-        },
-        {
-          "name": "label",
-          "type": "string",
-          "required": true
-        },
-        {
-          "name": "mixed",
-          "type": "boolean | undefined",
-          "required": false
-        },
-        {
-          "name": "onChange",
-          "type": "((checked: boolean) => void) | undefined",
-          "required": false
-        },
-        {
-          "name": "size",
-          "type": "any",
-          "required": false
-        },
-        {
-          "name": "tintColor",
-          "type": "any",
-          "required": false
-        },
-        {
-          "name": "tooltip",
-          "type": "string | undefined",
-          "required": false
-        }
-      ],
-      "propsFrom": "./dist/src/macControls.d.ts",
-      "inheritedProps": {
-        "count": 0,
-        "from": [],
-        "sources": []
-      },
-      "otherContracts": [
-        {
-          "type": "SharedViewProps",
-          "reason": "external or generic contract retained verbatim"
-        }
-      ],
-      "signatures": [
-        "export declare function Checkbox(props: CheckboxProps): import(\"react\").JSX.Element;"
-      ],
-      "example": {
-        "status": "platform example; runtime verification pending",
-        "code": "import * as React from \"react\";\nimport { Checkbox as Component } from \"@nyc-tron/desktop/macos/controls\";\n\n// Minimal controlled data. Connect callbacks to your app's Zustand store.\nconst props = {\n    \"checked\": false,\n    \"label\": \"Example\",\n} satisfies React.ComponentProps<typeof Component>;\n\nexport default function Example() {\n  return <Component {...props} />;\n}\n",
-        "limitations": []
-      },
-      "accessibility": [
-        "Provide a meaningful accessible name for interactive content. Preserve focus order, text scaling and reduced-motion preferences.",
-        "The platform table records measured support, not screen-reader speech or physical input acceptance."
-      ],
-      "declarationIdentities": [
-        "nitro-ui-desktop@0.0.10/src/controls/SelectionControls.tsx#Checkbox"
-      ]
-    },
-    {
-      "name": "desktop-colorwell-85cac2ad73",
-      "id": "@nyc-tron/desktop/macos/controls#ColorWell",
-      "title": "ColorWell",
-      "symbol": "ColorWell",
-      "description": "ColorWell is a general component exported by @nyc-tron/desktop. Its public contract is shown below; the consuming app owns its appearance and state.",
-      "package": "@nyc-tron/desktop",
-      "importPath": "@nyc-tron/desktop/macos/controls",
-      "import": "import { ColorWell } from \"@nyc-tron/desktop/macos/controls\";",
-      "preferred": true,
-      "preferredId": null,
-      "aliases": [],
-      "category": "general components",
-      "group": "desktop",
-      "docs": "llms/desktop.txt",
-      "stability": {
-        "label": "preview",
-        "proposed": "preview",
-        "ownerConfirmation": "confirmed",
-        "reason": "v2-only export starts in preview under the v2 completion brief."
-      },
-      "platforms": {
-        "ios": "not verified",
-        "android": "not verified",
-        "web": "not verified",
-        "macos": "not verified",
-        "windows": "not verified",
-        "visionos": "not verified",
-        "quest": "not verified",
-        "pico": "not verified"
-      },
-      "platformEvidence": [],
-      "props": [
-        {
-          "name": "accessibilityLabel",
-          "type": "string | undefined",
-          "required": false
-        },
-        {
-          "name": "color",
-          "type": "ColorValue",
-          "required": true
-        },
-        {
-          "name": "disabled",
-          "type": "boolean | undefined",
-          "required": false
-        },
-        {
-          "name": "onColorChange",
-          "type": "((rgba: number, hex: string) => void) | undefined",
-          "required": false
-        },
-        {
-          "name": "size",
-          "type": "any",
-          "required": false
-        },
-        {
-          "name": "supportsAlpha",
-          "type": "boolean | undefined",
-          "required": false
-        },
-        {
-          "name": "tooltip",
-          "type": "string | undefined",
-          "required": false
-        },
-        {
-          "name": "wellStyle",
-          "type": "any",
-          "required": false
-        }
-      ],
-      "propsFrom": "./dist/src/macControls.d.ts",
-      "inheritedProps": {
-        "count": 0,
-        "from": [],
-        "sources": []
-      },
-      "otherContracts": [
-        {
-          "type": "SharedViewProps",
-          "reason": "external or generic contract retained verbatim"
-        }
-      ],
-      "signatures": [
-        "export declare function ColorWell(props: ColorWellProps): import(\"react\").JSX.Element;"
-      ],
-      "example": {
-        "status": "platform example; runtime verification pending",
-        "code": "import * as React from \"react\";\nimport { ColorWell as Component } from \"@nyc-tron/desktop/macos/controls\";\n\n// Minimal controlled data. Connect callbacks to your app's Zustand store.\nconst props = {\n    \"color\": 1,\n} satisfies React.ComponentProps<typeof Component>;\n\nexport default function Example() {\n  return <Component {...props} />;\n}\n",
-        "limitations": []
-      },
-      "accessibility": [
-        "Provide a meaningful accessible name for interactive content. Preserve focus order, text scaling and reduced-motion preferences.",
-        "The platform table records measured support, not screen-reader speech or physical input acceptance."
-      ],
-      "declarationIdentities": [
-        "nitro-ui-desktop@0.0.10/src/controls/Pickers.tsx#ColorWell"
-      ]
-    },
-    {
-      "name": "desktop-combobox-418c4f1665",
-      "id": "@nyc-tron/desktop/macos/controls#ComboBox",
-      "title": "ComboBox",
-      "symbol": "ComboBox",
-      "description": "ComboBox is a general component exported by @nyc-tron/desktop. Its public contract is shown below; the consuming app owns its appearance and state.",
-      "package": "@nyc-tron/desktop",
-      "importPath": "@nyc-tron/desktop/macos/controls",
-      "import": "import { ComboBox } from \"@nyc-tron/desktop/macos/controls\";",
-      "preferred": true,
-      "preferredId": null,
-      "aliases": [],
-      "category": "general components",
-      "group": "desktop",
-      "docs": "llms/desktop.txt",
-      "stability": {
-        "label": "preview",
-        "proposed": "preview",
-        "ownerConfirmation": "confirmed",
-        "reason": "v2-only export starts in preview under the v2 completion brief."
-      },
-      "platforms": {
-        "ios": "not verified",
-        "android": "not verified",
-        "web": "not verified",
-        "macos": "not verified",
-        "windows": "not verified",
-        "visionos": "not verified",
-        "quest": "not verified",
-        "pico": "not verified"
-      },
-      "platformEvidence": [],
-      "props": [
-        {
-          "name": "accessibilityLabel",
-          "type": "string | undefined",
-          "required": false
-        },
-        {
-          "name": "completes",
-          "type": "boolean | undefined",
-          "required": false
-        },
-        {
-          "name": "disabled",
-          "type": "boolean | undefined",
-          "required": false
-        },
-        {
-          "name": "editable",
-          "type": "boolean | undefined",
-          "required": false
-        },
-        {
-          "name": "items",
-          "type": "string[]",
-          "required": true
-        },
-        {
-          "name": "onSubmit",
-          "type": "((value: string) => void) | undefined",
-          "required": false
-        },
-        {
-          "name": "onValueChange",
-          "type": "((value: string) => void) | undefined",
-          "required": false
-        },
-        {
-          "name": "placeholder",
-          "type": "string | undefined",
-          "required": false
-        },
-        {
-          "name": "size",
-          "type": "any",
-          "required": false
-        },
-        {
-          "name": "tooltip",
-          "type": "string | undefined",
-          "required": false
-        },
-        {
-          "name": "value",
-          "type": "string",
-          "required": true
-        }
-      ],
-      "propsFrom": "./dist/src/macControls.d.ts",
-      "inheritedProps": {
-        "count": 0,
-        "from": [],
-        "sources": []
-      },
-      "otherContracts": [
-        {
-          "type": "SharedViewProps",
-          "reason": "external or generic contract retained verbatim"
-        }
-      ],
-      "signatures": [
-        "export declare function ComboBox(props: ComboBoxProps): import(\"react\").JSX.Element;"
-      ],
-      "example": {
-        "status": "platform example; runtime verification pending",
-        "code": "import * as React from \"react\";\nimport { ComboBox as Component } from \"@nyc-tron/desktop/macos/controls\";\n\n// Minimal controlled data. Connect callbacks to your app's Zustand store.\nconst props = {\n    \"items\": [],\n    \"value\": \"sample\",\n} satisfies React.ComponentProps<typeof Component>;\n\nexport default function Example() {\n  return <Component {...props} />;\n}\n",
-        "limitations": []
-      },
-      "accessibility": [
-        "Provide a meaningful accessible name for interactive content. Preserve focus order, text scaling and reduced-motion preferences.",
-        "The platform table records measured support, not screen-reader speech or physical input acceptance."
-      ],
-      "declarationIdentities": [
-        "nitro-ui-desktop@0.0.10/src/controls/Pickers.tsx#ComboBox"
-      ]
-    },
-    {
-      "name": "desktop-datepicker-6ac8027190",
-      "id": "@nyc-tron/desktop/macos/controls#DatePicker",
-      "title": "DatePicker",
-      "symbol": "DatePicker",
-      "description": "DatePicker is a general component exported by @nyc-tron/desktop. Its public contract is shown below; the consuming app owns its appearance and state.",
-      "package": "@nyc-tron/desktop",
-      "importPath": "@nyc-tron/desktop/macos/controls",
-      "import": "import { DatePicker } from \"@nyc-tron/desktop/macos/controls\";",
-      "preferred": true,
-      "preferredId": null,
-      "aliases": [],
-      "category": "general components",
-      "group": "desktop",
-      "docs": "llms/desktop.txt",
-      "stability": {
-        "label": "preview",
-        "proposed": "preview",
-        "ownerConfirmation": "confirmed",
-        "reason": "v2-only export starts in preview under the v2 completion brief."
-      },
-      "platforms": {
-        "ios": "not verified",
-        "android": "not verified",
-        "web": "not verified",
-        "macos": "not verified",
-        "windows": "not verified",
-        "visionos": "not verified",
-        "quest": "not verified",
-        "pico": "not verified"
-      },
-      "platformEvidence": [],
-      "props": [
-        {
-          "name": "accessibilityLabel",
-          "type": "string | undefined",
-          "required": false
-        },
-        {
-          "name": "disabled",
-          "type": "boolean | undefined",
-          "required": false
-        },
-        {
-          "name": "maxTimestampMs",
-          "type": "number | undefined",
-          "required": false
-        },
-        {
-          "name": "minTimestampMs",
-          "type": "number | undefined",
-          "required": false
-        },
-        {
-          "name": "mode",
-          "type": "any",
-          "required": false
-        },
-        {
-          "name": "onValueChange",
-          "type": "((timestampMs: number) => void) | undefined",
-          "required": false
-        },
-        {
-          "name": "pickerStyle",
-          "type": "any",
-          "required": false
-        },
-        {
-          "name": "size",
-          "type": "any",
-          "required": false
-        },
-        {
-          "name": "timestampMs",
-          "type": "number",
-          "required": true
-        },
-        {
-          "name": "tintColor",
-          "type": "any",
-          "required": false
-        },
-        {
-          "name": "tooltip",
-          "type": "string | undefined",
-          "required": false
-        }
-      ],
-      "propsFrom": "./dist/src/macControls.d.ts",
-      "inheritedProps": {
-        "count": 0,
-        "from": [],
-        "sources": []
-      },
-      "otherContracts": [
-        {
-          "type": "SharedViewProps",
-          "reason": "external or generic contract retained verbatim"
-        }
-      ],
-      "signatures": [
-        "export declare function DatePicker(props: DatePickerProps): import(\"react\").JSX.Element;"
-      ],
-      "example": {
-        "status": "platform example; runtime verification pending",
-        "code": "import * as React from \"react\";\nimport { DatePicker as Component } from \"@nyc-tron/desktop/macos/controls\";\n\n// Minimal controlled data. Connect callbacks to your app's Zustand store.\nconst props = {\n    \"timestampMs\": 1,\n} satisfies React.ComponentProps<typeof Component>;\n\nexport default function Example() {\n  return <Component {...props} />;\n}\n",
-        "limitations": []
-      },
-      "accessibility": [
-        "Provide a meaningful accessible name for interactive content. Preserve focus order, text scaling and reduced-motion preferences.",
-        "The platform table records measured support, not screen-reader speech or physical input acceptance.",
-        "Keep the visible label associated with the control. Announce value and validation changes; offer a keyboard or non-drag alternative."
-      ],
-      "declarationIdentities": [
-        "nitro-ui-desktop@0.0.10/src/controls/Pickers.tsx#DatePicker"
-      ]
-    },
-    {
-      "name": "desktop-dragdropview-b6183cd0c1",
-      "id": "@nyc-tron/desktop/macos/controls#DragDropView",
-      "title": "DragDropView",
-      "symbol": "DragDropView",
-      "description": "DragDropView is a general component exported by @nyc-tron/desktop. Its public contract is shown below; the consuming app owns its appearance and state.",
-      "package": "@nyc-tron/desktop",
-      "importPath": "@nyc-tron/desktop/macos/controls",
-      "import": "import { DragDropView } from \"@nyc-tron/desktop/macos/controls\";",
-      "preferred": true,
-      "preferredId": null,
-      "aliases": [],
-      "category": "general components",
-      "group": "desktop",
-      "docs": "llms/desktop.txt",
-      "stability": {
-        "label": "preview",
-        "proposed": "preview",
-        "ownerConfirmation": "confirmed",
-        "reason": "v2-only export starts in preview under the v2 completion brief."
-      },
-      "platforms": {
-        "ios": "not verified",
-        "android": "not verified",
-        "web": "not verified",
-        "macos": "not verified",
-        "windows": "not verified",
-        "visionos": "not verified",
-        "quest": "not verified",
-        "pico": "not verified"
-      },
-      "platformEvidence": [],
-      "props": [
-        {
-          "name": "contextMenu",
-          "type": "readonly MenuItem[]",
-          "required": false
-        },
-        {
-          "name": "interaction",
-          "type": "DesktopInteractionOptions",
-          "required": true
-        },
-        {
-          "name": "style",
-          "type": "StyleProps<Background>",
-          "required": false
-        }
-      ],
-      "propsFrom": "./dist/src/macControls.d.ts",
-      "inheritedProps": {
-        "count": 0,
-        "from": [],
-        "sources": []
-      },
-      "otherContracts": [
-        {
-          "type": "SharedViewProps",
-          "reason": "external or generic contract retained verbatim"
-        }
-      ],
-      "signatures": [
-        "export declare function DragDropView({ interaction, contextMenu, ...view }: DragDropViewProps): import(\"react\").JSX.Element;"
-      ],
-      "example": {
-        "status": "platform example; runtime verification pending",
-        "code": "import * as React from \"react\";\nimport { DragDropView as Component } from \"@nyc-tron/desktop/macos/controls\";\n\n// Minimal controlled data. Connect callbacks to your app's Zustand store.\nconst props = {\n    \"interaction\": {  },\n} satisfies React.ComponentProps<typeof Component>;\n\nexport default function Example() {\n  return <Component {...props} />;\n}\n",
-        "limitations": []
-      },
-      "accessibility": [
-        "Provide a meaningful accessible name for interactive content. Preserve focus order, text scaling and reduced-motion preferences.",
-        "The platform table records measured support, not screen-reader speech or physical input acceptance."
-      ],
-      "declarationIdentities": [
-        "@nyc-tron/desktop/dist/src/macControls.d.ts#DragDropView"
-      ]
-    },
-    {
-      "name": "desktop-progressindicator-e5ec5747ad",
-      "id": "@nyc-tron/desktop/macos/controls#ProgressIndicator",
-      "title": "ProgressIndicator",
-      "symbol": "ProgressIndicator",
-      "description": "ProgressIndicator is a general component exported by @nyc-tron/desktop. Its public contract is shown below; the consuming app owns its appearance and state.",
-      "package": "@nyc-tron/desktop",
-      "importPath": "@nyc-tron/desktop/macos/controls",
-      "import": "import { ProgressIndicator } from \"@nyc-tron/desktop/macos/controls\";",
-      "preferred": true,
-      "preferredId": null,
-      "aliases": [],
-      "category": "general components",
-      "group": "desktop",
-      "docs": "llms/desktop.txt",
-      "stability": {
-        "label": "preview",
-        "proposed": "preview",
-        "ownerConfirmation": "confirmed",
-        "reason": "v2-only export starts in preview under the v2 completion brief."
-      },
-      "platforms": {
-        "ios": "not verified",
-        "android": "not verified",
-        "web": "not verified",
-        "macos": "not verified",
-        "windows": "not verified",
-        "visionos": "not verified",
-        "quest": "not verified",
-        "pico": "not verified"
-      },
-      "platformEvidence": [],
-      "props": [
-        {
-          "name": "accessibilityLabel",
-          "type": "string | undefined",
-          "required": false
-        },
-        {
-          "name": "indeterminate",
-          "type": "boolean | undefined",
-          "required": false
-        },
-        {
-          "name": "max",
-          "type": "number | undefined",
-          "required": false
-        },
-        {
-          "name": "min",
-          "type": "number | undefined",
-          "required": false
-        },
-        {
-          "name": "size",
-          "type": "any",
-          "required": false
-        },
-        {
-          "name": "tooltip",
-          "type": "string | undefined",
-          "required": false
-        },
-        {
-          "name": "value",
-          "type": "number | undefined",
-          "required": false
-        },
-        {
-          "name": "variant",
-          "type": "any",
-          "required": false
-        }
-      ],
-      "propsFrom": "./dist/src/macControls.d.ts",
-      "inheritedProps": {
-        "count": 0,
-        "from": [],
-        "sources": []
-      },
-      "otherContracts": [
-        {
-          "type": "SharedViewProps",
-          "reason": "external or generic contract retained verbatim"
-        }
-      ],
-      "signatures": [
-        "export declare function ProgressIndicator(props: ProgressIndicatorProps): import(\"react\").JSX.Element;"
-      ],
-      "example": {
-        "status": "platform example; runtime verification pending",
-        "code": "import * as React from \"react\";\nimport { ProgressIndicator as Component } from \"@nyc-tron/desktop/macos/controls\";\n\n// Minimal controlled data. Connect callbacks to your app's Zustand store.\nconst props = {\n    ...({  }),\n} satisfies React.ComponentProps<typeof Component>;\n\nexport default function Example() {\n  return <Component {...props} />;\n}\n",
-        "limitations": []
-      },
-      "accessibility": [
-        "Provide a meaningful accessible name for interactive content. Preserve focus order, text scaling and reduced-motion preferences.",
-        "The platform table records measured support, not screen-reader speech or physical input acceptance."
-      ],
-      "declarationIdentities": [
-        "nitro-ui-desktop@0.0.10/src/controls/ValueControls.tsx#ProgressIndicator"
-      ]
-    },
-    {
-      "name": "desktop-radiogroup-eb79f6b3ea",
-      "id": "@nyc-tron/desktop/macos/controls#RadioGroup",
-      "title": "RadioGroup",
-      "symbol": "RadioGroup",
-      "description": "RadioGroup is a general component exported by @nyc-tron/desktop. Its public contract is shown below; the consuming app owns its appearance and state.",
-      "package": "@nyc-tron/desktop",
-      "importPath": "@nyc-tron/desktop/macos/controls",
-      "import": "import { RadioGroup } from \"@nyc-tron/desktop/macos/controls\";",
-      "preferred": true,
-      "preferredId": null,
-      "aliases": [],
-      "category": "general components",
-      "group": "desktop",
-      "docs": "llms/desktop.txt",
-      "stability": {
-        "label": "preview",
-        "proposed": "preview",
-        "ownerConfirmation": "confirmed",
-        "reason": "v2-only export starts in preview under the v2 completion brief."
-      },
-      "platforms": {
-        "ios": "not verified",
-        "android": "not verified",
-        "web": "not verified",
-        "macos": "not verified",
-        "windows": "not verified",
-        "visionos": "not verified",
-        "quest": "not verified",
-        "pico": "not verified"
-      },
-      "platformEvidence": [],
-      "props": [
-        {
-          "name": "accessibilityLabel",
-          "type": "string | undefined",
-          "required": false
-        },
-        {
-          "name": "disabled",
-          "type": "boolean | undefined",
-          "required": false
-        },
-        {
-          "name": "onSelect",
-          "type": "((id: string) => void) | undefined",
-          "required": false
-        },
-        {
-          "name": "options",
-          "type": "RadioOption[]",
-          "required": true
-        },
-        {
-          "name": "orientation",
-          "type": "any",
-          "required": false
-        },
-        {
-          "name": "selectedId",
-          "type": "string | undefined",
-          "required": false
-        },
-        {
-          "name": "size",
-          "type": "any",
-          "required": false
-        },
-        {
-          "name": "spacing",
-          "type": "number | undefined",
-          "required": false
-        },
-        {
-          "name": "tintColor",
-          "type": "any",
-          "required": false
-        },
-        {
-          "name": "tooltip",
-          "type": "string | undefined",
-          "required": false
-        }
-      ],
-      "propsFrom": "./dist/src/macControls.d.ts",
-      "inheritedProps": {
-        "count": 0,
-        "from": [],
-        "sources": []
-      },
-      "otherContracts": [
-        {
-          "type": "SharedViewProps",
-          "reason": "external or generic contract retained verbatim"
-        }
-      ],
-      "signatures": [
-        "export declare function RadioGroup(props: RadioGroupProps): import(\"react\").JSX.Element;"
-      ],
-      "example": {
-        "status": "platform example; runtime verification pending",
-        "code": "import * as React from \"react\";\nimport { RadioGroup as Component } from \"@nyc-tron/desktop/macos/controls\";\n\n// Minimal controlled data. Connect callbacks to your app's Zustand store.\nconst props = {\n    \"options\": [],\n} satisfies React.ComponentProps<typeof Component>;\n\nexport default function Example() {\n  return <Component {...props} />;\n}\n",
-        "limitations": []
-      },
-      "accessibility": [
-        "Provide a meaningful accessible name for interactive content. Preserve focus order, text scaling and reduced-motion preferences.",
-        "The platform table records measured support, not screen-reader speech or physical input acceptance."
-      ],
-      "declarationIdentities": [
-        "nitro-ui-desktop@0.0.10/src/controls/SelectionControls.tsx#RadioGroup"
-      ]
-    },
-    {
-      "name": "desktop-searchfield-20d88b0105",
-      "id": "@nyc-tron/desktop/macos/controls#SearchField",
-      "title": "SearchField",
-      "symbol": "SearchField",
-      "description": "SearchField is a general component exported by @nyc-tron/desktop. Its public contract is shown below; the consuming app owns its appearance and state.",
-      "package": "@nyc-tron/desktop",
-      "importPath": "@nyc-tron/desktop/macos/controls",
-      "import": "import { SearchField } from \"@nyc-tron/desktop/macos/controls\";",
-      "preferred": true,
-      "preferredId": null,
-      "aliases": [],
-      "category": "general components",
-      "group": "desktop",
-      "docs": "llms/desktop.txt",
-      "stability": {
-        "label": "preview",
-        "proposed": "preview",
-        "ownerConfirmation": "confirmed",
-        "reason": "v2-only export starts in preview under the v2 completion brief."
-      },
-      "platforms": {
-        "ios": "not verified",
-        "android": "not verified",
-        "web": "not verified",
-        "macos": "not verified",
-        "windows": "not verified",
-        "visionos": "not verified",
-        "quest": "not verified",
-        "pico": "not verified"
-      },
-      "platformEvidence": [],
-      "props": [
-        {
-          "name": "accessibilityLabel",
-          "type": "string | undefined",
-          "required": false
-        },
-        {
-          "name": "disabled",
-          "type": "boolean | undefined",
-          "required": false
-        },
-        {
-          "name": "onCancel",
-          "type": "(() => void) | undefined",
-          "required": false
-        },
-        {
-          "name": "onSubmit",
-          "type": "((value: string) => void) | undefined",
-          "required": false
-        },
-        {
-          "name": "onValueChange",
-          "type": "((value: string) => void) | undefined",
-          "required": false
-        },
-        {
-          "name": "placeholder",
-          "type": "string | undefined",
-          "required": false
-        },
-        {
-          "name": "sendsWholeSearchString",
-          "type": "boolean | undefined",
-          "required": false
-        },
-        {
-          "name": "size",
-          "type": "any",
-          "required": false
-        },
-        {
-          "name": "tooltip",
-          "type": "string | undefined",
-          "required": false
-        },
-        {
-          "name": "value",
-          "type": "string",
-          "required": true
-        }
-      ],
-      "propsFrom": "./dist/src/macControls.d.ts",
-      "inheritedProps": {
-        "count": 0,
-        "from": [],
-        "sources": []
-      },
-      "otherContracts": [
-        {
-          "type": "RefAttributes<SearchFieldHandle>",
-          "reason": "external or generic contract retained verbatim"
-        },
-        {
-          "type": "SharedViewProps",
-          "reason": "external or generic contract retained verbatim"
-        }
-      ],
-      "signatures": [
-        "export declare function SearchField(props: SearchFieldProps): import(\"react\").JSX.Element;"
-      ],
-      "example": {
-        "status": "platform example; runtime verification pending",
-        "code": "import * as React from \"react\";\nimport { SearchField as Component } from \"@nyc-tron/desktop/macos/controls\";\n\n// Minimal controlled data. Connect callbacks to your app's Zustand store.\nconst props = {\n    \"value\": \"sample\",\n} satisfies React.ComponentProps<typeof Component>;\n\nexport default function Example() {\n  return <Component {...props} />;\n}\n",
-        "limitations": []
-      },
-      "accessibility": [
-        "Provide a meaningful accessible name for interactive content. Preserve focus order, text scaling and reduced-motion preferences.",
-        "The platform table records measured support, not screen-reader speech or physical input acceptance.",
-        "Keep the visible label associated with the control. Announce value and validation changes; offer a keyboard or non-drag alternative."
-      ],
-      "declarationIdentities": [
-        "nitro-ui-desktop@0.0.10/src/controls/Pickers.tsx#SearchField"
-      ]
-    },
-    {
-      "name": "desktop-segmentedcontrol-0e56af8876",
-      "id": "@nyc-tron/desktop/macos/controls#SegmentedControl",
-      "title": "SegmentedControl",
-      "symbol": "SegmentedControl",
-      "description": "SegmentedControl is a general component exported by @nyc-tron/desktop. Its public contract is shown below; the consuming app owns its appearance and state.",
-      "package": "@nyc-tron/desktop",
-      "importPath": "@nyc-tron/desktop/macos/controls",
-      "import": "import { SegmentedControl } from \"@nyc-tron/desktop/macos/controls\";",
-      "preferred": true,
-      "preferredId": null,
-      "aliases": [],
-      "category": "general components",
-      "group": "desktop",
-      "docs": "llms/desktop.txt",
-      "stability": {
-        "label": "preview",
-        "proposed": "preview",
-        "ownerConfirmation": "confirmed",
-        "reason": "v2-only export starts in preview under the v2 completion brief."
-      },
-      "platforms": {
-        "ios": "not verified",
-        "android": "not verified",
-        "web": "not verified",
-        "macos": "not verified",
-        "windows": "not verified",
-        "visionos": "not verified",
-        "quest": "not verified",
-        "pico": "not verified"
-      },
-      "platformEvidence": [],
-      "props": [
-        {
-          "name": "accessibilityLabel",
-          "type": "string | undefined",
-          "required": false
-        },
-        {
-          "name": "disabled",
-          "type": "boolean | undefined",
-          "required": false
-        },
-        {
-          "name": "onSelect",
-          "type": "((index: number, segmentId: string) => void) | undefined",
-          "required": false
-        },
-        {
-          "name": "onSelectedIndicesChange",
-          "type": "((indices: number[]) => void) | undefined",
-          "required": false
-        },
-        {
-          "name": "segments",
-          "type": "SegmentedSegment[]",
-          "required": true
-        },
-        {
-          "name": "selectedIndex",
-          "type": "number | undefined",
-          "required": false
-        },
-        {
-          "name": "selectedIndices",
-          "type": "number[] | undefined",
-          "required": false
-        },
-        {
-          "name": "size",
-          "type": "any",
-          "required": false
-        },
-        {
-          "name": "tintColor",
-          "type": "any",
-          "required": false
-        },
-        {
-          "name": "tooltip",
-          "type": "string | undefined",
-          "required": false
-        },
-        {
-          "name": "trackingMode",
-          "type": "any",
-          "required": false
-        }
-      ],
-      "propsFrom": "./dist/src/macControls.d.ts",
-      "inheritedProps": {
-        "count": 0,
-        "from": [],
-        "sources": []
-      },
-      "otherContracts": [
-        {
-          "type": "SharedViewProps",
-          "reason": "external or generic contract retained verbatim"
-        }
-      ],
-      "signatures": [
-        "export declare function SegmentedControl(props: SegmentedControlProps): import(\"react\").JSX.Element;"
-      ],
-      "example": {
-        "status": "platform example; runtime verification pending",
-        "code": "import * as React from \"react\";\nimport { SegmentedControl as Component } from \"@nyc-tron/desktop/macos/controls\";\n\n// Minimal controlled data. Connect callbacks to your app's Zustand store.\nconst props = {\n    \"segments\": [],\n} satisfies React.ComponentProps<typeof Component>;\n\nexport default function Example() {\n  return <Component {...props} />;\n}\n",
-        "limitations": []
-      },
-      "accessibility": [
-        "Provide a meaningful accessible name for interactive content. Preserve focus order, text scaling and reduced-motion preferences.",
-        "The platform table records measured support, not screen-reader speech or physical input acceptance."
-      ],
-      "declarationIdentities": [
-        "nitro-ui-desktop@0.0.10/src/controls/SegmentedControl.tsx#SegmentedControl"
-      ]
-    },
-    {
-      "name": "desktop-select-f9f49d4d65",
-      "id": "@nyc-tron/desktop/macos/controls#Select",
-      "title": "Select",
-      "symbol": "Select",
-      "description": "Select is a general component exported by @nyc-tron/desktop. Its public contract is shown below; the consuming app owns its appearance and state.",
-      "package": "@nyc-tron/desktop",
-      "importPath": "@nyc-tron/desktop/macos/controls",
-      "import": "import { Select } from \"@nyc-tron/desktop/macos/controls\";",
-      "preferred": true,
-      "preferredId": null,
-      "aliases": [],
-      "category": "general components",
-      "group": "desktop",
-      "docs": "llms/desktop.txt",
-      "stability": {
-        "label": "preview",
-        "proposed": "preview",
-        "ownerConfirmation": "confirmed",
-        "reason": "v2-only export starts in preview under the v2 completion brief."
-      },
-      "platforms": {
-        "ios": "not verified",
-        "android": "not verified",
-        "web": "not verified",
-        "macos": "not verified",
-        "windows": "not verified",
-        "visionos": "not verified",
-        "quest": "not verified",
-        "pico": "not verified"
-      },
-      "platformEvidence": [],
-      "props": [
-        {
-          "name": "accessibilityLabel",
-          "type": "string | undefined",
-          "required": false
-        },
-        {
-          "name": "disabled",
-          "type": "boolean | undefined",
-          "required": false
-        },
-        {
-          "name": "onSelect",
-          "type": "((id: string, index: number) => void) | undefined",
-          "required": false
-        },
-        {
-          "name": "options",
-          "type": "SelectOption[]",
-          "required": true
-        },
-        {
-          "name": "placeholder",
-          "type": "string | undefined",
-          "required": false
-        },
-        {
-          "name": "pullsDown",
-          "type": "boolean | undefined",
-          "required": false
-        },
-        {
-          "name": "selectedId",
-          "type": "string | undefined",
-          "required": false
-        },
-        {
-          "name": "size",
-          "type": "any",
-          "required": false
-        },
-        {
-          "name": "tintColor",
-          "type": "any",
-          "required": false
-        },
-        {
-          "name": "tooltip",
-          "type": "string | undefined",
-          "required": false
-        }
-      ],
-      "propsFrom": "./dist/src/macControls.d.ts",
-      "inheritedProps": {
-        "count": 0,
-        "from": [],
-        "sources": []
-      },
-      "otherContracts": [
-        {
-          "type": "SharedViewProps",
-          "reason": "external or generic contract retained verbatim"
-        }
-      ],
-      "signatures": [
-        "export declare function PopUpButton(props: PopUpButtonProps): import(\"react\").JSX.Element;"
-      ],
-      "example": {
-        "status": "platform example; runtime verification pending",
-        "code": "import * as React from \"react\";\nimport { Select as Component } from \"@nyc-tron/desktop/macos/controls\";\n\n// Minimal controlled data. Connect callbacks to your app's Zustand store.\nconst props = {\n    \"options\": [],\n} satisfies React.ComponentProps<typeof Component>;\n\nexport default function Example() {\n  return <Component {...props} />;\n}\n",
-        "limitations": []
-      },
-      "accessibility": [
-        "Provide a meaningful accessible name for interactive content. Preserve focus order, text scaling and reduced-motion preferences.",
-        "The platform table records measured support, not screen-reader speech or physical input acceptance.",
-        "Exercise keyboard focus, activation, disabled state and Escape/dismissal in the consuming app."
-      ],
-      "declarationIdentities": [
-        "nitro-ui-desktop@0.0.10/src/controls/Pickers.tsx#PopUpButton"
-      ]
-    },
-    {
-      "name": "desktop-sidebar-0fd62a7cde",
-      "id": "@nyc-tron/desktop/macos/controls#Sidebar",
-      "title": "Sidebar",
-      "symbol": "Sidebar",
-      "description": "Sidebar is a general component exported by @nyc-tron/desktop. Its public contract is shown below; the consuming app owns its appearance and state.",
-      "package": "@nyc-tron/desktop",
-      "importPath": "@nyc-tron/desktop/macos/controls",
-      "import": "import { Sidebar } from \"@nyc-tron/desktop/macos/controls\";",
-      "preferred": true,
-      "preferredId": null,
-      "aliases": [
-        "@nyc-tron/desktop/macos#SourceList"
-      ],
-      "category": "general components",
-      "group": "desktop",
-      "docs": "llms/desktop.txt",
-      "stability": {
-        "label": "preview",
-        "proposed": "preview",
-        "ownerConfirmation": "confirmed",
-        "reason": "v2-only export starts in preview under the v2 completion brief."
-      },
-      "platforms": {
-        "ios": "not verified",
-        "android": "not verified",
-        "web": "not verified",
-        "macos": "not verified",
-        "windows": "not verified",
-        "visionos": "not verified",
-        "quest": "not verified",
-        "pico": "not verified"
-      },
-      "platformEvidence": [],
-      "props": [
-        {
-          "name": "items",
-          "type": "readonly Action[]",
-          "required": true
-        },
-        {
-          "name": "onSelect",
-          "type": "(id: string) => void",
-          "required": true
-        },
-        {
-          "name": "selectedId",
-          "type": "string | undefined",
-          "required": false
-        }
-      ],
-      "propsFrom": "./dist/src/macControls.d.ts",
-      "inheritedProps": {
-        "count": 0,
-        "from": [],
-        "sources": []
-      },
-      "otherContracts": [],
-      "signatures": [
-        "export declare function SourceList(props: Sources): import(\"react\").JSX.Element;"
-      ],
-      "example": {
-        "status": "platform example; runtime verification pending",
-        "code": "import * as React from \"react\";\nimport { Sidebar as Component } from \"@nyc-tron/desktop/macos/controls\";\n\n// Minimal controlled data. Connect callbacks to your app's Zustand store.\nconst props = {\n    \"items\": [],\n    \"onSelect\": () => {},\n} satisfies React.ComponentProps<typeof Component>;\n\nexport default function Example() {\n  return <Component {...props} />;\n}\n",
-        "limitations": []
-      },
-      "accessibility": [
-        "Provide a meaningful accessible name for interactive content. Preserve focus order, text scaling and reduced-motion preferences.",
-        "The platform table records measured support, not screen-reader speech or physical input acceptance."
-      ],
-      "declarationIdentities": [
-        "@nyc-tron/desktop/dist/src/macos.d.ts#SourceList"
-      ]
-    },
-    {
-      "name": "desktop-slider-378134d460",
-      "id": "@nyc-tron/desktop/macos/controls#Slider",
-      "title": "Slider",
-      "symbol": "Slider",
-      "description": "Slider is a general component exported by @nyc-tron/desktop. Its public contract is shown below; the consuming app owns its appearance and state.",
-      "package": "@nyc-tron/desktop",
-      "importPath": "@nyc-tron/desktop/macos/controls",
-      "import": "import { Slider } from \"@nyc-tron/desktop/macos/controls\";",
-      "preferred": true,
-      "preferredId": null,
-      "aliases": [],
-      "category": "general components",
-      "group": "desktop",
-      "docs": "llms/desktop.txt",
-      "stability": {
-        "label": "preview",
-        "proposed": "preview",
-        "ownerConfirmation": "confirmed",
-        "reason": "v2-only export starts in preview under the v2 completion brief."
-      },
-      "platforms": {
-        "ios": "not verified",
-        "android": "not verified",
-        "web": "not verified",
-        "macos": "not verified",
-        "windows": "not verified",
-        "visionos": "not verified",
-        "quest": "not verified",
-        "pico": "not verified"
-      },
-      "platformEvidence": [],
-      "props": [
-        {
-          "name": "accessibilityLabel",
-          "type": "string | undefined",
-          "required": false
-        },
-        {
-          "name": "allowsTickMarkValuesOnly",
-          "type": "boolean | undefined",
-          "required": false
-        },
-        {
-          "name": "continuous",
-          "type": "boolean | undefined",
-          "required": false
-        },
-        {
-          "name": "disabled",
-          "type": "boolean | undefined",
-          "required": false
-        },
-        {
-          "name": "max",
-          "type": "number | undefined",
-          "required": false
-        },
-        {
-          "name": "min",
-          "type": "number | undefined",
-          "required": false
-        },
-        {
-          "name": "onValueChange",
-          "type": "((value: number) => void) | undefined",
-          "required": false
-        },
-        {
-          "name": "size",
-          "type": "any",
-          "required": false
-        },
-        {
-          "name": "tickMarks",
-          "type": "number | undefined",
-          "required": false
-        },
-        {
-          "name": "tintColor",
-          "type": "any",
-          "required": false
-        },
-        {
-          "name": "tooltip",
-          "type": "string | undefined",
-          "required": false
-        },
-        {
-          "name": "value",
-          "type": "number",
-          "required": true
-        }
-      ],
-      "propsFrom": "./dist/src/macControls.d.ts",
-      "inheritedProps": {
-        "count": 0,
-        "from": [],
-        "sources": []
-      },
-      "otherContracts": [
-        {
-          "type": "SharedViewProps",
-          "reason": "external or generic contract retained verbatim"
-        }
-      ],
-      "signatures": [
-        "export declare function Slider(props: SliderProps): import(\"react\").JSX.Element;"
-      ],
-      "example": {
-        "status": "platform example; runtime verification pending",
-        "code": "import * as React from \"react\";\nimport { Slider as Component } from \"@nyc-tron/desktop/macos/controls\";\n\n// Minimal controlled data. Connect callbacks to your app's Zustand store.\nconst props = {\n    \"value\": 1,\n} satisfies React.ComponentProps<typeof Component>;\n\nexport default function Example() {\n  return <Component {...props} />;\n}\n",
-        "limitations": []
-      },
-      "accessibility": [
-        "Provide a meaningful accessible name for interactive content. Preserve focus order, text scaling and reduced-motion preferences.",
-        "The platform table records measured support, not screen-reader speech or physical input acceptance.",
-        "Keep the visible label associated with the control. Announce value and validation changes; offer a keyboard or non-drag alternative."
-      ],
-      "declarationIdentities": [
-        "nitro-ui-desktop@0.0.10/src/controls/ValueControls.tsx#Slider"
-      ]
-    },
-    {
-      "name": "desktop-stepper-81458405bb",
-      "id": "@nyc-tron/desktop/macos/controls#Stepper",
-      "title": "Stepper",
-      "symbol": "Stepper",
-      "description": "Stepper is a general component exported by @nyc-tron/desktop. Its public contract is shown below; the consuming app owns its appearance and state.",
-      "package": "@nyc-tron/desktop",
-      "importPath": "@nyc-tron/desktop/macos/controls",
-      "import": "import { Stepper } from \"@nyc-tron/desktop/macos/controls\";",
-      "preferred": true,
-      "preferredId": null,
-      "aliases": [],
-      "category": "general components",
-      "group": "desktop",
-      "docs": "llms/desktop.txt",
-      "stability": {
-        "label": "preview",
-        "proposed": "preview",
-        "ownerConfirmation": "confirmed",
-        "reason": "v2-only export starts in preview under the v2 completion brief."
-      },
-      "platforms": {
-        "ios": "not verified",
-        "android": "not verified",
-        "web": "not verified",
-        "macos": "not verified",
-        "windows": "not verified",
-        "visionos": "not verified",
-        "quest": "not verified",
-        "pico": "not verified"
-      },
-      "platformEvidence": [],
-      "props": [
-        {
-          "name": "accessibilityLabel",
-          "type": "string | undefined",
-          "required": false
-        },
-        {
-          "name": "autorepeat",
-          "type": "boolean | undefined",
-          "required": false
-        },
-        {
-          "name": "disabled",
-          "type": "boolean | undefined",
-          "required": false
-        },
-        {
-          "name": "max",
-          "type": "number | undefined",
-          "required": false
-        },
-        {
-          "name": "min",
-          "type": "number | undefined",
-          "required": false
-        },
-        {
-          "name": "onValueChange",
-          "type": "((value: number) => void) | undefined",
-          "required": false
-        },
-        {
-          "name": "size",
-          "type": "any",
-          "required": false
-        },
-        {
-          "name": "step",
-          "type": "number | undefined",
-          "required": false
-        },
-        {
-          "name": "tooltip",
-          "type": "string | undefined",
-          "required": false
-        },
-        {
-          "name": "value",
-          "type": "number",
-          "required": true
-        },
-        {
-          "name": "wraps",
-          "type": "boolean | undefined",
-          "required": false
-        }
-      ],
-      "propsFrom": "./dist/src/macControls.d.ts",
-      "inheritedProps": {
-        "count": 0,
-        "from": [],
-        "sources": []
-      },
-      "otherContracts": [
-        {
-          "type": "SharedViewProps",
-          "reason": "external or generic contract retained verbatim"
-        }
-      ],
-      "signatures": [
-        "export declare function Stepper(props: StepperProps): import(\"react\").JSX.Element;"
-      ],
-      "example": {
-        "status": "platform example; runtime verification pending",
-        "code": "import * as React from \"react\";\nimport { Stepper as Component } from \"@nyc-tron/desktop/macos/controls\";\n\n// Minimal controlled data. Connect callbacks to your app's Zustand store.\nconst props = {\n    \"value\": 1,\n} satisfies React.ComponentProps<typeof Component>;\n\nexport default function Example() {\n  return <Component {...props} />;\n}\n",
-        "limitations": []
-      },
-      "accessibility": [
-        "Provide a meaningful accessible name for interactive content. Preserve focus order, text scaling and reduced-motion preferences.",
-        "The platform table records measured support, not screen-reader speech or physical input acceptance."
-      ],
-      "declarationIdentities": [
-        "nitro-ui-desktop@0.0.10/src/controls/ValueControls.tsx#Stepper"
-      ]
-    },
-    {
-      "name": "desktop-switch-ebc21509c1",
-      "id": "@nyc-tron/desktop/macos/controls#Switch",
-      "title": "Switch",
-      "symbol": "Switch",
-      "description": "Switch is a general component exported by @nyc-tron/desktop. Its public contract is shown below; the consuming app owns its appearance and state.",
-      "package": "@nyc-tron/desktop",
-      "importPath": "@nyc-tron/desktop/macos/controls",
-      "import": "import { Switch } from \"@nyc-tron/desktop/macos/controls\";",
-      "preferred": true,
-      "preferredId": null,
-      "aliases": [],
-      "category": "general components",
-      "group": "desktop",
-      "docs": "llms/desktop.txt",
-      "stability": {
-        "label": "preview",
-        "proposed": "preview",
-        "ownerConfirmation": "confirmed",
-        "reason": "v2-only export starts in preview under the v2 completion brief."
-      },
-      "platforms": {
-        "ios": "not verified",
-        "android": "not verified",
-        "web": "not verified",
-        "macos": "not verified",
-        "windows": "not verified",
-        "visionos": "not verified",
-        "quest": "not verified",
-        "pico": "not verified"
-      },
-      "platformEvidence": [],
-      "props": [
-        {
-          "name": "accessibilityLabel",
-          "type": "string | undefined",
-          "required": false
-        },
-        {
-          "name": "disabled",
-          "type": "boolean | undefined",
-          "required": false
-        },
-        {
-          "name": "onValueChange",
-          "type": "((value: boolean) => void) | undefined",
-          "required": false
-        },
-        {
-          "name": "size",
-          "type": "any",
-          "required": false
-        },
-        {
-          "name": "tooltip",
-          "type": "string | undefined",
-          "required": false
-        },
-        {
-          "name": "value",
-          "type": "boolean",
-          "required": true
-        }
-      ],
-      "propsFrom": "./dist/src/macControls.d.ts",
-      "inheritedProps": {
-        "count": 0,
-        "from": [],
-        "sources": []
-      },
-      "otherContracts": [
-        {
-          "type": "SharedViewProps",
-          "reason": "external or generic contract retained verbatim"
-        }
-      ],
-      "signatures": [
-        "export declare function Switch(props: SwitchProps): import(\"react\").JSX.Element;"
-      ],
-      "example": {
-        "status": "platform example; runtime verification pending",
-        "code": "import * as React from \"react\";\nimport { Switch as Component } from \"@nyc-tron/desktop/macos/controls\";\n\n// Minimal controlled data. Connect callbacks to your app's Zustand store.\nconst props = {\n    \"value\": false,\n} satisfies React.ComponentProps<typeof Component>;\n\nexport default function Example() {\n  return <Component {...props} />;\n}\n",
-        "limitations": []
-      },
-      "accessibility": [
-        "Provide a meaningful accessible name for interactive content. Preserve focus order, text scaling and reduced-motion preferences.",
-        "The platform table records measured support, not screen-reader speech or physical input acceptance."
-      ],
-      "declarationIdentities": [
-        "nitro-ui-desktop@0.0.10/src/controls/SelectionControls.tsx#Switch"
-      ]
-    },
-    {
-      "name": "desktop-textfield-d3e177922a",
-      "id": "@nyc-tron/desktop/macos/controls#TextField",
-      "title": "TextField",
-      "symbol": "TextField",
-      "description": "TextField is a general component exported by @nyc-tron/desktop. Its public contract is shown below; the consuming app owns its appearance and state.",
-      "package": "@nyc-tron/desktop",
-      "importPath": "@nyc-tron/desktop/macos/controls",
-      "import": "import { TextField } from \"@nyc-tron/desktop/macos/controls\";",
-      "preferred": true,
-      "preferredId": null,
-      "aliases": [],
-      "category": "general components",
-      "group": "desktop",
-      "docs": "llms/desktop.txt",
-      "stability": {
-        "label": "preview",
-        "proposed": "preview",
-        "ownerConfirmation": "confirmed",
-        "reason": "v2-only export starts in preview under the v2 completion brief."
-      },
-      "platforms": {
-        "ios": "not verified",
-        "android": "not verified",
-        "web": "not verified",
-        "macos": "not verified",
-        "windows": "not verified",
-        "visionos": "not verified",
-        "quest": "not verified",
-        "pico": "not verified"
-      },
-      "platformEvidence": [],
-      "props": [
-        {
-          "name": "defaultValue",
-          "type": "string",
-          "required": false
-        },
-        {
-          "name": "multiline",
-          "type": "boolean",
-          "required": false
-        },
-        {
-          "name": "onBeforeTextChange",
-          "type": "(edit: TextInputEdit) => string",
-          "required": false
-        },
-        {
-          "name": "onSelectionChanged",
-          "type": "(change: TextInputChange) => void",
-          "required": false
-        },
-        {
-          "name": "onTextChanged",
-          "type": "(change: TextInputChange) => void",
-          "required": false
-        },
-        {
-          "name": "placeholder",
-          "type": "string",
-          "required": false
-        }
-      ],
-      "propsFrom": "./dist/src/macControls.d.ts",
-      "inheritedProps": {
-        "count": 0,
-        "from": [],
-        "sources": []
-      },
-      "otherContracts": [
-        {
-          "type": "RefAttributes<TextInput>",
-          "reason": "external or generic contract retained verbatim"
-        },
-        {
-          "type": "SharedViewProps",
-          "reason": "external or generic contract retained verbatim"
-        }
-      ],
-      "signatures": [
-        "export declare function TextInput(props: TextInputProps): import(\"react\").JSX.Element;"
-      ],
-      "example": {
-        "status": "platform example; runtime verification pending",
-        "code": "import * as React from \"react\";\nimport { TextField as Component } from \"@nyc-tron/desktop/macos/controls\";\n\n// Minimal controlled data. Connect callbacks to your app's Zustand store.\nconst props = {\n\n} satisfies React.ComponentProps<typeof Component>;\n\nexport default function Example() {\n  return <Component {...props} />;\n}\n",
-        "limitations": []
-      },
-      "accessibility": [
-        "Provide a meaningful accessible name for interactive content. Preserve focus order, text scaling and reduced-motion preferences.",
-        "The platform table records measured support, not screen-reader speech or physical input acceptance.",
-        "Keep the visible label associated with the control. Announce value and validation changes; offer a keyboard or non-drag alternative."
-      ],
-      "declarationIdentities": [
-        "nitro-ui-renderer@0.6.1/src/components/TextInput/TextInput.tsx#TextInput"
-      ]
-    },
-    {
-      "name": "desktop-tooltip-86131543fe",
-      "id": "@nyc-tron/desktop/macos/controls#Tooltip",
-      "title": "Tooltip",
-      "symbol": "Tooltip",
-      "description": "Tooltip is a general component exported by @nyc-tron/desktop. Its public contract is shown below; the consuming app owns its appearance and state.",
-      "package": "@nyc-tron/desktop",
-      "importPath": "@nyc-tron/desktop/macos/controls",
-      "import": "import { Tooltip } from \"@nyc-tron/desktop/macos/controls\";",
-      "preferred": true,
-      "preferredId": null,
-      "aliases": [],
-      "category": "general components",
-      "group": "desktop",
-      "docs": "llms/desktop.txt",
-      "stability": {
-        "label": "preview",
-        "proposed": "preview",
-        "ownerConfirmation": "confirmed",
-        "reason": "v2-only export starts in preview under the v2 completion brief."
-      },
-      "platforms": {
-        "ios": "not verified",
-        "android": "not verified",
-        "web": "not verified",
-        "macos": "not verified",
-        "windows": "not verified",
-        "visionos": "not verified",
-        "quest": "not verified",
-        "pico": "not verified"
-      },
-      "platformEvidence": [],
-      "props": [
-        {
-          "name": "disabled",
-          "type": "boolean",
-          "required": false
-        },
-        {
-          "name": "label",
-          "type": "string",
-          "required": true
-        },
-        {
-          "name": "style",
-          "type": "StyleProps<Background>",
-          "required": false
-        }
-      ],
-      "propsFrom": "./dist/src/macControls.d.ts",
-      "inheritedProps": {
-        "count": 0,
-        "from": [],
-        "sources": []
-      },
-      "otherContracts": [
-        {
-          "type": "SharedViewProps",
-          "reason": "external or generic contract retained verbatim"
-        }
-      ],
-      "signatures": [
-        "export declare function Tooltip({ label, disabled, ...view }: TooltipProps): import(\"react\").JSX.Element;"
-      ],
-      "example": {
-        "status": "platform example; runtime verification pending",
-        "code": "import * as React from \"react\";\nimport { Tooltip as Component } from \"@nyc-tron/desktop/macos/controls\";\n\n// Minimal controlled data. Connect callbacks to your app's Zustand store.\nconst props = {\n    \"label\": \"Example\",\n} satisfies React.ComponentProps<typeof Component>;\n\nexport default function Example() {\n  return <Component {...props} />;\n}\n",
-        "limitations": []
-      },
-      "accessibility": [
-        "Provide a meaningful accessible name for interactive content. Preserve focus order, text scaling and reduced-motion preferences.",
-        "The platform table records measured support, not screen-reader speech or physical input acceptance."
-      ],
-      "declarationIdentities": [
-        "@nyc-tron/desktop/dist/src/macControls.d.ts#Tooltip"
-      ]
-    },
-    {
-      "name": "desktop-desktoptheme-de5013888e",
-      "id": "@nyc-tron/desktop/theme#DesktopTheme",
-      "title": "DesktopTheme",
-      "symbol": "DesktopTheme",
-      "description": "DesktopTheme is a general component exported by @nyc-tron/desktop. Its public contract is shown below; the consuming app owns its appearance and state.",
-      "package": "@nyc-tron/desktop",
-      "importPath": "@nyc-tron/desktop/theme",
-      "import": "import { DesktopTheme } from \"@nyc-tron/desktop/theme\";",
-      "preferred": true,
-      "preferredId": null,
-      "aliases": [],
-      "category": "general components",
-      "group": "desktop",
-      "docs": "llms/desktop.txt",
-      "stability": {
-        "label": "preview",
-        "proposed": "preview",
-        "ownerConfirmation": "confirmed",
-        "reason": "v2-only export starts in preview under the v2 completion brief."
-      },
-      "platforms": {
-        "ios": "not verified",
-        "android": "not verified",
-        "web": "not verified",
-        "macos": "not verified",
-        "windows": "not verified",
-        "visionos": "not verified",
-        "quest": "not verified",
-        "pico": "not verified"
-      },
-      "platformEvidence": [],
-      "props": [],
-      "propsFrom": "./dist/src/theme.d.ts",
-      "inheritedProps": {
-        "count": 2,
-        "from": [],
-        "sources": [
-          "react-native@0.88.1 declarations"
-        ]
-      },
-      "otherContracts": [
-        {
-          "type": "See declaration",
-          "reason": "component has a construct or generic signature"
-        }
-      ],
-      "signatures": [
-        "export declare const DesktopTheme: import(\"react\").Context<{\n    light: Palette;\n    dark: Palette;\n}>;"
-      ],
-      "example": {
-        "status": "platform example; runtime verification pending",
-        "code": "import { DesktopTheme, Label } from \"@nyc-tron/desktop/theme\";\n\nconst light = { surface: \"#ffffff\", foreground: \"#181a1d\", muted: \"#525962\" };\nconst dark = { surface: \"#1c1d20\", foreground: \"#f5f6f7\", muted: \"#c3c7cf\" };\n\nexport default function Example() {\n  return <DesktopTheme value={{ light, dark }}><Label>Workspace</Label></DesktopTheme>;\n}\n",
-        "limitations": []
-      },
-      "accessibility": [
-        "Provide a meaningful accessible name for interactive content. Preserve focus order, text scaling and reduced-motion preferences.",
-        "The platform table records measured support, not screen-reader speech or physical input acceptance."
-      ],
-      "declarationIdentities": [
-        "@nyc-tron/desktop/dist/src/theme.d.ts#DesktopTheme"
-      ]
-    },
-    {
-      "name": "desktop-label-3857665206",
-      "id": "@nyc-tron/desktop/theme#Label",
-      "title": "Label",
-      "symbol": "Label",
-      "description": "Label is a general component exported by @nyc-tron/desktop. Its public contract is shown below; the consuming app owns its appearance and state.",
-      "package": "@nyc-tron/desktop",
-      "importPath": "@nyc-tron/desktop/theme",
-      "import": "import { Label } from \"@nyc-tron/desktop/theme\";",
-      "preferred": true,
-      "preferredId": null,
-      "aliases": [],
-      "category": "general components",
-      "group": "desktop",
-      "docs": "llms/desktop.txt",
-      "stability": {
-        "label": "preview",
-        "proposed": "preview",
-        "ownerConfirmation": "confirmed",
-        "reason": "v2-only export starts in preview under the v2 completion brief."
-      },
-      "platforms": {
-        "ios": "not verified",
-        "android": "not verified",
-        "web": "not verified",
-        "macos": "not verified",
-        "windows": "not verified",
-        "visionos": "not verified",
-        "quest": "not verified",
-        "pico": "not verified"
-      },
-      "platformEvidence": [],
-      "props": [],
-      "propsFrom": "./dist/src/theme.d.ts",
-      "inheritedProps": {
-        "count": 0,
-        "from": [],
-        "sources": []
-      },
-      "otherContracts": [
-        {
-          "type": "ComponentProps<typeof Text>",
-          "reason": "external or generic contract retained verbatim"
-        }
-      ],
-      "signatures": [
-        "export declare function Label(props: ComponentProps<typeof Text>): import(\"react\").JSX.Element;"
-      ],
-      "example": {
-        "status": "platform example; runtime verification pending",
-        "code": "import * as React from \"react\";\nimport { Label as Component } from \"@nyc-tron/desktop/theme\";\n\n// Minimal controlled data. Connect callbacks to your app's Zustand store.\nconst props = {\n\n} satisfies React.ComponentProps<typeof Component>;\n\nexport default function Example() {\n  return <Component {...props} />;\n}\n",
-        "limitations": []
-      },
-      "accessibility": [
-        "Provide a meaningful accessible name for interactive content. Preserve focus order, text scaling and reduced-motion preferences.",
-        "The platform table records measured support, not screen-reader speech or physical input acceptance."
-      ],
-      "declarationIdentities": [
-        "@nyc-tron/desktop/dist/src/theme.d.ts#Label"
-      ]
-    },
-    {
-      "name": "desktop-menubar-29d9e743c8",
-      "id": "@nyc-tron/desktop/windows#MenuBar",
-      "title": "MenuBar",
-      "symbol": "MenuBar",
-      "description": "MenuBar is a general component exported by @nyc-tron/desktop. Its public contract is shown below; the consuming app owns its appearance and state.",
-      "package": "@nyc-tron/desktop",
-      "importPath": "@nyc-tron/desktop/windows",
-      "import": "import { MenuBar } from \"@nyc-tron/desktop/windows\";",
-      "preferred": true,
-      "preferredId": null,
-      "aliases": [],
-      "category": "general components",
-      "group": "desktop",
-      "docs": "llms/desktop.txt",
-      "stability": {
-        "label": "preview",
-        "proposed": "preview",
-        "ownerConfirmation": "confirmed",
-        "reason": "v2-only export starts in preview under the v2 completion brief."
-      },
-      "platforms": {
-        "ios": "not verified",
-        "android": "not verified",
-        "web": "not verified",
-        "macos": "not verified",
-        "windows": "not verified",
-        "visionos": "not verified",
-        "quest": "not verified",
-        "pico": "not verified"
-      },
-      "platformEvidence": [],
-      "props": [
-        {
-          "name": "items",
-          "type": "readonly Action[]",
-          "required": true
-        },
-        {
-          "name": "onSelect",
-          "type": "(id: string) => void",
-          "required": true
-        },
-        {
-          "name": "title",
-          "type": "string",
-          "required": true
-        }
-      ],
-      "propsFrom": "./dist/src/windows.d.ts",
-      "inheritedProps": {
-        "count": 0,
-        "from": [],
-        "sources": []
-      },
-      "otherContracts": [],
-      "signatures": [
-        "export declare function MenuBar(props: Toolbar): import(\"react\").JSX.Element;"
-      ],
-      "example": {
-        "status": "platform example; runtime verification pending",
-        "code": "import * as React from \"react\";\nimport { MenuBar as Component } from \"@nyc-tron/desktop/windows\";\n\n// Minimal controlled data. Connect callbacks to your app's Zustand store.\nconst props = {\n    \"items\": [],\n    \"onSelect\": () => {},\n    \"title\": \"Example\",\n} satisfies React.ComponentProps<typeof Component>;\n\nexport default function Example() {\n  return <Component {...props} />;\n}\n",
-        "limitations": []
-      },
-      "accessibility": [
-        "Provide a meaningful accessible name for interactive content. Preserve focus order, text scaling and reduced-motion preferences.",
-        "The platform table records measured support, not screen-reader speech or physical input acceptance.",
-        "Exercise keyboard focus, activation, disabled state and Escape/dismissal in the consuming app."
-      ],
-      "declarationIdentities": [
-        "@nyc-tron/desktop/dist/src/windows.d.ts#MenuBar"
-      ]
-    },
-    {
-      "name": "desktop-sourcelist-e1b1c25a9d",
-      "id": "@nyc-tron/desktop/windows#SourceList",
-      "title": "SourceList",
-      "symbol": "SourceList",
-      "description": "SourceList is a general component exported by @nyc-tron/desktop. Its public contract is shown below; the consuming app owns its appearance and state.",
-      "package": "@nyc-tron/desktop",
-      "importPath": "@nyc-tron/desktop/windows",
-      "import": "import { SourceList } from \"@nyc-tron/desktop/windows\";",
-      "preferred": true,
-      "preferredId": null,
-      "aliases": [],
-      "category": "general components",
-      "group": "desktop",
-      "docs": "llms/desktop.txt",
-      "stability": {
-        "label": "preview",
-        "proposed": "preview",
-        "ownerConfirmation": "confirmed",
-        "reason": "v2-only export starts in preview under the v2 completion brief."
-      },
-      "platforms": {
-        "ios": "not verified",
-        "android": "not verified",
-        "web": "not verified",
-        "macos": "not verified",
-        "windows": "not verified",
-        "visionos": "not verified",
-        "quest": "not verified",
-        "pico": "not verified"
-      },
-      "platformEvidence": [],
-      "props": [
-        {
-          "name": "contextMenu",
-          "type": "Controls | undefined",
-          "required": false
-        },
-        {
-          "name": "items",
-          "type": "readonly Action[]",
-          "required": true
-        },
-        {
-          "name": "onSelect",
-          "type": "(id: string) => void",
-          "required": true
-        },
-        {
-          "name": "selectedId",
-          "type": "string | undefined",
-          "required": false
-        },
-        {
-          "name": "title",
-          "type": "string | undefined",
-          "required": false
-        }
-      ],
-      "propsFrom": "./dist/src/windows.d.ts",
-      "inheritedProps": {
-        "count": 0,
-        "from": [],
-        "sources": []
-      },
-      "otherContracts": [],
-      "signatures": [
-        "export declare function SourceList(props: WindowsProps): import(\"react\").JSX.Element;"
-      ],
-      "example": {
-        "status": "platform example; runtime verification pending",
-        "code": "import * as React from \"react\";\nimport { SourceList as Component } from \"@nyc-tron/desktop/windows\";\n\n// Minimal controlled data. Connect callbacks to your app's Zustand store.\nconst props = {\n    \"items\": [],\n    \"onSelect\": () => {},\n} satisfies React.ComponentProps<typeof Component>;\n\nexport default function Example() {\n  return <Component {...props} />;\n}\n",
-        "limitations": []
-      },
-      "accessibility": [
-        "Provide a meaningful accessible name for interactive content. Preserve focus order, text scaling and reduced-motion preferences.",
-        "The platform table records measured support, not screen-reader speech or physical input acceptance."
-      ],
-      "declarationIdentities": [
-        "@nyc-tron/desktop/dist/src/windows.d.ts#SourceList"
-      ]
-    },
-    {
-      "name": "desktop-systemtray-f51e059171",
-      "id": "@nyc-tron/desktop/windows#SystemTray",
-      "title": "SystemTray",
-      "symbol": "SystemTray",
-      "description": "SystemTray is a general component exported by @nyc-tron/desktop. Its public contract is shown below; the consuming app owns its appearance and state.",
-      "package": "@nyc-tron/desktop",
-      "importPath": "@nyc-tron/desktop/windows",
-      "import": "import { SystemTray } from \"@nyc-tron/desktop/windows\";",
-      "preferred": true,
-      "preferredId": null,
-      "aliases": [],
-      "category": "general components",
-      "group": "desktop",
-      "docs": "llms/desktop.txt",
-      "stability": {
-        "label": "preview",
-        "proposed": "preview",
-        "ownerConfirmation": "confirmed",
-        "reason": "v2-only export starts in preview under the v2 completion brief."
-      },
-      "platforms": {
-        "ios": "not verified",
-        "android": "not verified",
-        "web": "not verified",
-        "macos": "not verified",
-        "windows": "not verified",
-        "visionos": "not verified",
-        "quest": "not verified",
-        "pico": "not verified"
-      },
-      "platformEvidence": [],
-      "props": [
-        {
-          "name": "items",
-          "type": "readonly Action[]",
-          "required": true
-        },
-        {
-          "name": "onSelect",
-          "type": "(id: string) => void",
-          "required": true
-        },
-        {
-          "name": "title",
-          "type": "string",
-          "required": true
-        }
-      ],
-      "propsFrom": "./dist/src/windows.d.ts",
-      "inheritedProps": {
-        "count": 0,
-        "from": [],
-        "sources": []
-      },
-      "otherContracts": [],
-      "signatures": [
-        "export declare function SystemTray({ title, items, onSelect }: Controls & {\n    title: string;\n}): null;"
-      ],
-      "example": {
-        "status": "platform example; runtime verification pending",
-        "code": "import * as React from \"react\";\nimport { SystemTray as Component } from \"@nyc-tron/desktop/windows\";\n\n// Minimal controlled data. Connect callbacks to your app's Zustand store.\nconst props = {\n    \"items\": [],\n    \"onSelect\": () => {},\n    \"title\": \"Example\",\n} satisfies React.ComponentProps<typeof Component>;\n\nexport default function Example() {\n  return <Component {...props} />;\n}\n",
-        "limitations": []
-      },
-      "accessibility": [
-        "Provide a meaningful accessible name for interactive content. Preserve focus order, text scaling and reduced-motion preferences.",
-        "The platform table records measured support, not screen-reader speech or physical input acceptance."
-      ],
-      "declarationIdentities": [
-        "@nyc-tron/desktop/dist/src/WindowsServices.d.ts#SystemTray"
-      ]
-    },
-    {
-      "name": "desktop-windowtoolbar-b898467c1d",
-      "id": "@nyc-tron/desktop/windows#WindowToolbar",
-      "title": "WindowToolbar",
-      "symbol": "WindowToolbar",
-      "description": "WindowToolbar is a general component exported by @nyc-tron/desktop. Its public contract is shown below; the consuming app owns its appearance and state.",
-      "package": "@nyc-tron/desktop",
-      "importPath": "@nyc-tron/desktop/windows",
-      "import": "import { WindowToolbar } from \"@nyc-tron/desktop/windows\";",
-      "preferred": true,
-      "preferredId": null,
-      "aliases": [],
-      "category": "general components",
-      "group": "desktop",
-      "docs": "llms/desktop.txt",
-      "stability": {
-        "label": "preview",
-        "proposed": "preview",
-        "ownerConfirmation": "confirmed",
-        "reason": "v2-only export starts in preview under the v2 completion brief."
-      },
-      "platforms": {
-        "ios": "not verified",
-        "android": "not verified",
-        "web": "not verified",
-        "macos": "not verified",
-        "windows": "not verified",
-        "visionos": "not verified",
-        "quest": "not verified",
-        "pico": "not verified"
-      },
-      "platformEvidence": [],
-      "props": [
-        {
-          "name": "contextMenu",
-          "type": "Controls | undefined",
-          "required": false
-        },
-        {
-          "name": "items",
-          "type": "readonly Action[]",
-          "required": true
-        },
-        {
-          "name": "onSelect",
-          "type": "(id: string) => void",
-          "required": true
-        },
-        {
-          "name": "selectedId",
-          "type": "string | undefined",
-          "required": false
-        },
-        {
-          "name": "title",
-          "type": "string",
-          "required": true
-        }
-      ],
-      "propsFrom": "./dist/src/windows.d.ts",
-      "inheritedProps": {
-        "count": 0,
-        "from": [],
-        "sources": []
-      },
-      "otherContracts": [],
-      "signatures": [
-        "export declare function WindowToolbar(props: Toolbar & WindowsProps): import(\"react\").JSX.Element;"
-      ],
-      "example": {
-        "status": "platform example; runtime verification pending",
-        "code": "import * as React from \"react\";\nimport { WindowToolbar as Component } from \"@nyc-tron/desktop/windows\";\n\n// Minimal controlled data. Connect callbacks to your app's Zustand store.\nconst props = {\n    \"items\": [],\n    \"onSelect\": () => {},\n    \"title\": \"Example\",\n} satisfies React.ComponentProps<typeof Component>;\n\nexport default function Example() {\n  return <Component {...props} />;\n}\n",
-        "limitations": []
-      },
-      "accessibility": [
-        "Provide a meaningful accessible name for interactive content. Preserve focus order, text scaling and reduced-motion preferences.",
-        "The platform table records measured support, not screen-reader speech or physical input acceptance.",
-        "Exercise keyboard focus, activation, disabled state and Escape/dismissal in the consuming app."
-      ],
-      "declarationIdentities": [
-        "@nyc-tron/desktop/dist/src/windows.d.ts#WindowToolbar"
-      ]
-    },
-    {
       "name": "expo-controls-nativedropdown-248261b215",
       "id": "@nyc-tron/expo-controls#NativeDropdown",
       "title": "NativeDropdown",
@@ -3831,8 +976,8 @@
           "ViewProps"
         ],
         "sources": [
-          "react-native@0.88.1 declarations",
-          "react-native@0.88.1/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#GestureResponderHandlers"
+          "react-native@0.89.1 declarations",
+          "react-native@0.89.1/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#GestureResponderHandlers"
         ]
       },
       "otherContracts": [],
@@ -4571,8 +1716,8 @@
           "ViewProps"
         ],
         "sources": [
-          "react-native@0.88.1 declarations",
-          "react-native@0.88.1/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#GestureResponderHandlers"
+          "react-native@0.89.1 declarations",
+          "react-native@0.89.1/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#GestureResponderHandlers"
         ]
       },
       "otherContracts": [],
@@ -5039,8 +2184,8 @@
           "ViewProps"
         ],
         "sources": [
-          "react-native@0.88.1 declarations",
-          "react-native@0.88.1/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#GestureResponderHandlers"
+          "react-native@0.89.1 declarations",
+          "react-native@0.89.1/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#GestureResponderHandlers"
         ]
       },
       "otherContracts": [],
@@ -6410,6 +3555,1010 @@
       ]
     },
     {
+      "name": "macos-appkit-anchoredinspector-0def475298",
+      "id": "@nyc-tron/macos-appkit/anchored-inspector#AnchoredInspector",
+      "title": "AnchoredInspector",
+      "symbol": "AnchoredInspector",
+      "description": "AnchoredInspector is a general component exported by @nyc-tron/macos-appkit. Its public contract is shown below; the consuming app owns its appearance and state.",
+      "package": "@nyc-tron/macos-appkit",
+      "importPath": "@nyc-tron/macos-appkit/anchored-inspector",
+      "import": "import { AnchoredInspector } from \"@nyc-tron/macos-appkit/anchored-inspector\";",
+      "preferred": true,
+      "preferredId": null,
+      "aliases": [],
+      "category": "general components",
+      "group": "macos-appkit",
+      "docs": "llms/macos-appkit.txt",
+      "stability": {
+        "label": "preview",
+        "proposed": "preview",
+        "ownerConfirmation": "confirmed",
+        "reason": "Shipped public component proposed as preview until its individual library evidence packet and owner-confirmed semver promise are complete."
+      },
+      "platforms": {
+        "ios": "not verified",
+        "android": "not verified",
+        "web": "not verified",
+        "macos": "not verified",
+        "windows": "not verified",
+        "visionos": "not verified",
+        "quest": "not verified",
+        "pico": "not verified"
+      },
+      "platformEvidence": [],
+      "props": [
+        {
+          "name": "accessibilityLabel",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "anchor",
+          "type": "Rect2D",
+          "required": true
+        },
+        {
+          "name": "animated",
+          "type": "boolean | undefined",
+          "required": false
+        },
+        {
+          "name": "children",
+          "type": "React.ReactNode",
+          "required": true
+        },
+        {
+          "name": "maxHeight",
+          "type": "number | undefined",
+          "required": false
+        },
+        {
+          "name": "onOpenChange",
+          "type": "(open: boolean) => void",
+          "required": true
+        },
+        {
+          "name": "onPresentationRejected",
+          "type": "((rejection: PopoverPresentationRejection) => void) | undefined",
+          "required": false
+        },
+        {
+          "name": "open",
+          "type": "boolean",
+          "required": true
+        },
+        {
+          "name": "scope",
+          "type": "string | undefined",
+          "required": false
+        },
+        {
+          "name": "testID",
+          "type": "string | undefined",
+          "required": false
+        },
+        {
+          "name": "usableRegions",
+          "type": "readonly Rect2D[]",
+          "required": true
+        },
+        {
+          "name": "width",
+          "type": "number | undefined",
+          "required": false
+        }
+      ],
+      "propsFrom": "./dist/anchored-inspector.d.ts",
+      "inheritedProps": {
+        "count": 0,
+        "from": [],
+        "sources": []
+      },
+      "otherContracts": [],
+      "signatures": [
+        "export declare function AnchoredInspector(props: AnchoredInspectorProps): import(\"react\").JSX.Element;"
+      ],
+      "example": {
+        "status": "platform example; runtime verification pending",
+        "code": "import * as React from \"react\";\nimport { Text } from \"react-native\";\nimport { AnchoredInspector as Component } from \"@nyc-tron/macos-appkit/anchored-inspector\";\n\n// Minimal controlled data. Connect callbacks to your app's Zustand store.\nconst props = {\n    \"accessibilityLabel\": \"Example\",\n    \"anchor\": { \"x\": 1, \"y\": 1, \"width\": 240, \"height\": 160 },\n    \"children\": <Text>Example content</Text>,\n    \"onOpenChange\": () => {},\n    \"open\": false,\n    \"usableRegions\": [],\n} satisfies React.ComponentProps<typeof Component>;\n\nexport default function Example() {\n  return <Component {...props} />;\n}\n",
+        "limitations": []
+      },
+      "accessibility": [
+        "Provide a meaningful accessible name for interactive content. Preserve focus order, text scaling and reduced-motion preferences.",
+        "The platform table records measured support, not screen-reader speech or physical input acceptance."
+      ],
+      "declarationIdentities": [
+        "@nyc-tron/macos-appkit/dist/anchored-inspector.d.ts#AnchoredInspector"
+      ]
+    },
+    {
+      "name": "macos-appkit-button-11e7cef07f",
+      "id": "@nyc-tron/macos-appkit/button#Button",
+      "title": "Button",
+      "symbol": "Button",
+      "description": "Button is a general component exported by @nyc-tron/macos-appkit. Its public contract is shown below; the consuming app owns its appearance and state.",
+      "package": "@nyc-tron/macos-appkit",
+      "importPath": "@nyc-tron/macos-appkit/button",
+      "import": "import { Button } from \"@nyc-tron/macos-appkit/button\";",
+      "preferred": true,
+      "preferredId": null,
+      "aliases": [],
+      "category": "general components",
+      "group": "macos-appkit",
+      "docs": "llms/macos-appkit.txt",
+      "stability": {
+        "label": "preview",
+        "proposed": "preview",
+        "ownerConfirmation": "confirmed",
+        "reason": "Shipped public component proposed as preview until its individual library evidence packet and owner-confirmed semver promise are complete."
+      },
+      "platforms": {
+        "ios": "not verified",
+        "android": "not verified",
+        "web": "not verified",
+        "macos": "not verified",
+        "windows": "not verified",
+        "visionos": "not verified",
+        "quest": "not verified",
+        "pico": "not verified"
+      },
+      "platformEvidence": [],
+      "props": [],
+      "propsFrom": "./dist/button.d.ts",
+      "inheritedProps": {
+        "count": 0,
+        "from": [],
+        "sources": []
+      },
+      "otherContracts": [
+        {
+          "type": "SparkButtonProps",
+          "reason": "external or generic contract retained verbatim"
+        }
+      ],
+      "signatures": [
+        "export declare function Button(props: ButtonProps): import(\"react\").JSX.Element;"
+      ],
+      "example": {
+        "status": "platform example; runtime verification pending",
+        "code": "import * as React from \"react\";\nimport { Text } from \"react-native\";\nimport { Button as Component } from \"@nyc-tron/macos-appkit/button\";\n\n// Minimal controlled data. Connect callbacks to your app's Zustand store.\nconst props = {\n\n} satisfies React.ComponentProps<typeof Component>;\n\nexport default function Example() {\n  return <Component {...props} />;\n}\n",
+        "limitations": []
+      },
+      "accessibility": [
+        "Provide a meaningful accessible name for interactive content. Preserve focus order, text scaling and reduced-motion preferences.",
+        "The platform table records measured support, not screen-reader speech or physical input acceptance.",
+        "Exercise keyboard focus, activation, disabled state and Escape/dismissal in the consuming app."
+      ],
+      "declarationIdentities": [
+        "@nyc-tron/macos-appkit/dist/button.d.ts#Button"
+      ]
+    },
+    {
+      "name": "macos-appkit-dragdropview-572a9d3a70",
+      "id": "@nyc-tron/macos-appkit/drag-drop#DragDropView",
+      "title": "DragDropView",
+      "symbol": "DragDropView",
+      "description": "DragDropView is a general component exported by @nyc-tron/macos-appkit. Its public contract is shown below; the consuming app owns its appearance and state.",
+      "package": "@nyc-tron/macos-appkit",
+      "importPath": "@nyc-tron/macos-appkit/drag-drop",
+      "import": "import { DragDropView } from \"@nyc-tron/macos-appkit/drag-drop\";",
+      "preferred": true,
+      "preferredId": null,
+      "aliases": [],
+      "category": "general components",
+      "group": "macos-appkit",
+      "docs": "llms/macos-appkit.txt",
+      "stability": {
+        "label": "preview",
+        "proposed": "preview",
+        "ownerConfirmation": "confirmed",
+        "reason": "Shipped public component proposed as preview until its individual library evidence packet and owner-confirmed semver promise are complete."
+      },
+      "platforms": {
+        "ios": "not verified",
+        "android": "not verified",
+        "web": "not verified",
+        "macos": "not verified",
+        "windows": "not verified",
+        "visionos": "not verified",
+        "quest": "not verified",
+        "pico": "not verified"
+      },
+      "platformEvidence": [],
+      "props": [
+        {
+          "name": "disabled",
+          "type": "boolean",
+          "required": false
+        },
+        {
+          "name": "onDragEnd",
+          "type": "(event: DragEndEvent) => void",
+          "required": false
+        },
+        {
+          "name": "onDragEnter",
+          "type": "(event: DropEvent) => void",
+          "required": false
+        },
+        {
+          "name": "onDragLeave",
+          "type": "() => void",
+          "required": false
+        },
+        {
+          "name": "onDragOver",
+          "type": "(event: DragOverEvent) => void",
+          "required": false
+        },
+        {
+          "name": "onDragStart",
+          "type": "() => void",
+          "required": false
+        },
+        {
+          "name": "onDrop",
+          "type": "(event: DropEvent) => void",
+          "required": false
+        },
+        {
+          "name": "onError",
+          "type": "(error: SparkError) => void",
+          "required": false
+        },
+        {
+          "name": "source",
+          "type": "DragPayload",
+          "required": false
+        }
+      ],
+      "propsFrom": "./dist/drag-drop.d.ts",
+      "inheritedProps": {
+        "count": 12,
+        "from": [
+          "ViewProps"
+        ],
+        "sources": [
+          "react-native@0.83.10/Libraries/Components/View/ViewPropTypes.d.ts#ViewProps"
+        ]
+      },
+      "otherContracts": [
+        {
+          "type": "DragOptions",
+          "reason": "external or generic contract retained verbatim"
+        }
+      ],
+      "signatures": [
+        "export declare function DragDropView(props: DragDropViewProps): import(\"react\").JSX.Element;"
+      ],
+      "example": {
+        "status": "platform example; runtime verification pending",
+        "code": "import * as React from \"react\";\nimport { Text } from \"react-native\";\nimport { DragDropView as Component } from \"@nyc-tron/macos-appkit/drag-drop\";\n\n// Minimal controlled data. Connect callbacks to your app's Zustand store.\nconst props = {\n    ...({  }),\n} satisfies React.ComponentProps<typeof Component>;\n\nexport default function Example() {\n  return <Component {...props} />;\n}\n",
+        "limitations": []
+      },
+      "accessibility": [
+        "Provide a meaningful accessible name for interactive content. Preserve focus order, text scaling and reduced-motion preferences.",
+        "The platform table records measured support, not screen-reader speech or physical input acceptance."
+      ],
+      "declarationIdentities": [
+        "@nyc-tron/macos-appkit/dist/drag-drop.d.ts#DragDropView"
+      ]
+    },
+    {
+      "name": "macos-appkit-popover-b02485175a",
+      "id": "@nyc-tron/macos-appkit/popover#Popover",
+      "title": "Popover",
+      "symbol": "Popover",
+      "description": "Popover is a general component exported by @nyc-tron/macos-appkit. Its public contract is shown below; the consuming app owns its appearance and state.",
+      "package": "@nyc-tron/macos-appkit",
+      "importPath": "@nyc-tron/macos-appkit/popover",
+      "import": "import { Popover } from \"@nyc-tron/macos-appkit/popover\";",
+      "preferred": true,
+      "preferredId": null,
+      "aliases": [],
+      "category": "general components",
+      "group": "macos-appkit",
+      "docs": "llms/macos-appkit.txt",
+      "stability": {
+        "label": "preview",
+        "proposed": "preview",
+        "ownerConfirmation": "confirmed",
+        "reason": "Shipped public component proposed as preview until its individual library evidence packet and owner-confirmed semver promise are complete."
+      },
+      "platforms": {
+        "ios": "not verified",
+        "android": "not verified",
+        "web": "not verified",
+        "macos": "not verified",
+        "windows": "not verified",
+        "visionos": "not verified",
+        "quest": "not verified",
+        "pico": "not verified"
+      },
+      "platformEvidence": [],
+      "props": [
+        {
+          "name": "accessibilityLabel",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "anchor",
+          "type": "Rect2D",
+          "required": true
+        },
+        {
+          "name": "animated",
+          "type": "boolean | undefined",
+          "required": false
+        },
+        {
+          "name": "children",
+          "type": "React.ReactNode",
+          "required": true
+        },
+        {
+          "name": "maxHeight",
+          "type": "number | undefined",
+          "required": false
+        },
+        {
+          "name": "onOpenChange",
+          "type": "(open: boolean) => void",
+          "required": true
+        },
+        {
+          "name": "onPresentationRejected",
+          "type": "((rejection: PopoverPresentationRejection) => void) | undefined",
+          "required": false
+        },
+        {
+          "name": "open",
+          "type": "boolean",
+          "required": true
+        },
+        {
+          "name": "scope",
+          "type": "string | undefined",
+          "required": false
+        },
+        {
+          "name": "testID",
+          "type": "string | undefined",
+          "required": false
+        },
+        {
+          "name": "usableRegions",
+          "type": "readonly Rect2D[]",
+          "required": true
+        },
+        {
+          "name": "width",
+          "type": "number | undefined",
+          "required": false
+        }
+      ],
+      "propsFrom": "./dist/popover.d.ts",
+      "inheritedProps": {
+        "count": 0,
+        "from": [],
+        "sources": []
+      },
+      "otherContracts": [],
+      "signatures": [
+        "export declare function Popover({ scope, open, onOpenChange, onPresentationRejected, accessibilityLabel, anchor, usableRegions, children, width, maxHeight, animated, testID }: PopoverProps): import(\"react\").JSX.Element;"
+      ],
+      "example": {
+        "status": "platform example; runtime verification pending",
+        "code": "import * as React from \"react\";\nimport { Text } from \"react-native\";\nimport { Popover as Component } from \"@nyc-tron/macos-appkit/popover\";\n\n// Minimal controlled data. Connect callbacks to your app's Zustand store.\nconst props = {\n    \"accessibilityLabel\": \"Example\",\n    \"anchor\": { \"x\": 1, \"y\": 1, \"width\": 240, \"height\": 160 },\n    \"children\": <Text>Example content</Text>,\n    \"onOpenChange\": () => {},\n    \"open\": false,\n    \"usableRegions\": [],\n} satisfies React.ComponentProps<typeof Component>;\n\nexport default function Example() {\n  return <Component {...props} />;\n}\n",
+        "limitations": []
+      },
+      "accessibility": [
+        "Provide a meaningful accessible name for interactive content. Preserve focus order, text scaling and reduced-motion preferences.",
+        "The platform table records measured support, not screen-reader speech or physical input acceptance."
+      ],
+      "declarationIdentities": [
+        "@nyc-tron/macos-appkit/dist/popover.d.ts#Popover"
+      ]
+    },
+    {
+      "name": "macos-appkit-segmentedcontrol-e845a4be78",
+      "id": "@nyc-tron/macos-appkit/segmented-control#SegmentedControl",
+      "title": "SegmentedControl",
+      "symbol": "SegmentedControl",
+      "description": "SegmentedControl is a general component exported by @nyc-tron/macos-appkit. Its public contract is shown below; the consuming app owns its appearance and state.",
+      "package": "@nyc-tron/macos-appkit",
+      "importPath": "@nyc-tron/macos-appkit/segmented-control",
+      "import": "import { SegmentedControl } from \"@nyc-tron/macos-appkit/segmented-control\";",
+      "preferred": true,
+      "preferredId": null,
+      "aliases": [],
+      "category": "general components",
+      "group": "macos-appkit",
+      "docs": "llms/macos-appkit.txt",
+      "stability": {
+        "label": "preview",
+        "proposed": "preview",
+        "ownerConfirmation": "confirmed",
+        "reason": "Shipped public component proposed as preview until its individual library evidence packet and owner-confirmed semver promise are complete."
+      },
+      "platforms": {
+        "ios": "not verified",
+        "android": "not verified",
+        "web": "not verified",
+        "macos": "not verified",
+        "windows": "not verified",
+        "visionos": "not verified",
+        "quest": "not verified",
+        "pico": "not verified"
+      },
+      "platformEvidence": [],
+      "props": [],
+      "propsFrom": "./dist/segmented-control.d.ts",
+      "inheritedProps": {
+        "count": 0,
+        "from": [],
+        "sources": []
+      },
+      "otherContracts": [
+        {
+          "type": "SparkSegmentedControlProps",
+          "reason": "external or generic contract retained verbatim"
+        }
+      ],
+      "signatures": [
+        "export declare function SegmentedControl(props: SegmentedControlProps): import(\"react\").JSX.Element;"
+      ],
+      "example": {
+        "status": "platform example; runtime verification pending",
+        "code": "import * as React from \"react\";\nimport { Text } from \"react-native\";\nimport { SegmentedControl as Component } from \"@nyc-tron/macos-appkit/segmented-control\";\n\n// Minimal controlled data. Connect callbacks to your app's Zustand store.\nconst props = {\n\n} satisfies React.ComponentProps<typeof Component>;\n\nexport default function Example() {\n  return <Component {...props} />;\n}\n",
+        "limitations": []
+      },
+      "accessibility": [
+        "Provide a meaningful accessible name for interactive content. Preserve focus order, text scaling and reduced-motion preferences.",
+        "The platform table records measured support, not screen-reader speech or physical input acceptance."
+      ],
+      "declarationIdentities": [
+        "@nyc-tron/macos-appkit/dist/segmented-control.d.ts#SegmentedControl"
+      ]
+    },
+    {
+      "name": "macos-appkit-select-4e57e78fe4",
+      "id": "@nyc-tron/macos-appkit/select#Select",
+      "title": "Select",
+      "symbol": "Select",
+      "description": "Select is a general component exported by @nyc-tron/macos-appkit. Its public contract is shown below; the consuming app owns its appearance and state.",
+      "package": "@nyc-tron/macos-appkit",
+      "importPath": "@nyc-tron/macos-appkit/select",
+      "import": "import { Select } from \"@nyc-tron/macos-appkit/select\";",
+      "preferred": true,
+      "preferredId": null,
+      "aliases": [],
+      "category": "general components",
+      "group": "macos-appkit",
+      "docs": "llms/macos-appkit.txt",
+      "stability": {
+        "label": "preview",
+        "proposed": "preview",
+        "ownerConfirmation": "confirmed",
+        "reason": "Shipped public component proposed as preview until its individual library evidence packet and owner-confirmed semver promise are complete."
+      },
+      "platforms": {
+        "ios": "not verified",
+        "android": "not verified",
+        "web": "not verified",
+        "macos": "not verified",
+        "windows": "not verified",
+        "visionos": "not verified",
+        "quest": "not verified",
+        "pico": "not verified"
+      },
+      "platformEvidence": [],
+      "props": [],
+      "propsFrom": "./dist/select.d.ts",
+      "inheritedProps": {
+        "count": 0,
+        "from": [],
+        "sources": []
+      },
+      "otherContracts": [
+        {
+          "type": "SparkSelectProps",
+          "reason": "external or generic contract retained verbatim"
+        }
+      ],
+      "signatures": [
+        "export declare function Select(props: SelectProps): import(\"react\").JSX.Element;"
+      ],
+      "example": {
+        "status": "platform example; runtime verification pending",
+        "code": "import * as React from \"react\";\nimport { Text } from \"react-native\";\nimport { Select as Component } from \"@nyc-tron/macos-appkit/select\";\n\n// Minimal controlled data. Connect callbacks to your app's Zustand store.\nconst props = {\n    \"options\": [{ value: \"sample\", label: \"Sample\" }],\n} satisfies React.ComponentProps<typeof Component>;\n\nexport default function Example() {\n  return <Component {...props} />;\n}\n",
+        "limitations": []
+      },
+      "accessibility": [
+        "Provide a meaningful accessible name for interactive content. Preserve focus order, text scaling and reduced-motion preferences.",
+        "The platform table records measured support, not screen-reader speech or physical input acceptance.",
+        "Exercise keyboard focus, activation, disabled state and Escape/dismissal in the consuming app."
+      ],
+      "declarationIdentities": [
+        "@nyc-tron/macos-appkit/dist/select.d.ts#Select"
+      ]
+    },
+    {
+      "name": "macos-appkit-sidebar-1ec23c0af9",
+      "id": "@nyc-tron/macos-appkit/sidebar#Sidebar",
+      "title": "Sidebar",
+      "symbol": "Sidebar",
+      "description": "Sidebar is a general component exported by @nyc-tron/macos-appkit. Its public contract is shown below; the consuming app owns its appearance and state.",
+      "package": "@nyc-tron/macos-appkit",
+      "importPath": "@nyc-tron/macos-appkit/sidebar",
+      "import": "import { Sidebar } from \"@nyc-tron/macos-appkit/sidebar\";",
+      "preferred": true,
+      "preferredId": null,
+      "aliases": [],
+      "category": "general components",
+      "group": "macos-appkit",
+      "docs": "llms/macos-appkit.txt",
+      "stability": {
+        "label": "preview",
+        "proposed": "preview",
+        "ownerConfirmation": "confirmed",
+        "reason": "Shipped public component proposed as preview until its individual library evidence packet and owner-confirmed semver promise are complete."
+      },
+      "platforms": {
+        "ios": "not verified",
+        "android": "not verified",
+        "web": "not verified",
+        "macos": "not verified",
+        "windows": "not verified",
+        "visionos": "not verified",
+        "quest": "not verified",
+        "pico": "not verified"
+      },
+      "platformEvidence": [],
+      "props": [
+        {
+          "name": "children",
+          "type": "never | ReactNode",
+          "required": false,
+          "variant": true
+        },
+        {
+          "name": "items",
+          "type": "readonly SidebarItemData[] | never",
+          "required": false,
+          "variant": true
+        }
+      ],
+      "propsFrom": "./dist/sidebar.d.ts",
+      "inheritedProps": {
+        "count": 0,
+        "from": [],
+        "sources": []
+      },
+      "otherContracts": [
+        {
+          "type": "SidebarBaseProps",
+          "reason": "external or generic contract retained verbatim"
+        },
+        {
+          "type": "SidebarSelectionProps",
+          "reason": "external or generic contract retained verbatim"
+        }
+      ],
+      "signatures": [
+        "export declare function Sidebar(props: SidebarProps): import(\"react\").JSX.Element;"
+      ],
+      "example": {
+        "status": "platform example; runtime verification pending",
+        "code": "import * as React from \"react\";\nimport { Text } from \"react-native\";\nimport { Sidebar as Component } from \"@nyc-tron/macos-appkit/sidebar\";\n\n// Minimal controlled data. Connect callbacks to your app's Zustand store.\nconst props = {\n\n} satisfies React.ComponentProps<typeof Component>;\n\nexport default function Example() {\n  return <Component {...props} />;\n}\n",
+        "limitations": []
+      },
+      "accessibility": [
+        "Provide a meaningful accessible name for interactive content. Preserve focus order, text scaling and reduced-motion preferences.",
+        "The platform table records measured support, not screen-reader speech or physical input acceptance."
+      ],
+      "declarationIdentities": [
+        "@nyc-tron/macos-appkit/dist/sidebar.d.ts#Sidebar"
+      ]
+    },
+    {
+      "name": "macos-appkit-sidebaritem-e8d92caad7",
+      "id": "@nyc-tron/macos-appkit/sidebar#SidebarItem",
+      "title": "SidebarItem",
+      "symbol": "SidebarItem",
+      "description": "SidebarItem is a general component exported by @nyc-tron/macos-appkit. Its public contract is shown below; the consuming app owns its appearance and state.",
+      "package": "@nyc-tron/macos-appkit",
+      "importPath": "@nyc-tron/macos-appkit/sidebar",
+      "import": "import { SidebarItem } from \"@nyc-tron/macos-appkit/sidebar\";",
+      "preferred": true,
+      "preferredId": null,
+      "aliases": [],
+      "category": "general components",
+      "group": "macos-appkit",
+      "docs": "llms/macos-appkit.txt",
+      "stability": {
+        "label": "preview",
+        "proposed": "preview",
+        "ownerConfirmation": "confirmed",
+        "reason": "Shipped public component proposed as preview until its individual library evidence packet and owner-confirmed semver promise are complete."
+      },
+      "platforms": {
+        "ios": "not verified",
+        "android": "not verified",
+        "web": "not verified",
+        "macos": "not verified",
+        "windows": "not verified",
+        "visionos": "not verified",
+        "quest": "not verified",
+        "pico": "not verified"
+      },
+      "platformEvidence": [],
+      "props": [
+        {
+          "name": "count",
+          "type": "number",
+          "required": false
+        },
+        {
+          "name": "group",
+          "type": "boolean",
+          "required": false
+        },
+        {
+          "name": "id",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "onContextMenu",
+          "type": "(event: SidebarContextMenuEvent) => void",
+          "required": false
+        },
+        {
+          "name": "parentId",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "rowHeight",
+          "type": "SidebarRowHeight",
+          "required": false
+        },
+        {
+          "name": "selectable",
+          "type": "boolean",
+          "required": false
+        }
+      ],
+      "propsFrom": "./dist/sidebar.d.ts",
+      "inheritedProps": {
+        "count": 0,
+        "from": [],
+        "sources": []
+      },
+      "otherContracts": [
+        {
+          "type": "SpecializedViewProps",
+          "reason": "external or generic contract retained verbatim"
+        }
+      ],
+      "signatures": [
+        "export declare function SidebarItem(props: SidebarItemProps): import(\"react\").JSX.Element;"
+      ],
+      "example": {
+        "status": "platform example; runtime verification pending",
+        "code": "import * as React from \"react\";\nimport { Text } from \"react-native\";\nimport { SidebarItem as Component } from \"@nyc-tron/macos-appkit/sidebar\";\n\n// Minimal controlled data. Connect callbacks to your app's Zustand store.\nconst props = {\n    \"id\": \"example\",\n} satisfies React.ComponentProps<typeof Component>;\n\nexport default function Example() {\n  return <Component {...props} />;\n}\n",
+        "limitations": []
+      },
+      "accessibility": [
+        "Provide a meaningful accessible name for interactive content. Preserve focus order, text scaling and reduced-motion preferences.",
+        "The platform table records measured support, not screen-reader speech or physical input acceptance."
+      ],
+      "declarationIdentities": [
+        "@nyc-tron/macos-appkit/dist/sidebar.d.ts#SidebarItem"
+      ]
+    },
+    {
+      "name": "macos-appkit-splitview-67aeb1edd7",
+      "id": "@nyc-tron/macos-appkit/split-view#SplitView",
+      "title": "SplitView",
+      "symbol": "SplitView",
+      "description": "SplitView is a general component exported by @nyc-tron/macos-appkit. Its public contract is shown below; the consuming app owns its appearance and state.",
+      "package": "@nyc-tron/macos-appkit",
+      "importPath": "@nyc-tron/macos-appkit/split-view",
+      "import": "import { SplitView } from \"@nyc-tron/macos-appkit/split-view\";",
+      "preferred": true,
+      "preferredId": null,
+      "aliases": [],
+      "category": "general components",
+      "group": "macos-appkit",
+      "docs": "llms/macos-appkit.txt",
+      "stability": {
+        "label": "preview",
+        "proposed": "preview",
+        "ownerConfirmation": "confirmed",
+        "reason": "Shipped public component proposed as preview until its individual library evidence packet and owner-confirmed semver promise are complete."
+      },
+      "platforms": {
+        "ios": "not verified",
+        "android": "not verified",
+        "web": "not verified",
+        "macos": "not verified",
+        "windows": "not verified",
+        "visionos": "not verified",
+        "quest": "not verified",
+        "pico": "not verified"
+      },
+      "platformEvidence": [],
+      "props": [
+        {
+          "name": "appearance",
+          "type": "SidebarSplitViewAppearance",
+          "required": false
+        },
+        {
+          "name": "children",
+          "type": "never",
+          "required": false
+        },
+        {
+          "name": "content",
+          "type": "ReactNode",
+          "required": true
+        },
+        {
+          "name": "contentMinWidth",
+          "type": "number",
+          "required": false
+        },
+        {
+          "name": "initialPaneMetrics",
+          "type": "SidebarSplitViewPaneMetrics",
+          "required": false
+        },
+        {
+          "name": "inspector",
+          "type": "ReactNode",
+          "required": false
+        },
+        {
+          "name": "inspectorCollapsed",
+          "type": "boolean",
+          "required": false
+        },
+        {
+          "name": "inspectorMinWidth",
+          "type": "number",
+          "required": false
+        },
+        {
+          "name": "inspectorWidth",
+          "type": "number",
+          "required": false
+        },
+        {
+          "name": "list",
+          "type": "ReactNode",
+          "required": false
+        },
+        {
+          "name": "listMinWidth",
+          "type": "number",
+          "required": false
+        },
+        {
+          "name": "listWidth",
+          "type": "number",
+          "required": false
+        },
+        {
+          "name": "onInspectorCollapsedChange",
+          "type": "(collapsed: boolean) => void",
+          "required": false
+        },
+        {
+          "name": "onResize",
+          "type": "(event: SidebarSplitViewResizeEvent) => void",
+          "required": false
+        },
+        {
+          "name": "onSidebarCollapsedChange",
+          "type": "(collapsed: boolean) => void",
+          "required": false
+        },
+        {
+          "name": "sidebar",
+          "type": "ReactNode",
+          "required": true
+        },
+        {
+          "name": "sidebarCollapsed",
+          "type": "boolean",
+          "required": false
+        },
+        {
+          "name": "sidebarMinWidth",
+          "type": "number",
+          "required": false
+        },
+        {
+          "name": "sidebarWidth",
+          "type": "number",
+          "required": false
+        },
+        {
+          "name": "titleBar",
+          "type": "SplitViewTitleBarOptions",
+          "required": false
+        }
+      ],
+      "propsFrom": "./dist/split-view.d.ts",
+      "inheritedProps": {
+        "count": 0,
+        "from": [],
+        "sources": []
+      },
+      "otherContracts": [
+        {
+          "type": "SpecializedViewProps",
+          "reason": "external or generic contract retained verbatim"
+        }
+      ],
+      "signatures": [
+        "export declare function SplitView(props: SplitViewProps): import(\"react\").JSX.Element;"
+      ],
+      "example": {
+        "status": "platform example; runtime verification pending",
+        "code": "import * as React from \"react\";\nimport { Text } from \"react-native\";\nimport { SplitView as Component } from \"@nyc-tron/macos-appkit/split-view\";\n\n// Minimal controlled data. Connect callbacks to your app's Zustand store.\nconst props = {\n    \"content\": <Text>Example content</Text>,\n    \"sidebar\": <Text>Example content</Text>,\n} satisfies React.ComponentProps<typeof Component>;\n\nexport default function Example() {\n  return <Component {...props} />;\n}\n",
+        "limitations": []
+      },
+      "accessibility": [
+        "Provide a meaningful accessible name for interactive content. Preserve focus order, text scaling and reduced-motion preferences.",
+        "The platform table records measured support, not screen-reader speech or physical input acceptance."
+      ],
+      "declarationIdentities": [
+        "@nyc-tron/macos-appkit/dist/split-view.d.ts#SplitView"
+      ]
+    },
+    {
+      "name": "macos-appkit-textfield-4b85490533",
+      "id": "@nyc-tron/macos-appkit/text-field#TextField",
+      "title": "TextField",
+      "symbol": "TextField",
+      "description": "TextField is a general component exported by @nyc-tron/macos-appkit. Its public contract is shown below; the consuming app owns its appearance and state.",
+      "package": "@nyc-tron/macos-appkit",
+      "importPath": "@nyc-tron/macos-appkit/text-field",
+      "import": "import { TextField } from \"@nyc-tron/macos-appkit/text-field\";",
+      "preferred": true,
+      "preferredId": null,
+      "aliases": [],
+      "category": "general components",
+      "group": "macos-appkit",
+      "docs": "llms/macos-appkit.txt",
+      "stability": {
+        "label": "preview",
+        "proposed": "preview",
+        "ownerConfirmation": "confirmed",
+        "reason": "Shipped public component proposed as preview until its individual library evidence packet and owner-confirmed semver promise are complete."
+      },
+      "platforms": {
+        "ios": "not verified",
+        "android": "not verified",
+        "web": "not verified",
+        "macos": "not verified",
+        "windows": "not verified",
+        "visionos": "not verified",
+        "quest": "not verified",
+        "pico": "not verified"
+      },
+      "platformEvidence": [],
+      "props": [],
+      "propsFrom": "./dist/text-field.d.ts",
+      "inheritedProps": {
+        "count": 0,
+        "from": [],
+        "sources": []
+      },
+      "otherContracts": [
+        {
+          "type": "ControlledTextInputProps",
+          "reason": "external or generic contract retained verbatim"
+        },
+        {
+          "type": "UncontrolledTextInputProps",
+          "reason": "external or generic contract retained verbatim"
+        }
+      ],
+      "signatures": [
+        "export declare function TextField(props: TextFieldProps): import(\"react\").JSX.Element;"
+      ],
+      "example": {
+        "status": "platform example; runtime verification pending",
+        "code": "import * as React from \"react\";\nimport { Text } from \"react-native\";\nimport { TextField as Component } from \"@nyc-tron/macos-appkit/text-field\";\n\n// Minimal controlled data. Connect callbacks to your app's Zustand store.\nconst props = {\n\n} satisfies React.ComponentProps<typeof Component>;\n\nexport default function Example() {\n  return <Component {...props} />;\n}\n",
+        "limitations": []
+      },
+      "accessibility": [
+        "Provide a meaningful accessible name for interactive content. Preserve focus order, text scaling and reduced-motion preferences.",
+        "The platform table records measured support, not screen-reader speech or physical input acceptance.",
+        "Keep the visible label associated with the control. Announce value and validation changes; offer a keyboard or non-drag alternative."
+      ],
+      "declarationIdentities": [
+        "@nyc-tron/macos-appkit/dist/text-field.d.ts#TextField"
+      ]
+    },
+    {
+      "name": "macos-appkit-tooltip-6825d3938c",
+      "id": "@nyc-tron/macos-appkit/tooltip#Tooltip",
+      "title": "Tooltip",
+      "symbol": "Tooltip",
+      "description": "Tooltip is a general component exported by @nyc-tron/macos-appkit. Its public contract is shown below; the consuming app owns its appearance and state.",
+      "package": "@nyc-tron/macos-appkit",
+      "importPath": "@nyc-tron/macos-appkit/tooltip",
+      "import": "import { Tooltip } from \"@nyc-tron/macos-appkit/tooltip\";",
+      "preferred": true,
+      "preferredId": null,
+      "aliases": [],
+      "category": "general components",
+      "group": "macos-appkit",
+      "docs": "llms/macos-appkit.txt",
+      "stability": {
+        "label": "preview",
+        "proposed": "preview",
+        "ownerConfirmation": "confirmed",
+        "reason": "Shipped public component proposed as preview until its individual library evidence packet and owner-confirmed semver promise are complete."
+      },
+      "platforms": {
+        "ios": "not verified",
+        "android": "not verified",
+        "web": "not verified",
+        "macos": "not verified",
+        "windows": "not verified",
+        "visionos": "not verified",
+        "quest": "not verified",
+        "pico": "not verified"
+      },
+      "platformEvidence": [],
+      "props": [
+        {
+          "name": "disabled",
+          "type": "boolean | undefined",
+          "required": false
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "required": true
+        }
+      ],
+      "propsFrom": "./dist/tooltip.d.ts",
+      "inheritedProps": {
+        "count": 12,
+        "from": [
+          "ViewProps"
+        ],
+        "sources": [
+          "react-native@0.83.10/Libraries/Components/View/ViewPropTypes.d.ts#ViewProps"
+        ]
+      },
+      "otherContracts": [],
+      "signatures": [
+        "export declare function Tooltip({ label, disabled, accessibilityHint, ...props }: TooltipProps): import(\"react\").JSX.Element;"
+      ],
+      "example": {
+        "status": "platform example; runtime verification pending",
+        "code": "import * as React from \"react\";\nimport { Text } from \"react-native\";\nimport { Tooltip as Component } from \"@nyc-tron/macos-appkit/tooltip\";\n\n// Minimal controlled data. Connect callbacks to your app's Zustand store.\nconst props = {\n    \"label\": \"Example\",\n} satisfies React.ComponentProps<typeof Component>;\n\nexport default function Example() {\n  return <Component {...props} />;\n}\n",
+        "limitations": []
+      },
+      "accessibility": [
+        "Provide a meaningful accessible name for interactive content. Preserve focus order, text scaling and reduced-motion preferences.",
+        "The platform table records measured support, not screen-reader speech or physical input acceptance."
+      ],
+      "declarationIdentities": [
+        "@nyc-tron/macos-appkit/dist/tooltip.d.ts#Tooltip"
+      ]
+    },
+    {
       "name": "native-charts-nativechart-ece2fdd0cf",
       "id": "@nyc-tron/native-charts#NativeChart",
       "title": "NativeChart",
@@ -7657,8 +5806,8 @@
           "ViewProps"
         ],
         "sources": [
-          "react-native@0.88.1 declarations",
-          "react-native@0.88.1/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#GestureResponderHandlers"
+          "react-native@0.89.1 declarations",
+          "react-native@0.89.1/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#GestureResponderHandlers"
         ]
       },
       "otherContracts": [],
@@ -7827,8 +5976,8 @@
           "ViewProps"
         ],
         "sources": [
-          "react-native@0.88.1 declarations",
-          "react-native@0.88.1/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#GestureResponderHandlers"
+          "react-native@0.89.1 declarations",
+          "react-native@0.89.1/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#GestureResponderHandlers"
         ]
       },
       "otherContracts": [],
@@ -8010,8 +6159,8 @@
           "ViewProps"
         ],
         "sources": [
-          "react-native@0.88.1 declarations",
-          "react-native@0.88.1/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#GestureResponderHandlers"
+          "react-native@0.89.1 declarations",
+          "react-native@0.89.1/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#GestureResponderHandlers"
         ]
       },
       "otherContracts": [],
@@ -8373,8 +6522,8 @@
           "ViewProps"
         ],
         "sources": [
-          "react-native@0.88.1 declarations",
-          "react-native@0.88.1/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#GestureResponderHandlers"
+          "react-native@0.89.1 declarations",
+          "react-native@0.89.1/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#GestureResponderHandlers"
         ]
       },
       "otherContracts": [],
@@ -8466,8 +6615,8 @@
           "ViewProps"
         ],
         "sources": [
-          "react-native@0.88.1 declarations",
-          "react-native@0.88.1/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#GestureResponderHandlers"
+          "react-native@0.89.1 declarations",
+          "react-native@0.89.1/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#GestureResponderHandlers"
         ]
       },
       "otherContracts": [],
@@ -8592,8 +6741,8 @@
           "ViewProps"
         ],
         "sources": [
-          "react-native@0.88.1 declarations",
-          "react-native@0.88.1/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#GestureResponderHandlers"
+          "react-native@0.89.1 declarations",
+          "react-native@0.89.1/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#GestureResponderHandlers"
         ]
       },
       "otherContracts": [],
@@ -8695,8 +6844,8 @@
           "ViewProps"
         ],
         "sources": [
-          "react-native@0.88.1 declarations",
-          "react-native@0.88.1/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#GestureResponderHandlers"
+          "react-native@0.89.1 declarations",
+          "react-native@0.89.1/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#GestureResponderHandlers"
         ]
       },
       "otherContracts": [],
@@ -8808,14 +6957,14 @@
       ],
       "propsFrom": "./dist/index.d.ts",
       "inheritedProps": {
-        "count": 181,
+        "count": 180,
         "from": [
           "TextInputProps",
           "ViewProps"
         ],
         "sources": [
-          "react-native@0.88.1 declarations",
-          "react-native@0.88.1/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#GestureResponderHandlers"
+          "react-native@0.89.1 declarations",
+          "react-native@0.89.1/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#GestureResponderHandlers"
         ]
       },
       "otherContracts": [],
@@ -8948,8 +7097,8 @@
           "ViewProps"
         ],
         "sources": [
-          "react-native@0.88.1 declarations",
-          "react-native@0.88.1/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#GestureResponderHandlers"
+          "react-native@0.89.1 declarations",
+          "react-native@0.89.1/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#GestureResponderHandlers"
         ]
       },
       "otherContracts": [],
@@ -9041,8 +7190,8 @@
           "ViewProps"
         ],
         "sources": [
-          "react-native@0.88.1 declarations",
-          "react-native@0.88.1/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#GestureResponderHandlers"
+          "react-native@0.89.1 declarations",
+          "react-native@0.89.1/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#GestureResponderHandlers"
         ]
       },
       "otherContracts": [],
@@ -9160,8 +7309,8 @@
           "ViewProps"
         ],
         "sources": [
-          "react-native@0.88.1 declarations",
-          "react-native@0.88.1/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#GestureResponderHandlers"
+          "react-native@0.89.1 declarations",
+          "react-native@0.89.1/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#GestureResponderHandlers"
         ]
       },
       "otherContracts": [],
@@ -9234,8 +7383,8 @@
           "ViewProps"
         ],
         "sources": [
-          "react-native@0.88.1 declarations",
-          "react-native@0.88.1/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#GestureResponderHandlers"
+          "react-native@0.89.1 declarations",
+          "react-native@0.89.1/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#GestureResponderHandlers"
         ]
       },
       "otherContracts": [],
@@ -9340,8 +7489,8 @@
           "ViewProps"
         ],
         "sources": [
-          "react-native@0.88.1 declarations",
-          "react-native@0.88.1/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#GestureResponderHandlers"
+          "react-native@0.89.1 declarations",
+          "react-native@0.89.1/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#GestureResponderHandlers"
         ]
       },
       "otherContracts": [],
@@ -9469,8 +7618,8 @@
           "ViewProps"
         ],
         "sources": [
-          "react-native@0.88.1 declarations",
-          "react-native@0.88.1/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#GestureResponderHandlers"
+          "react-native@0.89.1 declarations",
+          "react-native@0.89.1/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#GestureResponderHandlers"
         ]
       },
       "otherContracts": [],
@@ -9670,8 +7819,8 @@
           "ViewProps"
         ],
         "sources": [
-          "react-native@0.88.1 declarations",
-          "react-native@0.88.1/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#GestureResponderHandlers"
+          "react-native@0.89.1 declarations",
+          "react-native@0.89.1/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#GestureResponderHandlers"
         ]
       },
       "otherContracts": [],
@@ -9796,8 +7945,8 @@
           "ViewProps"
         ],
         "sources": [
-          "react-native@0.88.1 declarations",
-          "react-native@0.88.1/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#GestureResponderHandlers"
+          "react-native@0.89.1 declarations",
+          "react-native@0.89.1/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#GestureResponderHandlers"
         ]
       },
       "otherContracts": [],
@@ -9923,8 +8072,8 @@
           "ViewProps"
         ],
         "sources": [
-          "react-native@0.88.1 declarations",
-          "react-native@0.88.1/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#GestureResponderHandlers"
+          "react-native@0.89.1 declarations",
+          "react-native@0.89.1/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#GestureResponderHandlers"
         ]
       },
       "otherContracts": [],
@@ -10026,8 +8175,8 @@
           "ViewProps"
         ],
         "sources": [
-          "react-native@0.88.1 declarations",
-          "react-native@0.88.1/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#GestureResponderHandlers"
+          "react-native@0.89.1 declarations",
+          "react-native@0.89.1/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#GestureResponderHandlers"
         ]
       },
       "otherContracts": [],
@@ -10153,8 +8302,8 @@
           "ViewProps"
         ],
         "sources": [
-          "react-native@0.88.1 declarations",
-          "react-native@0.88.1/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#GestureResponderHandlers"
+          "react-native@0.89.1 declarations",
+          "react-native@0.89.1/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#GestureResponderHandlers"
         ]
       },
       "otherContracts": [],
@@ -10285,8 +8434,8 @@
           "ViewProps"
         ],
         "sources": [
-          "react-native@0.88.1 declarations",
-          "react-native@0.88.1/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#GestureResponderHandlers"
+          "react-native@0.89.1 declarations",
+          "react-native@0.89.1/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#GestureResponderHandlers"
         ]
       },
       "otherContracts": [],
@@ -10392,8 +8541,8 @@
           "ViewProps"
         ],
         "sources": [
-          "react-native@0.88.1 declarations",
-          "react-native@0.88.1/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#GestureResponderHandlers"
+          "react-native@0.89.1 declarations",
+          "react-native@0.89.1/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#GestureResponderHandlers"
         ]
       },
       "otherContracts": [],
@@ -10505,14 +8654,14 @@
       ],
       "propsFrom": "./dist/components/TextField.d.ts",
       "inheritedProps": {
-        "count": 181,
+        "count": 180,
         "from": [
           "TextInputProps",
           "ViewProps"
         ],
         "sources": [
-          "react-native@0.88.1 declarations",
-          "react-native@0.88.1/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#GestureResponderHandlers"
+          "react-native@0.89.1 declarations",
+          "react-native@0.89.1/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#GestureResponderHandlers"
         ]
       },
       "otherContracts": [],
@@ -10617,8 +8766,8 @@
           "ViewProps"
         ],
         "sources": [
-          "react-native@0.88.1 declarations",
-          "react-native@0.88.1/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#GestureResponderHandlers"
+          "react-native@0.89.1 declarations",
+          "react-native@0.89.1/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#GestureResponderHandlers"
         ]
       },
       "otherContracts": [],
@@ -10943,8 +9092,8 @@
           "ViewProps"
         ],
         "sources": [
-          "react-native@0.88.1 declarations",
-          "react-native@0.88.1/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#GestureResponderHandlers"
+          "react-native@0.89.1 declarations",
+          "react-native@0.89.1/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#GestureResponderHandlers"
         ]
       },
       "otherContracts": [],
@@ -11623,8 +9772,8 @@
           "ViewProps"
         ],
         "sources": [
-          "react-native@0.88.1 declarations",
-          "react-native@0.88.1/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#GestureResponderHandlers"
+          "react-native@0.89.1 declarations",
+          "react-native@0.89.1/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#GestureResponderHandlers"
         ]
       },
       "otherContracts": [],
@@ -11752,8 +9901,8 @@
           "ViewProps"
         ],
         "sources": [
-          "react-native@0.88.1 declarations",
-          "react-native@0.88.1/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#GestureResponderHandlers"
+          "react-native@0.89.1 declarations",
+          "react-native@0.89.1/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#GestureResponderHandlers"
         ]
       },
       "otherContracts": [],
@@ -12417,8 +10566,8 @@
           "ViewProps"
         ],
         "sources": [
-          "react-native@0.88.1 declarations",
-          "react-native@0.88.1/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#GestureResponderHandlers"
+          "react-native@0.89.1 declarations",
+          "react-native@0.89.1/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#GestureResponderHandlers"
         ]
       },
       "otherContracts": [],
@@ -12658,8 +10807,8 @@
           "ViewProps"
         ],
         "sources": [
-          "react-native@0.88.1 declarations",
-          "react-native@0.88.1/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#GestureResponderHandlers"
+          "react-native@0.89.1 declarations",
+          "react-native@0.89.1/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#GestureResponderHandlers"
         ]
       },
       "otherContracts": [],
@@ -12866,8 +11015,8 @@
           "ViewProps"
         ],
         "sources": [
-          "react-native@0.88.1 declarations",
-          "react-native@0.88.1/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#GestureResponderHandlers"
+          "react-native@0.89.1 declarations",
+          "react-native@0.89.1/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#GestureResponderHandlers"
         ]
       },
       "otherContracts": [],
@@ -12990,8 +11139,8 @@
           "ViewProps"
         ],
         "sources": [
-          "react-native@0.88.1 declarations",
-          "react-native@0.88.1/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#GestureResponderHandlers"
+          "react-native@0.89.1 declarations",
+          "react-native@0.89.1/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#GestureResponderHandlers"
         ]
       },
       "otherContracts": [],
@@ -13312,8 +11461,8 @@
           "ViewProps"
         ],
         "sources": [
-          "react-native@0.88.1 declarations",
-          "react-native@0.88.1/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#GestureResponderHandlers"
+          "react-native@0.89.1 declarations",
+          "react-native@0.89.1/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#GestureResponderHandlers"
         ]
       },
       "otherContracts": [],
@@ -13402,8 +11551,8 @@
           "ViewProps"
         ],
         "sources": [
-          "react-native@0.88.1 declarations",
-          "react-native@0.88.1/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#GestureResponderHandlers"
+          "react-native@0.89.1 declarations",
+          "react-native@0.89.1/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#GestureResponderHandlers"
         ]
       },
       "otherContracts": [],
@@ -13480,7 +11629,7 @@
           "ViewProps"
         ],
         "sources": [
-          "react-native@0.88.1 declarations"
+          "react-native@0.89.1 declarations"
         ]
       },
       "otherContracts": [],
@@ -13729,8 +11878,8 @@
           "ViewProps"
         ],
         "sources": [
-          "react-native@0.88.1 declarations",
-          "react-native@0.88.1/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#GestureResponderHandlers"
+          "react-native@0.89.1 declarations",
+          "react-native@0.89.1/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#GestureResponderHandlers"
         ]
       },
       "otherContracts": [],
@@ -13831,8 +11980,8 @@
           "ViewProps"
         ],
         "sources": [
-          "react-native@0.88.1 declarations",
-          "react-native@0.88.1/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#GestureResponderHandlers"
+          "react-native@0.89.1 declarations",
+          "react-native@0.89.1/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#GestureResponderHandlers"
         ]
       },
       "otherContracts": [],
@@ -13914,7 +12063,7 @@
           "ViewProps"
         ],
         "sources": [
-          "react-native@0.88.1 declarations"
+          "react-native@0.89.1 declarations"
         ]
       },
       "otherContracts": [],
@@ -14045,8 +12194,8 @@
           "ViewProps"
         ],
         "sources": [
-          "react-native@0.88.1 declarations",
-          "react-native@0.88.1/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#GestureResponderHandlers"
+          "react-native@0.89.1 declarations",
+          "react-native@0.89.1/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#GestureResponderHandlers"
         ]
       },
       "otherContracts": [],
@@ -14250,8 +12399,8 @@
           "ViewProps"
         ],
         "sources": [
-          "react-native@0.88.1 declarations",
-          "react-native@0.88.1/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#GestureResponderHandlers"
+          "react-native@0.89.1 declarations",
+          "react-native@0.89.1/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#GestureResponderHandlers"
         ]
       },
       "otherContracts": [],
@@ -14347,6 +12496,16 @@
           "required": false
         },
         {
+          "name": "documentSource",
+          "type": "NativeDocumentSource | undefined",
+          "required": false
+        },
+        {
+          "name": "dropSource",
+          "type": "{ subscribe(target: ComponentRef<typeof View>, events: { enter(): void; leave(): void; drop(event: DropAssets): void; error(error: Error): void; }): () => void; } | undefined",
+          "required": false
+        },
+        {
           "name": "includeBase64",
           "type": "boolean | undefined",
           "required": false
@@ -14354,6 +12513,11 @@
         {
           "name": "multiple",
           "type": "boolean | undefined",
+          "required": false
+        },
+        {
+          "name": "onDocumentError",
+          "type": "((error: Error) => void) | undefined",
           "required": false
         },
         {
@@ -14377,6 +12541,11 @@
           "required": false
         },
         {
+          "name": "readDataURL",
+          "type": "((uri: string) => Promise<string>) | undefined",
+          "required": false
+        },
+        {
           "name": "title",
           "type": "string | undefined",
           "required": false
@@ -14394,13 +12563,13 @@
           "ViewProps"
         ],
         "sources": [
-          "react-native@0.88.1 declarations",
-          "react-native@0.88.1/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#GestureResponderHandlers"
+          "react-native@0.89.1 declarations",
+          "react-native@0.89.1/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#GestureResponderHandlers"
         ]
       },
       "otherContracts": [],
       "signatures": [
-        "export declare function DropZone({ children, onDrop, onEnter, onExit, onError, multiple, accept, allowedMimeTypes, includeBase64, disableObjectUrl, disabled, title, description, browseLabel, className, unstyled, ...rest }: DropZoneProps): import(\"react\").JSX.Element;"
+        "export declare function DropZone({ documentSource: _source, onDocumentError: _failure, dropSource: _drop, readDataURL: _reader, children, onDrop, onEnter, onExit, onError, multiple, accept, allowedMimeTypes, includeBase64, disableObjectUrl, disabled, title, description, browseLabel, className, unstyled, ...rest }: DropZoneProps): import(\"react\").JSX.Element;"
       ],
       "example": {
         "status": "platform example; runtime verification pending",
@@ -15039,8 +13208,8 @@
           "ViewProps"
         ],
         "sources": [
-          "react-native@0.88.1 declarations",
-          "react-native@0.88.1/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#GestureResponderHandlers"
+          "react-native@0.89.1 declarations",
+          "react-native@0.89.1/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#GestureResponderHandlers"
         ]
       },
       "otherContracts": [],
@@ -15172,14 +13341,14 @@
       ],
       "propsFrom": "./dist/components/forms/CurrencyInput.d.ts",
       "inheritedProps": {
-        "count": 175,
+        "count": 174,
         "from": [
           "TextInputProps",
           "ViewProps"
         ],
         "sources": [
-          "react-native@0.88.1 declarations",
-          "react-native@0.88.1/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#GestureResponderHandlers"
+          "react-native@0.89.1 declarations",
+          "react-native@0.89.1/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#GestureResponderHandlers"
         ]
       },
       "otherContracts": [],
@@ -15322,8 +13491,8 @@
           "ViewProps"
         ],
         "sources": [
-          "react-native@0.88.1 declarations",
-          "react-native@0.88.1/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#GestureResponderHandlers"
+          "react-native@0.89.1 declarations",
+          "react-native@0.89.1/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#GestureResponderHandlers"
         ]
       },
       "otherContracts": [],
@@ -15523,12 +13692,12 @@
       ],
       "propsFrom": "./dist/components/forms/Field.d.ts",
       "inheritedProps": {
-        "count": 69,
+        "count": 71,
         "from": [
           "TextProps"
         ],
         "sources": [
-          "react-native@0.88.1 declarations"
+          "react-native@0.89.1 declarations"
         ]
       },
       "otherContracts": [],
@@ -15650,14 +13819,14 @@
       ],
       "propsFrom": "./dist/components/forms/OTPInput.d.ts",
       "inheritedProps": {
-        "count": 170,
+        "count": 169,
         "from": [
           "TextInputProps",
           "ViewProps"
         ],
         "sources": [
-          "react-native@0.88.1 declarations",
-          "react-native@0.88.1/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#GestureResponderHandlers"
+          "react-native@0.89.1 declarations",
+          "react-native@0.89.1/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#GestureResponderHandlers"
         ]
       },
       "otherContracts": [],
@@ -15842,8 +14011,8 @@
           "ViewProps"
         ],
         "sources": [
-          "react-native@0.88.1 declarations",
-          "react-native@0.88.1/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#GestureResponderHandlers"
+          "react-native@0.89.1 declarations",
+          "react-native@0.89.1/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#GestureResponderHandlers"
         ]
       },
       "otherContracts": [],
@@ -15965,8 +14134,8 @@
           "ViewProps"
         ],
         "sources": [
-          "react-native@0.88.1 declarations",
-          "react-native@0.88.1/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#GestureResponderHandlers"
+          "react-native@0.89.1 declarations",
+          "react-native@0.89.1/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#GestureResponderHandlers"
         ]
       },
       "otherContracts": [],
@@ -16089,8 +14258,8 @@
           "ViewProps"
         ],
         "sources": [
-          "react-native@0.88.1 declarations",
-          "react-native@0.88.1/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#GestureResponderHandlers"
+          "react-native@0.89.1 declarations",
+          "react-native@0.89.1/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#GestureResponderHandlers"
         ]
       },
       "otherContracts": [],
@@ -16439,8 +14608,8 @@
           "ViewProps"
         ],
         "sources": [
-          "react-native@0.88.1 declarations",
-          "react-native@0.88.1/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#GestureResponderHandlers"
+          "react-native@0.89.1 declarations",
+          "react-native@0.89.1/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#GestureResponderHandlers"
         ]
       },
       "otherContracts": [],
@@ -16594,14 +14763,14 @@
       ],
       "propsFrom": "./dist/components/forms/Textarea.d.ts",
       "inheritedProps": {
-        "count": 176,
+        "count": 175,
         "from": [
           "TextInputProps",
           "ViewProps"
         ],
         "sources": [
-          "react-native@0.88.1 declarations",
-          "react-native@0.88.1/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#GestureResponderHandlers"
+          "react-native@0.89.1 declarations",
+          "react-native@0.89.1/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#GestureResponderHandlers"
         ]
       },
       "otherContracts": [],
@@ -17058,7 +15227,7 @@
         "count": 2,
         "from": [],
         "sources": [
-          "react-native@0.88.1 declarations"
+          "react-native@0.89.1 declarations"
         ]
       },
       "otherContracts": [
@@ -17121,7 +15290,7 @@
         "count": 2,
         "from": [],
         "sources": [
-          "react-native@0.88.1 declarations"
+          "react-native@0.89.1 declarations"
         ]
       },
       "otherContracts": [
@@ -18271,14 +16440,14 @@
       ],
       "propsFrom": "./dist/components/html/semantic.web.d.ts",
       "inheritedProps": {
-        "count": 180,
+        "count": 179,
         "from": [
           "TextInputProps",
           "ViewProps"
         ],
         "sources": [
-          "react-native@0.88.1 declarations",
-          "react-native@0.88.1/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#GestureResponderHandlers"
+          "react-native@0.89.1 declarations",
+          "react-native@0.89.1/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#GestureResponderHandlers"
         ]
       },
       "otherContracts": [],
@@ -20526,8 +18695,8 @@
           "ViewProps"
         ],
         "sources": [
-          "react-native@0.88.1 declarations",
-          "react-native@0.88.1/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#GestureResponderHandlers"
+          "react-native@0.89.1 declarations",
+          "react-native@0.89.1/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#GestureResponderHandlers"
         ]
       },
       "otherContracts": [],
@@ -20600,8 +18769,8 @@
           "ViewProps"
         ],
         "sources": [
-          "react-native@0.88.1 declarations",
-          "react-native@0.88.1/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#GestureResponderHandlers"
+          "react-native@0.89.1 declarations",
+          "react-native@0.89.1/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#GestureResponderHandlers"
         ]
       },
       "otherContracts": [],
@@ -20782,8 +18951,8 @@
           "ViewProps"
         ],
         "sources": [
-          "react-native@0.88.1 declarations",
-          "react-native@0.88.1/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#GestureResponderHandlers"
+          "react-native@0.89.1 declarations",
+          "react-native@0.89.1/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#GestureResponderHandlers"
         ]
       },
       "otherContracts": [],
@@ -20859,8 +19028,8 @@
           "ViewProps"
         ],
         "sources": [
-          "react-native@0.88.1 declarations",
-          "react-native@0.88.1/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#GestureResponderHandlers"
+          "react-native@0.89.1 declarations",
+          "react-native@0.89.1/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#GestureResponderHandlers"
         ]
       },
       "otherContracts": [],
@@ -20936,8 +19105,8 @@
           "ViewProps"
         ],
         "sources": [
-          "react-native@0.88.1 declarations",
-          "react-native@0.88.1/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#GestureResponderHandlers"
+          "react-native@0.89.1 declarations",
+          "react-native@0.89.1/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#GestureResponderHandlers"
         ]
       },
       "otherContracts": [],
@@ -21085,8 +19254,8 @@
           "ViewProps"
         ],
         "sources": [
-          "react-native@0.88.1 declarations",
-          "react-native@0.88.1/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#GestureResponderHandlers"
+          "react-native@0.89.1 declarations",
+          "react-native@0.89.1/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#GestureResponderHandlers"
         ]
       },
       "otherContracts": [],
@@ -22158,8 +20327,8 @@
           "ViewProps"
         ],
         "sources": [
-          "react-native@0.88.1 declarations",
-          "react-native@0.88.1/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#GestureResponderHandlers"
+          "react-native@0.89.1 declarations",
+          "react-native@0.89.1/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#GestureResponderHandlers"
         ]
       },
       "otherContracts": [],
@@ -22531,8 +20700,8 @@
           "ViewProps"
         ],
         "sources": [
-          "react-native@0.88.1 declarations",
-          "react-native@0.88.1/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#GestureResponderHandlers"
+          "react-native@0.89.1 declarations",
+          "react-native@0.89.1/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#GestureResponderHandlers"
         ]
       },
       "otherContracts": [],
@@ -22669,6 +20838,11 @@
           "required": false
         },
         {
+          "name": "tree",
+          "type": "{ readonly expandedIds: readonly string[]; readonly onExpandedIdsChange: (ids: readonly string[]) => void; } | undefined",
+          "required": false
+        },
+        {
           "name": "unstyled",
           "type": "boolean | undefined",
           "required": false
@@ -22681,13 +20855,13 @@
           "ViewProps"
         ],
         "sources": [
-          "react-native@0.88.1 declarations",
-          "react-native@0.88.1/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#GestureResponderHandlers"
+          "react-native@0.89.1 declarations",
+          "react-native@0.89.1/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#GestureResponderHandlers"
         ]
       },
       "otherContracts": [],
       "signatures": [
-        "export declare function AssetBrowser({ locationId, revision, entries, path, selectedIds, selectionMode, onSelectionChange, onOpen, onNavigate, loading, error, height, header: before, footer: after, emptyState, className, unstyled, style, ...rest }: AssetBrowserProps): import(\"react\").JSX.Element;"
+        "export declare function AssetBrowser({ locationId, revision, entries, tree, path, selectedIds, selectionMode, onSelectionChange, onOpen, onNavigate, loading, error, height, header: before, footer: after, emptyState, className, unstyled, style, ...rest }: AssetBrowserProps): import(\"react\").JSX.Element;"
       ],
       "example": {
         "status": "platform example; runtime verification pending",
@@ -22697,7 +20871,7 @@
       "accessibility": [
         "Provide a meaningful accessible name for interactive content. Preserve focus order, text scaling and reduced-motion preferences.",
         "The platform table records measured support, not screen-reader speech or physical input acceptance.",
-        "Source-declared roles: toolbar. Verify the active role, name and value in the mounted host; source inspection is not assistive-technology output."
+        "Source-declared roles: button, toolbar. Verify the active role, name and value in the mounted host; source inspection is not assistive-technology output."
       ],
       "declarationIdentities": [
         "@nyc-tron/ui/dist/components/shell/AssetBrowser.d.ts#AssetBrowser"
@@ -22793,8 +20967,8 @@
           "ViewProps"
         ],
         "sources": [
-          "react-native@0.88.1 declarations",
-          "react-native@0.88.1/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#GestureResponderHandlers"
+          "react-native@0.89.1 declarations",
+          "react-native@0.89.1/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#GestureResponderHandlers"
         ]
       },
       "otherContracts": [],
@@ -22908,8 +21082,8 @@
           "ViewProps"
         ],
         "sources": [
-          "react-native@0.88.1 declarations",
-          "react-native@0.88.1/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#GestureResponderHandlers"
+          "react-native@0.89.1 declarations",
+          "react-native@0.89.1/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#GestureResponderHandlers"
         ]
       },
       "otherContracts": [],
@@ -23034,8 +21208,8 @@
           "ViewProps"
         ],
         "sources": [
-          "react-native@0.88.1 declarations",
-          "react-native@0.88.1/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#GestureResponderHandlers"
+          "react-native@0.89.1 declarations",
+          "react-native@0.89.1/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#GestureResponderHandlers"
         ]
       },
       "otherContracts": [],
@@ -23455,8 +21629,8 @@
           "ViewProps"
         ],
         "sources": [
-          "react-native@0.88.1 declarations",
-          "react-native@0.88.1/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#GestureResponderHandlers"
+          "react-native@0.89.1 declarations",
+          "react-native@0.89.1/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#GestureResponderHandlers"
         ]
       },
       "otherContracts": [],
@@ -23565,8 +21739,8 @@
           "ViewProps"
         ],
         "sources": [
-          "react-native@0.88.1 declarations",
-          "react-native@0.88.1/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#GestureResponderHandlers"
+          "react-native@0.89.1 declarations",
+          "react-native@0.89.1/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#GestureResponderHandlers"
         ]
       },
       "otherContracts": [],
@@ -23675,8 +21849,8 @@
           "ViewProps"
         ],
         "sources": [
-          "react-native@0.88.1 declarations",
-          "react-native@0.88.1/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#GestureResponderHandlers"
+          "react-native@0.89.1 declarations",
+          "react-native@0.89.1/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#GestureResponderHandlers"
         ]
       },
       "otherContracts": [],
@@ -23790,8 +21964,8 @@
           "ViewProps"
         ],
         "sources": [
-          "react-native@0.88.1 declarations",
-          "react-native@0.88.1/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#GestureResponderHandlers"
+          "react-native@0.89.1 declarations",
+          "react-native@0.89.1/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#GestureResponderHandlers"
         ]
       },
       "otherContracts": [],
@@ -24032,8 +22206,8 @@
           "ViewProps"
         ],
         "sources": [
-          "react-native@0.88.1 declarations",
-          "react-native@0.88.1/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#GestureResponderHandlers"
+          "react-native@0.89.1 declarations",
+          "react-native@0.89.1/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#GestureResponderHandlers"
         ]
       },
       "otherContracts": [],
@@ -24200,8 +22374,8 @@
           "ViewProps"
         ],
         "sources": [
-          "react-native@0.88.1 declarations",
-          "react-native@0.88.1/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#GestureResponderHandlers"
+          "react-native@0.89.1 declarations",
+          "react-native@0.89.1/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#GestureResponderHandlers"
         ]
       },
       "otherContracts": [],
@@ -24381,8 +22555,8 @@
           "ViewProps"
         ],
         "sources": [
-          "react-native@0.88.1 declarations",
-          "react-native@0.88.1/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#GestureResponderHandlers"
+          "react-native@0.89.1 declarations",
+          "react-native@0.89.1/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#GestureResponderHandlers"
         ]
       },
       "otherContracts": [],
@@ -24545,8 +22719,8 @@
           "ViewProps"
         ],
         "sources": [
-          "react-native@0.88.1 declarations",
-          "react-native@0.88.1/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#GestureResponderHandlers"
+          "react-native@0.89.1 declarations",
+          "react-native@0.89.1/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#GestureResponderHandlers"
         ]
       },
       "otherContracts": [],
@@ -24681,8 +22855,8 @@
           "ViewProps"
         ],
         "sources": [
-          "react-native@0.88.1 declarations",
-          "react-native@0.88.1/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#GestureResponderHandlers"
+          "react-native@0.89.1 declarations",
+          "react-native@0.89.1/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#GestureResponderHandlers"
         ]
       },
       "otherContracts": [],
@@ -24796,8 +22970,8 @@
           "ViewProps"
         ],
         "sources": [
-          "react-native@0.88.1 declarations",
-          "react-native@0.88.1/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#GestureResponderHandlers"
+          "react-native@0.89.1 declarations",
+          "react-native@0.89.1/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#GestureResponderHandlers"
         ]
       },
       "otherContracts": [],
@@ -24956,8 +23130,8 @@
           "ViewProps"
         ],
         "sources": [
-          "react-native@0.88.1 declarations",
-          "react-native@0.88.1/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#GestureResponderHandlers"
+          "react-native@0.89.1 declarations",
+          "react-native@0.89.1/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#GestureResponderHandlers"
         ]
       },
       "otherContracts": [],
@@ -25087,8 +23261,8 @@
           "ViewProps"
         ],
         "sources": [
-          "react-native@0.88.1 declarations",
-          "react-native@0.88.1/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#GestureResponderHandlers"
+          "react-native@0.89.1 declarations",
+          "react-native@0.89.1/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#GestureResponderHandlers"
         ]
       },
       "otherContracts": [],
@@ -25253,8 +23427,8 @@
           "ViewProps"
         ],
         "sources": [
-          "react-native@0.88.1 declarations",
-          "react-native@0.88.1/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#GestureResponderHandlers"
+          "react-native@0.89.1 declarations",
+          "react-native@0.89.1/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#GestureResponderHandlers"
         ]
       },
       "otherContracts": [],
@@ -25409,8 +23583,8 @@
           "ViewProps"
         ],
         "sources": [
-          "react-native@0.88.1 declarations",
-          "react-native@0.88.1/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#GestureResponderHandlers"
+          "react-native@0.89.1 declarations",
+          "react-native@0.89.1/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#GestureResponderHandlers"
         ]
       },
       "otherContracts": [],
@@ -25535,8 +23709,8 @@
           "ViewProps"
         ],
         "sources": [
-          "react-native@0.88.1 declarations",
-          "react-native@0.88.1/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#GestureResponderHandlers"
+          "react-native@0.89.1 declarations",
+          "react-native@0.89.1/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#GestureResponderHandlers"
         ]
       },
       "otherContracts": [],
@@ -25656,8 +23830,8 @@
           "ViewProps"
         ],
         "sources": [
-          "react-native@0.88.1 declarations",
-          "react-native@0.88.1/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#GestureResponderHandlers"
+          "react-native@0.89.1 declarations",
+          "react-native@0.89.1/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#GestureResponderHandlers"
         ]
       },
       "otherContracts": [],
@@ -25766,8 +23940,8 @@
           "ViewProps"
         ],
         "sources": [
-          "react-native@0.88.1 declarations",
-          "react-native@0.88.1/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#GestureResponderHandlers"
+          "react-native@0.89.1 declarations",
+          "react-native@0.89.1/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#GestureResponderHandlers"
         ]
       },
       "otherContracts": [],
@@ -25896,8 +24070,8 @@
           "ViewProps"
         ],
         "sources": [
-          "react-native@0.88.1 declarations",
-          "react-native@0.88.1/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#GestureResponderHandlers"
+          "react-native@0.89.1 declarations",
+          "react-native@0.89.1/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#GestureResponderHandlers"
         ]
       },
       "otherContracts": [],
@@ -26037,8 +24211,8 @@
           "ViewProps"
         ],
         "sources": [
-          "react-native@0.88.1 declarations",
-          "react-native@0.88.1/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#GestureResponderHandlers"
+          "react-native@0.89.1 declarations",
+          "react-native@0.89.1/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#GestureResponderHandlers"
         ]
       },
       "otherContracts": [],
@@ -26212,8 +24386,8 @@
           "ViewProps"
         ],
         "sources": [
-          "react-native@0.88.1 declarations",
-          "react-native@0.88.1/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#GestureResponderHandlers"
+          "react-native@0.89.1 declarations",
+          "react-native@0.89.1/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#GestureResponderHandlers"
         ]
       },
       "otherContracts": [],
@@ -26357,8 +24531,8 @@
           "ViewProps"
         ],
         "sources": [
-          "react-native@0.88.1 declarations",
-          "react-native@0.88.1/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#GestureResponderHandlers"
+          "react-native@0.89.1 declarations",
+          "react-native@0.89.1/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#GestureResponderHandlers"
         ]
       },
       "otherContracts": [],
@@ -26417,7 +24591,7 @@
         "count": 2,
         "from": [],
         "sources": [
-          "react-native@0.88.1 declarations"
+          "react-native@0.89.1 declarations"
         ]
       },
       "otherContracts": [
@@ -26480,7 +24654,7 @@
         "count": 2,
         "from": [],
         "sources": [
-          "react-native@0.88.1 declarations"
+          "react-native@0.89.1 declarations"
         ]
       },
       "otherContracts": [

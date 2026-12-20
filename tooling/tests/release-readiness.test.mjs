@@ -100,11 +100,11 @@ test("stable requires and verifies all sixteen archive hashes, including both is
   await assert.rejects(f.validate(), /exact sixteen/);
 });
 
-test("omitting the NitroUI desktop archive cannot silently restore the older fourteen-package inventory", async t => {
+test("omitting the AppKit archive cannot silently restore the older fourteen-package inventory", async t => {
   const f = fixture(t);
-  rmSync(join(f.artifacts, "nyc-tron-desktop-1.0.0.tgz"));
+  rmSync(join(f.artifacts, "nyc-tron-macos-appkit-1.0.0.tgz"));
   const sums = join(f.artifacts, "SHA256SUMS");
-  writeFileSync(sums, readFileSync(sums, "utf8").split("\n").filter(line => !line.includes("desktop")).join("\n"));
+  writeFileSync(sums, readFileSync(sums, "utf8").split("\n").filter(line => !line.includes("macos-appkit")).join("\n"));
   await assert.rejects(f.validate(), /exact sixteen/);
 });
 
@@ -132,19 +132,19 @@ test("only complete platform acceptance and a live exact owner approval can make
 test("release retains candidate archives before readiness and requires both native desktop hosts plus reference evidence", () => {
   const workflow = readFileSync(new URL("../../.github/workflows/release.yml", import.meta.url), "utf8");
   const needs = workflow.match(/needs: \[([^\]]+)\]/)?.[1].split(",").map(value => value.trim());
-  assert.ok(needs?.includes("windows-native")); assert.ok(needs?.includes("tron-desktop")); assert.ok(needs?.includes("native-feel"));
+  assert.ok(needs?.includes("windows-native")); assert.ok(needs?.includes("macos-appkit")); assert.ok(needs?.includes("native-feel"));
   const archiveStep = workflow.indexOf("name: Retain the candidate archives and checksums");
   const readiness = workflow.indexOf("run: node tooling/release-readiness.mjs");
   assert.ok(archiveStep > 0 && archiveStep < readiness && readiness < workflow.indexOf("gh release create"));
   assert.match(workflow, /name: Retain the readiness result[\s\S]*?if: always\(\)/);
-  for (const name of ["winui-fabric", "tron-desktop", "native-feel-preview"]) {
+  for (const name of ["winui-fabric", "macos-appkit", "native-feel-preview"]) {
     const reusable = readFileSync(new URL("../../.github/workflows/" + name + ".yml", import.meta.url), "utf8");
     assert.match(reusable, /^  workflow_call:/m);
   }
   assert.match(workflow, /name: windows-fabric-tested-package/);
-  assert.match(workflow, /name: tron-desktop-tested-package/);
+  assert.match(workflow, /name: macos-appkit-tested-package/);
   assert.match(workflow, /merge-tested-package\.mjs[^\n]+windows-fluent-fabric/);
-  assert.match(workflow, /merge-tested-package\.mjs[^\n]+desktop/);
+  assert.match(workflow, /merge-tested-package\.mjs[^\n]+macos-appkit/);
 });
 
 test('explicit prerelease library requirement blocks missing proof but never authenticates stable distribution',async t=>{

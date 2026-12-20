@@ -17,9 +17,9 @@ export function libraryFixture(t,{confirmed=true,label='stable',previewOne=false
  const hashes=[], sums=[],v2=usesV2ReleaseInventory(version);
  const workspace=v2?['@nyc-tron/ui',...V2_WORKSPACE_PACKAGE_NAMES.filter(name=>name!=='@nyc-tron/ui')]:
   Array.from({length:14},(_,i)=>'@nyc-tron/'+(i===0?'ui':'example'+i));
- const names=[...workspace,'@nyc-tron/windows-fluent-fabric','@nyc-tron/desktop'];
+ const names=[...workspace,'@nyc-tron/windows-fluent-fabric','@nyc-tron/macos-appkit'];
  for(const [i,name] of names.entries()){
-  const relative=i===workspace.length?'windows-fluent/rnw-fabric':i===workspace.length+1?'nitro-ui/hosts/desktop':v2?name.split('/')[1]:'example'+i;
+  const relative=i===workspace.length?'windows-fluent/rnw-fabric':i===workspace.length+1?'macos-appkit/spark':v2?name.split('/')[1]:'example'+i;
   const symbol=i===0?'Button':'Control',subpath=i===0?'.':'./Control';
   const target='./dist/Control.d.ts',conditions={types:target,default:'./dist/Control.js'};
   const packageManifest={name,private:true,version,exports:{[subpath]:conditions}};
@@ -42,7 +42,7 @@ export function libraryFixture(t,{confirmed=true,label='stable',previewOne=false
   const hash=sha(bytes);
   hashes.push([filename,hash]);sums.push(hash+'  '+filename);
  }
- for(const [i,name] of ['api-signatures.json','api-signatures-windows.json','api-signatures-desktop.json'].entries())write('docs/'+name,records[i]);
+ for(const [i,name] of ['api-signatures.json','api-signatures-windows.json','api-signatures-macos.json'].entries())write('docs/'+name,records[i]);
  write('docs/api-surface.json',{});write('docs/desktop-support.json',{lanes:{macos:{supported:[],struck:[],notVerified:[]},windows:{supported:[],struck:[],notVerified:[]}}});
  write('artifacts/SHA256SUMS',sums.join('\n')+'\n');
  let manifest=generateLibraryManifest({rootDir});

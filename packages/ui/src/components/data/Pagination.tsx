@@ -9,7 +9,7 @@ import {Text,View} from "react-native";
 import {Button} from "../Button.tsx";
 import {Select} from "../Select.tsx";
 import {joinClasses} from "../styles.ts";
-import {pageWindow,type PageWindow} from "./pagination-model.ts";
+import {pageNumberFormatter,pageWindow,type PageWindow} from "./pagination-model.ts";
 
 export interface PaginationLabels {
   /** Landmark name. @default "Pagination" */
@@ -55,10 +55,10 @@ export function Pagination({
   page,pageSize,totalCount,onPageChange,pageSizeOptions,onPageSizeChange,compact=false,locale,labels,disabled=false,className,testID,
 }:PaginationProps){
   const window=pageWindow({page,pageSize,totalCount});
-  const number=new Intl.NumberFormat(locale);
+  const format=pageNumberFormatter(locale);
   const status=compact
-    ?(labels?.page??(w=>`Page ${number.format(w.page)} of ${number.format(w.pageCount)}`))(window)
-    :(labels?.range??(w=>w.totalCount===0?"No rows":`Showing ${number.format(w.first)}–${number.format(w.last)} of ${number.format(w.totalCount)}`))(window);
+    ?(labels?.page??(w=>`Page ${format(w.page)} of ${format(w.pageCount)}`))(window)
+    :(labels?.range??(w=>w.totalCount===0?"No rows":`Showing ${format(w.first)}–${format(w.last)} of ${format(w.totalCount)}`))(window);
   const sizes=pageSizeOptions?.length&&onPageSizeChange&&!compact?pageSizeOptions:undefined;
   return (
     // React Native Web gives every View z-index 0, so the page-size list can only
@@ -70,7 +70,7 @@ export function Pagination({
         {sizes?<View style={{minWidth:144,zIndex:1}}>
           <Select label={labels?.pageSize??"Rows per page"} value={String(pageSize)} disabled={disabled}
             onValueChange={next=>{const size=Number(next);if(size!==pageSize)onPageSizeChange!(size);}}
-            options={sizes.map(size=>({value:String(size),label:number.format(size)}))}/>
+            options={sizes.map(size=>({value:String(size),label:format(size)}))}/>
         </View>:null}
         <Button title={labels?.previous??"Previous"} variant="secondary" size="sm" disabled={disabled||!window.hasPrevious}
           onPress={()=>onPageChange(window.page-1)}/>

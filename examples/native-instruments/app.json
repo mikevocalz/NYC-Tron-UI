@@ -7,6 +7,7 @@
     "orientation": "default",
     "newArchEnabled": true,
     "ios": {
+      "useCocoaPods": true,
       "bundleIdentifier": "com.nyctron.instruments.example",
       "icon": "./assets/icon.png"
     },

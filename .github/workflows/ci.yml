@@ -50,7 +50,7 @@ jobs:
         run: >-
           node tooling/app-identity/launcher-label-check.mjs
           examples/native-instruments/app.json
-          examples/nitro-desktop/macos/config.json
+          examples/macos-appkit/spark/desktop.config.json
           packages/windows-fluent/rnw-fabric/example/app.json
       - name: The check rejects a long name with its measured overflow
         shell: bash
@@ -63,7 +63,7 @@ jobs:
       - name: The packaged bin runs the same check on the examples
         run: |
           node packages/app-identity/scripts/build.mjs "$RUNNER_TEMP/app-identity-dist"
-          node "$RUNNER_TEMP/app-identity-dist/bin/nyc-tron-launcher-check.js" examples/native-instruments/app.json examples/nitro-desktop/macos/config.json packages/windows-fluent/rnw-fabric/example/app.json
+          node "$RUNNER_TEMP/app-identity-dist/bin/nyc-tron-launcher-check.js" examples/native-instruments/app.json examples/macos-appkit/spark/desktop.config.json packages/windows-fluent/rnw-fabric/example/app.json
 
   types:
     name: workspace TypeScript

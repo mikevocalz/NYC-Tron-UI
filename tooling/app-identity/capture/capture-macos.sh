@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Installs the built NitroUI example in /Applications beside a short-named copy
+# Installs the built Spark example in /Applications beside a short-named copy
 # and a long-named copy, launches it, and screenshots the Dock and Launchpad
 # with screencapture. Element frames come from the Accessibility API through
 # System Events when the runner allows it. CI only.

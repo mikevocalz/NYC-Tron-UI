@@ -63,9 +63,9 @@ jobs:
     uses: ./.github/workflows/winui-fabric.yml
     permissions:
       contents: read
-  tron-desktop:
-    name: NitroUI desktop on macOS and Windows
-    uses: ./.github/workflows/tron-desktop.yml
+  macos-appkit:
+    name: AppKit native controls and window lifecycle
+    uses: ./.github/workflows/macos-appkit.yml
     permissions:
       contents: read
   native-feel:
@@ -88,7 +88,7 @@ jobs:
 
   release:
     name: build, test, pack and upload
-    needs: [ci, ui-browser, menu-browser, native-controls, release-consumers, windows-native, tron-desktop, native-feel, kitchen-sink, spatial-browser]
+    needs: [ci, ui-browser, menu-browser, native-controls, release-consumers, windows-native, macos-appkit, native-feel, kitchen-sink, spatial-browser]
     runs-on: ubuntu-24.04
     timeout-minutes: 30
     steps:
@@ -199,17 +199,17 @@ jobs:
         with:
           name: windows-fabric-tested-package
           path: ${{ runner.temp }}/tested-windows
-      - name: Download the tested NitroUI desktop package
+      - name: Download the tested AppKit package
         uses: actions/download-artifact@v4
         with:
-          name: tron-desktop-tested-package
-          path: ${{ runner.temp }}/tested-nitro
+          name: macos-appkit-tested-package
+          path: ${{ runner.temp }}/tested-macos
       - name: Verify and retain the exact tested desktop archives
         env:
           VERSION: ${{ steps.version.outputs.version }}
         run: |
           node tooling/merge-tested-package.mjs "$RUNNER_TEMP/tested-windows" "$RUNNER_TEMP/release" @nyc-tron/windows-fluent-fabric "$VERSION" "$GITHUB_SHA"
-          node tooling/merge-tested-package.mjs "$RUNNER_TEMP/tested-nitro" "$RUNNER_TEMP/release" @nyc-tron/desktop "$VERSION" "$GITHUB_SHA"
+          node tooling/merge-tested-package.mjs "$RUNNER_TEMP/tested-macos" "$RUNNER_TEMP/release" @nyc-tron/macos-appkit "$VERSION" "$GITHUB_SHA"
 
       - name: Download the native producer manifest and checksums
         uses: actions/download-artifact@v4

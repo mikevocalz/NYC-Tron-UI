@@ -1,6 +1,8 @@
 # Desktop and embedded native hosts
 
-Use the [standalone NitroUI desktop host](../../packages/nitro-ui/hosts/desktop/README.md) for new macOS and Windows apps. The dated results below predate this migration and are retained for comparison only.
+Baseline: NYC-Tron main f3cf985c694392edd51d41556fb926bec0910da8. Target: v2/nitro-ui-port. This draft starts work; no implementation or device acceptance is implied by the plan.
+
+Keep existing Windows Fluent/WinUI Fabric and macOS AppKit/Spark implementations until a replacement is verified. NitroUI is not currently a turnkey WinUI, AppKit or Qt renderer.
 
 - Establish native WinUI 3 and AppKit ownership, event loop, native keyboard/mouse, high DPI, menus/toolbars, focus, resize and window lifecycle. Preserve independent RNW and Spark ABI lanes while proving Nitro v1 host integration.
 - Design Linux/Wayland and QNX 8/Qt host integration with real native views (no WebView, Android emulation, or generic unsupported view shim). Reuse react-native-qnx/MarathonOS and existing Qt evidence where compatible, verify exact QNX and Qt toolchain versions in that repository.
@@ -14,7 +16,7 @@ Skills: [build-nitro-modules](https://github.com/mikevocalz/nyc-mon/blob/5ed8cf8
 
 Read [AGENTS](../../AGENTS.md), [NYC-Tron skill](../../skills/nyc-tron-ui/SKILL.md), [native feel](../EXACT_NATIVE_FEEL.md) and [no-ai-slop](https://github.com/mikevocalz/nyc-mon/blob/5ed8cf8322c685c86dbe03f4ac7b801255d1b907/skills/no-ai-slop/SKILL.md) before editing or documenting. Use [impeccable](https://github.com/mikevocalz/nyc-mon/blob/5ed8cf8322c685c86dbe03f4ac7b801255d1b907/skills/impeccable/SKILL.md) for visual and interaction review, [expo-design-system](https://github.com/expo/skills/blob/a857fb5364531d58c6e702b3398acfbf40bbaf4b/plugins/expo/skills/expo-design-system/SKILL.md) (including its native-slop reference) for design drift, and [api-design](https://github.com/mikevocalz/nyc-mon/blob/5ed8cf8322c685c86dbe03f4ac7b801255d1b907/skills/margelo/api-design/SKILL.md) for contract review. Use principal/distinguished native engineers and an independent accessibility and runtime reviewer as workstream roles. Record loaded skill revision and relevant findings with the patch. No claim of a delegated agent, compiled binary, simulator run, or device pass without evidence. No v1 release or npm publication from this branch. Keep the existing public component subpaths, behavior, app-owned tokens, state and third-party notices. General UI belongs to Tron; editor controls belong to Nitro Forge (D10).
 
-## Historical host results, 2026-12-03
+## Host results, 2026-12-03
 
 NitroUI 0.3.0 renders UIKit and Android Views only. Its npm `nitro-ui-macos` and `nitro-ui-desktop` packages are 0.0.0 name reservations, and there is no NitroUI AppKit, WinUI or Qt renderer. The desktop hosts below are therefore the existing adapters, run against the library packed from this branch with `node tooling/pack-release.mjs` (fourteen `@nyc-tron/*` 1.0.0-rc.3 archives). Nothing here moves to a NitroUI host, and no adapter was removed. Nitro pins follow [#98](https://github.com/mikevocalz/NYC-Tron-UI/pull/98) (`.138`); none of these lanes load Nitro v1. One conflict with #98: the AppKit reference installs `react-native-nitro-modules` 0.37.0 through the example's `overrides` for the Spark 0.0.3 lane (React Native macOS 0.83, Expo 55), and #98 says not to ship 0.37.x. No Tron package depends on it; it lives only in the isolated Spark example, which AGENTS.md keeps apart from the Expo 58 graph. `.138` peers `react-native >=0.88.0`, so this lane cannot take it until Spark moves to React Native 0.88. Until then the Spark lane stays on its own pin, and #98 should say so.
 

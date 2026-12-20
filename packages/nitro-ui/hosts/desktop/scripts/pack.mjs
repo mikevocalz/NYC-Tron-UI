@@ -11,8 +11,11 @@ const args = ['pack','--silent','--json','--ignore-scripts','--pack-destination'
 const result = process.env.npm_execpath
   ? execFileSync(process.execPath,[process.env.npm_execpath,...args],{cwd,encoding:'utf8'})
   : execFileSync('npm',args,{cwd,encoding:'utf8'})
-const [{filename,files}] = JSON.parse(result)
+const packed = JSON.parse(result)
 const manifest = JSON.parse(readFileSync(join(cwd,'package.json'),'utf8'))
+// npm 12 indexes packs by package name. Older versions returned an array.
+const {filename,files} = Array.isArray(packed) ? packed[0] : packed[manifest.name]
+if (files.some(({path}) => /(^|\/)(\.build|obj|bin)\//.test(path))) throw new Error('Desktop archive contains build intermediates')
 for (const path of Object.values(manifest.exports).flatMap(entry=>Object.values(entry))) {
   if (!files.some(f=>f.path===path.slice(2))) throw new Error('Missing export '+path)
 }

@@ -29,7 +29,7 @@ const spatialNames = new Set([
 export const V2_WORKSPACE_PACKAGE_NAMES = Object.freeze([...v1Names, ...spatialNames]);
 const desktopPackages = new Map([
   ["@nyc-tron/windows-fluent-fabric", "packages/windows-fluent/rnw-fabric/package.json"],
-  ["@nyc-tron/desktop", "packages/nitro-ui/hosts/desktop/package.json"],
+  ["@nyc-tron/macos-appkit", "packages/macos-appkit/spark/package.json"],
 ]);
 const testedWorkspacePackages = new Set(["@nyc-tron/core", "@nyc-tron/ui"]);
 

@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { mkdirSync, mkdtempSync, readFileSync, readdirSync, symlinkSync, writeFileSync } from "node:fs";
+import { mkdtempSync, readFileSync, readdirSync, symlinkSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join, relative, resolve } from "node:path";
 import { spawnSync } from "node:child_process";
@@ -13,12 +13,12 @@ const root = resolve(fileURLToPath(new URL("../..", import.meta.url)));
 // Each example derives only the formats of the platforms it ships on.
 const examples = {
   "examples/native-instruments": ["android"],
-  "examples/nitro-desktop": ["macos"],
+  "examples/macos-appkit/spark": ["macos"],
   "packages/windows-fluent/rnw-fabric/example": ["windows"],
 };
 const configs = [
   "examples/native-instruments/app.json",
-  "examples/nitro-desktop/macos/config.json",
+  "examples/macos-appkit/spark/desktop.config.json",
   "packages/windows-fluent/rnw-fabric/example/app.json",
 ];
 const targets = JSON.parse(readFileSync(join(root, "tooling/app-identity/launcher-targets.json"), "utf8")).targets;
@@ -96,7 +96,7 @@ for (const [example, formats] of Object.entries(examples)) {
 }
 
 test("derive-icons writes valid ICNS and ICO containers", () => {
-  const icnsFile = "examples/nitro-desktop/assets/icon/macos/AppIcon.icns";
+  const icnsFile = "examples/macos-appkit/spark/assets/icon/macos/AppIcon.icns";
   const icns = containerImages(icnsFile, readFileSync(join(root, icnsFile)));
   assert.equal(icns.length, 11);
   assert.deepEqual(icns.find(([type]) => type === "ic10")[1].width, 1024);
@@ -241,28 +241,24 @@ test("Apple targets are measured with AppKit on macOS and reported NOT RUN elsew
   }
 });
 
-test("NitroUI uses the macOS bundle name even when the SwiftPM product differs", () => {
-  const dir = mkdtempSync(join(tmpdir(), "tron-nitro-label-"));
-  mkdirSync(join(dir, "macos"));
-  const path = join(dir, "macos/config.json");
-  writeFileSync(path, JSON.stringify({ name: "Desktop Lab", product: "TronLab", bundleId: "org.x.y" }));
-  writeFileSync(join(dir, "app.json"), JSON.stringify({ appIdentity: { fullName: "NYC-Tron Desktop Lab", launcherName: "TronLab" } }));
-  const config = describeConfig(path);
-  assert.equal(config.kind, "nitro-macos");
-  assert.equal(config.labels.macos, "Desktop Lab");
-  const { code, output } = run([path]);
+test("the macOS label of a Spark config is its name (the bundle file name), not CFBundleName or CFBundleDisplayName", () => {
+  const dir = mkdtempSync(join(tmpdir(), "tron-spark-label-"));
+  writeFileSync(join(dir, "desktop.config.json"), JSON.stringify({ name: "NYCTronSparkThing", projectId: "X", platforms: ["macos"], macos: { bundleIdentifier: "org.x.y", infoPlist: { CFBundleName: "Tron Spark", CFBundleDisplayName: "Tron Spark" } } }));
+  writeFileSync(join(dir, "app.json"), JSON.stringify({ expo: { extra: { appIdentity: { fullName: "NYC-Tron Spark Thing", launcherName: "Tron Spark" } } } }));
+  assert.equal(describeConfig(join(dir, "desktop.config.json")).labels.macos, "NYCTronSparkThing");
+  const { code, output } = run([join(dir, "desktop.config.json")]);
   assert.equal(code, 1);
-  assert.match(output, /macos launcher label is "Desktop Lab" but appIdentity.launcherName is "TronLab"/);
+  assert.match(output, /macos launcher label is "NYCTronSparkThing" but appIdentity.launcherName is "Tron Spark"/);
 });
 
-test("the NitroUI example name fits the macOS Launchpad box and a long name does not", { skip: process.platform !== "darwin" && "AppKit needs macOS" }, () => {
-  const fits = checkLabels([{ source: "test", platform: "macos", label: "TronLab" }]).find((r) => r.target === "macos-launchpad");
+test("the Spark example name fits the macOS Launchpad box and the old name does not", { skip: process.platform !== "darwin" && "AppKit needs macOS" }, () => {
+  const fits = checkLabels([{ source: "test", platform: "macos", label: "TronAppKit" }]).find((r) => r.target === "macos-launchpad");
   assert.equal(fits.status, "PASS", JSON.stringify(fits));
-  const long = checkLabels([{ source: "test", platform: "macos", label: "NYCTronDesktopReference" }]).find((r) => r.target === "macos-launchpad");
+  const long = checkLabels([{ source: "test", platform: "macos", label: "NYCTronAppKitReference" }]).find((r) => r.target === "macos-launchpad");
   assert.equal(long.status, "OVERFLOW");
-  assert.equal(long.label, "NYCTronDesktopReference");
+  assert.equal(long.label, "NYCTronAppKitReference");
   assert.ok(long.overflow > 40, `overflow ${long.overflow}`);
-  const { code, output } = run(["--name", "NYCTronDesktopReference", "--platforms", "macos"]);
+  const { code, output } = run(["--name", "NYCTronAppKitReference", "--platforms", "macos"]);
   assert.equal(code, 1);
-  assert.match(output, /OVERFLOW\s+macos-launchpad\s+"NYCTronDesktopReference"\s+[\d.]+ pt in a 94\.5 pt box: over by [\d.]+ pt/);
+  assert.match(output, /OVERFLOW\s+macos-launchpad\s+"NYCTronAppKitReference"\s+[\d.]+ pt in a 94\.5 pt box: over by [\d.]+ pt/);
 });

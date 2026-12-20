@@ -1,7 +1,9 @@
-// Turns a prepared RNW consumer into the
+// Turns an already prepared desktop lane consumer (the RNW 0.85 consumer from
+// packages/windows-fluent/rnw-fabric/scripts/prepare-consumer.mjs, or the
+// Spark consumer from tooling/macos-appkit/prepare-consumer.mjs) into the
 // @nyc-tron/ui coverage harness app for gate T4.
 //
-//   node tooling/desktop-lane/prepare-ui-coverage.mjs <consumer-dir> <ui-archive.tgz> --lane windows
+//   node tooling/desktop-lane/prepare-ui-coverage.mjs <consumer-dir> <ui-archive.tgz> --lane windows|macos
 //     --props <props.json> [--install extract|npm] [--only <export subpath>]
 //
 // It never edits repository files. In the consumer copy it:
@@ -36,8 +38,8 @@ const installIndex = process.argv.indexOf("--install");
 const installMode = installIndex > 0 ? process.argv[installIndex + 1] : "extract";
 const onlyIndex = process.argv.indexOf("--only");
 const only = onlyIndex > 0 ? process.argv[onlyIndex + 1] : undefined;
-if (!consumerArgument || !archiveArgument || lane !== "windows" || !propsFile || !["extract", "npm"].includes(installMode) || (onlyIndex > 0 && !only)) {
-  throw new Error("Usage: prepare-ui-coverage.mjs <consumer-dir> <ui-archive.tgz> --lane windows --props <props.json> [--install extract|npm] [--only <export subpath>]");
+if (!consumerArgument || !archiveArgument || !["windows", "macos"].includes(lane) || !propsFile || !["extract", "npm"].includes(installMode) || (onlyIndex > 0 && !only)) {
+  throw new Error("Usage: prepare-ui-coverage.mjs <consumer-dir> <ui-archive.tgz> --lane windows|macos --props <props.json> [--install extract|npm] [--only <export subpath>]");
 }
 const consumer = resolve(consumerArgument), archive = resolve(archiveArgument);
 const coverage = join(consumer, "tron-ui-coverage");
@@ -117,13 +119,31 @@ copyFileSync(join(here, "metro-config-wrapper.cjs"), metroConfig);
 rmSync(join(coverage, "resolution.jsonl"), { force: true });
 
 // 4. Root component.
-const entryFile = "index.js";
+let entryFile;
+if (lane === "windows") {
+  entryFile = "index.js";
   writeFileSync(join(consumer, entryFile), [
     'import { AppRegistry } from "react-native";',
     'import { TronUiCoverage } from "./tron-ui-coverage/harness.js";',
     'AppRegistry.registerComponent("NYCTronWindowsExample", () => TronUiCoverage);',
     "",
   ].join("\n"));
+} else {
+  entryFile = "index.ts";
+  writeFileSync(join(consumer, entryFile), [
+    "require('@legendapp/spark/runtime-entry');",
+    "if (!(globalThis as { __THREADED_RUNTIME_ENV__?: boolean }).__THREADED_RUNTIME_ENV__) {",
+    "  const { registerRootComponent } = require('expo');",
+    "  const { TronUiCoverage } = require('./tron-ui-coverage/harness.js');",
+    "  registerRootComponent(TronUiCoverage);",
+    "}",
+    "// Spark selects native modules from the Metro graph, and the acceptance",
+    "// driver links against the AppKit adapter's native code. Keep the reference",
+    "// app in the graph without running it.",
+    "if ((globalThis as { __TRON_UI_COVERAGE_NEVER__?: boolean }).__TRON_UI_COVERAGE_NEVER__) require('./App');",
+    "",
+  ].join("\n"));
+}
 
 const runtime = name => {
   const path = join(consumer, "node_modules", name, "package.json");
@@ -133,7 +153,7 @@ const preparation = {
   schema: 1, lane, entryFile,
   props: { file: "props.json", sha256: sha256(readFileSync(resolve(propsFile))), rule: props.rule },
   ui: { version: ui.version, archive: archive.split(/[\\/]/).pop(), sha256: sha256(readFileSync(archive)), installedWith },
-  runtime: Object.fromEntries(["react", "react-native", "react-native-windows", "expo", "zustand", "@nyc-tron/core"].map(name => [name, runtime(name)])),
+  runtime: Object.fromEntries(["react", "react-native", "react-native-windows", "react-native-macos", "@legendapp/spark", "expo", "zustand", "@nyc-tron/core"].map(name => [name, runtime(name)])),
   exports: model.entries.length,
   ...(only ? { only } : {}),
   bareSpecifiers: model.bare,

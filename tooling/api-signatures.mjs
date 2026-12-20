@@ -66,7 +66,7 @@ export function collectApiSignatures(packageDirectories = workspacePackageDirect
   const program = ts.createProgram([...new Set(entries.map(entry => entry.file))], {
     target: ts.ScriptTarget.ES2022, module: ts.ModuleKind.ESNext,
     moduleResolution: ts.ModuleResolutionKind.Bundler, jsx: ts.JsxEmit.ReactJSX,
-    strict: true, skipLibCheck: true, declaration: true, emitDeclarationOnly: true, allowImportingTsExtensions: true,
+    strict: true, skipLibCheck: true, noEmit: true, allowImportingTsExtensions: true,
     types: [],
   });
   const syntax = program.getSyntacticDiagnostics();
@@ -74,23 +74,6 @@ export function collectApiSignatures(packageDirectories = workspacePackageDirect
     getCurrentDirectory: () => root, getCanonicalFileName: file => file, getNewLine: () => "\n",
   }));
   const checker = program.getTypeChecker();
-  // Source-distributed peers expose TS/TSX. Record just their declarations,
-  // never executable bodies or implementation details from the installed package.
-  const emitted = new Map();
-  let peer;
-  function externalSignature(declaration, name) {
-    const source = declaration.getSourceFile();
-    if (source.isDeclarationFile || ts.isTypeAliasDeclaration(declaration) || ts.isInterfaceDeclaration(declaration)) return normalized(declaration);
-    if (!emitted.has(source)) {
-      peer ??= ts.createProgram(program.getSourceFiles().filter(s => !s.isDeclarationFile).map(s => s.fileName), program.getCompilerOptions());
-      peer.emit(peer.getSourceFile(source.fileName), (file, text) => {
-        if (file.endsWith(".d.ts")) emitted.set(source, ts.createSourceFile(file, text, ts.ScriptTarget.Latest, true));
-      }, undefined, true);
-    }
-    const statement = emitted.get(source)?.statements.find(node => declarationName(node) === declarationName(topLevel(declaration)));
-    if (statement) return normalized(statement);
-    throw new Error("Missing public type declaration for " + name + " in " + source.fileName);
-  }
   const declarations = new Map(), externalTypes = new Map(), pending = [], visitedNodes = new Set();
   const ownerFor = file => owners.find(owner => file.startsWith(owner.directory + sep) &&
     !relative(owner.directory, file).split(sep).includes("node_modules"));
@@ -113,11 +96,6 @@ export function collectApiSignatures(packageDirectories = workspacePackageDirect
       const manifestFile = join(directory, "package.json");
       if (existsSync(manifestFile)) {
         const manifest = readJSON(manifestFile);
-        // Nested type-only ESM/CJS boundaries share the enclosing package identity.
-        if (Object.keys(manifest).length === 1 && ["module", "commonjs"].includes(manifest.type) && dirname(directory) !== directory) {
-          directory = dirname(directory);
-          continue;
-        }
         const dependency = { name: manifest.name, version: manifest.version, file: slash(relative(directory, file)) };
         if (!dependency.name || !dependency.version) throw new Error("Unidentified public type dependency " + file);
         dependencyCache.set(file, dependency);
@@ -178,7 +156,7 @@ export function collectApiSignatures(packageDirectories = workspacePackageDirect
         // Module/namespace boundaries are identified without expanding the
         // entire React/TypeScript standard library into this package's API.
         if (!ts.isSourceFile(declaration) && !ts.isModuleDeclaration(declaration)) {
-          const signature = externalSignature(declaration, name);
+          const signature = normalized(declaration);
           const values = externalTypes.get(id).signatures;
           if (!values.includes(signature)) values.push(signature);
         }

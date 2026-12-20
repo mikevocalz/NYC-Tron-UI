@@ -102,8 +102,6 @@ export function declarationClassifier(snapshot, ts) {
     const symbol = checker.getExportSymbolOfSymbol(local);
     if (!(symbol.flags & ts.SymbolFlags.Value)) return { kind: 'excluded', reason: 'type-only declaration' };
     const declaration = symbol.valueDeclaration ?? symbol.declarations[0], type = checker.getTypeOfSymbolAtLocation(symbol, declaration);
-    // The split navigator exposes .Navigator and .Screen, and is not itself callable.
-    if (id === '@nyc-tron/desktop/dist/src/SplitView.d.ts#SplitView' && declaration.getText().includes('TypedNavigator<')) return { kind: 'excluded', reason: 'typed navigator object' };
     if (/^[A-Z]/.test(candidateName) && type.flags & (ts.TypeFlags.Any | ts.TypeFlags.Unknown)) fail('unresolved or any-valued component candidate needs explicit review: ' + id);
     const calls = type.getCallSignatures(), constructs = type.getConstructSignatures();
     if (!calls.length && !constructs.length) return { kind: 'excluded', reason: 'non-callable exported value' };
@@ -114,10 +112,6 @@ export function declarationClassifier(snapshot, ts) {
       return !!checker.getPropertyOfType(value, '__tronReactElement');
     };
     if (calls.some(s => renderable(checker.getReturnTypeOfSignature(s)))) return { kind: 'component', reason: 'semantic callable returns an explicit React element/node type' };
-    if (/^@nyc-tron\/desktop\/dist\/src\/(KeyboardShortcuts|macos|WindowsServices)\.d\.ts#(KeyboardShortcuts|MenuBar|SystemTray)$/.test(id) &&
-        calls.some(s => checker.getReturnTypeOfSignature(s).flags & ts.TypeFlags.Null)) {
-      return { kind: 'component', reason: 'reviewed headless React component registering native desktop effects' };
-    }
     let unresolvedRender = false;
     if (constructs.some(s => {
       const instance = checker.getReturnTypeOfSignature(s), render = checker.getPropertyOfType(instance, 'render');
@@ -138,7 +132,7 @@ export function declarationClassifier(snapshot, ts) {
 export function packageDirectories(rootDir) {
   const base = join(rootDir, 'packages');
   return readdirSync(base, { withFileTypes: true }).filter(e => e.isDirectory() && existsSync(join(base, e.name, 'package.json'))).map(e => join(base, e.name))
-    .concat([join(base, 'windows-fluent/rnw-fabric'), join(base, 'nitro-ui/hosts/desktop')]).sort(compare);
+    .concat([join(base, 'windows-fluent/rnw-fabric'), join(base, 'macos-appkit/spark')]).sort(compare);
 }
 
 function platforms(exposures, desktop) {
@@ -164,7 +158,7 @@ function platforms(exposures, desktop) {
 }
 
 export function generateLibraryManifest({ rootDir = root, ts = loadCompiler(), snapshots } = {}) {
-  const files = snapshots ?? ['docs/api-signatures.json', 'docs/api-signatures-windows.json', 'docs/api-signatures-desktop.json'];
+  const files = snapshots ?? ['docs/api-signatures.json', 'docs/api-signatures-windows.json', 'docs/api-signatures-macos.json'];
   const records = files.map(file => ({ file, snapshot: json(join(rootDir, file)) }));
   const owners = new Map(packageDirectories(rootDir).map(directory => { const manifest = json(join(directory, 'package.json')); return [manifest.name, { directory, manifest }]; }));
   const surface = json(join(rootDir, 'docs/api-surface.json')), desktop = json(join(rootDir, 'docs/desktop-support.json'));
@@ -187,20 +181,14 @@ export function generateLibraryManifest({ rootDir = root, ts = loadCompiler(), s
         for (const variant of variants) {
         if (JSON.stringify(variant.conditions) !== JSON.stringify(owner.manifest.exports[subpath])) fail('export condition drift for ' + name + subpath);
         for (const [symbol, ids] of Object.entries(variant.symbols)) for (const id of ids) {
-          const external = snapshot.externalTypes[id];
-          const nitro = name === '@nyc-tron/desktop' && ['nitro-ui-desktop', 'nitro-ui-renderer'].includes(external?.package);
-          const control = nitro && subpath === './macos/controls' && external.signatures.some(s => /^export (?:declare )?function .*\): .*Element;/.test(s));
-          if (!snapshot.declarations[id] && !control) {
-            if (nitro && ['DesktopClipboard','DesktopNotifications','DesktopShortcuts','useDesktopInteraction','DesktopApp','DesktopDialog','DesktopMenu','DesktopWindow','DesktopWindowManager','SystemShell','addWindowDragRegion','attachDesktopInteraction'].includes(symbol)) {
-              exclusions.push({ package: name, subpath, symbol, declaration: id, reason: 'native desktop service, hook or imperative helper' });
-              continue;
-            }
+          if (!snapshot.declarations[id]) {
+            const external = snapshot.externalTypes[id];
             const parsed = external && ts.createSourceFile('external.d.ts', external.signatures.join('\n'), ts.ScriptTarget.Latest, true);
             if (!parsed?.statements.length || !parsed.statements.every(s => ts.isInterfaceDeclaration(s) || ts.isTypeAliasDeclaration(s))) fail('external value re-export requires component classification: ' + id);
             exclusions.push({ package: name, subpath, symbol, declaration: id, reason: 'external type-only declaration; not a React component value' });
             continue;
           }
-          const classification = control ? {kind: 'component', reason: 'Nitro native control returning a JSX element'} : classify(id, symbol), exposure = { package: name, importPath: name + (subpath === '.' ? '' : subpath.slice(1)), subpath, symbol, target: variant.target, snapshot: file };
+          const classification = classify(id, symbol), exposure = { package: name, importPath: name + (subpath === '.' ? '' : subpath.slice(1)), subpath, symbol, target: variant.target, snapshot: file };
           if (classification.kind === 'excluded') { exclusions.push({ ...exposure, declaration: id, reason: classification.reason }); continue; }
           if (!/^[A-Z]/.test(symbol) && symbol !== 'default') { exclusions.push({ ...exposure, declaration: id, reason: 'lowercase render helper; not an exported React component name' }); continue; }
           if (!components.has(id)) components.set(id, { id, exposures: [], classification: classification.reason });
@@ -297,12 +285,6 @@ export function applyStabilityReview(manifest, review) {
   if ((scope?.proposalSha256 ?? approval.proposalSha256) !== digest) fail('stability review is for a different export/proposal list');
   if (!approval.labels || typeof approval.labels !== 'object' || Array.isArray(approval.labels)) fail('invalid stability labels');
   const labels = { ...approval.labels };
-  const retired = scope?.retiredPreviewExports ?? [];
-  if (!Array.isArray(retired)) fail("invalid retired preview list");
-  for (const id of retired) {
-    if (typeof id !== "string" || labels[id] !== "preview" || manifest.components.some(c => c.id === id)) fail("only absent preview exports may be retired");
-    delete labels[id];
-  }
   if (scope) {
     if (!Array.isArray(scope.exports) || scope.exports.length === 0) fail('v2 stability scope needs explicit preview exports');
     for (const id of scope.exports) {

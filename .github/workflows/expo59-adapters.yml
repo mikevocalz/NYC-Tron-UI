@@ -37,8 +37,6 @@ permissions:
 jobs:
   installed-ui:
     uses: ./.github/workflows/kitchen-sink.yml
-    with:
-      qualification: true
 
   candidate:
     runs-on: ubuntu-24.04

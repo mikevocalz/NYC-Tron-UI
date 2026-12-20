@@ -47,9 +47,6 @@ export function generateCrossReference(ledger, { rootDir = root, migration = jso
       exports.get(source).add(manifest.name + (subpath === '.' ? '' : subpath.slice(1)));
     }
   }
-  // The frozen ledger records W-03 against the retired window chrome source.
-  // Resolve the new public entry from its manifest, without rewriting that ledger.
-  const desktop = json(join(rootDir, 'packages/nitro-ui/hosts/desktop/package.json'));
   const moved = movedImports(migration, exports);
   const rows = {}, ids = new Set();
   for (const [kind, list] of [['baseline', ledger.components], ['addition', ledger.additions]]) for (const row of list) {
@@ -57,9 +54,6 @@ export function generateCrossReference(ledger, { rootDir = root, migration = jso
     ids.add(row.id);
     const targets = row.sourceCandidates.map(source => sourcePath(source).replace('/src/', '/dist/').replace(/\.tsx?$/, '.js'));
     const imports = [...new Set(targets.flatMap(target => [...(exports.get(target) ?? []), ...(moved.get(target)?.tron ?? [])]))].sort();
-    if (row.id === 'W-03' && row.name === 'MacOSWindowChrome' && !imports.length && desktop.exports['./macos/services']) {
-      imports.push(desktop.name + '/macos/services');
-    }
     const forgeImports = [...new Set(targets.flatMap(target => [...(moved.get(target)?.forge ?? [])]))].sort();
     if (row.libraryScope && ['implemented', 'partial'].includes(row.implementationReview) && !imports.length && !forgeImports.length) throw new Error('No public import for local lookup row ' + row.id);
     rows[row.id] = { name: row.name, kind, importPaths: imports,

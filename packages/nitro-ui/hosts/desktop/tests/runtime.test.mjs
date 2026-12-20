@@ -29,3 +29,13 @@ for (const target of ['macos','windows']) {
     assert.throws(()=>checkRuntime(root,target),/expected/)
   })
 }
+
+test('the two standalone hosts resolve the desktop package core version', async () => {
+  const {readFileSync} = await import('node:fs')
+  const manifest = JSON.parse(readFileSync(new URL('../package.json', import.meta.url), 'utf8'))
+  const core = manifest.peerDependencies['nitro-core']
+  assert.equal(manifest.devDependencies['nitro-core'],core)
+  assert.equal(manifest.overrides['nitro-core'],core)
+  assert.equal(manifest.overrides.nitrogen,core)
+  for (const target of ['macos','windows']) assert.equal(dependencies(target)['nitro-core'],core)
+})

@@ -2,8 +2,6 @@
 
 **Themeable, independently maintained UI for React Native and Expo on iOS, Android and web, with isolated Windows and macOS adapters under native acceptance.**
 
-[Desktop preview](packages/nitro-ui/hosts/desktop/README.md) covers NitroUI for macOS and Windows, the AppKit grid and the WinUI controls.
-
 This library is extracted from the NYC-MON / NeonBlade UI work and the
 independent layout work in NYC-MON, Moyo Learn, the universal spatial starter and
 Nitro Forge. **The app owns the theme; NYC-Tron owns accessible component behavior
@@ -14,8 +12,8 @@ and documented platform contracts.** No NYC-MON palette is imposed on consumers.
 > The latest v1 tag is [v1.0.0-rc.3](https://github.com/mikevocalz/NYC-Tron-UI/tree/v1.0.0-rc.3).
 > The [v2 release](docs/v2/release-archives.md) requires 21 verified archives
 > and SHA256SUMS. Packages ship through GitHub Releases and remain private on npm.
-> [Expo 59 tests](docs/v2/expo59-adapter-qualification.md) run separately from
-> the default Expo 58 workspace. [NitroUI](docs/v2/nitro-foundation.md) stays
+> The workspace and [native adapter tests](docs/v2/expo59-adapter-qualification.md)
+> target Expo SDK 59 only. [NitroUI](docs/v2/nitro-foundation.md) stays
 > a separate host. Editor controls ship from Nitro Forge under
 > [D10](docs/V1_DECISIONS.md#d10-editor-controls-move-to-nitro-forge).
 
@@ -192,9 +190,9 @@ See [Architecture](docs/ARCHITECTURE.md), [Component ownership](docs/COMPONENT_O
 | `@nyc-tron/icons` | Supported | Original 24px outline/filled icon catalog with native and web renderers |
 | `@nyc-tron/panes` | Supported | Master/Detail/Inspector host over `@nyc-tron/core/pane-plan` |
 | `@nyc-tron/ui` | Supported | React Native components and independent per-component subpaths; inventory in `docs/api-surface.json` |
-| `@nyc-tron/expo-controls` | Supported | Expo 58 SwiftUI/Compose picker, action menus, popovers and tooltips |
+| `@nyc-tron/expo-controls` | Supported | Expo 59 SwiftUI/Compose picker, action menus, popovers and tooltips |
 | `@nyc-tron/native-controls` | Supported | SwiftUI and Jetpack Compose instruments (ArcKnob, XYPad, Display P3 disc, video player) |
-| `@nyc-tron/native-navigation` | Supported | Expo SDK 58 navigation rail: Material3 NavigationRail on Android, SwiftUI on iOS |
+| `@nyc-tron/native-navigation` | Supported | Expo SDK 59 navigation rail: Material3 NavigationRail on Android, SwiftUI on iOS |
 | `@nyc-tron/hardware-keys` | Supported | Hardware keyboard shortcuts: `UIKeyCommand` on iOS, unhandled `KeyEvent` listeners on Android, `document` keydown on web |
 | `@nyc-tron/platform-services` | Supported; media decoding experimental | Haptics, document picking and sharing, audio session lifecycle, checkpoints, media decoding |
 | `@nyc-tron/reserved-regions` | Supported | Fold and hinge geometry: Jetpack WindowManager on Android, `UIView.reservedRegions` on iOS 27.1+, Viewport Segments on web |
@@ -204,7 +202,7 @@ See [Architecture](docs/ARCHITECTURE.md), [Component ownership](docs/COMPONENT_O
 | `@nyc-tron/app-identity` | Stable (see D8 in [v1 decisions](docs/V1_DECISIONS.md)) | Node command-line tools: `nyc-tron-launcher-check` fails a launcher name wider than the measured label box; `nyc-tron-derive-icons` writes every launcher icon format from one 1024 px PNG. See [App identity](docs/APP_IDENTITY.md) |
 
 The two Windows packages sit on the React Native 0.85 lane and cannot be
-installed in the same app as the React Native 0.88 packages. See
+installed in the same app as the React Native 0.89 packages. See
 [Support policy](docs/SUPPORT.md).
 
 ## Installing from a release
@@ -238,7 +236,7 @@ because a tarball cannot fetch `@nyc-tron/*` from a registry: `@nyc-tron/panes`
 needs `@nyc-tron/core` from the same release listed next to it. Workspace package
 exports point at compiled `dist/*.js` and `dist/*.d.ts`. The isolated Windows
 Fabric adapter also ships its typed native codegen source, which RNW needs when
-building its host; it belongs in an RNW 0.85 app, separate from Expo 58.
+building its host; it belongs in an RNW 0.85 app, separate from Expo 59.
 
 Peers: `react` and `react-native` are required by `ui`, `panes` and
 `native-controls`. `panes` also needs `zustand`. `native-controls` needs
@@ -283,7 +281,7 @@ ignores the flag. Do not use `npx expo install` with tarball URLs: with
 Expo CLI 58 and npm 12 it fails with `EALLOWREMOTE` and writes an
 `"undefined"` key into `package.json`.
 
-**New app.** `npx create-expo-app@latest my-app --template blank-typescript`,
+**New app.** `npx create-expo-app@5.0.0 my-app --template blank-typescript@59.0.5`,
 run the command above in `my-app`, then render a component:
 
 ```tsx
@@ -294,31 +292,61 @@ export default function App() {
 }
 ```
 
-**Existing app.** Run the same command in the app and add a screen that
-imports from `@nyc-tron/ui`. The command changes only `package.json` and
-`package-lock.json`. If the app uses Expo Router's `NativeTabs` (the default
-SDK 58 template does), a new route file is not shown on iOS and Android until
-the tab layout has a `NativeTabs.Trigger` for it; that is app code, not
-something the install does. The web layout needs nothing. An app from the default Expo SDK 58 template keeps the
-`react-native-gesture-handler` 3.3.x that Expo pins: from this commit,
-`@nyc-tron/ui` declares the optional peer `>=3.3.0 <4`
-([V1_DECISIONS](docs/V1_DECISIONS.md) D5, decision 1). The `v1.0.0-rc.1`
-tarballs still declare `>=3.4.0 <4` and fail this step with `ERESOLVE`; with
-them, run `npx expo install react-native-gesture-handler@^3.4.0` first.
+**Existing app.** Use an Expo SDK 59 app. The install checks use
+`default@59.0.5` and `blank-typescript@59.0.5`, both with React Native 0.89.1.
+Run the same install command and add a screen importing from `@nyc-tron/ui`.
+With Expo Router's `NativeTabs`, add a `NativeTabs.Trigger` for the screen on
+iOS and Android. The web layout needs no change. Keep the default template's
+gesture handler. A separate [minimum peer check](.github/workflows/gesture-handler-floor.yml)
+exercises 3.3.x on SDK 59.
 
-### Desktop apps on macOS and Windows
+**NitroUI desktop preview.** The [standalone desktop lab](packages/nitro-ui/hosts/desktop/README.md)
+builds a separate Mac or Windows app from the same local archive. Keep it outside
+the React Native workspace. It has its own runtime checks and is excluded from the
+stable release inventory.
 
-Use the [NitroUI desktop package](packages/nitro-ui/hosts/desktop/README.md) for new desktop apps. It renders AppKit on macOS and WinUI on Windows. Each generated app has a standalone dependency tree. Use Node 24 and Bun 1.4.5.
+**Desktop app (Spark or React Native Windows).** Spark 0.0.11 ships React
+Native 0.83.10 and React Native Windows 0.85 ships 0.85.3, below
+`@nyc-tron/ui`'s `react-native >=0.88` floor. The desktop lanes are below
+ui's React Native floor; only components on the lane's
+[support list](docs/SUPPORT.md#desktop-support-list) are supported. Add this
+override to the app's `package.json`, then run the same command:
 
-```sh
-cd packages/nitro-ui/hosts/desktop
-npm ci --ignore-scripts --legacy-peer-deps
-npm run build
+```json
+"overrides": { "@nyc-tron/ui": { "react-native": "$react-native" } }
 ```
 
-On macOS run `npm run desktop -- macos ../TronLab`. On Windows run `npm run desktop -- windows ../TronLab`. Choose a new directory outside the workspace for an independent project. The npm command installs development tools only. Bun installs the app and the generator verifies each runtime pin. Check `runtime.json` for the installed versions and archive hash.
+The override applies only to `@nyc-tron/ui`'s `react-native` peer and
+points it at the app's own `react-native` dependency. Do not use
+`--legacy-peer-deps`, which drops every peer check in the tree.
 
-The independent React Native Windows 0.85 consumer of `@nyc-tron/ui` still requires its [scoped peer override](docs/SUPPORT.md#expo-install-paths). The NitroUI app does not use that override.
+`@nyc-tron/ui` needs no config plugin. Native projects come from
+`npx expo prebuild` (or `npx expo run:ios` / `run:android`, which prebuild
+first); no native file is edited by hand. The
+[install-paths workflow](.github/workflows/install-paths.yml) runs both paths
+on clean runners for web, the iOS simulator and the Android emulator, and the
+desktop install in the Spark and React Native Windows lanes, where the native
+app renders `Button`.
+
+### macOS through Spark: three ways to run
+
+The AppKit lane follows Legend Spark's model
+([overview](https://legend.so/spark/overview/)). Spark 0.0.11 requires Expo
+55.0.32 and React Native 0.83.10, so `@nyc-tron/ui` (React Native `>=0.88`)
+installs only with the scoped override above, and only the components in the
+[desktop support list](docs/SUPPORT.md#desktop-support-list) are supported.
+
+| Mode | Command | Use it when |
+|---|---|---|
+| Prebuilt Spark Runner, Fast Refresh | `npm run macos` (`spark dev`) | The app uses only JavaScript and the native modules Spark's Runner already contains. No Xcode build. |
+| Custom development build | `npx --no-install spark build --dev --platform macos` | The app adds native modules such as `@nyc-tron/macos-appkit`, helper executables or URL/document associations. Still served by Metro with Fast Refresh. |
+| Standalone app | `npm run build`, then `npm run package` to sign and notarize | Release: JavaScript embedded, only the native modules production needs. |
+
+Spark checks the project's native requirements against the selected runtime
+and offers to build a development runtime instead of loading an
+incompatible one. Native settings come from `desktop.config.json` and config
+plugins; [examples/macos-appkit/spark](examples/macos-appkit/spark) commits no
+`macos/` project.
 
 ## Licensing
 

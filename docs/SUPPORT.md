@@ -11,7 +11,8 @@ library, owns its application acceptance program and, since
 editor controls as `@nitro-forge/editor-controls`.
 
 The new library gate will require iOS, Android and web evidence for components
-confirmed `stable`. Historical desktop measurements remain below. The [Nitro desktop matrix](../packages/nitro-ui/hosts/desktop/README.md) covers new apps. visionOS, Quest, PICO and physical-hardware scenarios are
+confirmed `stable`. macOS (Spark) and Windows (RNW) retain their measured support
+lists below. visionOS, Quest, PICO and physical-hardware scenarios are
 "not verified for 1.0.0". These are the D9 defaults for the separate gate change;
 the manifest and gate migration are pending. Existing evidence remains bounded
 by the commit and runtime in the [verification report](completion/reports/V1-RELEASE-GATES.md).
@@ -27,7 +28,7 @@ means there is no sufficient recorded evidence for that platform or scenario.
 | iOS SwiftUI and Android Compose | Actual clean-consumer native compilation and media/UI runtime gates are mandatory. Read their exact candidate receipts; a compile alone does not establish native behavior or physical-device acceptance. |
 | Windows Fluent/Fabric adapter | The earlier NavigationView consumer passed native compilation, deployment and keyboard UI Automation in the RNW 0.85 lane. The new navigation transport and native window owner have their own installed-tarball gate; earlier runs do not validate these additions. This does not establish the RN 0.88 UI package on Windows, Narrator speech or physical input. |
 | XR and Muse integration | Forge's optional Viro presentation adapter and observed Muse pose provider are implemented at pinned revisions. Their physical visionOS/Quest/PICO runtime and input/performance acceptance remain unverified. |
-| Desktop | `@nyc-tron/desktop` uses AppKit and WinUI through NitroUI. Preview only. |
+| AppKit/macOS adapter | Independent `@nyc-tron/macos-appkit` exports wrap Spark's native AppKit controls and window owner. An isolated consumer verifies package installation, native control classes and window lifecycle. Source and controller tests remain distinct from that native result and physical input/VoiceOver acceptance. |
 | Native desktop windows | Windows and AppKit adapters drive the existing peer-free window registry with native create/close/focus/minimize/restore and display geometry. Each app owns its documents and close/drop decisions. Actual cross-window drag gestures and hardware display changes require their own evidence. |
 
 The existing overlay proof is historical evidence for its own targets and
@@ -40,13 +41,16 @@ source coverage alone does not establish stable readiness.
 
 | Lane | React Native | Packages |
 |---|---|---|
-| Expo SDK 58 | 0.88 | `ui`, `expo-controls`, `native-controls`, `native-navigation`, `native-charts`, `hardware-keys`, `platform-services`, `reserved-regions` |
+| Expo SDK 59 | 0.89.1 | [UI](v2/expo59-ui-supplement.md), [native adapters](v2/expo59-adapter-qualification.md), hardware keys, platform services and reserved regions |
 | React Native Windows 0.85 | 0.85.3 | `windows-fluent-fabric` (peers pin `react-native` `0.85.3` and `react-native-windows` `0.85.0`) |
-| NitroUI 0.6.1 | No React Native | React 19.3.0 with macOS or Windows host 0.0.10 |
+| Spark 0.0.11 / Expo SDK 55 | 0.83.10, React Native macOS 0.83.0 | `macos-appkit` (React 19.2.0, Expo 55.0.32, Nitro Modules 0.37.0) |
 
 These runtime lanes cannot share one React Native installation.
 `@nyc-tron/ui` requires `react-native >=0.88.0`; `windows-fluent-fabric` pins
-`react-native` `0.85.3`. Create standalone desktop apps outside the Expo dependency tree.
+`react-native` `0.85.3`, and `macos-appkit` pins `0.83.10`. The Expo consumer
+installer rejects both incompatible desktop adapters. Spark's Nitro 0.37.0
+stays in its isolated package and is not an upgrade or downgrade of the Expo 59
+or Forge Nitro v1 hosts.
 
 Shared policies and compatible packages keep explicit boundaries:
 
@@ -69,6 +73,12 @@ on clean GitHub runners. The one command is in the
 workflow packs core and ui from the checked-out commit; a manual run can
 install a release's tarballs instead.
 
+Both install paths use SDK 59 templates at 59.0.5. The default app keeps
+its own gesture handler. The [minimum peer job](../.github/workflows/gesture-handler-floor.yml)
+sets up 3.3.x before installing Tron. Check the current run for native evidence.
+
+### Historical install results
+
 Run [43438355006](https://github.com/mikevocalz/NYC-Tron-UI/actions/runs/43438355006)
 (8f62ec3: main a6ac0b1 plus this branch; Node 24.19.0, `create-expo-app`
 5.0.0, Expo 58.0.25, React Native 0.88.1). All nine jobs passed:
@@ -78,6 +88,7 @@ Run [43438355006](https://github.com/mikevocalz/NYC-Tron-UI/actions/runs/4343835
 | Web | Pass: Button pressed twice in Chromium, `Pressed 2 times` | Pass: install with the template's gesture handler 3.3.0 kept, Button pressed twice, and a `GestureHandlerDrag` route pressed twice |
 | iOS simulator | Pass: Release build, Maestro tapped `tron-button` and saw `Pressed 1 times` | Pass: same flow, opened from the template's Home by deep link, tapping the system "Open" prompt |
 | Android emulator | Pass: release APK on an API 35 emulator, same assertion | Pass: same flow, opened from Home by deep link |
+| macOS (Spark 0.0.3) | Pass: npm install with the scoped override below, standalone Spark build, `Button` mounted in the native app | Same app |
 | Windows (RNW 0.85) | Pass: npm install with the scoped override below, RNW Release build, `Button` mounted in the native app | Same app |
 
 Getting the existing-app route onto a device took two findings, both from
@@ -93,27 +104,38 @@ The install-path script adds that trigger after it checks that the install
 changed only `package.json` and `package-lock.json`, and records the edit as
 `screenWiring`. The web layout needs nothing.
 
-Existing Expo 58 apps: Expo SDK 58 pins `react-native-gesture-handler
-~3.3.0`. With `@nyc-tron/ui`'s optional peer at `>=3.4.0 <4` (the
-`v1.0.0-rc.1` tarballs), npm refused the install with `ERESOLVE`. D5 decision
-1 widened the peer to `>=3.3.0 <4`: `ui` uses no 3.4-only API, and the
-[gesture-handler-floor](../.github/workflows/gesture-handler-floor.yml)
-workflow type-checks `ui`, runs the pan validator test and the browser suite
-against 3.3.x, and installs the packed archives into the default Expo 58
-template. With the rc.1 tarballs, run `npx expo install
-react-native-gesture-handler@^3.4.0` first.
+The original SDK 58 template exposed a peer conflict with the rc.1 archives.
+D5 widened the optional gesture-handler peer to `>=3.3.0 <4`. The recorded
+results above apply only to the tested archives.
 
-React Native Windows 0.85 uses React Native 0.85.3. In an RNW app, scope the override to the UI peer.
+Desktop apps: the desktop lanes are below ui's React Native floor; only
+components on the lane's support list are supported. Spark 0.0.11 ships React
+Native 0.83.10 and RNW 0.85 ships 0.85.3, and `ui` keeps `react-native
+>=0.88` (D5). The documented install adds one override to the app's
+`package.json`, scoped to `ui`'s `react-native` peer, and never uses
+`--legacy-peer-deps`:
 
 ```json
 "overrides": { "@nyc-tron/ui": { "react-native": "$react-native" } }
 ```
 
-The standalone NitroUI package runs without this override.
+Without it npm fails with `ERESOLVE`, `peer react-native@">=0.88.0"`. The
+Spark example's own manifest already overrides `react-native` globally to
+0.83.10, which also satisfies the peer; the scoped entry is the documented
+form. Spark's Runner and `spark build --dev` modes were not run with `ui`;
+CI builds the standalone app only.
+
+No example in this repository commits a generated native project: the Expo
+consumers run `expo prebuild`, the Spark example commits only
+`desktop.config.json` and JavaScript, and the RNW example's `windows/` host
+is generated by `react-native init-windows` and edited by
+`scripts/prepare-host.mjs` at build time. That script edits the generated
+`.vcxproj`, `.sln` and `App.cpp` rather than using a config plugin; it is
+the one native setup step not driven by a config plugin.
+
+Evidence: earlier runs on the rc.1 tarballs, [install-paths-run-43171141013](completion/evidence/T4-desktop-ui-coverage-20261112/install-paths-run-43171141013) and [install-paths-run-43177509488](completion/evidence/T4-desktop-ui-coverage-20261112/install-paths-run-43177509488), where every existing-app path and both desktop lanes failed with `ERESOLVE`.
 
 ## Desktop support list
-
-The following v1 results are historical. They do not establish support in NitroUI. See the [current desktop matrix](../packages/nitro-ui/hosts/desktop/README.md).
 
 Decision: [v1.0.0 decisions](V1_DECISIONS.md) D5. `@nyc-tron/ui` keeps its
 React Native `>=0.88` peer floor in 1.0.0, and on the desktop lanes it
@@ -219,7 +241,7 @@ Struck on Windows only until d92b1c1, now supported: `forge/canvas-tools/Gesture
 ## Post-rc.2 dependency refresh candidate (2026-11-13)
 
 The November 11 baseline below records the graph tested for rc.2; its outdated
-result is historical. This branch updates active Expo 58 pins to 58.0.25,
+result is historical. The November 13 candidate updated Expo 58 pins to 58.0.25,
 react-native-skia development/example pins to 3.10.1, and both isolated browser
 suite Zustand pins to 5.1.0. React/react-dom remain 19.3.0 and React Native
 remains 0.88.1; Expo 58.0.25 still bundles that same renderer cohort. Spark's
@@ -228,7 +250,7 @@ released rc.2 archives or establish native compatibility of the new graph.
 See [the dated candidate disposition](completion/reports/T1-POST-RC2-GRAPH-REFRESH.md)
 for exact scope, remaining version holds, actual commands and pending evidence.
 
-## Dependency baseline
+## Historical dependency baseline
 
 Checked against npm on 2026-11-11 for gate T1. Each row is either a pin this
 repository moved to or a version it holds, with the reason.
@@ -241,6 +263,7 @@ repository moved to or a version it holds, with the reason.
 | expo | 58.0.24 | Bumped and unified; `@expo/ui` 58.0.28, `expo-asset` 58.0.21 and `expo-linear-gradient` 58.0.4 follow Expo 58.0.24's bundled module versions. |
 | react-native | 0.88.1 | Unified. Hold 0.89: it is only a release candidate. |
 | react, react-dom | 19.3.0 | Hold 19.3.1 for both: React Native 0.88.1 ships a Fabric renderer built from React 19.3.0, and Expo's bundledNativeModules pins 19.3.0. react-dom is pinned beside every react 19.3.0 pin so Expo's react-dom peer no longer resolves to 19.3.1, whose peer is `react ^19.3.1`. |
+| @legendapp/spark | 0.0.3 | Bumped inside the AppKit lane only. 0.0.3 still requires Expo 55.0.32, React Native 0.83.10 (React Native Windows 0.83.2 as an optional peer), React ^19.2.0, and bundles Nitro Modules 0.37.0 and TypeScript 5.9.3, the same as 0.0.2. |
 | react-native-windows | 0.85.0 | Current. |
 | react-native-macos | 0.83.0 | Current. |
 | react-native-gesture-handler | 3.5.0 (dev and example) | Optional peer `>=3.3.0 <4` (D5 decision 1), tested against 3.3.0, 3.4.0 and 3.5.0. 3.3.0 is the newest 3.3.x and runs in the `gesture-handler-floor` workflow; 3.4.0 is the version on the P05 native canvas proof; 3.5.0 is the workspace pin. |
@@ -259,8 +282,11 @@ browser suites and the isolated desktop lanes keep their own locks.
 Peer ranges are lower bounds with no upper cap where the manifest says so,
 for example `react >=19.0.0` and `react-native >=0.88.0`. A future major
 release of React or React Native satisfies the range but is not tested and
-not guaranteed to work. Expo-coupled peers use caret ranges (`expo ^58.0.0`,
-`@expo/ui ^58.0.0`), and a few `ui` peers carry explicit caps
+not guaranteed to work.
+
+The active workspace targets Expo SDK 59 only. UI and the four native
+adapters declare `@expo/ui ^59.0.0`. The adapters also require `expo ^59.0.0`
+when installed on Expo. UI has no direct Expo peer. A few `ui` peers carry explicit caps
 (`react-native-gesture-handler >=3.3.0 <4`, `uniwind >=1.12.2 <2`,
 `expo-drag-drop-content-view >=0.9.2 <1`).
 
@@ -286,4 +312,4 @@ See [installed-consumer evidence](completion/reports/V1-RELEASE-GATES.md#what-th
 ## Reporting problems
 
 Open an issue at https://github.com/mikevocalz/NYC-Tron-UI/issues with the
-package, version, platform and the lane (Expo SDK 58 or RNW 0.85).
+package, version, platform and the lane (Expo SDK 59 or RNW 0.85).

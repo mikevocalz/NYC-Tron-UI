@@ -38,9 +38,7 @@ test("the inventory lists every export once and names desktop equivalents", () =
   const rows = inventoryRows();
   assert.equal(new Set(rows.map(row => row.specifier)).size, rows.length);
   assert.ok(rows.some(row => row.specifier === "@nyc-tron/ui/components/forms/CalendarMonthGrid"));
-  const button = rows.find(row => row.specifier === "@nyc-tron/desktop/macos/controls");
-  assert.ok(button.components.includes("Button"));
-  for (const platform of ["macos", "windows"]) assert.match(rows.find(row => row.specifier === "@nyc-tron/desktop/" + platform).native, /Nitro Desktop/);
+  const button = rows.find(row => row.specifier === "@nyc-tron/macos-appkit/button");
   assert.match(button.browser, /@nyc-tron\/ui\/components\/Button/);
   assert.match(inventoryMarkdown(rows), /^\| Export \| Components \| Native implementation \| Browser equivalent \| Status \|/);
 });
@@ -48,7 +46,7 @@ test("the inventory lists every export once and names desktop equivalents", () =
 test("every browser-capable export is mapped to a visited fixture and its package is installed", async () => {
   const { browserCoverage } = await import("../browser-coverage.mjs");
   const { components } = JSON.parse(readFileSync(new URL("../../../docs/library/components.json", import.meta.url), "utf8"));
-  const desktop = new Set(["@nyc-tron/windows-fluent-fabric", "@nyc-tron/desktop"]);
+  const desktop = new Set(["@nyc-tron/windows-fluent-fabric", "@nyc-tron/macos-appkit"]);
   const portable = components.filter(row => !desktop.has(row.package));
   assert.ok(portable.some(row => row.id === "@nyc-tron/spatial/SpatialEntry#SpatialEntry"));
   const packages = new Set(BROWSER_PACKAGES.map(name => "@nyc-tron/" + name));
