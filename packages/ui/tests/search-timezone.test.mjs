@@ -1,6 +1,6 @@
 import {test} from "node:test";
 import assert from "node:assert/strict";
-import {createSearchDelivery,isIanaTimezone,timezoneChoices} from "../src/components/forms/search-timezone-model.ts";
+import {createSearchDelivery,fallbackTimezones,runtimeTimezones,isIanaTimezone,timezoneChoices} from "../src/components/forms/search-timezone-model.ts";
 
 test("debounce supersedes stale events, clear/sync cancels, submit flushes once",()=>{
   const queued=[],delivered=[];
@@ -37,4 +37,19 @@ test("IANA list validation leaves stable IDs and supports localized labels",()=>
   });
   assert.deepEqual(timezoneChoices({zones,value:"",query:"",labelFor}).matches,
     ["Europe/London","America/New_York","Europe/Paris"]);
+});
+
+test("Hermes without Intl keeps the fallback timezones searchable",()=>{
+  const saved=globalThis.Intl;
+  try{
+    globalThis.Intl=undefined;
+    const zones=runtimeTimezones();
+    assert.deepEqual(zones,fallbackTimezones);
+    const choices=timezoneChoices({zones,value:"UTC",query:"new york",labelFor:id=>id});
+    assert.deepEqual(choices.matches,["America/New_York"]);
+    assert.deepEqual(choices.options.map(option=>option.value),["UTC","America/New_York"]);
+    assert.equal(isIanaTimezone("Not/A_Zone"),false);
+  }finally{
+    globalThis.Intl=saved;
+  }
 });

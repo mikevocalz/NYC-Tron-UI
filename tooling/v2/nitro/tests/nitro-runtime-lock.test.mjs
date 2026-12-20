@@ -3,7 +3,7 @@ import test from "node:test";
 import { inspectNitroRuntimeLock, parseBunLock } from "../nitro-runtime-lock.mjs";
 
 const ui = "1.0.0-alpha.nightly.137.gd4793c40b8b8";
-const starter = "1.0.0-alpha.nightly.138.g43e09c161101";
+const starter = "1.0.0-nightly.145.g8bde43445887";
 const lock = versions => ({ lockfileVersion: 3,
   packages: Object.fromEntries(Object.entries(versions).map(([path, version]) => [path, { version }])) });
 

@@ -1,4 +1,21 @@
-# NYC-Tron native navigation (Expo SDK 58 and 59)
+# NYC-Tron native navigation (Expo SDK 59)
+
+**Independent native module** exposing a controlled, vertically centered
+navigation rail through real Android **Material3 NavigationRail/NavigationRailItem**
+and iOS **SwiftUI Button** controls. It uses the
+`ExpoUIView` native-view DSL, not yet-unsupported Expo Modules v2 view macros.
+
+On iOS and Android, `@nyc-tron/native-navigation/NativeNavigationRail` requires
+Expo and `@expo/ui` in an SDK 59 development app. The QNX Metro condition
+selects a scrollable React Native rail rendered through Qt Quick with the same
+controlled props. It needs neither Expo peer. The host supplies theme colors,
+focus traversal and the selected route. Verify keyboard activation and
+accessibility on the target device before shipping. The consuming app still decides device family,
+navigation shell and **physical edge**: ordinary phones keep bottom tabs;
+foldables (including covers), tablets and headsets keep the rail physically
+RIGHT even with RTL content, per the pinned foldable layout skill.
+Web app navigation remains a header plus compact bottom tabs; the package's
+functional RN web fallback does not force a web side rail.
 
 Use the shared `NavigationRail` from `@nyc-tron/ui/components/NavigationRail`.
 On Android it selects this package's Compose Material 3 renderer when linked.

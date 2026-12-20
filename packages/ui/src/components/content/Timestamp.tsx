@@ -16,7 +16,7 @@ export interface TimestampProps {
   format?:TimestampFormat;
   /** Reference time for relative output. The app passes its clock so the text is stable between renders. @default Date.now() */
   now?:Date|number;
-  /** IANA zone for absolute output. Defaults to the device's. */
+  /** IANA zone for absolute output. Defaults to the device's. Without Intl, explicit zones display in labeled UTC. */
   timeZone?:string;
   /** @default "medium" */
   dateStyle?:TimestampDateStyle;

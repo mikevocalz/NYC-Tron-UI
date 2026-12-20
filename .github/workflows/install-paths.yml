@@ -76,7 +76,7 @@ jobs:
         path: [new, existing]
         include:
           # The existing app keeps the gesture handler its template pins
-          # (~3.3.0); a second route renders GestureHandlerDrag with it.
+          # (~3.5.1); a second route renders GestureHandlerDrag with it.
           - path: existing
             extra: --gesture
     steps:
@@ -155,7 +155,9 @@ jobs:
           EXTRA: ${{ matrix.extra }}
       - name: Generate the native project with prebuild only
         working-directory: ${{ runner.temp }}/ip/app
-        run: npx --no-install expo prebuild --platform ios --non-interactive
+        run: |
+          node --input-type=module -e 'const { selectIosPods } = await import(process.env.GITHUB_WORKSPACE + "/tooling/install-paths/sdk59.mjs"); selectIosPods(process.cwd())'
+          npx --no-install expo prebuild --platform ios --non-interactive
       - name: Build a Release simulator app (JavaScript embedded)
         working-directory: ${{ runner.temp }}/ip/app/ios
         run: |
@@ -168,9 +170,8 @@ jobs:
           test -n "$(find "$RUNNER_TEMP/ip/derived/Build/Products/Release-iphonesimulator" -maxdepth 1 -name '*.app' -print -quit)"
       - name: Boot a simulator, install, press the button
         env:
-          # Run 43198587954 (new app): the XCTest driver missed Maestro's
-          # default startup window on a freshly booted simulator.
-          MAESTRO_DRIVER_STARTUP_TIMEOUT: '240000'
+          # Match the installed consumer's six-minute XCTest startup budget.
+          MAESTRO_DRIVER_STARTUP_TIMEOUT: '360000'
         run: |
           node tooling/native/install-maestro.mjs "$RUNNER_TEMP/maestro"
           # A device of our own on the newest installed iOS runtime. The first
@@ -184,6 +185,7 @@ jobs:
           xcrun simctl bootstatus "$udid" -b
           app=$(find "$RUNNER_TEMP/ip/derived/Build/Products/Release-iphonesimulator" -maxdepth 1 -name '*.app' -print -quit)
           xcrun simctl install "$udid" "$app"
+          node --input-type=module -e 'import { waitForHostToSettle } from "./tooling/kitchen-sink/prepare-ios.mjs"; console.log(JSON.stringify(waitForHostToSettle()))' > "$RUNNER_TEMP/ip/ios-host-load.json"
           bundle=$(/usr/libexec/PlistBuddy -c 'Print CFBundleIdentifier' "$app/Info.plist")
           scheme=$(node -p "require('$RUNNER_TEMP/ip/app/app.json').expo.scheme || ''")
           node tooling/install-paths/flow.mjs "$bundle" "${{ matrix.path }}" "$scheme" ios > "$RUNNER_TEMP/ip/flow.yaml"
@@ -277,7 +279,7 @@ jobs:
             ${{ runner.temp }}/ip/app/package-lock.json
 
   desktop-macos:
-    name: macOS (Spark 0.0.3) npm install with the scoped override, Button rendered
+    name: macOS (Spark 0.0.11) npm install with the scoped override, Button rendered
     needs: packs
     runs-on: macos-15
     timeout-minutes: 60
@@ -311,7 +313,7 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: install-path-spark-0.0.3-macos
+          name: install-path-spark-0.0.11-macos
           if-no-files-found: warn
           retention-days: 14
           path: |

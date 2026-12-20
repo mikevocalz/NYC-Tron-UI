@@ -5,6 +5,7 @@
 // node tooling/consumer-release.mjs install <out>
 // node tooling/consumer-release.mjs build-web <out>
 // node tooling/consumer-release.mjs test-web <out>
+import { verifyExpo59 } from "./install-paths/sdk59.mjs";
 import { execFileSync } from "node:child_process";
 import { cpSync, existsSync, mkdirSync, readFileSync, readdirSync, realpathSync, writeFileSync } from "node:fs";
 import { createRequire } from "node:module";
@@ -163,6 +164,7 @@ export function copyNativeHost(project) {
 function checkInstall(output) {
   const project = join(output, "app");
   const plan = readJSON(join(output, "consumer.json"));
+  if (plan.kind === "expo-native" || plan.kind === "expo-web") verifyExpo59(project, ["expo", "@expo/ui"]);
   const localRequire = createRequire(join(project, "package.json"));
   const packageRoot = realpathSync(join(project, "node_modules")) + sep;
   const lock = plan.workspacePackages ? readJSON(join(project, "package-lock.json")) : undefined;

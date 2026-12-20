@@ -40,7 +40,7 @@ Props:
 - `posture?: "flat" | "book" | "tabletop" | undefined`
 - `presentation?: Presentation | undefined`
 - `regions?: readonly ReservedRegion[] | undefined`
-- Inherits 12 React Native props from ViewProps (react-native@0.88.1/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#GestureResponderHandlers declarations).
+- Inherits 113 React Native props from ViewProps (react-native@0.89.1, react-native@0.89.1/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#GestureResponderHandlers declarations).
 
 Example (platform example; runtime verification pending):
 
@@ -81,25 +81,25 @@ import { AdaptiveSplitView } from "@nyc-tron/panes/AdaptiveSplitView";
 
 Props:
 - `children: React.ReactNode` (required)
-- `className?: string`
-- `container?: Rect`
+- `className?: string | undefined`
+- `container?: Rect | undefined`
 - `detail?: React.ReactNode`
-- `detailClassName?: string`
-- `features?: readonly FoldFeature[]`
-- `includeOcclusions?: boolean`
-- `inspectorClassName?: string`
-- `isRTL?: boolean`
-- `masterClassName?: string`
+- `detailClassName?: string | undefined`
+- `features?: readonly FoldFeature[] | undefined`
+- `includeOcclusions?: boolean | undefined`
+- `inspectorClassName?: string | undefined`
+- `isRTL?: boolean | undefined`
+- `masterClassName?: string | undefined`
 - `onCollapse?: (() => void) | undefined`
-- `onDismissInspector?: () => void`
+- `onDismissInspector?: (() => void) | undefined`
 - `onExpand?: (() => void) | undefined`
-- `onPlanChange?: (plan: PanePlan) => void`
-- `posture?: PanePlanInput["posture"]`
-- `presentation?: Presentation`
-- `regions?: readonly ReservedRegion[]`
+- `onPlanChange?: ((plan: PanePlan) => void) | undefined`
+- `posture?: "flat" | "book" | "tabletop" | undefined`
+- `presentation?: Presentation | undefined`
+- `regions?: readonly ReservedRegion[] | undefined`
 - `showInspector?: boolean | undefined`
 - `topColumnForCollapsing?: "primary" | "supplementary" | "secondary" | undefined`
-- Inherits 12 React Native props from ViewProps (react-native@0.88.1/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#GestureResponderHandlers declarations).
+- Inherits 113 React Native props from ViewProps (react-native@0.89.1, react-native@0.89.1/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#GestureResponderHandlers declarations).
 
 Example (platform example; runtime verification pending):
 
@@ -137,33 +137,33 @@ import { SafeAreaFoldableLayout } from "@nyc-tron/panes/SafeAreaFoldableLayout";
 - Platforms: not verified: ios, android, web, macos, windows, visionos, quest, pico
 
 Props:
-- `className?: string`
-- `compactPrimary?: boolean`
+- `className?: string | undefined`
+- `compactPrimary?: boolean | undefined`
 - `container: Rect` (required)
-- `detail: ReactNode` (required)
-- `detailClassName?: string`
-- `detailConfig: Detail` (required)
-- `features?: readonly FoldFeature[]`
-- `includeOcclusions?: boolean`
-- `inspector?: ReactNode`
-- `inspectorClassName?: string`
-- `inspectorConfig?: Omit<Inspector, "open">`
-- `inspectorOpen?: boolean`
-- `isRTL?: boolean`
-- `master: ReactNode` (required)
-- `masterClassName?: string`
-- `masterConfig: Omit<Master, "openOnCompact">` (required)
-- `masterOpenOnCompact?: boolean`
-- `onDismissInspector?: () => void`
-- `onDismissMaster?: () => void`
-- `onLayout?: any`
-- `onPlanChange?: (plan: PanePlan) => void`
-- `posture?: PanePlanInput["posture"]`
-- `presentation?: Presentation`
-- `regions?: readonly ReservedRegion[]`
+- `detail: React.ReactNode` (required)
+- `detailClassName?: string | undefined`
+- `detailConfig: { readonly minWidth: number; readonly minHeight?: number; }` (required)
+- `features?: readonly FoldFeature[] | undefined`
+- `includeOcclusions?: boolean | undefined`
+- `inspector?: React.ReactNode`
+- `inspectorClassName?: string | undefined`
+- `inspectorConfig?: Omit<{ readonly open: boolean; readonly preferredWidth: number; readonly minWidth: number; }, "open"> | undefined`
+- `inspectorOpen?: boolean | undefined`
+- `isRTL?: boolean | undefined`
+- `master: React.ReactNode` (required)
+- `masterClassName?: string | undefined`
+- `masterConfig: Omit<{ readonly present: boolean; readonly openOnCompact?: boolean; readonly minWidth: number; readonly preferredWidth: number; readonly minHeight?: number; }, "openOnCompact">` (required)
+- `masterOpenOnCompact?: boolean | undefined`
+- `onDismissInspector?: (() => void) | undefined`
+- `onDismissMaster?: (() => void) | undefined`
+- `onLayout?: ((event: LayoutChangeEvent) => unknown) | undefined`
+- `onPlanChange?: ((plan: PanePlan) => void) | undefined`
+- `posture?: "flat" | "book" | "tabletop" | undefined`
+- `presentation?: Presentation | undefined`
+- `regions?: readonly ReservedRegion[] | undefined`
 - `safeAreaInsets: { top: number; right: number; bottom: number; left: number; }` (required)
-- `style?: any`
-- Inherits 12 React Native props from ViewProps (react-native@0.88.1/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#GestureResponderHandlers declarations).
+- `style?: ____ViewStyleProp_Internal | undefined`
+- Inherits 111 React Native props from ViewProps (react-native@0.89.1, react-native@0.89.1/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#GestureResponderHandlers declarations).
 
 Example (platform example; runtime verification pending):
 
@@ -178,7 +178,7 @@ const props = {
     "detail": <Text>Example content</Text>,
     "detailConfig": { "minWidth": 240 },
     "master": <Text>Example content</Text>,
-    "masterConfig": {  },
+    "masterConfig": { "present": false, "minWidth": 240, "preferredWidth": 240 },
     "safeAreaInsets": { "top": 1, "right": 1, "bottom": 1, "left": 1 },
 } satisfies React.ComponentProps<typeof Component>;
 

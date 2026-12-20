@@ -32,7 +32,7 @@ function load(available = true) {
   return { ...exports, SparkSidebar, SparkSidebarItem, requirements };
 }
 
-// Spark 0.0.3 performs this identity check before React renders its children.
+// Spark 0.0.11 performs this identity check before React renders its children.
 function inspectRows(children, identity) {
   return React.Children.toArray(children).flatMap(row => {
     if (row.type === React.Fragment) return inspectRows(row.props.children, identity);

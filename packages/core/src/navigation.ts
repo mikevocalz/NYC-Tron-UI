@@ -4,7 +4,7 @@
  * Derived from NYC-MON's pinned mikevocalz-foldable-layouts skill §2.
  */
 export type Runtime = "native" | "web";
-export type NativePlatform = "android" | "ios" | "macos" | "windows" | "visionos" | "meta" | "pico";
+export type NativePlatform = "android" | "ios" | "macos" | "windows" | "qnx" | "visionos" | "meta" | "pico";
 export type DeviceFamily = "phone" | "foldable" | "dual-screen" | "tablet" | "headset" | "desktop" | "unknown";
 export type NavigationShell =
   | { readonly kind: "web-header"; readonly edge: null; readonly compactTabs: boolean }

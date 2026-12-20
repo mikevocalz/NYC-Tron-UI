@@ -266,7 +266,7 @@ function guidesText(registry) {
   return join2(lines);
 }
 
-const SUMMARY = registry => 'Independent, themeable UI library for React Native 0.88 and Expo SDK 58 (iOS, Android and web, plus isolated Windows and macOS adapters). ' +
+const SUMMARY = registry => 'Independent, themeable UI library for React Native 0.89 and Expo SDK 59 (iOS, Android and web, plus isolated Windows and macOS adapters). ' +
   registry.summary.componentCount + ' public component exports in ' + registry.groups.length + ' groups, each imported from its own package subpath. The consuming app owns theme tokens and state. Packages ship as GitHub Release tarballs, not npm. Stability labels are proposals awaiting owner confirmation; platform statuses are recorded measurements, not device sign-off.';
 
 const RULES = [

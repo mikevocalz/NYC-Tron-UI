@@ -4,7 +4,7 @@ import {readFileSync} from "node:fs";
 import {
   addDays,addMonths,checkBounds,civilToday,gridKeyTarget,initialFocus,isCivilDay,monthMatrix,weekdayOf,parseCivil,withinBounds,
 } from "../src/components/forms/calendar-month-model.ts";
-import {pageWindow} from "../src/components/data/pagination-model.ts";
+import {pageNumberFormatter,pageWindow} from "../src/components/data/pagination-model.ts";
 import {relativeParts,timestampText} from "../src/components/content/timestamp-model.ts";
 
 // ICU versions differ on the narrow no-break space before AM/PM.
@@ -125,4 +125,25 @@ test("the semantic table renders real elements on web and table roles on native"
   for(const tag of ["table","caption","thead","tbody","tr","th","td"])assert.match(web,new RegExp(`render\\("${tag}"`),tag);
   for(const role of ["\"table\"","\"rowgroup\"","role=\"row\"","\"columnheader\"","\"rowheader\"","role=\"cell\""])assert.ok(native.includes(role),role);
   assert.match(native,/typeof children==="string"/);
+});
+
+test("counts and accessible timestamps survive missing and partial Intl on Hermes",()=>{
+  const saved=globalThis.Intl;
+  const now=Date.UTC(2026,11,3,15,0);
+  const options={now,timeZone:"Asia/Tokyo",dateStyle:"medium",locale:"en-US"};
+  const format=pageNumberFormatter("en-US");
+  assert.equal(format(1204),"1,204");
+  try{
+    globalThis.Intl=undefined;
+    assert.equal(pageNumberFormatter()(1204),"1204");
+    assert.deepEqual(timestampText({...options,at:now-3600_000,format:"relative"}),{
+      text:"1 hour ago",label:"1 hour ago, 2026-12-03 14:00 UTC",
+    });
+    assert.equal(timestampText({...options,at:now+120_000,format:"both"}).text,"in 2 minutes (2026-12-03 15:02 UTC)");
+    assert.equal(timestampText({...options,at:new Date(2026,0,2,3,4),timeZone:undefined,format:"absolute"}).text,"2026-01-02 03:04");
+    globalThis.Intl={DateTimeFormat:saved.DateTimeFormat};
+    assert.equal(spaced(timestampText({...options,at:now,format:"both"}).text),"now (Dec 4, 2026, 12:00 AM)");
+  }finally{
+    globalThis.Intl=saved;
+  }
 });

@@ -2,7 +2,7 @@ import { createHash } from "node:crypto";
 import { writeFileSync } from "node:fs";
 import { join } from "node:path";
 
-// This is the development bundle URL requested by the pinned Expo 58 native
+// This is the development bundle URL requested by the pinned Expo 59 native
 // host. Compile that actual entry before starting the separate native-result
 // deadline; a healthy /status response does not mean its bundle is ready.
 export function nativeBundleUrl(platform) {

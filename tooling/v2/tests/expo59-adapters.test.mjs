@@ -2,21 +2,40 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import test from 'node:test';
 import { ADAPTER_NAMES, adapterManifest } from '../expo59-adapters-consumer.mjs';
-import { expo59PodConfig } from '../expo59-consumer.mjs';
+import { expo59Manifest, expo59PodConfig } from '../expo59-consumer.mjs';
 import { adapterFlow } from '../expo59-adapters-proof.mjs';
 
-test('native adapter qualification keeps the instrument Expo range and overrides only the archived consumer peers', () => {
-  const manifest = adapterManifest({ dependencies: { react: '19.3.0' } });
-  assert.equal(manifest.dependencies.expo, '59.0.0');
-  assert.equal(manifest.overrides["expo-router"], "59.0.0");
-  assert.equal(manifest.dependencies['@expo/ui'], '59.0.0');
-  assert.equal(manifest.dependencies['react-native'], '0.89.0');
-  assert.equal(manifest.dependencies['react-native-nitro-modules'], '1.0.0-nightly.141.gd8c0fd3b1c0d');
-  assert.deepEqual(manifest.overrides['@nyc-tron/expo-controls'], { expo: '$expo', '@expo/ui': '$@expo/ui' });
-  for (const name of ['native-navigation', 'native-controls', 'native-charts']) {
-    assert.deepEqual(manifest.overrides['@nyc-tron/' + name], { '@expo/ui': '$@expo/ui' });
+const kitchen = JSON.parse(readFileSync(new URL('../../../examples/kitchen-sink/package.json', import.meta.url), 'utf8'));
+
+test('SDK 59 consumers resolve the original Tron peer declarations', () => {
+  for (const consumer of [expo59Manifest(kitchen), adapterManifest(kitchen)]) {
+    assert.doesNotMatch(JSON.stringify(consumer.overrides), /"(@nyc-tron\/[^"]+|@expo\/ui|expo)(@[^"]+)?":/);
   }
-  assert.equal(manifest.overrides['@nyc-tron/reserved-regions'], undefined);
+  const manifest = adapterManifest(kitchen);
+  assert.equal(manifest.dependencies.expo, '59.0.0');
+  assert.equal(manifest.overrides['expo-router'], '59.0.0');
+  assert.equal(manifest.dependencies['@expo/ui'], '59.0.0');
+  assert.equal(manifest.dependencies['react-native'], '0.89.1');
+  assert.equal(manifest.dependencies['react-native-nitro-modules'], '1.0.0-nightly.145.g8bde43445887');
+});
+
+test('all five Expo UI peers admit only SDK 59', () => {
+  const range = '^59.0.0';
+  const expoPeers = {
+    ui: undefined,
+    'expo-controls': range,
+    'native-navigation': range,
+    'native-controls': range,
+    'native-charts': range,
+  };
+  for (const [name, expo] of Object.entries(expoPeers)) {
+    const path = new URL('../../../packages/' + name + '/package.json', import.meta.url);
+    const { peerDependencies: peers, peerDependenciesMeta: meta } = JSON.parse(readFileSync(path, 'utf8'));
+    assert.equal(peers['@expo/ui'], range, name);
+    assert.equal(peers.expo, expo, name);
+    assert.equal(Boolean(meta?.['@expo/ui']?.optional), name !== 'native-controls', name);
+    if (name === 'expo-controls') assert.equal(meta.expo.optional, true);
+  }
 });
 
 test('native adapter fixture imports all four scoped adapter families and checks native results', () => {
@@ -28,6 +47,24 @@ test('native adapter fixture imports all four scoped adapter families and checks
     assert.ok(flow.includes(expected), expected);
   }
   assert.equal([...flow.matchAll(/- takeScreenshot:/g)].length, 4);
+});
+
+test('only the hosted emulator closes the Pixel Launcher ANR before testing adapter readiness', () => {
+  const target = { platform: 'android', device: 'emulator-5554', host: 'linux',
+    env: { GITHUB_ACTIONS: 'true', RUNNER_ENVIRONMENT: 'github-hosted' } };
+  const local = adapterFlow();
+  const [launch, checks] = adapterFlow(target).split('- extendedWaitUntil:');
+  assert.ok(launch.includes('platform: Android'));
+  assert.ok(launch.includes('id: "^android:id/alertTitle$"'));
+  assert.ok(launch.includes("text: \"^Pixel Launcher isn't responding$\""));
+  assert.ok(launch.includes('id: "^android:id/aerr_close$"'));
+  assert.ok(launch.includes('text: "^Close app$"'));
+  assert.ok(checks.includes('id: adapter-ready'));
+  assert.equal(checks, local.split('- extendedWaitUntil:')[1]);
+  for (const patch of [{ platform: 'ios' }, { device: 'physical' }, { host: 'darwin' }, { env: {} },
+    { env: { ...target.env, RUNNER_ENVIRONMENT: 'self-hosted' } }]) {
+    assert.equal(adapterFlow({ ...target, ...patch }), local);
+  }
 });
 
 test('the filter probe requires XY coordinates to move, not just a commit callback', () => {

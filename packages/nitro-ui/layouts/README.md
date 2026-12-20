@@ -15,8 +15,10 @@ using `@nyc-tron/panes`, `@nyc-tron/reserved-regions`,
 
 - NitroUI 0.3.0 (`nitro-ui-renderer@0.3.0`, `nitro-ui-cli@0.3.0`) on iOS 16+ and
   Android 8+ (API 26, NitroUI's floor). Hardware keys need Android 9 (API 28).
-- `nitro-core@1.0.0-alpha.nightly.137.gd4793c40b8b8`, the version NitroUI 0.3.0
-  pins. The NitroUI CLI refuses a module that resolves a different `nitro-core`.
+- Pin `nitro-core` and `nitrogen` to `1.0.0-nightly.145.g8bde43445887`.
+  Override NitroUI 0.3.0’s transitive core pin in the host as shown in
+  [the example setup](../../../tooling/v2/layouts-consumer/create.sh).
+  All native modules must resolve the same core.
 - Fold regions on iOS need the iOS 27.1 SDK and runtime
   (`UIView.reservedRegions`). Earlier SDKs compile and report no regions.
 
