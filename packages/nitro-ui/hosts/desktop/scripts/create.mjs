@@ -1,19 +1,25 @@
 import {execFileSync} from 'node:child_process'
 import {createHash} from 'node:crypto'
-import {copyFileSync,existsSync,mkdirSync,readFileSync,writeFileSync} from 'node:fs'
+import {copyFileSync,existsSync,statSync,mkdirSync,readFileSync,writeFileSync} from 'node:fs'
 import {basename,dirname,join,resolve} from 'node:path'
 import {fileURLToPath} from 'node:url'
 import {checkRuntime,dependencies} from './runtime.mjs'
 
 const [target,destination,archive] = process.argv.slice(2)
-if (!destination) throw new Error('Usage: node scripts/create.mjs macos|windows NEW_DIRECTORY [ARCHIVE]')
+if (!destination) throw new Error('Usage: node scripts/create.mjs macos|windows NEW_DIRECTORY [ARCHIVE_OR_PACK_DIRECTORY]')
 const pins = dependencies(target)
 const app = resolve(destination)
 const source = fileURLToPath(new URL('../',import.meta.url))
 if (existsSync(app)) throw new Error('Choose a new directory. Refusing to overwrite '+app)
 mkdirSync(app,{recursive:true})
 const run = (...args)=>execFileSync('bun',args,{cwd:app,stdio:'inherit'})
-const file = archive ? resolve(archive) : join(app,execFileSync(process.execPath,[join(source,'scripts/pack.mjs'),app],{encoding:'utf8',cwd:source}).trim())
+function resolveArchive(input) {
+  const path = resolve(input)
+  if (!statSync(path).isDirectory()) return path
+  const {version} = JSON.parse(readFileSync(join(source,'package.json'),'utf8'))
+  return join(path,'nyc-tron-desktop-'+version+'.tgz')
+}
+const file = archive ? resolveArchive(archive) : join(app,execFileSync(process.execPath,[join(source,'scripts/pack.mjs'),app],{encoding:'utf8',cwd:source}).trim())
 const tarball = 'tron-desktop.tgz'
 const bytes = readFileSync(file)
 const digest = createHash('sha256').update(bytes).digest('hex')
