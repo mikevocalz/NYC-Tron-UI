@@ -5,7 +5,8 @@ import {fileURLToPath} from 'node:url';
 import assert from 'node:assert/strict';
 process.chdir(fileURLToPath(new URL('..',import.meta.url)));
 const prefix='/NYC-Tron-UI';
-const server=spawn(process.execPath,['server.mjs'],{env:{...process.env,PORT:'4291',DOCS_PREFIX:prefix}});
+const port=process.env.DOCS_SMOKE_PORT??'4291';
+const server=spawn(process.execPath,['server.mjs'],{env:{...process.env,PORT:port,DOCS_PREFIX:prefix}});
 let browser;
 try{
   await once(server.stdout,'data');
@@ -14,7 +15,7 @@ try{
   page.setDefaultTimeout(30000);
   const errors=[];
   page.on('pageerror',e=>errors.push(e.message));
-  const base='http://127.0.0.1:4291'+prefix;
+  const base='http://127.0.0.1:'+port+prefix;
   await page.goto(base+'/components/button/');
   await page.locator('main[data-component-id="@nyc-tron/ui/components/Button#Button"]').waitFor();
   assert.equal(await page.title(), 'Button | NYC-Tron UI');
@@ -23,6 +24,7 @@ try{
   await page.getByText('Browse components',{exact:true}).click();
   await page.locator('.preview-tile').first().waitFor();
   const card=page.locator('.catalog-grid section').filter({hasText:'@nyc-tron/ui/components/Button'}).first();
+  await card.scrollIntoViewIfNeeded();
   await card.locator('.preview-tile').evaluate(img=>img.decode());
   await card.locator('h2 a').click();
   await page.reload();

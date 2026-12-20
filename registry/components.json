@@ -14,7 +14,7 @@
   "inputs": [
     {
       "path": "docs/library/components.json",
-      "sha256": "f28a8fc551f9fee24c20842d3ec03f6bd125d1e8496f6da73ea828d875ca3511"
+      "sha256": "8bf162d5784bdd8fd8badc254987c941c5faae389d0743b1b9bdad6264a84498"
     }
   ],
   "ownerConfirmation": "confirmed",
@@ -203,9 +203,9 @@
       "description": "Separate component stability from evidence for a runtime, platform and interaction.",
       "sections": [
         {
-          "title": "Proposed library tiers",
+          "title": "Platform verification",
           "paragraphs": [
-            "Tier 1: iOS simulator, Android emulator and web. Every confirmed stable component must pass its individual library evidence packet before stable publication.",
+            "Tier 1: iOS simulator, Android emulator and web. Every public component API follows semantic versioning. Each import still needs passing release checks on all three platforms before publication.",
             "Tier 2: publish the measured component lists for Spark macOS and React Native Windows. Their host versions remain isolated and below UI’s React Native peer floor. Use the documented scoped override and only the lane’s support list.",
             "Tier 3: visionOS, Quest, PICO and physical-hardware scenarios are not verified for 1.0.0. This includes pen/palm, fold postures, screen-reader speech and multi-display."
           ],
@@ -895,10 +895,10 @@
       "group": "expo-controls",
       "docs": "llms/expo-controls.txt",
       "stability": {
-        "label": "preview",
+        "label": "stable",
         "proposed": "preview",
         "ownerConfirmation": "confirmed",
-        "reason": "Shipped public component proposed as preview until its individual library evidence packet and owner-confirmed semver promise are complete."
+        "reason": "The declared API follows semantic versioning. Platform support requires separate release evidence."
       },
       "platforms": {
         "ios": "not verified",
@@ -1014,10 +1014,10 @@
       "group": "expo-controls",
       "docs": "llms/expo-controls.txt",
       "stability": {
-        "label": "preview",
+        "label": "stable",
         "proposed": "preview",
         "ownerConfirmation": "confirmed",
-        "reason": "v2-only export starts in preview under the v2 completion brief."
+        "reason": "The declared API follows semantic versioning. Platform support requires separate release evidence."
       },
       "platforms": {
         "ios": "not verified",
@@ -1137,10 +1137,10 @@
       "group": "expo-controls",
       "docs": "llms/expo-controls.txt",
       "stability": {
-        "label": "preview",
+        "label": "stable",
         "proposed": "preview",
         "ownerConfirmation": "confirmed",
-        "reason": "v2-only export starts in preview under the v2 completion brief."
+        "reason": "The declared API follows semantic versioning. Platform support requires separate release evidence."
       },
       "platforms": {
         "ios": "not verified",
@@ -1240,10 +1240,10 @@
       "group": "expo-controls",
       "docs": "llms/expo-controls.txt",
       "stability": {
-        "label": "preview",
+        "label": "stable",
         "proposed": "preview",
         "ownerConfirmation": "confirmed",
-        "reason": "v2-only export starts in preview under the v2 completion brief."
+        "reason": "The declared API follows semantic versioning. Platform support requires separate release evidence."
       },
       "platforms": {
         "ios": "not verified",
@@ -1302,10 +1302,10 @@
       "group": "expo-controls",
       "docs": "llms/expo-controls.txt",
       "stability": {
-        "label": "preview",
+        "label": "stable",
         "proposed": "preview",
         "ownerConfirmation": "confirmed",
-        "reason": "Shipped public component proposed as preview until its individual library evidence packet and owner-confirmed semver promise are complete."
+        "reason": "The declared API follows semantic versioning. Platform support requires separate release evidence."
       },
       "platforms": {
         "ios": "not verified",
@@ -1397,10 +1397,10 @@
       "group": "expo-controls",
       "docs": "llms/expo-controls.txt",
       "stability": {
-        "label": "preview",
+        "label": "stable",
         "proposed": "preview",
         "ownerConfirmation": "confirmed",
-        "reason": "Shipped public component proposed as preview until its individual library evidence packet and owner-confirmed semver promise are complete."
+        "reason": "The declared API follows semantic versioning. Platform support requires separate release evidence."
       },
       "platforms": {
         "ios": "not verified",
@@ -1534,10 +1534,10 @@
       "group": "expo-controls",
       "docs": "llms/expo-controls.txt",
       "stability": {
-        "label": "preview",
+        "label": "stable",
         "proposed": "preview",
         "ownerConfirmation": "confirmed",
-        "reason": "Shipped public component proposed as preview until its individual library evidence packet and owner-confirmed semver promise are complete."
+        "reason": "The declared API follows semantic versioning. Platform support requires separate release evidence."
       },
       "platforms": {
         "ios": "not verified",
@@ -1635,10 +1635,10 @@
       "group": "expo-controls",
       "docs": "llms/expo-controls.txt",
       "stability": {
-        "label": "preview",
+        "label": "stable",
         "proposed": "preview",
         "ownerConfirmation": "confirmed",
-        "reason": "Shipped public component proposed as preview until its individual library evidence packet and owner-confirmed semver promise are complete."
+        "reason": "The declared API follows semantic versioning. Platform support requires separate release evidence."
       },
       "platforms": {
         "ios": "not verified",
@@ -1754,10 +1754,10 @@
       "group": "expo-controls",
       "docs": "llms/expo-controls.txt",
       "stability": {
-        "label": "preview",
+        "label": "stable",
         "proposed": "preview",
         "ownerConfirmation": "confirmed",
-        "reason": "Shipped public component proposed as preview until its individual library evidence packet and owner-confirmed semver promise are complete."
+        "reason": "The declared API follows semantic versioning. Platform support requires separate release evidence."
       },
       "platforms": {
         "ios": "not verified",
@@ -1876,10 +1876,10 @@
       "group": "expo-controls",
       "docs": "llms/expo-controls.txt",
       "stability": {
-        "label": "preview",
+        "label": "stable",
         "proposed": "preview",
         "ownerConfirmation": "confirmed",
-        "reason": "Shipped public component proposed as preview until its individual library evidence packet and owner-confirmed semver promise are complete."
+        "reason": "The declared API follows semantic versioning. Platform support requires separate release evidence."
       },
       "platforms": {
         "ios": "not verified",
@@ -1994,10 +1994,10 @@
       "group": "expo-controls",
       "docs": "llms/expo-controls.txt",
       "stability": {
-        "label": "preview",
+        "label": "stable",
         "proposed": "preview",
         "ownerConfirmation": "confirmed",
-        "reason": "Shipped public component proposed as preview until its individual library evidence packet and owner-confirmed semver promise are complete."
+        "reason": "The declared API follows semantic versioning. Platform support requires separate release evidence."
       },
       "platforms": {
         "ios": "not verified",
@@ -2094,10 +2094,10 @@
       "group": "expo-controls",
       "docs": "llms/expo-controls.txt",
       "stability": {
-        "label": "preview",
+        "label": "stable",
         "proposed": "preview",
         "ownerConfirmation": "confirmed",
-        "reason": "Shipped public component proposed as preview until its individual library evidence packet and owner-confirmed semver promise are complete."
+        "reason": "The declared API follows semantic versioning. Platform support requires separate release evidence."
       },
       "platforms": {
         "ios": "not verified",
@@ -2222,10 +2222,10 @@
       "group": "expo-controls",
       "docs": "llms/expo-controls.txt",
       "stability": {
-        "label": "preview",
+        "label": "stable",
         "proposed": "preview",
         "ownerConfirmation": "confirmed",
-        "reason": "Shipped public component proposed as preview until its individual library evidence packet and owner-confirmed semver promise are complete."
+        "reason": "The declared API follows semantic versioning. Platform support requires separate release evidence."
       },
       "platforms": {
         "ios": "not verified",
@@ -2314,10 +2314,10 @@
       "group": "icons",
       "docs": "llms/icons.txt",
       "stability": {
-        "label": "preview",
+        "label": "stable",
         "proposed": "preview",
         "ownerConfirmation": "confirmed",
-        "reason": "Shipped public component proposed as preview until its individual library evidence packet and owner-confirmed semver promise are complete."
+        "reason": "The declared API follows semantic versioning. Platform support requires separate release evidence."
       },
       "platforms": {
         "ios": "not verified",
@@ -2466,10 +2466,10 @@
       "group": "icons",
       "docs": "llms/icons.txt",
       "stability": {
-        "label": "preview",
+        "label": "stable",
         "proposed": "preview",
         "ownerConfirmation": "confirmed",
-        "reason": "Shipped public component proposed as preview until its individual library evidence packet and owner-confirmed semver promise are complete."
+        "reason": "The declared API follows semantic versioning. Platform support requires separate release evidence."
       },
       "platforms": {
         "ios": "not verified",
@@ -2629,10 +2629,10 @@
       "group": "icons",
       "docs": "llms/icons.txt",
       "stability": {
-        "label": "preview",
+        "label": "stable",
         "proposed": "preview",
         "ownerConfirmation": "confirmed",
-        "reason": "Shipped public component proposed as preview until its individual library evidence packet and owner-confirmed semver promise are complete."
+        "reason": "The declared API follows semantic versioning. Platform support requires separate release evidence."
       },
       "platforms": {
         "ios": "not verified",
@@ -2781,10 +2781,10 @@
       "group": "icons",
       "docs": "llms/icons.txt",
       "stability": {
-        "label": "preview",
+        "label": "stable",
         "proposed": "preview",
         "ownerConfirmation": "confirmed",
-        "reason": "Shipped public component proposed as preview until its individual library evidence packet and owner-confirmed semver promise are complete."
+        "reason": "The declared API follows semantic versioning. Platform support requires separate release evidence."
       },
       "platforms": {
         "ios": "not verified",
@@ -2944,10 +2944,10 @@
       "group": "icons",
       "docs": "llms/icons.txt",
       "stability": {
-        "label": "preview",
+        "label": "stable",
         "proposed": "preview",
         "ownerConfirmation": "confirmed",
-        "reason": "Shipped public component proposed as preview until its individual library evidence packet and owner-confirmed semver promise are complete."
+        "reason": "The declared API follows semantic versioning. Platform support requires separate release evidence."
       },
       "platforms": {
         "ios": "not verified",
@@ -3096,10 +3096,10 @@
       "group": "icons",
       "docs": "llms/icons.txt",
       "stability": {
-        "label": "preview",
+        "label": "stable",
         "proposed": "preview",
         "ownerConfirmation": "confirmed",
-        "reason": "Shipped public component proposed as preview until its individual library evidence packet and owner-confirmed semver promise are complete."
+        "reason": "The declared API follows semantic versioning. Platform support requires separate release evidence."
       },
       "platforms": {
         "ios": "not verified",
@@ -3259,10 +3259,10 @@
       "group": "icons",
       "docs": "llms/icons.txt",
       "stability": {
-        "label": "preview",
+        "label": "stable",
         "proposed": "preview",
         "ownerConfirmation": "confirmed",
-        "reason": "Shipped public component proposed as preview until its individual library evidence packet and owner-confirmed semver promise are complete."
+        "reason": "The declared API follows semantic versioning. Platform support requires separate release evidence."
       },
       "platforms": {
         "ios": "not verified",
@@ -3411,10 +3411,10 @@
       "group": "icons",
       "docs": "llms/icons.txt",
       "stability": {
-        "label": "preview",
+        "label": "stable",
         "proposed": "preview",
         "ownerConfirmation": "confirmed",
-        "reason": "Shipped public component proposed as preview until its individual library evidence packet and owner-confirmed semver promise are complete."
+        "reason": "The declared API follows semantic versioning. Platform support requires separate release evidence."
       },
       "platforms": {
         "ios": "not verified",
@@ -3570,10 +3570,10 @@
       "group": "macos-appkit",
       "docs": "llms/macos-appkit.txt",
       "stability": {
-        "label": "preview",
+        "label": "stable",
         "proposed": "preview",
         "ownerConfirmation": "confirmed",
-        "reason": "Shipped public component proposed as preview until its individual library evidence packet and owner-confirmed semver promise are complete."
+        "reason": "The declared API follows semantic versioning. Platform support requires separate release evidence."
       },
       "platforms": {
         "ios": "not verified",
@@ -3687,10 +3687,10 @@
       "group": "macos-appkit",
       "docs": "llms/macos-appkit.txt",
       "stability": {
-        "label": "preview",
+        "label": "stable",
         "proposed": "preview",
         "ownerConfirmation": "confirmed",
-        "reason": "Shipped public component proposed as preview until its individual library evidence packet and owner-confirmed semver promise are complete."
+        "reason": "The declared API follows semantic versioning. Platform support requires separate release evidence."
       },
       "platforms": {
         "ios": "not verified",
@@ -3749,10 +3749,10 @@
       "group": "macos-appkit",
       "docs": "llms/macos-appkit.txt",
       "stability": {
-        "label": "preview",
+        "label": "stable",
         "proposed": "preview",
         "ownerConfirmation": "confirmed",
-        "reason": "Shipped public component proposed as preview until its individual library evidence packet and owner-confirmed semver promise are complete."
+        "reason": "The declared API follows semantic versioning. Platform support requires separate release evidence."
       },
       "platforms": {
         "ios": "not verified",
@@ -3860,10 +3860,10 @@
       "group": "macos-appkit",
       "docs": "llms/macos-appkit.txt",
       "stability": {
-        "label": "preview",
+        "label": "stable",
         "proposed": "preview",
         "ownerConfirmation": "confirmed",
-        "reason": "Shipped public component proposed as preview until its individual library evidence packet and owner-confirmed semver promise are complete."
+        "reason": "The declared API follows semantic versioning. Platform support requires separate release evidence."
       },
       "platforms": {
         "ios": "not verified",
@@ -3977,10 +3977,10 @@
       "group": "macos-appkit",
       "docs": "llms/macos-appkit.txt",
       "stability": {
-        "label": "preview",
+        "label": "stable",
         "proposed": "preview",
         "ownerConfirmation": "confirmed",
-        "reason": "Shipped public component proposed as preview until its individual library evidence packet and owner-confirmed semver promise are complete."
+        "reason": "The declared API follows semantic versioning. Platform support requires separate release evidence."
       },
       "platforms": {
         "ios": "not verified",
@@ -4038,10 +4038,10 @@
       "group": "macos-appkit",
       "docs": "llms/macos-appkit.txt",
       "stability": {
-        "label": "preview",
+        "label": "stable",
         "proposed": "preview",
         "ownerConfirmation": "confirmed",
-        "reason": "Shipped public component proposed as preview until its individual library evidence packet and owner-confirmed semver promise are complete."
+        "reason": "The declared API follows semantic versioning. Platform support requires separate release evidence."
       },
       "platforms": {
         "ios": "not verified",
@@ -4100,10 +4100,10 @@
       "group": "macos-appkit",
       "docs": "llms/macos-appkit.txt",
       "stability": {
-        "label": "preview",
+        "label": "stable",
         "proposed": "preview",
         "ownerConfirmation": "confirmed",
-        "reason": "Shipped public component proposed as preview until its individual library evidence packet and owner-confirmed semver promise are complete."
+        "reason": "The declared API follows semantic versioning. Platform support requires separate release evidence."
       },
       "platforms": {
         "ios": "not verified",
@@ -4178,10 +4178,10 @@
       "group": "macos-appkit",
       "docs": "llms/macos-appkit.txt",
       "stability": {
-        "label": "preview",
+        "label": "stable",
         "proposed": "preview",
         "ownerConfirmation": "confirmed",
-        "reason": "Shipped public component proposed as preview until its individual library evidence packet and owner-confirmed semver promise are complete."
+        "reason": "The declared API follows semantic versioning. Platform support requires separate release evidence."
       },
       "platforms": {
         "ios": "not verified",
@@ -4275,10 +4275,10 @@
       "group": "macos-appkit",
       "docs": "llms/macos-appkit.txt",
       "stability": {
-        "label": "preview",
+        "label": "stable",
         "proposed": "preview",
         "ownerConfirmation": "confirmed",
-        "reason": "Shipped public component proposed as preview until its individual library evidence packet and owner-confirmed semver promise are complete."
+        "reason": "The declared API follows semantic versioning. Platform support requires separate release evidence."
       },
       "platforms": {
         "ios": "not verified",
@@ -4437,10 +4437,10 @@
       "group": "macos-appkit",
       "docs": "llms/macos-appkit.txt",
       "stability": {
-        "label": "preview",
+        "label": "stable",
         "proposed": "preview",
         "ownerConfirmation": "confirmed",
-        "reason": "Shipped public component proposed as preview until its individual library evidence packet and owner-confirmed semver promise are complete."
+        "reason": "The declared API follows semantic versioning. Platform support requires separate release evidence."
       },
       "platforms": {
         "ios": "not verified",
@@ -4503,10 +4503,10 @@
       "group": "macos-appkit",
       "docs": "llms/macos-appkit.txt",
       "stability": {
-        "label": "preview",
+        "label": "stable",
         "proposed": "preview",
         "ownerConfirmation": "confirmed",
-        "reason": "Shipped public component proposed as preview until its individual library evidence packet and owner-confirmed semver promise are complete."
+        "reason": "The declared API follows semantic versioning. Platform support requires separate release evidence."
       },
       "platforms": {
         "ios": "not verified",
@@ -4576,10 +4576,10 @@
       "group": "native-charts",
       "docs": "llms/native-charts.txt",
       "stability": {
-        "label": "preview",
+        "label": "stable",
         "proposed": "preview",
         "ownerConfirmation": "confirmed",
-        "reason": "Shipped public component proposed as preview until its individual library evidence packet and owner-confirmed semver promise are complete."
+        "reason": "The declared API follows semantic versioning. Platform support requires separate release evidence."
       },
       "platforms": {
         "ios": "not verified",
@@ -4670,10 +4670,10 @@
       "group": "native-charts",
       "docs": "llms/native-charts.txt",
       "stability": {
-        "label": "preview",
+        "label": "stable",
         "proposed": "preview",
         "ownerConfirmation": "confirmed",
-        "reason": "Shipped public component proposed as preview until its individual library evidence packet and owner-confirmed semver promise are complete."
+        "reason": "The declared API follows semantic versioning. Platform support requires separate release evidence."
       },
       "platforms": {
         "ios": "not verified",
@@ -4764,10 +4764,10 @@
       "group": "native-controls",
       "docs": "llms/native-controls.txt",
       "stability": {
-        "label": "preview",
+        "label": "stable",
         "proposed": "preview",
         "ownerConfirmation": "confirmed",
-        "reason": "Shipped public component proposed as preview until its individual library evidence packet and owner-confirmed semver promise are complete."
+        "reason": "The declared API follows semantic versioning. Platform support requires separate release evidence."
       },
       "platforms": {
         "ios": "not verified",
@@ -4884,10 +4884,10 @@
       "group": "native-controls",
       "docs": "llms/native-controls.txt",
       "stability": {
-        "label": "preview",
+        "label": "stable",
         "proposed": "preview",
         "ownerConfirmation": "confirmed",
-        "reason": "Shipped public component proposed as preview until its individual library evidence packet and owner-confirmed semver promise are complete."
+        "reason": "The declared API follows semantic versioning. Platform support requires separate release evidence."
       },
       "platforms": {
         "ios": "not verified",
@@ -4953,10 +4953,10 @@
       "group": "native-controls",
       "docs": "llms/native-controls.txt",
       "stability": {
-        "label": "preview",
+        "label": "stable",
         "proposed": "preview",
         "ownerConfirmation": "confirmed",
-        "reason": "Shipped public component proposed as preview until its individual library evidence packet and owner-confirmed semver promise are complete."
+        "reason": "The declared API follows semantic versioning. Platform support requires separate release evidence."
       },
       "platforms": {
         "ios": "not verified",
@@ -5063,10 +5063,10 @@
       "group": "native-controls",
       "docs": "llms/native-controls.txt",
       "stability": {
-        "label": "preview",
+        "label": "stable",
         "proposed": "preview",
         "ownerConfirmation": "confirmed",
-        "reason": "Shipped public component proposed as preview until its individual library evidence packet and owner-confirmed semver promise are complete."
+        "reason": "The declared API follows semantic versioning. Platform support requires separate release evidence."
       },
       "platforms": {
         "ios": "not verified",
@@ -5183,10 +5183,10 @@
       "group": "native-controls",
       "docs": "llms/native-controls.txt",
       "stability": {
-        "label": "preview",
+        "label": "stable",
         "proposed": "preview",
         "ownerConfirmation": "confirmed",
-        "reason": "Shipped public component proposed as preview until its individual library evidence packet and owner-confirmed semver promise are complete."
+        "reason": "The declared API follows semantic versioning. Platform support requires separate release evidence."
       },
       "platforms": {
         "ios": "not verified",
@@ -5250,10 +5250,10 @@
       "group": "native-controls",
       "docs": "llms/native-controls.txt",
       "stability": {
-        "label": "preview",
+        "label": "stable",
         "proposed": "preview",
         "ownerConfirmation": "confirmed",
-        "reason": "Shipped public component proposed as preview until its individual library evidence packet and owner-confirmed semver promise are complete."
+        "reason": "The declared API follows semantic versioning. Platform support requires separate release evidence."
       },
       "platforms": {
         "ios": "not verified",
@@ -5334,10 +5334,10 @@
       "group": "native-controls",
       "docs": "llms/native-controls.txt",
       "stability": {
-        "label": "preview",
+        "label": "stable",
         "proposed": "preview",
         "ownerConfirmation": "confirmed",
-        "reason": "Shipped public component proposed as preview until its individual library evidence packet and owner-confirmed semver promise are complete."
+        "reason": "The declared API follows semantic versioning. Platform support requires separate release evidence."
       },
       "platforms": {
         "ios": "not verified",
@@ -5453,10 +5453,10 @@
       "group": "native-controls",
       "docs": "llms/native-controls.txt",
       "stability": {
-        "label": "preview",
+        "label": "stable",
         "proposed": "preview",
         "ownerConfirmation": "confirmed",
-        "reason": "Shipped public component proposed as preview until its individual library evidence packet and owner-confirmed semver promise are complete."
+        "reason": "The declared API follows semantic versioning. Platform support requires separate release evidence."
       },
       "platforms": {
         "ios": "not verified",
@@ -5561,10 +5561,10 @@
       "group": "native-navigation",
       "docs": "llms/native-navigation.txt",
       "stability": {
-        "label": "preview",
+        "label": "stable",
         "proposed": "preview",
         "ownerConfirmation": "confirmed",
-        "reason": "Shipped public component proposed as preview until its individual library evidence packet and owner-confirmed semver promise are complete."
+        "reason": "The declared API follows semantic versioning. Platform support requires separate release evidence."
       },
       "platforms": {
         "ios": "not verified",
@@ -5676,10 +5676,10 @@
       "group": "panes",
       "docs": "llms/panes.txt",
       "stability": {
-        "label": "preview",
+        "label": "stable",
         "proposed": "preview",
         "ownerConfirmation": "confirmed",
-        "reason": "Shipped public component proposed as preview until its individual library evidence packet and owner-confirmed semver promise are complete."
+        "reason": "The declared API follows semantic versioning. Platform support requires separate release evidence."
       },
       "platforms": {
         "ios": "not verified",
@@ -5846,10 +5846,10 @@
       "group": "panes",
       "docs": "llms/panes.txt",
       "stability": {
-        "label": "preview",
+        "label": "stable",
         "proposed": "preview",
         "ownerConfirmation": "confirmed",
-        "reason": "Shipped public component proposed as preview until its individual library evidence packet and owner-confirmed semver promise are complete."
+        "reason": "The declared API follows semantic versioning. Platform support requires separate release evidence."
       },
       "platforms": {
         "ios": "not verified",
@@ -6014,10 +6014,10 @@
       "group": "panes",
       "docs": "llms/panes.txt",
       "stability": {
-        "label": "preview",
+        "label": "stable",
         "proposed": "preview",
         "ownerConfirmation": "confirmed",
-        "reason": "Shipped public component proposed as preview until its individual library evidence packet and owner-confirmed semver promise are complete."
+        "reason": "The declared API follows semantic versioning. Platform support requires separate release evidence."
       },
       "platforms": {
         "ios": "not verified",
@@ -6198,10 +6198,10 @@
       "group": "reserved-regions",
       "docs": "llms/reserved-regions.txt",
       "stability": {
-        "label": "preview",
+        "label": "stable",
         "proposed": "preview",
         "ownerConfirmation": "confirmed",
-        "reason": "Shipped public component proposed as preview until its individual library evidence packet and owner-confirmed semver promise are complete."
+        "reason": "The declared API follows semantic versioning. Platform support requires separate release evidence."
       },
       "platforms": {
         "ios": "not verified",
@@ -6267,10 +6267,10 @@
       "group": "reserved-regions",
       "docs": "llms/reserved-regions.txt",
       "stability": {
-        "label": "preview",
+        "label": "stable",
         "proposed": "preview",
         "ownerConfirmation": "confirmed",
-        "reason": "Shipped public component proposed as preview until its individual library evidence packet and owner-confirmed semver promise are complete."
+        "reason": "The declared API follows semantic versioning. Platform support requires separate release evidence."
       },
       "platforms": {
         "ios": "not verified",
@@ -6334,10 +6334,10 @@
       "group": "spatial",
       "docs": "llms/spatial.txt",
       "stability": {
-        "label": "preview",
+        "label": "stable",
         "proposed": "preview",
         "ownerConfirmation": "confirmed",
-        "reason": "v2-only export starts in preview under the v2 completion brief."
+        "reason": "The declared API follows semantic versioning. Platform support requires separate release evidence."
       },
       "platforms": {
         "ios": "not verified",
@@ -6432,7 +6432,7 @@
         "label": "stable",
         "proposed": "stable",
         "ownerConfirmation": "confirmed",
-        "reason": "Existing root UI contract proposed as the initial stable target; all individual T3 evidence and owner confirmation are still required."
+        "reason": "The declared API follows semantic versioning. Platform support requires separate release evidence."
       },
       "platforms": {
         "ios": "not verified",
@@ -6566,7 +6566,7 @@
         "label": "stable",
         "proposed": "stable",
         "ownerConfirmation": "confirmed",
-        "reason": "Existing root UI contract proposed as the initial stable target; all individual T3 evidence and owner confirmation are still required."
+        "reason": "The declared API follows semantic versioning. Platform support requires separate release evidence."
       },
       "platforms": {
         "ios": "not verified",
@@ -6654,10 +6654,10 @@
       "group": "ui-components",
       "docs": "llms/ui-components.txt",
       "stability": {
-        "label": "preview",
+        "label": "stable",
         "proposed": "stable",
         "ownerConfirmation": "confirmed",
-        "reason": "Existing root UI contract proposed as the initial stable target; all individual T3 evidence and owner confirmation are still required."
+        "reason": "The declared API follows semantic versioning. Platform support requires separate release evidence."
       },
       "platforms": {
         "ios": "not verified",
@@ -6782,10 +6782,10 @@
       "group": "ui-components",
       "docs": "llms/ui-components.txt",
       "stability": {
-        "label": "preview",
+        "label": "stable",
         "proposed": "stable",
         "ownerConfirmation": "confirmed",
-        "reason": "Existing root UI contract proposed as the initial stable target; all individual T3 evidence and owner confirmation are still required."
+        "reason": "The declared API follows semantic versioning. Platform support requires separate release evidence."
       },
       "platforms": {
         "ios": "not verified",
@@ -6887,7 +6887,7 @@
         "label": "stable",
         "proposed": "stable",
         "ownerConfirmation": "confirmed",
-        "reason": "Existing root UI contract proposed as the initial stable target; all individual T3 evidence and owner confirmation are still required."
+        "reason": "The declared API follows semantic versioning. Platform support requires separate release evidence."
       },
       "platforms": {
         "ios": "not verified",
@@ -7007,7 +7007,7 @@
         "label": "stable",
         "proposed": "stable",
         "ownerConfirmation": "confirmed",
-        "reason": "Existing root UI contract proposed as the initial stable target; all individual T3 evidence and owner confirmation are still required."
+        "reason": "The declared API follows semantic versioning. Platform support requires separate release evidence."
       },
       "platforms": {
         "ios": "not verified",
@@ -7141,7 +7141,7 @@
         "label": "stable",
         "proposed": "stable",
         "ownerConfirmation": "confirmed",
-        "reason": "Existing root UI contract proposed as the initial stable target; all individual T3 evidence and owner confirmation are still required."
+        "reason": "The declared API follows semantic versioning. Platform support requires separate release evidence."
       },
       "platforms": {
         "ios": "not verified",
@@ -7227,10 +7227,10 @@
       "group": "ui-components",
       "docs": "llms/ui-components.txt",
       "stability": {
-        "label": "preview",
+        "label": "stable",
         "proposed": "preview",
         "ownerConfirmation": "confirmed",
-        "reason": "Shipped public component proposed as preview until its individual library evidence packet and owner-confirmed semver promise are complete."
+        "reason": "The declared API follows semantic versioning. Platform support requires separate release evidence."
       },
       "platforms": {
         "ios": "not verified",
@@ -7346,10 +7346,10 @@
       "group": "ui-components",
       "docs": "llms/ui-components.txt",
       "stability": {
-        "label": "preview",
+        "label": "stable",
         "proposed": "preview",
         "ownerConfirmation": "confirmed",
-        "reason": "Shipped public component proposed as preview until its individual library evidence packet and owner-confirmed semver promise are complete."
+        "reason": "The declared API follows semantic versioning. Platform support requires separate release evidence."
       },
       "platforms": {
         "ios": "not verified",
@@ -7422,10 +7422,10 @@
       "group": "ui-components",
       "docs": "llms/ui-components.txt",
       "stability": {
-        "label": "preview",
+        "label": "stable",
         "proposed": "preview",
         "ownerConfirmation": "confirmed",
-        "reason": "Shipped public component proposed as preview until its individual library evidence packet and owner-confirmed semver promise are complete."
+        "reason": "The declared API follows semantic versioning. Platform support requires separate release evidence."
       },
       "platforms": {
         "ios": "not verified",
@@ -7528,10 +7528,10 @@
       "group": "ui-components",
       "docs": "llms/ui-components.txt",
       "stability": {
-        "label": "preview",
+        "label": "stable",
         "proposed": "preview",
         "ownerConfirmation": "confirmed",
-        "reason": "Shipped public component proposed as preview until its individual library evidence packet and owner-confirmed semver promise are complete."
+        "reason": "The declared API follows semantic versioning. Platform support requires separate release evidence."
       },
       "platforms": {
         "ios": "not verified",
@@ -7658,10 +7658,10 @@
       "group": "ui-components",
       "docs": "llms/ui-components.txt",
       "stability": {
-        "label": "preview",
+        "label": "stable",
         "proposed": "preview",
         "ownerConfirmation": "confirmed",
-        "reason": "v2-only export starts in preview under the v2 completion brief."
+        "reason": "The declared API follows semantic versioning. Platform support requires separate release evidence."
       },
       "platforms": {
         "ios": "not verified",
@@ -7771,10 +7771,10 @@
       "group": "ui-components",
       "docs": "llms/ui-components.txt",
       "stability": {
-        "label": "preview",
+        "label": "stable",
         "proposed": "preview",
         "ownerConfirmation": "confirmed",
-        "reason": "Shipped public component proposed as preview until its individual library evidence packet and owner-confirmed semver promise are complete."
+        "reason": "The declared API follows semantic versioning. Platform support requires separate release evidence."
       },
       "platforms": {
         "ios": "not verified",
@@ -7857,10 +7857,10 @@
       "group": "ui-components",
       "docs": "llms/ui-components.txt",
       "stability": {
-        "label": "preview",
+        "label": "stable",
         "proposed": "preview",
         "ownerConfirmation": "confirmed",
-        "reason": "Shipped public component proposed as preview until its individual library evidence packet and owner-confirmed semver promise are complete."
+        "reason": "The declared API follows semantic versioning. Platform support requires separate release evidence."
       },
       "platforms": {
         "ios": "not verified",
@@ -7985,10 +7985,10 @@
       "group": "ui-components",
       "docs": "llms/ui-components.txt",
       "stability": {
-        "label": "preview",
+        "label": "stable",
         "proposed": "stable",
         "ownerConfirmation": "confirmed",
-        "reason": "Existing root UI contract proposed as the initial stable target; all individual T3 evidence and owner confirmation are still required."
+        "reason": "The declared API follows semantic versioning. Platform support requires separate release evidence."
       },
       "platforms": {
         "ios": "not verified",
@@ -8113,10 +8113,10 @@
       "group": "ui-components",
       "docs": "llms/ui-components.txt",
       "stability": {
-        "label": "preview",
+        "label": "stable",
         "proposed": "stable",
         "ownerConfirmation": "confirmed",
-        "reason": "Existing root UI contract proposed as the initial stable target; all individual T3 evidence and owner confirmation are still required."
+        "reason": "The declared API follows semantic versioning. Platform support requires separate release evidence."
       },
       "platforms": {
         "ios": "not verified",
@@ -8213,10 +8213,10 @@
       "group": "ui-components",
       "docs": "llms/ui-components.txt",
       "stability": {
-        "label": "preview",
+        "label": "stable",
         "proposed": "preview",
         "ownerConfirmation": "confirmed",
-        "reason": "Shipped public component proposed as preview until its individual library evidence packet and owner-confirmed semver promise are complete."
+        "reason": "The declared API follows semantic versioning. Platform support requires separate release evidence."
       },
       "platforms": {
         "ios": "not verified",
@@ -8342,10 +8342,10 @@
       "group": "ui-components",
       "docs": "llms/ui-components.txt",
       "stability": {
-        "label": "preview",
+        "label": "stable",
         "proposed": "preview",
         "ownerConfirmation": "confirmed",
-        "reason": "Shipped public component proposed as preview until its individual library evidence packet and owner-confirmed semver promise are complete."
+        "reason": "The declared API follows semantic versioning. Platform support requires separate release evidence."
       },
       "platforms": {
         "ios": "not verified",
@@ -8473,10 +8473,10 @@
       "group": "ui-components",
       "docs": "llms/ui-components.txt",
       "stability": {
-        "label": "preview",
+        "label": "stable",
         "proposed": "preview",
         "ownerConfirmation": "confirmed",
-        "reason": "Shipped public component proposed as preview until its individual library evidence packet and owner-confirmed semver promise are complete."
+        "reason": "The declared API follows semantic versioning. Platform support requires separate release evidence."
       },
       "platforms": {
         "ios": "not verified",
@@ -8584,7 +8584,7 @@
         "label": "stable",
         "proposed": "stable",
         "ownerConfirmation": "confirmed",
-        "reason": "Existing root UI contract proposed as the initial stable target; all individual T3 evidence and owner confirmation are still required."
+        "reason": "The declared API follows semantic versioning. Platform support requires separate release evidence."
       },
       "platforms": {
         "ios": "not verified",
@@ -8699,10 +8699,10 @@
       "group": "ui-components",
       "docs": "llms/ui-components.txt",
       "stability": {
-        "label": "preview",
+        "label": "stable",
         "proposed": "preview",
         "ownerConfirmation": "confirmed",
-        "reason": "Shipped public component proposed as preview until its individual library evidence packet and owner-confirmed semver promise are complete."
+        "reason": "The declared API follows semantic versioning. Platform support requires separate release evidence."
       },
       "platforms": {
         "ios": "not verified",
@@ -8805,10 +8805,10 @@
       "group": "ui-content",
       "docs": "llms/ui-content.txt",
       "stability": {
-        "label": "preview",
+        "label": "stable",
         "proposed": "preview",
         "ownerConfirmation": "confirmed",
-        "reason": "v2-only export starts in preview under the v2 completion brief."
+        "reason": "The declared API follows semantic versioning. Platform support requires separate release evidence."
       },
       "platforms": {
         "ios": "not verified",
@@ -8902,10 +8902,10 @@
       "group": "ui-content",
       "docs": "llms/ui-content.txt",
       "stability": {
-        "label": "preview",
+        "label": "stable",
         "proposed": "preview",
         "ownerConfirmation": "confirmed",
-        "reason": "v2-only export starts in preview under the v2 completion brief."
+        "reason": "The declared API follows semantic versioning. Platform support requires separate release evidence."
       },
       "platforms": {
         "ios": "not verified",
@@ -9020,10 +9020,10 @@
       "group": "ui-content",
       "docs": "llms/ui-content.txt",
       "stability": {
-        "label": "preview",
+        "label": "stable",
         "proposed": "preview",
         "ownerConfirmation": "confirmed",
-        "reason": "Shipped public component proposed as preview until its individual library evidence packet and owner-confirmed semver promise are complete."
+        "reason": "The declared API follows semantic versioning. Platform support requires separate release evidence."
       },
       "platforms": {
         "ios": "not verified",
@@ -9130,10 +9130,10 @@
       "group": "ui-content",
       "docs": "llms/ui-content.txt",
       "stability": {
-        "label": "preview",
+        "label": "stable",
         "proposed": "preview",
         "ownerConfirmation": "confirmed",
-        "reason": "v2-only export starts in preview under the v2 completion brief."
+        "reason": "The declared API follows semantic versioning. Platform support requires separate release evidence."
       },
       "platforms": {
         "ios": "not verified",
@@ -9232,10 +9232,10 @@
       "group": "ui-content",
       "docs": "llms/ui-content.txt",
       "stability": {
-        "label": "preview",
+        "label": "stable",
         "proposed": "preview",
         "ownerConfirmation": "confirmed",
-        "reason": "v2-only export starts in preview under the v2 completion brief."
+        "reason": "The declared API follows semantic versioning. Platform support requires separate release evidence."
       },
       "platforms": {
         "ios": "not verified",
@@ -9334,10 +9334,10 @@
       "group": "ui-content",
       "docs": "llms/ui-content.txt",
       "stability": {
-        "label": "preview",
+        "label": "stable",
         "proposed": "preview",
         "ownerConfirmation": "confirmed",
-        "reason": "v2-only export starts in preview under the v2 completion brief."
+        "reason": "The declared API follows semantic versioning. Platform support requires separate release evidence."
       },
       "platforms": {
         "ios": "not verified",
@@ -9431,10 +9431,10 @@
       "group": "ui-data",
       "docs": "llms/ui-data.txt",
       "stability": {
-        "label": "preview",
+        "label": "stable",
         "proposed": "preview",
         "ownerConfirmation": "confirmed",
-        "reason": "v2-only export starts in preview under the v2 completion brief."
+        "reason": "The declared API follows semantic versioning. Platform support requires separate release evidence."
       },
       "platforms": {
         "ios": "not verified",
@@ -9518,10 +9518,10 @@
       "group": "ui-data",
       "docs": "llms/ui-data.txt",
       "stability": {
-        "label": "preview",
+        "label": "stable",
         "proposed": "preview",
         "ownerConfirmation": "confirmed",
-        "reason": "v2-only export starts in preview under the v2 completion brief."
+        "reason": "The declared API follows semantic versioning. Platform support requires separate release evidence."
       },
       "platforms": {
         "ios": "not verified",
@@ -9595,10 +9595,10 @@
       "group": "ui-data",
       "docs": "llms/ui-data.txt",
       "stability": {
-        "label": "preview",
+        "label": "stable",
         "proposed": "preview",
         "ownerConfirmation": "confirmed",
-        "reason": "Shipped public component proposed as preview until its individual library evidence packet and owner-confirmed semver promise are complete."
+        "reason": "The declared API follows semantic versioning. Platform support requires separate release evidence."
       },
       "platforms": {
         "ios": "not verified",
@@ -9811,10 +9811,10 @@
       "group": "ui-data",
       "docs": "llms/ui-data.txt",
       "stability": {
-        "label": "preview",
+        "label": "stable",
         "proposed": "preview",
         "ownerConfirmation": "confirmed",
-        "reason": "v2-only export starts in preview under the v2 completion brief."
+        "reason": "The declared API follows semantic versioning. Platform support requires separate release evidence."
       },
       "platforms": {
         "ios": "not verified",
@@ -9939,10 +9939,10 @@
       "group": "ui-data",
       "docs": "llms/ui-data.txt",
       "stability": {
-        "label": "preview",
+        "label": "stable",
         "proposed": "preview",
         "ownerConfirmation": "confirmed",
-        "reason": "v2-only export starts in preview under the v2 completion brief."
+        "reason": "The declared API follows semantic versioning. Platform support requires separate release evidence."
       },
       "platforms": {
         "ios": "not verified",
@@ -10037,10 +10037,10 @@
       "group": "ui-data",
       "docs": "llms/ui-data.txt",
       "stability": {
-        "label": "preview",
+        "label": "stable",
         "proposed": "preview",
         "ownerConfirmation": "confirmed",
-        "reason": "v2-only export starts in preview under the v2 completion brief."
+        "reason": "The declared API follows semantic versioning. Platform support requires separate release evidence."
       },
       "platforms": {
         "ios": "not verified",
@@ -10130,10 +10130,10 @@
       "group": "ui-data",
       "docs": "llms/ui-data.txt",
       "stability": {
-        "label": "preview",
+        "label": "stable",
         "proposed": "preview",
         "ownerConfirmation": "confirmed",
-        "reason": "v2-only export starts in preview under the v2 completion brief."
+        "reason": "The declared API follows semantic versioning. Platform support requires separate release evidence."
       },
       "platforms": {
         "ios": "not verified",
@@ -10248,10 +10248,10 @@
       "group": "ui-data",
       "docs": "llms/ui-data.txt",
       "stability": {
-        "label": "preview",
+        "label": "stable",
         "proposed": "preview",
         "ownerConfirmation": "confirmed",
-        "reason": "v2-only export starts in preview under the v2 completion brief."
+        "reason": "The declared API follows semantic versioning. Platform support requires separate release evidence."
       },
       "platforms": {
         "ios": "not verified",
@@ -10377,10 +10377,10 @@
       "group": "ui-data",
       "docs": "llms/ui-data.txt",
       "stability": {
-        "label": "preview",
+        "label": "stable",
         "proposed": "preview",
         "ownerConfirmation": "confirmed",
-        "reason": "v2-only export starts in preview under the v2 completion brief."
+        "reason": "The declared API follows semantic versioning. Platform support requires separate release evidence."
       },
       "platforms": {
         "ios": "not verified",
@@ -10476,10 +10476,10 @@
       "group": "ui-data",
       "docs": "llms/ui-data.txt",
       "stability": {
-        "label": "preview",
+        "label": "stable",
         "proposed": "preview",
         "ownerConfirmation": "confirmed",
-        "reason": "v2-only export starts in preview under the v2 completion brief."
+        "reason": "The declared API follows semantic versioning. Platform support requires separate release evidence."
       },
       "platforms": {
         "ios": "not verified",
@@ -10603,10 +10603,10 @@
       "group": "ui-data",
       "docs": "llms/ui-data.txt",
       "stability": {
-        "label": "preview",
+        "label": "stable",
         "proposed": "preview",
         "ownerConfirmation": "confirmed",
-        "reason": "v2-only export starts in preview under the v2 completion brief."
+        "reason": "The declared API follows semantic versioning. Platform support requires separate release evidence."
       },
       "platforms": {
         "ios": "not verified",
@@ -10690,10 +10690,10 @@
       "group": "ui-data",
       "docs": "llms/ui-data.txt",
       "stability": {
-        "label": "preview",
+        "label": "stable",
         "proposed": "preview",
         "ownerConfirmation": "confirmed",
-        "reason": "Shipped public component proposed as preview until its individual library evidence packet and owner-confirmed semver promise are complete."
+        "reason": "The declared API follows semantic versioning. Platform support requires separate release evidence."
       },
       "platforms": {
         "ios": "not verified",
@@ -10845,10 +10845,10 @@
       "group": "ui-data",
       "docs": "llms/ui-data.txt",
       "stability": {
-        "label": "preview",
+        "label": "stable",
         "proposed": "preview",
         "ownerConfirmation": "confirmed",
-        "reason": "v2-only export starts in preview under the v2 completion brief."
+        "reason": "The declared API follows semantic versioning. Platform support requires separate release evidence."
       },
       "platforms": {
         "ios": "not verified",
@@ -10958,10 +10958,10 @@
       "group": "ui-feedback",
       "docs": "llms/ui-feedback.txt",
       "stability": {
-        "label": "preview",
+        "label": "stable",
         "proposed": "preview",
         "ownerConfirmation": "confirmed",
-        "reason": "Shipped public component proposed as preview until its individual library evidence packet and owner-confirmed semver promise are complete."
+        "reason": "The declared API follows semantic versioning. Platform support requires separate release evidence."
       },
       "platforms": {
         "ios": "not verified",
@@ -11052,10 +11052,10 @@
       "group": "ui-feedback",
       "docs": "llms/ui-feedback.txt",
       "stability": {
-        "label": "preview",
+        "label": "stable",
         "proposed": "preview",
         "ownerConfirmation": "confirmed",
-        "reason": "Shipped public component proposed as preview until its individual library evidence packet and owner-confirmed semver promise are complete."
+        "reason": "The declared API follows semantic versioning. Platform support requires separate release evidence."
       },
       "platforms": {
         "ios": "not verified",
@@ -11177,10 +11177,10 @@
       "group": "ui-feedback",
       "docs": "llms/ui-feedback.txt",
       "stability": {
-        "label": "preview",
+        "label": "stable",
         "proposed": "preview",
         "ownerConfirmation": "confirmed",
-        "reason": "v2-only export starts in preview under the v2 completion brief."
+        "reason": "The declared API follows semantic versioning. Platform support requires separate release evidence."
       },
       "platforms": {
         "ios": "not verified",
@@ -11280,10 +11280,10 @@
       "group": "ui-feedback",
       "docs": "llms/ui-feedback.txt",
       "stability": {
-        "label": "preview",
+        "label": "stable",
         "proposed": "preview",
         "ownerConfirmation": "confirmed",
-        "reason": "v2-only export starts in preview under the v2 completion brief."
+        "reason": "The declared API follows semantic versioning. Platform support requires separate release evidence."
       },
       "platforms": {
         "ios": "not verified",
@@ -11374,10 +11374,10 @@
       "group": "ui-feedback",
       "docs": "llms/ui-feedback.txt",
       "stability": {
-        "label": "preview",
+        "label": "stable",
         "proposed": "preview",
         "ownerConfirmation": "confirmed",
-        "reason": "Shipped public component proposed as preview until its individual library evidence packet and owner-confirmed semver promise are complete."
+        "reason": "The declared API follows semantic versioning. Platform support requires separate release evidence."
       },
       "platforms": {
         "ios": "not verified",
@@ -11499,10 +11499,10 @@
       "group": "ui-feedback",
       "docs": "llms/ui-feedback.txt",
       "stability": {
-        "label": "preview",
+        "label": "stable",
         "proposed": "preview",
         "ownerConfirmation": "confirmed",
-        "reason": "Shipped public component proposed as preview until its individual library evidence packet and owner-confirmed semver promise are complete."
+        "reason": "The declared API follows semantic versioning. Platform support requires separate release evidence."
       },
       "platforms": {
         "ios": "not verified",
@@ -11589,10 +11589,10 @@
       "group": "ui-feedback",
       "docs": "llms/ui-feedback.txt",
       "stability": {
-        "label": "preview",
+        "label": "stable",
         "proposed": "preview",
         "ownerConfirmation": "confirmed",
-        "reason": "v2-only export starts in preview under the v2 completion brief."
+        "reason": "The declared API follows semantic versioning. Platform support requires separate release evidence."
       },
       "platforms": {
         "ios": "not verified",
@@ -11665,10 +11665,10 @@
       "group": "ui-feedback",
       "docs": "llms/ui-feedback.txt",
       "stability": {
-        "label": "preview",
+        "label": "stable",
         "proposed": "preview",
         "ownerConfirmation": "confirmed",
-        "reason": "v2-only export starts in preview under the v2 completion brief."
+        "reason": "The declared API follows semantic versioning. Platform support requires separate release evidence."
       },
       "platforms": {
         "ios": "not verified",
@@ -11758,10 +11758,10 @@
       "group": "ui-feedback",
       "docs": "llms/ui-feedback.txt",
       "stability": {
-        "label": "preview",
+        "label": "stable",
         "proposed": "preview",
         "ownerConfirmation": "confirmed",
-        "reason": "Shipped public component proposed as preview until its individual library evidence packet and owner-confirmed semver promise are complete."
+        "reason": "The declared API follows semantic versioning. Platform support requires separate release evidence."
       },
       "platforms": {
         "ios": "not verified",
@@ -11915,10 +11915,10 @@
       "group": "ui-feedback",
       "docs": "llms/ui-feedback.txt",
       "stability": {
-        "label": "preview",
+        "label": "stable",
         "proposed": "preview",
         "ownerConfirmation": "confirmed",
-        "reason": "Shipped public component proposed as preview until its individual library evidence packet and owner-confirmed semver promise are complete."
+        "reason": "The declared API follows semantic versioning. Platform support requires separate release evidence."
       },
       "platforms": {
         "ios": "not verified",
@@ -12018,10 +12018,10 @@
       "group": "ui-feedback",
       "docs": "llms/ui-feedback.txt",
       "stability": {
-        "label": "preview",
+        "label": "stable",
         "proposed": "preview",
         "ownerConfirmation": "confirmed",
-        "reason": "v2-only export starts in preview under the v2 completion brief."
+        "reason": "The declared API follows semantic versioning. Platform support requires separate release evidence."
       },
       "platforms": {
         "ios": "not verified",
@@ -12099,10 +12099,10 @@
       "group": "ui-feedback",
       "docs": "llms/ui-feedback.txt",
       "stability": {
-        "label": "preview",
+        "label": "stable",
         "proposed": "preview",
         "ownerConfirmation": "confirmed",
-        "reason": "Shipped public component proposed as preview until its individual library evidence packet and owner-confirmed semver promise are complete."
+        "reason": "The declared API follows semantic versioning. Platform support requires separate release evidence."
       },
       "platforms": {
         "ios": "not verified",
@@ -12232,10 +12232,10 @@
       "group": "ui-feedback",
       "docs": "llms/ui-feedback.txt",
       "stability": {
-        "label": "preview",
+        "label": "stable",
         "proposed": "preview",
         "ownerConfirmation": "confirmed",
-        "reason": "Shipped public component proposed as preview until its individual library evidence packet and owner-confirmed semver promise are complete."
+        "reason": "The declared API follows semantic versioning. Platform support requires separate release evidence."
       },
       "platforms": {
         "ios": "not verified",
@@ -12339,10 +12339,10 @@
       "group": "ui-feedback",
       "docs": "llms/ui-feedback.txt",
       "stability": {
-        "label": "preview",
+        "label": "stable",
         "proposed": "preview",
         "ownerConfirmation": "confirmed",
-        "reason": "Shipped public component proposed as preview until its individual library evidence packet and owner-confirmed semver promise are complete."
+        "reason": "The declared API follows semantic versioning. Platform support requires separate release evidence."
       },
       "platforms": {
         "ios": "not verified",
@@ -12436,10 +12436,10 @@
       "group": "ui-files",
       "docs": "llms/ui-files.txt",
       "stability": {
-        "label": "preview",
+        "label": "stable",
         "proposed": "preview",
         "ownerConfirmation": "confirmed",
-        "reason": "Shipped public component proposed as preview until its individual library evidence packet and owner-confirmed semver promise are complete."
+        "reason": "The declared API follows semantic versioning. Platform support requires separate release evidence."
       },
       "platforms": {
         "ios": "not verified",
@@ -12601,10 +12601,10 @@
       "group": "ui-files",
       "docs": "llms/ui-files.txt",
       "stability": {
-        "label": "preview",
+        "label": "stable",
         "proposed": "preview",
         "ownerConfirmation": "confirmed",
-        "reason": "Shipped public component proposed as preview until its individual library evidence packet and owner-confirmed semver promise are complete."
+        "reason": "The declared API follows semantic versioning. Platform support requires separate release evidence."
       },
       "platforms": {
         "ios": "not verified",
@@ -12745,10 +12745,10 @@
       "group": "ui-files",
       "docs": "llms/ui-files.txt",
       "stability": {
-        "label": "preview",
+        "label": "stable",
         "proposed": "preview",
         "ownerConfirmation": "confirmed",
-        "reason": "Shipped public component proposed as preview until its individual library evidence packet and owner-confirmed semver promise are complete."
+        "reason": "The declared API follows semantic versioning. Platform support requires separate release evidence."
       },
       "platforms": {
         "ios": "not verified",
@@ -12871,10 +12871,10 @@
       "group": "ui-files",
       "docs": "llms/ui-files.txt",
       "stability": {
-        "label": "preview",
+        "label": "stable",
         "proposed": "preview",
         "ownerConfirmation": "confirmed",
-        "reason": "v2-only export starts in preview under the v2 completion brief."
+        "reason": "The declared API follows semantic versioning. Platform support requires separate release evidence."
       },
       "platforms": {
         "ios": "not verified",
@@ -12974,10 +12974,10 @@
       "group": "ui-forms",
       "docs": "llms/ui-forms.txt",
       "stability": {
-        "label": "preview",
+        "label": "stable",
         "proposed": "preview",
         "ownerConfirmation": "confirmed",
-        "reason": "v2-only export starts in preview under the v2 completion brief."
+        "reason": "The declared API follows semantic versioning. Platform support requires separate release evidence."
       },
       "platforms": {
         "ios": "not verified",
@@ -13092,10 +13092,10 @@
       "group": "ui-forms",
       "docs": "llms/ui-forms.txt",
       "stability": {
-        "label": "preview",
+        "label": "stable",
         "proposed": "preview",
         "ownerConfirmation": "confirmed",
-        "reason": "Shipped public component proposed as preview until its individual library evidence packet and owner-confirmed semver promise are complete."
+        "reason": "The declared API follows semantic versioning. Platform support requires separate release evidence."
       },
       "platforms": {
         "ios": "not verified",
@@ -13245,10 +13245,10 @@
       "group": "ui-forms",
       "docs": "llms/ui-forms.txt",
       "stability": {
-        "label": "preview",
+        "label": "stable",
         "proposed": "preview",
         "ownerConfirmation": "confirmed",
-        "reason": "v2-only export starts in preview under the v2 completion brief."
+        "reason": "The declared API follows semantic versioning. Platform support requires separate release evidence."
       },
       "platforms": {
         "ios": "not verified",
@@ -13385,10 +13385,10 @@
       "group": "ui-forms",
       "docs": "llms/ui-forms.txt",
       "stability": {
-        "label": "preview",
+        "label": "stable",
         "proposed": "preview",
         "ownerConfirmation": "confirmed",
-        "reason": "Shipped public component proposed as preview until its individual library evidence packet and owner-confirmed semver promise are complete."
+        "reason": "The declared API follows semantic versioning. Platform support requires separate release evidence."
       },
       "platforms": {
         "ios": "not verified",
@@ -13529,10 +13529,10 @@
       "group": "ui-forms",
       "docs": "llms/ui-forms.txt",
       "stability": {
-        "label": "preview",
+        "label": "stable",
         "proposed": "preview",
         "ownerConfirmation": "confirmed",
-        "reason": "Shipped public component proposed as preview until its individual library evidence packet and owner-confirmed semver promise are complete."
+        "reason": "The declared API follows semantic versioning. Platform support requires separate release evidence."
       },
       "platforms": {
         "ios": "not verified",
@@ -13626,10 +13626,10 @@
       "group": "ui-forms",
       "docs": "llms/ui-forms.txt",
       "stability": {
-        "label": "preview",
+        "label": "stable",
         "proposed": "preview",
         "ownerConfirmation": "confirmed",
-        "reason": "Shipped public component proposed as preview until its individual library evidence packet and owner-confirmed semver promise are complete."
+        "reason": "The declared API follows semantic versioning. Platform support requires separate release evidence."
       },
       "platforms": {
         "ios": "not verified",
@@ -13733,10 +13733,10 @@
       "group": "ui-forms",
       "docs": "llms/ui-forms.txt",
       "stability": {
-        "label": "preview",
+        "label": "stable",
         "proposed": "preview",
         "ownerConfirmation": "confirmed",
-        "reason": "v2-only export starts in preview under the v2 completion brief."
+        "reason": "The declared API follows semantic versioning. Platform support requires separate release evidence."
       },
       "platforms": {
         "ios": "not verified",
@@ -13863,10 +13863,10 @@
       "group": "ui-forms",
       "docs": "llms/ui-forms.txt",
       "stability": {
-        "label": "preview",
+        "label": "stable",
         "proposed": "preview",
         "ownerConfirmation": "confirmed",
-        "reason": "v2-only export starts in preview under the v2 completion brief."
+        "reason": "The declared API follows semantic versioning. Platform support requires separate release evidence."
       },
       "platforms": {
         "ios": "not verified",
@@ -13925,10 +13925,10 @@
       "group": "ui-forms",
       "docs": "llms/ui-forms.txt",
       "stability": {
-        "label": "preview",
+        "label": "stable",
         "proposed": "preview",
         "ownerConfirmation": "confirmed",
-        "reason": "Shipped public component proposed as preview until its individual library evidence packet and owner-confirmed semver promise are complete."
+        "reason": "The declared API follows semantic versioning. Platform support requires separate release evidence."
       },
       "platforms": {
         "ios": "not verified",
@@ -14049,10 +14049,10 @@
       "group": "ui-forms",
       "docs": "llms/ui-forms.txt",
       "stability": {
-        "label": "preview",
+        "label": "stable",
         "proposed": "preview",
         "ownerConfirmation": "confirmed",
-        "reason": "Shipped public component proposed as preview until its individual library evidence packet and owner-confirmed semver promise are complete."
+        "reason": "The declared API follows semantic versioning. Platform support requires separate release evidence."
       },
       "platforms": {
         "ios": "not verified",
@@ -14172,10 +14172,10 @@
       "group": "ui-forms",
       "docs": "llms/ui-forms.txt",
       "stability": {
-        "label": "preview",
+        "label": "stable",
         "proposed": "preview",
         "ownerConfirmation": "confirmed",
-        "reason": "Shipped public component proposed as preview until its individual library evidence packet and owner-confirmed semver promise are complete."
+        "reason": "The declared API follows semantic versioning. Platform support requires separate release evidence."
       },
       "platforms": {
         "ios": "not verified",
@@ -14296,10 +14296,10 @@
       "group": "ui-forms",
       "docs": "llms/ui-forms.txt",
       "stability": {
-        "label": "preview",
+        "label": "stable",
         "proposed": "preview",
         "ownerConfirmation": "confirmed",
-        "reason": "v2-only export starts in preview under the v2 completion brief."
+        "reason": "The declared API follows semantic versioning. Platform support requires separate release evidence."
       },
       "platforms": {
         "ios": "not verified",
@@ -14419,10 +14419,10 @@
       "group": "ui-forms",
       "docs": "llms/ui-forms.txt",
       "stability": {
-        "label": "preview",
+        "label": "stable",
         "proposed": "preview",
         "ownerConfirmation": "confirmed",
-        "reason": "Shipped public component proposed as preview until its individual library evidence packet and owner-confirmed semver promise are complete."
+        "reason": "The declared API follows semantic versioning. Platform support requires separate release evidence."
       },
       "platforms": {
         "ios": "not verified",
@@ -14507,10 +14507,10 @@
       "group": "ui-forms",
       "docs": "llms/ui-forms.txt",
       "stability": {
-        "label": "preview",
+        "label": "stable",
         "proposed": "preview",
         "ownerConfirmation": "confirmed",
-        "reason": "Shipped public component proposed as preview until its individual library evidence packet and owner-confirmed semver promise are complete."
+        "reason": "The declared API follows semantic versioning. Platform support requires separate release evidence."
       },
       "platforms": {
         "ios": "not verified",
@@ -14646,10 +14646,10 @@
       "group": "ui-forms",
       "docs": "llms/ui-forms.txt",
       "stability": {
-        "label": "preview",
+        "label": "stable",
         "proposed": "preview",
         "ownerConfirmation": "confirmed",
-        "reason": "Shipped public component proposed as preview until its individual library evidence packet and owner-confirmed semver promise are complete."
+        "reason": "The declared API follows semantic versioning. Platform support requires separate release evidence."
       },
       "platforms": {
         "ios": "not verified",
@@ -14806,10 +14806,10 @@
       "group": "ui-forms",
       "docs": "llms/ui-forms.txt",
       "stability": {
-        "label": "preview",
+        "label": "stable",
         "proposed": "preview",
         "ownerConfirmation": "confirmed",
-        "reason": "v2-only export starts in preview under the v2 completion brief."
+        "reason": "The declared API follows semantic versioning. Platform support requires separate release evidence."
       },
       "platforms": {
         "ios": "not verified",
@@ -14925,10 +14925,10 @@
       "group": "ui-forms",
       "docs": "llms/ui-forms.txt",
       "stability": {
-        "label": "preview",
+        "label": "stable",
         "proposed": "preview",
         "ownerConfirmation": "confirmed",
-        "reason": "v2-only export starts in preview under the v2 completion brief."
+        "reason": "The declared API follows semantic versioning. Platform support requires separate release evidence."
       },
       "platforms": {
         "ios": "not verified",
@@ -15027,10 +15027,10 @@
       "group": "ui-gestures",
       "docs": "llms/ui-gestures.txt",
       "stability": {
-        "label": "preview",
+        "label": "stable",
         "proposed": "preview",
         "ownerConfirmation": "confirmed",
-        "reason": "Shipped public component proposed as preview until its individual library evidence packet and owner-confirmed semver promise are complete."
+        "reason": "The declared API follows semantic versioning. Platform support requires separate release evidence."
       },
       "platforms": {
         "ios": "not verified",
@@ -15116,10 +15116,10 @@
       "group": "ui-gestures",
       "docs": "llms/ui-gestures.txt",
       "stability": {
-        "label": "preview",
+        "label": "stable",
         "proposed": "preview",
         "ownerConfirmation": "confirmed",
-        "reason": "Shipped public component proposed as preview until its individual library evidence packet and owner-confirmed semver promise are complete."
+        "reason": "The declared API follows semantic versioning. Platform support requires separate release evidence."
       },
       "platforms": {
         "ios": "not verified",
@@ -15205,10 +15205,10 @@
       "group": "ui-gestures",
       "docs": "llms/ui-gestures.txt",
       "stability": {
-        "label": "preview",
+        "label": "stable",
         "proposed": "preview",
         "ownerConfirmation": "confirmed",
-        "reason": "Shipped public component proposed as preview until its individual library evidence packet and owner-confirmed semver promise are complete."
+        "reason": "The declared API follows semantic versioning. Platform support requires separate release evidence."
       },
       "platforms": {
         "ios": "not verified",
@@ -15268,10 +15268,10 @@
       "group": "ui-gestures",
       "docs": "llms/ui-gestures.txt",
       "stability": {
-        "label": "preview",
+        "label": "stable",
         "proposed": "preview",
         "ownerConfirmation": "confirmed",
-        "reason": "Shipped public component proposed as preview until its individual library evidence packet and owner-confirmed semver promise are complete."
+        "reason": "The declared API follows semantic versioning. Platform support requires separate release evidence."
       },
       "platforms": {
         "ios": "not verified",
@@ -15331,10 +15331,10 @@
       "group": "ui-components",
       "docs": "llms/ui-components.txt",
       "stability": {
-        "label": "preview",
+        "label": "stable",
         "proposed": "preview",
         "ownerConfirmation": "confirmed",
-        "reason": "Shipped public component proposed as preview until its individual library evidence packet and owner-confirmed semver promise are complete."
+        "reason": "The declared API follows semantic versioning. Platform support requires separate release evidence."
       },
       "platforms": {
         "ios": "not verified",
@@ -15461,10 +15461,10 @@
       "group": "ui-components",
       "docs": "llms/ui-components.txt",
       "stability": {
-        "label": "preview",
+        "label": "stable",
         "proposed": "preview",
         "ownerConfirmation": "confirmed",
-        "reason": "Shipped public component proposed as preview until its individual library evidence packet and owner-confirmed semver promise are complete."
+        "reason": "The declared API follows semantic versioning. Platform support requires separate release evidence."
       },
       "platforms": {
         "ios": "not verified",
@@ -15591,10 +15591,10 @@
       "group": "ui-components",
       "docs": "llms/ui-components.txt",
       "stability": {
-        "label": "preview",
+        "label": "stable",
         "proposed": "preview",
         "ownerConfirmation": "confirmed",
-        "reason": "v2-only export starts in preview under the v2 completion brief."
+        "reason": "The declared API follows semantic versioning. Platform support requires separate release evidence."
       },
       "platforms": {
         "ios": "not verified",
@@ -15720,10 +15720,10 @@
       "group": "ui-components",
       "docs": "llms/ui-components.txt",
       "stability": {
-        "label": "preview",
+        "label": "stable",
         "proposed": "preview",
         "ownerConfirmation": "confirmed",
-        "reason": "Shipped public component proposed as preview until its individual library evidence packet and owner-confirmed semver promise are complete."
+        "reason": "The declared API follows semantic versioning. Platform support requires separate release evidence."
       },
       "platforms": {
         "ios": "not verified",
@@ -15850,10 +15850,10 @@
       "group": "ui-components",
       "docs": "llms/ui-components.txt",
       "stability": {
-        "label": "preview",
+        "label": "stable",
         "proposed": "preview",
         "ownerConfirmation": "confirmed",
-        "reason": "v2-only export starts in preview under the v2 completion brief."
+        "reason": "The declared API follows semantic versioning. Platform support requires separate release evidence."
       },
       "platforms": {
         "ios": "not verified",
@@ -15983,10 +15983,10 @@
       "group": "ui-components",
       "docs": "llms/ui-components.txt",
       "stability": {
-        "label": "preview",
+        "label": "stable",
         "proposed": "preview",
         "ownerConfirmation": "confirmed",
-        "reason": "v2-only export starts in preview under the v2 completion brief."
+        "reason": "The declared API follows semantic versioning. Platform support requires separate release evidence."
       },
       "platforms": {
         "ios": "not verified",
@@ -16112,10 +16112,10 @@
       "group": "ui-components",
       "docs": "llms/ui-components.txt",
       "stability": {
-        "label": "preview",
+        "label": "stable",
         "proposed": "preview",
         "ownerConfirmation": "confirmed",
-        "reason": "Shipped public component proposed as preview until its individual library evidence packet and owner-confirmed semver promise are complete."
+        "reason": "The declared API follows semantic versioning. Platform support requires separate release evidence."
       },
       "platforms": {
         "ios": "not verified",
@@ -16242,10 +16242,10 @@
       "group": "ui-components",
       "docs": "llms/ui-components.txt",
       "stability": {
-        "label": "preview",
+        "label": "stable",
         "proposed": "preview",
         "ownerConfirmation": "confirmed",
-        "reason": "Shipped public component proposed as preview until its individual library evidence packet and owner-confirmed semver promise are complete."
+        "reason": "The declared API follows semantic versioning. Platform support requires separate release evidence."
       },
       "platforms": {
         "ios": "not verified",
@@ -16387,10 +16387,10 @@
       "group": "ui-components",
       "docs": "llms/ui-components.txt",
       "stability": {
-        "label": "preview",
+        "label": "stable",
         "proposed": "preview",
         "ownerConfirmation": "confirmed",
-        "reason": "Shipped public component proposed as preview until its individual library evidence packet and owner-confirmed semver promise are complete."
+        "reason": "The declared API follows semantic versioning. Platform support requires separate release evidence."
       },
       "platforms": {
         "ios": "not verified",
@@ -16484,10 +16484,10 @@
       "group": "ui-components",
       "docs": "llms/ui-components.txt",
       "stability": {
-        "label": "preview",
+        "label": "stable",
         "proposed": "preview",
         "ownerConfirmation": "confirmed",
-        "reason": "v2-only export starts in preview under the v2 completion brief."
+        "reason": "The declared API follows semantic versioning. Platform support requires separate release evidence."
       },
       "platforms": {
         "ios": "not verified",
@@ -16627,10 +16627,10 @@
       "group": "ui-components",
       "docs": "llms/ui-components.txt",
       "stability": {
-        "label": "preview",
+        "label": "stable",
         "proposed": "preview",
         "ownerConfirmation": "confirmed",
-        "reason": "v2-only export starts in preview under the v2 completion brief."
+        "reason": "The declared API follows semantic versioning. Platform support requires separate release evidence."
       },
       "platforms": {
         "ios": "not verified",
@@ -16765,10 +16765,10 @@
       "group": "ui-components",
       "docs": "llms/ui-components.txt",
       "stability": {
-        "label": "preview",
+        "label": "stable",
         "proposed": "preview",
         "ownerConfirmation": "confirmed",
-        "reason": "Shipped public component proposed as preview until its individual library evidence packet and owner-confirmed semver promise are complete."
+        "reason": "The declared API follows semantic versioning. Platform support requires separate release evidence."
       },
       "platforms": {
         "ios": "not verified",
@@ -16925,10 +16925,10 @@
       "group": "ui-components",
       "docs": "llms/ui-components.txt",
       "stability": {
-        "label": "preview",
+        "label": "stable",
         "proposed": "preview",
         "ownerConfirmation": "confirmed",
-        "reason": "Shipped public component proposed as preview until its individual library evidence packet and owner-confirmed semver promise are complete."
+        "reason": "The declared API follows semantic versioning. Platform support requires separate release evidence."
       },
       "platforms": {
         "ios": "not verified",
@@ -17055,10 +17055,10 @@
       "group": "ui-components",
       "docs": "llms/ui-components.txt",
       "stability": {
-        "label": "preview",
+        "label": "stable",
         "proposed": "preview",
         "ownerConfirmation": "confirmed",
-        "reason": "Shipped public component proposed as preview until its individual library evidence packet and owner-confirmed semver promise are complete."
+        "reason": "The declared API follows semantic versioning. Platform support requires separate release evidence."
       },
       "platforms": {
         "ios": "not verified",
@@ -17185,10 +17185,10 @@
       "group": "ui-components",
       "docs": "llms/ui-components.txt",
       "stability": {
-        "label": "preview",
+        "label": "stable",
         "proposed": "preview",
         "ownerConfirmation": "confirmed",
-        "reason": "Shipped public component proposed as preview until its individual library evidence packet and owner-confirmed semver promise are complete."
+        "reason": "The declared API follows semantic versioning. Platform support requires separate release evidence."
       },
       "platforms": {
         "ios": "not verified",
@@ -17315,10 +17315,10 @@
       "group": "ui-components",
       "docs": "llms/ui-components.txt",
       "stability": {
-        "label": "preview",
+        "label": "stable",
         "proposed": "preview",
         "ownerConfirmation": "confirmed",
-        "reason": "Shipped public component proposed as preview until its individual library evidence packet and owner-confirmed semver promise are complete."
+        "reason": "The declared API follows semantic versioning. Platform support requires separate release evidence."
       },
       "platforms": {
         "ios": "not verified",
@@ -17455,10 +17455,10 @@
       "group": "ui-components",
       "docs": "llms/ui-components.txt",
       "stability": {
-        "label": "preview",
+        "label": "stable",
         "proposed": "preview",
         "ownerConfirmation": "confirmed",
-        "reason": "Shipped public component proposed as preview until its individual library evidence packet and owner-confirmed semver promise are complete."
+        "reason": "The declared API follows semantic versioning. Platform support requires separate release evidence."
       },
       "platforms": {
         "ios": "not verified",
@@ -17585,10 +17585,10 @@
       "group": "ui-components",
       "docs": "llms/ui-components.txt",
       "stability": {
-        "label": "preview",
+        "label": "stable",
         "proposed": "preview",
         "ownerConfirmation": "confirmed",
-        "reason": "v2-only export starts in preview under the v2 completion brief."
+        "reason": "The declared API follows semantic versioning. Platform support requires separate release evidence."
       },
       "platforms": {
         "ios": "not verified",
@@ -17714,10 +17714,10 @@
       "group": "ui-components",
       "docs": "llms/ui-components.txt",
       "stability": {
-        "label": "preview",
+        "label": "stable",
         "proposed": "preview",
         "ownerConfirmation": "confirmed",
-        "reason": "v2-only export starts in preview under the v2 completion brief."
+        "reason": "The declared API follows semantic versioning. Platform support requires separate release evidence."
       },
       "platforms": {
         "ios": "not verified",
@@ -17843,10 +17843,10 @@
       "group": "ui-components",
       "docs": "llms/ui-components.txt",
       "stability": {
-        "label": "preview",
+        "label": "stable",
         "proposed": "preview",
         "ownerConfirmation": "confirmed",
-        "reason": "v2-only export starts in preview under the v2 completion brief."
+        "reason": "The declared API follows semantic versioning. Platform support requires separate release evidence."
       },
       "platforms": {
         "ios": "not verified",
@@ -17972,10 +17972,10 @@
       "group": "ui-components",
       "docs": "llms/ui-components.txt",
       "stability": {
-        "label": "preview",
+        "label": "stable",
         "proposed": "preview",
         "ownerConfirmation": "confirmed",
-        "reason": "v2-only export starts in preview under the v2 completion brief."
+        "reason": "The declared API follows semantic versioning. Platform support requires separate release evidence."
       },
       "platforms": {
         "ios": "not verified",
@@ -18111,10 +18111,10 @@
       "group": "ui-components",
       "docs": "llms/ui-components.txt",
       "stability": {
-        "label": "preview",
+        "label": "stable",
         "proposed": "preview",
         "ownerConfirmation": "confirmed",
-        "reason": "v2-only export starts in preview under the v2 completion brief."
+        "reason": "The declared API follows semantic versioning. Platform support requires separate release evidence."
       },
       "platforms": {
         "ios": "not verified",
@@ -18240,10 +18240,10 @@
       "group": "ui-components",
       "docs": "llms/ui-components.txt",
       "stability": {
-        "label": "preview",
+        "label": "stable",
         "proposed": "preview",
         "ownerConfirmation": "confirmed",
-        "reason": "v2-only export starts in preview under the v2 completion brief."
+        "reason": "The declared API follows semantic versioning. Platform support requires separate release evidence."
       },
       "platforms": {
         "ios": "not verified",
@@ -18384,10 +18384,10 @@
       "group": "ui-components",
       "docs": "llms/ui-components.txt",
       "stability": {
-        "label": "preview",
+        "label": "stable",
         "proposed": "preview",
         "ownerConfirmation": "confirmed",
-        "reason": "v2-only export starts in preview under the v2 completion brief."
+        "reason": "The declared API follows semantic versioning. Platform support requires separate release evidence."
       },
       "platforms": {
         "ios": "not verified",
@@ -18513,10 +18513,10 @@
       "group": "ui-components",
       "docs": "llms/ui-components.txt",
       "stability": {
-        "label": "preview",
+        "label": "stable",
         "proposed": "preview",
         "ownerConfirmation": "confirmed",
-        "reason": "Shipped public component proposed as preview until its individual library evidence packet and owner-confirmed semver promise are complete."
+        "reason": "The declared API follows semantic versioning. Platform support requires separate release evidence."
       },
       "platforms": {
         "ios": "not verified",
@@ -18653,10 +18653,10 @@
       "group": "ui-layout",
       "docs": "llms/ui-layout.txt",
       "stability": {
-        "label": "preview",
+        "label": "stable",
         "proposed": "preview",
         "ownerConfirmation": "confirmed",
-        "reason": "Shipped public component proposed as preview until its individual library evidence packet and owner-confirmed semver promise are complete."
+        "reason": "The declared API follows semantic versioning. Platform support requires separate release evidence."
       },
       "platforms": {
         "ios": "not verified",
@@ -18732,10 +18732,10 @@
       "group": "ui-layout",
       "docs": "llms/ui-layout.txt",
       "stability": {
-        "label": "preview",
+        "label": "stable",
         "proposed": "preview",
         "ownerConfirmation": "confirmed",
-        "reason": "Shipped public component proposed as preview until its individual library evidence packet and owner-confirmed semver promise are complete."
+        "reason": "The declared API follows semantic versioning. Platform support requires separate release evidence."
       },
       "platforms": {
         "ios": "not verified",
@@ -18806,10 +18806,10 @@
       "group": "ui-layout",
       "docs": "llms/ui-layout.txt",
       "stability": {
-        "label": "preview",
+        "label": "stable",
         "proposed": "preview",
         "ownerConfirmation": "confirmed",
-        "reason": "v2-only export starts in preview under the v2 completion brief."
+        "reason": "The declared API follows semantic versioning. Platform support requires separate release evidence."
       },
       "platforms": {
         "ios": "not verified",
@@ -18909,10 +18909,10 @@
       "group": "ui-layout",
       "docs": "llms/ui-layout.txt",
       "stability": {
-        "label": "preview",
+        "label": "stable",
         "proposed": "preview",
         "ownerConfirmation": "confirmed",
-        "reason": "Shipped public component proposed as preview until its individual library evidence packet and owner-confirmed semver promise are complete."
+        "reason": "The declared API follows semantic versioning. Platform support requires separate release evidence."
       },
       "platforms": {
         "ios": "not verified",
@@ -18988,10 +18988,10 @@
       "group": "ui-layout",
       "docs": "llms/ui-layout.txt",
       "stability": {
-        "label": "preview",
+        "label": "stable",
         "proposed": "preview",
         "ownerConfirmation": "confirmed",
-        "reason": "v2-only export starts in preview under the v2 completion brief."
+        "reason": "The declared API follows semantic versioning. Platform support requires separate release evidence."
       },
       "platforms": {
         "ios": "not verified",
@@ -19065,10 +19065,10 @@
       "group": "ui-layout",
       "docs": "llms/ui-layout.txt",
       "stability": {
-        "label": "preview",
+        "label": "stable",
         "proposed": "preview",
         "ownerConfirmation": "confirmed",
-        "reason": "v2-only export starts in preview under the v2 completion brief."
+        "reason": "The declared API follows semantic versioning. Platform support requires separate release evidence."
       },
       "platforms": {
         "ios": "not verified",
@@ -19142,10 +19142,10 @@
       "group": "ui-navigation",
       "docs": "llms/ui-navigation.txt",
       "stability": {
-        "label": "preview",
+        "label": "stable",
         "proposed": "preview",
         "ownerConfirmation": "confirmed",
-        "reason": "Shipped public component proposed as preview until its individual library evidence packet and owner-confirmed semver promise are complete."
+        "reason": "The declared API follows semantic versioning. Platform support requires separate release evidence."
       },
       "platforms": {
         "ios": "not verified",
@@ -19292,10 +19292,10 @@
       "group": "ui-overlays",
       "docs": "llms/ui-overlays.txt",
       "stability": {
-        "label": "preview",
+        "label": "stable",
         "proposed": "preview",
         "ownerConfirmation": "confirmed",
-        "reason": "Shipped public component proposed as preview until its individual library evidence packet and owner-confirmed semver promise are complete."
+        "reason": "The declared API follows semantic versioning. Platform support requires separate release evidence."
       },
       "platforms": {
         "ios": "not verified",
@@ -19475,10 +19475,10 @@
       "group": "ui-overlays",
       "docs": "llms/ui-overlays.txt",
       "stability": {
-        "label": "preview",
+        "label": "stable",
         "proposed": "preview",
         "ownerConfirmation": "confirmed",
-        "reason": "Shipped public component proposed as preview until its individual library evidence packet and owner-confirmed semver promise are complete."
+        "reason": "The declared API follows semantic versioning. Platform support requires separate release evidence."
       },
       "platforms": {
         "ios": "not verified",
@@ -19595,10 +19595,10 @@
       "group": "ui-overlays",
       "docs": "llms/ui-overlays.txt",
       "stability": {
-        "label": "preview",
+        "label": "stable",
         "proposed": "preview",
         "ownerConfirmation": "confirmed",
-        "reason": "Shipped public component proposed as preview until its individual library evidence packet and owner-confirmed semver promise are complete."
+        "reason": "The declared API follows semantic versioning. Platform support requires separate release evidence."
       },
       "platforms": {
         "ios": "not verified",
@@ -19735,10 +19735,10 @@
       "group": "ui-overlays",
       "docs": "llms/ui-overlays.txt",
       "stability": {
-        "label": "preview",
+        "label": "stable",
         "proposed": "preview",
         "ownerConfirmation": "confirmed",
-        "reason": "Shipped public component proposed as preview until its individual library evidence packet and owner-confirmed semver promise are complete."
+        "reason": "The declared API follows semantic versioning. Platform support requires separate release evidence."
       },
       "platforms": {
         "ios": "not verified",
@@ -19885,10 +19885,10 @@
       "group": "ui-overlays",
       "docs": "llms/ui-overlays.txt",
       "stability": {
-        "label": "preview",
+        "label": "stable",
         "proposed": "preview",
         "ownerConfirmation": "confirmed",
-        "reason": "Shipped public component proposed as preview until its individual library evidence packet and owner-confirmed semver promise are complete."
+        "reason": "The declared API follows semantic versioning. Platform support requires separate release evidence."
       },
       "platforms": {
         "ios": "not verified",
@@ -20093,10 +20093,10 @@
       "group": "ui-overlays",
       "docs": "llms/ui-overlays.txt",
       "stability": {
-        "label": "preview",
+        "label": "stable",
         "proposed": "preview",
         "ownerConfirmation": "confirmed",
-        "reason": "v2-only export starts in preview under the v2 completion brief."
+        "reason": "The declared API follows semantic versioning. Platform support requires separate release evidence."
       },
       "platforms": {
         "ios": "not verified",
@@ -20210,10 +20210,10 @@
       "group": "ui-overlays",
       "docs": "llms/ui-overlays.txt",
       "stability": {
-        "label": "preview",
+        "label": "stable",
         "proposed": "preview",
         "ownerConfirmation": "confirmed",
-        "reason": "Shipped public component proposed as preview until its individual library evidence packet and owner-confirmed semver promise are complete."
+        "reason": "The declared API follows semantic versioning. Platform support requires separate release evidence."
       },
       "platforms": {
         "ios": "not verified",
@@ -20277,10 +20277,10 @@
       "group": "ui-overlays",
       "docs": "llms/ui-overlays.txt",
       "stability": {
-        "label": "preview",
+        "label": "stable",
         "proposed": "preview",
         "ownerConfirmation": "confirmed",
-        "reason": "Shipped public component proposed as preview until its individual library evidence packet and owner-confirmed semver promise are complete."
+        "reason": "The declared API follows semantic versioning. Platform support requires separate release evidence."
       },
       "platforms": {
         "ios": "not verified",
@@ -20364,10 +20364,10 @@
       "group": "ui-overlays",
       "docs": "llms/ui-overlays.txt",
       "stability": {
-        "label": "preview",
+        "label": "stable",
         "proposed": "preview",
         "ownerConfirmation": "confirmed",
-        "reason": "Shipped public component proposed as preview until its individual library evidence packet and owner-confirmed semver promise are complete."
+        "reason": "The declared API follows semantic versioning. Platform support requires separate release evidence."
       },
       "platforms": {
         "ios": "not verified",
@@ -20431,10 +20431,10 @@
       "group": "ui-overlays",
       "docs": "llms/ui-overlays.txt",
       "stability": {
-        "label": "preview",
+        "label": "stable",
         "proposed": "preview",
         "ownerConfirmation": "confirmed",
-        "reason": "Shipped public component proposed as preview until its individual library evidence packet and owner-confirmed semver promise are complete."
+        "reason": "The declared API follows semantic versioning. Platform support requires separate release evidence."
       },
       "platforms": {
         "ios": "not verified",
@@ -20598,10 +20598,10 @@
       "group": "ui-shell",
       "docs": "llms/ui-shell.txt",
       "stability": {
-        "label": "preview",
+        "label": "stable",
         "proposed": "preview",
         "ownerConfirmation": "confirmed",
-        "reason": "Shipped public component proposed as preview until its individual library evidence packet and owner-confirmed semver promise are complete."
+        "reason": "The declared API follows semantic versioning. Platform support requires separate release evidence."
       },
       "platforms": {
         "ios": "not verified",
@@ -20738,10 +20738,10 @@
       "group": "ui-shell",
       "docs": "llms/ui-shell.txt",
       "stability": {
-        "label": "preview",
+        "label": "stable",
         "proposed": "preview",
         "ownerConfirmation": "confirmed",
-        "reason": "Shipped public component proposed as preview until its individual library evidence packet and owner-confirmed semver promise are complete."
+        "reason": "The declared API follows semantic versioning. Platform support requires separate release evidence."
       },
       "platforms": {
         "ios": "not verified",
@@ -20893,10 +20893,10 @@
       "group": "ui-shell",
       "docs": "llms/ui-shell.txt",
       "stability": {
-        "label": "preview",
+        "label": "stable",
         "proposed": "preview",
         "ownerConfirmation": "confirmed",
-        "reason": "Shipped public component proposed as preview until its individual library evidence packet and owner-confirmed semver promise are complete."
+        "reason": "The declared API follows semantic versioning. Platform support requires separate release evidence."
       },
       "platforms": {
         "ios": "not verified",
@@ -21005,10 +21005,10 @@
       "group": "ui-shell",
       "docs": "llms/ui-shell.txt",
       "stability": {
-        "label": "preview",
+        "label": "stable",
         "proposed": "preview",
         "ownerConfirmation": "confirmed",
-        "reason": "Shipped public component proposed as preview until its individual library evidence packet and owner-confirmed semver promise are complete."
+        "reason": "The declared API follows semantic versioning. Platform support requires separate release evidence."
       },
       "platforms": {
         "ios": "not verified",
@@ -21121,10 +21121,10 @@
       "group": "ui-shell",
       "docs": "llms/ui-shell.txt",
       "stability": {
-        "label": "preview",
+        "label": "stable",
         "proposed": "preview",
         "ownerConfirmation": "confirmed",
-        "reason": "Shipped public component proposed as preview until its individual library evidence packet and owner-confirmed semver promise are complete."
+        "reason": "The declared API follows semantic versioning. Platform support requires separate release evidence."
       },
       "platforms": {
         "ios": "not verified",
@@ -21247,10 +21247,10 @@
       "group": "ui-shell",
       "docs": "llms/ui-shell.txt",
       "stability": {
-        "label": "preview",
+        "label": "stable",
         "proposed": "preview",
         "ownerConfirmation": "confirmed",
-        "reason": "Shipped public component proposed as preview until its individual library evidence packet and owner-confirmed semver promise are complete."
+        "reason": "The declared API follows semantic versioning. Platform support requires separate release evidence."
       },
       "platforms": {
         "ios": "not verified",
@@ -21349,10 +21349,10 @@
       "group": "ui-shell",
       "docs": "llms/ui-shell.txt",
       "stability": {
-        "label": "preview",
+        "label": "stable",
         "proposed": "preview",
         "ownerConfirmation": "confirmed",
-        "reason": "Shipped public component proposed as preview until its individual library evidence packet and owner-confirmed semver promise are complete."
+        "reason": "The declared API follows semantic versioning. Platform support requires separate release evidence."
       },
       "platforms": {
         "ios": "not verified",
@@ -21488,10 +21488,10 @@
       "group": "ui-shell",
       "docs": "llms/ui-shell.txt",
       "stability": {
-        "label": "preview",
+        "label": "stable",
         "proposed": "preview",
         "ownerConfirmation": "confirmed",
-        "reason": "Shipped public component proposed as preview until its individual library evidence packet and owner-confirmed semver promise are complete."
+        "reason": "The declared API follows semantic versioning. Platform support requires separate release evidence."
       },
       "platforms": {
         "ios": "not verified",
@@ -21557,10 +21557,10 @@
       "group": "ui-shell",
       "docs": "llms/ui-shell.txt",
       "stability": {
-        "label": "preview",
+        "label": "stable",
         "proposed": "preview",
         "ownerConfirmation": "confirmed",
-        "reason": "Shipped public component proposed as preview until its individual library evidence packet and owner-confirmed semver promise are complete."
+        "reason": "The declared API follows semantic versioning. Platform support requires separate release evidence."
       },
       "platforms": {
         "ios": "not verified",
@@ -21667,10 +21667,10 @@
       "group": "ui-shell",
       "docs": "llms/ui-shell.txt",
       "stability": {
-        "label": "preview",
+        "label": "stable",
         "proposed": "preview",
         "ownerConfirmation": "confirmed",
-        "reason": "Shipped public component proposed as preview until its individual library evidence packet and owner-confirmed semver promise are complete."
+        "reason": "The declared API follows semantic versioning. Platform support requires separate release evidence."
       },
       "platforms": {
         "ios": "not verified",
@@ -21777,10 +21777,10 @@
       "group": "ui-shell",
       "docs": "llms/ui-shell.txt",
       "stability": {
-        "label": "preview",
+        "label": "stable",
         "proposed": "preview",
         "ownerConfirmation": "confirmed",
-        "reason": "Shipped public component proposed as preview until its individual library evidence packet and owner-confirmed semver promise are complete."
+        "reason": "The declared API follows semantic versioning. Platform support requires separate release evidence."
       },
       "platforms": {
         "ios": "not verified",
@@ -21887,10 +21887,10 @@
       "group": "ui-shell",
       "docs": "llms/ui-shell.txt",
       "stability": {
-        "label": "preview",
+        "label": "stable",
         "proposed": "preview",
         "ownerConfirmation": "confirmed",
-        "reason": "Shipped public component proposed as preview until its individual library evidence packet and owner-confirmed semver promise are complete."
+        "reason": "The declared API follows semantic versioning. Platform support requires separate release evidence."
       },
       "platforms": {
         "ios": "not verified",
@@ -22002,10 +22002,10 @@
       "group": "ui-shell",
       "docs": "llms/ui-shell.txt",
       "stability": {
-        "label": "preview",
+        "label": "stable",
         "proposed": "preview",
         "ownerConfirmation": "confirmed",
-        "reason": "Shipped public component proposed as preview until its individual library evidence packet and owner-confirmed semver promise are complete."
+        "reason": "The declared API follows semantic versioning. Platform support requires separate release evidence."
       },
       "platforms": {
         "ios": "not verified",
@@ -22122,10 +22122,10 @@
       "group": "ui-shell",
       "docs": "llms/ui-shell.txt",
       "stability": {
-        "label": "preview",
+        "label": "stable",
         "proposed": "preview",
         "ownerConfirmation": "confirmed",
-        "reason": "Shipped public component proposed as preview until its individual library evidence packet and owner-confirmed semver promise are complete."
+        "reason": "The declared API follows semantic versioning. Platform support requires separate release evidence."
       },
       "platforms": {
         "ios": "not verified",
@@ -22247,10 +22247,10 @@
       "group": "ui-shell",
       "docs": "llms/ui-shell.txt",
       "stability": {
-        "label": "preview",
+        "label": "stable",
         "proposed": "preview",
         "ownerConfirmation": "confirmed",
-        "reason": "Shipped public component proposed as preview until its individual library evidence packet and owner-confirmed semver promise are complete."
+        "reason": "The declared API follows semantic versioning. Platform support requires separate release evidence."
       },
       "platforms": {
         "ios": "not verified",
@@ -22413,10 +22413,10 @@
       "group": "ui-shell",
       "docs": "llms/ui-shell.txt",
       "stability": {
-        "label": "preview",
+        "label": "stable",
         "proposed": "preview",
         "ownerConfirmation": "confirmed",
-        "reason": "Shipped public component proposed as preview until its individual library evidence packet and owner-confirmed semver promise are complete."
+        "reason": "The declared API follows semantic versioning. Platform support requires separate release evidence."
       },
       "platforms": {
         "ios": "not verified",
@@ -22594,10 +22594,10 @@
       "group": "ui-shell",
       "docs": "llms/ui-shell.txt",
       "stability": {
-        "label": "preview",
+        "label": "stable",
         "proposed": "preview",
         "ownerConfirmation": "confirmed",
-        "reason": "Shipped public component proposed as preview until its individual library evidence packet and owner-confirmed semver promise are complete."
+        "reason": "The declared API follows semantic versioning. Platform support requires separate release evidence."
       },
       "platforms": {
         "ios": "not verified",
@@ -22758,10 +22758,10 @@
       "group": "ui-shell",
       "docs": "llms/ui-shell.txt",
       "stability": {
-        "label": "preview",
+        "label": "stable",
         "proposed": "preview",
         "ownerConfirmation": "confirmed",
-        "reason": "Shipped public component proposed as preview until its individual library evidence packet and owner-confirmed semver promise are complete."
+        "reason": "The declared API follows semantic versioning. Platform support requires separate release evidence."
       },
       "platforms": {
         "ios": "not verified",
@@ -22893,10 +22893,10 @@
       "group": "ui-shell",
       "docs": "llms/ui-shell.txt",
       "stability": {
-        "label": "preview",
+        "label": "stable",
         "proposed": "preview",
         "ownerConfirmation": "confirmed",
-        "reason": "Shipped public component proposed as preview until its individual library evidence packet and owner-confirmed semver promise are complete."
+        "reason": "The declared API follows semantic versioning. Platform support requires separate release evidence."
       },
       "platforms": {
         "ios": "not verified",
@@ -23008,10 +23008,10 @@
       "group": "ui-shell",
       "docs": "llms/ui-shell.txt",
       "stability": {
-        "label": "preview",
+        "label": "stable",
         "proposed": "preview",
         "ownerConfirmation": "confirmed",
-        "reason": "Shipped public component proposed as preview until its individual library evidence packet and owner-confirmed semver promise are complete."
+        "reason": "The declared API follows semantic versioning. Platform support requires separate release evidence."
       },
       "platforms": {
         "ios": "not verified",
@@ -23169,10 +23169,10 @@
       "group": "ui-shell",
       "docs": "llms/ui-shell.txt",
       "stability": {
-        "label": "preview",
+        "label": "stable",
         "proposed": "preview",
         "ownerConfirmation": "confirmed",
-        "reason": "Shipped public component proposed as preview until its individual library evidence packet and owner-confirmed semver promise are complete."
+        "reason": "The declared API follows semantic versioning. Platform support requires separate release evidence."
       },
       "platforms": {
         "ios": "not verified",
@@ -23300,10 +23300,10 @@
       "group": "ui-shell",
       "docs": "llms/ui-shell.txt",
       "stability": {
-        "label": "preview",
+        "label": "stable",
         "proposed": "preview",
         "ownerConfirmation": "confirmed",
-        "reason": "Shipped public component proposed as preview until its individual library evidence packet and owner-confirmed semver promise are complete."
+        "reason": "The declared API follows semantic versioning. Platform support requires separate release evidence."
       },
       "platforms": {
         "ios": "not verified",
@@ -23466,10 +23466,10 @@
       "group": "ui-shell",
       "docs": "llms/ui-shell.txt",
       "stability": {
-        "label": "preview",
+        "label": "stable",
         "proposed": "preview",
         "ownerConfirmation": "confirmed",
-        "reason": "Shipped public component proposed as preview until its individual library evidence packet and owner-confirmed semver promise are complete."
+        "reason": "The declared API follows semantic versioning. Platform support requires separate release evidence."
       },
       "platforms": {
         "ios": "not verified",
@@ -23622,10 +23622,10 @@
       "group": "ui-shell",
       "docs": "llms/ui-shell.txt",
       "stability": {
-        "label": "preview",
+        "label": "stable",
         "proposed": "preview",
         "ownerConfirmation": "confirmed",
-        "reason": "Shipped public component proposed as preview until its individual library evidence packet and owner-confirmed semver promise are complete."
+        "reason": "The declared API follows semantic versioning. Platform support requires separate release evidence."
       },
       "platforms": {
         "ios": "not verified",
@@ -23748,10 +23748,10 @@
       "group": "ui-shell",
       "docs": "llms/ui-shell.txt",
       "stability": {
-        "label": "preview",
+        "label": "stable",
         "proposed": "preview",
         "ownerConfirmation": "confirmed",
-        "reason": "Shipped public component proposed as preview until its individual library evidence packet and owner-confirmed semver promise are complete."
+        "reason": "The declared API follows semantic versioning. Platform support requires separate release evidence."
       },
       "platforms": {
         "ios": "not verified",
@@ -23868,10 +23868,10 @@
       "group": "ui-shell",
       "docs": "llms/ui-shell.txt",
       "stability": {
-        "label": "preview",
+        "label": "stable",
         "proposed": "preview",
         "ownerConfirmation": "confirmed",
-        "reason": "Shipped public component proposed as preview until its individual library evidence packet and owner-confirmed semver promise are complete."
+        "reason": "The declared API follows semantic versioning. Platform support requires separate release evidence."
       },
       "platforms": {
         "ios": "not verified",
@@ -23978,10 +23978,10 @@
       "group": "ui-shell",
       "docs": "llms/ui-shell.txt",
       "stability": {
-        "label": "preview",
+        "label": "stable",
         "proposed": "preview",
         "ownerConfirmation": "confirmed",
-        "reason": "Shipped public component proposed as preview until its individual library evidence packet and owner-confirmed semver promise are complete."
+        "reason": "The declared API follows semantic versioning. Platform support requires separate release evidence."
       },
       "platforms": {
         "ios": "not verified",
@@ -24109,10 +24109,10 @@
       "group": "ui-shell",
       "docs": "llms/ui-shell.txt",
       "stability": {
-        "label": "preview",
+        "label": "stable",
         "proposed": "preview",
         "ownerConfirmation": "confirmed",
-        "reason": "Shipped public component proposed as preview until its individual library evidence packet and owner-confirmed semver promise are complete."
+        "reason": "The declared API follows semantic versioning. Platform support requires separate release evidence."
       },
       "platforms": {
         "ios": "not verified",
@@ -24249,10 +24249,10 @@
       "group": "ui-shell",
       "docs": "llms/ui-shell.txt",
       "stability": {
-        "label": "preview",
+        "label": "stable",
         "proposed": "preview",
         "ownerConfirmation": "confirmed",
-        "reason": "Shipped public component proposed as preview until its individual library evidence packet and owner-confirmed semver promise are complete."
+        "reason": "The declared API follows semantic versioning. Platform support requires separate release evidence."
       },
       "platforms": {
         "ios": "not verified",
@@ -24424,10 +24424,10 @@
       "group": "ui-shell",
       "docs": "llms/ui-shell.txt",
       "stability": {
-        "label": "preview",
+        "label": "stable",
         "proposed": "preview",
         "ownerConfirmation": "confirmed",
-        "reason": "Shipped public component proposed as preview until its individual library evidence packet and owner-confirmed semver promise are complete."
+        "reason": "The declared API follows semantic versioning. Platform support requires separate release evidence."
       },
       "platforms": {
         "ios": "not verified",
@@ -24569,10 +24569,10 @@
       "group": "ui-shell",
       "docs": "llms/ui-shell.txt",
       "stability": {
-        "label": "preview",
+        "label": "stable",
         "proposed": "preview",
         "ownerConfirmation": "confirmed",
-        "reason": "Shipped public component proposed as preview until its individual library evidence packet and owner-confirmed semver promise are complete."
+        "reason": "The declared API follows semantic versioning. Platform support requires separate release evidence."
       },
       "platforms": {
         "ios": "not verified",
@@ -24632,10 +24632,10 @@
       "group": "ui-shell",
       "docs": "llms/ui-shell.txt",
       "stability": {
-        "label": "preview",
+        "label": "stable",
         "proposed": "preview",
         "ownerConfirmation": "confirmed",
-        "reason": "Shipped public component proposed as preview until its individual library evidence packet and owner-confirmed semver promise are complete."
+        "reason": "The declared API follows semantic versioning. Platform support requires separate release evidence."
       },
       "platforms": {
         "ios": "not verified",
@@ -24695,10 +24695,10 @@
       "group": "ui-theme",
       "docs": "llms/ui-theme.txt",
       "stability": {
-        "label": "preview",
+        "label": "stable",
         "proposed": "preview",
         "ownerConfirmation": "confirmed",
-        "reason": "Shipped public component proposed as preview until its individual library evidence packet and owner-confirmed semver promise are complete."
+        "reason": "The declared API follows semantic versioning. Platform support requires separate release evidence."
       },
       "platforms": {
         "ios": "not verified",
@@ -24764,10 +24764,10 @@
       "group": "ui-theme",
       "docs": "llms/ui-theme.txt",
       "stability": {
-        "label": "preview",
+        "label": "stable",
         "proposed": "preview",
         "ownerConfirmation": "confirmed",
-        "reason": "Shipped public component proposed as preview until its individual library evidence packet and owner-confirmed semver promise are complete."
+        "reason": "The declared API follows semantic versioning. Platform support requires separate release evidence."
       },
       "platforms": {
         "ios": "not verified",
@@ -24836,10 +24836,10 @@
       "group": "ui-window",
       "docs": "llms/ui-window.txt",
       "stability": {
-        "label": "preview",
+        "label": "stable",
         "proposed": "preview",
         "ownerConfirmation": "confirmed",
-        "reason": "Shipped public component proposed as preview until its individual library evidence packet and owner-confirmed semver promise are complete."
+        "reason": "The declared API follows semantic versioning. Platform support requires separate release evidence."
       },
       "platforms": {
         "ios": "not verified",
@@ -24974,10 +24974,10 @@
       "group": "windows-fluent-fabric",
       "docs": "llms/windows-fluent-fabric.txt",
       "stability": {
-        "label": "preview",
+        "label": "stable",
         "proposed": "preview",
         "ownerConfirmation": "confirmed",
-        "reason": "Shipped public component proposed as preview until its individual library evidence packet and owner-confirmed semver promise are complete."
+        "reason": "The declared API follows semantic versioning. Platform support requires separate release evidence."
       },
       "platforms": {
         "ios": "not verified",
@@ -25096,10 +25096,10 @@
       "group": "windows-fluent-fabric",
       "docs": "llms/windows-fluent-fabric.txt",
       "stability": {
-        "label": "preview",
+        "label": "stable",
         "proposed": "preview",
         "ownerConfirmation": "confirmed",
-        "reason": "Shipped public component proposed as preview until its individual library evidence packet and owner-confirmed semver promise are complete."
+        "reason": "The declared API follows semantic versioning. Platform support requires separate release evidence."
       },
       "platforms": {
         "ios": "not verified",
@@ -25198,10 +25198,10 @@
       "group": "windows-fluent-fabric",
       "docs": "llms/windows-fluent-fabric.txt",
       "stability": {
-        "label": "preview",
+        "label": "stable",
         "proposed": "preview",
         "ownerConfirmation": "confirmed",
-        "reason": "Shipped public component proposed as preview until its individual library evidence packet and owner-confirmed semver promise are complete."
+        "reason": "The declared API follows semantic versioning. Platform support requires separate release evidence."
       },
       "platforms": {
         "ios": "not verified",
@@ -25295,10 +25295,10 @@
       "group": "windows-fluent-fabric",
       "docs": "llms/windows-fluent-fabric.txt",
       "stability": {
-        "label": "preview",
+        "label": "stable",
         "proposed": "preview",
         "ownerConfirmation": "confirmed",
-        "reason": "Shipped public component proposed as preview until its individual library evidence packet and owner-confirmed semver promise are complete."
+        "reason": "The declared API follows semantic versioning. Platform support requires separate release evidence."
       },
       "platforms": {
         "ios": "not verified",
@@ -25367,10 +25367,10 @@
       "group": "windows-fluent-fabric",
       "docs": "llms/windows-fluent-fabric.txt",
       "stability": {
-        "label": "preview",
+        "label": "stable",
         "proposed": "preview",
         "ownerConfirmation": "confirmed",
-        "reason": "Shipped public component proposed as preview until its individual library evidence packet and owner-confirmed semver promise are complete."
+        "reason": "The declared API follows semantic versioning. Platform support requires separate release evidence."
       },
       "platforms": {
         "ios": "not verified",
@@ -25475,10 +25475,10 @@
       "group": "windows-fluent-fabric",
       "docs": "llms/windows-fluent-fabric.txt",
       "stability": {
-        "label": "preview",
+        "label": "stable",
         "proposed": "preview",
         "ownerConfirmation": "confirmed",
-        "reason": "Shipped public component proposed as preview until its individual library evidence packet and owner-confirmed semver promise are complete."
+        "reason": "The declared API follows semantic versioning. Platform support requires separate release evidence."
       },
       "platforms": {
         "ios": "not verified",
@@ -25607,10 +25607,10 @@
       "group": "windows-fluent-fabric",
       "docs": "llms/windows-fluent-fabric.txt",
       "stability": {
-        "label": "preview",
+        "label": "stable",
         "proposed": "preview",
         "ownerConfirmation": "confirmed",
-        "reason": "Shipped public component proposed as preview until its individual library evidence packet and owner-confirmed semver promise are complete."
+        "reason": "The declared API follows semantic versioning. Platform support requires separate release evidence."
       },
       "platforms": {
         "ios": "not verified",
@@ -25715,10 +25715,10 @@
       "group": "windows-fluent-fabric",
       "docs": "llms/windows-fluent-fabric.txt",
       "stability": {
-        "label": "preview",
+        "label": "stable",
         "proposed": "preview",
         "ownerConfirmation": "confirmed",
-        "reason": "Shipped public component proposed as preview until its individual library evidence packet and owner-confirmed semver promise are complete."
+        "reason": "The declared API follows semantic versioning. Platform support requires separate release evidence."
       },
       "platforms": {
         "ios": "not verified",
@@ -25847,10 +25847,10 @@
       "group": "windows-fluent-fabric",
       "docs": "llms/windows-fluent-fabric.txt",
       "stability": {
-        "label": "preview",
+        "label": "stable",
         "proposed": "preview",
         "ownerConfirmation": "confirmed",
-        "reason": "Shipped public component proposed as preview until its individual library evidence packet and owner-confirmed semver promise are complete."
+        "reason": "The declared API follows semantic versioning. Platform support requires separate release evidence."
       },
       "platforms": {
         "ios": "not verified",

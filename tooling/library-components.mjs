@@ -306,7 +306,8 @@ export function applyStabilityReview(manifest, review) {
     stabilityReview: { reviewer: approval.reviewer, decision: approval.decision, proposalSha256: digest,
       ...(scope ? { inheritedProposalSha256: approval.proposalSha256 } : {}) },
     components: manifest.components.map(c => ({ ...c, stability: labels[c.id], ownerConfirmation: 'confirmed',
-      ...(scope && !Object.hasOwn(approval.labels, c.id) ? { stabilityReason: 'v2-only export starts in preview under the v2 completion brief.' } : {}) })) };
+      ...(labels[c.id] === 'stable' ? { stabilityReason: 'The declared API follows semantic versioning. Platform support requires separate release evidence.' } :
+        scope && !Object.hasOwn(approval.labels, c.id) ? { stabilityReason: 'v2-only export starts in preview under the v2 completion brief.' } : {}) })) };
 }
 
 export function declarationTargets(value) {

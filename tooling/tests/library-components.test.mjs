@@ -35,10 +35,11 @@ test('every current component export is inventoried across workspace and desktop
     assert.equal(review.status, 'confirmed');
     assert.equal(m.ownerConfirmation, 'confirmed');
     assert.ok(m.components.every(e => e.ownerConfirmation === 'confirmed' && e.stability === (review.approval.labels[e.id] ?? (review.v2PreviewScope?.exports.includes(e.id) ? 'preview' : undefined))));
-    assert.deepEqual(m.components.filter(e => e.stability === 'stable').map(e => e.id), [
-      '@nyc-tron/ui#Button', '@nyc-tron/ui#Card', '@nyc-tron/ui#TextField',
-      '@nyc-tron/ui/components/Button#Button', '@nyc-tron/ui/components/Card#Card', '@nyc-tron/ui/components/TextField#TextField']);
-    assert.ok(m.components.filter(e => e.stability === 'stable').every(e => e.proposedStability === 'stable'), 'a confirmed stable label must have been proposed as stable');
+    assert.deepEqual(Object.keys(review.approval.labels).sort(), m.components.map(e => e.id).sort());
+    for (const entry of m.components) {
+      assert.equal(entry.stability, 'stable', entry.id);
+      assert.match(entry.stabilityReason, /semantic versioning/, entry.id);
+    }
   }
   for (const name of ['FieldGroup', 'AdaptiveColumns']) assert.ok(m.components.some(e => e.symbol === name));
   for (const [a, b] of [['NumericScrubField', 'PrecisionScrubber'], ['TronIcon', 'ForgeIcon']]) {

@@ -18,32 +18,17 @@ rejects any return of a `components/forge/*` export.
 
 ## Owner-confirmed labels
 
-[stability-review.json](stability-review.json) records the owner's label
-decision for 164 rc.3 exports. The v2 completion brief assigns preview to the
-50 additional v2 exports. The file binds those exports to the v2 inventory
-digest separately from the original rc.3 decision.
+The owner extended the stable API commitment to every public component import
+on December 20, 2026. [The decision](stability-review.json) lists every root
+and direct import individually. The inventory test checks them all, including
+aliases. New exports require an explicit update to this list.
 
-The **six stable exports** cover `Button`, `Card` and `TextField` in `@nyc-tron/ui`,
-each by its root import and its direct import
-(`@nyc-tron/ui/components/<Name>`).
+The generator keeps the original proposal for comparison. Read `stability`
+for the current contract. A breaking change to a stable API requires a major
+version. Each import still needs its own release evidence on iOS, Android and
+web before distribution.
 
-The **208 preview exports** include `NavigationRail` and
-`NavigationShell`.
-
-The generator proposed five stable controls (ten exports). The
-`proposedStability` and `stabilityReason` fields preserve that proposal.
-Use `stability` for the confirmed decision. The owner delegated the readiness
-review at `f3cf985`. The following table records the verdicts at that revision.
-
-| Component | Verdict at `f3cf985` | Label |
-| --- | --- | --- |
-| `Button` | Ready with limitations | stable |
-| `Card` | Ready | stable |
-| `TextField` | Ready with limitations | stable |
-| `NavigationRail` | Not ready | preview |
-| `NavigationShell` | Not ready | preview |
-
-### Changes since the review
+### Component behavior
 
 - [Button](../v2/button-target.md) now clamps finite `targetSize` requests
   below 44 to 44 logical points. With `unstyled`, the app supplies visual
@@ -53,8 +38,8 @@ review at `f3cf985`. The following table records the verdicts at that revision.
   hint. The `className`, `inputClassName`, `style`, `testID` and `ref` props
   target the same `TextInput`. Move former wrapper classes to a surrounding
   `View`.
-- [NavigationRail and NavigationShell](../v2/navigation-rail-shell.md) remain
-  preview. The web rail now supports roving keyboard focus, custom widths and
+- [NavigationRail and NavigationShell](../v2/navigation-rail-shell.md) have stable APIs.
+  The web rail now supports roving keyboard focus, custom widths and
   a text fallback for collapsed items without icons. The shell can inherit
   content direction while keeping the rail on its configured physical edge.
 
