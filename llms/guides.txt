@@ -25,10 +25,10 @@ Add the published core and UI tarballs to a new or existing Expo app with one in
 
 ### Create an app
 
-If you already have an Expo app, skip creation and run the install command from its root. Keep the existing runtime, navigation and window contract.
+The v2 workspace targets Expo SDK 59. If you already have an SDK 59 app, skip creation and run the install command from its root. Keep the existing runtime, navigation and window contract.
 
 ```
-npx create-expo-app@5.0.0 my-app --template blank-typescript
+npx create-expo-app@5.0.0 my-app --template blank-typescript@59.0.5
 cd my-app
 ```
 
