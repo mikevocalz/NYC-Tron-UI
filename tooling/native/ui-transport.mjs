@@ -177,6 +177,21 @@ export function classifyInitialUiTransportFailure({ platform, flow, commands, si
       isText(notice.command.runFlowCommand.condition.visible, "^!, Open debugger to view warnings[.]$")) {
     execution.splice(1, 1);
   }
+  // Maestro records both the iOS guard and its expanded children. Accept
+  // only this exact inert sequence before the existing evidence checks.
+  if (platform === "ios" && (flow === "editor" || flow === "pointer")) {
+    const offset = flow === "editor" ? 1 : 2;
+    const label = flow === "editor" ? "A personal workspace" : iosPointerStroke.settle;
+    const [guard, tap, checked] = execution.slice(offset, offset + 3);
+    if (commandIs(guard, "runFlowCommand", "COMPLETED") &&
+        guard.command.runFlowCommand.condition?.platform === "IOS" &&
+        guard.command.runFlowCommand.commands?.length === 2 &&
+        commandIs(tap, "tapOnElement", "COMPLETED") && isText(tap.command.tapOnElement.selector, label) &&
+        !tap.command.tapOnElement.longPress && !tap.command.tapOnElement.repeat &&
+        isVisible(checked, label, "COMPLETED")) {
+      execution.splice(offset, 3);
+    }
+  }
   // A skipped reconnect guard performs no input between the iOS tap and assertion.
   const reconnect = execution[3];
   if (platform === "ios" && flow === "settings" && commandIs(reconnect, "runFlowCommand", "SKIPPED") &&
