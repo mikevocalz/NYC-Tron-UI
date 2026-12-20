@@ -1,4 +1,5 @@
 import { spawn, spawnSync } from "node:child_process";
+import { waitForHostToSettle } from "../kitchen-sink/prepare-ios.mjs";
 import { commandFailureDetail } from "./command-diagnostics.mjs";
 import { createHash } from "node:crypto";
 import { appendFileSync, closeSync, existsSync, mkdirSync, openSync, readFileSync, readdirSync, realpathSync, writeFileSync } from "node:fs";
@@ -222,6 +223,11 @@ try {
     host = { udid: deviceId, name: device.name };
     launcher = join(artifact, run("/usr/libexec/PlistBuddy", ["-c", "Print :CFBundleExecutable", join(artifact, "Info.plist")]).trim());
     run("xcrun", ["simctl", "install", deviceId, artifact], { timeout: 120000, log: "install.log" });
+    // XCTest can time out taking the first tap's screenshot on a saturated host.
+    // Record the load and still run every assertion if the bounded wait expires.
+    if (process.env.GITHUB_ACTIONS === "true") {
+      writeFileSync(join(output, "ios-host-load.json"), JSON.stringify(waitForHostToSettle(), null, 2) + "\n");
+    }
     stopApp = () => { run("xcrun", ["simctl", "terminate", deviceId, bundle], { optional: true }); };
     launch = () => { run("xcrun", ["simctl", "launch", "--terminate-running-process", deviceId, bundle], { timeout: 90000 }); };
     capture = () => { run("xcrun", ["simctl", "io", deviceId, "screenshot", join(output, "final.png")], { optional: true }); };

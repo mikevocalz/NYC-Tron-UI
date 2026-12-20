@@ -4,7 +4,7 @@
   "title": "Checkbox",
   "description": "React Native source for @nyc-tron/ui/components/forms/Checkbox.",
   "dependencies": [
-    "@expo/ui@^58.0.0"
+    "@expo/ui@^59.0.0"
   ],
   "registryDependencies": [
     "@nyc-tron/forms/choice-keys",

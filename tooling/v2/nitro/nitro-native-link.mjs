@@ -14,7 +14,7 @@ import { tmpdir } from "node:os";
 import { basename, join, relative, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 
-const versionPattern = /(?:1\.0\.0-alpha\.nightly\.\d+\.g[0-9a-f]{12}|0\.\d+\.\d+(?:-nightly\.\d+\.g[0-9a-f]{12})?)/g;
+const versionPattern = /(?:1\.0\.0-(?:alpha\.)?nightly\.\d+\.g[0-9a-f]{12}|0\.\d+\.\d+(?:-nightly\.\d+\.g[0-9a-f]{12})?)/g;
 const registrySymbol = "margelo5nitro20HybridObjectRegistry";
 const proxyMarker = "HybridNitroModulesProxy";
 

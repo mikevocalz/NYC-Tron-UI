@@ -45,7 +45,7 @@ Start with the same release version for all selected Tron packages. Keep exact t
 Already have an Expo app? Skip this step and run the install command from the app/workspace that consumes Tron. Keep its existing package manager, runtime, navigation and window contract.
 
 ```
-npx create-expo-app@5.0.0 my-app --template blank-typescript
+npx create-expo-app@5.0.0 my-app --template blank-typescript@59.0.5
 cd my-app
 ```
 
@@ -73,7 +73,7 @@ Native Expo controls and navigation: choose @nyc-tron/expo-controls, @nyc-tron/n
 
 Hardware shortcuts, system media services and hinge geometry: choose @nyc-tron/hardware-keys, @nyc-tron/platform-services or @nyc-tron/reserved-regions respectively.
 
-Spatial and isolated desktop adapters require their own documented hosts and evidence. Do not mix the React Native 0.85 Windows lane into a React Native 0.88 mobile app. Spatial packages in the v2 candidate are not published v1 packages.
+Spatial and isolated desktop adapters require their own documented hosts and evidence. Do not mix the React Native 0.85 Windows lane into a React Native 0.89 mobile app. Spatial packages in the v2 candidate are not published v1 packages.
 
 Generative UI in chat: only opt in to @nyc-tron/openui when prototyping against a qualified local Tron 2.x candidate, not for ordinary screens. See the separate OpenUI guide for the source build steps.
 

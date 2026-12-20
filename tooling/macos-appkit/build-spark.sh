@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Preserve each npm transcript verbatim. Only a 403 while CocoaPods clones
+# Preserve each npm transcript verbatim. Only a known transport failure cloning
 # Spark's pinned DoubleConversion tag can switch the transport for one build.
 set -euo pipefail
 log=${1:?Supply the build transcript path}
@@ -11,14 +11,19 @@ else
 fi
 
 url=https://github.com/google/double-conversion.git
+known_transport_failure() {
+  grep -Fq "fatal: unable to access '$url/': The requested URL returned error: 403" "$log" ||
+    { grep -Fq "fatal: could not read Username for 'https://github.com': Device not configured" "$log" &&
+      grep -Fq 'fatal: expected flush after ref listing' "$log"; }
+}
 if ! grep -Fq 'Installing DoubleConversion (1.1.6)' "$log" ||
    ! grep -F "git clone $url " "$log" | grep -Eq -- '--branch v1[.]1[.]6$' ||
-   ! grep -Fq "fatal: unable to access '$url/': The requested URL returned error: 403" "$log" ||
+   ! known_transport_failure ||
    ! grep -Fq 'Spark stopped: pod install failed' "$log"; then
   exit "$status"
 fi
 
-echo 'DoubleConversion clone returned 403. Verifying the same commit from GitHub codeload.' >&2
+echo 'DoubleConversion clone failed. Verifying the same commit from GitHub codeload.' >&2
 scratch=$(mktemp -d "${RUNNER_TEMP:?}/spark-pod.XXXXXXXX")
 trap 'rm -rf "$scratch"' EXIT
 mirror="$scratch/double-conversion"

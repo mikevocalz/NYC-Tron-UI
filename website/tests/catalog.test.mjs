@@ -15,3 +15,9 @@ test('the Dialog usage shows a named titleless panel with a working close path',
 });
 
 test('OpenUI guide is explicit about preview status, entrypoints and separate qualification',async()=>{const {resolveGuides}=await import('../guides.mjs');const guide=resolveGuides('pending').find(g=>g.slug==='openui');assert.ok(guide);const copy=guide.sections.flatMap(s=>[...s.paragraphs,s.code??'']).join(' ');assert.match(copy,/not published/);assert.match(copy,/not counted among the 21/);assert.match(copy,/@nyc-tron\/openui\/schema/);assert.match(copy,/@nyc-tron\/openui\/StreamingResponse/);assert.match(copy,/allowlisted/);assert.match(copy,/Tron UI 2\.x/);});
+test('the installation guide selects the SDK 59 blank app template', async () => {
+  const { guides } = await import('../guides.mjs');
+  const install = guides.find(page => page.slug === 'installation');
+  assert.equal(install.sections.find(s=>s.id==='release-install').code.match(/https:\/\/[^\s\\]+\.tgz/g)?.length,2);
+  assert.match(install.sections.find(s=>s.id==='create-app').code, /--template blank-typescript@59\.0\.5\n/);
+});

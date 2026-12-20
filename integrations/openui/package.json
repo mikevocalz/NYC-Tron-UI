@@ -45,14 +45,14 @@
   "peerDependencies": {
     "@nyc-tron/ui": "^2.0.0",
     "react": ">=19.0.0",
-    "react-native": ">=0.88.0"
+    "react-native": ">=0.89.0"
   },
   "devDependencies": {
     "@nyc-tron/ui": "link:../../packages/ui",
     "@types/react": "19.3.0",
     "react": "19.3.0",
     "react-dom": "19.3.0",
-    "react-native": "0.88.1",
+    "react-native": "0.89.1",
     "typescript": "6.0.3"
   },
   "packageManager": "pnpm@12.18.0"

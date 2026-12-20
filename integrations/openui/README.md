@@ -8,7 +8,7 @@ This is an opt-in **0.1.0 preview**, outside the fixed NYC-Tron v2 release works
 
 This adapter is **not on npm and has no published GitHub Release asset**.
 The source lives in [PR #131](https://github.com/mikevocalz/NYC-Tron-UI/pull/131).
-It requires `@nyc-tron/ui ^2.0.0`, React 19+ and React Native 0.88+.
+It requires `@nyc-tron/ui ^2.0.0`, React 19+ and React Native 0.89+.
 Do not pair it with the published v1 rc.3 UI package. Both peer tarballs
 must be from a compatible v2 candidate built from the same revision.
 

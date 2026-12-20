@@ -48,14 +48,14 @@ export const guides=[
       ]
     },
     {
-      title:'Create an app (optional)',
+      id:'create-app', title:'Create an app (optional)',
       paragraphs:[
         'Already have an Expo app? Skip this step and run the install command from the app/workspace that consumes Tron. Keep its existing package manager, runtime, navigation and window contract.'
       ],
-      code:'npx create-expo-app@5.0.0 my-app --template blank-typescript\ncd my-app'
+      code:'npx create-expo-app@5.0.0 my-app --template blank-typescript@59.0.5\ncd my-app'
     },
     {
-      title:'Install the published core and UI',
+      id:'release-install', title:'Install the published core and UI',
       code:install,
       paragraphs:[
         'This is the standard themed-app baseline. Core provides theme and pure layout policies; UI provides general components. It does not install all of Tron’s optional packages. npm 12 requires --allow-remote=all for remote tarballs; npm 11 ignores the flag. Use npm for these URLs rather than expo install: the tested Expo CLI path rejects remote URLs.',
@@ -70,7 +70,7 @@ export const guides=[
         'Master/Detail/Inspector and adaptive window panes: add @nyc-tron/panes and its core, React Native and Zustand peers. Corner-cut path and overlay placement math: @nyc-tron/geometry. Icons: @nyc-tron/icons, including its documented React Native SVG peer.',
         'Native Expo controls and navigation: choose @nyc-tron/expo-controls, @nyc-tron/native-controls or @nyc-tron/native-navigation only when needed. Native charts: @nyc-tron/native-charts. Review each required Expo, React Native, platform and peer range.',
         'Hardware shortcuts, system media services and hinge geometry: choose @nyc-tron/hardware-keys, @nyc-tron/platform-services or @nyc-tron/reserved-regions respectively.',
-        'Spatial and isolated desktop adapters require their own documented hosts and evidence. Do not mix the React Native 0.85 Windows lane into a React Native 0.88 mobile app. Spatial packages in the v2 candidate are not published v1 packages.',
+        'Spatial and isolated desktop adapters require their own documented hosts and evidence. Do not mix the React Native 0.85 Windows lane into a React Native 0.89 mobile app. Spatial packages in the v2 candidate are not published v1 packages.',
         'Generative UI in chat: only opt in to @nyc-tron/openui when prototyping against a qualified local Tron 2.x candidate, not for ordinary screens. See the separate OpenUI guide for the source build steps.'
       ],
       links:[

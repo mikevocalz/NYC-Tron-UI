@@ -34,7 +34,7 @@ conflict on it.
 
 Native providers use Expo Modules 2, like `reserved-regions` and
 `hardware-keys`. #98's contract (head `c82a7e15`, read 2026-12-03) keeps
-Tron's Expo Modules adapters on Expo SDK 58 and keeps NitroUI as a separate
+Tron's Expo Modules adapters on Expo SDK 59 and keeps NitroUI as a separate
 app host with its own Hermes runtime, so these providers add no Nitro runtime.
 
 ## Packages in this PR

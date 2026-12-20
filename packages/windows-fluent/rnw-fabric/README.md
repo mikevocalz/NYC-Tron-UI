@@ -6,7 +6,7 @@ genuine WinUI 3 `NavigationView` using RNW 0.85's native XAML
 `packages/sample-custom-component/ComboBox.cpp` and
 `CalendarView.cpp` (tag `react-native-windows_v0.85.0`).
 
-Do not import this package into Expo SDK 58 / RN 0.88 mobile apps.
+Do not import this package into Expo SDK 59 / RN 0.89 mobile apps.
 The Windows lane pins RNW 0.85.0 + RN 0.85.3 and is tested separately.
 
 The UI is a real XAML island in the React Native Fabric component tree,

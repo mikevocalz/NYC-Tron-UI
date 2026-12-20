@@ -1,30 +1,27 @@
-// Writes a standalone Expo SDK 58 app that installs packed Tron tarballs and
+// Writes a standalone Expo SDK 59 app that installs packed Tron tarballs and
 // the one Nitro v1 runtime from the foundation contract (#98).
 //
 //   node tooling/v2/nitro/native-consumer.mjs <tarball-dir> <out-dir>
 //
 // Then, in <out-dir>: npm install, npx expo prebuild, and a local Xcode or
 // Gradle build. No EAS. The app source is tooling/consumer-fixtures/native.
-import { copyFileSync, existsSync, mkdirSync, readdirSync, writeFileSync } from "node:fs";
+import { copyFileSync, existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
 import { basename, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 
-export const NITRO_V1 = "1.0.0-alpha.nightly.138.g43e09c161101";
+import { expo59Manifest } from "../expo59-consumer.mjs";
+
+const runtime = expo59Manifest({ dependencies: { react: "19.3.0" } });
+export const NITRO_V1 = runtime.dependencies["nitro-core"];
 // Tron packages the fixture imports, and the workspace peers they pull in.
 export const TRON_PACKAGES = ["core", "ui", "native-navigation"];
 export const PINS = {
-  "@expo/ui": "58.0.28",
+  ...runtime.dependencies,
   "@tanstack/react-table": "9.3.1",
-  expo: "58.0.24",
   "expo-drag-drop-content-view": "0.9.2",
-  // Exact, so the patch in consumer-fixtures/native/patches keeps applying.
-  "expo-modules-autolinking": "58.1.0",
-  "expo-status-bar": "58.0.5",
-  "nitro-core": NITRO_V1,
-  react: "19.3.0",
-  "react-native": "0.88.1",
+  "expo-status-bar": "59.0.0",
+  "react-dom": "19.3.0",
   "react-native-gesture-handler": "3.5.0",
-  "react-native-nitro-modules": NITRO_V1,
   "react-native-safe-area-context": "5.11.1",
   tailwindcss: "4.3.5",
   uniwind: "1.13.2",
@@ -48,18 +45,13 @@ export function consumerManifest(tarballs) {
     version: "0.1.0",
     private: true,
     main: "index.js",
-    // The stock .138 NitroModules.podspec lists no sources (iOS builds through
-    // Package.swift), and CocoaPods rejects it as empty. The patch is the
-    // Universal Spatial Starter's CocoaPods build of the same sources. The
-    // second patch raises expo-modules-autolinking's 5000 ms ExpoModulesMacros
-    // scan timeout (EXPO_MODULES_SCAN_TIMEOUT_MS), which loaded build hosts
-    // exceed; the Starter carries the same patch.
+    // Apply the CocoaPods packaging and Android Folly patches for this runtime.
     scripts: { postinstall: "patch-package", typecheck: "tsc --noEmit" },
     dependencies: { ...tron, ...PINS },
     // Every Nitro package resolves to the contract runtime, including any
     // library that declares a looser or older range.
-    overrides: { "nitro-core": NITRO_V1, "react-native-nitro-modules": NITRO_V1 },
-    devDependencies: { "@types/react": "~19.3.0", "patch-package": "8.0.1", typescript: "7.0.2" },
+    overrides: runtime.overrides,
+    devDependencies: { ...runtime.devDependencies, "@types/react": "~19.3.0", "patch-package": "8.0.1" },
   };
 }
 
@@ -73,7 +65,7 @@ const appJson = {
     plugins: ["./plugins/withNitroV1Pods.js"],
     userInterfaceStyle: "automatic",
     platforms: ["ios", "android"],
-    ios: { bundleIdentifier: "com.nyctron.nativeconsumer" },
+    ios: { useCocoaPods: true, bundleIdentifier: "com.nyctron.nativeconsumer" },
     android: { package: "com.nyctron.nativeconsumer" },
   },
 };
@@ -119,10 +111,13 @@ export function writeConsumer(tarballDir, outDir) {
   writeFileSync(join(outDir, "app.json"), JSON.stringify(appJson, null, 2) + "\n");
   for (const [name, text] of Object.entries(files)) writeFileSync(join(outDir, name), text);
   copyFileSync(join(fixture, "App.tsx"), join(outDir, "App.tsx"));
-  for (const dir of ["patches", "plugins"]) {
-    mkdirSync(join(outDir, dir), { recursive: true });
-    for (const name of readdirSync(join(fixture, dir))) copyFileSync(join(fixture, dir, name), join(outDir, dir, name));
-  }
+  mkdirSync(join(outDir, "plugins"), { recursive: true });
+  copyFileSync(join(fixture, "plugins/withNitroV1Pods.js"), join(outDir, "plugins/withNitroV1Pods.js"));
+  const apple = readFileSync(join(fixture, "patches/nitro-v1-cocoapods.patch"), "utf8");
+  const android = readFileSync(new URL("../patches/nitro-android-rn089-folly.patch", import.meta.url), "utf8");
+  mkdirSync(join(outDir, "patches"), { recursive: true });
+  writeFileSync(join(outDir, "patches", "react-native-nitro-modules+" + NITRO_V1 + ".patch"),
+    apple + android);
   return tarballs;
 }
 

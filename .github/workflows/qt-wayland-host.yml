@@ -12,6 +12,7 @@ on:
       - "docs/v2/desktop-embedded.md"
       - "packages/core/**"
       - "packages/ui/**"
+      - "packages/native-controls/**"
       - "packages/expo-controls/**"
       - "tooling/pack-release.mjs"
       - "tooling/qt-component-consumer.mjs"
@@ -33,7 +34,7 @@ env:
 
 jobs:
   wayland:
-    name: Packed Qt controls, Qt 6.11.1 on Weston headless
+    name: Packed Qt controls, Qt 6.12.1 on Weston headless
     runs-on: ubuntu-24.04
     timeout-minutes: 120
     steps:
@@ -58,11 +59,13 @@ jobs:
       - name: Install exact host Qt
         uses: jurplel/install-qt-action@v4
         with:
-          version: "6.11.1"
+          version: "6.12.1"
           host: linux
           target: desktop
           arch: linux_gcc_64
           cache: true
+      - name: Require Qt 6.12.1 before building the Wayland consumer
+        run: test "$("$QT_ROOT_DIR/bin/qtpaths" --qt-version)" = "6.12.1"
       - name: Build and pack NYC-Tron
         working-directory: tron
         run: |

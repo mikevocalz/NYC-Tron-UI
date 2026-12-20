@@ -25,6 +25,9 @@ test('coverage distinguishes a new export, source edits, and explicitly excluded
   const reference = [fixtureRow('Button', 'b'.repeat(64)), fixtureRow('NewControl'), fixtureRow('Config')];
   const result = buildCoverage({ installed, reference, decisions: decisions(coveredRule, missingRule, excludedRule), tronComponents: [owner] });
   assert.equal(result.componentCount, 2);
+  assert.equal(result.inventories.installed.version, '59.0.0');
+  assert.equal(result.inventories.installed.sha256, inventoryDigest(reference));
+  assert.deepEqual(referenceFromCoverage(result, inventoryDigest(installed), result.inventories.historical.version), installed);
   assert.equal(result.components[0].declaringSourceDelta, 'changed');
   assert.equal(result.components[0].tron[0].id, owner.id);
   assert.equal(result.components[1].status, 'missing');
@@ -57,7 +60,7 @@ test('source scanner follows live reexports, ignores type aliases, and reads com
   t.after(() => rmSync(dir, { recursive: true, force: true }));
   const files = {
     'package.json': JSON.stringify({
-      name: '@expo/ui', version: '58.0.28', exports: {
+      name: '@expo/ui', version: '59.0.0', exports: {
         '.': { 'expo-source': './src/universal/index.ts' },
         './swift-ui': { 'expo-source': './src/swift-ui/index.tsx' },
         './jetpack-compose': { 'expo-source': './src/jetpack-compose/index.ts' },
@@ -75,12 +78,12 @@ test('source scanner follows live reexports, ignores type aliases, and reads com
     mkdirSync(join(dir, file, '..'), { recursive: true });
     writeFileSync(join(dir, file), body);
   }
-  const rows = discoverExpoUI(dir, '58.0.28', loadCompiler());
+  const rows = discoverExpoUI(dir, '59.0.0', loadCompiler());
   assert.deepEqual(rows.map(row => [row.symbol, row.path]), [
     ['Public', 'src/universal/control.ts'],
     ['Widget', 'src/community/widget/Widget.ios.tsx'],
     ['AndroidControl', 'src/jetpack-compose/index.ts'],
     ['AppleControl', 'src/swift-ui/index.tsx']
   ]);
-  assert.throws(() => discoverExpoUI(dir, '59.0.0', loadCompiler()), /expected @expo\/ui@59.0.0/);
+  assert.throws(() => discoverExpoUI(dir, '59.0.1', loadCompiler()), /expected @expo\/ui@59.0.1/);
 });

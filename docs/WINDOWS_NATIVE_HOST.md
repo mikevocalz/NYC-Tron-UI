@@ -39,7 +39,7 @@ The Fabric package also owns native desktop windows using the app's existing
 ReactNativeHost. Its controller maps observed OS lifecycle/display geometry to
 `@nyc-tron/core/window-lifecycle`; the consuming app retains its document store,
 route selection and close/drop decisions. Its independent exports keep this
-runtime outside the Expo 58 UI dependency lane.
+runtime outside the Expo 59 UI dependency lane.
 
 ## Fabric adapter evidence
 

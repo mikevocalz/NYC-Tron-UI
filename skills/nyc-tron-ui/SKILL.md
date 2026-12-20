@@ -5,7 +5,7 @@ description: Build React Native and Expo screens with NYC-Tron UI (@nyc-tron/*).
 
 # NYC-Tron UI
 
-NYC-Tron UI is an independent UI library for React Native 0.88 and Expo SDK 58:
+NYC-Tron UI is an independent UI library for React Native 0.89 and Expo SDK 59:
 iOS, Android and web, plus isolated Windows (React Native Windows 0.85) and macOS
 (Spark) adapters. Every component has its own package subpath. The consuming
 app owns fonts, density, motion and state, and can override or replace the

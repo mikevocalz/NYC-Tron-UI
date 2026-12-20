@@ -13,6 +13,10 @@ assert host != lab and not host.exists(), 'Use a new task-owned host path, never
 provenance = json.loads((template / 'provenance.json').read_text())
 for name, expected in provenance['sourceFiles'].items():
     assert hashlib.sha256((root / name).read_bytes()).hexdigest() == expected, f'Source changed: {name}; review and update provenance before rebuilding'
+for name in ('expo', 'expo-constants', 'expo-file-system'):
+    version = json.loads((lab / 'node_modules' / name / 'package.json').read_text())['version']
+    if not version.startswith('59.'):
+        raise ValueError(f'Expected SDK 59 for {name}, found {version}')
 host.mkdir(parents=True)
 shutil.copytree(lab / 'ios', host / 'ios', ignore=shutil.ignore_patterns('build', 'Pods'))
 shutil.copyfile(lab / 'app.json', host / 'app.json')
