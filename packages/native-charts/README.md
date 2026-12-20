@@ -24,6 +24,18 @@ import { chartColorsFromTheme } from "@nyc-tron/native-charts/types";
 />
 ```
 
+## QNX
+
+Use the same import and props with the Metro `qnx` export condition enabled.
+Install the host's pinned `react-native-svg` (15.16.2 on React Native QNX v1)
+and build the host with `-DRNQNX_ENABLE_QT_RNSVG=ON`. The Qt Quick renderer
+draws the marks and text. A host with only static Qt SVG enabled cannot draw
+these labels. Expo and Expo UI are only needed for the Android and iOS builds.
+
+The QNX implementation shares layout and spoken summaries with the browser
+renderer. Verify rendering, resizing and accessibility on a QNX host and
+the target device before shipping.
+
 ## Props
 
 - `series`: `{ id, label, points: [{ x, y }], color? }[]`. `id` and `label`

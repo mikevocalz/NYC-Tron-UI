@@ -12,3 +12,7 @@ minimumReleaseAgeExclude:
   - "@expo/plist@0.10.2"
   - expo-modules-cli@0.5.0
   - react-native-skia@3.10.1
+
+# Standalone NitroUI packages must share the core used to generate the layouts.
+overrides:
+  "nitro-core": "1.0.0-nightly.145.g8bde43445887"

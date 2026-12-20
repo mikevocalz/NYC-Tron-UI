@@ -50,7 +50,7 @@
   "inputs": [
     {
       "path": "docs/api-signatures.json",
-      "sha256": "893aedaa30c6f2f2dc763dc7b9fc8bafb109d84b4b602988895ceec003dbe281"
+      "sha256": "a664cc0ce0574243fc8c71c97710dfdc7ab5def8e754bc6418d7ebb59fadafe2"
     },
     {
       "path": "docs/api-signatures-windows.json",
@@ -71,7 +71,7 @@
   ],
   "summary": {
     "packageCount": 21,
-    "publicSymbolExportCount": 1885,
+    "publicSymbolExportCount": 1886,
     "componentCount": 214,
     "declarationIdentityCount": 193,
     "proposedStable": 10,
@@ -20993,6 +20993,13 @@
       "reason": "callable model/helper with a non-React return type",
       "exports": [
         "@nyc-tron/ui/components/shell/asset-browser-model#assetDisplayName"
+      ]
+    },
+    {
+      "declarationIdentity": "@nyc-tron/ui/dist/components/shell/asset-browser-model.d.ts#assetTree",
+      "reason": "callable model/helper with a non-React return type",
+      "exports": [
+        "@nyc-tron/ui/components/shell/asset-browser-model#assetTree"
       ]
     },
     {

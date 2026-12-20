@@ -1,5 +1,6 @@
 import { Select } from "@nyc-tron/ui/components/Select";
 import { dropdownOptions, validateDropdownOptions, type NativeDropdownProps } from "./NativeDropdown.types.ts";
+export { dropdownOptions, validateDropdownOptions };
 export type { NativeDropdownProps, NativeDropdownOption, NativeDropdownGroup } from "./NativeDropdown.types.ts";
 
 /**

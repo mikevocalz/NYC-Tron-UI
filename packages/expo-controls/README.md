@@ -16,6 +16,8 @@ the compatible React Native target, Zustand and `@nyc-tron/ui`. Expo and
 
 | Import from `@nyc-tron/expo-controls/` | QNX / Marathon implementation |
 | --- | --- |
+| `CalendarDatePicker` | QNX offers keyboard entry and a calendar dialog. The same subpath exports `CalendarTimePicker` with hour and minute selectors. Marathon keeps text entry. |
+| `CalendarDateRangePicker` | QNX uses the calendar dialog for each endpoint, preserves app-defined presets and disables dates outside the current range. Marathon keeps text entry. |
 | `NativeDropdown` | Shared `Select`; controlled flat or grouped choices, in-flow scrolling list, disabled state and app caption classes. |
 | `Select` | Shared selector with placeholder, disabled options, arrows/Home/End/typeahead, Enter/Space selection and Escape/Tab dismissal. |
 | `NativeActionMenu` | RN Modal menu with action groups, checked and disabled items, dismissal and focus requests to host refs. |
@@ -26,6 +28,11 @@ the compatible React Native target, Zustand and `@nyc-tron/ui`. Expo and
 | `FindReplacePopover` | Shared search/replace UI; the app still supplies the document search and mutation callbacks. |
 | `menu-model` | Pure menu validation and traversal helpers. |
 | `Tooltip` | Measured RN surface after hover, keyboard focus or stationary touch; Escape/leave/blur/touch movement dismisses it. App tokens supply appearance; the child keeps its own handlers and receives the full accessibility hint. |
+
+On QNX, Apply commits one local date or time and Cancel discards the draft.
+The month grid uses English names when Hermes ships without Intl.
+The interaction follows the [Kirigami Addons date and time controls](https://github.com/KDE/kirigami-addons/tree/master/src/dateandtime).
+Tron supplies the shared calendar, selector and dialog. No KDE modules are required.
 
 The root entry preserves its existing API: the `NativeDropdown` value and the
 existing prop types. Other controls remain independent subpath imports. Some

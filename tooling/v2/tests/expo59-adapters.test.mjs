@@ -35,7 +35,7 @@ test('all five Expo UI peers admit only SDK 59', () => {
     const { peerDependencies: peers, peerDependenciesMeta: meta } = JSON.parse(readFileSync(path, 'utf8'));
     assert.equal(peers['@expo/ui'], range, name);
     assert.equal(peers.expo, expo, name);
-    assert.equal(Boolean(meta?.['@expo/ui']?.optional), name === 'ui' || name === 'expo-controls', name);
+    assert.equal(Boolean(meta?.['@expo/ui']?.optional), name !== 'native-controls', name);
     if (name === 'expo-controls') assert.equal(meta.expo.optional, true);
   }
 });

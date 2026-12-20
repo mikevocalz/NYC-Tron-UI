@@ -1,5 +1,6 @@
-import type { ReactNode } from "react";
-import type { ViewProps } from "react-native";
+import type { NativeDocumentSource } from "./FilePicker.types.ts";
+import type { ComponentRef, ReactNode } from "react";
+import type { View, ViewProps } from "react-native";
 
 /** Same shape as expo-drag-drop-content-view's DropAsset, so one handler serves both platforms. */
 export interface DropAsset {
@@ -24,6 +25,20 @@ export interface DropAssets {assets:DropAsset[]}
 
 /** Props for DropZone. Drop-in for Nitro Forge's `StudioDropZoneProps`. */
 export interface DropZoneProps extends Omit<ViewProps,"children"> {
+  /** QNX shell binding. Attach to this mounted View and return a detach function. */
+  dropSource?:{
+    subscribe(target:ComponentRef<typeof View>, events:{
+      enter():void;
+      leave():void;
+      drop(event:DropAssets):void;
+      error(error:Error):void;
+    }):()=>void;
+  };
+  /** QNX app reader for accepted file URIs. Return a base64 data URL. */
+  readDataURL?:(uri:string)=>Promise<string>;
+  /** QNX shell document picker, used when system drag sessions are unavailable. */
+  documentSource?:NativeDocumentSource;
+  onDocumentError?:(error:Error)=>void;
   /** Replaces the default copy and browse control. */
   children?:ReactNode;
   /** One call per drop (or web pick), after `accept` and `allowedMimeTypes` filtering. */

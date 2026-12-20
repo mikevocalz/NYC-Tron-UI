@@ -36,13 +36,14 @@ export const fallbackTimezones=[
 
 export function runtimeTimezones(){
   try{
-    if(typeof Intl.supportedValuesOf==="function")return ["UTC",...Intl.supportedValuesOf("timeZone")];
+    if(typeof Intl!=="undefined"&&typeof Intl.supportedValuesOf==="function")return ["UTC",...Intl.supportedValuesOf("timeZone")];
   }catch{/* Runtimes that omit part of Intl use the stable fallback. */}
   return fallbackTimezones;
 }
 
 export function isIanaTimezone(zone:string):boolean {
   if(!zone||zone.trim()!==zone||zone.startsWith("+")||zone.startsWith("-"))return false;
+  if(typeof Intl==="undefined"||typeof Intl.DateTimeFormat!=="function")return runtimeTimezones().some(id=>id===zone);
   try{new Intl.DateTimeFormat("en",{timeZone:zone});return true;}catch{return false;}
 }
 

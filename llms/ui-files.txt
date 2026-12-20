@@ -24,12 +24,16 @@ Props:
 - `description?: string | undefined`
 - `disableObjectUrl?: boolean | undefined`
 - `disabled?: boolean | undefined`
+- `documentSource?: NativeDocumentSource | undefined`
+- `dropSource?: { subscribe(target: ComponentRef<typeof View>, events: { enter(): void; leave(): void; drop(event: DropAssets): void; error(error: Error): void; }): () => void; } | undefined`
 - `includeBase64?: boolean | undefined`
 - `multiple?: boolean | undefined`
+- `onDocumentError?: ((error: Error) => void) | undefined`
 - `onDrop?: ((event: DropAssets) => void) | undefined`
 - `onEnter?: (() => void) | undefined`
 - `onError?: ((error: Error, file: File) => void) | undefined`
 - `onExit?: (() => void) | undefined`
+- `readDataURL?: ((uri: string) => Promise<string>) | undefined`
 - `title?: string | undefined`
 - `unstyled?: boolean | undefined`
 - Inherits 113 React Native props from ViewProps (react-native@0.89.1, react-native@0.89.1/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#GestureResponderHandlers declarations).

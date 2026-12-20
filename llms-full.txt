@@ -3835,12 +3835,16 @@ Props:
 - `description?: string | undefined`
 - `disableObjectUrl?: boolean | undefined`
 - `disabled?: boolean | undefined`
+- `documentSource?: NativeDocumentSource | undefined`
+- `dropSource?: { subscribe(target: ComponentRef<typeof View>, events: { enter(): void; leave(): void; drop(event: DropAssets): void; error(error: Error): void; }): () => void; } | undefined`
 - `includeBase64?: boolean | undefined`
 - `multiple?: boolean | undefined`
+- `onDocumentError?: ((error: Error) => void) | undefined`
 - `onDrop?: ((event: DropAssets) => void) | undefined`
 - `onEnter?: (() => void) | undefined`
 - `onError?: ((error: Error, file: File) => void) | undefined`
 - `onExit?: (() => void) | undefined`
+- `readDataURL?: ((uri: string) => Promise<string>) | undefined`
 - `title?: string | undefined`
 - `unstyled?: boolean | undefined`
 - Inherits 113 React Native props from ViewProps (react-native@0.89.1, react-native@0.89.1/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#GestureResponderHandlers declarations).
@@ -5940,6 +5944,7 @@ Props:
 - `revision: string` (required)
 - `selectedIds: readonly string[]` (required)
 - `selectionMode?: "multiple" | "single" | undefined`
+- `tree?: { readonly expandedIds: readonly string[]; readonly onExpandedIdsChange: (ids: readonly string[]) => void; } | undefined`
 - `unstyled?: boolean | undefined`
 - Inherits 113 React Native props from ViewProps (react-native@0.89.1, react-native@0.89.1/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#GestureResponderHandlers declarations).
 
@@ -5970,7 +5975,7 @@ export default function Example() {
 Accessibility:
 - Provide a meaningful accessible name for interactive content. Preserve focus order, text scaling and reduced-motion preferences.
 - The platform table records measured support, not screen-reader speech or physical input acceptance.
-- Source-declared roles: toolbar. Verify the active role, name and value in the mounted host; source inspection is not assistive-technology output.
+- Source-declared roles: button, toolbar. Verify the active role, name and value in the mounted host; source inspection is not assistive-technology output.
 
 ## ContextMenu (@nyc-tron/ui/components/shell/ContextMenu)
 

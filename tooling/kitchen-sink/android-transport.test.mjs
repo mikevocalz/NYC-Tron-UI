@@ -89,7 +89,7 @@ test('mid-flow recovery requires matching terminal root causes and an unfailed M
   ]) assert.equal(isKitchenAndroidFieldTapOffline({ ...fieldFailure, ...patch }), false, JSON.stringify(patch));
 });
 
-function harness(t, { appId, permanent = false, initialState = 'device', avd = 'test', devices, missingApp = false, boot = '1' } = {}) {
+function harness(t, { appId, permanent = false, initialState = 'device', avd = 'test', devices, transportId = () => '1', missingApp = false, boot = '1' } = {}) {
   const dir = mkdtempSync(join(tmpdir(), 'kitchen-android-'));
   t.after(() => rmSync(dir, { force: true, recursive: true }));
   let clock = 0, state = initialState;
@@ -103,7 +103,7 @@ function harness(t, { appId, permanent = false, initialState = 'device', avd = '
     calls.push(suffix);
     let stdout;
     switch (suffix) {
-      case 'devices -l': stdout = 'List of devices attached\n' + (devices ?? `${device} ${state} transport_id:1`); break;
+      case 'devices -l': stdout = 'List of devices attached\n' + (devices ?? `${device} ${state} transport_id:${transportId(clock)}`); break;
       case 'emu avd name': stdout = avd + '\nOK'; break;
       case 'get-state': stdout = state; break;
       case 'shell getprop sys.boot_completed': stdout = boot; break;
@@ -114,8 +114,8 @@ function harness(t, { appId, permanent = false, initialState = 'device', avd = '
     }
     return { status: 0, stdout };
   };
-  return { calls, dir, setOffline: () => { state = 'offline'; },
-    transport: kitchenAndroidTransport({ adb, platform, device, appId, host: 'linux', env, run, now: () => clock, sleep: ms => { clock += ms; }, timeout: 2_000 }) };
+  return { calls, dir, elapsed: () => clock, setOffline: () => { state = 'offline'; },
+    transport: kitchenAndroidTransport({ adb, platform, device, appId, host: 'linux', env, run, now: () => clock, sleep: ms => { clock += ms; }, timeout: 30_000 }) };
 }
 
 test('readiness checks the SDK adb, named AVD, boot and installed app', t => {
@@ -152,6 +152,25 @@ test('unbooted or wrong targets cannot use the recovery path', t => {
   ]) {
     const h = harness(t, settings);
     assert.throws(() => h.transport.ready({}, recover), message);
+    assert.equal(h.calls.includes('reconnect'), false);
+  }
+});
+
+test('a replacement ADB connection must stay app-ready before the single replay', t => {
+  const h = harness(t, { transportId: ms => ms < 8_000 ? '2' : '3' }), evidence = {};
+  h.transport.ready(evidence, true);
+  assert.equal(h.elapsed(), 18_000);
+  assert.equal(evidence.stableTransportId, '3');
+  assert.equal(evidence.stableForMs, 10_000);
+  assert.equal(evidence.reconnectAttempted, false);
+  assert.throws(() => h.transport.ready({}, true), /Already attempted/);
+});
+
+test('recovery fails closed when identity is missing or keeps changing', t => {
+  for (const transportId of [() => '', ms => String(ms + 1)]) {
+    const h = harness(t, { transportId });
+    assert.throws(() => h.transport.ready({}, true), /did not become booted/);
+    assert.equal(h.elapsed(), 30_000);
     assert.equal(h.calls.includes('reconnect'), false);
   }
 });
