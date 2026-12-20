@@ -39,7 +39,7 @@ differ; NYC-Tron receives semantic classes at the consuming app boundary.
 - Basic components have explicit `./components/X` subpath exports.
 - The root `@nyc-tron/ui` entry exports only generic UI.
 - Forge components each have independent subpaths, not a mega-barrel importing
-  every widget. `@expo/ui` is an optional peer used only by two Expo 58
+  every widget. `@expo/ui` is an optional peer used only by two Expo 59
   native controls; `WaveformLane` has no @expo/ui requirement.
 - Installing the *npm package* downloads its distribution files; tree-shaking
   controls which modules enter the JS bundle, not the download size. If Forge
@@ -47,7 +47,7 @@ differ; NYC-Tron receives semantic classes at the consuming app boundary.
   `@nyc-tron/*` packages without changing the ergonomic import API.
 - To avoid a duplicate React Native or Nitro runtime, React and RN are peer
   dependencies. Runtime-specific native adapters must use verified version
-  matrices. Expo 58/RN 0.88 is **not compatible by default** with Spark
+  matrices. Expo 59/RN 0.89 is **not compatible by default** with Spark
   0.0.3's Expo 55/RN 0.83 native host.
 - Packages emit `dist/` with declarations and platform conditions; every
   export targets `dist` (checked by `tooling/verify-packages.mjs`).
@@ -136,6 +136,6 @@ layout transition using the product's existing Zustand store or engine session.
 ## No false platform claims
 
 The only presentational implementations initially authored are RN Views and
-select Expo 58 @expo/ui controls; no native WinUI NavigationView is included.
+select Expo 59 @expo/ui controls; no native WinUI NavigationView is included.
 Windows preview and Spark macOS integration require their own adapters before
 they can be marked implemented. See ROSTER.

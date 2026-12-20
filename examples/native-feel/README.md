@@ -42,7 +42,7 @@ not turn shared RN navigation into AppKit or WinUI.
 ### Native entry
 
 The same screens are mounted by `examples/native-instruments/reference-app.js`.
-Run that Expo SDK 58 host with `NYC_TRON_ACCEPTANCE=reference`. Metro selects
+Run that Expo SDK 59 host with `NYC_TRON_ACCEPTANCE=reference`. Metro selects
 `reference.css`, and the app config allows automatic system appearance for this
 entry. Its public native dropdown and slider use SwiftUI/Compose adapters. The
 native rail uses `@nyc-tron/native-navigation` when verified capability chooses
@@ -102,7 +102,7 @@ storage behind it.
 
 ## Use in a host
 
-Import the `AccountScreen` recipe into an existing Expo SDK 58 / RN 0.88 or
+Import the `AccountScreen` recipe into an existing Expo SDK 59 / RN 0.89 or
 compatible web host. This folder is a recipe, not a standalone Expo application.
 
 ```tsx

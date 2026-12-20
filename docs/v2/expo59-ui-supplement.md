@@ -1,10 +1,10 @@
 # Expo 59 UI leaf qualification
 
-The packed kitchen sink mounts Button, Card, TextField, NavigationRail and NavigationShell. None calls Expo UI. Its existing receipts do not establish that an Expo UI-backed leaf works on SDK 59, even when Expo UI autolinks and the kitchen app builds. The supplemental probe is enabled only on the SDK 59 qualification lane. It shares those installed tarballs and does not change the existing receipt schema.
+The packed kitchen sink mounts Button, Card, TextField, NavigationRail and NavigationShell. None calls Expo UI. Its existing receipts do not establish that an Expo UI-backed leaf works on SDK 59, even when Expo UI autolinks and the kitchen app builds. Every kitchen-sink run includes the SDK 59 probe. It shares those installed tarballs and does not change the existing receipt schema.
 
 The fixture uses the published UI subpaths for Switch, Checkbox, RadioGroup, OptionPicker, Textarea, Spinner, ProgressBar, CircularProgress, ToastProvider and its viewport, Dialog, AlertDialog, Sheet, and Lightbox. The package root intentionally does not export these leaves. Both runs use those same direct leaf imports, with the surrounding Button selected through the public direct or root import. The native flows assert state after using the controls, invoke the toast's action, and check that the overlays disappear after closing. They ask for the spinner's Expo UI label, the linear bar's Expo UI label on iOS and its updated content description on Android. CircularProgress hides its inner native gauge from accessibility. That case checks the RN wrapper and owning value, not its gauge or pixels. Native Lightbox checks gallery position and dismissal, not decoded pixels. The web flow checks checked states, rendered progress values and decoding of the locally bundled gallery image. The platform-specific web and iOS fallbacks remain those of the archived package, so this probe cannot show that all three platforms use the same host.
 
-The candidate installs the packed Core and UI package bytes. Expo and Expo UI are 59.0.0, React Native is 0.89.0, and Nitro is the pinned `.141` nightly. The install uses `--strict-peer-deps` with the packed UI peer declaration. Third-party dependency overrides and platform Nitro patches remain in the [qualification app](../../tooling/v2/expo59-consumer.mjs). The fixture uses the existing installed declarations. Expo UI 59 keeps the same package subpaths as 58.0.28, but there are native implementation changes, including SwiftUI Alert's move to `requireExpoUIView`/ `withModifiers` and Android dependency changes. That makes renderer execution necessary.
+The candidate installs the packed Core and UI package bytes. Expo and Expo UI are 59.0.0, React Native is 0.89.1, and Nitro is the pinned `.141` nightly. The [consumer manifest](../../tooling/v2/expo59-consumer.mjs) pins the third-party dependencies for this test.
 
 On Android and iOS the workflow builds and installs the existing kitchen app first. The supplemental Maestro cases execute on that same target and write a separate report under `proof/expo59-ui`. On iOS the supplemental flow is bound to the exact simulator UDID independently observed by the baseline JUnit report. A browser result is not a native result, and successful native automation is not screen-reader speech or hardware proof.
 
@@ -16,4 +16,5 @@ The fixture passed installed declarations and exported with Metro for web, Andro
 
 ## UI peer range
 
-UI accepts `^58.0.0 || 59.0.0` for its optional `@expo/ui` peer and declares no direct `expo` peer. Check the packed archives on both SDKs after any change to the peer range. The original browser result covers the earlier archives only.
+UI declares `@expo/ui ^59.0.0` as an optional peer and has no direct Expo
+peer. Check the packed archives on SDK 59 whenever the range changes.

@@ -4,11 +4,11 @@ Line, column and area charts drawn by the platform: Swift Charts on iOS 16.4+
 and Vico 3.2.3 (Jetpack Compose) on Android. Both register as `TronChartView`,
 the same way `@nyc-tron/native-controls` does: Expo Modules Core's SwiftUI
 `View` DSL on iOS and `ExpoUIView` on Android. The iOS pod does not depend on
-ExpoUI, so it also builds under Expo 58's SwiftPM integration.
+ExpoUI.
 
 ## Installation
 
-Add `@nyc-tron/native-charts` and `@expo/ui` 58 to an Expo SDK 58 development
+Add `@nyc-tron/native-charts` and `@expo/ui` 59 to an Expo SDK 59 development
 build, then prebuild. Expo Go cannot load it.
 
 ```tsx

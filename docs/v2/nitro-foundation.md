@@ -2,7 +2,17 @@
 
 Baseline: NYC-Tron main f3cf985c694392edd51d41556fb926bec0910da8. Target: `v2/nitro-ui-port`. PR #98 carries this contract; every other v2 workstream (#99-#104) builds against it and re-checks it before finishing.
 
-## Contract
+## Current Expo consumer
+
+Use Expo SDK 59 and React Native 0.89.1. Generate a fresh consumer with
+`node tooling/v2/nitro/native-consumer.mjs <pack-dir> <out-dir>`.
+The [manifest](../../tooling/v2/expo59-consumer.mjs) pins Nitro modules and
+core to the same .141 nightly. Keep the standalone NitroUI host separate.
+
+## Original foundation measurements
+
+The versions and build results below describe the original development branch.
+Use the generator above for current Expo builds.
 
 ### Pins
 
@@ -19,33 +29,15 @@ Baseline: NYC-Tron main f3cf985c694392edd51d41556fb926bec0910da8. Target: `v2/ni
 
 Every app resolves one Nitro runtime: `.138`. The owner chose it on 2026-12-03; Viro External (`@viro-external/native-panels`, `react-native-viro-mux`) and the Universal Spatial Starter (`pnpm-workspace.yaml` at `2de06946`) pin the same build. `nitro-core`, `react-native-nitro-modules` and `nitrogen` move together. A mismatch fails at runtime with "Nitro was installed twice".
 
-**Recorded exception: the Spark macOS desktop host.** `examples/macos-appkit/spark` and `packages/macos-appkit/spark` pin `react-native-nitro-modules` `0.37.0` with React Native macOS 0.83 and Expo 55. That host stays on `0.37.0` until React Native macOS ships a 0.88 line: npm `react-native-macos` `latest` is `0.83.0` (checked 2026-12-03), and `react-native-nitro-modules@.138` peers `react-native >=0.88.0`. The exception is safe because Spark is its own install graph: the example has its own npm `overrides` and lockfile, and `packages/macos-appkit/spark` is outside the `packages/*` workspace glob, so no app ever installs `0.37.0` and `.138` together or links both into one binary. Check that host with `nitro-runtime-lock.mjs <its package-lock.json> 0.37.0`. No other host gets a `0.37.x` exception; when React Native macOS reaches 0.88, Spark moves to `.138` with the Nitro v1 spec changes in `build-nitro-modules/references/nitro-v1-migration.md`.
+**Recorded exception: the Spark macOS desktop host.** `examples/macos-appkit/spark` and `packages/macos-appkit/spark` pin `react-native-nitro-modules` `0.37.0` with React Native macOS 0.83 and Expo 55. That host stays on `0.37.0` until React Native macOS ships a 0.88 line: npm `react-native-macos` `latest` is `0.83.0` (checked 2026-12-03), and `react-native-nitro-modules@.141` peers `react-native >=0.88.0`. The exception is safe because Spark is its own install graph: the example has its own npm `overrides` and lockfile, and `packages/macos-appkit/spark` is outside the `packages/*` workspace glob, so no app ever installs `0.37.0` and `.138` together or links both into one binary. Check that host with `nitro-runtime-lock.mjs <its package-lock.json> 0.37.0`. No other host gets a `0.37.x` exception; when React Native macOS reaches 0.88, Spark moves to `.138` with the Nitro v1 spec changes in `build-nitro-modules/references/nitro-v1-migration.md`.
 
 NitroUI 0.3.0 publishes exact `.137` dependencies (`nitro-ui-core`, `-runtime`, `-renderer`, `-navigation`, `-cli`, and the monorepo catalog at `cff4f408`). The `.137` and `.138` tarballs differ only in version strings: `nitro-core` in `NITRO_VERSION` (`native/cpp/include/NitroModules/NitroDefines.hpp`), `js/src/version.ts` and their built copies; `nitrogen` in `package.json` and `lib/tsconfig.tsbuildinfo`. A NitroUI app therefore takes a package-manager override to `.138`, which the reference build below confirms compiles.
-
-### Install line (Expo SDK 58 consumer)
-
-```sh
-npm install --save-exact \
-  react-native-nitro-modules@1.0.0-alpha.nightly.138.g43e09c161101 \
-  nitro-core@1.0.0-alpha.nightly.138.g43e09c161101 \
-  expo-modules-autolinking@58.1.0 patch-package@8.0.1
-```
-
-Add `"overrides": { "nitro-core": "1.0.0-alpha.nightly.138.g43e09c161101", "react-native-nitro-modules": "1.0.0-alpha.nightly.138.g43e09c161101" }` and `"postinstall": "patch-package"`, and copy `tooling/consumer-fixtures/native/patches/` and `plugins/withNitroV1Pods.js` (registered in `app.json` `plugins`). `node tooling/v2/nitro/native-consumer.mjs <pack-dir> <out-dir>` writes all of this.
-
-Two patches, both from the Universal Spatial Starter at `2de06946`:
-
-- `react-native-nitro-modules+1.0.0-alpha.nightly.138.g43e09c161101.patch`. The stock `.138` `NitroModules.podspec` is discovery metadata only (iOS sources build through `Package.swift`). Expo prebuild uses CocoaPods, and `pod install` stops with `The NitroModules (1.0.0-alpha.nightly.138.g43e09c161101) spec is empty` (`/Volumes/QNX/work/tron-v2-evidence/foundation/consumer/pod-install-stock.log`). The patch adds a podspec that compiles the same `Package.swift` targets, a `SimdUTF` podspec for `margelo/simdutf-swift` (SwiftPM-only), and a `ReactProp` null-to-undefined fix for optional HybridView props. `withNitroV1Pods.js` adds the `SimdUTF` pod to the Podfile.
-- `expo-modules-autolinking+58.1.0.patch`. Upstream hardcodes a 5000 ms timeout on `ExpoModulesMacros scan-modules`. On a loaded build host the scan times out, every `@ExpoModule` class is dropped and the iOS build fails; the clean reference app failed this way four times in a row at load averages of 43 to 720. The patch raises the default to 30000 ms and reads `EXPO_MODULES_SCAN_TIMEOUT_MS`.
-
-Android needs no patch.
 
 ### Host architecture
 
 NitroUI 0.3.0 is a standalone app host. It does not mount inside an Expo/Fabric app, so Tron keeps two hosts:
 
-1. **Expo SDK 58 / Fabric (iOS, Android, web).** Tron's existing Expo Modules adapters (`@nyc-tron/native-controls`, `native-navigation`, `native-charts`, `expo-controls`) and web adapters stay. Nitro v1 inside Expo means `react-native-nitro-modules@.138` on React Native's Hermes runtime. New native seams with a C++ core or synchronous JSI calls are Nitro HybridObjects or HybridViews generated with `environment: "react-native"`.
+1. **Expo SDK 59 / Fabric (iOS, Android, web).** Tron's existing Expo Modules adapters (`@nyc-tron/native-controls`, `native-navigation`, `native-charts`, `expo-controls`) and web adapters stay. Nitro v1 inside Expo means `react-native-nitro-modules@.141` on React Native's Hermes runtime. New native seams with a C++ core or synchronous JSI calls are Nitro HybridObjects or HybridViews generated with `environment: "react-native"`.
 2. **NitroUI app (iOS, Android).** A separate app target created with `create-nitro-ui@0.3.0` and overridden to `.138`. It owns its Hermes runtime, its React reconciler and its native window. Tron code reaches it only through host-independent packages (`@nyc-tron/core`, `@nyc-tron/geometry`, tokens and models without React Native imports; see `tooling/v2/host-import-inventory.mjs`).
 
 No app runs a second JavaScript runtime, and no platform loses its existing adapter.

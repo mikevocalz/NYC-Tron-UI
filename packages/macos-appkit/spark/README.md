@@ -7,7 +7,7 @@ or resizing a window does not create a new document or editing session.
 
 ## Supported host
 
-This package is isolated from the Expo 58 mobile workspace. Install it in the
+This package is isolated from the Expo 59 mobile workspace. Install it in the
 Spark desktop application with these pinned dependency inputs:
 
 | Dependency | Version |
@@ -26,7 +26,7 @@ workflow selects Xcode 26.2 explicitly: the macOS 15 runner's default Xcode
 sources. A real Swift compiler probe runs before dependency preparation, and
 the workflow retains the selected compiler and SDK versions. Spark's published macOS target
 is ARM64. This adapter does not establish Intel, iOS, Android, Windows or headset
-support. Do not put its dependencies in the Expo 58 workspace or substitute
+support. Do not put its dependencies in the Expo 59 workspace or substitute
 Nitro v1 for Spark's tested Nitro 0.37 ABI.
 
 Create the desktop host with Spark's official starter so its verified native

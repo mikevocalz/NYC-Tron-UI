@@ -95,6 +95,8 @@ function prepare([kind, dirArgument, ...rest]) {
   if (!["new", "existing"].includes(kind) || !dirArgument) throw new Error("Usage: prepare <new|existing> <dir> (--release <tag> | --packs <dir>) [--gesture]");
   const gesture = rest.includes("--gesture");
   if (gesture && kind !== "existing") throw new Error("--gesture applies to the existing app only");
+  const floor = rest.includes("--gesture-floor");
+  if (floor && !gesture) throw new Error("--gesture-floor requires --gesture");
   const dir = resolve(dirArgument);
   if (existsSync(dir)) throw new Error("Use a fresh directory");
   mkdirSync(dirname(dir), { recursive: true });
@@ -103,6 +105,9 @@ function prepare([kind, dirArgument, ...rest]) {
   record.npm = must(run("npm", ["--version"], dirname(dir)), "npm --version").stdout.trim();
   const template = ["--template", expoTemplate(kind)];
   must(run("npx", ["--yes", CREATE_EXPO_APP, dir.split(/[\\/]/).pop(), ...template, "--yes"], dirname(dir)), "create-expo-app");
+  // Only the minimum-peer job supplies its own gesture handler. Establish
+  // that host before taking the baseline for the one-command Tron install.
+  if (floor) must(run("npm", ["install", "--save-exact", "react-native-gesture-handler@~3.3.0"], dir), "gesture floor");
   if (!existsSync(join(dir, ".git"))) {
     git(dir, "init", "-q");
   }
