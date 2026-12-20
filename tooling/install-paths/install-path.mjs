@@ -14,7 +14,7 @@
 //             disturbing it" is checked against git, not asserted.
 //   --gesture (existing only) adds a second route, app/gesture.tsx, that
 //             drives GestureHandlerDrag with the gesture handler the app
-//             template installed (Expo 58 pins ~3.3.0).
+//             template installed (Expo 59 template 59.0.5 pins ~3.5.1).
 // The one command is plain npm with the release tarball URLs:
 //   npm install --allow-remote=all <core.tgz> <ui.tgz>
 // npm 12 refuses remote tarballs unless allow-remote permits them; npm 11
@@ -22,6 +22,7 @@
 //
 // Native setup comes only from `expo prebuild`; nothing here edits ios/ or
 // android/. The workflow builds and drives the native apps.
+import { expoTemplate, verifyExpo59 } from "./sdk59.mjs";
 import { spawnSync } from "node:child_process";
 import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
@@ -100,7 +101,7 @@ function prepare([kind, dirArgument, ...rest]) {
   const { source, specs } = tarballs(rest);
   const record = { schema: 1, kind, startedAt: new Date().toISOString(), source, node: process.version };
   record.npm = must(run("npm", ["--version"], dirname(dir)), "npm --version").stdout.trim();
-  const template = kind === "new" ? ["--template", "blank-typescript"] : [];
+  const template = ["--template", expoTemplate(kind)];
   must(run("npx", ["--yes", CREATE_EXPO_APP, dir.split(/[\\/]/).pop(), ...template, "--yes"], dirname(dir)), "create-expo-app");
   if (!existsSync(join(dir, ".git"))) {
     git(dir, "init", "-q");
@@ -108,9 +109,8 @@ function prepare([kind, dirArgument, ...rest]) {
   git(dir, "add", "-A");
   git(dir, "-c", "user.name=install-path", "-c", "user.email=install-path@localhost", "commit", "-q", "--allow-empty", "-m", "app before NYC-Tron");
   const before = JSON.parse(readFileSync(join(dir, "package.json"), "utf8"));
-  // The default SDK 58 template does not type-check on its own (CSS module
-  // imports and a React Native Web ref type in its own src/ files). Record its
-  // errors first; only errors the install adds fail the path.
+  verifyExpo59(dir);
+  // Capture template diagnostics separately from errors added by installation.
   const tscErrors = result => ((result.stdout ?? "") + (result.stderr ?? "")).split(/\r?\n/).filter(line => /error TS\d+/.test(line));
   const baseline = tscErrors(run("npx", ["--no-install", "tsc", "--noEmit"], dir));
   record.app = { template: kind === "new" ? "blank-typescript" : "default", expo: before.dependencies.expo, reactNative: before.dependencies["react-native"], dependencies: before.dependencies };
@@ -140,7 +140,8 @@ function prepare([kind, dirArgument, ...rest]) {
     const file = join(dir, "node_modules", name, "package.json");
     return existsSync(file) ? JSON.parse(readFileSync(file, "utf8")).version : null;
   };
-  record.installed = Object.fromEntries(["@nyc-tron/core", "@nyc-tron/ui", "react-native", "react-native-gesture-handler"].map(name => [name, installedVersion(name)]));
+  verifyExpo59(dir);
+  record.installed = Object.fromEntries(["expo", "@nyc-tron/core", "@nyc-tron/ui", "react-native", "react-native-gesture-handler"].map(name => [name, installedVersion(name)]));
   record.uiPeers = JSON.parse(readFileSync(join(dir, "node_modules/@nyc-tron/ui/package.json"), "utf8")).peerDependencies ?? null;
   const changed = git(dir, "status", "--porcelain").split(/\r?\n/).filter(Boolean).map(line => line.slice(3));
   record.changedFiles = changed;
@@ -148,7 +149,7 @@ function prepare([kind, dirArgument, ...rest]) {
   record.disturbed = changed.filter(file => !allowed.has(file));
   // Wiring the screen into the app's own tab bar is app work, not an install
   // effect. It runs after the check above, so "disturbed" still describes the
-  // install alone, and it is recorded on its own. The default SDK 58
+  // install alone, and it is recorded on its own. The default SDK 59
   // template's native layout (expo-router NativeTabs) renders only routes that
   // have a NativeTabs.Trigger; without one the link to /tron reaches the app
   // and the router stays on Home (run 43429832073, iOS and Android). The web

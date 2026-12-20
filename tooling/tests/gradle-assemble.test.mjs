@@ -282,6 +282,7 @@ exit 29
     'org.eclipse.platform:org.eclipse.osgi:3.23.200',
     'org.jetbrains.kotlin:kotlin-stdlib:1.8.21',
     'org.jetbrains.kotlin:kotlin-stdlib:1.9.10',
+    'org.jetbrains.kotlin:kotlin-stdlib:2.3.0',
     'org.jetbrains.kotlin:kotlin-stdlib-common:1.9.10',
     'org.jetbrains.kotlin:kotlin-stdlib-jdk7:1.8.21',
     'org.jetbrains.kotlin:kotlin-stdlib-jdk7:1.9.10',

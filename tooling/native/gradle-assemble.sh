@@ -202,6 +202,7 @@ gradle.beforeSettings { settings ->
             filter.includeVersion('org.eclipse.platform', 'org.eclipse.osgi', '3.23.200')
             filter.includeVersion('org.jetbrains.kotlin', 'kotlin-stdlib', '1.8.21')
             filter.includeVersion('org.jetbrains.kotlin', 'kotlin-stdlib', '1.9.10')
+            filter.includeVersion('org.jetbrains.kotlin', 'kotlin-stdlib', '2.3.0')
             filter.includeVersion('org.jetbrains.kotlin', 'kotlin-stdlib-common', '1.9.10')
             filter.includeVersion('org.jetbrains.kotlin', 'kotlin-stdlib-jdk7', '1.8.21')
             filter.includeVersion('org.jetbrains.kotlin', 'kotlin-stdlib-jdk7', '1.9.10')

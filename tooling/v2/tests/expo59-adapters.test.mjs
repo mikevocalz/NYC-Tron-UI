@@ -21,14 +21,14 @@ test('SDK 59 consumers resolve the original Tron peer declarations', () => {
   assert.equal(manifest.dependencies['react-native-nitro-modules'], '1.0.0-nightly.141.gd8c0fd3b1c0d');
 });
 
-test('the five Expo UI peers admit SDK 58 and only the pinned 59 release', () => {
-  const range = '^58.0.0 || 59.0.0';
+test('all five Expo UI peers admit only SDK 59', () => {
+  const range = '^59.0.0';
   const expoPeers = {
     ui: undefined,
     'expo-controls': range,
-    'native-navigation': '>=58.0.21',
-    'native-controls': '>=58.0.21',
-    'native-charts': '>=58.0.21',
+    'native-navigation': range,
+    'native-controls': range,
+    'native-charts': range,
   };
   for (const [name, expo] of Object.entries(expoPeers)) {
     const path = new URL('../../../packages/' + name + '/package.json', import.meta.url);
