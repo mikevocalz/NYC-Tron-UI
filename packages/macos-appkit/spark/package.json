@@ -128,13 +128,7 @@
     }
   },
   "spark": {
-    "nativeModules": [
-      "NativeNYCTronDisplays"
-    ],
-    "pod": "NYCTronAppKit",
-    "platforms": [
-      "macos"
-    ]
+    "nativeModules": true
   },
   "scripts": {
     "build": "tsc -p tsconfig.build.json",
