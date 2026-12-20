@@ -4,7 +4,7 @@ import { basename, dirname, join, relative, resolve, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { isMainModule, sourceFingerprint } from '../library-components.mjs';
 import { MAESTRO, requirePassedFlow } from '../native/ui-evidence.mjs';
-import { isInitialKitchenAndroidOffline, isKitchenAndroidFieldTapOffline, kitchenAndroidTransport } from './android-transport.mjs';
+import { isExpoNoteTransportLoss, isInitialKitchenAndroidOffline, isKitchenAndroidFieldTapOffline, kitchenAndroidTransport } from './android-transport.mjs';
 import { isInitialXCTestDisconnect } from './ios-transport.mjs';
 import { requireKitchenIosExecutionTarget } from './ios-execution-target.mjs';
 import { COMPONENT_CONTRACTS, MODES, importFor } from './contracts.mjs';
@@ -121,9 +121,11 @@ export function runMaestroFlow({ device, platform, directory, maestro, source, l
       if (isInitialKitchenAndroidOffline(observed)) reason = 'adb-offline-at-initial-launch';
       else {
         const timelines = files(join(directory, 'artifacts')).filter(path => basename(path) === 'commands.json');
-        if (timelines.length === 1 && isKitchenAndroidFieldTapOffline({
-          ...observed, commands: JSON.parse(readFileSync(timelines[0], 'utf8')),
-        })) reason = 'adb-offline-during-field-tap';
+        if (timelines.length === 1) {
+          const evidence = { ...observed, commands: JSON.parse(readFileSync(timelines[0], 'utf8')) };
+          if (isKitchenAndroidFieldTapOffline(evidence)) reason = 'adb-offline-during-field-tap';
+          else if (label === 'expo59-ui/android/direct' && isExpoNoteTransportLoss(evidence)) reason = 'adb-lost-during-expo-note';
+        }
       }
     }
   } catch {} // Missing or unreadable evidence is not a transport diagnosis.

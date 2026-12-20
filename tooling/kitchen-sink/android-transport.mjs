@@ -59,6 +59,42 @@ export function isKitchenAndroidFieldTapOffline({ result, junit = '', debug = ''
       !step.metadata.error && step.metadata.status === (i === commands.length - 1 ? 'RUNNING' : 'COMPLETED'));
 }
 
+// A missing emulator during log collection independently confirms the gRPC
+// disconnect. A failed assertion, an app crash, or a slow tap never qualifies.
+export function isExpoNoteTransportLoss({ result, junit = '', debug = '', commands }) {
+  if (result.error || result.signal || result.status !== 1 || !Array.isArray(commands) || commands.length !== 23 ||
+      (junit.match(/<testcase\b/g) ?? []).length !== 1 || !debug.includes('Selected device emulator-5554 using port ') ||
+      /CommandFailed:|FATAL EXCEPTION|ANR in com\.nyctron\.kitchensink|Process com\.nyctron\.kitchensink .*has died/.test(debug)) return false;
+  const stack = /<testcase\b[^>]*\bname="Expo 59 UI leaves with direct base import"[^>]*\bstatus="ERROR"[^>]*>\s*<failure>([^<]*)<\/failure>\s*<\/testcase>/.exec(junit)?.[1]?.trim();
+  const stream = ': End of stream or IOException';
+  const [head, ...frames] = stack?.split(/\r?\n/) ?? [];
+  const causes = frames.filter(line => line.startsWith('Caused by: '));
+  if (!head?.endsWith(stream) || !deviceServerDeath.test(head.slice(0, -stream.length)) ||
+      causes.length !== 1 || causes[0] !== grpcCause + stream ||
+      !stack.includes('at maestro_android.MaestroDriverGrpc$MaestroDriverBlockingStub.viewHierarchy(')) return false;
+
+  const starts = [...debug.matchAll(/CliConsoleListener\.onCommandStart: ([^\r\n]*)/g)];
+  const fatal = [...debug.matchAll(/\[ERROR\] maestro\.cli\.runner\.TestSuiteInteractor\.runFlow: Failed to complete flow\r?\n/g)];
+  const lost = debug.indexOf("AndroidDriver.stopAndCollectDeviceLogs: Failed to collect logcat output: Command failed (host:transport:emulator-5554): device 'emulator-5554' not found");
+  if (starts.length !== commands.length || starts.at(-1)[1] !== 'Tap on id: ui59-note RUNNING' ||
+      debug.includes('CliConsoleListener.onCommandFinished: Tap on id: ui59-note ') ||
+      lost <= starts.at(-1).index || fatal.length !== 1 || fatal[0].index <= lost ||
+      debug.slice(fatal[0].index + fatal[0][0].length).split(/^\d\d:\d\d:\d\d\.\d+ \[/m, 1)[0].trim() !== stack) return false;
+
+  const launch = commands[2]?.command?.launchAppCommand;
+  return launch?.appId === APP_ID && launch.clearState === true &&
+    commands[7]?.command?.tapOnElement?.selector?.idRegex === 'ui59-mode-direct' &&
+    commands[20]?.command?.assertConditionCommand?.condition?.visible?.textRegex === '^Format JSON$' &&
+    commands[21]?.command?.scrollUntilVisible?.selector?.idRegex === 'ui59-note' &&
+    commands[22]?.command?.tapOnElement?.selector?.idRegex === 'ui59-note' &&
+    commands.every((step, i) => {
+      const meta = step?.metadata;
+      if (!step?.command || meta?.sequenceNumber !== i || meta.depth !== 0 || meta.error) return false;
+      if (i === 3 || i === 4) return step.command.runFlowCommand?.condition?.platform === (i === 3 ? 'ANDROID' : 'IOS') && meta.status === 'SKIPPED';
+      return meta.status === (i === 22 ? 'RUNNING' : 'COMPLETED');
+    });
+}
+
 /** A deliberately opt-in recovery for this job's local, disposable AVD only. */
 export function kitchenAndroidTransport({ adb, platform, device, env = process.env, host = process.platform, run = spawnSync,
   now = () => performance.now(), sleep = ms => Atomics.wait(new Int32Array(new SharedArrayBuffer(4)), 0, 0, ms), timeout = 30_000 }) {
