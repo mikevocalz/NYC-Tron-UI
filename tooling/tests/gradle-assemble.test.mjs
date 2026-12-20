@@ -303,12 +303,12 @@ exit 29
   assert.doesNotMatch(script, /useModule|force\(|\.clear\(|removeAll|allowInsecureProtocol/);
 });
 
-test('only a React Native release AAR handshake failure in every Gradle task permits one full retry', { skip: process.platform !== 'linux' }, t => {
+test('only a React Native release AAR handshake failure in every Gradle task permits one full retry', { skip: process.platform === 'win32' }, t => {
   const cwd = mkdtempSync(join(tmpdir(), 'tron-aar-'));
   t.after(() => rmSync(cwd, { recursive: true, force: true }));
-  const file = 'react-android-0.89.0-release.aar';
-  const path = '/maven2/com/facebook/react/react-android/0.89.0/' + file;
-  const dependency = file + ' (com.facebook.react:react-android:0.89.0)';
+  const file = 'react-android-0.89.1-release.aar';
+  const path = '/maven2/com/facebook/react/react-android/0.89.1/' + file;
+  const dependency = file + ' (com.facebook.react:react-android:0.89.1)';
   const detail = [
     '* What went wrong:',
     "Execution failed for task ':react-native-worklets:configureCMakeRelWithDebInfo[x86_64]'.",
@@ -327,7 +327,7 @@ test('only a React Native release AAR handshake failure in every Gradle task per
   writeFileSync(join(cwd, 'sleep'), '#!/bin/bash\n[[ $1 == 20 ]]\n', { mode: 0o755 });
   writeFileSync(join(cwd, 'gradlew'), `#!/bin/bash
 echo "$*" >> calls
-if [[ $(wc -l < calls) == 2 ]]; then exit "$SECOND"; fi
+if [[ $(wc -l < calls) -eq 2 ]]; then exit "$SECOND"; fi
 cat failure
 exit 1
 `, { mode: 0o755 });
@@ -345,7 +345,9 @@ exit 1
     [failure + '\n' + failure, 0, 1, 1],
     [failure, 31, 31, 2],
     [failure.replace('repo.reactnative.dev', 'example.org'), 0, 1, 1],
-    [failure.replaceAll('0.89.0', '0.89.1'), 0, 1, 1],
+    [failure.replaceAll('0.89.1', '0.89.0'), 0, 1, 1],
+    [failure.replaceAll('0.89.1', '0.89.2'), 0, 1, 1],
+    [failure.replace('0.89.1', '0.89.0'), 0, 1, 1],
     [failure.replace('Remote host terminated the handshake', 'PKIX path building failed'), 0, 1, 1],
     [failure + '\n* What went wrong:\nCompilation failed\n* Try:', 0, 1, 1],
     [failure.replace('> Could not download', '> Compilation failed\n> Could not download'), 0, 1, 1],

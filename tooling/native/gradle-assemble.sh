@@ -15,9 +15,9 @@ trap cleanup EXIT
 only_react_aar_disconnect() {
   awk '
     BEGIN {
-      file = "react-android-0.89.0-release.aar"
-      artifact = file " (com.facebook.react:react-android:0.89.0)"
-      path = "/maven2/com/facebook/react/react-android/0.89.0/" file
+      file = "react-android-0.89.1-release.aar"
+      artifact = file " (com.facebook.react:react-android:0.89.1)"
+      path = "/maven2/com/facebook/react/react-android/0.89.1/" file
     }
     /^FAILURE:/ {
       if (expected) exit 1
@@ -342,7 +342,7 @@ if ! grep -Fq "could not resolve plugin artifact '$plugin:$plugin.gradle.plugin:
   exit "$status"
 fi
 
-# Limit the fallback to the exact RN 0.88.1 / 0.89.0 settings in disposable
+# Limit the fallback to the exact RN 0.89.1 settings in disposable
 # consumers. Keep the tested archives, repositories and toolchain checks intact.
 settings="$(cd .. && pwd -P)/node_modules/@react-native/gradle-plugin/settings.gradle.kts"
 if [[ -n "${RUNNER_TEMP:-}" && "$settings" == "$RUNNER_TEMP/"* &&

@@ -3,6 +3,7 @@ import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'nod
 import { tmpdir } from 'node:os';
 import { basename, join } from 'node:path';
 import test from 'node:test';
+import { isExpoNoteTransportLoss } from '../../kitchen-sink/android-transport.mjs';
 import { expo59NativeFlow, runExpo59NativeStages } from '../expo59-ui-proof.mjs';
 
 const fixture = readFileSync(new URL('../expo59-ui-fixture.tsx', import.meta.url), 'utf8');
@@ -153,4 +154,85 @@ test('Expo 59 fails immediately on an assertion or after one unsuccessful transp
     assert.throws(h.run, /expo59-ui\/android\/root flow failed/);
     assert.equal(h.attempts.length, count);
   }
+});
+
+function noteFailure() {
+  const trace = [
+    "maestro.android.DeviceServerDiedException: Device server died during 'viewHierarchy' on emulator-5554 (531ms since last byte, connection age 28613ms): StatusRuntimeException: UNAVAILABLE: End of stream or IOException",
+    'Caused by: io.grpc.StatusRuntimeException: UNAVAILABLE: End of stream or IOException',
+    '  at maestro_android.MaestroDriverGrpc$MaestroDriverBlockingStub.viewHierarchy(MaestroDriverGrpc.java:747)',
+  ].join('\n');
+  const tap = idRegex => ({ tapOnElement: { selector: { idRegex } } });
+  const scroll = idRegex => ({ scrollUntilVisible: { selector: { idRegex } } });
+  const visible = textRegex => ({ assertConditionCommand: { condition: { visible: { textRegex } } } });
+  const commands = [
+    { defineVariablesCommand: {} }, { applyConfigurationCommand: {} },
+    { launchAppCommand: { appId: 'com.nyctron.kitchensink', clearState: true } },
+    ...['ANDROID', 'IOS'].map(platform => ({ runFlowCommand: { condition: { platform } } })),
+    visible('ui59-enter'), tap('ui59-enter'), tap('ui59-mode-direct'), visible('Expo UI probe'),
+    tap('ui59-switch'), visible('^Sync on$'), tap('ui59-checkbox'), visible('^Receipts on$'),
+    scroll('ui59-radio-month'), tap('ui59-radio-month'), scroll('monthly'), visible('^Period monthly$'),
+    scroll('format'), tap('format'), scroll('result'), visible('^Format JSON$'), scroll('ui59-note'), tap('ui59-note'),
+  ].map((command, i) => ({ command, metadata: { depth: 0, sequenceNumber: i,
+    status: i === 22 ? 'RUNNING' : [3, 4].includes(i) ? 'SKIPPED' : 'COMPLETED' } }));
+  const debug = [
+    'TestCommand.runShardSuite: [shard 1] Selected device emulator-5554 using port 100',
+    ...commands.map(({ command }, i) => 'CliConsoleListener.onCommandStart: ' +
+      (i === 22 ? 'Tap on id: ui59-note' : Object.keys(command)[0]) + ' RUNNING'),
+    "AndroidDriver.stopAndCollectDeviceLogs: Failed to collect logcat output: Command failed (host:transport:emulator-5554): device 'emulator-5554' not found",
+    '[ERROR] maestro.cli.runner.TestSuiteInteractor.runFlow: Failed to complete flow', trace,
+  ].join('\n');
+  const junit = '<testcase name="Expo 59 UI leaves with direct base import" status="ERROR"><failure>' + trace + '</failure></testcase>';
+  return { result: { status: 1 }, debug, junit, commands };
+}
+
+test('the Expo note tap requires a missing emulator and matching transport errors', () => {
+  const evidence = noteFailure();
+  const { debug, junit } = evidence;
+  assert.equal(isExpoNoteTransportLoss(evidence), true);
+  for (const patch of [
+    { result: { status: 1, signal: 'SIGKILL' } }, { junit: junit.replace('direct', 'root') },
+    { junit: junit.replace('viewHierarchy', 'assertVisible') }, { debug: debug.replace('not found', 'slow') },
+    { debug: debug.replace('28613ms', '50ms') }, { debug: debug.replaceAll('emulator-5554', 'emulator-5556') },
+    { debug: 'FATAL EXCEPTION\n' + debug }, { debug: 'CommandFailed: Assertion failed\n' + debug },
+  ]) assert.equal(isExpoNoteTransportLoss({ ...evidence, ...patch }), false);
+  for (const change of [
+    rows => { rows[20].metadata.status = 'FAILED'; }, rows => { rows[21].metadata.error = 'timeout'; },
+    rows => { rows[22].metadata.status = 'COMPLETED'; }, rows => { rows[7].command.tapOnElement.selector.idRegex = 'ui59-mode-root'; },
+    rows => { rows[22].command.tapOnElement.selector.idRegex = 'another-field'; }, rows => rows.pop(),
+  ]) {
+    const commands = structuredClone(evidence.commands);
+    change(commands);
+    assert.equal(isExpoNoteTransportLoss({ ...evidence, commands }), false);
+  }
+});
+
+test('the interrupted direct stage must pass in full before the root stage starts', t => {
+  const output = mkdtempSync(join(tmpdir(), 'expo59-note-'));
+  t.after(() => rmSync(output, { recursive: true, force: true }));
+  const attempts = [], readiness = [];
+  const stages = runExpo59NativeStages({ platform: 'android', device: 'emulator-5554', maestro: 'mock', output,
+    transport: { ready(_evidence, recover) { readiness.push(recover); } },
+    spawn(_program, args, { cwd }) {
+      attempts.push(basename(cwd));
+      assert.equal(readFileSync(args.at(-1), 'utf8'), expo59NativeFlow(basename(cwd)));
+      const report = args[args.indexOf('--output') + 1];
+      if (attempts.length === 1) {
+        const { junit, debug, commands, result } = noteFailure();
+        writeFileSync(report, junit);
+        for (const dir of ['debug', 'artifacts']) mkdirSync(join(cwd, dir));
+        writeFileSync(join(cwd, 'debug/maestro.log'), debug);
+        writeFileSync(join(cwd, 'artifacts/commands.json'), JSON.stringify(commands));
+        return result;
+      }
+      writeFileSync(report, '<testsuites><testsuite tests="1" failures="0"><testcase status="SUCCESS"/></testsuite></testsuites>');
+      return { status: 0 };
+    } });
+  assert.deepEqual(attempts, ['direct', 'direct', 'root']);
+  assert.deepEqual(readiness, [false, true, false, false]);
+  const receipt = stages[0].artifacts.find(file => file.path === 'direct-android-transport.json');
+  const record = JSON.parse(readFileSync(join(output, receipt.path), 'utf8'));
+  assert.equal(record.reason, 'adb-lost-during-expo-note');
+  assert.equal(record.status, 'retry-passed');
+  assert.ok(record.initial.some(file => file.path.endsWith('commands.json')));
 });
