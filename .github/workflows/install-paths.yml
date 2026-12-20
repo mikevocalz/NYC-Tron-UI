@@ -279,7 +279,7 @@ jobs:
             ${{ runner.temp }}/ip/app/package-lock.json
 
   desktop-macos:
-    name: macOS (Spark 0.0.3) npm install with the scoped override, Button rendered
+    name: macOS (Spark 0.0.11) npm install with the scoped override, Button rendered
     needs: packs
     runs-on: macos-15
     timeout-minutes: 60
@@ -313,7 +313,7 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: install-path-spark-0.0.3-macos
+          name: install-path-spark-0.0.11-macos
           if-no-files-found: warn
           retention-days: 14
           path: |
