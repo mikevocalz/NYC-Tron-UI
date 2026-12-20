@@ -4,7 +4,7 @@ import '../generated/story-theme.css';
 
 // Percentage widths and measured panes need a definite containing block.
 const fluidStories = new Set([
-  'tron-ui-image', 'tron-ui-photo', 'tron-ui-loadingskeleton', 'tron-ui-treegrid',
+  'tron-ui-image', 'tron-ui-photo', 'tron-ui-loadingskeleton', 'tron-ui-treegrid', 'tron-ui-datatable',
   'tron-ui-adaptivedock', 'tron-ui-panesplitter', 'tron-panes-adaptivepanehost',
   'tron-panes-adaptivesplitview', 'tron-panes-splitview', 'tron-panes-safeareafoldablelayout',
   'tron-reserved-regions-reservedregionsoverride',

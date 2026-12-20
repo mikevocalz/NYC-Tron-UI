@@ -6,8 +6,10 @@ import {fileURLToPath} from 'node:url';
 process.chdir(fileURLToPath(new URL('..',import.meta.url)));
 const entries=JSON.parse(readFileSync('dist/storybook/index.json')).entries;
 const prefix='/NYC-Tron-UI';
-const host='http://127.0.0.1:4286'+prefix;
-const server=spawn(process.execPath,['server.mjs'],{env:{...process.env,PORT:'4286',DOCS_PREFIX:prefix}});
+const port=process.env.DOCS_STORY_PORT??'4286';
+const host='http://127.0.0.1:'+port+prefix;
+const server=spawn(process.execPath,['server.mjs'],{env:{...process.env,PORT:port,DOCS_PREFIX:prefix}});
+const axeSource=readFileSync('node_modules/axe-core/axe.min.js','utf8');
 const failed=[];
 let browser;
 try{
@@ -40,15 +42,45 @@ try{
        if(/^tron-ui-(image|photo)--/.test(id)){
          const frame=sample.getByRole('img',{name:'The evening sun behind the Manhattan skyline'});
          const bounds=await frame.boundingBox();
-         const decoded=await frame.locator('img').evaluate(img=>img.complete && img.naturalWidth>0);
+         const decoded=await frame.locator('img[data-nimg]').evaluate(img=>img.complete && img.naturalWidth>0);
          if(!decoded || !bounds || bounds.width<200 || Math.abs(bounds.width/bounds.height-2.1)>0.05)throw Error('Skyline missing or incorrectly sized');
          // Publish the rendered artwork for the native and web copy examples.
          if(id==='tron-ui-image--default')await frame.screenshot({path:'dist/skyline.png',animations:'disabled'});
        }
        const title={'tron-expo-controls-findreplacepopover':'Find and replace','tron-expo-controls-nativepopover':'Route details','tron-expo-controls-tooltip':'Save','tron-native-controls-nativevideoplayer':'Play'}[id.split('--')[0]];
        if(title)await sample.getByRole('button',{name:title,exact:true}).getByText(title,{exact:true}).waitFor({timeout:3000});
+       if(id.endsWith('--default')){
+         await page.addScriptTag({content:axeSource});
+         const violations=await page.evaluate(async()=>{
+           const report=await window.axe.run('.tron-sample',{runOnly:{type:'tag',values:['wcag2a','wcag2aa','wcag21aa']}});
+           return report.violations.map(rule=>rule.id+' '+rule.nodes[0].target.join(' '));
+         });
+         if(violations.length)throw Error('Preview accessibility: '+violations.join(', '));
+       }
        if(errors.length)throw Error(errors.join(','));
        if(id.endsWith('--default'))await page.screenshot({path:'dist/previews/'+id.slice(0,-9)+'.jpg',quality:85,animations:'disabled',fullPage:true});
+       if(id==='tron-ui-form--default'){
+         const input=sample.getByRole('textbox',{name:'Name'});
+         const save=sample.getByRole('button',{name:'Save'});
+         for(const width of [560,320]){
+           await page.setViewportSize({width,height:340});
+           const label=await sample.getByText('Name',{exact:true}).boundingBox();
+           const field=await input.boundingBox();
+           const button=await save.boundingBox();
+           if(field.y<label.y+label.height+4 || field.height<44 || button.height<44 ||
+             button.y<field.y+field.height+8 || field.x+field.width>width ||
+             Math.abs(field.width-button.width)>1)throw Error('Collection form spacing or target size regressed');
+         }
+         await input.fill('  ');
+         if(!await save.isDisabled())throw Error('Empty collection names must disable Save');
+         await input.fill('Photos');
+         await input.press('Enter');
+         await sample.getByText('Saved “Photos”',{exact:true}).waitFor({timeout:3000});
+         await input.fill('Portfolio');
+         await save.click();
+         await sample.getByText('Saved “Portfolio”',{exact:true}).waitFor({timeout:3000});
+         await page.setViewportSize({width:560,height:340});
+       }
      }catch(e){
        const reason=[id,errors[0],e.message.slice(0,220),(await page.locator('body').innerText().catch(()=>'')).slice(0,180)];
        console.error(reason);failed.push(reason);

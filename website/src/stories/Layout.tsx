@@ -63,20 +63,24 @@ function FormPreview(){
   const id = useId();
   const [title,draft]=useLocalStore(()=>'My album');
   const [saved,result]=useLocalStore(()=>'');
-  return <H.Form onSubmit={()=>result.set(title)} style={box}>
-    <H.Fieldset style={{gap:8}}>
-      <H.Legend style={{fontWeight:'bold'}}>Collection</H.Legend>
-      <H.Label htmlFor={id}>Name</H.Label>
-      <H.Input id={id} value={title} onChangeText={draft.set} style={{...box,padding:10,color:ink}}/>
+  const name = title.trim();
+  return <H.Form onSubmit={()=>{if(name) result.set(name)}} style={{...box,width:360,maxWidth:'100%',padding:20,gap:16}}>
+    <H.Fieldset style={{display:'flex',flexDirection:'column',gap:6}}>
+      <H.Legend style={{fontSize:20,fontWeight:'700',marginBottom:14}}>Collection</H.Legend>
+      <H.Label htmlFor={id} style={{fontSize:14,fontWeight:'600'}}>Name</H.Label>
+      <H.Input id={id} value={title} onChangeText={value=>{draft.set(value);result.set('')}}
+        style={{width:'100%',minWidth:0,minHeight:44,paddingHorizontal:12,fontSize:16,color:ink,
+          borderRadius:8,borderWidth:1,borderColor:'var(--color-border)',backgroundColor:'var(--color-surface-sunken)'}}/>
     </H.Fieldset>
-    <H.FormSubmitButton title="Save" disabled={!title.trim()} style={{padding:10,borderRadius:8,backgroundColor:accent,color:'var(--color-on-primary)'}}/>
-    {saved&&<Text accessibilityLiveRegion="polite">Saved “{saved}”</Text>}
+    <H.FormSubmitButton title="Save" disabled={!name}
+      style={{minHeight:44,padding:10,borderRadius:8,backgroundColor:accent,color:'var(--color-on-primary)',opacity:name?1:0.5}}/>
+    {saved&&<Text accessibilityLiveRegion="polite" style={{color:ink}}>Saved “{saved}”</Text>}
   </H.Form>;
 }
 
 function TablePreview(){
-  const cell={padding:10,textAlign:'left'} as const;
-  return <H.Table style={box}>
+  const cell={paddingHorizontal:6,paddingVertical:10,textAlign:'left'} as const;
+  return <H.Table style={{...box,width:340,maxWidth:'100%'}}>
     <H.TableCaption style={{...cell,fontWeight:'bold'}}>Departures</H.TableCaption>
     <H.TableHead><H.TableRow>
       {['Train','Destination','Time'].map(key=><H.TableHeaderCell scope="col" key={key} style={cell}>{key}</H.TableHeaderCell>)}
@@ -112,7 +116,7 @@ function Scopes(){
 }
 
 function Columns(){
-  return <AdaptiveColumns gap={12} style={{width:'100%'}}>
+  return <AdaptiveColumns gap={12} style={{width:450,maxWidth:'100%'}}>
     {['Brooklyn','Queens','Manhattan'].map((name,i)=><AdaptiveColumn key={name} minWidth={112} style={box}>
       <Text>{name}</Text><Text style={{fontSize:22,color:accent}}>{[12,7,18][i]} stops</Text>
     </AdaptiveColumn>)}
@@ -228,7 +232,7 @@ export const layout: Record<string,React.ComponentType<any>> = {
   },
   ContentFrame:()=> <ContentFrame maxWidth={320}><ArticlePreview/></ContentFrame>,
   Divider:()=> <View style={box}><Text>Recent</Text><Divider/><Text>Archived</Text></View>,
-  SceneFrame:()=> <SceneFrame aspectRatio={16/9} style={{maxWidth:350,alignItems:'center',justifyContent:'center'}}>
+  SceneFrame:()=> <SceneFrame aspectRatio={16/9} style={{width:350,maxWidth:'100%',backgroundColor:'var(--color-surface-sunken)',alignItems:'center',justifyContent:'center'}}>
     <Text>16 ∶ 9</Text>
   </SceneFrame>,
   CollapsibleDrawer:()=> <NavSample drawer/>,

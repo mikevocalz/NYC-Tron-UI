@@ -66,7 +66,7 @@ const bundleOf=entry=>build({
     // NativeSeekBar renders @expo/ui's universal web build (plain RN Views).
     "@expo/ui":resolve(here,"node_modules/@expo/ui/build/universal/index.js")},
   nodePaths:[resolve(here,"node_modules")],
-  define:{global:"globalThis","process.env.NODE_ENV":'"development"',__DEV__:"true"}});
+  define:{'process.env':'{}',global:"globalThis","process.env.NODE_ENV":'"development"',__DEV__:"true"}});
 const entries=new Map(fixtures),bundles=new Map();
 // A targeted run should compile its own fixtures, not every unrelated native/GPU example.
 const bundleFor=name=>{

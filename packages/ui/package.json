@@ -917,7 +917,10 @@
     "react-native-gesture-handler": ">=3.3.0 <4",
     "uniwind": ">=1.12.2 <2",
     "zustand": "^5.0.0",
-    "@tanstack/react-form": "^1.33.6"
+    "@tanstack/react-form": "^1.33.6",
+    "solito": "^5.0.0",
+    "expo-image": "^59.0.0",
+    "next": "^16.5.3"
   },
   "peerDependenciesMeta": {
     "@nyc-tron/core": {
@@ -943,6 +946,15 @@
     },
     "@tanstack/react-form": {
       "optional": true
+    },
+    "solito": {
+      "optional": true
+    },
+    "expo-image": {
+      "optional": true
+    },
+    "next": {
+      "optional": true
     }
   },
   "devDependencies": {
@@ -962,7 +974,10 @@
     "typescript": "7.0.2",
     "uniwind": "1.13.2",
     "zustand": "5.1.0",
-    "@tanstack/react-form": "1.33.6"
+    "@tanstack/react-form": "1.33.6",
+    "solito": "5.0.0",
+    "expo-image": "59.0.0",
+    "next": "16.5.3"
   },
   "main": "./dist/index.js",
   "types": "./dist/index.d.ts",

@@ -70,7 +70,7 @@ const imageProps = { alt: "The evening sun behind the Manhattan skyline", style:
 
 function Favorite() {
   const [saved, state] = useLocalStore(() => false);
-  return <IconButton accessibilityLabel={saved ? "Remove favorite" : "Add favorite"}
+  return <IconButton aria-label={saved ? "Remove favorite" : "Add favorite"}
     icon={<Text className="text-text" style={{fontSize:24}}>{saved ? "★" : "☆"}</Text>}
     variant="outline" onPress={() => state.set(!saved)} />;
 }

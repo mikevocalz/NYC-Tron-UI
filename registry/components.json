@@ -8992,7 +8992,7 @@
       ],
       "example": {
         "status": "platform example; runtime verification pending",
-        "code": "import * as React from \"react\";\nimport { Text } from \"react-native\";\nimport { Image as Component } from \"@nyc-tron/ui/components/content/Image\";\n\n// Minimal controlled data. Connect callbacks to your app's Zustand store.\nconst props = {\n    \"alt\": \"sample\",\n    \"source\": \"sample\",\n} satisfies React.ComponentProps<typeof Component>;\n\nexport default function Example() {\n  return <Component {...props} />;\n}\n",
+        "code": "// Install solito@5 with expo-image@59 on native or next@16.5.3 on web.\nimport { Image } from \"@nyc-tron/ui/components/content/Image\";\n\nconst skyline = \"https://mikevocalz.github.io/NYC-Tron-UI/skyline.png\";\n\nexport default function Example() {\n  return (\n    <Image\n      source={skyline}\n      alt=\"The evening sun behind the Manhattan skyline\"\n      aspectRatio={2.1}\n      style={{ width: \"100%\", maxWidth: 640, alignSelf: \"center\" }}\n    />\n  );\n}\n",
         "limitations": []
       },
       "accessibility": [
@@ -9307,7 +9307,7 @@
       ],
       "example": {
         "status": "platform example; runtime verification pending",
-        "code": "import * as React from \"react\";\nimport { Text } from \"react-native\";\nimport { Photo as Component } from \"@nyc-tron/ui/components/content/Photo\";\n\n// Minimal controlled data. Connect callbacks to your app's Zustand store.\nconst props = {\n    \"alt\": \"sample\",\n    \"image\": { \"src\": \"sample\" },\n} satisfies React.ComponentProps<typeof Component>;\n\nexport default function Example() {\n  return <Component {...props} />;\n}\n",
+        "code": "// Install solito@5 with expo-image@59 on native or next@16.5.3 on web.\nimport { Photo } from \"@nyc-tron/ui/components/content/Photo\";\n\nconst skyline = \"https://mikevocalz.github.io/NYC-Tron-UI/skyline.png\";\n\nexport default function Example() {\n  return (\n    <Photo\n      image={{ src: skyline }}\n      alt=\"The evening sun behind the Manhattan skyline\"\n      aspectRatio={2.1}\n      style={{ width: \"100%\", maxWidth: 640, alignSelf: \"center\" }}\n    />\n  );\n}\n",
         "limitations": []
       },
       "accessibility": [

@@ -57,7 +57,7 @@ export const Default={};
 await build({
   entryPoints:['src/stories/Registry.tsx'],outfile:dir+'/bundle.js',bundle:true,jsx:'automatic',
   platform:'browser',format:'esm',target:'es2022',
-  define:{global:'globalThis','process.env.NODE_ENV':'"production"',__DEV__:'false'},
+  define:{'process.env':'{}',global:'globalThis','process.env.NODE_ENV':'"production"',__DEV__:'false'},
   resolveExtensions:['.web.tsx','.web.ts','.web.jsx','.web.js','.tsx','.ts','.jsx','.js','.json'],
   alias:{
     'react-native':resolve('src/native.web.tsx'),
