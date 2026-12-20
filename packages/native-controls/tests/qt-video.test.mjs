@@ -51,3 +51,23 @@ test("unsupported Android content and Qt errors are terminal for a source",()=>{
     assert.equal(events.filter(e=>e.status==="error").length,1);
   }
 });
+
+test("paused status acknowledges only the last completed Qt seek",()=>{
+  const {session,player,props,events,seeks}=fixture();
+  const first={...props,paused:true,seekToken:"a",seekTimeUs:1000000};
+  session.sync(first,player);
+  session.load(12,player);
+  assert.equal(events.at(-1).status,"paused");
+  assert.equal(events.at(-1).seekToken,"");
+  session.sought(1,1);
+  const next={...props,seekToken:"b",seekTimeUs:2000000};
+  session.sync(next,player);
+  session.sync({...next,paused:true},player);
+  session.sought(1,1);
+  assert.equal(events.at(-1).seekToken,"a");
+  assert.equal(events.at(-1).positionUs,1000000);
+  assert.deepEqual(seeks,[1,2]);
+  session.sought(2.1,2);
+  assert.equal(events.at(-1).seekToken,"b");
+  assert.equal(events.at(-1).positionUs,2100000);
+});

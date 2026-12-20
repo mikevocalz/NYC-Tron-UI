@@ -9,13 +9,13 @@ function micros(seconds:number){
 export function createQtVideoSession(){
   let current:NativeVideoPlayerProps|undefined;
   let loaded=false,failed=false,ended=false,positionUs=0,durationUs=0;
-  let lastToken="",pendingSeconds:number|undefined;
+  let requestedToken="",completedToken="",pendingSeconds:number|undefined;
   function emit(status:NativeVideoStatus["status"],error=""){
-    current?.onStatus({sourceId:current.sourceId,status,positionUs,durationUs,seekToken:lastToken,error});
+    current?.onStatus({sourceId:current.sourceId,status,positionUs,durationUs,seekToken:completedToken,error});
   }
   function seek(player:{seek:(seconds:number)=>void}|null){
-    if(!loaded||!player||!current?.seekToken||current.seekToken===lastToken)return;
-    lastToken=current.seekToken;
+    if(!loaded||!player||!current?.seekToken||current.seekToken===requestedToken)return;
+    requestedToken=current.seekToken;
     pendingSeconds=(current.seekTimeUs??0)/1_000_000;
     ended=false;
     player.seek(pendingSeconds);
@@ -50,6 +50,7 @@ export function createQtVideoSession(){
     },
     sought(seconds:number,target:number){
       if(!current||failed||pendingSeconds===undefined||Math.abs(target-pendingSeconds)>0.000001)return;
+      completedToken=requestedToken;
       pendingSeconds=undefined;
       positionUs=micros(seconds);
       emit(current.paused?"paused":"playing");
