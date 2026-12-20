@@ -4,6 +4,14 @@ name: Workspace pilot Color retains the document edit
 - launchApp:
     stopApp: false
 - assertVisible: "Canvas edits 1"
+# Let XCTest register the session digitizer on a static label before
+# sending the first action. No application action is retried.
+- runFlow:
+    when:
+      platform: iOS
+    commands:
+      - tapOn: "Canvas edits 1"
+      - assertVisible: "Canvas edits 1"
 - tapOn: "Color"
 - assertVisible: "^Harbor(, unsaved changes)?$"
 - assertVisible: "Canvas edits 1"
