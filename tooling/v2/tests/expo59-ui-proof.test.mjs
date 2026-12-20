@@ -23,11 +23,11 @@ test('the emulator action can execute the SDK 59 gate as one shell command', () 
   const script = workflow.match(/android-emulator-runner@v2[\s\S]*?\n          script: \|\r?\n((?: {12}[^\r\n]+\r?\n)+)/)?.[1];
   assert.ok(script, 'Find the emulator script');
   const lines = script.trim().split(/\r?\n/).map(line => line.trim());
-  const guards = lines.filter(line => line.includes('KITCHEN_QUALIFY_EXPO_59') || line.includes('expo59-ui-proof.mjs'));
-  assert.equal(guards.length, 1);
-  assert.match(guards[0], /^if \[ "\$KITCHEN_QUALIFY_EXPO_59" = true \]; then node tooling\/v2\/expo59-ui-proof\.mjs .+ --platform android .+; fi$/);
+  const probes = lines.filter(line => line.includes('expo59-ui-proof.mjs'));
+  assert.equal(probes.length, 1);
+  assert.match(probes[0], /^node tooling\/v2\/expo59-ui-proof\.mjs .+ --platform android .+$/);
   const baselineIndex = lines.findIndex(line => line.includes('tooling/kitchen-sink/native-proof.mjs'));
-  assert.ok(baselineIndex >= 0 && baselineIndex < lines.indexOf(guards[0]));
+  assert.ok(baselineIndex >= 0 && baselineIndex < lines.indexOf(probes[0]));
 });
 
 test('native probes exercise both root/direct mode labels and actual leaf interaction outcomes', () => {
@@ -47,11 +47,17 @@ test('native probes exercise both root/direct mode labels and actual leaf intera
   assert.throws(() => expo59NativeFlow('unknown'), /Unknown/);
 });
 
-test('Expo 59 exercises the installed UI alongside the default SDK without cancelling it', () => {
+test('all kitchen callers install and exercise SDK 59 without a second runtime', () => {
   const adapters = readFileSync(new URL('../../../.github/workflows/expo59-adapters.yml', import.meta.url), 'utf8');
-  assert.match(adapters, /installed-ui:\s+uses: .*kitchen-sink\.yml\s+with:\s+qualification: true/);
-  assert.match(workflow, /workflow_call:\s+inputs:\s+qualification:\s+type: boolean\s+default: false/);
-  assert.match(workflow, /group: tron-kitchen-sink-.*inputs\.qualification/);
+  assert.match(adapters, /installed-ui:\s+uses: .*kitchen-sink\.yml/);
+  assert.match(workflow, /^  workflow_call:\s*$/m);
+  assert.match(workflow, /group: tron-kitchen-sink-.*github\.workflow/);
+  assert.doesNotMatch(workflow, /qualification:|KITCHEN_QUALIFY|prepare-consumer\.mjs/);
+  for (const platform of ['web', 'android', 'ios']) {
+    const job = workflow.split('\n  ' + platform + ':')[1].split(/\n  [\w-]+:/)[0];
+    assert.match(job, /node tooling\/v2\/expo59-consumer\.mjs/);
+    assert.ok(job.split('\n').some(line => line.includes('expo59-ui-proof.mjs') && line.includes('--platform ' + platform)));
+  }
 });
 
 test('short native viewports reach the picker and its result in both import modes', () => {

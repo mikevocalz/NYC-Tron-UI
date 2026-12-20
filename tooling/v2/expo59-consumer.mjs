@@ -14,7 +14,7 @@ const pins = Object.freeze({
   '@expo/metro-config': '59.0.0',
   'expo-system-ui': '59.0.0',
   'expo-modules-autolinking': '59.0.0',
-  'react-native': '0.89.0',
+  'react-native': '0.89.1',
   'react-native-web': '0.22.0-rc.0',
   'react-native-worklets': '0.14.0',
   'nitro-core': nitro,
@@ -38,9 +38,6 @@ export function expo59Manifest(manifest) {
     devDependencies: { ...manifest.devDependencies, nitrogen: nitro, typescript },
     overrides: {
       ...manifest.overrides,
-      // Qualify the live ABI without rewriting the packed library's Expo 58
-      // peer metadata. Normal consumers still get the unchanged peer ranges.
-      '@nyc-tron/ui': { '@expo/ui': '$@expo/ui' },
       '@expo/metro-config': '$@expo/metro-config',
       'expo-modules-autolinking': '$expo-modules-autolinking',
       'nitro-core': '$nitro-core',

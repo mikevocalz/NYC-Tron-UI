@@ -11,9 +11,12 @@ host = args.host.resolve()
 provenance = json.loads((template / 'provenance.json').read_text())
 for name, expected in provenance['sourceFiles'].items():
     assert hashlib.sha256((root / name).read_bytes()).hexdigest() == expected, f'Source changed: {name}; review provenance before rebuilding'
+ui_version = json.loads((args.lab.resolve() / 'node_modules/@expo/ui/package.json').read_text())['version']
+if not ui_version.startswith('59.'):
+    raise ValueError(f'Expected SDK 59 for @expo/ui, found {ui_version}')
 subprocess.run([sys.executable, str(template.parent / 'presentation-bridge-ios/bootstrap.py'), '--host', str(host), '--lab', str(args.lab.resolve())], check=True)
 manifest = json.loads((host / 'package.json').read_text())
-manifest['dependencies']['@expo/ui'] = '58.0.27'
+manifest['dependencies']['@expo/ui'] = ui_version
 manifest['dependencies']['@nyc-tron/native-controls'] = 'file:' + str(root / 'packages/native-controls')
 (host / 'package.json').write_text(json.dumps(manifest, indent=2) + '\n')
 link = host / 'node_modules/@nyc-tron/native-controls'

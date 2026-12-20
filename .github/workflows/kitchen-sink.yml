@@ -14,27 +14,15 @@ on:
       - 'pnpm-lock.yaml'
       - '.github/workflows/kitchen-sink.yml'
   workflow_dispatch:
-    inputs:
-      qualification:
-        type: boolean
-        description: Test the packed candidate on Expo 59 without changing its peer ranges
-        default: false
   workflow_call:
-    inputs:
-      qualification:
-        type: boolean
-        default: false
 
 # Supersede only older revisions of this PR. Keep manual and release runs independent.
 concurrency:
-  group: tron-kitchen-sink-${{ inputs.qualification && 'sdk59' || 'default' }}-${{ github.event_name == 'pull_request' && github.event.pull_request.number || github.run_id }}
+  group: tron-kitchen-sink-${{ github.workflow }}-${{ github.event_name == 'pull_request' && github.event.pull_request.number || github.run_id }}
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 permissions:
   contents: read
-
-env:
-  KITCHEN_QUALIFY_EXPO_59: ${{ inputs.qualification == true }}
 
 jobs:
   candidate:
@@ -48,8 +36,7 @@ jobs:
       - run: corepack pnpm install --frozen-lockfile
       - run: corepack pnpm --filter @nyc-tron/core --filter @nyc-tron/ui build
       - run: node --test tooling/kitchen-sink/*.test.mjs
-      - if: env.KITCHEN_QUALIFY_EXPO_59 == 'true'
-        run: node --test tooling/v2/tests/expo59-ui-proof.test.mjs
+      - run: node --test tooling/v2/tests/expo59-ui-proof.test.mjs
       - run: node tooling/pack-release.mjs "$RUNNER_TEMP/packs" --packages core,ui
       - name: Bind the exact tested archives
         run: |
@@ -73,11 +60,7 @@ jobs:
           path: ${{ runner.temp }}/packs
       - name: Install the exact candidate archives
         run: |
-          if [ "$KITCHEN_QUALIFY_EXPO_59" = true ]; then
-            node tooling/v2/expo59-consumer.mjs "$RUNNER_TEMP/packs" "$RUNNER_TEMP/consumer"
-          else
-            node tooling/kitchen-sink/prepare-consumer.mjs --packs "$RUNNER_TEMP/packs" --destination "$RUNNER_TEMP/consumer"
-          fi
+          node tooling/v2/expo59-consumer.mjs "$RUNNER_TEMP/packs" "$RUNNER_TEMP/consumer"
       - name: Install isolated browser proof tools
         run: |
           mkdir -p "$RUNNER_TEMP/tools"
@@ -93,9 +76,7 @@ jobs:
         run: |
           node tooling/kitchen-sink/unit-proof.mjs --consumer "$RUNNER_TEMP/consumer" --tools "$RUNNER_TEMP/tools" --output "$RUNNER_TEMP/proof/unit.json"
           node tooling/kitchen-sink/web-proof.mjs --consumer "$RUNNER_TEMP/consumer" --web-dir "$RUNNER_TEMP/consumer/web-export" --tools "$RUNNER_TEMP/tools" --output "$RUNNER_TEMP/proof/web.json"
-          if [ "$KITCHEN_QUALIFY_EXPO_59" = true ]; then
-            node tooling/v2/expo59-ui-proof.mjs --platform web --consumer "$RUNNER_TEMP/consumer" --web-dir "$RUNNER_TEMP/consumer/web-export" --tools "$RUNNER_TEMP/tools" --output "$RUNNER_TEMP/proof/expo59-ui"
-          fi
+          node tooling/v2/expo59-ui-proof.mjs --platform web --consumer "$RUNNER_TEMP/consumer" --web-dir "$RUNNER_TEMP/consumer/web-export" --tools "$RUNNER_TEMP/tools" --output "$RUNNER_TEMP/proof/expo59-ui"
       - name: Verify the installed overlay fixtures in Chromium
         run: node tooling/kitchen-sink/overlay-web-proof.mjs "$RUNNER_TEMP/consumer" "$RUNNER_TEMP/consumer/web-export" "$RUNNER_TEMP/tools" "$RUNNER_TEMP/proof/overlays"
       - uses: actions/upload-artifact@v4
@@ -123,11 +104,7 @@ jobs:
           path: ${{ runner.temp }}/packs
       - name: Install the exact candidate archives
         run: |
-          if [ "$KITCHEN_QUALIFY_EXPO_59" = true ]; then
-            node tooling/v2/expo59-consumer.mjs "$RUNNER_TEMP/packs" "$RUNNER_TEMP/consumer" --android
-          else
-            node tooling/kitchen-sink/prepare-consumer.mjs --packs "$RUNNER_TEMP/packs" --destination "$RUNNER_TEMP/consumer"
-          fi
+          node tooling/v2/expo59-consumer.mjs "$RUNNER_TEMP/packs" "$RUNNER_TEMP/consumer" --android
       - name: Generate and compile the installed archive Android app
         working-directory: ${{ runner.temp }}/consumer
         run: |
@@ -172,7 +149,7 @@ jobs:
             node tooling/kitchen-sink/native-proof.mjs --consumer "$RUNNER_TEMP/consumer" --platform android --device emulator-5554 --android-adb "$ANDROID_HOME/platform-tools/adb" --maestro "$RUNNER_TEMP/maestro/maestro/bin/maestro" --output "$RUNNER_TEMP/proof"
             node tooling/kitchen-sink/native-proof.mjs --consumer "$RUNNER_TEMP/consumer" --platform android --device emulator-5554 --android-adb "$ANDROID_HOME/platform-tools/adb" --maestro "$RUNNER_TEMP/maestro/maestro/bin/maestro" --suite route-alert --output "$RUNNER_TEMP/proof/overlay"
             node tooling/kitchen-sink/native-proof.mjs --consumer "$RUNNER_TEMP/consumer" --platform android --device emulator-5554 --android-adb "$ANDROID_HOME/platform-tools/adb" --maestro "$RUNNER_TEMP/maestro/maestro/bin/maestro" --suite sheet-dialog --output "$RUNNER_TEMP/proof/sheet-dialog"
-            if [ "$KITCHEN_QUALIFY_EXPO_59" = true ]; then node tooling/v2/expo59-ui-proof.mjs --consumer "$RUNNER_TEMP/consumer" --platform android --device emulator-5554 --maestro "$RUNNER_TEMP/maestro/maestro/bin/maestro" --output "$RUNNER_TEMP/proof/expo59-ui"; fi
+            node tooling/v2/expo59-ui-proof.mjs --consumer "$RUNNER_TEMP/consumer" --platform android --device emulator-5554 --maestro "$RUNNER_TEMP/maestro/maestro/bin/maestro" --output "$RUNNER_TEMP/proof/expo59-ui"
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -209,11 +186,7 @@ jobs:
           path: ${{ runner.temp }}/packs
       - name: Install the exact candidate archives
         run: |
-          if [ "$KITCHEN_QUALIFY_EXPO_59" = true ]; then
-            node tooling/v2/expo59-consumer.mjs "$RUNNER_TEMP/packs" "$RUNNER_TEMP/consumer"
-          else
-            node tooling/kitchen-sink/prepare-consumer.mjs --packs "$RUNNER_TEMP/packs" --destination "$RUNNER_TEMP/consumer"
-          fi
+          node tooling/v2/expo59-consumer.mjs "$RUNNER_TEMP/packs" "$RUNNER_TEMP/consumer"
       - run: node tooling/native/install-maestro.mjs "$RUNNER_TEMP/maestro"
       - name: Verify pinned Maestro before compiling or booting
         run: node tooling/kitchen-sink/maestro-preflight.mjs --verify "$RUNNER_TEMP/kitchen-maestro-preflight" "$RUNNER_TEMP/maestro/maestro/bin/maestro"
@@ -240,9 +213,7 @@ jobs:
           node tooling/kitchen-sink/native-proof.mjs --consumer "$RUNNER_TEMP/consumer" --platform ios --app "$app" --maestro "$RUNNER_TEMP/maestro/maestro/bin/maestro" --output "$RUNNER_TEMP/proof"
           node tooling/kitchen-sink/native-proof.mjs --consumer "$RUNNER_TEMP/consumer" --platform ios --after "$RUNNER_TEMP/proof" --maestro "$RUNNER_TEMP/maestro/maestro/bin/maestro" --suite route-alert --output "$RUNNER_TEMP/proof/overlay"
           node tooling/kitchen-sink/native-proof.mjs --consumer "$RUNNER_TEMP/consumer" --platform ios --after "$RUNNER_TEMP/proof" --maestro "$RUNNER_TEMP/maestro/maestro/bin/maestro" --suite sheet-dialog --output "$RUNNER_TEMP/proof/sheet-dialog"
-          if [ "$KITCHEN_QUALIFY_EXPO_59" = true ]; then
-            node tooling/v2/expo59-ui-proof.mjs --consumer "$RUNNER_TEMP/consumer" --platform ios --prior "$RUNNER_TEMP/proof/ios.json" --maestro "$RUNNER_TEMP/maestro/maestro/bin/maestro" --output "$RUNNER_TEMP/proof/expo59-ui"
-          fi
+          node tooling/v2/expo59-ui-proof.mjs --consumer "$RUNNER_TEMP/consumer" --platform ios --prior "$RUNNER_TEMP/proof/ios.json" --maestro "$RUNNER_TEMP/maestro/maestro/bin/maestro" --output "$RUNNER_TEMP/proof/expo59-ui"
       - uses: actions/upload-artifact@v4
         if: always()
         with:

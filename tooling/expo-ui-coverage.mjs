@@ -4,7 +4,9 @@ import { fileURLToPath } from 'node:url';
 import { isMainModule, loadCompiler, matchesGeneratedJson, sourceFingerprint } from './library-components.mjs';
 
 const root = fileURLToPath(new URL('..', import.meta.url));
-const sdk58 = '58.0.28';
+// Historical diff data only. Never install a second SDK for this report.
+const baselineVersion = '58.0.28';
+const baselineDigest = '6bb9cfc633d4159d1d35d86b96b617f484c8a3d28ba2deac44e1ea8c2e4cdb79';
 const sdk59 = '59.0.0';
 const compare = (a, b) => a < b ? -1 : a > b ? 1 : 0;
 const json = path => JSON.parse(readFileSync(path, 'utf8'));
@@ -117,7 +119,7 @@ export function buildCoverage({ installed, reference, decisions, tronComponents 
     if (!decisionKey) fail('no coverage decision for ' + key);
     pending.delete(decisionKey);
     const { status, ownerIds, reason } = decisions.get(decisionKey);
-    const sourceByVersion = Object.fromEntries([[sdk58, a], [sdk59, b]].flatMap(([version, source]) =>
+    const sourceByVersion = Object.fromEntries([[baselineVersion, a], [sdk59, b]].flatMap(([version, source]) =>
       source ? [[version, { path: source.path, sha256: source.sha256 }]] : []));
     if (status === 'excluded') {
       excludedValues.push({ expoImport, symbol, sourceByVersion, reason });
@@ -143,8 +145,8 @@ export function buildCoverage({ installed, reference, decisions, tronComponents 
     scope: 'Named component exports from the SwiftUI, Compose, universal and community public entrypoints. Default aliases and slots only accessible through a compound parent are not counted twice. A named slot export has its own row. A covered row identifies the existing owner of the core task, not a passed completeness audit.',
     sourceFingerprintEncoding: 'SHA-256 of UTF-8 source text with CRLF normalized to LF. Declaring source deltas do not measure native or transitive changes.',
     inventories: {
-      installed: { version: sdk58, sha256: inventoryDigest(installed) },
-      reference: { version: sdk59, sha256: inventoryDigest(reference) }
+      historical: { version: baselineVersion, sha256: inventoryDigest(installed) },
+      installed: { version: sdk59, sha256: inventoryDigest(reference) }
     },
     componentCount: components.length,
     countsByStatus,
@@ -154,11 +156,11 @@ export function buildCoverage({ installed, reference, decisions, tronComponents 
   };
 }
 
-export function referenceFromCoverage(report, expectedDigest) {
+export function referenceFromCoverage(report, expectedDigest, version = sdk59) {
   if (!digestPattern.test(expectedDigest ?? '')) fail('missing pinned SDK 59 export inventory SHA-256');
   const inventory = [...report.components, ...report.excludedValues].flatMap(({ expoImport, symbol, sourceByVersion }) =>
-    sourceByVersion[sdk59] ? [{ expoImport, symbol, ...sourceByVersion[sdk59] }] : []);
-  if (inventoryDigest(inventory) !== expectedDigest) fail('SDK 59 reference inventory SHA-256 mismatch');
+    sourceByVersion[version] ? [{ expoImport, symbol, ...sourceByVersion[version] }] : []);
+  if (inventoryDigest(inventory) !== expectedDigest) fail('reference inventory SHA-256 mismatch');
   return canonicalInventory(inventory);
 }
 
@@ -176,11 +178,11 @@ if (isMainModule(import.meta.url)) {
   }
   const out = join(root, 'docs/library/expo-ui-coverage.json');
   const ts = loadCompiler(root);
-  const installed = discoverExpoUI(join(root, 'packages/ui/node_modules/@expo/ui'), sdk58, ts);
-  const reference = referenceRoot ? discoverExpoUI(referenceRoot, sdk59, ts) : referenceFromCoverage(json(out), referenceDigest);
-  if (inventoryDigest(reference) !== referenceDigest) fail('SDK 59 reference inventory SHA-256 mismatch');
+  const historical = referenceFromCoverage(json(out), baselineDigest, baselineVersion);
+  const reference = discoverExpoUI(referenceRoot ?? join(root, 'packages/ui/node_modules/@expo/ui'), sdk59, ts);
+  if (inventoryDigest(reference) !== referenceDigest) fail('reference inventory SHA-256 mismatch');
   const result = buildCoverage({
-    installed, reference,
+    installed: historical, reference,
     decisions: parseCoverageDecisions(readFileSync(join(root, 'docs/library/expo-ui-coverage-decisions.tsv'), 'utf8')),
     tronComponents: json(join(root, 'docs/library/components.json')).components
   });
