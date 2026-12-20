@@ -482,6 +482,9 @@
       "categories": [
         "general components"
       ],
+      "dependencies": [
+        "solito@^5.0.0"
+      ],
       "registryDependencies": [
         "@nyc-tron/styles",
         "@nyc-tron/useLocalStore"
@@ -505,7 +508,10 @@
         "peers": {
           "react": ">=19.0.0",
           "react-native": ">=0.88.0"
-        }
+        },
+        "optionalPeers": [
+          "solito"
+        ]
       }
     },
     {
