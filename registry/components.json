@@ -14,7 +14,7 @@
   "inputs": [
     {
       "path": "docs/library/components.json",
-      "sha256": "640bd5defe74626582ae4f22b5876c11ffeaf0460b0e8e049d2085597fee0629"
+      "sha256": "f28a8fc551f9fee24c20842d3ec03f6bd125d1e8496f6da73ea828d875ca3511"
     }
   ],
   "ownerConfirmation": "confirmed",
@@ -3792,6 +3792,11 @@
           "required": false
         },
         {
+          "name": "onDragStart",
+          "type": "() => void",
+          "required": false
+        },
+        {
           "name": "onDrop",
           "type": "(event: DropEvent) => void",
           "required": false
@@ -4135,6 +4140,10 @@
         {
           "type": "SidebarBaseProps",
           "reason": "external or generic contract retained verbatim"
+        },
+        {
+          "type": "SidebarSelectionProps",
+          "reason": "external or generic contract retained verbatim"
         }
       ],
       "signatures": [
@@ -4187,6 +4196,16 @@
       "platformEvidence": [],
       "props": [
         {
+          "name": "count",
+          "type": "number",
+          "required": false
+        },
+        {
+          "name": "group",
+          "type": "boolean",
+          "required": false
+        },
+        {
           "name": "id",
           "type": "string",
           "required": true
@@ -4194,6 +4213,11 @@
         {
           "name": "onContextMenu",
           "type": "(event: SidebarContextMenuEvent) => void",
+          "required": false
+        },
+        {
+          "name": "parentId",
+          "type": "string",
           "required": false
         },
         {
@@ -4294,6 +4318,26 @@
           "required": false
         },
         {
+          "name": "inspector",
+          "type": "ReactNode",
+          "required": false
+        },
+        {
+          "name": "inspectorCollapsed",
+          "type": "boolean",
+          "required": false
+        },
+        {
+          "name": "inspectorMinWidth",
+          "type": "number",
+          "required": false
+        },
+        {
+          "name": "inspectorWidth",
+          "type": "number",
+          "required": false
+        },
+        {
           "name": "list",
           "type": "ReactNode",
           "required": false
@@ -4306,6 +4350,11 @@
         {
           "name": "listWidth",
           "type": "number",
+          "required": false
+        },
+        {
+          "name": "onInspectorCollapsedChange",
+          "type": "(collapsed: boolean) => void",
           "required": false
         },
         {
