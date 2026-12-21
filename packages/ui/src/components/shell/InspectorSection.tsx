@@ -1,8 +1,11 @@
 import {use,useId,useMemo,useRef,useLayoutEffect,type ReactNode} from "react";
-import {Platform,Pressable,Switch,Text,View,type ViewProps} from "react-native";
+import {Pressable,Text,View,type ViewProps} from "react-native";
 import {useStore} from "zustand";
 import {createStore} from "zustand/vanilla";
 import {joinClasses} from "../styles.ts";
+// The portable kit build of Switch: this shared file also runs on QNX and
+// Marathon, so it must not load Expo UI.
+import {Switch} from "../forms/Switch.kit.tsx";
 import {InspectorPanelContext,InspectorSectionContext} from "./inspector-context.ts";
 import {matchingRowCount} from "./inspector-model.ts";
 
@@ -23,13 +26,6 @@ export interface InspectorSectionProps extends Omit<ViewProps,"children"> {
   className?:string;
   unstyled?:boolean;
 }
-
-// React Native Web passes var() through, so its switch takes the theme tokens.
-// Native switches keep the platform's own colors.
-const WEB_SWITCH_COLORS=Platform.OS==="web"?{
-  trackColor:{true:"var(--color-primary)",false:"var(--color-border)"},
-  thumbColor:"var(--color-surface-raised)",activeThumbColor:"var(--color-surface-raised)",
-} as object:{};
 
 // Fallback for a section rendered outside an InspectorPanel: nothing registers, so nothing filters.
 const EMPTY_REGISTRY=createStore(()=>({rows:{}}));
@@ -84,16 +80,10 @@ export function InspectorSection({
         {...{className:joinClasses("min-h-11 min-w-11 items-center justify-center",styled&&"rounded-control px-2 focus-visible:ring-2 focus-visible:ring-focus hover:bg-surface-sunken")}}>
         <Text {...{className:joinClasses(styled&&"text-text-muted text-xs")}}>Reset</Text>
       </Pressable>:null}
-      {/* React Native Web draws its switch thumb with physical offsets; under a CSS rtl
-          direction the thumb leaves the track, so the web switch keeps ltr. */}
-      {/* The switch itself is smaller than 44pt; this pointer-only wrapper extends its target. */}
-      {onEnabledChange?<Pressable accessible={false} focusable={false} disabled={parent.disabled}
-        onPress={()=>enable(committed.current?.enabled===false)}
-        style={{minHeight:44,minWidth:44,alignItems:"center",justifyContent:"center",
-        ...(Platform.OS==="web"?{direction:"ltr" as const}:null)}}>
-        <Switch accessibilityLabel={"Enable "+title} value={enabled!==false} disabled={parent.disabled}
-          onValueChange={enable} {...(styled?WEB_SWITCH_COLORS:{})}/>
-      </Pressable>:null}
+      {/* Switch is a 44pt row with the switch role and checked state; its thumb
+          moves by marginStart, so it mirrors in RTL. */}
+      {onEnabledChange?<Switch accessibilityLabel={"Enable "+title} value={enabled!==false} disabled={parent.disabled}
+        onValueChange={enable} unstyled={unstyled}/>:null}
     </View>
     <InspectorSectionContext.Provider value={context}>
       <View aria-disabled={disabled||undefined} style={{display:open?"flex":"none",opacity:disabled?0.55:1,paddingBottom:open?6:0}}>
