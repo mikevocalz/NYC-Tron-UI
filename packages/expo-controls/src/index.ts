@@ -11,4 +11,4 @@ export type {
 export type { TooltipProps } from "./components/Tooltip.types.ts";
 export type { NativeSliderFieldProps } from "./components/NativeSliderField.types.ts";
 export type { NativeSplitButtonProps } from "./components/NativeSplitButton.types.ts";
-export type { ContextMenuProps } from "./components/ContextMenu.types.ts";
+export type { NativeContextMenuProps, ContextMenuProps } from "./components/ContextMenu.types.ts";

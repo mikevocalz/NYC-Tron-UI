@@ -53,7 +53,7 @@ test("pointer cannot invoke disabled actions or descendants and enabled selectio
 test("outside close button dismisses without invoking an action",async({page})=>{
   const trigger=page.getByRole("button",{name:"Document actions",exact:true});
   await trigger.click();
-  await page.getByRole("button",{name:"Close menu",exact:true}).click({position:{x:1,y:1}});
+  await page.getByRole("button",{name:"Dismiss menu",exact:true}).click({position:{x:1,y:1}});
   await expect(page.getByRole("menu")).toHaveCount(0);
   await expect(page.getByTestId("selection")).toHaveText("none");
 });

@@ -229,3 +229,32 @@ test("InspectorSection takes label, open and onOpenChange like Collapsible; old 
   assert.throws(() => InspectorSection({ open: true, onOpenChange() {}, children: null }), { name: "RangeError" });
   assert.match(text("shell/InspectorSection.tsx"), /@deprecated Use `label`[^]*@deprecated Use `open`[^]*@deprecated Use `onOpenChange`/);
 });
+
+test("CommandPopover draws checked commands and named sections from flat items", () => {
+  const { CommandPopover } = load(src("overlays/CommandPopover.tsx"));
+  const items = [
+    { id: "cut", label: "Cut" },
+    { id: "grid", label: "Show grid", checked: true, section: "View" },
+    { id: "rulers", label: "Show rulers", checked: false, section: "View" },
+    { id: "delete", label: "Delete", danger: true, disabled: true, section: "Danger zone" },
+  ];
+  const tree = CommandPopover({ visible: true, onDismiss() {}, onSelect() {}, anchor: { x: 10, y: 10, width: 40, height: 20 },
+    usableRegions: [{ x: 0, y: 0, width: 800, height: 600 }], items, testID: "menu", initialFocus: "last" });
+  const rows = [];
+  (function walk(node) { if (!node || typeof node !== "object") return; if (Array.isArray(node)) return node.forEach(walk);
+    if (node.props?.accessibilityRole === "menuitem") rows.push(node); walk(node.props?.children); })(tree);
+  assert.deepEqual(rows.map(r => r.key), ["cut", "grid", "rulers", "delete"]);
+  const grid = rows[1];
+  assert.equal(grid.props.role, "menuitem", "native keeps menuitem; web would use menuitemcheckbox");
+  assert.equal(grid.props["aria-checked"], true);
+  assert.equal(grid.props.accessibilityState.checked, true);
+  assert.equal(rows[2].props.accessibilityState.checked, false);
+  assert.equal(rows[0].props.accessibilityState.checked, undefined);
+  assert.equal(rows[0].props.testID, "menu-item-cut");
+  const groups = [];
+  (function walk(node) { if (!node || typeof node !== "object") return; if (Array.isArray(node)) return node.forEach(walk);
+    if (node.props?.role === "group") groups.push(node); walk(node.props?.children); })(tree);
+  assert.deepEqual(groups.map(g => g.props["aria-labelledby"]), ["menu-section-1", "menu-section-2"]);
+  assert.equal(allText(groups[0]).startsWith("View"), true);
+  assert.match(text("overlays/CommandPopover.tsx"), /initialFocus==="last"\?enabledIds\[enabledIds\.length-1\]:enabledIds\[0\]/);
+});

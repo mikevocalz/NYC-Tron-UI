@@ -378,16 +378,20 @@ for(const os of ["qnx","marathon"]){
     assert.deepEqual(commits,[26,35,0,100]);
   });
 
-  test(`${os}: action menu dispatches enabled leaves once and restores its trigger`,()=>{
+  test(`${os}: action menu dispatches enabled leaves once and restores its trigger`,async()=>{
     const h=harness(os),actions=[],NativeActionMenu=h.leaf("NativeActionMenu").NativeActionMenu;
     const props={trigger:"Actions",accessibilityLabel:"Document actions",actions:[{id:"open",title:"Open",checked:true},{id:"locked",title:"Locked",disabled:true}],onAction:id=>actions.push(id)};
     let tree=h.render(NativeActionMenu,props);
     find(tree,node=>node.props.accessibilityLabel==="Document actions"&&node.type==="Pressable").props.onPress();
+    // The shared CommandPopover anchors to the trigger once it has been measured.
+    h.render(NativeActionMenu,props);await Promise.resolve();
     tree=h.render(NativeActionMenu,props);
     find(tree,node=>node.type==="Modal").props.onShow();
-    find(tree,node=>node.props.accessibilityLabel==="Locked").props.onPress();
+    // CommandPopover items take their name from their visible text.
+    const menuItem=name=>find(tree,node=>node.props.accessibilityRole==="menuitem"&&find(node.props.children,child=>child.props.children===name));
+    menuItem("Locked").props.onPress();
     assert.deepEqual(actions,[]);
-    const item=find(tree,node=>node.props.accessibilityLabel==="Open");
+    const item=menuItem("Open");
     assert.equal(item.props.role,"menuitem","native RN does not accept the web-only menuitemcheckbox role");
     assert.equal(item.props.accessibilityState.checked,true,"the supported native menu item keeps its checked state");
     item.props.onKeyDown({nativeEvent:{key:"Enter"}});item.props.onPress();
