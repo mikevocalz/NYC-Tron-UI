@@ -85,5 +85,5 @@ Unsupported platform/prop combinations must fail closed or use an explicitly doc
 ## Upstream references
 
 - ViroReact UI kit: https://viro-community.readme.io/docs/viroui
-- ViroReact 3.5.0 release notes: https://viro-community.readme.io/changelog/viroreact-350-ui-kit-sound-effects-in-code-quest-hand-outlines-and-60-fps-web-ar
+- ViroReact 3.5.0 release notes: https://viro-community.readme.io/changelog/viroreact-350-ui-kit-sound-effects-in-code-quest-hand-outlines-and-space-setup-and-60-fps-web-ar
 - ViroReact repository: https://github.com/ReactVision/viro
