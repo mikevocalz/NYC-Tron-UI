@@ -38,9 +38,19 @@ export function isIndeterminate(value:number|undefined,indeterminate?:boolean):b
   return indeterminate===true||value===undefined;
 }
 
+/**
+ * The one fraction-to-percent rule: `fraction` clamped to 0..1, times 100,
+ * rounded to a whole number. Callers decide what bad input means first:
+ * `percentLabel` clamps, `shell/status-model` `progressPercent` throws and
+ * `data/dashboard-actions-model` `uploadPercent` returns `undefined`.
+ */
+export function wholePercent(fraction:number):number{
+  return Math.round(Math.min(1,Math.max(0,fraction))*100);
+}
+
 /** Whole percent for a visible or spoken label, e.g. `"46%"`. */
 export function percentLabel(fraction:number):string{
-  return `${Math.round(Math.min(1,Math.max(0,fraction))*100)}%`;
+  return `${wholePercent(fraction)}%`;
 }
 
 /** Context passed to a `valueText` formatter. */

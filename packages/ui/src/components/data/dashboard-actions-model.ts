@@ -1,3 +1,4 @@
+import { wholePercent } from "../feedback/progress-model.ts";
 export function moveById<T extends { readonly id: string }>(items: readonly T[], id: string, delta: -1 | 1): readonly T[] {
   const from = items.findIndex(item => item.id === id);
   const to = from + delta;
@@ -16,5 +17,5 @@ export function toggleRelatedId(ids: readonly string[], id: string, limit?: numb
 }
 
 export function uploadPercent(value?: number): number | undefined {
-  return value === undefined || !Number.isFinite(value) ? undefined : Math.round(Math.max(0, Math.min(1, value)) * 100);
+  return value === undefined || !Number.isFinite(value) ? undefined : wholePercent(value);
 }

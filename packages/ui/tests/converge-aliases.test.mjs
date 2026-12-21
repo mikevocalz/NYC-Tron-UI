@@ -20,7 +20,7 @@ const element = (type, props, key) => ({ type, props, key });
 const react = {
   useState: init => [typeof init === "function" ? init() : init, () => {}],
   useRef: value => ({ current: value }), useEffect() {}, useLayoutEffect() {}, useMemo: fn => fn(),
-  useId: () => ":r0:", useCallback: fn => fn, use: () => undefined, createContext: value => ({ Provider: host("Provider"), value }),
+  useId: () => ":r0:", useSyncExternalStore: (subscribe, get) => get(), useCallback: fn => fn, use: () => undefined, createContext: value => ({ Provider: host("Provider"), value }),
 };
 const external = new Map([
   ["react-native", RN],
@@ -84,4 +84,78 @@ test("shared shell files use the kit Switch, never react-native's or Expo UI's",
     assert.doesNotMatch(body, /import \{[^}]*\bSwitch\b[^}]*\} from "react-native"/, file);
     assert.doesNotMatch(body, /from "@expo\/ui/, file);
   }
+});
+
+test("shell/progress-model is a deprecated re-export of shell/job-feedback-model", () => {
+  const legacy = load(src("shell/progress-model.ts")), model = load(src("shell/job-feedback-model.ts"));
+  for (const name of ["validateFeedback", "jobActionLabel", "isDangerTone", "jobIsActive", "jobPercent"]) assert.equal(legacy[name], model[name], name);
+  assert.match(text("shell/progress-model.ts"), /@deprecated Import from `@nyc-tron\/ui\/components\/shell\/job-feedback-model`/);
+  const pkg = JSON.parse(readFileSync(new URL("../package.json", import.meta.url), "utf8"));
+  assert.ok(pkg.exports["./components/shell/progress-model"] && pkg.exports["./components/shell/job-feedback-model"]);
+});
+
+test("notification tone error is a deprecated alias of danger", () => {
+  const { isDangerTone, validateFeedback } = load(src("shell/job-feedback-model.ts"));
+  assert.equal(isDangerTone("danger"), true);
+  assert.equal(isDangerTone("error"), true);
+  assert.equal(isDangerTone("info"), false);
+  validateFeedback([{ id: "a", title: "Failed", tone: "danger" }, { id: "b", title: "Failed", tone: "error" }], []);
+});
+
+test("one percent rule; each old helper keeps its bad-input behaviour", () => {
+  const { wholePercent, percentLabel } = load(src("feedback/progress-model.ts"));
+  const { progressPercent } = load(src("shell/status-model.ts"));
+  const { uploadPercent } = load(src("data/dashboard-actions-model.ts"));
+  const { jobPercent } = load(src("shell/job-feedback-model.ts"));
+  for (const f of [0, 0.004, 0.005, 0.456, 0.995, 1]) {
+    const p = Math.round(f * 100);
+    assert.equal(wholePercent(f), p); assert.equal(percentLabel(f), p + "%");
+    assert.equal(progressPercent(f), p); assert.equal(uploadPercent(f), p); assert.equal(jobPercent({ progress: f }), p);
+  }
+  // percentLabel and uploadPercent clamp, progressPercent throws.
+  assert.equal(percentLabel(1.5), "100%"); assert.equal(percentLabel(-1), "0%");
+  assert.equal(uploadPercent(1.5), 100); assert.equal(uploadPercent(-1), 0);
+  assert.equal(uploadPercent(Number.NaN), undefined); assert.equal(uploadPercent(undefined), undefined);
+  assert.throws(() => progressPercent(1.5), { name: "RangeError" }); assert.throws(() => progressPercent(Number.NaN), { name: "RangeError" });
+  assert.equal(progressPercent(undefined), undefined);
+  assert.equal(jobPercent({ progress: null }), undefined);
+});
+
+test("job rows draw progress with ProgressBar and Spinner and keep their spoken values", () => {
+  const { ToastAndProgress } = load(src("shell/ToastAndProgress.tsx"));
+  const { KitProgressBar } = load(src("feedback/ProgressBar.shared.tsx"));
+  const { Spinner } = load(src("feedback/Spinner.kit.tsx"));
+  const jobs = [
+    { id: "a", title: "Export", status: "running", progress: 0.456, actions: [] },
+    { id: "b", title: "Upload", status: "queued", progress: null, actions: [] },
+    { id: "c", title: "Render", status: "paused", progress: null, actions: [] },
+  ];
+  const tree = ToastAndProgress({ scope: "s", toasts: [{ id: "t", title: "Oops", tone: "error" }], jobs, onDismissToast() {} });
+  const list = find(tree, node => typeof node.props?.renderItem === "function");
+  const row = item => list.props.renderItem({ item });
+  const toast = row({ kind: "toast", item: { id: "t", title: "Oops", tone: "error" } });
+  assert.equal(find(toast, n => n.props?.role !== undefined).props.role, "alert");
+  const expand = node => typeof node?.type === "function" && node.type.name === "JobProgress" ? node.type(node.props) : node;
+  const progress = expand(find(row({ kind: "job", item: jobs[0] }), n => n.type?.name === "JobProgress"));
+  assert.equal(progress.type, KitProgressBar);
+  assert.equal(progress.props.value, 46);
+  assert.equal(progress.props.accessibilityLabel, "Export");
+  assert.equal(progress.props.valueText(46), "46 percent");
+  const bar = KitProgressBar(progress.props);
+  assert.equal(bar.props.accessibilityRole, "progressbar");
+  assert.deepEqual({ ...bar.props.accessibilityValue }, { min: 0, max: 100, now: 46, text: "46 percent" });
+  const spinner = expand(find(row({ kind: "job", item: jobs[1] }), n => n.type?.name === "JobProgress"));
+  assert.equal(spinner.type, Spinner);
+  assert.equal(spinner.props.label, "Upload");
+  assert.equal(spinner.props.accessibilityValue.text, "Progress not reported");
+  const note = expand(find(row({ kind: "job", item: jobs[2] }), n => n.type?.name === "JobProgress"));
+  assert.equal(note.props.accessibilityRole, "progressbar");
+  assert.equal(note.props["aria-valuetext"], "Progress not reported");
+  assert.doesNotMatch(text("shell/ToastAndProgress.tsx"), /ActivityIndicator/);
+});
+
+test("StatusBar draws render progress with the shared ProgressBar", () => {
+  const body = text("shell/StatusBar.tsx");
+  assert.match(body, /<KitProgressBar accessibilityLabel=\{announcement\|\|"Rendering"\} value=\{percent\} indeterminate=\{percent===undefined\}/);
+  assert.doesNotMatch(body, /accessibilityRole="progressbar"/);
 });
