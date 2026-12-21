@@ -63,6 +63,11 @@ export function KitProgressBar(props:ProgressBarProps) {
       accessibilityLabel={a11y.accessibilityLabel}
       accessibilityState={{...accessibilityState,busy:a11y.busy}}
       accessibilityValue={a11y.accessibilityValue}
+      // React Native Web does not map accessibilityValue to ARIA, so web
+      // assistive tech also needs the explicit range; busy progress has no now.
+      aria-valuemin={a11y.accessibilityValue.min}
+      aria-valuemax={a11y.accessibilityValue.max}
+      {...(a11y.accessibilityValue.now===undefined?{}:{"aria-valuenow":a11y.accessibilityValue.now})}
       aria-valuetext={a11y.accessibilityValue.text}
       {...{className:joinClasses("w-full",className)}}>
       <ProgressLabelRow label={label} value={showValue&&!a11y.busy?a11y.accessibilityValue.text:undefined}

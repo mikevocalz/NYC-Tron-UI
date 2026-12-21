@@ -146,6 +146,10 @@ test("job rows draw progress with ProgressBar and Spinner and keep their spoken 
   const bar = KitProgressBar(progress.props);
   assert.equal(bar.props.accessibilityRole, "progressbar");
   assert.deepEqual({ ...bar.props.accessibilityValue }, { min: 0, max: 100, now: 46, text: "46 percent" });
+  // React Native Web drops accessibilityValue, so the web build needs ARIA too.
+  assert.deepEqual([bar.props["aria-valuemin"], bar.props["aria-valuemax"], bar.props["aria-valuenow"], bar.props["aria-valuetext"]], [0, 100, 46, "46 percent"]);
+  const busy = KitProgressBar({ accessibilityLabel: "Export", indeterminate: true });
+  assert.equal("aria-valuenow" in busy.props, false);
   const spinner = expand(find(row({ kind: "job", item: jobs[1] }), n => n.type?.name === "JobProgress"));
   assert.equal(spinner.type, Spinner);
   assert.equal(spinner.props.label, "Upload");
