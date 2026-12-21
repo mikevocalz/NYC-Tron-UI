@@ -393,7 +393,8 @@
           "paragraphs": [
             "The site guides, llms/guides.txt and llms-full.txt are generated from the Markdown guides under docs/ (see website/guides.mjs), so there is one copy of each guide.",
             "The agent component index moved from registry/ to agent-index/ (agent-index/components.json and agent-index/schema.json). Update any raw URL that pointed at registry/components.json.",
-            "r/registry.json is the only tracked copy of the shadcn registry index; the build input is generated during node tooling/registry/build-registry.mjs."
+            "r/registry.json is the only tracked copy of the shadcn registry index; the build input is generated during node tooling/registry/build-registry.mjs.",
+            "Build-process records (phase reports, run evidence, dated Qt reports, the Forge import lookup, old agent profiles) moved from docs/, .argent/ and .github/agents/ to internal/. That folder is not in any package or release archive and is left out of source downloads. Raw URLs under docs/completion/ now live under internal/completion/."
           ],
           "links": []
         },

@@ -176,7 +176,7 @@ fresh native execution is required for the corrections.
 
 At that checkpoint, AppKit/native host bridges were still implementation gaps.
 The subsequent desktop follow-up implements those owners in isolated runtime
-packages. [Support](../../SUPPORT.md) records their current evidence and limits;
+packages. [Support](../../../docs/SUPPORT.md) records their current evidence and limits;
 source coverage does not substitute for the complete eight-platform proof.
 
 ## The `e2b65dd5` decoder and browser checkpoint
@@ -205,7 +205,7 @@ runtime evidence must precede any new desktop support claim.
 
 ## The Exact-inspired reference and v1 release conditions
 
-[Exact native-feel guidance](../../EXACT_NATIVE_FEEL.md) remains the design contract:
+[Exact native-feel guidance](../../../docs/EXACT_NATIVE_FEEL.md) remains the design contract:
 platform-native behavior, stable app-owned state, independent imports, adaptive
 layout and an observable interface that agents can reason about. The shared
 reference now covers Settings, library/detail, editor/inspector and media, including
@@ -232,6 +232,6 @@ end-to-end input latency, native frame time or an Exact performance comparison.
 Hardware performance and screen-reader speech need their own reproducible records.
 
 No stable tag, release publication, physical-device acceptance or owner licensing
-attestation is inferred from a source count. [V1 decisions](../../V1_DECISIONS.md)
+attestation is inferred from a source count. [V1 decisions](../../../docs/V1_DECISIONS.md)
 retain the precise release requirements. Completing the implementation and automated
 gates makes those remaining approvals and device runs concrete and reviewable.

@@ -10,7 +10,7 @@ and draft PR. No merge, release or stability approval is performed here.
 
 ## Delivered inventory
 
-[components.json](../../library/components.json) has one entry per public
+[components.json](../../../docs/library/components.json) has one entry per public
 package/import-path/exported-symbol component, derived from all sixteen export
 maps and the workspace, Windows and AppKit declaration snapshots. It classifies
 all 3,961 distinct public symbol exports: components have full entries; other
@@ -81,7 +81,7 @@ The other 57 public exports in each lane remain not verified. Tier 1 entries
 are not promoted by this inventory, and Tier 3/hardware remain not verified
 for 1.0.0. No new native or browser behavior is inferred.
 
-[forge-imports.json](../../library/forge-imports.json) is a separate lookup
+[forge-imports.json](../../forge-imports/forge-imports.json) is a separate lookup
 covering the original 341 rows and five recorded W additions. It maps existing
 source candidates to real public imports. External owners remain pinned and
 have no invented Tron import. No acceptance field is copied, normalized or

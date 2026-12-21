@@ -183,7 +183,7 @@ The `e2b65dd5` candidate corrected those findings:
 The decoder corrections passed in the fresh `e2b65dd5` run recorded above.
 Its complete UI flow still failed at test input delivery. Complete platform
 acceptance, native host adapters, physical input/speech/performance and owner
-review remain bounded by [Support](../../SUPPORT.md) and the release conditions.
+review remain bounded by [Support](../../../docs/SUPPORT.md) and the release conditions.
 
 ## What the installed-consumer gate proves
 
@@ -241,7 +241,7 @@ node --test tooling/tests/api-signatures.test.mjs
 
 After reviewing an intentional public change, update the workspace baseline
 explicitly with `node tooling/api-signatures.mjs --write`. Review the resulting
-[`api-signatures.json`](../../api-signatures.json) diff for required props,
+[`api-signatures.json`](../../../docs/api-signatures.json) diff for required props,
 unions, callbacks, generics and return values; this gate detects changes and
 does not decide their semver compatibility automatically. An export-key change
 also needs the existing explicit `api-surface.mjs --update` workflow.
@@ -256,10 +256,10 @@ node tooling/api-signatures.mjs --package packages/windows-fluent/rnw-fabric --s
 ```
 
 Append `--write` to the last command only for a reviewed update to
-[`api-signatures-windows.json`](../../api-signatures-windows.json). The isolated
+[`api-signatures-windows.json`](../../../docs/api-signatures-windows.json). The isolated
 Windows workflow runs this check before it tests and retains the native archive.
 The AppKit workflow likewise checks its separate
-[`api-signatures-macos.json`](../../api-signatures-macos.json) against the clean
+[`api-signatures-macos.json`](../../../docs/api-signatures-macos.json) against the clean
 installed Spark consumer. Its compiler and runtime dependencies stay in that
 consumer rather than entering the Expo 58 workspace.
 The metadata export `./package.json` is not a typed component subpath.
@@ -294,7 +294,7 @@ the exact source archive, upstream commit and SHA512 integrity. Mozilla's
 are the primary references for covered source availability and retained
 notices. The inventory and pack checks do not constitute an owner compliance
 attestation. The previously documented owner distribution-review requirement
-remains in [D2](../../V1_DECISIONS.md#d2-licensing-and-provenance) until an actual
+remains in [D2](../../../docs/V1_DECISIONS.md#d2-licensing-and-provenance) until an actual
 record is provided; none was invented here.
 
 ## Native UI interaction gate

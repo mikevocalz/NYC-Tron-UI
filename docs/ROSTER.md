@@ -15,7 +15,7 @@ under `components/forge/*`; after rc.2 they moved to
 `@nitro-forge/editor-controls` in Nitro Forge
 ([D10](V1_DECISIONS.md#d10-editor-controls-move-to-nitro-forge)). Its exact
 CI/runtime results are recorded in
-[candidate verification](completion/reports/V1-RELEASE-GATES.md); each receipt
+[candidate verification](../internal/completion/reports/V1-RELEASE-GATES.md); each receipt
 applies to its cited commit. [D9](V1_DECISIONS.md#d9-standalone-ui-library-v1)
 defines the new scope. The library manifest, independent stable gate, program
 handoff and component docs surface are pending. The owner distribution review
@@ -60,7 +60,7 @@ so no run above covers them.
 | Corner-cut and overlay-placement geometry | Node unit tests in `ci.yml` |
 | Per-component package exports | Built `dist/` ESM and declarations; every export condition checked by `tooling/verify-packages.mjs`; tarballs packed in CI |
 | iOS SwiftUI / Android Compose controls | Clean installed-tarball native compile and media/UI runtime gates; see exact current receipts in the candidate report |
-| iOS / Android native overlays | 28-step scenario passed twice on an iOS target and twice on Android `emulator-5554` (`docs/completion/P04-native-overlays-proof.json`); no screen-reader speech |
+| iOS / Android native overlays | 28-step scenario passed twice on an iOS target and twice on Android `emulator-5554` (`internal/completion/P04-native-overlays-proof.json`); no screen-reader speech |
 | Windows Fluent NavigationView (Fabric) | Actual candidate consumer compilation, deployment and keyboard UIA passed in run 42765513976. Wider Narrator/high-contrast/RTL/resize/physical-input acceptance remains unverified |
 | Windows host-shell transport | RNW Fabric navigation binding implemented in the isolated Windows package; new native consumer evidence required for this revision |
 | macOS AppKit native adapter | Spark/AppKit package and clean consumer implemented in a separate Expo 55 / RN macOS lane; native control/window evidence required for this revision |
@@ -106,7 +106,7 @@ them describe those commits, not the current head.
 - Native Windows WinUI was not implemented at this checkpoint (issue #11). It later landed as `@nyc-tron/windows-fluent-fabric` in PRs #14 and #50; see the Gates table.
 - CI pure tests, TypeScript, emitted ESM/declarations and all npm pack checks **passed** at commit `38b814405b09430e91ef4e7fa2a08b78a3523ff5`.
 - Physical Surface Duo, WinUI build, Mac AppKit and XR native acceptance **NOT RUN**.
-- Agent role profiles at `.github/agents/` are committed but no external coding subagent session was launched.
+- Agent role profiles at `internal/agents/github-copilot/` are committed but no external coding subagent session was launched.
 
 ## Native SwiftUI/Compose dropdown and menus (PR #10)
 

@@ -6,7 +6,7 @@ tools: ["read", "edit", "search", "bash"]
 
 # NYC-Tron component/API engineer
 
-Read AGENTS.md, `docs/COMPONENT_OWNERSHIP.md` and the Callstack
+Read AGENTS.md, `internal/docs/COMPONENT_OWNERSHIP.md` and the Callstack
 `create-react-native-library`, React Native testing/best-practices,
 and Margelo `api-design` skills before touching package exports.
 

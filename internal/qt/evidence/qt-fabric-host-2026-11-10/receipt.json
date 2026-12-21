@@ -433,28 +433,28 @@
       "screenshots": [
         {
           "step": 1,
-          "file": "marathon-tooltip.png",
+          "file": "qnx-tooltip.png",
           "sha256": "1c9715872efea09b44b673e3bb1cc2151f03619a206d0b4e333375de02dcc67b",
           "width": 960,
           "height": 720
         },
         {
           "step": 18,
-          "file": "marathon-action-menu.png",
+          "file": "qnx-action-menu.png",
           "sha256": "7aa61849face86ecf5813ffeeb819155da8642cac37d2eaef7783ed61949bac2",
           "width": 960,
           "height": 720
         },
         {
           "step": 26,
-          "file": "marathon-split-menu.png",
+          "file": "qnx-split-menu.png",
           "sha256": "99ec52046c6ed994d3cc7ddaa930694ec2f96c77de7770bde05514b23c1f7e02",
           "width": 960,
           "height": 720
         },
         {
           "step": 35,
-          "file": "marathon-find-replace.png",
+          "file": "qnx-find-replace.png",
           "sha256": "32dfe60730ef9824ee5381e70af38d3c97d879e5025af0aedb7979bc291c4e70",
           "width": 960,
           "height": 720

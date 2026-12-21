@@ -2,7 +2,7 @@
 
 The **source owner** for every reusable general component is
 `NYC-Tron-UI/packages/ui/src/components/`. Since
-[D10](V1_DECISIONS.md#d10-editor-controls-move-to-nitro-forge) the editor
+[D10](../../docs/V1_DECISIONS.md#d10-editor-controls-move-to-nitro-forge) the editor
 controls are owned by Nitro Forge in `@nitro-forge/editor-controls`
 (`nitro-forge/packages/editor-controls/src/`), which imports Tron's general UI.
 Nitro Forge also owns document engines, complex editor screen composition and
@@ -87,7 +87,7 @@ are `@nitro-forge/editor-controls/<path>`.
 | FloatingPaletteUndockHandle (B-28) | `@nitro-forge/editor-controls/color/FloatingPaletteUndockHandle` | `DragGrabHandle`-based grip: 30-unit undock threshold, move, dock, keyboard nudge | ProCraft `ColorPanel.kt` (ported) |
 | Corner-cut geometry | `@nyc-tron/geometry/corner-cut` | Pure geometry tests | NYC-MON NeonBlade port |
 | WindowsNavigationView | `@nyc-tron/windows-fluent-fabric` (`TronNavigationView`, RNW 0.85 Fabric XAML island); host-shell variant and controller in `@nyc-tron/windows-fluent` | Experimental. C++/WinRT build, packaged consumer and UIA smoke test pass on `windows-2025` ([run 42158305089](https://github.com/mikevocalz/NYC-Tron-UI/actions/runs/42158305089), 2026-11-06, `e95f2be1`). Host-shell transport not implemented. Narrator speech, high contrast, RTL run, resize and pointer input unverified | WinUI 3 NavigationView; RNW 0.85 `sample-custom-component` |
-| Native dropdown/menu/flyout | iOS/Android: `@nyc-tron/expo-controls` (`NativeDropdown`, `NativeActionMenu`, `NativePopover`, `Tooltip`, `ContextMenu`). WinUI and AppKit: none | iOS/Android overlays passed the 28-step `qa-tron-native-overlays` scenario twice per platform (`docs/completion/P04-native-overlays-proof.json`); no screen-reader speech checked. WinUI menus deferred, AppKit struck for v1 ([v1.0.0 decisions](V1_DECISIONS.md)) | Spark AppKit, WinUI, Expo UI |
+| Native dropdown/menu/flyout | iOS/Android: `@nyc-tron/expo-controls` (`NativeDropdown`, `NativeActionMenu`, `NativePopover`, `Tooltip`, `ContextMenu`). WinUI and AppKit: none | iOS/Android overlays passed the 28-step `qa-tron-native-overlays` scenario twice per platform (`internal/completion/P04-native-overlays-proof.json`); no screen-reader speech checked. WinUI menus deferred, AppKit struck for v1 ([v1.0.0 decisions](../../docs/V1_DECISIONS.md)) | Spark AppKit, WinUI, Expo UI |
 | AdaptivePanes/Inspector | `@nyc-tron/panes/AdaptivePaneHost` (takes `regions` from `useReservedRegions`) | RN host over `@nyc-tron/core/pane-plan`; NYC-MON `@acme/ui/adaptive-panes` UI parts not extracted | NYC-MON / Moyo |
 | Multi-hinge region planner | `@nyc-tron/core/folds` | Pure contract/tests; also owns `ReservedRegion` types, `foldLayoutsFromRegions`, `foldFeaturesFromRegions`, `foldPostureFromRegions`, single and multi-hinge vertical pane plans and the trailing inspector layout | NYC-MON adaptive geometry; Forge PR #4 `adaptive-layout/fold-layout.ts` |
 | Fold / hinge / camera regions | `@nyc-tron/reserved-regions` (`useReservedRegions`, `ReservedRegionsOverride`) | Expo Modules 2 native module: Kotlin WindowInfoTracker FoldingFeature, Swift iOS 27.1 `UIView.reservedRegions`, web Viewport Segments. Source contracts, mocked hook tests and CI Android/iOS compile; no foldable-device or iOS 27.1 runtime QA yet | NYC-MON `reserved-regions*` + `apps/mobile/modules/reserved-regions`; Forge `apps/example/modules/reserved-regions` |
@@ -166,7 +166,7 @@ horizontal scrolling, stacks the formula bar, and expands touch targets.
 It receives data from the separate Tally Rust engine, not from a fake
 TanStack document engine.
 
-Read [Responsive tables](RESPONSIVE_TABLES.md) for limitations and mobile
+Read [Responsive tables](../../docs/RESPONSIVE_TABLES.md) for limitations and mobile
 acceptance gates.
 
 ## Forge package choices

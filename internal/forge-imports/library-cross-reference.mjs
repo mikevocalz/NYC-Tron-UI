@@ -1,11 +1,13 @@
 // A downstream lookup only. This data never determines library inventory or
 // release readiness. Regenerate explicitly from an identified program ledger.
+// Kept with the Forge-era records under internal/; it is not part of any
+// package, release archive or the library gate.
 import { createHash } from 'node:crypto';
 import { existsSync, readFileSync, mkdirSync, writeFileSync } from 'node:fs';
 import { dirname, join, relative, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { isMainModule, matchesGeneratedJson, packageDirectories } from './library-components.mjs';
-const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
+import { isMainModule, matchesGeneratedJson, packageDirectories } from '../../tooling/library-components.mjs';
+const root = resolve(dirname(fileURLToPath(import.meta.url)), '../..');
 const json = file => JSON.parse(readFileSync(file, 'utf8'));
 const sourcePath = value => {
   if (!value.startsWith('https://')) return value;
@@ -76,13 +78,13 @@ export function generateCrossReference(ledger, { rootDir = root, migration = jso
 
 if (isMainModule(import.meta.url)) {
   const args = process.argv.slice(2);
-  let ledger = join(root, 'docs/completion/reports/2026-11-22-forge-program/docs/completion/library-progress.json'), write = false;
+  let ledger = join(root, 'internal/completion/reports/2026-11-22-forge-program/docs/completion/library-progress.json'), write = false;
   for (let i = 0; i < args.length; i++) {
     if (args[i] === '--write' && !write) write = true;
     else if (args[i] === '--ledger' && args[i + 1] && !args[i + 1].startsWith('--')) ledger = resolve(args[++i]);
     else throw new Error('Usage: [--write] [--ledger <full-ledger.json>]');
   }
-  const file = join(root, 'docs/library/forge-imports.json'), actual = generateCrossReference(json(ledger));
+  const file = join(root, 'internal/forge-imports/forge-imports.json'), actual = generateCrossReference(json(ledger));
   const bytes = JSON.stringify(actual, null, 2) + '\n';
   if (write) { mkdirSync(dirname(file), { recursive: true }); writeFileSync(file, bytes); }
   else if (!existsSync(file) || !matchesGeneratedJson(readFileSync(file), actual)) throw new Error('Cross-reference differs; review its identified source ledger before --write');

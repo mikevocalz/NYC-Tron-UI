@@ -22,7 +22,7 @@ screenshots. Physical QNX and Marathon device acceptance remains unverified.
 The [machine-readable execution receipt](evidence/qt-fabric-host-2026-11-10/receipt.json)
 includes every ordered step, log and screenshot checksum, fixture/theme hashes,
 archive hashes, and native runner source/binary identities. Its source binding
-is distinct from the [frozen named-API profile](react-native-api.json): the
+is distinct from the [frozen named-API profile](../../docs/qt/react-native-api.json): the
 PublicAPI bytes and 30 named exports still match that reviewed profile.
 The final RN repository evidence is published at
 [`7bcf597047ddc493d1299a862ee7ab116293638f`](https://github.com/mikevocalz/react-native-qnx/blob/7bcf597047ddc493d1299a862ee7ab116293638f/docs/evidence/qt-controls-host-2026-11-10.json),
@@ -69,10 +69,12 @@ provider result under the explicit acceptance theme.
 
 ![QNX split menu rendered by Qt/Fabric](evidence/qt-fabric-host-2026-11-10/qnx-split-menu.png)
 
-![Marathon find/replace rendered by Qt/Fabric](evidence/qt-fabric-host-2026-11-10/marathon-find-replace.png)
+![Find/replace rendered by Qt/Fabric](evidence/qt-fabric-host-2026-11-10/qnx-find-replace.png)
 
-Tooltip, checked action-menu, split-menu and find/replace frames for both
-targets are retained in the [evidence directory](evidence/qt-fabric-host-2026-11-10).
+Tooltip, checked action-menu, split-menu and find/replace frames are retained
+in the [evidence directory](evidence/qt-fabric-host-2026-11-10). The Marathon
+frames were byte-identical to the QNX frames (same SHA-256 in `receipt.json`),
+so one set is kept and both receipt entries name it.
 
 ## Scope and reproduction
 

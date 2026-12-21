@@ -170,7 +170,7 @@ native accessibility, focus/hit geometry, and the OS's essential behaviors.
 The default recipes need the semantic variables listed in
 [Theme tokens](docs/THEME_TOKENS.md), defined for light and dark.
 
-See [Architecture](docs/ARCHITECTURE.md), [Component ownership](docs/COMPONENT_OWNERSHIP.md),
+See [Architecture](docs/ARCHITECTURE.md), [Component inventory](docs/library/README.md),
 [Source provenance](THIRD_PARTY_NOTICES.md), [v1 readiness record](docs/ROSTER.md).
 
 ## Responsive data and spreadsheet views
@@ -390,7 +390,7 @@ reachable public declaration graph, packs the workspace packages, and checks
 the tarball contents. Intentional API changes require an explicit, reviewed
 snapshot update; the normal check never rewrites a baseline. Commands for both
 the workspace and isolated Windows snapshots are in
-[release-gate evidence](docs/completion/reports/V1-RELEASE-GATES.md#public-api-gate).
+[release-gate evidence](internal/completion/reports/V1-RELEASE-GATES.md#public-api-gate).
 
 The installed-consumer workflow also exercises real React Native Web against
 freshly installed archives. Native compile and runtime evidence is tracked

@@ -1,7 +1,7 @@
 > Historical checkpoint, retained 2026-11-22. The program now belongs to
 > [Nitro Forge](https://github.com/mikevocalz/nitro-forge/blob/5902e64d6ad01090f5e9a40f8402ec0cbcb39a71/docs/completion/library-progress.json).
 > The following text records earlier decisions and commits; it does not define
-> NYC-Tron library scope. Current scope is [D9](../V1_DECISIONS.md#d9-standalone-ui-library-v1).
+> NYC-Tron library scope. Current scope is [D9](../../docs/V1_DECISIONS.md#d9-standalone-ui-library-v1).
 
 # v1.0.0 status of issues #4, #7 and #11
 
@@ -23,7 +23,7 @@ failed iOS interaction and its repair without promoting the failure.
 Desktop integration adds the isolated AppKit/Spark and Windows Fabric host
 adapters, with actual native window ownership and dedicated consumer gates.
 Their native results belong to their tested commits; read
-[the current support table](../SUPPORT.md) and
+[the current support table](../../docs/SUPPORT.md) and
 [candidate evidence](reports/V1-RELEASE-GATES.md) before claiming acceptance.
 Issues #4, #7 and #11 retain their remaining platform-specific interaction,
 accessibility and hardware requirements. A source implementation or passing
@@ -33,7 +33,7 @@ unit suite does not close those requirements.
 
 Recorded 2026-11-09 against commit `d5207cc7` plus the uncommitted v1.0.0
 preparation working tree on `release/v1.0.0-prep`. Dispositions follow
-[v1.0.0 decisions](../V1_DECISIONS.md).
+[v1.0.0 decisions](../../docs/V1_DECISIONS.md).
 
 Status values:
 

@@ -1,7 +1,7 @@
 # NYC-Tron UI workstream roster and handoff
 
 Custom GitHub Copilot agent profiles are installed in
-`.github/agents/`: `nyc-tron-native-platform`,
+`internal/agents/github-copilot/` (formerly `.github/agents/`): `nyc-tron-native-platform`,
 `nyc-tron-foldable-spatial`, `nyc-tron-component-system`.
 These are **role definitions**, not evidence that an external agent
 was assigned or completed a task. A reviewer or issue assignee must

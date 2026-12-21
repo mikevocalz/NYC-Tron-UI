@@ -29,7 +29,7 @@ concurrency:
 
 env:
   # The Qt controls consumer target and its 39-step driver were recorded at this
-  # revision (docs/qt/qt-fabric-host-2026-11-10.md).
+  # revision (internal/qt/qt-fabric-host-2026-11-10.md).
   RNQNX_REVISION: 92e88b9111b29c9090f9bac63b906dad4cf10f74
 
 jobs:
