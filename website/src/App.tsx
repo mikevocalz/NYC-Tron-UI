@@ -1,6 +1,5 @@
 import {storyId} from './story-id.mjs';
 import {version as sourceVersion} from "../../packages/ui/package.json";
-import {publishedVersion} from "../guides.mjs";
 import React, { useEffect, useRef } from 'react';
 import { samples } from './samples.mjs';
 import { Fixture, useValue } from './Fixtures';
@@ -163,7 +162,7 @@ function Home(){
     <Playground/>
     <Heading level={2}>Guides</Heading>
     <View className="guide-grid">{[['Getting started','getting-started','Choose an installation path for your app.'],['Theming','theming','Use your own colors, spacing and typography.'],['Platform support','platform-support','Check which controls have been tested on each host.']].map(([title,slug,body])=><Section key={slug}><Heading level={3}><A href={`/guides/${slug}/`}>{title} →</A></Heading><Paragraph>{body}</Paragraph></Section>)}</View>
-    <Paragraph className="muted">API reference v{sourceVersion} · Installation examples use the published v{publishedVersion} archives.</Paragraph>
+    <Paragraph className="muted">API reference v{sourceVersion} · Installation examples use the v{sourceVersion} release archives.</Paragraph>
   </>
 }
 function importLabel(component:{package:string; importPath:string; symbol:string}) {

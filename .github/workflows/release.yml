@@ -143,10 +143,6 @@ jobs:
           npm --prefix website/start ci --ignore-scripts
           bash "$GITHUB_WORKSPACE/packages/ui/tests/browser/install-chromium.sh" website
           npm --prefix website run verify
-      - name: Follow the published installation guide and run its copied example
-        run: |
-          node tooling/docs-clean-consumer.mjs --output "$RUNNER_TEMP/tron-docs-consumer"
-          node website/tests/clean-consumer.mjs "$RUNNER_TEMP/tron-docs-consumer"
       - name: Retain actual component documentation evidence
         if: always()
         uses: actions/upload-artifact@v4
@@ -173,6 +169,13 @@ jobs:
         env:
           VERSION: ${{ steps.version.outputs.version }}
         run: node tooling/collect-library-evidence.mjs merge "$RUNNER_TEMP/tested-library/archives" "$RUNNER_TEMP/release" "$VERSION" "$GITHUB_SHA"
+      # The guide documents this release's own URLs, which exist only after
+      # publication. Install the same file names from the exact candidate
+      # core and UI archives that this release will upload.
+      - name: Follow the installation guide with this candidate's archives and run its copied example
+        run: |
+          node tooling/docs-clean-consumer.mjs --output "$RUNNER_TEMP/tron-docs-consumer" --packs "$RUNNER_TEMP/release"
+          node website/tests/clean-consumer.mjs "$RUNNER_TEMP/tron-docs-consumer"
       - name: Download web and unit evidence
         uses: actions/download-artifact@v4
         with:

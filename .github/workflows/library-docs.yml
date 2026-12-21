@@ -33,8 +33,26 @@ jobs:
       - run: npm --prefix website/start ci --ignore-scripts
       - run: bash "$GITHUB_WORKSPACE/packages/ui/tests/browser/install-chromium.sh" website
       - run: npm --prefix website run verify
+      # The guide documents the version in packages/ui/package.json. Until that
+      # release is published, install the same file names packed from this commit.
+      - name: Pack this commit's core and UI when the documented release is not published
+        id: packs
+        run: |
+          url="$(node --input-type=module -e "import { guides } from './website/guides.mjs'; console.log(guides.find(g => g.slug === 'installation').sections.find(s => s.title === 'Install the release').code.match(/https:\/\/\S+\.tgz/)[0])")"
+          if curl --fail --silent --head --location --output /dev/null "$url"; then
+            echo "Installing the published release archives ($url)."
+          else
+            echo "$url is not published yet; packing core and UI from this commit."
+            corepack enable
+            pnpm install --frozen-lockfile
+            pnpm --filter "@nyc-tron/ui..." build
+            node tooling/pack-release.mjs "$RUNNER_TEMP/tron-docs-packs" --packages core,ui
+            echo "dir=$RUNNER_TEMP/tron-docs-packs" >> "$GITHUB_OUTPUT"
+          fi
       - name: Follow the installation guide in a clean Expo app
-        run: node tooling/docs-clean-consumer.mjs --output "${{ runner.temp }}/tron-docs-consumer"
+        env:
+          PACKS: ${{ steps.packs.outputs.dir }}
+        run: node tooling/docs-clean-consumer.mjs --output "${{ runner.temp }}/tron-docs-consumer" ${PACKS:+--packs "$PACKS"}
       - name: Run the exact copied example from installed release tarballs
         run: node website/tests/clean-consumer.mjs "${{ runner.temp }}/tron-docs-consumer"
       - name: Check the manifest-bound documentation map
@@ -50,14 +68,16 @@ jobs:
             website/test-results
             ${{ runner.temp }}/tron-docs-consumer/docs-consumer-proof.json
 
+      # Pages serves website/dist at the site root (components/, guides/,
+      # storybook/, previews/), the same layout as the earlier gh-pages copy.
       - name: Package the verified static site
-        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
         uses: actions/upload-pages-artifact@7b1f4a764d45c48632c6b24a0339c27f5614fb0b # v4
         with:
           path: website/dist
 
   deploy:
-    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
     needs: docs
     runs-on: ubuntu-24.04
     permissions:

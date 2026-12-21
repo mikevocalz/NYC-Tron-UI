@@ -79,7 +79,7 @@
           "title": "Start with your app",
           "paragraphs": [
             "NYC-Tron is an independent UI library for React Native and Expo. It ships general app components. Import only the pieces you need. Editor controls such as faders, timelines and color pickers live in Nitro Forge’s @nitro-forge/editor-controls, which builds on Tron.",
-            "The installation guide uses v1.0.0-rc.3. The v2 source candidate is under verification. The stable/preview list follows the confirmed manifest."
+            "The installation guide uses the 2.0.0 release archives. Every public component export is stable under the owner-confirmed manifest."
           ],
           "links": [
             {
@@ -95,7 +95,7 @@
         {
           "title": "Choose a contract",
           "paragraphs": [
-            "Each component page names the public import, generated props, example, accessibility notes, proposed stability and measured platforms. Aliases remain visible. Native-only controls retain their host requirements."
+            "Each component page names the public import, generated props, example, accessibility notes, stability and measured platforms. Aliases remain visible. Native-only controls retain their host requirements."
           ],
           "links": []
         }
@@ -109,7 +109,7 @@
         {
           "title": "Create an app",
           "paragraphs": [
-            "The v2 workspace targets Expo SDK 59. If you already have an SDK 59 app, skip creation and run the install command from its root. Keep the existing runtime, navigation and window contract."
+            "NYC-Tron 2.0.0 targets Expo SDK 59. If you already have an SDK 59 app, skip creation and run the install command from its root. Keep the existing runtime, navigation and window contract."
           ],
           "code": "npx create-expo-app@5.0.0 my-app --template blank-typescript@59.0.5\ncd my-app",
           "links": []
@@ -117,19 +117,24 @@
         {
           "title": "Install the release",
           "paragraphs": [
-            "These archives install v1.0.0-rc.3. To test v2 from a source checkout, run pnpm install --frozen-lockfile and pnpm pack:release. Install the matching core and UI tarballs from release-packs in your app.",
+            "These archives install 2.0.0. Check GitHub Releases for the published versions. To test a source checkout instead, run pnpm install --frozen-lockfile and pnpm pack:release, then install the matching core and UI tarballs from release-packs/ in your app.",
             "npm 12 requires --allow-remote=all for remote tarballs; npm 11 ignores the flag. Use npm for these URLs rather than expo install: the tested Expo CLI path rejects remote URLs. The command updates package.json and the npm lockfile.",
             "Core and UI are enough for Button. Some components need optional peers; inspect their import and platform notes before adding them."
           ],
-          "code": "npm install --allow-remote=all \\\n  https://github.com/mikevocalz/NYC-Tron-UI/releases/download/v1.0.0-rc.3/nyc-tron-core-1.0.0-rc.3.tgz \\\n  https://github.com/mikevocalz/NYC-Tron-UI/releases/download/v1.0.0-rc.3/nyc-tron-ui-1.0.0-rc.3.tgz",
-          "links": []
+          "code": "npm install --allow-remote=all \\\n  https://github.com/mikevocalz/NYC-Tron-UI/releases/download/v2.0.0/nyc-tron-core-2.0.0.tgz \\\n  https://github.com/mikevocalz/NYC-Tron-UI/releases/download/v2.0.0/nyc-tron-ui-2.0.0.tgz",
+          "links": [
+            {
+              "label": "GitHub Releases",
+              "href": "https://github.com/mikevocalz/NYC-Tron-UI/releases"
+            }
+          ]
         },
         {
           "title": "Render Button",
           "paragraphs": [
             "Copy this exact example to App.tsx. It introduces no React state. Fonts stay with your app. Colors, radius and density come from semantic tokens: import the optional default theme or define your own, as the theming guide shows, before treating this as your production styling."
           ],
-          "code": "import { Button } from \"@nyc-tron/ui/components/Button\";\n\nexport default function App() {\n  return <Button title=\"Hello\" onPress={() => {}} />;\n}\n",
+          "code": "import { Button } from \"@nyc-tron/ui/components/Button\";\n\nexport default function App() {\n  return <Button title=\"Hello\" onPress={() => {}} />;\n}",
           "links": []
         },
         {
@@ -207,20 +212,24 @@
           "paragraphs": [
             "Tier 1: iOS simulator, Android emulator and web. Every public component API follows semantic versioning. Each import still needs passing release checks on all three platforms before publication.",
             "Tier 2: publish the measured component lists for Spark macOS and React Native Windows. Their host versions remain isolated and below UI’s React Native peer floor. Use the documented scoped override and only the lane’s support list.",
-            "Tier 3: visionOS, Quest, PICO and physical-hardware scenarios are not verified for 1.0.0. This includes pen/palm, fold postures, screen-reader speech and multi-display."
+            "Tier 3: visionOS, Quest, PICO, Android XR and physical-hardware scenarios are not verified. 2.0.0 adds five spatial provider packages; their device runtime is not measured. This also covers pen/palm, fold postures, screen-reader speech and multi-display."
           ],
           "links": []
         },
         {
           "title": "Read a platform badge",
           "paragraphs": [
-            "Supported means a recorded measurement exists for that named import in the cited lane. Struck means the lane measurement failed it. Not verified means there is insufficient evidence. None of these badges approves a stability proposal.",
-            "Historical D5 measurements retain their rc.1 archive, date and graph. They are not fresh rc.3 evidence. Native compilation, source tests, web rendering and screen-reader speech are separate claims."
+            "Supported means a recorded measurement exists for that named import in the cited lane. Struck means the lane measurement failed it. Not verified means there is insufficient evidence. None of these badges changes a component’s stability label.",
+            "The desktop measurements keep their rc.1 archive, date and dependency graph. They are not fresh 2.0.0 evidence. Native compilation, source tests, web rendering and screen-reader speech are separate claims."
           ],
           "links": [
             {
               "label": "Exact runtime lanes and desktop support lists",
               "href": "https://github.com/mikevocalz/NYC-Tron-UI/blob/main/docs/SUPPORT.md"
+            },
+            {
+              "label": "Spatial providers",
+              "href": "https://github.com/mikevocalz/NYC-Tron-UI/blob/main/docs/v2/spatial-platforms.md"
             }
           ]
         }
@@ -229,13 +238,108 @@
     {
       "slug": "migration",
       "title": "Migration",
-      "description": "Move between candidates: the editor-control import change, app state and platform contracts.",
+      "description": "Move an app to 2.0.0 from a v1 prerelease or from 0.1.0-alpha.4: install URLs, Expo SDK 59, the editor-control import change and what stays yours.",
       "sections": [
         {
-          "title": "From rc.2 to the standalone library candidate",
+          "title": "Upgrade to 2.0.0",
           "paragraphs": [
-            "Breaking: the owner moved the editor controls to Nitro Forge (decision D10, 2026-11-28). Replace each @nyc-tron/ui/components/forge/<path> import with @nitro-forge/editor-controls/<path>. The three precision helpers stayed in Tron: components/forge/inputs/precision, precision-scrubber-model and PrecisionScrubber are now components/shell/precision, precision-scrubber-model and PrecisionScrubber. docs/library/editor-controls-migration.json lists every removed subpath with its replacement. Every other public import path is unchanged.",
-            "Compare generated API snapshots, manifests and release checksum files before upgrading. Install the exact candidate’s core and UI archives together. Keep desktop adapter archives from their independently tested lanes.",
+            "No public export key was removed or renamed between v1.0.0-rc.3 and 2.0.0. Some subpaths gained extra platform conditions; existing targets are unchanged.",
+            "Change every @nyc-tron/* package in the same commit. Sibling packages are peer dependencies resolved from tarballs, so mixing 1.x and 2.0.0 tarballs is untested. Verify the new tarballs against the v2.0.0 SHA256SUMS as shown in the README. Your package manager records new integrity hashes in the lockfile.",
+            "Replace the tag and the version in every tarball URL:"
+          ],
+          "code": "- https://github.com/mikevocalz/NYC-Tron-UI/releases/download/v1.0.0-rc.3/nyc-tron-ui-1.0.0-rc.3.tgz\n+ https://github.com/mikevocalz/NYC-Tron-UI/releases/download/v2.0.0/nyc-tron-ui-2.0.0.tgz",
+          "links": [
+            {
+              "label": "README",
+              "href": "https://github.com/mikevocalz/NYC-Tron-UI/blob/main/README.md#installing-from-a-release"
+            }
+          ]
+        },
+        {
+          "title": "Move the app to Expo SDK 59",
+          "paragraphs": [
+            "2.0.0 targets Expo SDK 59 with React Native 0.89.1. The Expo-facing packages now require expo and @expo/ui ^59.0.0 where they declare them: expo-controls, native-controls, native-navigation, native-charts (optional), hardware-keys, platform-services and reserved-regions. platform-services also moves its optional expo-file-system peer to ^59.0.0. Upgrade the app to SDK 59 before installing the 2.0.0 tarballs."
+          ],
+          "links": []
+        },
+        {
+          "title": "New optional peers",
+          "paragraphs": [
+            "No required peer was added. These optional peers are new, and only the subpaths that import them need them:",
+            "@nyc-tron/ui: @tanstack/react-form ^1.33.6, solito ^5.0.0, expo-image ^59.0.0 and next ^16.5.3. packages/ui/README.md lists which subpaths need which optional peer.",
+            "@nyc-tron/native-controls: @nyc-tron/ui, zustand ^5.0.0 and react-native-svg >=15.16.1 <16.",
+            "@nyc-tron/native-charts: react-native-svg >=15.16.1 <16."
+          ],
+          "links": [
+            {
+              "label": "packages/ui/README.md",
+              "href": "https://github.com/mikevocalz/NYC-Tron-UI/blob/main/packages/ui/README.md"
+            }
+          ]
+        },
+        {
+          "title": "Editor controls moved to Nitro Forge (D10)",
+          "paragraphs": [
+            "This applies when you upgrade from v1.0.0-rc.2 or earlier. From v1.0.0-rc.3, @nyc-tron/ui no longer ships the 453 components/forge/* subpaths. The owner moved the editor controls to @nitro-forge/editor-controls in Nitro Forge (decision D10).",
+            "The rule is @nyc-tron/ui/components/forge/<path> to @nitro-forge/editor-controls/<path> for 450 subpaths. Three stayed in Tron under components/shell:",
+            "@nyc-tron/ui/components/forge/inputs/precision is now @nyc-tron/ui/components/shell/precision.",
+            "@nyc-tron/ui/components/forge/inputs/precision-scrubber-model is now @nyc-tron/ui/components/shell/precision-scrubber-model.",
+            "@nyc-tron/ui/components/forge/inputs/PrecisionScrubber is now @nyc-tron/ui/components/shell/PrecisionScrubber.",
+            "docs/library/editor-controls-migration.json lists all 453 removed subpaths with their replacements. Twenty general subpaths were added to @nyc-tron/ui at the same time, listed in D10. No other import path changed."
+          ],
+          "links": [
+            {
+              "label": "Nitro Forge",
+              "href": "https://github.com/mikevocalz/nitro-forge"
+            },
+            {
+              "label": "decision D10",
+              "href": "https://github.com/mikevocalz/NYC-Tron-UI/blob/main/docs/V1_DECISIONS.md#d10-editor-controls-move-to-nitro-forge"
+            },
+            {
+              "label": "docs/library/editor-controls-migration.json",
+              "href": "https://github.com/mikevocalz/NYC-Tron-UI/blob/main/docs/library/editor-controls-migration.json"
+            }
+          ]
+        },
+        {
+          "title": "Editor controls moved to Nitro Forge (D10): Find the imports to change",
+          "paragraphs": [
+            "Search the app for the old prefix, then change each import:"
+          ],
+          "code": "grep -rn \"@nyc-tron/ui/components/forge/\" src",
+          "links": []
+        },
+        {
+          "title": "Editor controls moved to Nitro Forge (D10): Change each import",
+          "paragraphs": [
+            "Replace the prefix and keep the rest of the path:"
+          ],
+          "code": "- import { LevelFader } from \"@nyc-tron/ui/components/forge/audio/LevelFader\";\n+ import { LevelFader } from \"@nitro-forge/editor-controls/audio/LevelFader\";",
+          "links": []
+        },
+        {
+          "title": "Editor controls moved to Nitro Forge (D10): Add Nitro Forge's package",
+          "paragraphs": [
+            "Add @nitro-forge/editor-controls to the app's dependencies, alongside @nyc-tron/ui (Forge's package imports Tron's general UI, so both are needed). Apps that render the Skia-based canvas and ink controls install react-native-skia for Forge's package; @nyc-tron/ui no longer declares it, nor expo-linear-gradient."
+          ],
+          "links": []
+        },
+        {
+          "title": "From 0.1.0-alpha.4",
+          "paragraphs": [
+            "Apart from the D10 removal above, no export key of any package was removed or retargeted between v0.1.0-alpha.4 and 2.0.0. 2.0.0 adds 80 export keys to @nyc-tron/ui (301 at alpha.4, of which 212 were components/forge/*; 169 at 2.0.0), plus the five spatial packages listed in the release archive inventory. This comparison covers export keys only, not the component props or function signatures behind unchanged keys."
+          ],
+          "links": [
+            {
+              "label": "release archive inventory",
+              "href": "https://github.com/mikevocalz/NYC-Tron-UI/blob/main/docs/v2/release-archives.md"
+            }
+          ]
+        },
+        {
+          "title": "What stays yours",
+          "paragraphs": [
             "Your app’s Zustand stores, imperative refs, authored navigation shell, window dimensions and XR scene geometry remain yours. An upgrade is not permission to change them."
           ],
           "links": []
@@ -243,9 +347,21 @@
         {
           "title": "Deprecations",
           "paragraphs": [
-            "Existing theme aliases remain accepted. A deprecation must name its replacement and migration path before removal. Stable API removal or type changes require a major release and an owner decision. Preview changes must be labelled in release notes."
+            "Existing theme aliases remain accepted. A deprecation must name its replacement and migration path before removal. Stable API removal or type changes require a major release and an owner decision."
           ],
           "links": []
+        },
+        {
+          "title": "License",
+          "paragraphs": [
+            "NYC-Tron original code is MIT. Ported files keep their upstream licenses, listed in THIRD_PARTY_NOTICES.md. If you bundle @nyc-tron/platform-services, keep the mediabunny MPL-2.0 notice."
+          ],
+          "links": [
+            {
+              "label": "THIRD_PARTY_NOTICES.md",
+              "href": "https://github.com/mikevocalz/NYC-Tron-UI/blob/main/THIRD_PARTY_NOTICES.md"
+            }
+          ]
         }
       ]
     },
@@ -255,32 +371,48 @@
       "description": "Changes by release and migration notes.",
       "sections": [
         {
-          "title": "v2 release candidate",
+          "title": "2.0.0 - 2026-12-19: Added",
           "paragraphs": [
-            "The candidate adds five spatial packages and adaptive layouts. Navigation preserves composed text input. Dialogs and popovers skip unavailable controls and return focus to the trigger when closed. Expo 59 runs in a separate test app."
-          ],
-          "links": []
-        },
-        {
-          "title": "v1.0.0-rc.3",
-          "paragraphs": [
-            "Editor controls moved to @nitro-forge/editor-controls. The precision helpers moved to components/shell. See the migration guide for import changes."
+            "Initial release of NYC-Tron UI. Every public component export is stable, through both the UI entry point and its individual import.",
+            "Choose the packages your app needs from 21 GitHub release archives, including five spatial provider packages. Check each download against SHA256SUMS.",
+            "Use the component catalog to check import paths, platform coverage and evidence before choosing a component."
           ],
           "links": [
             {
-              "label": "Release archives",
-              "href": "https://github.com/mikevocalz/NYC-Tron-UI/releases/tag/v1.0.0-rc.3"
+              "label": "2.0.0",
+              "href": "https://github.com/mikevocalz/NYC-Tron-UI/releases/tag/v2.0.0"
+            },
+            {
+              "label": "component catalog",
+              "href": "https://github.com/mikevocalz/NYC-Tron-UI/blob/main/docs/library/README.md"
             }
           ]
         },
         {
-          "title": "v1.0.0-rc.2",
+          "title": "2.0.0 - 2026-12-19: Changed",
           "paragraphs": [
-            "Published as sixteen GitHub Release tarballs with SHA256SUMS. The install path and candidate-specific evidence are recorded in the release and support documents."
+            "The site guides, llms/guides.txt and llms-full.txt are generated from the Markdown guides under docs/ (see website/guides.mjs), so there is one copy of each guide.",
+            "The agent component index moved from registry/ to agent-index/ (agent-index/components.json and agent-index/schema.json). Update any raw URL that pointed at registry/components.json.",
+            "r/registry.json is the only tracked copy of the shadcn registry index; the build input is generated during node tooling/registry/build-registry.mjs."
+          ],
+          "links": []
+        },
+        {
+          "title": "Earlier prereleases",
+          "paragraphs": [
+            "The v1.0.0 release candidates moved the editor controls to @nitro-forge/editor-controls (rc.3) and shipped sixteen archives (rc.2). The migration guide lists the import changes."
           ],
           "links": [
             {
-              "label": "Exact rc.2 release",
+              "label": "migration guide",
+              "href": "/guides/migration/"
+            },
+            {
+              "label": "v1.0.0-rc.3 release",
+              "href": "https://github.com/mikevocalz/NYC-Tron-UI/releases/tag/v1.0.0-rc.3"
+            },
+            {
+              "label": "v1.0.0-rc.2 release",
               "href": "https://github.com/mikevocalz/NYC-Tron-UI/releases/tag/v1.0.0-rc.2"
             }
           ]
@@ -356,14 +488,19 @@
     {
       "slug": "distribution",
       "title": "Distribution proposal",
-      "description": "Install published archives from GitHub Releases.",
+      "description": "Install published archives from GitHub Releases while the owner considers npm separately.",
       "sections": [
         {
           "title": "Recommendation",
           "paragraphs": [
-            "The v2 release requires 21 archives, including five spatial packages. All packages remain private on npm."
+            "Keep GitHub Release tarballs for 2.0.0. The release requires 21 archives, including five spatial packages; the release archive inventory lists them. Every package stays private on npm, and the release gates enforce that contract. npm distribution is an owner decision; this proposal publishes nothing."
           ],
-          "links": []
+          "links": [
+            {
+              "label": "release archive inventory",
+              "href": "https://github.com/mikevocalz/NYC-Tron-UI/blob/main/docs/v2/release-archives.md"
+            }
+          ]
         },
         {
           "title": "What npm would require",
