@@ -805,7 +805,7 @@
       "file": "dist/overlays.d.ts",
       "symbol": "CommandMenuItem",
       "signatures": [
-        "export type CommandMenuItem = Readonly<{\n    id: string;\n    label: string;\n    description?: string;\n    disabled?: boolean;\n    danger?: boolean;\n}>;"
+        "export type CommandMenuItem = Readonly<{\n    id: string;\n    label: string;\n    description?: string;\n    disabled?: boolean;\n    danger?: boolean;\n    checked?: boolean;\n    section?: string;\n}>;"
       ]
     },
     "@nyc-tron/core@2.0.0/dist/window-chrome.d.ts#TitleBarInsets": {
