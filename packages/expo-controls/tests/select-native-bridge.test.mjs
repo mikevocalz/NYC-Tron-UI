@@ -128,3 +128,16 @@ test('verified Expo modifiers attach help to the iOS and Android interactive ele
     'Travel mode. Choose a route');
   assert.equal(anchor.props.modifiers.find(entry => entry.name === 'testID').value, props.testID);
 });
+
+test('description and error are the canonical names; hint and errorText still work', () => {
+  for (const [extra, message, alert] of [
+    [{ description: 'Choose one' }, 'Choose one', false], [{ hint: 'Choose one' }, 'Choose one', false],
+    [{ error: 'Select a mode' }, 'Select a mode', true], [{ errorText: 'Select a mode' }, 'Select a mode', true],
+    [{ description: 'New', hint: 'Old' }, 'New', false], [{ error: 'New', errorText: 'Old' }, 'New', true],
+  ]) {
+    const [picker, shown] = Select({ ...props, ...extra }).props.children;
+    assert.equal(picker.props.accessibilityHint, message, JSON.stringify(extra));
+    assert.equal(shown.props.children, message);
+    assert.equal(shown.props.accessibilityRole === 'alert', alert);
+  }
+});

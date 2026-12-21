@@ -9,12 +9,28 @@ import {Switch} from "../forms/Switch.kit.tsx";
 import {InspectorPanelContext,InspectorSectionContext} from "./inspector-context.ts";
 import {matchingRowCount} from "./inspector-model.ts";
 
-/** Props for {@linkcode InspectorSection}. */
-export interface InspectorSectionProps extends Omit<ViewProps,"children"> {
-  title:string;
-  /** Controlled disclosure state. A search with matches inside shows the section open without changing it. */
-  expanded:boolean;
-  onExpandedChange:(expanded:boolean)=>void;
+/**
+ * The section's name: `label`, as on Collapsible. `title` is the deprecated
+ * older name; when both are given `label` wins.
+ */
+export type InspectorSectionNameProps=
+  | {/** Header text and the section's accessible name. */ label:string;/** @deprecated Use `label`. */ title?:string}
+  | {/** Header text and the section's accessible name. */ label?:string;/** @deprecated Use `label`. */ title:string};
+/**
+ * Controlled disclosure state: `open` and `onOpenChange`, as on Collapsible.
+ * `expanded` and `onExpandedChange` are the deprecated older names; when both
+ * are given the canonical ones win. A search with matches inside shows the
+ * section open without changing it.
+ */
+export type InspectorSectionOpenProps=
+  | {open:boolean;onOpenChange:(open:boolean)=>void;
+     /** @deprecated Use `open`. */ expanded?:boolean;/** @deprecated Use `onOpenChange`. */ onExpandedChange?:(expanded:boolean)=>void}
+  | {open?:boolean;onOpenChange?:(open:boolean)=>void;
+     /** @deprecated Use `open`. */ expanded:boolean;/** @deprecated Use `onOpenChange`. */ onExpandedChange:(expanded:boolean)=>void};
+/** Props for {@linkcode InspectorSection}: base props, a name and the open state. */
+export type InspectorSectionProps=InspectorSectionBaseProps&InspectorSectionNameProps&InspectorSectionOpenProps;
+/** Props of {@linkcode InspectorSection} other than its name and open state. */
+export interface InspectorSectionBaseProps extends Omit<ViewProps,"children"> {
   /** With `onEnabledChange`, a switch in the header turns the whole group on or off. */
   enabled?:boolean;
   onEnabledChange?:(enabled:boolean)=>void;
@@ -38,9 +54,15 @@ const EMPTY_REGISTRY=createStore(()=>({rows:{}}));
  * section with no matching row hides.
  */
 export function InspectorSection({
-  title,expanded,onExpandedChange,enabled,onEnabledChange,onReset,modified,children,className,unstyled=false,style,...rest
+  label,title:titleProp,open:openProp,onOpenChange,expanded:expandedProp,onExpandedChange:onExpandedChangeProp,
+  enabled,onEnabledChange,onReset,modified,children,className,unstyled=false,style,...rest
 }:InspectorSectionProps){
-  if(!title.trim()||title.length>512)throw new RangeError("Invalid inspector section title");
+  const title=label??titleProp;
+  const expanded=openProp??expandedProp;
+  const onExpandedChange=onOpenChange??onExpandedChangeProp;
+  if(typeof title!=="string"||!title.trim()||title.length>512)throw new RangeError("Invalid inspector section title");
+  if(typeof expanded!=="boolean"||typeof onExpandedChange!=="function")
+    throw new TypeError("InspectorSection needs open and onOpenChange");
   const styled=!unstyled;
   const id=useId();
   const panel=use(InspectorPanelContext);

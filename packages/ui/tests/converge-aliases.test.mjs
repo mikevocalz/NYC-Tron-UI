@@ -10,6 +10,7 @@ import ts from "@typescript/typescript6";
 const host = name => Object.assign(function HostComponent() {}, { displayName: name });
 const RN = new Proxy({
   Platform: { OS: "ios", select: options => options.ios ?? options.default },
+  useWindowDimensions: () => ({ width: 800, height: 600, scale: 1, fontScale: 1 }),
   I18nManager: { isRTL: false },
   StyleSheet: { flatten: style => Object.assign({}, ...[style].flat(Infinity).filter(Boolean)), create: styles => styles },
   AccessibilityInfo: { isReduceMotionEnabled: () => Promise.resolve(false), addEventListener: () => ({ remove() {} }) },
@@ -20,7 +21,7 @@ const element = (type, props, key) => ({ type, props, key });
 const react = {
   useState: init => [typeof init === "function" ? init() : init, () => {}],
   useRef: value => ({ current: value }), useEffect() {}, useLayoutEffect() {}, useMemo: fn => fn(),
-  useId: () => ":r0:", useSyncExternalStore: (subscribe, get) => get(), useCallback: fn => fn, use: () => undefined, createContext: value => ({ Provider: host("Provider"), value }),
+  useId: () => ":r0:", useSyncExternalStore: (subscribe, get) => get(), useCallback: fn => fn, use: context => context?.value, createContext: value => ({ Provider: host("Provider"), value }),
 };
 const external = new Map([
   ["react-native", RN],
@@ -39,6 +40,7 @@ export function load(url) {
   }).outputText;
   runInNewContext(code, { exports, console, require: id => {
     if (id.startsWith(".")) return load(new URL(id, url));
+    if (id.startsWith("@nyc-tron/core/")) return load(new URL("../../core/src/" + id.slice(15) + ".ts", import.meta.url));
     assert.ok(external.has(id), "unexpected runtime dependency: " + id);
     return external.get(id);
   } }, { filename: url.pathname });
@@ -158,4 +160,72 @@ test("StatusBar draws render progress with the shared ProgressBar", () => {
   const body = text("shell/StatusBar.tsx");
   assert.match(body, /<KitProgressBar accessibilityLabel=\{announcement\|\|"Rendering"\} value=\{percent\} indeterminate=\{percent===undefined\}/);
   assert.doesNotMatch(body, /accessibilityRole="progressbar"/);
+});
+
+const allText = node => {
+  if (node == null || typeof node === "boolean") return "";
+  if (typeof node === "string" || typeof node === "number") return String(node);
+  if (Array.isArray(node)) return node.map(allText).join("");
+  return allText(node.props?.children);
+};
+
+test("Select takes description and error, with hint and errorText as deprecated aliases", () => {
+  const { Select } = load(src("Select.tsx"));
+  const base = { label: "Mode", value: "a", onValueChange() {}, options: [{ value: "a", label: "Walk" }] };
+  for (const [extra, message, invalid] of [
+    [{ description: "Pick one" }, "Pick one", false], [{ hint: "Pick one" }, "Pick one", false],
+    [{ error: "Required" }, "Required", true], [{ errorText: "Required" }, "Required", true],
+    [{ description: "New", hint: "Old" }, "New", false], [{ error: "New", errorText: "Old" }, "New", true],
+  ]) {
+    const tree = Select({ ...base, ...extra });
+    const trigger = find(tree, n => n.props?.role === "combobox");
+    assert.equal(trigger.props.accessibilityHint, message, JSON.stringify(extra));
+    assert.equal(find(tree, n => n.props?.accessibilityRole === "alert") !== undefined, invalid);
+    assert.ok(allText(tree).includes(message));
+  }
+  assert.match(text("Select.tsx"), /@deprecated Use `description`[^]*@deprecated Use `error`/);
+});
+
+test("OptionPicker takes description, with hint as a deprecated alias", () => {
+  const { createOptionPicker } = load(src("forms/OptionPicker.shared.tsx"));
+  const OptionPicker = createOptionPicker({ Group: host("Group"), Item: host("Item") });
+  const base = { label: "Plan", options: [{ value: "a", label: "A" }], onValueChange() {} };
+  for (const [extra, shown] of [[{ description: "Pick" }, "Pick"], [{ hint: "Pick" }, "Pick"], [{ description: "New", hint: "Old" }, "New"], [{ error: "Bad", description: "Pick" }, "Bad"]]) {
+    const helper = find(OptionPicker({ ...base, ...extra }), n => n.type?.name === "HelperText");
+    assert.equal(helper.props.children, shown, JSON.stringify(extra));
+  }
+  assert.match(text("forms/OptionPicker.shared.tsx"), /@deprecated Use `description`/);
+});
+
+test("UnitInput takes description and an app error", () => {
+  const { UnitInput } = load(src("shell/UnitInput.tsx"));
+  const tree = UnitInput({ label: "Width", value: 10, onCommit() {}, description: "In pixels", error: "Too wide" });
+  const input = find(tree, n => n.type?.displayName === "TextInput");
+  assert.equal(input.props["aria-invalid"], true);
+  assert.equal(input.props["aria-describedby"], "unit-error-Width unit-description-Width");
+  assert.equal(input.props.accessibilityHint, "In pixels");
+  assert.ok(allText(tree).includes("Too wide") && allText(tree).includes("In pixels"));
+  const plain = find(UnitInput({ label: "Width", value: 10, onCommit() {} }), n => n.type?.displayName === "TextInput");
+  assert.equal(plain.props["aria-invalid"], false);
+  assert.equal(plain.props["aria-describedby"], undefined);
+  assert.equal(plain.props.accessibilityHint, undefined);
+});
+
+test("InspectorSection takes label, open and onOpenChange like Collapsible; old names still work", () => {
+  const { InspectorSection } = load(src("shell/InspectorSection.tsx"));
+  for (const props of [
+    { label: "Layer", open: true, onOpenChange: v => seen.push(v) },
+    { title: "Layer", expanded: true, onExpandedChange: v => seen.push(v) },
+    { label: "Layer", title: "Old", open: true, expanded: false, onOpenChange: v => seen.push(v), onExpandedChange: () => seen.push("old") },
+  ]) {
+    var seen = [];
+    const tree = InspectorSection({ ...props, children: null });
+    assert.equal(tree.props.accessibilityLabel, "Layer");
+    const header = find(tree, n => n.props?.accessibilityRole === "button" && n.props?.accessibilityLabel === "Layer");
+    assert.equal(header.props.accessibilityState.expanded, true);
+    assert.equal(header.props["aria-expanded"], true);
+  }
+  assert.throws(() => InspectorSection({ label: "Layer", children: null }), { name: "TypeError" });
+  assert.throws(() => InspectorSection({ open: true, onOpenChange() {}, children: null }), { name: "RangeError" });
+  assert.match(text("shell/InspectorSection.tsx"), /@deprecated Use `label`[^]*@deprecated Use `open`[^]*@deprecated Use `onOpenChange`/);
 });

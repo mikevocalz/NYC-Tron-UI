@@ -34,7 +34,13 @@ export interface SelectBaseProps extends Omit<ViewProps,"children"|"role"> {
   disabled?:boolean;
   /** Text shown when `value` matches no option. */
   placeholder?:string;
+  /** Help text under the field: a format, a limit or a consequence. */
+  description?:string;
+  /** What is wrong and how to fix it. Shown instead of the description and announced. */
+  error?:string;
+  /** @deprecated Use `description`, the name Field, TextField and OptionPicker share. */
   hint?:string;
+  /** @deprecated Use `error`, the name Field, TextField and OptionPicker share. */
   errorText?:string;
   className?:string;
   /** Additional app-owned classes for the visible caption. */
@@ -79,11 +85,14 @@ const optionLabel=(o:SelectOption)=>o.label??o.value;
  */
 export function Select(props:SelectProps){
   const {
-    label,value,onValueChange,disabled=false,placeholder="Choose…",hint,errorText,
+    label,value,onValueChange,disabled=false,placeholder="Choose…",
+    description:descriptionProp,error:errorProp,hint,errorText:errorTextProp,
     className,labelClassName,triggerClassName,unstyled=false,testID,options:_options,groups,
     accessibilityLabel,accessibilityHint,"aria-label":ariaLabel,...rest
   }=props;
   const options=selectOptions(props);
+  // The canonical names win over the deprecated ones.
+  const description=descriptionProp??hint,errorText=errorProp??errorTextProp;
   const styled=!unstyled,web=Platform.OS==="web";
   const qt=String(Platform.OS)==="qnx"||String(Platform.OS)==="marathon";
   const keyboard=web||qt;
@@ -136,7 +145,7 @@ export function Select(props:SelectProps){
   };
   const listId=id+"-list",optionId=(i:number)=>id+"-opt-"+i;
   const shown=selected?optionLabel(selected):placeholder;
-  const message=errorText??hint;
+  const message=errorText??description;
   const triggerLabel=ariaLabel??accessibilityLabel??label;
   const triggerHint=[accessibilityHint,message].filter((part,index,parts)=>part&&parts.indexOf(part)===index).join(". ")||undefined;
   const triggerKeyboard=keyboard?{onKeyDown,onBlur:hide}:{};
