@@ -248,7 +248,7 @@ ranges are unchanged. Major updates are left for a separate change.
 | pnpm | 12.30.1 | Bumped from 12.18.0; lockfile regenerated. |
 | TypeScript (workspace) | 7.1.2 | Bumped from 7.0.2. Generated declarations now print string literal types with double quotes. |
 | expo | 59.0.5 | Bumped from 59.0.0 with `expo-asset` 59.0.2, `expo-file-system` 59.0.3 and `expo-image` 59.0.4. npm still tags SDK 59 as `next`; these are patches inside the SDK the workspace already uses. |
-| @expo/ui | 59.0.0 | Hold 59.0.4. It adds nine Jetpack Compose exports (`BackHandler`, `ListDetailPaneScaffold`, `NavigationDrawerItem` and six drawer components) that need rows in [the coverage decisions](library/expo-ui-coverage-decisions.tsv) before the pinned Expo UI inventory can move. |
+| @expo/ui | 59.0.4 | Bumped from 59.0.0. Peer ranges stay `^59.0.0`. It adds nine Jetpack Compose exports, now rows in [the coverage decisions](library/expo-ui-coverage-decisions.tsv): the modal and permanent drawers, their sheets and `NavigationDrawerItem` map to `CollapsibleDrawer`; `DismissibleNavigationDrawer`, `DismissibleDrawerSheet` and `ListDetailPaneScaffold` are missing (no push-aside drawer mode and no list-detail navigator); `BackHandler` is upstream host infrastructure. The pinned Expo UI inventory moves to 59.0.4 (223 exports). |
 | react, react-dom | 19.3.0 | Hold 19.3.1. React Native 0.89.1 ships a renderer built from React 19.3.0 and Expo 59.0.5 bundles 19.3.0. |
 | @types/react | 19.3.4 | Bumped from 19.3.0. |
 | react-native-gesture-handler | 3.5.1 | Bumped from 3.5.0. Peer range stays `>=3.3.0 <4`. |
@@ -264,8 +264,8 @@ ranges are unchanged. Major updates are left for a separate change.
 
 The SDK 59 qualification consumers in `tooling/v2` now pin the same Expo
 59.0.5 cohort (`@expo/metro-config`, `expo-modules-autolinking` and
-`expo-router` 59.0.5, react-native-web 0.22.0, Worklets 0.14.2, uniwind
-1.14.1, gesture handler 3.5.1). The native results in
+`expo-router` 59.0.5, `@expo/ui` 59.0.4, react-native-web 0.22.0, Worklets
+0.14.2, uniwind 1.14.1, gesture handler 3.5.1). The native results in
 [the adapter qualification](v2/expo59-adapter-qualification.md) and
 [the UI supplement](v2/expo59-ui-supplement.md) were recorded with 59.0.0 and
 need a new run on these pins.

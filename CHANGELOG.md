@@ -12,5 +12,6 @@
 
 - The repository no longer installs `react-native-skia` or `expo-linear-gradient` for development or the native example; nothing in it imports them. Package peer ranges and runtime dependencies are unchanged.
 - Development, example and test dependencies move to the newest patch or minor release on their current major, including Expo SDK 59.0.5, TypeScript 7.1.2, pnpm 12.30.1, Playwright 1.66.1 and React Native Windows 0.85.4. Package peer ranges are unchanged. [Support](docs/SUPPORT.md#dependency-refresh-2026-12-21) lists each version and every hold.
+- Development and example installs use `@expo/ui` 59.0.4 (from 59.0.0); peer ranges stay `^59.0.0`. The [Expo UI coverage report](docs/library/expo-ui-coverage.json) now tracks 223 exports, including its nine new Jetpack Compose exports: the modal and permanent navigation drawers, their sheets and `NavigationDrawerItem` map to `CollapsibleDrawer`; the dismissible drawer, its sheet and `ListDetailPaneScaffold` are recorded as missing; `BackHandler` is upstream host infrastructure.
 
 [2.0.0]: https://github.com/mikevocalz/NYC-Tron-UI/releases/tag/v2.0.0

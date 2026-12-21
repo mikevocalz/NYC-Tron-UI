@@ -10,7 +10,7 @@ const nitro = '1.0.0-nightly.145.g8bde43445887';
 const typescript = '6.0.3';
 const pins = Object.freeze({
   expo: '59.0.5',
-  '@expo/ui': '59.0.0',
+  '@expo/ui': '59.0.4',
   '@expo/metro-config': '59.0.5',
   'expo-system-ui': '59.0.0',
   'expo-modules-autolinking': '59.0.5',
