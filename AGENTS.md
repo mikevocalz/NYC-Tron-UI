@@ -1,8 +1,5 @@
 # NYC-Tron UI — product and contribution rules
 
-First read the source layout skill from NYC-MON:
-`mikevocalz/nyc-mon/skills/mikevocalz-foldable-layouts/SKILL.md`, 2026-10-15
-revision, Git blob `d60f539b263863027ec7593ffaea38304ad1e5d8`.
 Read official Expo skills and relevant native platform API docs before making
 native changes. Preserve the existing Moyo and NYC-MON product contracts.
 
@@ -95,7 +92,8 @@ comment approving the exact version and SHA256SUMS for all release archives (21 
 
 The former program ledger URL is now a pinned pointer to Forge. Original
 records, validator and regression tests remain under the dated completion
-report archive. The standalone release gate reads `docs/library/components.json` and exact
+report archive in `internal/completion/`; `internal/` holds build-process
+records only and never ships ([internal/README.md](internal/README.md)). The standalone release gate reads `docs/library/components.json` and exact
 candidate evidence. The read-only historical reader lives inside the dated
 archive; Qt correspondence and archived program rows cannot block Tron release.
 Qt correspondence is a dated downstream case study, and the Forge import map
