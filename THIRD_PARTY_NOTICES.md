@@ -188,15 +188,15 @@ build carry Vico's notice with their other attributions. See
 
 ## Mediabunny (MPL-2.0)
 
-`packages/platform-services` imports unmodified Mediabunny 1.65.2 in its web
+`packages/platform-services` imports unmodified Mediabunny 1.66.8 in its web
 frame decoder. Mediabunny is licensed under the Mozilla Public License 2.0; the
 license text ships at `packages/platform-services/third-party/mediabunny/LICENSE`.
 The complete Source Code Form is available from the
-[npm source package](https://registry.npmjs.org/mediabunny/-/mediabunny-1.65.2.tgz)
+[npm source package](https://registry.npmjs.org/mediabunny/-/mediabunny-1.66.8.tgz)
 and at
-[upstream commit 173f6b70765fa3a6ffc1c82737514416fa559ef5](https://github.com/Vanilagy/mediabunny/tree/173f6b70765fa3a6ffc1c82737514416fa559ef5).
+[upstream commit 4a470008c6ec73c0ae614d7446e84374f78770ac](https://github.com/Vanilagy/mediabunny/tree/4a470008c6ec73c0ae614d7446e84374f78770ac).
 The npm archive's SHA512 integrity is
-`sha512-goZpibvo/5hkc/56WVNm93Ini+o7K4y8aXA20c/BN1B+m3L5aHQa8MTvO+S1APg/YI8kMILtrX6QCqUtxLW7bA==`.
+`sha512-/1FZuI/nWLOxvDSNTyTh5dYaVenQvAzfBm3c+jkVCiaPeuR1rSoEKS5plM8l8cJxp2TLD3BhNNtYVp4lHkh4Og==`.
 NYC-Tron imports the dependency and does not modify or copy its source.
 Consumers that bundle its executable code must retain its notices and this
 source-availability statement. The dependency closure also installs

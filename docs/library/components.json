@@ -50,11 +50,11 @@
   "inputs": [
     {
       "path": "docs/api-signatures.json",
-      "sha256": "a664cc0ce0574243fc8c71c97710dfdc7ab5def8e754bc6418d7ebb59fadafe2"
+      "sha256": "3dc103b63280fc5caacbc0e075d30607ae7bb007f8a6596ea1eb47222ddcf644"
     },
     {
       "path": "docs/api-signatures-windows.json",
-      "sha256": "6bec921c5ff011bfb1198004ee33fd8ae640f9a8601c769d0259908643bb98c0"
+      "sha256": "cd49bee2dd6eeb2b3531600ba6aff069b13b06d4c0e6324e5e9ba15e7e372de6"
     },
     {
       "path": "docs/api-signatures-macos.json",

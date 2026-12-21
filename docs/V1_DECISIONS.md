@@ -41,7 +41,7 @@ their accompanying license texts. The pack gate verifies declared notices and
 license files are actually present in the produced archives. Exact is a design
 reference; its Contract/Rust runtime is not copied into NYC-Tron.
 
-`@nyc-tron/platform-services` imports unmodified `mediabunny` 1.65.2 under
+`@nyc-tron/platform-services` imports unmodified `mediabunny` 1.66.8 under
 MPL-2.0. Its package contains the license and a source-availability statement
 with the exact npm archive, upstream commit, and integrity value. See
 [the dependency notice](../packages/platform-services/THIRD_PARTY.md) and
