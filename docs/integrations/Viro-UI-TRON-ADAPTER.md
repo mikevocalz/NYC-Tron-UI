@@ -50,7 +50,7 @@ The implemented mapping covers:
 
 The Viro dependency change adds explicit `primaryText`, `dangerText`, `successText`, and `warningText` roles for tone button labels and icons. The adapter derives readable black/white foregrounds for custom success/accent hex colors; a custom danger color must include its explicit `onDanger` token. Unsupported focus/info, density, motion and control metrics are reported rather than assigned misleading Viro meanings.
 
-ViroUI theme application is process-wide, not subtree-scoped. A consuming app must have one theme owner. Existing Viro External `PanelText` and QuickDraw paper defaults now use the active ViroUI theme; explicit per-component colors remain respected.
+ViroUI theme application is process-wide, not subtree-scoped. A consuming app must have one theme owner. Existing Viro External `PanelText` defaults to the active ViroUI text token. QuickDraw keeps its white paper default because its default ink is black; callers can set an explicit paper color when they also coordinate a contrasting ink palette.
 
 ### Spatial units
 
@@ -61,7 +61,7 @@ NYC-Tron's `cardRadius` is in CSS pixels; Viro's `SpatialPanel.cornerRadius` is 
 The current PRs do **not** implement all of the broader adapter vision below. These are follow-on work, not completed acceptance claims:
 
 1. Typed NYC-Tron component wrappers for Viro cards, text, buttons, toggles, sliders, dropdowns and progress controls.
-2. Adapters from validated `@nyc-tron/core/spatial` panel specs to Viro placement, anchors, readable distance and safe bounds.
+2. Adapt only fields actually present in the current validated `SpatialPanelSpec`. Depth, safe bounds and adaptive-layout constraints are not fields on that spec today; introduce a separately typed host input and validation contract before consuming those values.
 3. Lifecycle handling and tests for tracking loss, anchor loss, scene teardown and stale callbacks.
 4. Modality-aware input contracts for gaze, hand, controller, touch and keyboard, limited to actual target-platform capabilities.
 5. Themed HUD, settings and movable/resizable inspector examples.
@@ -85,5 +85,5 @@ Unsupported platform/prop combinations must fail closed or use an explicitly doc
 ## Upstream references
 
 - ViroReact UI kit: https://viro-community.readme.io/docs/viroui
-- ViroReact 3.5.0 release notes: https://viro-community.readme.io/changelog/viroreact-350-ui-kit-sound-effects-in-code-quest-hand-outlines-and-space-setup-and-60-fps-web-ar
+- ViroReact 3.5.0 release notes: https://viro-community.readme.io/changelog/viroreact-350-ui-kit-sound-effects-in-code-quest-hand-outlines-and-60-fps-web-ar
 - ViroReact repository: https://github.com/ReactVision/viro
