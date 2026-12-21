@@ -29,6 +29,7 @@ export interface KeyValueListProps extends Omit<ViewProps,"children"> {
   /**
    * Accepted so Forge's `surface="night"` call sites compile unchanged. Colors
    * follow the nearest scheme scope (`NightScope`), not this prop.
+   * @deprecated No effect. Wrap the list in `NightScope` for dark colors; drop the prop.
    */
   surface?:"page"|"night";
   className?:string;

@@ -79,7 +79,11 @@ The optional `renderRive` function accepts a consumer-owned Rive artboard
 adapter with named states; **no compiled `.riv` assets or Rive runtime**
 are included yet. No unconditional Rive dependency in basic components.
 
-`TronIcon` aliases the extracted `ForgeIcon` implementation. Nitro Forge
+`TronIcon` and `TronIconButton` are the component names; the implementation
+lives in `src/TronIcon.js`. `ForgeIcon`, `ForgeIconButton` and the `ForgeIcon*`
+types are deprecated aliases of the same component and types, kept so existing
+imports keep working. The `appearance` option is deprecated and has no effect;
+pass theme colors instead. Nitro Forge
 still ships its own `@nitro-forge/icons` copy until it becomes the re-export
 shim described in `docs/ICON_MIGRATION.md`; until then the two catalogs can
 diverge, and this package is the one to change.
@@ -95,7 +99,7 @@ right-rail placement for supported foldables.
 - User's `mikevocalz/nitro-forge`, draft PR #21,
   branch `feat/forge-icons-rive-universal-suite-2026-11-02`.
 - The initial `src/catalog.js`, `src/glyphs.js`, `src/state.js`,
-  `src/tokens.js`, `src/ForgeIcon.js`, tests and types were extracted
+  `src/tokens.js`, `src/ForgeIcon.js` (now `src/TronIcon.js`), tests and types were extracted
   from that branch. Subsequent renderer, declaration, test and artwork
   changes are authored in NYC-Tron; Git history records the boundary.
 - The `selection/move` outline was redrawn on November 5, 2026: the
