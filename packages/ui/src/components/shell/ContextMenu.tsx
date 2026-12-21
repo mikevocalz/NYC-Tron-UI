@@ -1,5 +1,5 @@
 import {useRef,useLayoutEffect,type ComponentRef,type ReactNode} from "react";
-import {Platform,Pressable,useWindowDimensions,type GestureResponderEvent,type PressableProps} from "react-native";
+import {Pressable,useWindowDimensions,type GestureResponderEvent,type PressableProps} from "react-native";
 import {createStore,type StoreApi} from "zustand/vanilla";
 import {useStore} from "zustand";
 import {CommandPopover,type CommandMenuItem} from "../overlays/CommandPopover.tsx";
