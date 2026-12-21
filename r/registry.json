@@ -285,7 +285,9 @@
           "NavigationRail",
           "NavigationRailProps",
           "NavigationShell",
-          "NavigationShellProps"
+          "NavigationShellProps",
+          "RailLayout",
+          "RailLayoutProps"
         ],
         "packageDocs": "llms/ui-components.txt",
         "peers": {
@@ -418,6 +420,7 @@
         "general components"
       ],
       "registryDependencies": [
+        "@nyc-tron/forms/Field",
         "@nyc-tron/styles"
       ],
       "files": [
@@ -1133,6 +1136,11 @@
           "path": "tooling/registry/stage/packages/ui/src/components/data/dashboard-actions-model.ts",
           "type": "registry:lib",
           "target": "@components/nyc-tron/ui/components/data/dashboard-actions-model.ts"
+        },
+        {
+          "path": "tooling/registry/stage/packages/ui/src/components/feedback/progress-model.ts",
+          "type": "registry:lib",
+          "target": "@components/nyc-tron/ui/components/feedback/progress-model.ts"
         }
       ],
       "meta": {
@@ -1173,6 +1181,11 @@
           "path": "tooling/registry/stage/packages/ui/src/components/data/dashboard-actions-model.ts",
           "type": "registry:lib",
           "target": "@components/nyc-tron/ui/components/data/dashboard-actions-model.ts"
+        },
+        {
+          "path": "tooling/registry/stage/packages/ui/src/components/feedback/progress-model.ts",
+          "type": "registry:lib",
+          "target": "@components/nyc-tron/ui/components/feedback/progress-model.ts"
         }
       ],
       "meta": {
@@ -2196,6 +2209,11 @@
           "target": "@components/nyc-tron/ui/components/data/dashboard-actions-model.ts"
         },
         {
+          "path": "tooling/registry/stage/packages/ui/src/components/feedback/progress-model.ts",
+          "type": "registry:lib",
+          "target": "@components/nyc-tron/ui/components/feedback/progress-model.ts"
+        },
+        {
           "path": "tooling/registry/stage/packages/ui/src/components/files/UploadManager.tsx",
           "type": "registry:ui",
           "target": "@components/nyc-tron/ui/components/files/UploadManager.tsx"
@@ -2542,7 +2560,7 @@
         "general components"
       ],
       "registryDependencies": [
-        "@nyc-tron/styles"
+        "@nyc-tron/forms/Switch"
       ],
       "files": [
         {
@@ -2555,12 +2573,91 @@
         "package": "@nyc-tron/ui",
         "subpath": "@nyc-tron/ui/components/forms/SettingSwitch",
         "exports": [
-          "SettingSwitch"
+          "SettingSwitch",
+          "SettingSwitchProps"
+        ],
+        "packageDocs": "llms/ui-forms.txt"
+      }
+    },
+    {
+      "name": "forms/Switch",
+      "type": "registry:ui",
+      "title": "Switch",
+      "description": "React Native source for @nyc-tron/ui/components/forms/Switch.",
+      "categories": [
+        "general components"
+      ],
+      "dependencies": [
+        "@expo/ui@^59.0.0"
+      ],
+      "registryDependencies": [
+        "@nyc-tron/forms/choice-keys",
+        "@nyc-tron/styles"
+      ],
+      "files": [
+        {
+          "path": "tooling/registry/stage/packages/ui/src/components/expo-ui-web-model.ts",
+          "type": "registry:lib",
+          "target": "@components/nyc-tron/ui/components/expo-ui-web-model.ts"
+        },
+        {
+          "path": "tooling/registry/stage/packages/ui/src/components/feedback/progress-model.ts",
+          "type": "registry:lib",
+          "target": "@components/nyc-tron/ui/components/feedback/progress-model.ts"
+        },
+        {
+          "path": "tooling/registry/stage/packages/ui/src/components/forms/Switch.kit.tsx",
+          "type": "registry:ui",
+          "target": "@components/nyc-tron/ui/components/forms/Switch.kit.tsx"
+        },
+        {
+          "path": "tooling/registry/stage/packages/ui/src/components/forms/Switch.native.tsx",
+          "type": "registry:ui",
+          "target": "@components/nyc-tron/ui/components/forms/Switch.native.tsx"
+        },
+        {
+          "path": "tooling/registry/stage/packages/ui/src/components/forms/Switch.tsx",
+          "type": "registry:ui",
+          "target": "@components/nyc-tron/ui/components/forms/Switch.tsx"
+        },
+        {
+          "path": "tooling/registry/stage/packages/ui/src/components/forms/Switch.types.ts",
+          "type": "registry:lib",
+          "target": "@components/nyc-tron/ui/components/forms/Switch.types.ts"
+        },
+        {
+          "path": "tooling/registry/stage/packages/ui/src/components/forms/WebToggleTarget.tsx",
+          "type": "registry:ui",
+          "target": "@components/nyc-tron/ui/components/forms/WebToggleTarget.tsx"
+        },
+        {
+          "path": "tooling/registry/stage/packages/ui/src/components/forms/toggle-model.ts",
+          "type": "registry:lib",
+          "target": "@components/nyc-tron/ui/components/forms/toggle-model.ts"
+        },
+        {
+          "path": "tooling/registry/stage/packages/ui/src/components/useWebAriaPatch.ts",
+          "type": "registry:lib",
+          "target": "@components/nyc-tron/ui/components/useWebAriaPatch.ts"
+        }
+      ],
+      "meta": {
+        "package": "@nyc-tron/ui",
+        "subpath": "@nyc-tron/ui/components/forms/Switch",
+        "exports": [
+          "Switch",
+          "SwitchProps",
+          "SwitchSize"
         ],
         "packageDocs": "llms/ui-forms.txt",
         "peers": {
+          "react": ">=19.0.0",
           "react-native": ">=0.88.0"
-        }
+        },
+        "optionalPeers": [
+          "@expo/ui"
+        ],
+        "requiresNativeRebuild": true
       }
     },
     {
@@ -4084,6 +4181,8 @@
           "NavigationRailProps",
           "NavigationShell",
           "NavigationShellProps",
+          "RailLayout",
+          "RailLayoutProps",
           "TextField",
           "TextFieldProps"
         ]
@@ -4327,7 +4426,7 @@
       "registryDependencies": [
         "@nyc-tron/Button",
         "@nyc-tron/feedback/ErrorMessage",
-        "@nyc-tron/forms/SettingSwitch",
+        "@nyc-tron/forms/Switch",
         "@nyc-tron/shell/find-replace-model",
         "@nyc-tron/shell/useOwnedAction",
         "@nyc-tron/styles"
@@ -4561,6 +4660,7 @@
         "zustand@^5.0.0"
       ],
       "registryDependencies": [
+        "@nyc-tron/forms/Switch",
         "@nyc-tron/shell/inspector-context",
         "@nyc-tron/shell/inspector-model",
         "@nyc-tron/styles"
@@ -4577,6 +4677,9 @@
         "subpath": "@nyc-tron/ui/components/shell/InspectorSection",
         "exports": [
           "InspectorSection",
+          "InspectorSectionBaseProps",
+          "InspectorSectionNameProps",
+          "InspectorSectionOpenProps",
           "InspectorSectionProps"
         ],
         "packageDocs": "llms/ui-shell.txt",
@@ -5118,6 +5221,21 @@
       ],
       "files": [
         {
+          "path": "tooling/registry/stage/packages/ui/src/components/feedback/ProgressBar.shared.tsx",
+          "type": "registry:ui",
+          "target": "@components/nyc-tron/ui/components/feedback/ProgressBar.shared.tsx"
+        },
+        {
+          "path": "tooling/registry/stage/packages/ui/src/components/feedback/ProgressBar.types.ts",
+          "type": "registry:lib",
+          "target": "@components/nyc-tron/ui/components/feedback/ProgressBar.types.ts"
+        },
+        {
+          "path": "tooling/registry/stage/packages/ui/src/components/feedback/progress-model.ts",
+          "type": "registry:lib",
+          "target": "@components/nyc-tron/ui/components/feedback/progress-model.ts"
+        },
+        {
           "path": "tooling/registry/stage/packages/ui/src/components/shell/StatusBar.tsx",
           "type": "registry:ui",
           "target": "@components/nyc-tron/ui/components/shell/StatusBar.tsx"
@@ -5155,11 +5273,27 @@
       "registryDependencies": [
         "@nyc-tron/Button",
         "@nyc-tron/feedback/ErrorMessage",
-        "@nyc-tron/shell/progress-model",
+        "@nyc-tron/feedback/Spinner",
+        "@nyc-tron/shell/job-feedback-model",
         "@nyc-tron/shell/useOwnedAction",
         "@nyc-tron/styles"
       ],
       "files": [
+        {
+          "path": "tooling/registry/stage/packages/ui/src/components/feedback/ProgressBar.shared.tsx",
+          "type": "registry:ui",
+          "target": "@components/nyc-tron/ui/components/feedback/ProgressBar.shared.tsx"
+        },
+        {
+          "path": "tooling/registry/stage/packages/ui/src/components/feedback/ProgressBar.types.ts",
+          "type": "registry:lib",
+          "target": "@components/nyc-tron/ui/components/feedback/ProgressBar.types.ts"
+        },
+        {
+          "path": "tooling/registry/stage/packages/ui/src/components/feedback/progress-model.ts",
+          "type": "registry:lib",
+          "target": "@components/nyc-tron/ui/components/feedback/progress-model.ts"
+        },
         {
           "path": "tooling/registry/stage/packages/ui/src/components/shell/ToastAndProgress.tsx",
           "type": "registry:ui",
@@ -5174,7 +5308,8 @@
           "ProgressJob",
           "ToastAndProgress",
           "ToastAndProgressProps",
-          "ToastMessage"
+          "ToastMessage",
+          "ToastMessageTone"
         ],
         "packageDocs": "llms/ui-shell.txt",
         "peers": {
@@ -5687,6 +5822,42 @@
       }
     },
     {
+      "name": "shell/job-feedback-model",
+      "type": "registry:lib",
+      "title": "shell job feedback model",
+      "description": "React Native source for @nyc-tron/ui/components/shell/job-feedback-model.",
+      "categories": [
+        "utility"
+      ],
+      "files": [
+        {
+          "path": "tooling/registry/stage/packages/ui/src/components/feedback/progress-model.ts",
+          "type": "registry:lib",
+          "target": "@components/nyc-tron/ui/components/feedback/progress-model.ts"
+        },
+        {
+          "path": "tooling/registry/stage/packages/ui/src/components/shell/job-feedback-model.ts",
+          "type": "registry:lib",
+          "target": "@components/nyc-tron/ui/components/shell/job-feedback-model.ts"
+        }
+      ],
+      "meta": {
+        "package": "@nyc-tron/ui",
+        "subpath": "@nyc-tron/ui/components/shell/job-feedback-model",
+        "exports": [
+          "JobAction",
+          "ProgressJob",
+          "ToastMessage",
+          "ToastMessageTone",
+          "isDangerTone",
+          "jobActionLabel",
+          "jobIsActive",
+          "jobPercent",
+          "validateFeedback"
+        ]
+      }
+    },
+    {
       "name": "shell/keyboard-map",
       "type": "registry:lib",
       "title": "shell keyboard map",
@@ -5837,6 +6008,9 @@
       "categories": [
         "utility"
       ],
+      "registryDependencies": [
+        "@nyc-tron/shell/job-feedback-model"
+      ],
       "files": [
         {
           "path": "tooling/registry/stage/packages/ui/src/components/shell/progress-model.ts",
@@ -5851,7 +6025,11 @@
           "JobAction",
           "ProgressJob",
           "ToastMessage",
+          "ToastMessageTone",
+          "isDangerTone",
           "jobActionLabel",
+          "jobIsActive",
+          "jobPercent",
           "validateFeedback"
         ]
       }
@@ -6066,6 +6244,11 @@
         "utility"
       ],
       "files": [
+        {
+          "path": "tooling/registry/stage/packages/ui/src/components/feedback/progress-model.ts",
+          "type": "registry:lib",
+          "target": "@components/nyc-tron/ui/components/feedback/progress-model.ts"
+        },
         {
           "path": "tooling/registry/stage/packages/ui/src/components/shell/status-model.ts",
           "type": "registry:lib",

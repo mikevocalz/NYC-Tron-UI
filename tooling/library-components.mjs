@@ -200,8 +200,7 @@ export function generateLibraryManifest({ rootDir = root, ts = loadCompiler(), s
     }
   }
   for (const name of owners.keys()) if (!coveredPackages.has(name)) fail('package is missing from signature inventory: ' + name);
-  // RailLayout is the new name of NavigationShell (same component), so it keeps the stable proposal.
-  const stableNames = new Set(['Button', 'Card', 'NavigationRail', 'NavigationShell', 'RailLayout', 'TextField']);
+  const stableNames = new Set(['Button', 'Card', 'NavigationRail', 'NavigationShell', 'TextField']);
   const entries = [...components.values()].map(entry => {
     entry.exposures.sort((a, b) => compare(a.importPath + '#' + a.symbol, b.importPath + '#' + b.symbol));
     const canonical = entry.exposures.find(e => e.subpath !== '.') ?? entry.exposures[0];

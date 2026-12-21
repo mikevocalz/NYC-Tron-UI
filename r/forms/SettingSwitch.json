@@ -4,12 +4,12 @@
   "title": "SettingSwitch",
   "description": "React Native source for @nyc-tron/ui/components/forms/SettingSwitch.",
   "registryDependencies": [
-    "@nyc-tron/styles"
+    "@nyc-tron/forms/Switch"
   ],
   "files": [
     {
       "path": "packages/ui/src/components/forms/SettingSwitch.tsx",
-      "content": "import {Pressable,Text,View} from \"react-native\";\nimport {joinClasses} from \"@/components/nyc-tron/ui/components/styles\";\n\n/**\n * Labeled on/off row shared by the canvas settings panels: a 44pt switch with\n * the label on the start side and the track on the end side (mirrored in RTL).\n */\nexport function SettingSwitch({label,on,onChange,disabled,styled,hint}:{\n  label:string;on:boolean;onChange:(on:boolean)=>void;disabled:boolean;styled:boolean;hint?:string|undefined;\n}){\n  return <Pressable role=\"switch\" aria-checked={on} accessibilityRole=\"switch\" accessibilityState={{checked:on,disabled}}\n    aria-label={label} accessibilityHint={hint} disabled={disabled} onPress={()=>onChange(!on)}\n    {...{className:joinClasses(styled&&\"rounded-control focus-visible:ring-2 focus-visible:ring-focus\")}}\n    style={{minHeight:44,flexDirection:\"row\",alignItems:\"center\",justifyContent:\"space-between\",gap:12,paddingHorizontal:4,opacity:disabled?0.5:1}}>\n    <Text {...{className:joinClasses(styled&&\"text-text text-sm\")}} style={{flexShrink:1}}>{label}</Text>\n    <View pointerEvents=\"none\" {...{className:joinClasses(styled&&\"border\",styled&&(on?\"bg-primary border-primary\":\"bg-surface-sunken border-border\"))}}\n      style={{width:40,height:24,borderRadius:12,padding:2,justifyContent:\"center\",alignItems:on?\"flex-end\":\"flex-start\"}}>\n      <View {...{className:joinClasses(styled&&(on?\"bg-on-primary\":\"bg-text-muted\"))}} style={{width:18,height:18,borderRadius:9}}/>\n    </View>\n  </Pressable>;\n}\n\n\n/*\nMIT License\n\nCopyright (c) 2026 NYC-Tron UI contributors\n\nPermission is hereby granted, free of charge, to any person obtaining a copy\nof this software and associated documentation files (the \"Software\"), to deal\nin the Software without restriction, including without limitation the rights\nto use, copy, modify, merge, publish, distribute, sublicense, and/or sell\ncopies of the Software, and to permit persons to whom the Software is\nfurnished to do so, subject to the following conditions:\n\nThe above copyright notice and this permission notice shall be included in all\ncopies or substantial portions of the Software.\n\nTHE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\nIMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,\nFITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE\nAUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER\nLIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,\nOUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE\nSOFTWARE.\n*/\n",
+      "content": "import {Switch} from \"@/components/nyc-tron/ui/components/forms/Switch.kit\";\n\n/** Props for {@linkcode SettingSwitch}. They map onto `Switch` props. */\nexport interface SettingSwitchProps {\n  /** Visible name at the start of the row. Maps to `Switch` `label`. */\n  label:string;\n  /** Maps to `Switch` `value`. */\n  on:boolean;\n  /** Maps to `Switch` `onValueChange`. */\n  onChange:(on:boolean)=>void;\n  disabled:boolean;\n  /** `false` maps to `Switch` `unstyled`. */\n  styled:boolean;\n  /** Maps to `accessibilityHint`. */\n  hint?:string|undefined;\n}\n\n/**\n * Labeled on/off row shared by settings panels: a 44pt row with the label on\n * the start side and the track on the end side (mirrored in RTL).\n *\n * It renders `Switch` through its portable kit implementation on every host,\n * so this subpath never loads Expo UI and keeps working on QNX and Marathon.\n * Role, checked state, Space/Enter on web and reduced motion come from\n * `Switch`.\n *\n * @deprecated Use `Switch` from `@nyc-tron/ui/components/forms/Switch`\n * (`on` -> `value`, `onChange` -> `onValueChange`, `styled={false}` ->\n * `unstyled`, `hint` -> `accessibilityHint`). `Switch` also uses the native\n * SwiftUI and Compose controls on iOS and Android.\n */\nexport function SettingSwitch({label,on,onChange,disabled,styled,hint}:SettingSwitchProps){\n  return <Switch label={label} value={on} onValueChange={onChange} disabled={disabled} unstyled={!styled}\n    accessibilityHint={hint} style={{paddingHorizontal:4}}/>;\n}\n\n\n/*\nMIT License\n\nCopyright (c) 2026 NYC-Tron UI contributors\n\nPermission is hereby granted, free of charge, to any person obtaining a copy\nof this software and associated documentation files (the \"Software\"), to deal\nin the Software without restriction, including without limitation the rights\nto use, copy, modify, merge, publish, distribute, sublicense, and/or sell\ncopies of the Software, and to permit persons to whom the Software is\nfurnished to do so, subject to the following conditions:\n\nThe above copyright notice and this permission notice shall be included in all\ncopies or substantial portions of the Software.\n\nTHE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\nIMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,\nFITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE\nAUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER\nLIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,\nOUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE\nSOFTWARE.\n*/\n",
       "type": "registry:ui",
       "target": "@components/nyc-tron/ui/components/forms/SettingSwitch.tsx"
     }
@@ -18,12 +18,10 @@
     "package": "@nyc-tron/ui",
     "subpath": "@nyc-tron/ui/components/forms/SettingSwitch",
     "exports": [
-      "SettingSwitch"
+      "SettingSwitch",
+      "SettingSwitchProps"
     ],
-    "packageDocs": "llms/ui-forms.txt",
-    "peers": {
-      "react-native": ">=0.88.0"
-    }
+    "packageDocs": "llms/ui-forms.txt"
   },
   "categories": [
     "general components"

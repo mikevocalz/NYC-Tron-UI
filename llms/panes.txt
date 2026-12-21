@@ -29,6 +29,7 @@ Props:
 - `inspectorConfig?: Omit<{ readonly open: boolean; readonly preferredWidth: number; readonly minWidth: number; }, "open"> | undefined`
 - `inspectorOpen?: boolean | undefined`
 - `isRTL?: boolean | undefined`
+- `labels?: Partial<PaneHostLabels> | undefined`
 - `master: React.ReactNode` (required)
 - `masterClassName?: string | undefined`
 - `masterConfig: Omit<{ readonly present: boolean; readonly openOnCompact?: boolean; readonly minWidth: number; readonly preferredWidth: number; readonly minHeight?: number; }, "openOnCompact">` (required)
@@ -89,6 +90,7 @@ Props:
 - `inspectorConfig?: Omit<{ readonly open: boolean; readonly preferredWidth: number; readonly minWidth: number; }, "open"> | undefined`
 - `inspectorOpen?: boolean | undefined`
 - `isRTL?: boolean | undefined`
+- `labels?: Partial<PaneHostLabels> | undefined`
 - `master: React.ReactNode` (required)
 - `masterClassName?: string | undefined`
 - `masterConfig: Omit<{ readonly present: boolean; readonly openOnCompact?: boolean; readonly minWidth: number; readonly preferredWidth: number; readonly minHeight?: number; }, "openOnCompact">` (required)

@@ -6002,7 +6002,7 @@
           "declarations": [
             {
               "snapshot": "docs/api-signatures.json",
-              "identity": "@nyc-tron/ui/dist/components/shell/PrecisionScrubber.d.ts#PrecisionScrubber"
+              "identity": "@nyc-tron/ui/dist/components/shell/NumericScrubField.d.ts#NumericScrubField"
             }
           ]
         }

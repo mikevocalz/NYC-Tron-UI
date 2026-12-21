@@ -1,12 +1,12 @@
 {
   "schemaVersion": 1,
   "sourceCommit": "6c944e66dfe7686324aa7fca9bd95ad0db1db5ff",
-  "exportProposalSha256": "a20389f356308e845039fedb014d9bfe10c283a7d347f1943ad456bc81501cb1",
+  "exportProposalSha256": "be4f48193f47e352a32ccac6afc5279a0b62fc708ded94b7dd633710394ec5f7",
   "summary": {
-    "exports": 214,
+    "exports": 218,
     "complete": 0,
-    "open": 214,
-    "openChecks": 2027
+    "open": 218,
+    "openChecks": 2075
   },
   "components": [
     {
@@ -582,6 +582,117 @@
       }
     },
     {
+      "id": "@nyc-tron/expo-controls/ContextMenu#NativeContextMenu",
+      "status": "open",
+      "checks": {
+        "platforms": {
+          "status": "open",
+          "reason": "NativeActionMenu with longPress on mobile; shared shell ContextMenu on web.",
+          "evidence": [
+            "packages/expo-controls/src/components/ContextMenu.native.tsx",
+            "packages/expo-controls/src/components/ContextMenu.web.tsx",
+            "packages/expo-controls/src/components/ContextMenu.types.ts",
+            "NativeActionMenu with longPress on mobile; shared shell ContextMenu on web."
+          ]
+        },
+        "api": {
+          "status": "open",
+          "reason": "No ref/style/className or controlled open surface. testID contract differs by wrapper.",
+          "evidence": [
+            "packages/expo-controls/src/components/ContextMenu.native.tsx",
+            "packages/expo-controls/src/components/ContextMenu.web.tsx",
+            "packages/expo-controls/src/components/ContextMenu.types.ts"
+          ]
+        },
+        "states": {
+          "status": "open",
+          "reason": "Disabled, checked and destructive data modeled. Match long press and disabled/checked/expanded semantics across both forms.",
+          "evidence": [
+            "packages/expo-controls/src/components/ContextMenu.native.tsx",
+            "packages/expo-controls/src/components/ContextMenu.web.tsx",
+            "packages/expo-controls/src/components/ContextMenu.types.ts"
+          ]
+        },
+        "sizesAndVariants": {
+          "status": "open",
+          "reason": "Uses underlying menu styling with fixed spacing; no token sizing API.",
+          "evidence": [
+            "packages/expo-controls/src/components/ContextMenu.native.tsx",
+            "packages/expo-controls/src/components/ContextMenu.web.tsx",
+            "packages/expo-controls/src/components/ContextMenu.types.ts"
+          ]
+        },
+        "theming": {
+          "status": "open",
+          "reason": "Light/dark or inherited appearance exists. No per-state measured 4.5:1 contrast and no forced-colors/high-contrast result for this export.",
+          "evidence": [
+            "packages/expo-controls/tests/native-appearance.test.mjs",
+            "packages/ui/tests/browser/v2-catalog.spec.mjs"
+          ]
+        },
+        "accessibility": {
+          "status": "open",
+          "reason": "Web owner supports right-click and keyboard. Need exact adapter focus/restoration and 44pt coverage, native keyboard equivalents where supported, RTL and reduced motion.",
+          "evidence": [
+            "packages/expo-controls/src/components/ContextMenu.native.tsx",
+            "packages/expo-controls/src/components/ContextMenu.web.tsx",
+            "packages/expo-controls/src/components/ContextMenu.types.ts",
+            "packages/expo-controls/tests/controls.test.mjs",
+            "packages/ui/tests/browser/v2-catalog.spec.mjs",
+            "packages/ui/tests/browser/shell-commands.spec.mjs"
+          ]
+        },
+        "composition": {
+          "status": "open",
+          "reason": "No imperative control. Prove nested modal-route presentation and scroll/keyboard behavior.",
+          "evidence": [
+            "packages/expo-controls/src/components/ContextMenu.native.tsx",
+            "packages/expo-controls/src/components/ContextMenu.web.tsx",
+            "packages/expo-controls/src/components/ContextMenu.types.ts"
+          ]
+        },
+        "spatial": {
+          "status": "open",
+          "reason": "New name of ContextMenu (same component). The recorded evidence names ContextMenu, not this export; record it again under this name. Earlier result: The installed export rendered under SpatialEntry through entry, pause, resume and exit with the WebXR provider and an emulated session. Headset behavior remains untested.",
+          "evidence": [
+            "docs/library/evidence.json",
+            "docs/library/evidence/v2-packed-browser/xr-mounts.json"
+          ]
+        },
+        "tests": {
+          "status": "open",
+          "reason": "Shared menu model and shell rendered tests exist, but public Expo adapter needs exact interaction and dismissal assertions.",
+          "evidence": [
+            "packages/expo-controls/tests/controls.test.mjs",
+            "packages/ui/tests/browser/v2-catalog.spec.mjs",
+            "packages/ui/tests/browser/shell-commands.spec.mjs"
+          ]
+        },
+        "docs": {
+          "status": "open",
+          "reason": "Chromium rendered the page and the typed example passed declaration checks. Verify the example in its intended runtime.",
+          "evidence": [
+            "docs/library/documentation.json#/components/expo-controls-contextmenu-8398d1d091/",
+            "llms/expo-controls.txt",
+            "skills/nyc-tron-ui/references/components.md",
+            "website/tests/browser/docs.spec.mjs"
+          ]
+        },
+        "kitchenSink": {
+          "status": "open",
+          "reason": "Referenced examples are outside the kitchen sink. No kitchen-sink screen demonstrates every applicable state."
+        },
+        "evidence": {
+          "status": "open",
+          "reason": "New name of ContextMenu (same component). The recorded evidence names ContextMenu, not this export; record it again under this name. Earlier result: Chromium observed this installed export identity in a rendered React tree. Shared aliases can match the same instance. Interaction evidence remains separate.",
+          "evidence": [
+            "docs/library/evidence.json",
+            "docs/library/evidence/v2-packed-browser/mounts.json"
+          ]
+        }
+      }
+    },
+    {
       "id": "@nyc-tron/expo-controls/FindReplacePopover#FindReplacePopover",
       "status": "open",
       "checks": {
@@ -799,6 +910,117 @@
           "evidence": [
             "docs/library/evidence.json",
             "https://github.com/mikevocalz/NYC-Tron-UI/actions/runs/49337188428"
+          ]
+        }
+      }
+    },
+    {
+      "id": "@nyc-tron/expo-controls/NativeContextMenu#NativeContextMenu",
+      "status": "open",
+      "checks": {
+        "platforms": {
+          "status": "open",
+          "reason": "NativeActionMenu with longPress on mobile; shared shell ContextMenu on web.",
+          "evidence": [
+            "packages/expo-controls/src/components/ContextMenu.native.tsx",
+            "packages/expo-controls/src/components/ContextMenu.web.tsx",
+            "packages/expo-controls/src/components/ContextMenu.types.ts",
+            "NativeActionMenu with longPress on mobile; shared shell ContextMenu on web."
+          ]
+        },
+        "api": {
+          "status": "open",
+          "reason": "No ref/style/className or controlled open surface. testID contract differs by wrapper.",
+          "evidence": [
+            "packages/expo-controls/src/components/ContextMenu.native.tsx",
+            "packages/expo-controls/src/components/ContextMenu.web.tsx",
+            "packages/expo-controls/src/components/ContextMenu.types.ts"
+          ]
+        },
+        "states": {
+          "status": "open",
+          "reason": "Disabled, checked and destructive data modeled. Match long press and disabled/checked/expanded semantics across both forms.",
+          "evidence": [
+            "packages/expo-controls/src/components/ContextMenu.native.tsx",
+            "packages/expo-controls/src/components/ContextMenu.web.tsx",
+            "packages/expo-controls/src/components/ContextMenu.types.ts"
+          ]
+        },
+        "sizesAndVariants": {
+          "status": "open",
+          "reason": "Uses underlying menu styling with fixed spacing; no token sizing API.",
+          "evidence": [
+            "packages/expo-controls/src/components/ContextMenu.native.tsx",
+            "packages/expo-controls/src/components/ContextMenu.web.tsx",
+            "packages/expo-controls/src/components/ContextMenu.types.ts"
+          ]
+        },
+        "theming": {
+          "status": "open",
+          "reason": "Light/dark or inherited appearance exists. No per-state measured 4.5:1 contrast and no forced-colors/high-contrast result for this export.",
+          "evidence": [
+            "packages/expo-controls/tests/native-appearance.test.mjs",
+            "packages/ui/tests/browser/v2-catalog.spec.mjs"
+          ]
+        },
+        "accessibility": {
+          "status": "open",
+          "reason": "Web owner supports right-click and keyboard. Need exact adapter focus/restoration and 44pt coverage, native keyboard equivalents where supported, RTL and reduced motion.",
+          "evidence": [
+            "packages/expo-controls/src/components/ContextMenu.native.tsx",
+            "packages/expo-controls/src/components/ContextMenu.web.tsx",
+            "packages/expo-controls/src/components/ContextMenu.types.ts",
+            "packages/expo-controls/tests/controls.test.mjs",
+            "packages/ui/tests/browser/v2-catalog.spec.mjs",
+            "packages/ui/tests/browser/shell-commands.spec.mjs"
+          ]
+        },
+        "composition": {
+          "status": "open",
+          "reason": "No imperative control. Prove nested modal-route presentation and scroll/keyboard behavior.",
+          "evidence": [
+            "packages/expo-controls/src/components/ContextMenu.native.tsx",
+            "packages/expo-controls/src/components/ContextMenu.web.tsx",
+            "packages/expo-controls/src/components/ContextMenu.types.ts"
+          ]
+        },
+        "spatial": {
+          "status": "open",
+          "reason": "New name of ContextMenu (same component). The recorded evidence names ContextMenu, not this export; record it again under this name. Earlier result: The installed export rendered under SpatialEntry through entry, pause, resume and exit with the WebXR provider and an emulated session. Headset behavior remains untested.",
+          "evidence": [
+            "docs/library/evidence.json",
+            "docs/library/evidence/v2-packed-browser/xr-mounts.json"
+          ]
+        },
+        "tests": {
+          "status": "open",
+          "reason": "Shared menu model and shell rendered tests exist, but public Expo adapter needs exact interaction and dismissal assertions.",
+          "evidence": [
+            "packages/expo-controls/tests/controls.test.mjs",
+            "packages/ui/tests/browser/v2-catalog.spec.mjs",
+            "packages/ui/tests/browser/shell-commands.spec.mjs"
+          ]
+        },
+        "docs": {
+          "status": "open",
+          "reason": "Chromium rendered the page and the typed example passed declaration checks. Verify the example in its intended runtime.",
+          "evidence": [
+            "docs/library/documentation.json#/components/expo-controls-contextmenu-8398d1d091/",
+            "llms/expo-controls.txt",
+            "skills/nyc-tron-ui/references/components.md",
+            "website/tests/browser/docs.spec.mjs"
+          ]
+        },
+        "kitchenSink": {
+          "status": "open",
+          "reason": "Referenced examples are outside the kitchen sink. No kitchen-sink screen demonstrates every applicable state."
+        },
+        "evidence": {
+          "status": "open",
+          "reason": "New name of ContextMenu (same component). The recorded evidence names ContextMenu, not this export; record it again under this name. Earlier result: Chromium observed this installed export identity in a rendered React tree. Shared aliases can match the same instance. Interaction evidence remains separate.",
+          "evidence": [
+            "docs/library/evidence.json",
+            "docs/library/evidence/v2-packed-browser/mounts.json"
           ]
         }
       }
@@ -5341,6 +5563,116 @@
       }
     },
     {
+      "id": "@nyc-tron/ui#RailLayout",
+      "status": "open",
+      "checks": {
+        "platforms": {
+          "status": "open",
+          "reason": "Shared export target on web and native; source does not expose separate .native/.web targets at this public subpath. Need an applicability decision and Expo UI equivalent check.",
+          "evidence": [
+            "packages/ui/src/components/NavigationRail.tsx"
+          ]
+        },
+        "api": {
+          "status": "open",
+          "reason": "The shell owns physical edge placement and forwards its ref. Confirm that root style overrides and testID stay on the same element on native hosts.",
+          "evidence": [
+            "packages/ui/src/components/NavigationRail.tsx",
+            "packages/ui/src/components/NavigationRail.tsx:17",
+            "packages/ui/src/components/NavigationRail.tsx:30",
+            "packages/ui/src/components/NavigationRail.tsx:49"
+          ]
+        },
+        "states": {
+          "status": "open",
+          "reason": "Source state tokens are not a state matrix. Identify applicable states for this export and assert each in a mounted host.",
+          "evidence": [
+            "packages/ui/src/components/NavigationRail.tsx:12",
+            "packages/ui/src/components/NavigationRail.tsx:46",
+            "packages/ui/src/components/NavigationRail.tsx:50",
+            "packages/ui/src/components/NavigationRail.tsx:53",
+            "packages/ui/src/components/NavigationRail.tsx:54"
+          ]
+        },
+        "sizesAndVariants": {
+          "status": "open",
+          "reason": "Verify each supported size and variant reads app tokens and audit direct style literals; absence of raw color hits does not establish token compliance.",
+          "evidence": [
+            "packages/ui/src/components/NavigationRail.tsx"
+          ]
+        },
+        "theming": {
+          "status": "open",
+          "reason": "Need measured text/background contrast in light, dark and high contrast for this export's applicable states; source token names and shared axe suites are not a measured full matrix.",
+          "evidence": [
+            "packages/ui/src/components/NavigationRail.tsx:38",
+            "packages/ui/src/components/NavigationRail.tsx:39",
+            "packages/ui/src/components/NavigationRail.tsx:71"
+          ]
+        },
+        "accessibility": {
+          "status": "open",
+          "reason": "The shell inherits direction unless explicitly overridden. Check live RTL changes and focus order with native assistive technology on both physical edges.",
+          "evidence": [
+            "packages/ui/src/components/NavigationRail.tsx:43",
+            "packages/ui/src/components/NavigationRail.tsx:51",
+            "packages/ui/src/components/NavigationRail.tsx:52",
+            "packages/ui/src/components/NavigationRail.tsx:53",
+            "packages/ui/src/components/NavigationRail.tsx:54",
+            "packages/ui/src/components/NavigationRail.tsx:55",
+            "packages/ui/src/components/NavigationRail.tsx:64"
+          ]
+        },
+        "composition": {
+          "status": "open",
+          "reason": "No known overlay or scroll-container contract from the export role; confirm applicability rather than treating no evidence as a pass."
+        },
+        "spatial": {
+          "status": "open",
+          "reason": "New name of NavigationShell (same component). The recorded evidence names NavigationShell, not this export; record it again under this name. Earlier result: The installed export rendered under SpatialEntry through entry, pause, resume and exit with the WebXR provider and an emulated session. Headset behavior remains untested.",
+          "evidence": [
+            "docs/library/evidence.json",
+            "docs/library/evidence/v2-packed-browser/xr-mounts.json"
+          ]
+        },
+        "tests": {
+          "status": "open",
+          "reason": "New name of NavigationShell (same component). The recorded evidence names NavigationShell, not this export; record it again under this name. Earlier result: The unit fixture checked child order for both edges and text directions. Chromium measured the physical rail position and verified that the draft survived edge and direction changes.",
+          "evidence": [
+            "tooling/kitchen-sink/unit-fixture.tsx",
+            "tooling/kitchen-sink/web-proof.mjs",
+            "docs/library/evidence.json",
+            "https://github.com/mikevocalz/NYC-Tron-UI/actions/runs/49738720788/job/153226946306"
+          ]
+        },
+        "docs": {
+          "status": "open",
+          "reason": "New name of NavigationShell (same component). The recorded evidence names NavigationShell, not this export; record it again under this name. Earlier result: The page includes a rendered example and declaration-derived props. The skill index resolves this export to the group guide.",
+          "evidence": [
+            "docs/library/documentation.json#/components/ui-navigationshell-ef429ac266/",
+            "llms/ui-components.txt",
+            "skills/nyc-tron-ui/references/components.md",
+            "website/tests/browser/docs.spec.mjs"
+          ]
+        },
+        "kitchenSink": {
+          "status": "open",
+          "reason": "Existing fixture shows explicit direction, both physical edges and draft; no inherited RTL case. Check all applicable contract states.",
+          "evidence": [
+            "examples/kitchen-sink/fixtures.tsx"
+          ]
+        },
+        "evidence": {
+          "status": "open",
+          "reason": "New name of NavigationShell (same component). The recorded evidence names NavigationShell, not this export; record it again under this name. Earlier result: Installed Expo 58 kitchen sink on Chromium, iOS simulator and Android emulator. The browser entry identifies the tested archive set. Release evidence is collected separately.",
+          "evidence": [
+            "docs/library/evidence.json",
+            "https://github.com/mikevocalz/NYC-Tron-UI/actions/runs/49337188367"
+          ]
+        }
+      }
+    },
+    {
       "id": "@nyc-tron/ui#TextField",
       "status": "open",
       "checks": {
@@ -6615,6 +6947,116 @@
           "reason": "Installed Expo 58 kitchen sink on Chromium, iOS simulator and Android emulator. The browser entry identifies the tested archive set. Release evidence is collected separately.",
           "execution": "browser",
           "commit": "3556efbf71cfea5e2532ba04cec8d63cb6000ce2",
+          "evidence": [
+            "docs/library/evidence.json",
+            "https://github.com/mikevocalz/NYC-Tron-UI/actions/runs/49337188367"
+          ]
+        }
+      }
+    },
+    {
+      "id": "@nyc-tron/ui/components/NavigationRail#RailLayout",
+      "status": "open",
+      "checks": {
+        "platforms": {
+          "status": "open",
+          "reason": "Shared export target on web and native; source does not expose separate .native/.web targets at this public subpath. Need an applicability decision and Expo UI equivalent check.",
+          "evidence": [
+            "packages/ui/src/components/NavigationRail.tsx"
+          ]
+        },
+        "api": {
+          "status": "open",
+          "reason": "The shell owns physical edge placement and forwards its ref. Confirm that root style overrides and testID stay on the same element on native hosts.",
+          "evidence": [
+            "packages/ui/src/components/NavigationRail.tsx",
+            "packages/ui/src/components/NavigationRail.tsx:17",
+            "packages/ui/src/components/NavigationRail.tsx:30",
+            "packages/ui/src/components/NavigationRail.tsx:49"
+          ]
+        },
+        "states": {
+          "status": "open",
+          "reason": "Source state tokens are not a state matrix. Identify applicable states for this export and assert each in a mounted host.",
+          "evidence": [
+            "packages/ui/src/components/NavigationRail.tsx:12",
+            "packages/ui/src/components/NavigationRail.tsx:46",
+            "packages/ui/src/components/NavigationRail.tsx:50",
+            "packages/ui/src/components/NavigationRail.tsx:53",
+            "packages/ui/src/components/NavigationRail.tsx:54"
+          ]
+        },
+        "sizesAndVariants": {
+          "status": "open",
+          "reason": "Verify each supported size and variant reads app tokens and audit direct style literals; absence of raw color hits does not establish token compliance.",
+          "evidence": [
+            "packages/ui/src/components/NavigationRail.tsx"
+          ]
+        },
+        "theming": {
+          "status": "open",
+          "reason": "Need measured text/background contrast in light, dark and high contrast for this export's applicable states; source token names and shared axe suites are not a measured full matrix.",
+          "evidence": [
+            "packages/ui/src/components/NavigationRail.tsx:38",
+            "packages/ui/src/components/NavigationRail.tsx:39",
+            "packages/ui/src/components/NavigationRail.tsx:71"
+          ]
+        },
+        "accessibility": {
+          "status": "open",
+          "reason": "The shell inherits direction unless explicitly overridden. Check live RTL changes and focus order with native assistive technology on both physical edges.",
+          "evidence": [
+            "packages/ui/src/components/NavigationRail.tsx:43",
+            "packages/ui/src/components/NavigationRail.tsx:51",
+            "packages/ui/src/components/NavigationRail.tsx:52",
+            "packages/ui/src/components/NavigationRail.tsx:53",
+            "packages/ui/src/components/NavigationRail.tsx:54",
+            "packages/ui/src/components/NavigationRail.tsx:55",
+            "packages/ui/src/components/NavigationRail.tsx:64"
+          ]
+        },
+        "composition": {
+          "status": "open",
+          "reason": "No known overlay or scroll-container contract from the export role; confirm applicability rather than treating no evidence as a pass."
+        },
+        "spatial": {
+          "status": "open",
+          "reason": "New name of NavigationShell (same component). The recorded evidence names NavigationShell, not this export; record it again under this name. Earlier result: The installed export rendered under SpatialEntry through entry, pause, resume and exit with the WebXR provider and an emulated session. Headset behavior remains untested.",
+          "evidence": [
+            "docs/library/evidence.json",
+            "docs/library/evidence/v2-packed-browser/xr-mounts.json"
+          ]
+        },
+        "tests": {
+          "status": "open",
+          "reason": "New name of NavigationShell (same component). The recorded evidence names NavigationShell, not this export; record it again under this name. Earlier result: The unit fixture checked child order for both edges and text directions. Chromium measured the physical rail position and verified that the draft survived edge and direction changes.",
+          "evidence": [
+            "tooling/kitchen-sink/unit-fixture.tsx",
+            "tooling/kitchen-sink/web-proof.mjs",
+            "docs/library/evidence.json",
+            "https://github.com/mikevocalz/NYC-Tron-UI/actions/runs/49738720788/job/153226946306"
+          ]
+        },
+        "docs": {
+          "status": "open",
+          "reason": "New name of NavigationShell (same component). The recorded evidence names NavigationShell, not this export; record it again under this name. Earlier result: The page includes a rendered example and declaration-derived props. The skill index resolves this export to the group guide.",
+          "evidence": [
+            "docs/library/documentation.json#/components/ui-navigationshell-7c56ed3ba7/",
+            "llms/ui-components.txt",
+            "skills/nyc-tron-ui/references/components.md",
+            "website/tests/browser/docs.spec.mjs"
+          ]
+        },
+        "kitchenSink": {
+          "status": "open",
+          "reason": "Existing fixture shows explicit direction, both physical edges and draft; no inherited RTL case. Check all applicable contract states.",
+          "evidence": [
+            "examples/kitchen-sink/fixtures.tsx"
+          ]
+        },
+        "evidence": {
+          "status": "open",
+          "reason": "New name of NavigationShell (same component). The recorded evidence names NavigationShell, not this export; record it again under this name. Earlier result: Installed Expo 58 kitchen sink on Chromium, iOS simulator and Android emulator. The browser entry identifies the tested archive set. Release evidence is collected separately.",
           "evidence": [
             "docs/library/evidence.json",
             "https://github.com/mikevocalz/NYC-Tron-UI/actions/runs/49337188367"

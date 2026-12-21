@@ -91,12 +91,12 @@
       "default": "./dist/components/ContextMenu.web.js"
     },
     "./NativeContextMenu": {
-      "types": "./dist/components/ContextMenu.web.d.ts",
-      "qnx": "./dist/components/ContextMenu.web.js",
-      "marathon": "./dist/components/ContextMenu.web.js",
-      "browser": "./dist/components/ContextMenu.web.js",
-      "react-native": "./dist/components/ContextMenu.native.js",
-      "default": "./dist/components/ContextMenu.web.js"
+      "types": "./dist/components/NativeContextMenu.web.d.ts",
+      "qnx": "./dist/components/NativeContextMenu.web.js",
+      "marathon": "./dist/components/NativeContextMenu.web.js",
+      "browser": "./dist/components/NativeContextMenu.web.js",
+      "react-native": "./dist/components/NativeContextMenu.native.js",
+      "default": "./dist/components/NativeContextMenu.web.js"
     },
     "./menu-model": {
       "types": "./dist/components/menu-model.d.ts",

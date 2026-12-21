@@ -133,7 +133,7 @@ import { ContextMenu } from "@nyc-tron/ui/components/shell/ContextMenu";
 Props:
 - `children: React.ReactNode` (required)
 - `disabled?: boolean | undefined`: Whether the press behavior is disabled.
-- `items: readonly Readonly<{ id: string; label: string; description?: string; disabled?: boolean; danger?: boolean; }>[]` (required)
+- `items: readonly Readonly<{ id: string; label: string; description?: string; disabled?: boolean; danger?: boolean; checked?: boolean; section?: string; }>[]` (required)
 - `label: string` (required)
 - `onOpen?: ((source: ContextMenuSource) => void) | undefined`
 - `onSelect: (id: string) => void` (required)
@@ -562,12 +562,15 @@ Props:
 - `children: React.ReactNode` (required)
 - `className?: string | undefined`
 - `enabled?: boolean | undefined`
-- `expanded: boolean` (required)
+- `expanded?: boolean | undefined`
+- `label?: string | undefined`
 - `modified?: boolean | undefined`
 - `onEnabledChange?: ((enabled: boolean) => void) | undefined`
-- `onExpandedChange: (expanded: boolean) => void` (required)
+- `onExpandedChange?: ((expanded: boolean) => void) | ((expanded: boolean) => void) | undefined`
+- `onOpenChange?: ((open: boolean) => void) | ((open: boolean) => void) | undefined`
 - `onReset?: (() => void) | undefined`
-- `title: string` (required)
+- `open?: boolean | undefined`
+- `title?: string | undefined`
 - `unstyled?: boolean | undefined`
 - Inherits 113 React Native props from ViewProps (react-native@0.89.1, react-native@0.89.1/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#GestureResponderHandlers declarations).
 
@@ -581,9 +584,6 @@ import { InspectorSection as Component } from "@nyc-tron/ui/components/shell/Ins
 // Minimal controlled data. Connect callbacks to your app's Zustand store.
 const props = {
     "children": <Text>Example content</Text>,
-    "expanded": false,
-    "onExpandedChange": () => {},
-    "title": "Example",
 } satisfies React.ComponentProps<typeof Component>;
 
 export default function Example() {
@@ -661,7 +661,7 @@ Props:
 - `className?: string | undefined`
 - `disabled?: boolean | undefined`: Whether the press behavior is disabled.
 - `editScope?: string | undefined`
-- `items: readonly Readonly<{ id: string; label: string; description?: string; disabled?: boolean; danger?: boolean; }>[]` (required)
+- `items: readonly Readonly<{ id: string; label: string; description?: string; disabled?: boolean; danger?: boolean; checked?: boolean; section?: string; }>[]` (required)
 - `label: string` (required)
 - `menuWidth?: number | undefined`
 - `onSelect: (id: string) => void` (required)
@@ -706,7 +706,6 @@ import { NumericScrubField } from "@nyc-tron/ui/components/shell/NumericScrubFie
 - Package: `@nyc-tron/ui`; category: general components
 - Stability: stable (owner-confirmed)
 - Platforms: not verified: ios, android, web, macos, windows, visionos, quest, pico (desktop measurements: docs/desktop-support.json)
-- Also exported as: `@nyc-tron/ui/components/shell/PrecisionScrubber#PrecisionScrubber`
 
 Props:
 - `accentColor?: string | undefined`
@@ -756,7 +755,6 @@ export default function Example() {
 Accessibility:
 - Provide a meaningful accessible name for interactive content. Preserve focus order, text scaling and reduced-motion preferences.
 - The platform table records measured support, not screen-reader speech or physical input acceptance.
-- Source-declared roles: adjustable, button. Verify the active role, name and value in the mounted host; source inspection is not assistive-technology output.
 - Keep the visible label associated with the control. Announce value and validation changes; offer a keyboard or non-drag alternative.
 
 ## PaneSplitter (@nyc-tron/ui/components/shell/PaneSplitter)
@@ -832,7 +830,6 @@ import { PrecisionScrubber } from "@nyc-tron/ui/components/shell/PrecisionScrubb
 - Package: `@nyc-tron/ui`; category: general components
 - Stability: stable (owner-confirmed)
 - Platforms: not verified: ios, android, web, macos, windows, visionos, quest, pico
-- Also exported as: `@nyc-tron/ui/components/shell/NumericScrubField#NumericScrubField`
 
 Props:
 - `accentColor?: string | undefined`
@@ -1237,7 +1234,7 @@ Props:
 - `disabled?: boolean | undefined`
 - `editScope?: string | undefined`
 - `icon?: React.ReactNode`
-- `items: readonly Readonly<{ id: string; label: string; description?: string; disabled?: boolean; danger?: boolean; }>[]` (required)
+- `items: readonly Readonly<{ id: string; label: string; description?: string; disabled?: boolean; danger?: boolean; checked?: boolean; section?: string; }>[]` (required)
 - `label: string` (required)
 - `menuLabel?: string | undefined`
 - `onPress: () => void` (required)
@@ -1318,7 +1315,7 @@ export default function Example() {
 Accessibility:
 - Provide a meaningful accessible name for interactive content. Preserve focus order, text scaling and reduced-motion preferences.
 - The platform table records measured support, not screen-reader speech or physical input acceptance.
-- Source-declared roles: button, progressbar. Verify the active role, name and value in the mounted host; source inspection is not assistive-technology output.
+- Source-declared roles: button. Verify the active role, name and value in the mounted host; source inspection is not assistive-technology output.
 
 ## ToastAndProgress (@nyc-tron/ui/components/shell/ToastAndProgress)
 
@@ -1434,7 +1431,9 @@ import { UnitInput } from "@nyc-tron/ui/components/shell/UnitInput";
 Props:
 - `className?: string | undefined`
 - `context?: UnitContext | undefined`
+- `description?: string | undefined`
 - `disabled?: boolean | undefined`
+- `error?: string | undefined`
 - `hideLabel?: boolean | undefined`
 - `label: string` (required)
 - `max?: number | undefined`

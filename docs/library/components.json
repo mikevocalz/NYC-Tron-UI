@@ -50,7 +50,7 @@
   "inputs": [
     {
       "path": "docs/api-signatures.json",
-      "sha256": "a664cc0ce0574243fc8c71c97710dfdc7ab5def8e754bc6418d7ebb59fadafe2"
+      "sha256": "6af721c034f4ee249636e287489a3734be684232fe4a57bfe813744b3e7c9f5d"
     },
     {
       "path": "docs/api-signatures-windows.json",
@@ -62,7 +62,7 @@
     },
     {
       "path": "docs/api-surface.json",
-      "sha256": "162b55d8b44189ba68325f7b94a9657dbb3900812d1247caf7ddc3245da29d24"
+      "sha256": "0d4d8c5938d298b1cb6721b981c82e41db73f41b75075f89eab7af6c9ed7e72c"
     },
     {
       "path": "docs/desktop-support.json",
@@ -71,11 +71,11 @@
   ],
   "summary": {
     "packageCount": 21,
-    "publicSymbolExportCount": 1886,
-    "componentCount": 214,
-    "declarationIdentityCount": 193,
+    "publicSymbolExportCount": 1940,
+    "componentCount": 218,
+    "declarationIdentityCount": 198,
     "proposedStable": 10,
-    "proposedPreview": 204,
+    "proposedPreview": 208,
     "proposedStableIdentityCount": 5
   },
   "packages": [
@@ -93,8 +93,8 @@
     },
     {
       "package": "@nyc-tron/expo-controls",
-      "exportCount": 13,
-      "componentExposureCount": 13,
+      "exportCount": 14,
+      "componentExposureCount": 15,
       "snapshot": "docs/api-signatures.json"
     },
     {
@@ -189,8 +189,8 @@
     },
     {
       "package": "@nyc-tron/ui",
-      "exportCount": 169,
-      "componentExposureCount": 156,
+      "exportCount": 170,
+      "componentExposureCount": 158,
       "snapshot": "docs/api-signatures.json"
     },
     {
@@ -490,6 +490,64 @@
       ]
     },
     {
+      "id": "@nyc-tron/expo-controls/ContextMenu#NativeContextMenu",
+      "package": "@nyc-tron/expo-controls",
+      "importPath": "@nyc-tron/expo-controls/ContextMenu",
+      "subpath": "./ContextMenu",
+      "symbol": "NativeContextMenu",
+      "category": "general components",
+      "stability": "preview",
+      "proposedStability": "preview",
+      "ownerConfirmation": "confirmed",
+      "stabilityReason": "v2-only export starts in preview under the v2 completion brief.",
+      "declarationIdentities": [
+        "@nyc-tron/expo-controls/dist/components/NativeContextMenu.web.d.ts#NativeContextMenu"
+      ],
+      "variants": [
+        {
+          "target": "./dist/components/ContextMenu.web.d.ts",
+          "snapshot": "docs/api-signatures.json",
+          "declarationIdentity": "@nyc-tron/expo-controls/dist/components/NativeContextMenu.web.d.ts#NativeContextMenu"
+        }
+      ],
+      "aliases": [
+        "@nyc-tron/expo-controls/NativeContextMenu#NativeContextMenu"
+      ],
+      "platforms": {
+        "ios": {
+          "status": "not verified"
+        },
+        "android": {
+          "status": "not verified"
+        },
+        "web": {
+          "status": "not verified"
+        },
+        "macos": {
+          "status": "not verified"
+        },
+        "windows": {
+          "status": "not verified"
+        },
+        "visionos": {
+          "status": "not verified"
+        },
+        "quest": {
+          "status": "not verified"
+        },
+        "pico": {
+          "status": "not verified"
+        }
+      },
+      "evidence": [
+        {
+          "path": "docs/api-signatures.json",
+          "declaration": "@nyc-tron/expo-controls/dist/components/NativeContextMenu.web.d.ts#NativeContextMenu",
+          "kind": "public declaration snapshot; not runtime acceptance"
+        }
+      ]
+    },
+    {
       "id": "@nyc-tron/expo-controls/FindReplacePopover#FindReplacePopover",
       "package": "@nyc-tron/expo-controls",
       "importPath": "@nyc-tron/expo-controls/FindReplacePopover",
@@ -599,6 +657,64 @@
         {
           "path": "docs/api-signatures.json",
           "declaration": "@nyc-tron/expo-controls/dist/components/NativeActionMenu.web.d.ts#NativeActionMenu",
+          "kind": "public declaration snapshot; not runtime acceptance"
+        }
+      ]
+    },
+    {
+      "id": "@nyc-tron/expo-controls/NativeContextMenu#NativeContextMenu",
+      "package": "@nyc-tron/expo-controls",
+      "importPath": "@nyc-tron/expo-controls/NativeContextMenu",
+      "subpath": "./NativeContextMenu",
+      "symbol": "NativeContextMenu",
+      "category": "general components",
+      "stability": "preview",
+      "proposedStability": "preview",
+      "ownerConfirmation": "confirmed",
+      "stabilityReason": "v2-only export starts in preview under the v2 completion brief.",
+      "declarationIdentities": [
+        "@nyc-tron/expo-controls/dist/components/NativeContextMenu.web.d.ts#NativeContextMenu"
+      ],
+      "variants": [
+        {
+          "target": "./dist/components/NativeContextMenu.web.d.ts",
+          "snapshot": "docs/api-signatures.json",
+          "declarationIdentity": "@nyc-tron/expo-controls/dist/components/NativeContextMenu.web.d.ts#NativeContextMenu"
+        }
+      ],
+      "aliases": [
+        "@nyc-tron/expo-controls/ContextMenu#NativeContextMenu"
+      ],
+      "platforms": {
+        "ios": {
+          "status": "not verified"
+        },
+        "android": {
+          "status": "not verified"
+        },
+        "web": {
+          "status": "not verified"
+        },
+        "macos": {
+          "status": "not verified"
+        },
+        "windows": {
+          "status": "not verified"
+        },
+        "visionos": {
+          "status": "not verified"
+        },
+        "quest": {
+          "status": "not verified"
+        },
+        "pico": {
+          "status": "not verified"
+        }
+      },
+      "evidence": [
+        {
+          "path": "docs/api-signatures.json",
+          "declaration": "@nyc-tron/expo-controls/dist/components/NativeContextMenu.web.d.ts#NativeContextMenu",
           "kind": "public declaration snapshot; not runtime acceptance"
         }
       ]
@@ -955,19 +1071,17 @@
       "ownerConfirmation": "confirmed",
       "stabilityReason": "The declared API follows semantic versioning. Platform support requires separate release evidence.",
       "declarationIdentities": [
-        "@nyc-tron/icons/dist/TronIcon.d.ts#TronIcon"
+        "@nyc-tron/icons/dist/TronIcon.d.ts#ForgeIcon"
       ],
       "variants": [
         {
           "target": "./dist/TronIcon.d.ts",
           "snapshot": "docs/api-signatures.json",
-          "declarationIdentity": "@nyc-tron/icons/dist/TronIcon.d.ts#TronIcon"
+          "declarationIdentity": "@nyc-tron/icons/dist/TronIcon.d.ts#ForgeIcon"
         }
       ],
       "aliases": [
-        "@nyc-tron/icons/native#TronIcon",
-        "@nyc-tron/icons/web#ForgeIcon",
-        "@nyc-tron/icons/web#TronIcon"
+        "@nyc-tron/icons/web#ForgeIcon"
       ],
       "platforms": {
         "ios": {
@@ -998,7 +1112,7 @@
       "evidence": [
         {
           "path": "docs/api-signatures.json",
-          "declaration": "@nyc-tron/icons/dist/TronIcon.d.ts#TronIcon",
+          "declaration": "@nyc-tron/icons/dist/TronIcon.d.ts#ForgeIcon",
           "kind": "public declaration snapshot; not runtime acceptance"
         }
       ]
@@ -1015,19 +1129,17 @@
       "ownerConfirmation": "confirmed",
       "stabilityReason": "The declared API follows semantic versioning. Platform support requires separate release evidence.",
       "declarationIdentities": [
-        "@nyc-tron/icons/dist/TronIcon.d.ts#TronIconButton"
+        "@nyc-tron/icons/dist/TronIcon.d.ts#ForgeIconButton"
       ],
       "variants": [
         {
           "target": "./dist/TronIcon.d.ts",
           "snapshot": "docs/api-signatures.json",
-          "declarationIdentity": "@nyc-tron/icons/dist/TronIcon.d.ts#TronIconButton"
+          "declarationIdentity": "@nyc-tron/icons/dist/TronIcon.d.ts#ForgeIconButton"
         }
       ],
       "aliases": [
-        "@nyc-tron/icons/native#TronIconButton",
-        "@nyc-tron/icons/web#ForgeIconButton",
-        "@nyc-tron/icons/web#TronIconButton"
+        "@nyc-tron/icons/web#ForgeIconButton"
       ],
       "platforms": {
         "ios": {
@@ -1058,7 +1170,7 @@
       "evidence": [
         {
           "path": "docs/api-signatures.json",
-          "declaration": "@nyc-tron/icons/dist/TronIcon.d.ts#TronIconButton",
+          "declaration": "@nyc-tron/icons/dist/TronIcon.d.ts#ForgeIconButton",
           "kind": "public declaration snapshot; not runtime acceptance"
         }
       ]
@@ -1085,8 +1197,6 @@
         }
       ],
       "aliases": [
-        "@nyc-tron/icons/native#ForgeIcon",
-        "@nyc-tron/icons/web#ForgeIcon",
         "@nyc-tron/icons/web#TronIcon"
       ],
       "platforms": {
@@ -1145,8 +1255,6 @@
         }
       ],
       "aliases": [
-        "@nyc-tron/icons/native#ForgeIconButton",
-        "@nyc-tron/icons/web#ForgeIconButton",
         "@nyc-tron/icons/web#TronIconButton"
       ],
       "platforms": {
@@ -1195,19 +1303,17 @@
       "ownerConfirmation": "confirmed",
       "stabilityReason": "The declared API follows semantic versioning. Platform support requires separate release evidence.",
       "declarationIdentities": [
-        "@nyc-tron/icons/dist/TronIcon.d.ts#TronIcon"
+        "@nyc-tron/icons/dist/TronIcon.d.ts#ForgeIcon"
       ],
       "variants": [
         {
           "target": "./dist/TronIcon.d.ts",
           "snapshot": "docs/api-signatures.json",
-          "declarationIdentity": "@nyc-tron/icons/dist/TronIcon.d.ts#TronIcon"
+          "declarationIdentity": "@nyc-tron/icons/dist/TronIcon.d.ts#ForgeIcon"
         }
       ],
       "aliases": [
-        "@nyc-tron/icons/native#ForgeIcon",
-        "@nyc-tron/icons/native#TronIcon",
-        "@nyc-tron/icons/web#TronIcon"
+        "@nyc-tron/icons/native#ForgeIcon"
       ],
       "platforms": {
         "ios": {
@@ -1238,7 +1344,7 @@
       "evidence": [
         {
           "path": "docs/api-signatures.json",
-          "declaration": "@nyc-tron/icons/dist/TronIcon.d.ts#TronIcon",
+          "declaration": "@nyc-tron/icons/dist/TronIcon.d.ts#ForgeIcon",
           "kind": "public declaration snapshot; not runtime acceptance"
         }
       ]
@@ -1255,19 +1361,17 @@
       "ownerConfirmation": "confirmed",
       "stabilityReason": "The declared API follows semantic versioning. Platform support requires separate release evidence.",
       "declarationIdentities": [
-        "@nyc-tron/icons/dist/TronIcon.d.ts#TronIconButton"
+        "@nyc-tron/icons/dist/TronIcon.d.ts#ForgeIconButton"
       ],
       "variants": [
         {
           "target": "./dist/TronIcon.d.ts",
           "snapshot": "docs/api-signatures.json",
-          "declarationIdentity": "@nyc-tron/icons/dist/TronIcon.d.ts#TronIconButton"
+          "declarationIdentity": "@nyc-tron/icons/dist/TronIcon.d.ts#ForgeIconButton"
         }
       ],
       "aliases": [
-        "@nyc-tron/icons/native#ForgeIconButton",
-        "@nyc-tron/icons/native#TronIconButton",
-        "@nyc-tron/icons/web#TronIconButton"
+        "@nyc-tron/icons/native#ForgeIconButton"
       ],
       "platforms": {
         "ios": {
@@ -1298,7 +1402,7 @@
       "evidence": [
         {
           "path": "docs/api-signatures.json",
-          "declaration": "@nyc-tron/icons/dist/TronIcon.d.ts#TronIconButton",
+          "declaration": "@nyc-tron/icons/dist/TronIcon.d.ts#ForgeIconButton",
           "kind": "public declaration snapshot; not runtime acceptance"
         }
       ]
@@ -1325,9 +1429,7 @@
         }
       ],
       "aliases": [
-        "@nyc-tron/icons/native#ForgeIcon",
-        "@nyc-tron/icons/native#TronIcon",
-        "@nyc-tron/icons/web#ForgeIcon"
+        "@nyc-tron/icons/native#TronIcon"
       ],
       "platforms": {
         "ios": {
@@ -1385,9 +1487,7 @@
         }
       ],
       "aliases": [
-        "@nyc-tron/icons/native#ForgeIconButton",
-        "@nyc-tron/icons/native#TronIconButton",
-        "@nyc-tron/icons/web#ForgeIconButton"
+        "@nyc-tron/icons/native#TronIconButton"
       ],
       "platforms": {
         "ios": {
@@ -3320,6 +3420,64 @@
       ]
     },
     {
+      "id": "@nyc-tron/ui#RailLayout",
+      "package": "@nyc-tron/ui",
+      "importPath": "@nyc-tron/ui",
+      "subpath": ".",
+      "symbol": "RailLayout",
+      "category": "general components",
+      "stability": "preview",
+      "proposedStability": "preview",
+      "ownerConfirmation": "confirmed",
+      "stabilityReason": "v2-only export starts in preview under the v2 completion brief.",
+      "declarationIdentities": [
+        "@nyc-tron/ui/dist/components/NavigationRail.d.ts#RailLayout"
+      ],
+      "variants": [
+        {
+          "target": "./dist/index.d.ts",
+          "snapshot": "docs/api-signatures.json",
+          "declarationIdentity": "@nyc-tron/ui/dist/components/NavigationRail.d.ts#RailLayout"
+        }
+      ],
+      "aliases": [
+        "@nyc-tron/ui/components/NavigationRail#RailLayout"
+      ],
+      "platforms": {
+        "ios": {
+          "status": "not verified"
+        },
+        "android": {
+          "status": "not verified"
+        },
+        "web": {
+          "status": "not verified"
+        },
+        "macos": {
+          "status": "not verified"
+        },
+        "windows": {
+          "status": "not verified"
+        },
+        "visionos": {
+          "status": "not verified"
+        },
+        "quest": {
+          "status": "not verified"
+        },
+        "pico": {
+          "status": "not verified"
+        }
+      },
+      "evidence": [
+        {
+          "path": "docs/api-signatures.json",
+          "declaration": "@nyc-tron/ui/dist/components/NavigationRail.d.ts#RailLayout",
+          "kind": "public declaration snapshot; not runtime acceptance"
+        }
+      ]
+    },
+    {
       "id": "@nyc-tron/ui#TextField",
       "package": "@nyc-tron/ui",
       "importPath": "@nyc-tron/ui",
@@ -4195,6 +4353,64 @@
         {
           "path": "docs/api-signatures.json",
           "declaration": "@nyc-tron/ui/dist/components/NavigationRail.d.ts#NavigationShell",
+          "kind": "public declaration snapshot; not runtime acceptance"
+        }
+      ]
+    },
+    {
+      "id": "@nyc-tron/ui/components/NavigationRail#RailLayout",
+      "package": "@nyc-tron/ui",
+      "importPath": "@nyc-tron/ui/components/NavigationRail",
+      "subpath": "./components/NavigationRail",
+      "symbol": "RailLayout",
+      "category": "general components",
+      "stability": "preview",
+      "proposedStability": "preview",
+      "ownerConfirmation": "confirmed",
+      "stabilityReason": "v2-only export starts in preview under the v2 completion brief.",
+      "declarationIdentities": [
+        "@nyc-tron/ui/dist/components/NavigationRail.d.ts#RailLayout"
+      ],
+      "variants": [
+        {
+          "target": "./dist/components/NavigationRail.d.ts",
+          "snapshot": "docs/api-signatures.json",
+          "declarationIdentity": "@nyc-tron/ui/dist/components/NavigationRail.d.ts#RailLayout"
+        }
+      ],
+      "aliases": [
+        "@nyc-tron/ui#RailLayout"
+      ],
+      "platforms": {
+        "ios": {
+          "status": "not verified"
+        },
+        "android": {
+          "status": "not verified"
+        },
+        "web": {
+          "status": "not verified"
+        },
+        "macos": {
+          "status": "not verified"
+        },
+        "windows": {
+          "status": "not verified"
+        },
+        "visionos": {
+          "status": "not verified"
+        },
+        "quest": {
+          "status": "not verified"
+        },
+        "pico": {
+          "status": "not verified"
+        }
+      },
+      "evidence": [
+        {
+          "path": "docs/api-signatures.json",
+          "declaration": "@nyc-tron/ui/dist/components/NavigationRail.d.ts#RailLayout",
           "kind": "public declaration snapshot; not runtime acceptance"
         }
       ]
@@ -11857,18 +12073,16 @@
       "ownerConfirmation": "confirmed",
       "stabilityReason": "The declared API follows semantic versioning. Platform support requires separate release evidence.",
       "declarationIdentities": [
-        "@nyc-tron/ui/dist/components/shell/PrecisionScrubber.d.ts#PrecisionScrubber"
+        "@nyc-tron/ui/dist/components/shell/NumericScrubField.d.ts#NumericScrubField"
       ],
       "variants": [
         {
           "target": "./dist/components/shell/NumericScrubField.d.ts",
           "snapshot": "docs/api-signatures.json",
-          "declarationIdentity": "@nyc-tron/ui/dist/components/shell/PrecisionScrubber.d.ts#PrecisionScrubber"
+          "declarationIdentity": "@nyc-tron/ui/dist/components/shell/NumericScrubField.d.ts#NumericScrubField"
         }
       ],
-      "aliases": [
-        "@nyc-tron/ui/components/shell/PrecisionScrubber#PrecisionScrubber"
-      ],
+      "aliases": [],
       "platforms": {
         "ios": {
           "status": "not verified"
@@ -11926,7 +12140,7 @@
       "evidence": [
         {
           "path": "docs/api-signatures.json",
-          "declaration": "@nyc-tron/ui/dist/components/shell/PrecisionScrubber.d.ts#PrecisionScrubber",
+          "declaration": "@nyc-tron/ui/dist/components/shell/NumericScrubField.d.ts#NumericScrubField",
           "kind": "public declaration snapshot; not runtime acceptance"
         }
       ]
@@ -12026,9 +12240,7 @@
           "declarationIdentity": "@nyc-tron/ui/dist/components/shell/PrecisionScrubber.d.ts#PrecisionScrubber"
         }
       ],
-      "aliases": [
-        "@nyc-tron/ui/components/shell/NumericScrubField#NumericScrubField"
-      ],
+      "aliases": [],
       "platforms": {
         "ios": {
           "status": "not verified"
@@ -14569,6 +14781,22 @@
       ]
     },
     {
+      "declarationIdentity": "@nyc-tron/core/dist/pane-plan.d.ts#DEFAULT_PANE_HOST_LABELS",
+      "reason": "non-callable exported value",
+      "exports": [
+        "@nyc-tron/core#DEFAULT_PANE_HOST_LABELS",
+        "@nyc-tron/core/pane-plan#DEFAULT_PANE_HOST_LABELS"
+      ]
+    },
+    {
+      "declarationIdentity": "@nyc-tron/core/dist/pane-plan.d.ts#DescribePaneLayoutOptions",
+      "reason": "type-only declaration",
+      "exports": [
+        "@nyc-tron/core#DescribePaneLayoutOptions",
+        "@nyc-tron/core/pane-plan#DescribePaneLayoutOptions"
+      ]
+    },
+    {
       "declarationIdentity": "@nyc-tron/core/dist/pane-plan.d.ts#InspectorPlacement",
       "reason": "type-only declaration",
       "exports": [
@@ -14585,6 +14813,38 @@
       ]
     },
     {
+      "declarationIdentity": "@nyc-tron/core/dist/pane-plan.d.ts#PaneHostLabels",
+      "reason": "type-only declaration",
+      "exports": [
+        "@nyc-tron/core#PaneHostLabels",
+        "@nyc-tron/core/pane-plan#PaneHostLabels"
+      ]
+    },
+    {
+      "declarationIdentity": "@nyc-tron/core/dist/pane-plan.d.ts#PaneId",
+      "reason": "type-only declaration",
+      "exports": [
+        "@nyc-tron/core#PaneId",
+        "@nyc-tron/core/pane-plan#PaneId"
+      ]
+    },
+    {
+      "declarationIdentity": "@nyc-tron/core/dist/pane-plan.d.ts#PaneLayer",
+      "reason": "type-only declaration",
+      "exports": [
+        "@nyc-tron/core#PaneLayer",
+        "@nyc-tron/core/pane-plan#PaneLayer"
+      ]
+    },
+    {
+      "declarationIdentity": "@nyc-tron/core/dist/pane-plan.d.ts#PaneLayout",
+      "reason": "type-only declaration",
+      "exports": [
+        "@nyc-tron/core#PaneLayout",
+        "@nyc-tron/core/pane-plan#PaneLayout"
+      ]
+    },
+    {
       "declarationIdentity": "@nyc-tron/core/dist/pane-plan.d.ts#PanePlanInput",
       "reason": "type-only declaration",
       "exports": [
@@ -14598,6 +14858,14 @@
       "exports": [
         "@nyc-tron/core#PanePlan",
         "@nyc-tron/core/pane-plan#PanePlan"
+      ]
+    },
+    {
+      "declarationIdentity": "@nyc-tron/core/dist/pane-plan.d.ts#describePaneLayout",
+      "reason": "callable model/helper with a non-React return type",
+      "exports": [
+        "@nyc-tron/core#describePaneLayout",
+        "@nyc-tron/core/pane-plan#describePaneLayout"
       ]
     },
     {
@@ -15508,6 +15776,15 @@
       ]
     },
     {
+      "declarationIdentity": "@nyc-tron/expo-controls/dist/components/ContextMenu.types.d.ts#NativeContextMenuProps",
+      "reason": "type-only declaration",
+      "exports": [
+        "@nyc-tron/expo-controls#NativeContextMenuProps",
+        "@nyc-tron/expo-controls/ContextMenu#NativeContextMenuProps",
+        "@nyc-tron/expo-controls/NativeContextMenu#NativeContextMenuProps"
+      ]
+    },
+    {
       "declarationIdentity": "@nyc-tron/expo-controls/dist/components/NativeActionMenu.types.d.ts#NativeActionMenuProps",
       "reason": "type-only declaration",
       "exports": [
@@ -15557,6 +15834,13 @@
       "exports": [
         "@nyc-tron/expo-controls#NativeDropdownProps",
         "@nyc-tron/expo-controls/NativeDropdown#NativeDropdownProps"
+      ]
+    },
+    {
+      "declarationIdentity": "@nyc-tron/expo-controls/dist/components/NativeDropdown.types.d.ts#dropdownOptionLabel",
+      "reason": "callable model/helper with a non-React return type",
+      "exports": [
+        "@nyc-tron/expo-controls/NativeDropdown#dropdownOptionLabel"
       ]
     },
     {
@@ -15677,6 +15961,13 @@
       "reason": "callable model/helper with a non-React return type",
       "exports": [
         "@nyc-tron/expo-controls/menu-model#findEnabledMenuAction"
+      ]
+    },
+    {
+      "declarationIdentity": "@nyc-tron/expo-controls/dist/components/menu-model.d.ts#menuActionsToCommandItems",
+      "reason": "callable model/helper with a non-React return type",
+      "exports": [
+        "@nyc-tron/expo-controls/menu-model#menuActionsToCommandItems"
       ]
     },
     {
@@ -15874,6 +16165,47 @@
       "exports": [
         "@nyc-tron/icons#ForgeIconVariant",
         "@nyc-tron/icons/glyphs#ForgeIconVariant"
+      ]
+    },
+    {
+      "declarationIdentity": "@nyc-tron/icons/dist/index.d.ts#TronIconOptions",
+      "reason": "type-only declaration",
+      "exports": [
+        "@nyc-tron/icons#TronIconOptions",
+        "@nyc-tron/icons/state#TronIconOptions"
+      ]
+    },
+    {
+      "declarationIdentity": "@nyc-tron/icons/dist/index.d.ts#TronIconPresentation",
+      "reason": "type-only declaration",
+      "exports": [
+        "@nyc-tron/icons#TronIconPresentation",
+        "@nyc-tron/icons/state#TronIconPresentation"
+      ]
+    },
+    {
+      "declarationIdentity": "@nyc-tron/icons/dist/index.d.ts#TronIconSize",
+      "reason": "type-only declaration",
+      "exports": [
+        "@nyc-tron/icons#TronIconSize",
+        "@nyc-tron/icons/tokens#TronIconSize"
+      ]
+    },
+    {
+      "declarationIdentity": "@nyc-tron/icons/dist/index.d.ts#TronIconState",
+      "reason": "type-only declaration",
+      "exports": [
+        "@nyc-tron/icons#TronIconState",
+        "@nyc-tron/icons/state#TronIconState",
+        "@nyc-tron/icons/tokens#TronIconState"
+      ]
+    },
+    {
+      "declarationIdentity": "@nyc-tron/icons/dist/index.d.ts#TronIconVariant",
+      "reason": "type-only declaration",
+      "exports": [
+        "@nyc-tron/icons#TronIconVariant",
+        "@nyc-tron/icons/glyphs#TronIconVariant"
       ]
     },
     {
@@ -18419,6 +18751,14 @@
       ]
     },
     {
+      "declarationIdentity": "@nyc-tron/ui/dist/components/NavigationRail.d.ts#RailLayoutProps",
+      "reason": "type-only declaration",
+      "exports": [
+        "@nyc-tron/ui#RailLayoutProps",
+        "@nyc-tron/ui/components/NavigationRail#RailLayoutProps"
+      ]
+    },
+    {
       "declarationIdentity": "@nyc-tron/ui/dist/components/SegmentedControl.d.ts#SegmentedControlProps",
       "reason": "type-only declaration",
       "exports": [
@@ -19578,6 +19918,13 @@
       ]
     },
     {
+      "declarationIdentity": "@nyc-tron/ui/dist/components/forms/SettingSwitch.d.ts#SettingSwitchProps",
+      "reason": "type-only declaration",
+      "exports": [
+        "@nyc-tron/ui/components/forms/SettingSwitch#SettingSwitchProps"
+      ]
+    },
+    {
       "declarationIdentity": "@nyc-tron/ui/dist/components/forms/Switch.types.d.ts#SwitchProps",
       "reason": "type-only declaration",
       "exports": [
@@ -20672,6 +21019,27 @@
       ]
     },
     {
+      "declarationIdentity": "@nyc-tron/ui/dist/components/shell/InspectorSection.d.ts#InspectorSectionBaseProps",
+      "reason": "type-only declaration",
+      "exports": [
+        "@nyc-tron/ui/components/shell/InspectorSection#InspectorSectionBaseProps"
+      ]
+    },
+    {
+      "declarationIdentity": "@nyc-tron/ui/dist/components/shell/InspectorSection.d.ts#InspectorSectionNameProps",
+      "reason": "type-only declaration",
+      "exports": [
+        "@nyc-tron/ui/components/shell/InspectorSection#InspectorSectionNameProps"
+      ]
+    },
+    {
+      "declarationIdentity": "@nyc-tron/ui/dist/components/shell/InspectorSection.d.ts#InspectorSectionOpenProps",
+      "reason": "type-only declaration",
+      "exports": [
+        "@nyc-tron/ui/components/shell/InspectorSection#InspectorSectionOpenProps"
+      ]
+    },
+    {
       "declarationIdentity": "@nyc-tron/ui/dist/components/shell/InspectorSection.d.ts#InspectorSectionProps",
       "reason": "type-only declaration",
       "exports": [
@@ -20700,6 +21068,13 @@
       ]
     },
     {
+      "declarationIdentity": "@nyc-tron/ui/dist/components/shell/NumericScrubField.d.ts#NumericScrubFieldProps",
+      "reason": "type-only declaration",
+      "exports": [
+        "@nyc-tron/ui/components/shell/NumericScrubField#NumericScrubFieldProps"
+      ]
+    },
+    {
       "declarationIdentity": "@nyc-tron/ui/dist/components/shell/PaneSplitter.d.ts#PaneSplitterProps",
       "reason": "type-only declaration",
       "exports": [
@@ -20710,7 +21085,6 @@
       "declarationIdentity": "@nyc-tron/ui/dist/components/shell/PrecisionScrubber.d.ts#PrecisionScrubberProps",
       "reason": "type-only declaration",
       "exports": [
-        "@nyc-tron/ui/components/shell/NumericScrubField#NumericScrubFieldProps",
         "@nyc-tron/ui/components/shell/PrecisionScrubber#PrecisionScrubberProps"
       ]
     },
@@ -21392,6 +21766,82 @@
       ]
     },
     {
+      "declarationIdentity": "@nyc-tron/ui/dist/components/shell/job-feedback-model.d.ts#JobAction",
+      "reason": "type-only declaration",
+      "exports": [
+        "@nyc-tron/ui/components/shell/ToastAndProgress#JobAction",
+        "@nyc-tron/ui/components/shell/job-feedback-model#JobAction",
+        "@nyc-tron/ui/components/shell/progress-model#JobAction"
+      ]
+    },
+    {
+      "declarationIdentity": "@nyc-tron/ui/dist/components/shell/job-feedback-model.d.ts#ProgressJob",
+      "reason": "type-only declaration",
+      "exports": [
+        "@nyc-tron/ui/components/shell/ToastAndProgress#ProgressJob",
+        "@nyc-tron/ui/components/shell/job-feedback-model#ProgressJob",
+        "@nyc-tron/ui/components/shell/progress-model#ProgressJob"
+      ]
+    },
+    {
+      "declarationIdentity": "@nyc-tron/ui/dist/components/shell/job-feedback-model.d.ts#ToastMessageTone",
+      "reason": "type-only declaration",
+      "exports": [
+        "@nyc-tron/ui/components/shell/ToastAndProgress#ToastMessageTone",
+        "@nyc-tron/ui/components/shell/job-feedback-model#ToastMessageTone",
+        "@nyc-tron/ui/components/shell/progress-model#ToastMessageTone"
+      ]
+    },
+    {
+      "declarationIdentity": "@nyc-tron/ui/dist/components/shell/job-feedback-model.d.ts#ToastMessage",
+      "reason": "type-only declaration",
+      "exports": [
+        "@nyc-tron/ui/components/shell/ToastAndProgress#ToastMessage",
+        "@nyc-tron/ui/components/shell/job-feedback-model#ToastMessage",
+        "@nyc-tron/ui/components/shell/progress-model#ToastMessage"
+      ]
+    },
+    {
+      "declarationIdentity": "@nyc-tron/ui/dist/components/shell/job-feedback-model.d.ts#isDangerTone",
+      "reason": "callable model/helper with a non-React return type",
+      "exports": [
+        "@nyc-tron/ui/components/shell/job-feedback-model#isDangerTone",
+        "@nyc-tron/ui/components/shell/progress-model#isDangerTone"
+      ]
+    },
+    {
+      "declarationIdentity": "@nyc-tron/ui/dist/components/shell/job-feedback-model.d.ts#jobActionLabel",
+      "reason": "non-callable exported value",
+      "exports": [
+        "@nyc-tron/ui/components/shell/job-feedback-model#jobActionLabel",
+        "@nyc-tron/ui/components/shell/progress-model#jobActionLabel"
+      ]
+    },
+    {
+      "declarationIdentity": "@nyc-tron/ui/dist/components/shell/job-feedback-model.d.ts#jobIsActive",
+      "reason": "callable model/helper with a non-React return type",
+      "exports": [
+        "@nyc-tron/ui/components/shell/job-feedback-model#jobIsActive",
+        "@nyc-tron/ui/components/shell/progress-model#jobIsActive"
+      ]
+    },
+    {
+      "declarationIdentity": "@nyc-tron/ui/dist/components/shell/job-feedback-model.d.ts#jobPercent",
+      "reason": "callable model/helper with a non-React return type",
+      "exports": [
+        "@nyc-tron/ui/components/shell/job-feedback-model#jobPercent",
+        "@nyc-tron/ui/components/shell/progress-model#jobPercent"
+      ]
+    },
+    {
+      "declarationIdentity": "@nyc-tron/ui/dist/components/shell/job-feedback-model.d.ts#validateFeedback",
+      "reason": "callable model/helper with a non-React return type",
+      "exports": [
+        "@nyc-tron/ui/components/shell/job-feedback-model#validateFeedback",
+        "@nyc-tron/ui/components/shell/progress-model#validateFeedback"
+      ]
+    },
+    {
       "declarationIdentity": "@nyc-tron/ui/dist/components/shell/keyboard-map.d.ts#KeyDispatchContext",
       "reason": "type-only declaration",
       "exports": [
@@ -21727,44 +22177,6 @@
       "reason": "callable model/helper with a non-React return type",
       "exports": [
         "@nyc-tron/ui/components/shell/preset-model#validatePresets"
-      ]
-    },
-    {
-      "declarationIdentity": "@nyc-tron/ui/dist/components/shell/progress-model.d.ts#JobAction",
-      "reason": "type-only declaration",
-      "exports": [
-        "@nyc-tron/ui/components/shell/ToastAndProgress#JobAction",
-        "@nyc-tron/ui/components/shell/progress-model#JobAction"
-      ]
-    },
-    {
-      "declarationIdentity": "@nyc-tron/ui/dist/components/shell/progress-model.d.ts#ProgressJob",
-      "reason": "type-only declaration",
-      "exports": [
-        "@nyc-tron/ui/components/shell/ToastAndProgress#ProgressJob",
-        "@nyc-tron/ui/components/shell/progress-model#ProgressJob"
-      ]
-    },
-    {
-      "declarationIdentity": "@nyc-tron/ui/dist/components/shell/progress-model.d.ts#ToastMessage",
-      "reason": "type-only declaration",
-      "exports": [
-        "@nyc-tron/ui/components/shell/ToastAndProgress#ToastMessage",
-        "@nyc-tron/ui/components/shell/progress-model#ToastMessage"
-      ]
-    },
-    {
-      "declarationIdentity": "@nyc-tron/ui/dist/components/shell/progress-model.d.ts#jobActionLabel",
-      "reason": "non-callable exported value",
-      "exports": [
-        "@nyc-tron/ui/components/shell/progress-model#jobActionLabel"
-      ]
-    },
-    {
-      "declarationIdentity": "@nyc-tron/ui/dist/components/shell/progress-model.d.ts#validateFeedback",
-      "reason": "callable model/helper with a non-React return type",
-      "exports": [
-        "@nyc-tron/ui/components/shell/progress-model#validateFeedback"
       ]
     },
     {
@@ -22943,6 +23355,7 @@
   "stabilityReview": {
     "reviewer": "mikevocalz",
     "decision": "2026-12-20 owner direction for NYC-Tron UI v2: all public component imports have a stable API contract. Platform verification and distribution approval remain separate.",
-    "proposalSha256": "a20389f356308e845039fedb014d9bfe10c283a7d347f1943ad456bc81501cb1"
+    "proposalSha256": "be4f48193f47e352a32ccac6afc5279a0b62fc708ded94b7dd633710394ec5f7",
+    "inheritedProposalSha256": "a20389f356308e845039fedb014d9bfe10c283a7d347f1943ad456bc81501cb1"
   }
 }

@@ -77,6 +77,12 @@
             "ComponentStage": [
               "@nyc-tron/core/dist/advanced-catalog.d.ts#ComponentStage"
             ],
+            "DEFAULT_PANE_HOST_LABELS": [
+              "@nyc-tron/core/dist/pane-plan.d.ts#DEFAULT_PANE_HOST_LABELS"
+            ],
+            "DescribePaneLayoutOptions": [
+              "@nyc-tron/core/dist/pane-plan.d.ts#DescribePaneLayoutOptions"
+            ],
             "DeviceFamily": [
               "@nyc-tron/core/dist/navigation.d.ts#DeviceFamily"
             ],
@@ -124,6 +130,18 @@
             ],
             "NavigationShell": [
               "@nyc-tron/core/dist/navigation.d.ts#NavigationShell"
+            ],
+            "PaneHostLabels": [
+              "@nyc-tron/core/dist/pane-plan.d.ts#PaneHostLabels"
+            ],
+            "PaneId": [
+              "@nyc-tron/core/dist/pane-plan.d.ts#PaneId"
+            ],
+            "PaneLayer": [
+              "@nyc-tron/core/dist/pane-plan.d.ts#PaneLayer"
+            ],
+            "PaneLayout": [
+              "@nyc-tron/core/dist/pane-plan.d.ts#PaneLayout"
             ],
             "PanePlan": [
               "@nyc-tron/core/dist/pane-plan.d.ts#PanePlan"
@@ -262,6 +280,9 @@
             ],
             "createTronTheme": [
               "@nyc-tron/core/dist/theme.d.ts#createTronTheme"
+            ],
+            "describePaneLayout": [
+              "@nyc-tron/core/dist/pane-plan.d.ts#describePaneLayout"
             ],
             "expoUiCssVariables": [
               "@nyc-tron/core/dist/theme.d.ts#expoUiCssVariables"
@@ -536,17 +557,38 @@
             "default": "./dist/pane-plan.js"
           },
           "symbols": {
+            "DEFAULT_PANE_HOST_LABELS": [
+              "@nyc-tron/core/dist/pane-plan.d.ts#DEFAULT_PANE_HOST_LABELS"
+            ],
+            "DescribePaneLayoutOptions": [
+              "@nyc-tron/core/dist/pane-plan.d.ts#DescribePaneLayoutOptions"
+            ],
             "InspectorPlacement": [
               "@nyc-tron/core/dist/pane-plan.d.ts#InspectorPlacement"
             ],
             "MasterPlacement": [
               "@nyc-tron/core/dist/pane-plan.d.ts#MasterPlacement"
             ],
+            "PaneHostLabels": [
+              "@nyc-tron/core/dist/pane-plan.d.ts#PaneHostLabels"
+            ],
+            "PaneId": [
+              "@nyc-tron/core/dist/pane-plan.d.ts#PaneId"
+            ],
+            "PaneLayer": [
+              "@nyc-tron/core/dist/pane-plan.d.ts#PaneLayer"
+            ],
+            "PaneLayout": [
+              "@nyc-tron/core/dist/pane-plan.d.ts#PaneLayout"
+            ],
             "PanePlan": [
               "@nyc-tron/core/dist/pane-plan.d.ts#PanePlan"
             ],
             "PanePlanInput": [
               "@nyc-tron/core/dist/pane-plan.d.ts#PanePlanInput"
+            ],
+            "describePaneLayout": [
+              "@nyc-tron/core/dist/pane-plan.d.ts#describePaneLayout"
             ],
             "resolvePanePlan": [
               "@nyc-tron/core/dist/pane-plan.d.ts#resolvePanePlan"
@@ -1025,6 +1067,9 @@
             "NativeActionMenuProps": [
               "@nyc-tron/expo-controls/dist/components/NativeActionMenu.types.d.ts#NativeActionMenuProps"
             ],
+            "NativeContextMenuProps": [
+              "@nyc-tron/expo-controls/dist/components/ContextMenu.types.d.ts#NativeContextMenuProps"
+            ],
             "NativeDropdown": [
               "@nyc-tron/expo-controls/dist/components/NativeDropdown.d.ts#NativeDropdown"
             ],
@@ -1145,6 +1190,12 @@
             ],
             "ContextMenuProps": [
               "@nyc-tron/expo-controls/dist/components/ContextMenu.types.d.ts#ContextMenuProps"
+            ],
+            "NativeContextMenu": [
+              "@nyc-tron/expo-controls/dist/components/NativeContextMenu.web.d.ts#NativeContextMenu"
+            ],
+            "NativeContextMenuProps": [
+              "@nyc-tron/expo-controls/dist/components/ContextMenu.types.d.ts#NativeContextMenuProps"
             ]
           }
         }
@@ -1188,6 +1239,27 @@
           }
         }
       ],
+      "./NativeContextMenu": [
+        {
+          "target": "./dist/components/NativeContextMenu.web.d.ts",
+          "conditions": {
+            "types": "./dist/components/NativeContextMenu.web.d.ts",
+            "qnx": "./dist/components/NativeContextMenu.web.js",
+            "marathon": "./dist/components/NativeContextMenu.web.js",
+            "browser": "./dist/components/NativeContextMenu.web.js",
+            "react-native": "./dist/components/NativeContextMenu.native.js",
+            "default": "./dist/components/NativeContextMenu.web.js"
+          },
+          "symbols": {
+            "NativeContextMenu": [
+              "@nyc-tron/expo-controls/dist/components/NativeContextMenu.web.d.ts#NativeContextMenu"
+            ],
+            "NativeContextMenuProps": [
+              "@nyc-tron/expo-controls/dist/components/ContextMenu.types.d.ts#NativeContextMenuProps"
+            ]
+          }
+        }
+      ],
       "./NativeDropdown": [
         {
           "target": "./dist/components/NativeDropdown.d.ts",
@@ -1220,6 +1292,9 @@
             ],
             "NativeDropdownProps": [
               "@nyc-tron/expo-controls/dist/components/NativeDropdown.types.d.ts#NativeDropdownProps"
+            ],
+            "dropdownOptionLabel": [
+              "@nyc-tron/expo-controls/dist/components/NativeDropdown.types.d.ts#dropdownOptionLabel"
             ],
             "dropdownOptions": [
               "@nyc-tron/expo-controls/dist/components/NativeDropdown.types.d.ts#dropdownOptions"
@@ -1372,6 +1447,9 @@
             ],
             "findEnabledMenuAction": [
               "@nyc-tron/expo-controls/dist/components/menu-model.d.ts#findEnabledMenuAction"
+            ],
+            "menuActionsToCommandItems": [
+              "@nyc-tron/expo-controls/dist/components/menu-model.d.ts#menuActionsToCommandItems"
             ],
             "menuFocusTarget": [
               "@nyc-tron/expo-controls/dist/components/menu-model.d.ts#menuFocusTarget"
@@ -1545,6 +1623,21 @@
             "ForgeIconVariant": [
               "@nyc-tron/icons/dist/index.d.ts#ForgeIconVariant"
             ],
+            "TronIconOptions": [
+              "@nyc-tron/icons/dist/index.d.ts#TronIconOptions"
+            ],
+            "TronIconPresentation": [
+              "@nyc-tron/icons/dist/index.d.ts#TronIconPresentation"
+            ],
+            "TronIconSize": [
+              "@nyc-tron/icons/dist/index.d.ts#TronIconSize"
+            ],
+            "TronIconState": [
+              "@nyc-tron/icons/dist/index.d.ts#TronIconState"
+            ],
+            "TronIconVariant": [
+              "@nyc-tron/icons/dist/index.d.ts#TronIconVariant"
+            ],
             "getGlyph": [
               "@nyc-tron/icons/dist/index.d.ts#getGlyph"
             ],
@@ -1647,6 +1740,9 @@
             "ForgeIconVariant": [
               "@nyc-tron/icons/dist/index.d.ts#ForgeIconVariant"
             ],
+            "TronIconVariant": [
+              "@nyc-tron/icons/dist/index.d.ts#TronIconVariant"
+            ],
             "getGlyph": [
               "@nyc-tron/icons/dist/index.d.ts#getGlyph"
             ],
@@ -1669,10 +1765,10 @@
           },
           "symbols": {
             "ForgeIcon": [
-              "@nyc-tron/icons/dist/TronIcon.d.ts#TronIcon"
+              "@nyc-tron/icons/dist/TronIcon.d.ts#ForgeIcon"
             ],
             "ForgeIconButton": [
-              "@nyc-tron/icons/dist/TronIcon.d.ts#TronIconButton"
+              "@nyc-tron/icons/dist/TronIcon.d.ts#ForgeIconButton"
             ],
             "TronIcon": [
               "@nyc-tron/icons/dist/TronIcon.d.ts#TronIcon"
@@ -1707,6 +1803,15 @@
             "ForgeIconState": [
               "@nyc-tron/icons/dist/index.d.ts#ForgeIconState"
             ],
+            "TronIconOptions": [
+              "@nyc-tron/icons/dist/index.d.ts#TronIconOptions"
+            ],
+            "TronIconPresentation": [
+              "@nyc-tron/icons/dist/index.d.ts#TronIconPresentation"
+            ],
+            "TronIconState": [
+              "@nyc-tron/icons/dist/index.d.ts#TronIconState"
+            ],
             "resolveIconState": [
               "@nyc-tron/icons/dist/index.d.ts#resolveIconState"
             ],
@@ -1730,6 +1835,12 @@
             ],
             "ForgeIconState": [
               "@nyc-tron/icons/dist/index.d.ts#ForgeIconState"
+            ],
+            "TronIconSize": [
+              "@nyc-tron/icons/dist/index.d.ts#TronIconSize"
+            ],
+            "TronIconState": [
+              "@nyc-tron/icons/dist/index.d.ts#TronIconState"
             ],
             "iconColorTokens": [
               "@nyc-tron/icons/dist/index.d.ts#iconColorTokens"
@@ -1762,10 +1873,10 @@
           },
           "symbols": {
             "ForgeIcon": [
-              "@nyc-tron/icons/dist/TronIcon.d.ts#TronIcon"
+              "@nyc-tron/icons/dist/TronIcon.d.ts#ForgeIcon"
             ],
             "ForgeIconButton": [
-              "@nyc-tron/icons/dist/TronIcon.d.ts#TronIconButton"
+              "@nyc-tron/icons/dist/TronIcon.d.ts#ForgeIconButton"
             ],
             "TronIcon": [
               "@nyc-tron/icons/dist/TronIcon.d.ts#TronIcon"
@@ -3780,6 +3891,12 @@
             "NavigationShellProps": [
               "@nyc-tron/ui/dist/components/NavigationRail.d.ts#NavigationShellProps"
             ],
+            "RailLayout": [
+              "@nyc-tron/ui/dist/components/NavigationRail.d.ts#RailLayout"
+            ],
+            "RailLayoutProps": [
+              "@nyc-tron/ui/dist/components/NavigationRail.d.ts#RailLayoutProps"
+            ],
             "TextField": [
               "@nyc-tron/ui/dist/components/TextField.d.ts#TextField"
             ],
@@ -3969,6 +4086,12 @@
             ],
             "NavigationShellProps": [
               "@nyc-tron/ui/dist/components/NavigationRail.d.ts#NavigationShellProps"
+            ],
+            "RailLayout": [
+              "@nyc-tron/ui/dist/components/NavigationRail.d.ts#RailLayout"
+            ],
+            "RailLayoutProps": [
+              "@nyc-tron/ui/dist/components/NavigationRail.d.ts#RailLayoutProps"
             ]
           }
         }
@@ -5297,6 +5420,9 @@
           "symbols": {
             "SettingSwitch": [
               "@nyc-tron/ui/dist/components/forms/SettingSwitch.d.ts#SettingSwitch"
+            ],
+            "SettingSwitchProps": [
+              "@nyc-tron/ui/dist/components/forms/SettingSwitch.d.ts#SettingSwitchProps"
             ]
           }
         }
@@ -6754,6 +6880,15 @@
             "InspectorSection": [
               "@nyc-tron/ui/dist/components/shell/InspectorSection.d.ts#InspectorSection"
             ],
+            "InspectorSectionBaseProps": [
+              "@nyc-tron/ui/dist/components/shell/InspectorSection.d.ts#InspectorSectionBaseProps"
+            ],
+            "InspectorSectionNameProps": [
+              "@nyc-tron/ui/dist/components/shell/InspectorSection.d.ts#InspectorSectionNameProps"
+            ],
+            "InspectorSectionOpenProps": [
+              "@nyc-tron/ui/dist/components/shell/InspectorSection.d.ts#InspectorSectionOpenProps"
+            ],
             "InspectorSectionProps": [
               "@nyc-tron/ui/dist/components/shell/InspectorSection.d.ts#InspectorSectionProps"
             ]
@@ -6830,10 +6965,10 @@
           },
           "symbols": {
             "NumericScrubField": [
-              "@nyc-tron/ui/dist/components/shell/PrecisionScrubber.d.ts#PrecisionScrubber"
+              "@nyc-tron/ui/dist/components/shell/NumericScrubField.d.ts#NumericScrubField"
             ],
             "NumericScrubFieldProps": [
-              "@nyc-tron/ui/dist/components/shell/PrecisionScrubber.d.ts#PrecisionScrubberProps"
+              "@nyc-tron/ui/dist/components/shell/NumericScrubField.d.ts#NumericScrubFieldProps"
             ]
           }
         }
@@ -7085,10 +7220,10 @@
           },
           "symbols": {
             "JobAction": [
-              "@nyc-tron/ui/dist/components/shell/progress-model.d.ts#JobAction"
+              "@nyc-tron/ui/dist/components/shell/job-feedback-model.d.ts#JobAction"
             ],
             "ProgressJob": [
-              "@nyc-tron/ui/dist/components/shell/progress-model.d.ts#ProgressJob"
+              "@nyc-tron/ui/dist/components/shell/job-feedback-model.d.ts#ProgressJob"
             ],
             "ToastAndProgress": [
               "@nyc-tron/ui/dist/components/shell/ToastAndProgress.d.ts#ToastAndProgress"
@@ -7097,7 +7232,10 @@
               "@nyc-tron/ui/dist/components/shell/ToastAndProgress.d.ts#ToastAndProgressProps"
             ],
             "ToastMessage": [
-              "@nyc-tron/ui/dist/components/shell/progress-model.d.ts#ToastMessage"
+              "@nyc-tron/ui/dist/components/shell/job-feedback-model.d.ts#ToastMessage"
+            ],
+            "ToastMessageTone": [
+              "@nyc-tron/ui/dist/components/shell/job-feedback-model.d.ts#ToastMessageTone"
             ]
           }
         }
@@ -7561,6 +7699,45 @@
           }
         }
       ],
+      "./components/shell/job-feedback-model": [
+        {
+          "target": "./dist/components/shell/job-feedback-model.d.ts",
+          "conditions": {
+            "types": "./dist/components/shell/job-feedback-model.d.ts",
+            "react-native": "./dist/components/shell/job-feedback-model.js",
+            "default": "./dist/components/shell/job-feedback-model.js"
+          },
+          "symbols": {
+            "JobAction": [
+              "@nyc-tron/ui/dist/components/shell/job-feedback-model.d.ts#JobAction"
+            ],
+            "ProgressJob": [
+              "@nyc-tron/ui/dist/components/shell/job-feedback-model.d.ts#ProgressJob"
+            ],
+            "ToastMessage": [
+              "@nyc-tron/ui/dist/components/shell/job-feedback-model.d.ts#ToastMessage"
+            ],
+            "ToastMessageTone": [
+              "@nyc-tron/ui/dist/components/shell/job-feedback-model.d.ts#ToastMessageTone"
+            ],
+            "isDangerTone": [
+              "@nyc-tron/ui/dist/components/shell/job-feedback-model.d.ts#isDangerTone"
+            ],
+            "jobActionLabel": [
+              "@nyc-tron/ui/dist/components/shell/job-feedback-model.d.ts#jobActionLabel"
+            ],
+            "jobIsActive": [
+              "@nyc-tron/ui/dist/components/shell/job-feedback-model.d.ts#jobIsActive"
+            ],
+            "jobPercent": [
+              "@nyc-tron/ui/dist/components/shell/job-feedback-model.d.ts#jobPercent"
+            ],
+            "validateFeedback": [
+              "@nyc-tron/ui/dist/components/shell/job-feedback-model.d.ts#validateFeedback"
+            ]
+          }
+        }
+      ],
       "./components/shell/keyboard-map": [
         {
           "target": "./dist/components/shell/keyboard-map.d.ts",
@@ -7763,19 +7940,31 @@
           },
           "symbols": {
             "JobAction": [
-              "@nyc-tron/ui/dist/components/shell/progress-model.d.ts#JobAction"
+              "@nyc-tron/ui/dist/components/shell/job-feedback-model.d.ts#JobAction"
             ],
             "ProgressJob": [
-              "@nyc-tron/ui/dist/components/shell/progress-model.d.ts#ProgressJob"
+              "@nyc-tron/ui/dist/components/shell/job-feedback-model.d.ts#ProgressJob"
             ],
             "ToastMessage": [
-              "@nyc-tron/ui/dist/components/shell/progress-model.d.ts#ToastMessage"
+              "@nyc-tron/ui/dist/components/shell/job-feedback-model.d.ts#ToastMessage"
+            ],
+            "ToastMessageTone": [
+              "@nyc-tron/ui/dist/components/shell/job-feedback-model.d.ts#ToastMessageTone"
+            ],
+            "isDangerTone": [
+              "@nyc-tron/ui/dist/components/shell/job-feedback-model.d.ts#isDangerTone"
             ],
             "jobActionLabel": [
-              "@nyc-tron/ui/dist/components/shell/progress-model.d.ts#jobActionLabel"
+              "@nyc-tron/ui/dist/components/shell/job-feedback-model.d.ts#jobActionLabel"
+            ],
+            "jobIsActive": [
+              "@nyc-tron/ui/dist/components/shell/job-feedback-model.d.ts#jobIsActive"
+            ],
+            "jobPercent": [
+              "@nyc-tron/ui/dist/components/shell/job-feedback-model.d.ts#jobPercent"
             ],
             "validateFeedback": [
-              "@nyc-tron/ui/dist/components/shell/progress-model.d.ts#validateFeedback"
+              "@nyc-tron/ui/dist/components/shell/job-feedback-model.d.ts#validateFeedback"
             ]
           }
         }
@@ -8840,7 +9029,7 @@
     },
     "@nyc-tron/core/dist/overlays.d.ts#CommandMenuItem": {
       "signatures": [
-        "export type CommandMenuItem = Readonly<{\n    id: string;\n    label: string;\n    description?: string;\n    disabled?: boolean;\n    danger?: boolean;\n}>;"
+        "export type CommandMenuItem = Readonly<{\n    id: string;\n    label: string;\n    description?: string;\n    disabled?: boolean;\n    danger?: boolean;\n    checked?: boolean;\n    section?: string;\n}>;"
       ],
       "references": [
         "typescript@6.0.3/lib/lib.es5.d.ts#Readonly"
@@ -8889,6 +9078,20 @@
         "@nyc-tron/core/dist/overlays.d.ts#Rect2D"
       ]
     },
+    "@nyc-tron/core/dist/pane-plan.d.ts#DEFAULT_PANE_HOST_LABELS": {
+      "signatures": [
+        "export declare const DEFAULT_PANE_HOST_LABELS: PaneHostLabels;"
+      ],
+      "references": [
+        "@nyc-tron/core/dist/pane-plan.d.ts#PaneHostLabels"
+      ]
+    },
+    "@nyc-tron/core/dist/pane-plan.d.ts#DescribePaneLayoutOptions": {
+      "signatures": [
+        "export interface DescribePaneLayoutOptions {\n    readonly hasInspector: boolean;\n    readonly canDismissMaster: boolean;\n    readonly canDismissInspector: boolean;\n    readonly isRTL?: boolean;\n}"
+      ],
+      "references": []
+    },
     "@nyc-tron/core/dist/pane-plan.d.ts#InspectorPlacement": {
       "signatures": [
         "export type InspectorPlacement = \"overlay\" | \"contained-sheet\" | \"closed\";"
@@ -8900,6 +9103,36 @@
         "export type MasterPlacement = \"tiled\" | \"overlay\" | \"hidden\";"
       ],
       "references": []
+    },
+    "@nyc-tron/core/dist/pane-plan.d.ts#PaneHostLabels": {
+      "signatures": [
+        "export interface PaneHostLabels {\n    readonly master: string;\n    readonly detail: string;\n    readonly inspector: string;\n    readonly closeMaster: string;\n    readonly closeInspector: string;\n}"
+      ],
+      "references": []
+    },
+    "@nyc-tron/core/dist/pane-plan.d.ts#PaneId": {
+      "signatures": [
+        "export type PaneId = \"detail\" | \"master\" | \"inspector\";"
+      ],
+      "references": []
+    },
+    "@nyc-tron/core/dist/pane-plan.d.ts#PaneLayer": {
+      "signatures": [
+        "export interface PaneLayer {\n    readonly id: PaneId;\n    readonly rect: Rect;\n    readonly visible: boolean;\n    readonly covered: boolean;\n    readonly modal: boolean;\n    readonly rank: number;\n    readonly closable: boolean;\n    readonly closeEdge: \"left\" | \"right\";\n}"
+      ],
+      "references": [
+        "@nyc-tron/core/dist/folds.d.ts#Rect",
+        "@nyc-tron/core/dist/pane-plan.d.ts#PaneId"
+      ]
+    },
+    "@nyc-tron/core/dist/pane-plan.d.ts#PaneLayout": {
+      "signatures": [
+        "export interface PaneLayout {\n    readonly detail: PaneLayer;\n    readonly master: PaneLayer;\n    readonly inspector: PaneLayer;\n    readonly scrim: Rect | null;\n    readonly dismissTarget: \"master\" | \"inspector\" | null;\n}"
+      ],
+      "references": [
+        "@nyc-tron/core/dist/folds.d.ts#Rect",
+        "@nyc-tron/core/dist/pane-plan.d.ts#PaneLayer"
+      ]
     },
     "@nyc-tron/core/dist/pane-plan.d.ts#PanePlan": {
       "signatures": [
@@ -8918,6 +9151,16 @@
       "references": [
         "@nyc-tron/core/dist/folds.d.ts#FoldFeature",
         "@nyc-tron/core/dist/folds.d.ts#Rect"
+      ]
+    },
+    "@nyc-tron/core/dist/pane-plan.d.ts#describePaneLayout": {
+      "signatures": [
+        "export declare function describePaneLayout(plan: PanePlan, options: DescribePaneLayoutOptions): PaneLayout;"
+      ],
+      "references": [
+        "@nyc-tron/core/dist/pane-plan.d.ts#DescribePaneLayoutOptions",
+        "@nyc-tron/core/dist/pane-plan.d.ts#PaneLayout",
+        "@nyc-tron/core/dist/pane-plan.d.ts#PanePlan"
       ]
     },
     "@nyc-tron/core/dist/pane-plan.d.ts#resolvePanePlan": {
@@ -9994,7 +10237,15 @@
     },
     "@nyc-tron/expo-controls/dist/components/ContextMenu.types.d.ts#ContextMenuProps": {
       "signatures": [
-        "export interface ContextMenuProps {\n    readonly accessibilityLabel: string;\n    readonly actions: readonly TronMenuAction[];\n    readonly onAction: (id: string) => void;\n    readonly children: ReactNode;\n    readonly scope?: string;\n    readonly disabled?: boolean;\n    readonly testID?: string;\n}"
+        "export type ContextMenuProps = NativeContextMenuProps;"
+      ],
+      "references": [
+        "@nyc-tron/expo-controls/dist/components/ContextMenu.types.d.ts#NativeContextMenuProps"
+      ]
+    },
+    "@nyc-tron/expo-controls/dist/components/ContextMenu.types.d.ts#NativeContextMenuProps": {
+      "signatures": [
+        "export interface NativeContextMenuProps {\n    readonly accessibilityLabel: string;\n    readonly actions: readonly TronMenuAction[];\n    readonly onAction: (id: string) => void;\n    readonly children: ReactNode;\n    readonly scope?: string;\n    readonly disabled?: boolean;\n    readonly testID?: string;\n}"
       ],
       "references": [
         "@nyc-tron/expo-controls/dist/components/menu-model.d.ts#TronMenuAction",
@@ -10003,13 +10254,10 @@
     },
     "@nyc-tron/expo-controls/dist/components/ContextMenu.web.d.ts#ContextMenu": {
       "signatures": [
-        "export declare function ContextMenu({ scope, accessibilityLabel, actions, onAction, children, disabled, testID }: ContextMenuProps): import(\"react\").JSX.Element;"
+        "export declare const ContextMenu: typeof NativeContextMenu;"
       ],
       "references": [
-        "@nyc-tron/expo-controls/dist/components/ContextMenu.types.d.ts#ContextMenuProps",
-        "@types/react@19.3.0/index.d.ts#$module",
-        "@types/react@19.3.0/index.d.ts#React.JSX",
-        "@types/react@19.3.0/index.d.ts#React.JSX.Element"
+        "@nyc-tron/expo-controls/dist/components/NativeContextMenu.web.d.ts#NativeContextMenu"
       ]
     },
     "@nyc-tron/expo-controls/dist/components/NativeActionMenu.types.d.ts#NativeActionMenuProps": {
@@ -10027,6 +10275,17 @@
       ],
       "references": [
         "@nyc-tron/expo-controls/dist/components/NativeActionMenu.types.d.ts#NativeActionMenuProps",
+        "@types/react@19.3.0/index.d.ts#$module",
+        "@types/react@19.3.0/index.d.ts#React.JSX",
+        "@types/react@19.3.0/index.d.ts#React.JSX.Element"
+      ]
+    },
+    "@nyc-tron/expo-controls/dist/components/NativeContextMenu.web.d.ts#NativeContextMenu": {
+      "signatures": [
+        "export declare function NativeContextMenu({ scope, accessibilityLabel, actions, onAction, children, disabled, testID }: NativeContextMenuProps): import(\"react\").JSX.Element;"
+      ],
+      "references": [
+        "@nyc-tron/expo-controls/dist/components/ContextMenu.types.d.ts#NativeContextMenuProps",
         "@types/react@19.3.0/index.d.ts#$module",
         "@types/react@19.3.0/index.d.ts#React.JSX",
         "@types/react@19.3.0/index.d.ts#React.JSX.Element"
@@ -10072,7 +10331,7 @@
     },
     "@nyc-tron/expo-controls/dist/components/NativeDropdown.types.d.ts#NativeDropdownOption": {
       "signatures": [
-        "export interface NativeDropdownOption {\n    readonly value: string;\n    readonly label: string;\n}"
+        "export interface NativeDropdownOption {\n    readonly value: string;\n    readonly label?: string;\n    readonly disabled?: boolean;\n}"
       ],
       "references": []
     },
@@ -10092,6 +10351,14 @@
         "@nyc-tron/expo-controls/dist/components/NativeDropdown.types.d.ts#NativeDropdownBaseProps",
         "@nyc-tron/expo-controls/dist/components/NativeDropdown.types.d.ts#NativeDropdownGroupsChoice",
         "@nyc-tron/expo-controls/dist/components/NativeDropdown.types.d.ts#NativeDropdownOptionsChoice"
+      ]
+    },
+    "@nyc-tron/expo-controls/dist/components/NativeDropdown.types.d.ts#dropdownOptionLabel": {
+      "signatures": [
+        "export declare function dropdownOptionLabel(option: NativeDropdownOption): string;"
+      ],
+      "references": [
+        "@nyc-tron/expo-controls/dist/components/NativeDropdown.types.d.ts#NativeDropdownOption"
       ]
     },
     "@nyc-tron/expo-controls/dist/components/NativeDropdown.types.d.ts#dropdownOptions": {
@@ -10269,6 +10536,15 @@
         "@nyc-tron/expo-controls/dist/components/menu-model.d.ts#TronMenuAction"
       ]
     },
+    "@nyc-tron/expo-controls/dist/components/menu-model.d.ts#menuActionsToCommandItems": {
+      "signatures": [
+        "export declare function menuActionsToCommandItems(actions: readonly TronMenuAction[]): CommandMenuItem[];"
+      ],
+      "references": [
+        "@nyc-tron/core/dist/overlays.d.ts#CommandMenuItem",
+        "@nyc-tron/expo-controls/dist/components/menu-model.d.ts#TronMenuAction"
+      ]
+    },
     "@nyc-tron/expo-controls/dist/components/menu-model.d.ts#menuFocusTarget": {
       "signatures": [
         "export declare function menuFocusTarget(actions: readonly TronMenuAction[], currentId: string | undefined, key: string): string | undefined;"
@@ -10428,6 +10704,22 @@
         "@nyc-tron/ui/dist/components/shell/shortcut-model.d.ts#KeyChord"
       ]
     },
+    "@nyc-tron/icons/dist/TronIcon.d.ts#ForgeIcon": {
+      "signatures": [
+        "export declare const ForgeIcon: typeof TronIcon;"
+      ],
+      "references": [
+        "@nyc-tron/icons/dist/TronIcon.d.ts#TronIcon"
+      ]
+    },
+    "@nyc-tron/icons/dist/TronIcon.d.ts#ForgeIconButton": {
+      "signatures": [
+        "export declare const ForgeIconButton: typeof TronIconButton;"
+      ],
+      "references": [
+        "@nyc-tron/icons/dist/TronIcon.d.ts#TronIconButton"
+      ]
+    },
     "@nyc-tron/icons/dist/TronIcon.d.ts#TronIcon": {
       "signatures": [
         "export declare function TronIcon(props: TronIconProps): ReactNode;"
@@ -10456,54 +10748,94 @@
     },
     "@nyc-tron/icons/dist/TronIcon.d.ts#TronIconProps": {
       "signatures": [
-        "export interface TronIconProps extends ForgeIconOptions {\n    name: string;\n    selected?: boolean;\n    disabled?: boolean;\n    loading?: boolean;\n    pressed?: boolean;\n    hovered?: boolean;\n    accessibilityLabel?: string;\n    testID?: string;\n    renderRive?: (inputs: {\n        name: string;\n        selected: boolean;\n        disabled: boolean;\n        loading: boolean;\n        pressed: boolean;\n        hovered: boolean;\n        status: \"idle\" | \"success\" | \"error\" | \"recording\";\n        color: string;\n        size: number;\n        reducedMotion: boolean;\n        artboard: \"ForgeIcon\";\n        stateMachine: \"ForgeIconStates\";\n    }) => ReactNode;\n}"
+        "export interface TronIconProps extends TronIconOptions {\n    name: string;\n    selected?: boolean;\n    disabled?: boolean;\n    loading?: boolean;\n    pressed?: boolean;\n    hovered?: boolean;\n    accessibilityLabel?: string;\n    testID?: string;\n    renderRive?: (inputs: {\n        name: string;\n        selected: boolean;\n        disabled: boolean;\n        loading: boolean;\n        pressed: boolean;\n        hovered: boolean;\n        status: \"idle\" | \"success\" | \"error\" | \"recording\";\n        color: string;\n        size: number;\n        reducedMotion: boolean;\n        artboard: \"ForgeIcon\";\n        stateMachine: \"ForgeIconStates\";\n    }) => ReactNode;\n}"
       ],
       "references": [
-        "@nyc-tron/icons/dist/index.d.ts#ForgeIconOptions",
+        "@nyc-tron/icons/dist/index.d.ts#TronIconOptions",
         "@types/react@19.3.0/index.d.ts#React.ReactNode"
       ]
     },
     "@nyc-tron/icons/dist/index.d.ts#ForgeIconOptions": {
       "signatures": [
-        "export interface ForgeIconOptions {\n    selected?: boolean;\n    disabled?: boolean;\n    loading?: boolean;\n    hovered?: boolean;\n    pressed?: boolean;\n    status?: \"idle\" | \"success\" | \"error\" | \"recording\";\n    size?: number | ForgeIconSize;\n    color?: string;\n    selectedColor?: string;\n    disabledColor?: string;\n    successColor?: string;\n    errorColor?: string;\n    appearance?: \"light\" | \"dark\";\n    reducedMotion?: boolean;\n}"
+        "export interface ForgeIconOptions extends TronIconOptions {\n}"
       ],
       "references": [
-        "@nyc-tron/icons/dist/index.d.ts#ForgeIconSize"
+        "@nyc-tron/icons/dist/index.d.ts#TronIconOptions"
       ]
     },
     "@nyc-tron/icons/dist/index.d.ts#ForgeIconPresentation": {
       "signatures": [
-        "export interface ForgeIconPresentation {\n    readonly state: ForgeIconState;\n    readonly variant: ForgeIconVariant;\n    readonly color: string;\n    readonly size: number;\n    readonly opacity: number;\n    readonly animated: boolean;\n    readonly durationMs: number;\n}"
+        "export interface ForgeIconPresentation extends TronIconPresentation {\n}"
       ],
       "references": [
-        "@nyc-tron/icons/dist/index.d.ts#ForgeIconState",
-        "@nyc-tron/icons/dist/index.d.ts#ForgeIconVariant"
+        "@nyc-tron/icons/dist/index.d.ts#TronIconPresentation"
       ]
     },
     "@nyc-tron/icons/dist/index.d.ts#ForgeIconSize": {
       "signatures": [
-        "export type ForgeIconSize = \"xs\" | \"sm\" | \"toolbar\" | \"default\" | \"touch\" | \"feature\" | \"hero\";"
+        "export type ForgeIconSize = TronIconSize;"
       ],
-      "references": []
+      "references": [
+        "@nyc-tron/icons/dist/index.d.ts#TronIconSize"
+      ]
     },
     "@nyc-tron/icons/dist/index.d.ts#ForgeIconState": {
       "signatures": [
-        "export type ForgeIconState = \"idle\" | \"hover\" | \"pressed\" | \"selected\" | \"disabled\" | \"loading\" | \"success\" | \"error\" | \"recording\";"
+        "export type ForgeIconState = TronIconState;"
       ],
-      "references": []
+      "references": [
+        "@nyc-tron/icons/dist/index.d.ts#TronIconState"
+      ]
     },
     "@nyc-tron/icons/dist/index.d.ts#ForgeIconVariant": {
       "signatures": [
-        "export type ForgeIconVariant = \"outline\" | \"filled\";"
+        "export type ForgeIconVariant = TronIconVariant;"
+      ],
+      "references": [
+        "@nyc-tron/icons/dist/index.d.ts#TronIconVariant"
+      ]
+    },
+    "@nyc-tron/icons/dist/index.d.ts#TronIconOptions": {
+      "signatures": [
+        "export interface TronIconOptions {\n    selected?: boolean;\n    disabled?: boolean;\n    loading?: boolean;\n    hovered?: boolean;\n    pressed?: boolean;\n    status?: \"idle\" | \"success\" | \"error\" | \"recording\";\n    size?: number | TronIconSize;\n    color?: string;\n    selectedColor?: string;\n    disabledColor?: string;\n    successColor?: string;\n    errorColor?: string;\n    appearance?: \"light\" | \"dark\";\n    reducedMotion?: boolean;\n}"
+      ],
+      "references": [
+        "@nyc-tron/icons/dist/index.d.ts#TronIconSize"
+      ]
+    },
+    "@nyc-tron/icons/dist/index.d.ts#TronIconPresentation": {
+      "signatures": [
+        "export interface TronIconPresentation {\n    readonly state: TronIconState;\n    readonly variant: TronIconVariant;\n    readonly color: string;\n    readonly size: number;\n    readonly opacity: number;\n    readonly animated: boolean;\n    readonly durationMs: number;\n}"
+      ],
+      "references": [
+        "@nyc-tron/icons/dist/index.d.ts#TronIconState",
+        "@nyc-tron/icons/dist/index.d.ts#TronIconVariant"
+      ]
+    },
+    "@nyc-tron/icons/dist/index.d.ts#TronIconSize": {
+      "signatures": [
+        "export type TronIconSize = \"xs\" | \"sm\" | \"toolbar\" | \"default\" | \"touch\" | \"feature\" | \"hero\";"
+      ],
+      "references": []
+    },
+    "@nyc-tron/icons/dist/index.d.ts#TronIconState": {
+      "signatures": [
+        "export type TronIconState = \"idle\" | \"hover\" | \"pressed\" | \"selected\" | \"disabled\" | \"loading\" | \"success\" | \"error\" | \"recording\";"
+      ],
+      "references": []
+    },
+    "@nyc-tron/icons/dist/index.d.ts#TronIconVariant": {
+      "signatures": [
+        "export type TronIconVariant = \"outline\" | \"filled\";"
       ],
       "references": []
     },
     "@nyc-tron/icons/dist/index.d.ts#getGlyph": {
       "signatures": [
-        "export function getGlyph(id: string, variant?: ForgeIconVariant): readonly (readonly string[])[] | undefined;"
+        "export function getGlyph(id: string, variant?: TronIconVariant): readonly (readonly string[])[] | undefined;"
       ],
       "references": [
-        "@nyc-tron/icons/dist/index.d.ts#ForgeIconVariant"
+        "@nyc-tron/icons/dist/index.d.ts#TronIconVariant"
       ]
     },
     "@nyc-tron/icons/dist/index.d.ts#getIconMetadata": {
@@ -10551,10 +10883,10 @@
     },
     "@nyc-tron/icons/dist/index.d.ts#iconColorsFromTheme": {
       "signatures": [
-        "export function iconColorsFromTheme(colors: Readonly<Partial<Record<\"text\" | \"primary\" | \"textMuted\" | \"accent\" | \"danger\", string>>>): Readonly<Pick<ForgeIconOptions, \"color\" | \"selectedColor\" | \"disabledColor\" | \"successColor\" | \"errorColor\">>;"
+        "export function iconColorsFromTheme(colors: Readonly<Partial<Record<\"text\" | \"primary\" | \"textMuted\" | \"accent\" | \"danger\", string>>>): Readonly<Pick<TronIconOptions, \"color\" | \"selectedColor\" | \"disabledColor\" | \"successColor\" | \"errorColor\">>;"
       ],
       "references": [
-        "@nyc-tron/icons/dist/index.d.ts#ForgeIconOptions",
+        "@nyc-tron/icons/dist/index.d.ts#TronIconOptions",
         "typescript@6.0.3/lib/lib.es5.d.ts#Partial",
         "typescript@6.0.3/lib/lib.es5.d.ts#Pick",
         "typescript@6.0.3/lib/lib.es5.d.ts#Readonly",
@@ -10596,10 +10928,10 @@
     },
     "@nyc-tron/icons/dist/index.d.ts#iconStates": {
       "signatures": [
-        "export const iconStates: readonly ForgeIconState[];"
+        "export const iconStates: readonly TronIconState[];"
       ],
       "references": [
-        "@nyc-tron/icons/dist/index.d.ts#ForgeIconState"
+        "@nyc-tron/icons/dist/index.d.ts#TronIconState"
       ]
     },
     "@nyc-tron/icons/dist/index.d.ts#iconStroke": {
@@ -10618,19 +10950,19 @@
     },
     "@nyc-tron/icons/dist/index.d.ts#resolveIconState": {
       "signatures": [
-        "export function resolveIconState(options?: ForgeIconOptions): ForgeIconPresentation;"
+        "export function resolveIconState(options?: TronIconOptions): TronIconPresentation;"
       ],
       "references": [
-        "@nyc-tron/icons/dist/index.d.ts#ForgeIconOptions",
-        "@nyc-tron/icons/dist/index.d.ts#ForgeIconPresentation"
+        "@nyc-tron/icons/dist/index.d.ts#TronIconOptions",
+        "@nyc-tron/icons/dist/index.d.ts#TronIconPresentation"
       ]
     },
     "@nyc-tron/icons/dist/index.d.ts#riveIconInputs": {
       "signatures": [
-        "export function riveIconInputs(options?: ForgeIconOptions): Readonly<Record<string, string | boolean>>;"
+        "export function riveIconInputs(options?: TronIconOptions): Readonly<Record<string, string | boolean>>;"
       ],
       "references": [
-        "@nyc-tron/icons/dist/index.d.ts#ForgeIconOptions",
+        "@nyc-tron/icons/dist/index.d.ts#TronIconOptions",
         "typescript@6.0.3/lib/lib.es5.d.ts#Readonly",
         "typescript@6.0.3/lib/lib.es5.d.ts#Record"
       ]
@@ -10981,7 +11313,7 @@
     },
     "@nyc-tron/panes/dist/components/AdaptivePaneHost.d.ts#AdaptivePaneHost": {
       "signatures": [
-        "export declare function AdaptivePaneHost({ master, detail, inspector, masterConfig, detailConfig, inspectorConfig, masterOpenOnCompact, inspectorOpen, onDismissMaster, onDismissInspector, posture: postureProp, isRTL, container, features: featuresProp, regions, includeOcclusions, className, masterClassName, detailClassName, inspectorClassName, onPlanChange, onLayout, style, ...rest }: AdaptivePaneHostProps): import(\"react\").JSX.Element;"
+        "export declare function AdaptivePaneHost({ master, detail, inspector, masterConfig, detailConfig, inspectorConfig, masterOpenOnCompact, inspectorOpen, onDismissMaster, onDismissInspector, posture: postureProp, isRTL, container, features: featuresProp, regions, includeOcclusions, className, masterClassName, detailClassName, inspectorClassName, labels: labelsProp, onPlanChange, onLayout, style, ...rest }: AdaptivePaneHostProps): import(\"react\").JSX.Element;"
       ],
       "references": [
         "@nyc-tron/panes/dist/components/AdaptivePaneHost.d.ts#AdaptivePaneHostProps",
@@ -10992,12 +11324,13 @@
     },
     "@nyc-tron/panes/dist/components/AdaptivePaneHost.d.ts#AdaptivePaneHostProps": {
       "signatures": [
-        "export interface AdaptivePaneHostProps extends Omit<ViewProps, \"children\"> {\n    readonly master: ReactNode;\n    readonly detail: ReactNode;\n    readonly inspector?: ReactNode;\n    readonly masterConfig: Omit<Master, \"openOnCompact\">;\n    readonly detailConfig: Detail;\n    readonly inspectorConfig?: Omit<Inspector, \"open\">;\n    readonly masterOpenOnCompact?: boolean;\n    readonly inspectorOpen?: boolean;\n    readonly onDismissMaster?: () => void;\n    readonly onDismissInspector?: () => void;\n    readonly posture?: PanePlanInput[\"posture\"];\n    readonly isRTL?: boolean;\n    readonly container?: Rect;\n    readonly features?: readonly FoldFeature[];\n    readonly regions?: readonly ReservedRegion[];\n    readonly includeOcclusions?: boolean;\n    readonly className?: string;\n    readonly masterClassName?: string;\n    readonly detailClassName?: string;\n    readonly inspectorClassName?: string;\n    readonly onPlanChange?: (plan: PanePlan) => void;\n}"
+        "export interface AdaptivePaneHostProps extends Omit<ViewProps, \"children\"> {\n    readonly master: ReactNode;\n    readonly detail: ReactNode;\n    readonly inspector?: ReactNode;\n    readonly masterConfig: Omit<Master, \"openOnCompact\">;\n    readonly detailConfig: Detail;\n    readonly inspectorConfig?: Omit<Inspector, \"open\">;\n    readonly masterOpenOnCompact?: boolean;\n    readonly inspectorOpen?: boolean;\n    readonly onDismissMaster?: () => void;\n    readonly onDismissInspector?: () => void;\n    readonly posture?: PanePlanInput[\"posture\"];\n    readonly isRTL?: boolean;\n    readonly container?: Rect;\n    readonly features?: readonly FoldFeature[];\n    readonly regions?: readonly ReservedRegion[];\n    readonly includeOcclusions?: boolean;\n    readonly className?: string;\n    readonly masterClassName?: string;\n    readonly detailClassName?: string;\n    readonly inspectorClassName?: string;\n    readonly labels?: Partial<PaneHostLabels>;\n    readonly onPlanChange?: (plan: PanePlan) => void;\n}"
       ],
       "references": [
         "@nyc-tron/core/dist/folds.d.ts#FoldFeature",
         "@nyc-tron/core/dist/folds.d.ts#Rect",
         "@nyc-tron/core/dist/folds.d.ts#ReservedRegion",
+        "@nyc-tron/core/dist/pane-plan.d.ts#PaneHostLabels",
         "@nyc-tron/core/dist/pane-plan.d.ts#PanePlan",
         "@nyc-tron/core/dist/pane-plan.d.ts#PanePlanInput",
         "@nyc-tron/panes/dist/components/AdaptivePaneHost.d.ts#Detail",
@@ -11005,7 +11338,8 @@
         "@nyc-tron/panes/dist/components/AdaptivePaneHost.d.ts#Master",
         "@types/react@19.3.0/index.d.ts#React.ReactNode",
         "react-native@0.89.1/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#ViewProps",
-        "typescript@6.0.3/lib/lib.es5.d.ts#Omit"
+        "typescript@6.0.3/lib/lib.es5.d.ts#Omit",
+        "typescript@6.0.3/lib/lib.es5.d.ts#Partial"
       ]
     },
     "@nyc-tron/panes/dist/components/AdaptivePaneHost.d.ts#Detail": {
@@ -13354,18 +13688,40 @@
     },
     "@nyc-tron/ui/dist/components/NavigationRail.d.ts#NavigationShell": {
       "signatures": [
-        "export declare function NavigationShell({ children, rail, edge, className, contentClassName, isRTL, style, ref, ...props }: NavigationShellProps): import(\"react\").JSX.Element;"
+        "export declare const NavigationShell: typeof RailLayout;"
       ],
       "references": [
-        "@nyc-tron/ui/dist/components/NavigationRail.d.ts#NavigationShellProps",
+        "@nyc-tron/ui/dist/components/NavigationRail.d.ts#RailLayout"
+      ]
+    },
+    "@nyc-tron/ui/dist/components/NavigationRail.d.ts#NavigationShellProps": {
+      "signatures": [
+        "export type NavigationShellProps = RailLayoutProps;"
+      ],
+      "references": [
+        "@nyc-tron/ui/dist/components/NavigationRail.d.ts#RailLayoutProps"
+      ]
+    },
+    "@nyc-tron/ui/dist/components/NavigationRail.d.ts#RailEdge": {
+      "signatures": [
+        "type RailEdge = \"left\" | \"right\";"
+      ],
+      "references": []
+    },
+    "@nyc-tron/ui/dist/components/NavigationRail.d.ts#RailLayout": {
+      "signatures": [
+        "export declare function RailLayout({ children, rail, edge, className, contentClassName, isRTL, style, ref, ...props }: RailLayoutProps): import(\"react\").JSX.Element;"
+      ],
+      "references": [
+        "@nyc-tron/ui/dist/components/NavigationRail.d.ts#RailLayoutProps",
         "@types/react@19.3.0/index.d.ts#$module",
         "@types/react@19.3.0/index.d.ts#React.JSX",
         "@types/react@19.3.0/index.d.ts#React.JSX.Element"
       ]
     },
-    "@nyc-tron/ui/dist/components/NavigationRail.d.ts#NavigationShellProps": {
+    "@nyc-tron/ui/dist/components/NavigationRail.d.ts#RailLayoutProps": {
       "signatures": [
-        "export interface NavigationShellProps extends Omit<ViewProps, \"children\"> {\n    children: ReactNode;\n    rail: ReactNode;\n    edge: RailEdge;\n    className?: string;\n    contentClassName?: string;\n    isRTL?: boolean;\n    ref?: Ref<ComponentRef<typeof View>>;\n}"
+        "export interface RailLayoutProps extends Omit<ViewProps, \"children\"> {\n    children: ReactNode;\n    rail: ReactNode;\n    edge: RailEdge;\n    className?: string;\n    contentClassName?: string;\n    isRTL?: boolean;\n    ref?: Ref<ComponentRef<typeof View>>;\n}"
       ],
       "references": [
         "@nyc-tron/ui/dist/components/NavigationRail.d.ts#RailEdge",
@@ -13376,12 +13732,6 @@
         "react-native@0.89.1/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#ViewProps",
         "typescript@6.0.3/lib/lib.es5.d.ts#Omit"
       ]
-    },
-    "@nyc-tron/ui/dist/components/NavigationRail.d.ts#RailEdge": {
-      "signatures": [
-        "type RailEdge = \"left\" | \"right\";"
-      ],
-      "references": []
     },
     "@nyc-tron/ui/dist/components/SegmentedControl.d.ts#SegmentedControl": {
       "signatures": [
@@ -13426,7 +13776,7 @@
     },
     "@nyc-tron/ui/dist/components/Select.d.ts#SelectBaseProps": {
       "signatures": [
-        "export interface SelectBaseProps extends Omit<ViewProps, \"children\" | \"role\"> {\n    label: string;\n    value: string;\n    onValueChange: (value: string) => void;\n    disabled?: boolean;\n    placeholder?: string;\n    hint?: string;\n    errorText?: string;\n    className?: string;\n    labelClassName?: string;\n    triggerClassName?: string;\n    unstyled?: boolean;\n}"
+        "export interface SelectBaseProps extends Omit<ViewProps, \"children\" | \"role\"> {\n    label: string;\n    value: string;\n    onValueChange: (value: string) => void;\n    disabled?: boolean;\n    placeholder?: string;\n    description?: string;\n    error?: string;\n    hint?: string;\n    errorText?: string;\n    className?: string;\n    labelClassName?: string;\n    triggerClassName?: string;\n    unstyled?: boolean;\n}"
       ],
       "references": [
         "react-native@0.89.1/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#ViewProps",
@@ -13522,7 +13872,7 @@
     },
     "@nyc-tron/ui/dist/components/TextField.d.ts#TextField": {
       "signatures": [
-        "export declare function TextField({ id, label, helperText, errorText, startAdornment, className, inputClassName, labelClassName, editable, unstyled, ...props }: TextFieldProps): import(\"react\").JSX.Element;"
+        "export declare function TextField({ id, label, description: descriptionProp, error: errorProp, helperText, errorText, startAdornment, className, inputClassName, labelClassName, editable, unstyled, ...props }: TextFieldProps): import(\"react\").JSX.Element;"
       ],
       "references": [
         "@nyc-tron/ui/dist/components/TextField.d.ts#TextFieldProps",
@@ -13533,7 +13883,7 @@
     },
     "@nyc-tron/ui/dist/components/TextField.d.ts#TextFieldProps": {
       "signatures": [
-        "export interface TextFieldProps extends TextInputProps {\n    id: string;\n    label: string;\n    helperText?: string;\n    errorText?: string;\n    startAdornment?: ReactNode;\n    className?: string;\n    inputClassName?: string;\n    labelClassName?: string;\n    unstyled?: boolean;\n    ref?: Ref<ComponentRef<typeof TextInput>>;\n}"
+        "export interface TextFieldProps extends TextInputProps {\n    id: string;\n    label: string;\n    description?: string;\n    error?: string;\n    helperText?: string;\n    errorText?: string;\n    startAdornment?: ReactNode;\n    className?: string;\n    inputClassName?: string;\n    labelClassName?: string;\n    unstyled?: boolean;\n    ref?: Ref<ComponentRef<typeof TextInput>>;\n}"
       ],
       "references": [
         "@types/react@19.3.0/index.d.ts#React.ComponentRef",
@@ -15261,7 +15611,7 @@
     },
     "@nyc-tron/ui/dist/components/forms/CurrencyInput.d.ts#CurrencyInput": {
       "signatures": [
-        "export declare function CurrencyInput({ value, onValueChange, codec, invalidAmountText, onDraftValidityChange, errorText, onBlur, ...props }: CurrencyInputProps): import(\"react\").JSX.Element;"
+        "export declare function CurrencyInput({ value, onValueChange, codec, invalidAmountText, onDraftValidityChange, error, errorText, onBlur, ...props }: CurrencyInputProps): import(\"react\").JSX.Element;"
       ],
       "references": [
         "@nyc-tron/ui/dist/components/forms/CurrencyInput.d.ts#CurrencyInputProps",
@@ -15398,7 +15748,7 @@
     },
     "@nyc-tron/ui/dist/components/forms/OptionPicker.shared.d.ts#OptionPickerProps": {
       "signatures": [
-        "export interface OptionPickerProps {\n    label: string;\n    options: readonly PickerOption[];\n    value?: string;\n    onValueChange: (value: string) => void;\n    layout?: \"list\" | \"cards\";\n    hint?: string;\n    error?: string;\n    disabled?: boolean;\n    className?: string;\n}"
+        "export interface OptionPickerProps {\n    label: string;\n    options: readonly PickerOption[];\n    value?: string;\n    onValueChange: (value: string) => void;\n    layout?: \"list\" | \"cards\";\n    description?: string;\n    hint?: string;\n    error?: string;\n    disabled?: boolean;\n    className?: string;\n}"
       ],
       "references": [
         "@nyc-tron/ui/dist/components/forms/OptionPicker.shared.d.ts#PickerOption"
@@ -15422,7 +15772,7 @@
     },
     "@nyc-tron/ui/dist/components/forms/OptionPicker.shared.d.ts#createOptionPicker": {
       "signatures": [
-        "export declare function createOptionPicker({ Group, Item }: RadioComponents): ({ label, options, value, onValueChange, layout, hint, error, disabled, className, }: OptionPickerProps) => import(\"react\").JSX.Element;"
+        "export declare function createOptionPicker({ Group, Item }: RadioComponents): ({ label, options, value, onValueChange, layout, description, hint: hintProp, error, disabled, className, }: OptionPickerProps) => import(\"react\").JSX.Element;"
       ],
       "references": [
         "@nyc-tron/ui/dist/components/forms/OptionPicker.shared.d.ts#OptionPickerProps",
@@ -15434,7 +15784,7 @@
     },
     "@nyc-tron/ui/dist/components/forms/OptionPicker.web.d.ts#OptionPicker": {
       "signatures": [
-        "export declare const OptionPicker: ({ label, options, value, onValueChange, layout, hint, error, disabled, className, }: import(\"./OptionPicker.shared.tsx\").OptionPickerProps) => import(\"react\").JSX.Element;"
+        "export declare const OptionPicker: ({ label, options, value, onValueChange, layout, description, hint: hintProp, error, disabled, className, }: import(\"./OptionPicker.shared.tsx\").OptionPickerProps) => import(\"react\").JSX.Element;"
       ],
       "references": [
         "@nyc-tron/ui/dist/components/forms/OptionPicker.shared.d.ts#OptionPickerProps",
@@ -15529,13 +15879,20 @@
     },
     "@nyc-tron/ui/dist/components/forms/SettingSwitch.d.ts#SettingSwitch": {
       "signatures": [
-        "export declare function SettingSwitch({ label, on, onChange, disabled, styled, hint }: {\n    label: string;\n    on: boolean;\n    onChange: (on: boolean) => void;\n    disabled: boolean;\n    styled: boolean;\n    hint?: string | undefined;\n}): import(\"react\").JSX.Element;"
+        "export declare function SettingSwitch({ label, on, onChange, disabled, styled, hint }: SettingSwitchProps): import(\"react\").JSX.Element;"
       ],
       "references": [
+        "@nyc-tron/ui/dist/components/forms/SettingSwitch.d.ts#SettingSwitchProps",
         "@types/react@19.3.0/index.d.ts#$module",
         "@types/react@19.3.0/index.d.ts#React.JSX",
         "@types/react@19.3.0/index.d.ts#React.JSX.Element"
       ]
+    },
+    "@nyc-tron/ui/dist/components/forms/SettingSwitch.d.ts#SettingSwitchProps": {
+      "signatures": [
+        "export interface SettingSwitchProps {\n    label: string;\n    on: boolean;\n    onChange: (on: boolean) => void;\n    disabled: boolean;\n    styled: boolean;\n    hint?: string | undefined;\n}"
+      ],
+      "references": []
     },
     "@nyc-tron/ui/dist/components/forms/Switch.d.ts#Switch": {
       "signatures": [
@@ -15705,7 +16062,7 @@
     },
     "@nyc-tron/ui/dist/components/forms/app-form.shared.d.ts#BoundTextFieldProps": {
       "signatures": [
-        "export type BoundTextFieldProps = Omit<TextFieldProps, \"value\" | \"defaultValue\" | \"onChangeText\" | \"onChange\" | \"onBlur\" | \"errorText\">;"
+        "export type BoundTextFieldProps = Omit<TextFieldProps, \"value\" | \"defaultValue\" | \"onChangeText\" | \"onChange\" | \"onBlur\" | \"error\" | \"errorText\">;"
       ],
       "references": [
         "@nyc-tron/ui/dist/components/TextField.d.ts#TextFieldProps",
@@ -15755,7 +16112,7 @@
     },
     "@nyc-tron/ui/dist/components/forms/app-form.shared.d.ts#WithoutBinding": {
       "signatures": [
-        "type WithoutBinding<P> = P extends unknown ? Omit<P, \"value\" | \"onValueChange\" | \"errorText\"> : never;"
+        "type WithoutBinding<P> = P extends unknown ? Omit<P, \"value\" | \"onValueChange\" | \"error\" | \"errorText\"> : never;"
       ],
       "references": [
         "typescript@6.0.3/lib/lib.es5.d.ts#Omit"
@@ -16922,7 +17279,7 @@
     },
     "@nyc-tron/ui/dist/components/overlays/CommandPopover.d.ts#CommandPopover": {
       "signatures": [
-        "export declare function CommandPopover({ scope, visible, onDismiss, onSelect, anchor, usableRegions, items, width, maxHeight, className, unstyled, surfaceColor, borderColor, textColor, mutedTextColor, dangerColor, accessibilityLabel, testID }: CommandPopoverProps): import(\"react\").JSX.Element | null;"
+        "export declare function CommandPopover({ scope, visible, onDismiss, onSelect, anchor, usableRegions, items, width, maxHeight, className, unstyled, surfaceColor, borderColor, textColor, mutedTextColor, dangerColor, accessibilityLabel, testID, initialFocus }: CommandPopoverProps): import(\"react\").JSX.Element | null;"
       ],
       "references": [
         "@nyc-tron/ui/dist/components/overlays/CommandPopover.d.ts#CommandPopoverProps",
@@ -16933,7 +17290,7 @@
     },
     "@nyc-tron/ui/dist/components/overlays/CommandPopover.d.ts#CommandPopoverProps": {
       "signatures": [
-        "export interface CommandPopoverProps {\n    scope?: string;\n    visible: boolean;\n    onDismiss: () => void;\n    onSelect: (id: string) => void;\n    anchor: Rect2D;\n    usableRegions: readonly Rect2D[];\n    items: readonly CommandMenuItem[];\n    width?: number;\n    maxHeight?: number;\n    className?: string;\n    unstyled?: boolean;\n    surfaceColor?: string;\n    borderColor?: string;\n    textColor?: string;\n    mutedTextColor?: string;\n    dangerColor?: string;\n    accessibilityLabel?: string;\n    testID?: string;\n}"
+        "export interface CommandPopoverProps {\n    scope?: string;\n    visible: boolean;\n    onDismiss: () => void;\n    onSelect: (id: string) => void;\n    anchor: Rect2D;\n    usableRegions: readonly Rect2D[];\n    items: readonly CommandMenuItem[];\n    width?: number;\n    maxHeight?: number;\n    className?: string;\n    unstyled?: boolean;\n    surfaceColor?: string;\n    borderColor?: string;\n    textColor?: string;\n    mutedTextColor?: string;\n    dangerColor?: string;\n    accessibilityLabel?: string;\n    testID?: string;\n    initialFocus?: \"first\" | \"last\";\n}"
       ],
       "references": [
         "@nyc-tron/core/dist/overlays.d.ts#CommandMenuItem",
@@ -17658,23 +18015,47 @@
     },
     "@nyc-tron/ui/dist/components/shell/InspectorSection.d.ts#InspectorSection": {
       "signatures": [
-        "export declare function InspectorSection({ title, expanded, onExpandedChange, enabled, onEnabledChange, onReset, modified, children, className, unstyled, style, ...rest }: InspectorSectionProps): import(\"react\").JSX.Element;"
+        "export declare function InspectorSection({ label, title: titleProp, open: openProp, onOpenChange, expanded: expandedProp, onExpandedChange: onExpandedChangeProp, enabled, onEnabledChange, onReset, modified, children, className, unstyled, style, ...rest }: InspectorSectionProps): import(\"react\").JSX.Element;"
       ],
       "references": [
+        "@nyc-tron/ui/dist/components/shell/InspectorSection.d.ts#InspectorSectionNameProps",
+        "@nyc-tron/ui/dist/components/shell/InspectorSection.d.ts#InspectorSectionOpenProps",
         "@nyc-tron/ui/dist/components/shell/InspectorSection.d.ts#InspectorSectionProps",
         "@types/react@19.3.0/index.d.ts#$module",
         "@types/react@19.3.0/index.d.ts#React.JSX",
         "@types/react@19.3.0/index.d.ts#React.JSX.Element"
       ]
     },
-    "@nyc-tron/ui/dist/components/shell/InspectorSection.d.ts#InspectorSectionProps": {
+    "@nyc-tron/ui/dist/components/shell/InspectorSection.d.ts#InspectorSectionBaseProps": {
       "signatures": [
-        "export interface InspectorSectionProps extends Omit<ViewProps, \"children\"> {\n    title: string;\n    expanded: boolean;\n    onExpandedChange: (expanded: boolean) => void;\n    enabled?: boolean;\n    onEnabledChange?: (enabled: boolean) => void;\n    onReset?: () => void;\n    modified?: boolean;\n    children: ReactNode;\n    className?: string;\n    unstyled?: boolean;\n}"
+        "export interface InspectorSectionBaseProps extends Omit<ViewProps, \"children\"> {\n    enabled?: boolean;\n    onEnabledChange?: (enabled: boolean) => void;\n    onReset?: () => void;\n    modified?: boolean;\n    children: ReactNode;\n    className?: string;\n    unstyled?: boolean;\n}"
       ],
       "references": [
         "@types/react@19.3.0/index.d.ts#React.ReactNode",
         "react-native@0.89.1/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#ViewProps",
         "typescript@6.0.3/lib/lib.es5.d.ts#Omit"
+      ]
+    },
+    "@nyc-tron/ui/dist/components/shell/InspectorSection.d.ts#InspectorSectionNameProps": {
+      "signatures": [
+        "export type InspectorSectionNameProps = {\n    label: string;\n    title?: string;\n} | {\n    label?: string;\n    title: string;\n};"
+      ],
+      "references": []
+    },
+    "@nyc-tron/ui/dist/components/shell/InspectorSection.d.ts#InspectorSectionOpenProps": {
+      "signatures": [
+        "export type InspectorSectionOpenProps = {\n    open: boolean;\n    onOpenChange: (open: boolean) => void;\n    expanded?: boolean;\n    onExpandedChange?: (expanded: boolean) => void;\n} | {\n    open?: boolean;\n    onOpenChange?: (open: boolean) => void;\n    expanded: boolean;\n    onExpandedChange: (expanded: boolean) => void;\n};"
+      ],
+      "references": []
+    },
+    "@nyc-tron/ui/dist/components/shell/InspectorSection.d.ts#InspectorSectionProps": {
+      "signatures": [
+        "export type InspectorSectionProps = InspectorSectionBaseProps & InspectorSectionNameProps & InspectorSectionOpenProps;"
+      ],
+      "references": [
+        "@nyc-tron/ui/dist/components/shell/InspectorSection.d.ts#InspectorSectionBaseProps",
+        "@nyc-tron/ui/dist/components/shell/InspectorSection.d.ts#InspectorSectionNameProps",
+        "@nyc-tron/ui/dist/components/shell/InspectorSection.d.ts#InspectorSectionOpenProps"
       ]
     },
     "@nyc-tron/ui/dist/components/shell/KeyboardShortcutHUD.d.ts#KeyboardShortcutHUD": {
@@ -17729,6 +18110,22 @@
         "react-native@0.89.1/types_generated/Libraries/Components/Pressable/Pressable.d.ts#$$Pressable",
         "react-native@0.89.1/types_generated/Libraries/Components/Pressable/Pressable.d.ts#PressableProps",
         "typescript@6.0.3/lib/lib.es5.d.ts#Omit"
+      ]
+    },
+    "@nyc-tron/ui/dist/components/shell/NumericScrubField.d.ts#NumericScrubField": {
+      "signatures": [
+        "export declare const NumericScrubField: typeof PrecisionScrubber;"
+      ],
+      "references": [
+        "@nyc-tron/ui/dist/components/shell/PrecisionScrubber.d.ts#PrecisionScrubber"
+      ]
+    },
+    "@nyc-tron/ui/dist/components/shell/NumericScrubField.d.ts#NumericScrubFieldProps": {
+      "signatures": [
+        "export type NumericScrubFieldProps = PrecisionScrubberProps;"
+      ],
+      "references": [
+        "@nyc-tron/ui/dist/components/shell/PrecisionScrubber.d.ts#PrecisionScrubberProps"
       ]
     },
     "@nyc-tron/ui/dist/components/shell/PaneSplitter.d.ts#PaneSplitter": {
@@ -18020,9 +18417,9 @@
         "export interface ToastAndProgressProps extends Omit<ViewProps, \"children\"> {\n    readonly scope: string;\n    readonly toasts: readonly ToastMessage[];\n    readonly jobs: readonly ProgressJob[];\n    readonly onDismissToast: (id: string) => void;\n    readonly onToastAction?: (toastId: string, actionId: string, signal: AbortSignal) => void | Promise<void>;\n    readonly onJobAction?: (jobId: string, action: JobAction, signal: AbortSignal) => void | Promise<void>;\n    readonly height?: number;\n    readonly className?: string;\n    readonly unstyled?: boolean;\n}"
       ],
       "references": [
-        "@nyc-tron/ui/dist/components/shell/progress-model.d.ts#JobAction",
-        "@nyc-tron/ui/dist/components/shell/progress-model.d.ts#ProgressJob",
-        "@nyc-tron/ui/dist/components/shell/progress-model.d.ts#ToastMessage",
+        "@nyc-tron/ui/dist/components/shell/job-feedback-model.d.ts#JobAction",
+        "@nyc-tron/ui/dist/components/shell/job-feedback-model.d.ts#ProgressJob",
+        "@nyc-tron/ui/dist/components/shell/job-feedback-model.d.ts#ToastMessage",
         "react-native@0.89.1/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#ViewProps",
         "typescript@6.0.3/lib/lib.dom.d.ts#AbortSignal",
         "typescript@6.0.3/lib/lib.es2015.iterable.d.ts#Promise",
@@ -18059,7 +18456,7 @@
     },
     "@nyc-tron/ui/dist/components/shell/UnitInput.d.ts#UnitInput": {
       "signatures": [
-        "export declare function UnitInput({ label, scope, value, onCommit, context, units, onUnitChange, min, max, step, precision, disabled, hideLabel, className, unstyled, style, ...rest }: UnitInputProps): import(\"react\").JSX.Element;"
+        "export declare function UnitInput({ label, scope, value, onCommit, context, units, onUnitChange, min, max, step, precision, disabled, description, error: appError, hideLabel, className, unstyled, style, ...rest }: UnitInputProps): import(\"react\").JSX.Element;"
       ],
       "references": [
         "@nyc-tron/ui/dist/components/shell/UnitInput.d.ts#UnitInputProps",
@@ -18070,7 +18467,7 @@
     },
     "@nyc-tron/ui/dist/components/shell/UnitInput.d.ts#UnitInputProps": {
       "signatures": [
-        "export interface UnitInputProps extends Omit<ViewProps, \"children\"> {\n    label: string;\n    scope?: string;\n    value: number;\n    onCommit: (value: number) => void;\n    context?: UnitContext;\n    units?: readonly UnitName[];\n    onUnitChange?: (unit: UnitName) => void;\n    min?: number;\n    max?: number;\n    step?: number;\n    precision?: number;\n    disabled?: boolean;\n    hideLabel?: boolean;\n    className?: string;\n    unstyled?: boolean;\n}"
+        "export interface UnitInputProps extends Omit<ViewProps, \"children\"> {\n    label: string;\n    scope?: string;\n    value: number;\n    onCommit: (value: number) => void;\n    context?: UnitContext;\n    units?: readonly UnitName[];\n    onUnitChange?: (unit: UnitName) => void;\n    min?: number;\n    max?: number;\n    step?: number;\n    precision?: number;\n    disabled?: boolean;\n    hideLabel?: boolean;\n    description?: string;\n    error?: string;\n    className?: string;\n    unstyled?: boolean;\n}"
       ],
       "references": [
         "@nyc-tron/ui/dist/components/shell/unit-expression.d.ts#UnitContext",
@@ -18730,6 +19127,86 @@
         "@nyc-tron/ui/dist/components/shell/inspector-model.d.ts#InspectorSelection"
       ]
     },
+    "@nyc-tron/ui/dist/components/shell/job-feedback-model.d.ts#JobAction": {
+      "signatures": [
+        "export type JobAction = \"cancel\" | \"pause\" | \"resume\" | \"retry\";"
+      ],
+      "references": []
+    },
+    "@nyc-tron/ui/dist/components/shell/job-feedback-model.d.ts#JobBase": {
+      "signatures": [
+        "interface JobBase {\n    readonly id: string;\n    readonly title: string;\n    readonly detail?: string;\n    readonly progress: number | null;\n    readonly actions: readonly JobAction[];\n}"
+      ],
+      "references": [
+        "@nyc-tron/ui/dist/components/shell/job-feedback-model.d.ts#JobAction"
+      ]
+    },
+    "@nyc-tron/ui/dist/components/shell/job-feedback-model.d.ts#ProgressJob": {
+      "signatures": [
+        "export type ProgressJob = JobBase & ({\n    readonly status: \"queued\" | \"running\" | \"paused\" | \"cancelling\" | \"completed\" | \"cancelled\";\n    readonly error?: never;\n} | {\n    readonly status: \"failed\";\n    readonly error: string;\n});"
+      ],
+      "references": [
+        "@nyc-tron/ui/dist/components/shell/job-feedback-model.d.ts#JobBase"
+      ]
+    },
+    "@nyc-tron/ui/dist/components/shell/job-feedback-model.d.ts#ToastMessage": {
+      "signatures": [
+        "export interface ToastMessage {\n    readonly id: string;\n    readonly title: string;\n    readonly detail?: string;\n    readonly tone: ToastMessageTone;\n    readonly action?: {\n        readonly id: string;\n        readonly label: string;\n    };\n}"
+      ],
+      "references": [
+        "@nyc-tron/ui/dist/components/shell/job-feedback-model.d.ts#ToastMessageTone"
+      ]
+    },
+    "@nyc-tron/ui/dist/components/shell/job-feedback-model.d.ts#ToastMessageTone": {
+      "signatures": [
+        "export type ToastMessageTone = \"info\" | \"success\" | \"danger\" | \"error\";"
+      ],
+      "references": []
+    },
+    "@nyc-tron/ui/dist/components/shell/job-feedback-model.d.ts#isDangerTone": {
+      "signatures": [
+        "export declare function isDangerTone(tone: ToastMessageTone): boolean;"
+      ],
+      "references": [
+        "@nyc-tron/ui/dist/components/shell/job-feedback-model.d.ts#ToastMessageTone"
+      ]
+    },
+    "@nyc-tron/ui/dist/components/shell/job-feedback-model.d.ts#jobActionLabel": {
+      "signatures": [
+        "export declare const jobActionLabel: Record<JobAction, string>;"
+      ],
+      "references": [
+        "@nyc-tron/ui/dist/components/shell/job-feedback-model.d.ts#JobAction",
+        "typescript@6.0.3/lib/lib.es5.d.ts#Record"
+      ]
+    },
+    "@nyc-tron/ui/dist/components/shell/job-feedback-model.d.ts#jobIsActive": {
+      "signatures": [
+        "export declare function jobIsActive(job: Pick<ProgressJob, \"status\">): boolean;"
+      ],
+      "references": [
+        "@nyc-tron/ui/dist/components/shell/job-feedback-model.d.ts#ProgressJob",
+        "typescript@6.0.3/lib/lib.es5.d.ts#Pick"
+      ]
+    },
+    "@nyc-tron/ui/dist/components/shell/job-feedback-model.d.ts#jobPercent": {
+      "signatures": [
+        "export declare function jobPercent(job: Pick<ProgressJob, \"progress\">): number | undefined;"
+      ],
+      "references": [
+        "@nyc-tron/ui/dist/components/shell/job-feedback-model.d.ts#ProgressJob",
+        "typescript@6.0.3/lib/lib.es5.d.ts#Pick"
+      ]
+    },
+    "@nyc-tron/ui/dist/components/shell/job-feedback-model.d.ts#validateFeedback": {
+      "signatures": [
+        "export declare function validateFeedback(toasts: readonly ToastMessage[], jobs: readonly ProgressJob[]): void;"
+      ],
+      "references": [
+        "@nyc-tron/ui/dist/components/shell/job-feedback-model.d.ts#ProgressJob",
+        "@nyc-tron/ui/dist/components/shell/job-feedback-model.d.ts#ToastMessage"
+      ]
+    },
     "@nyc-tron/ui/dist/components/shell/keyboard-map.d.ts#KeyDispatchContext": {
       "signatures": [
         "export interface KeyDispatchContext {\n    readonly activeScopes?: readonly string[];\n    readonly textInputFocused?: boolean;\n}"
@@ -19104,52 +19581,6 @@
       ],
       "references": [
         "@nyc-tron/ui/dist/components/shell/preset-model.d.ts#PresetLike"
-      ]
-    },
-    "@nyc-tron/ui/dist/components/shell/progress-model.d.ts#JobAction": {
-      "signatures": [
-        "export type JobAction = \"cancel\" | \"pause\" | \"resume\" | \"retry\";"
-      ],
-      "references": []
-    },
-    "@nyc-tron/ui/dist/components/shell/progress-model.d.ts#JobBase": {
-      "signatures": [
-        "interface JobBase {\n    readonly id: string;\n    readonly title: string;\n    readonly detail?: string;\n    readonly progress: number | null;\n    readonly actions: readonly JobAction[];\n}"
-      ],
-      "references": [
-        "@nyc-tron/ui/dist/components/shell/progress-model.d.ts#JobAction"
-      ]
-    },
-    "@nyc-tron/ui/dist/components/shell/progress-model.d.ts#ProgressJob": {
-      "signatures": [
-        "export type ProgressJob = JobBase & ({\n    readonly status: \"queued\" | \"running\" | \"paused\" | \"cancelling\" | \"completed\" | \"cancelled\";\n    readonly error?: never;\n} | {\n    readonly status: \"failed\";\n    readonly error: string;\n});"
-      ],
-      "references": [
-        "@nyc-tron/ui/dist/components/shell/progress-model.d.ts#JobBase"
-      ]
-    },
-    "@nyc-tron/ui/dist/components/shell/progress-model.d.ts#ToastMessage": {
-      "signatures": [
-        "export interface ToastMessage {\n    readonly id: string;\n    readonly title: string;\n    readonly detail?: string;\n    readonly tone: \"info\" | \"success\" | \"error\";\n    readonly action?: {\n        readonly id: string;\n        readonly label: string;\n    };\n}"
-      ],
-      "references": []
-    },
-    "@nyc-tron/ui/dist/components/shell/progress-model.d.ts#jobActionLabel": {
-      "signatures": [
-        "export declare const jobActionLabel: Record<JobAction, string>;"
-      ],
-      "references": [
-        "@nyc-tron/ui/dist/components/shell/progress-model.d.ts#JobAction",
-        "typescript@6.0.3/lib/lib.es5.d.ts#Record"
-      ]
-    },
-    "@nyc-tron/ui/dist/components/shell/progress-model.d.ts#validateFeedback": {
-      "signatures": [
-        "export declare function validateFeedback(toasts: readonly ToastMessage[], jobs: readonly ProgressJob[]): void;"
-      ],
-      "references": [
-        "@nyc-tron/ui/dist/components/shell/progress-model.d.ts#ProgressJob",
-        "@nyc-tron/ui/dist/components/shell/progress-model.d.ts#ToastMessage"
       ]
     },
     "@nyc-tron/ui/dist/components/shell/ribbon-model.d.ts#RibbonButton": {

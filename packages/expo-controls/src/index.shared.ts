@@ -1,8 +1,5 @@
 // QNX and Marathon keep the existing root API, without loading an Expo Host.
 // Other controls remain independent leaf imports.
-// Select is the dropdown contract; NativeDropdown is its deprecated older name.
-export { Select } from "./components/Select.web.tsx";
-export type { SelectProps, SelectOption, SelectGroup } from "./components/Select.web.tsx";
 export { NativeDropdown } from "./components/NativeDropdown.shared.tsx";
 export type { NativeDropdownProps, NativeDropdownOption, NativeDropdownGroup } from "./components/NativeDropdown.types.ts";
 export type { TronMenuAction } from "./components/menu-model.ts";

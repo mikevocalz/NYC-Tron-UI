@@ -151,7 +151,8 @@ test("every component subpath's types file declares the component, not only its 
   assert.match(readFileSync(resolve(src),"utf8"),new RegExp("export function "+name+"\\("),name);
  }
  // The older ContextMenu subpath and name stay as a deprecated alias of NativeContextMenu.
- assert.equal(pkg.exports["./ContextMenu"].types,pkg.exports["./NativeContextMenu"].types);
+ assert.equal(pkg.exports["./NativeContextMenu"].types,"./dist/components/NativeContextMenu.web.d.ts");
+ assert.equal(pkg.exports["./NativeContextMenu"]["react-native"],"./dist/components/NativeContextMenu.native.js");
  for(const file of ["ContextMenu.web.tsx","ContextMenu.native.tsx"])
   assert.match(readFileSync(resolve("packages/expo-controls/src/components",file),"utf8"),
    /@deprecated Use `NativeContextMenu`[^]*export const ContextMenu:typeof NativeContextMenu=NativeContextMenu;/,file);

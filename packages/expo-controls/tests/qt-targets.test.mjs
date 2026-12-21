@@ -14,7 +14,7 @@ const coreRoot=resolve(packageRoot,"../core");
 const manifest=JSON.parse(readFileSync(resolve(packageRoot,"package.json"),"utf8"));
 const uiManifest=JSON.parse(readFileSync(resolve(uiRoot,"package.json"),"utf8"));
 const coreManifest=JSON.parse(readFileSync(resolve(coreRoot,"package.json"),"utf8"));
-const leaves=["NativeDropdown","Select","NativeActionMenu","NativePopover","NativeSliderField","NativeSplitButton","ContextMenu","FindReplacePopover","Tooltip"];
+const leaves=["NativeDropdown","Select","NativeActionMenu","NativePopover","NativeSliderField","NativeSplitButton","ContextMenu","NativeContextMenu","FindReplacePopover","Tooltip"];
 
 function sourcePath(root,target){
   const base=resolve(root,target.replace(/^\.\/dist\//,"src/").replace(/\.js$/,""));
@@ -101,7 +101,7 @@ function harness(os,{deferMeasurement=false,accessibilityInfo={},intl=Intl}={}){
       useSyncExternalStore:(_subscribe,get)=>get(),
       useState:initial=>{
         const [slots,index]=slot();
-        // React calls a function initializer once (Switch.kit keeps its Animated.Value that way).
+        // React calls a function initializer once; store its result, not the function.
         if(!(index in slots))slots[index]=typeof initial==="function"?initial():initial;
         return [slots[index],next=>{slots[index]=typeof next==="function"?next(slots[index]):next;}];
       },
@@ -177,8 +177,7 @@ for(const os of ["qnx","marathon"]){
   test(`${os}: every shared leaf and root import with Expo absent`,()=>{
     const h=harness(os);
     const root=h.leaf(".");
-    // Select is the dropdown contract; NativeDropdown stays as its deprecated older name.
-    assert.deepEqual(Object.keys(root).sort(),["NativeDropdown","Select"]);
+    assert.deepEqual(Object.keys(root),["NativeDropdown"]);
     for(const name of leaves)assert.equal(typeof h.leaf(name)[name],"function",name);
     assert.equal(typeof h.leaf("menu-model").normalizeMenuActions,"function");
     const tooltip=h.leaf("Tooltip").Tooltip;

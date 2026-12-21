@@ -120,6 +120,8 @@ import { CurrencyInput } from "@nyc-tron/ui/components/forms/CurrencyInput";
 Props:
 - `className?: string | undefined`
 - `codec: CurrencyInputCodec` (required)
+- `description?: string | undefined`
+- `error?: string | undefined`
 - `errorText?: string | undefined`
 - `helperText?: string | undefined`
 - `id: string` (required): Used to locate this view from native classes. Has precedence over `nativeID` prop. > This disables the 'layout-only view removal' optimization for this view! See https://reactnative.dev/docs/view#id
@@ -313,6 +315,8 @@ import { OTPInput } from "@nyc-tron/ui/components/forms/OTPInput";
 
 Props:
 - `className?: string | undefined`
+- `description?: string | undefined`
+- `error?: string | undefined`
 - `errorText?: string | undefined`
 - `helperText?: string | undefined`
 - `id: string` (required): Used to locate this view from native classes. Has precedence over `nativeID` prop. > This disables the 'layout-only view removal' optimization for this view! See https://reactnative.dev/docs/view#id
@@ -634,7 +638,6 @@ export default function Example() {
 Accessibility:
 - Provide a meaningful accessible name for interactive content. Preserve focus order, text scaling and reduced-motion preferences.
 - The platform table records measured support, not screen-reader speech or physical input acceptance.
-- Source-declared roles: switch. Verify the active role, name and value in the mounted host; source inspection is not assistive-technology output.
 
 ## Switch (@nyc-tron/ui/components/forms/Switch)
 
