@@ -1,3 +1,5 @@
+import {sliderKeyAction} from "../shell/slider-model.ts";
+
 /** What a key press asks an adjustable control to do; see {@linkcode adjustKey}. */
 export type AdjustIntent=
   |{readonly kind:"step";readonly direction:-1|1}
@@ -13,16 +15,10 @@ export type AdjustIntent=
  * arrow keys follow a track drawn right to left. Up/Down never flip.
  */
 export function adjustKey(key:string|undefined,rtl=false):AdjustIntent|undefined{
-  switch(key){
-    case "ArrowRight":return {kind:"step",direction:rtl?-1:1};
-    case "ArrowLeft":return {kind:"step",direction:rtl?1:-1};
-    case "ArrowUp":return {kind:"step",direction:1};
-    case "ArrowDown":return {kind:"step",direction:-1};
-    case "PageUp":return {kind:"page",direction:1};
-    case "PageDown":return {kind:"page",direction:-1};
-    case "Home":return {kind:"min"};
-    case "End":return {kind:"max"};
-    case "Escape":return {kind:"cancel"};
-    default:return undefined;
-  }
+  if(key==="Escape")return {kind:"cancel"};
+  // The slider key map without Shift or Alt: arrows are one step, pages ten.
+  const action=sliderKeyAction(key??"",{rtl});
+  if(!action)return undefined;
+  if(action.kind!=="step")return {kind:action.kind};
+  return {kind:Math.abs(action.steps)===1?"step":"page",direction:action.steps>0?1:-1};
 }
