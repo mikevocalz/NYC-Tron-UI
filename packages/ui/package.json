@@ -830,6 +830,11 @@
       "react-native": "./dist/components/forms/CalendarMonthGrid.js",
       "default": "./dist/components/forms/CalendarMonthGrid.js"
     },
+    "./components/forms/civil-date": {
+      "types": "./dist/components/forms/civil-date.d.ts",
+      "react-native": "./dist/components/forms/civil-date.js",
+      "default": "./dist/components/forms/civil-date.js"
+    },
     "./components/layout/Collapsible": {
       "types": "./dist/components/layout/Collapsible.d.ts",
       "react-native": "./dist/components/layout/Collapsible.js",

@@ -3,6 +3,7 @@ import type { NativeAppearanceProps } from "./native-appearance.ts";
 import {
   flattenOptionGroups, validateOptionGroups, type OptionGroup,
 } from "@nyc-tron/ui/components/forms/option-groups";
+import { joinClasses } from "@nyc-tron/ui/components/styles";
 
 /** One choice in a {@linkcode NativeDropdown}. */
 export interface NativeDropdownOption {
@@ -69,6 +70,7 @@ export function selectedOptionLabel(
 ):string{
   return options.find(option=>option.value===value)?.label ?? "";
 }
+/** Internal: class names for the dropdown's own views. Same as `joinClasses`. */
 export function joinDropdownClasses(...values:Array<string|undefined>):string{
-  return values.filter(Boolean).join(" ");
+  return joinClasses(...values);
 }
