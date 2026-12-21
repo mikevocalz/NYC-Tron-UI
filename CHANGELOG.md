@@ -8,4 +8,8 @@
 - Choose the packages your app needs from 21 GitHub release archives. Check each download against `SHA256SUMS`.
 - Use the [component catalog](docs/library/README.md) to check import paths, platform coverage and evidence before choosing a preview component.
 
+### Changed
+
+- The repository no longer installs `react-native-skia` or `expo-linear-gradient` for development or the native example; nothing in it imports them. Package peer ranges and runtime dependencies are unchanged.
+
 [2.0.0]: https://github.com/mikevocalz/NYC-Tron-UI/releases/tag/v2.0.0
