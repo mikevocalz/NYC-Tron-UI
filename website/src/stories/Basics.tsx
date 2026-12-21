@@ -9,7 +9,7 @@ import { FieldGroup, FieldSection } from "../../../packages/ui/src/components/Fi
 import { IconButton } from "../../../packages/ui/src/components/IconButton";
 import { LinkButton } from "../../../packages/ui/src/components/LinkButton.web";
 import { List, ListItem } from "../../../packages/ui/src/components/List";
-import { NavigationRail, NavigationShell } from "../../../packages/ui/src/components/NavigationRail";
+import { NavigationRail, RailLayout } from "../../../packages/ui/src/components/NavigationRail";
 import { TextField } from "../../../packages/ui/src/components/TextField";
 import { Toolbar } from "../../../packages/ui/src/components/Toolbar";
 import { Avatar } from "../../../packages/ui/src/components/content/Avatar";
@@ -95,7 +95,7 @@ function Navigation({shell = false}: {shell?:boolean}) {
     {id:"disabled",label:"Disabled",disabled:true},
   ]} selectedId={selected} onSelectionChange={state.set} />;
   const content = <Text aria-live="polite" className="text-text">Selected: {selected}</Text>;
-  return <View testID="component-demo">{shell ? <NavigationShell edge="left" rail={rail}>{content}</NavigationShell> : <>{rail}{content}</>}</View>;
+  return <View testID="component-demo">{shell ? <RailLayout edge="left" rail={rail}>{content}</RailLayout> : <>{rail}{content}</>}</View>;
 }
 
 function Checks() {
@@ -181,6 +181,7 @@ export const basics: Record<string, React.ComponentType<any>> = {
   ListItem: Stations,
   NavigationRail: Navigation,
   NavigationShell: () => <Navigation shell />,
+  RailLayout: () => <Navigation shell />,
   TextField: ({inset,...args}) => <TextField id="docs-field" label="Project name" placeholder="Weekend plans" {...args} />,
   Toolbar: ({inset,...args}) => <Toolbar title="Saved stations" actions={<Favorite />} {...args} />,
   Avatar: ({inset,...args}) => <Avatar name="Alex Chen" size="lg" {...args} />,
