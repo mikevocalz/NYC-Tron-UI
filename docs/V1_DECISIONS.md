@@ -282,9 +282,9 @@ Implementation is staged: T2 adds the library manifest; F1 reconciles the
 program; T4/F2 hand it to Forge without changing acceptance statuses; T3 changes
 the stable validator in its own reviewed pull request after T2/T4 merge; T5
 adds component docs, installation/theming guides, a kitchen-sink app, changelog,
-versioning policy and contributor guide. Until the separate tooling change,
-`tooling/release-readiness.mjs` still applies the superseded program check.
-This docs-only decision does not make that check pass.
+versioning policy and contributor guide. That tooling change has since landed:
+`tooling/release-readiness.mjs` now runs the library gate from
+`tooling/library-readiness.mjs` in place of the superseded program check.
 
 D1's GitHub Release tarball distribution and D2's owner approval rule remain:
 the owner's own GitHub comment must approve the exact version and SHA-256 of

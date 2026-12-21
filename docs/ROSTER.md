@@ -1,4 +1,8 @@
-# NYC-Tron UI readiness
+# NYC-Tron UI v1 readiness record
+
+> Frozen record of the v1.0.0 candidate as of 2026-11-22. It is not updated for
+> 2.0.0. For the current release see the [release archive inventory](v2/release-archives.md),
+> the [library inventory](library/README.md) and the [migration guide](MIGRATION.md).
 
 Updated 2026-11-22 for the standalone v1.0.0 library scope. Scope and tiers: [v1.0.0 decisions](V1_DECISIONS.md)
 and [Support policy](SUPPORT.md).
