@@ -16,19 +16,6 @@ on:
       - "tooling/app-identity/capture/**"
       # The desktop host results doc (#101) records this workflow's run.
       - "docs/v2/desktop-embedded.md"
-  push:
-    branches:
-      - "feat/winui-fabric-xaml-navigation-20261105"
-    paths:
-      - "packages/windows-fluent/**"
-      - "packages/core/**"
-      - "tooling/api-signatures.mjs"
-      - "tooling/pack-release.mjs"
-      - "THIRD_PARTY_NOTICES.md"
-      - "licenses/**"
-      - "docs/api-signatures-windows.json"
-      - ".github/workflows/winui-fabric.yml"
-      - "tooling/app-identity/capture/**"
   workflow_dispatch:
   # The release requires the actual Windows executable and UIA roundtrip.
   workflow_call:

@@ -28,38 +28,6 @@ on:
       - "packages/ui/**"
       - "pnpm-workspace.yaml"
       - "pnpm-lock.yaml"
-  push:
-    branches:
-      - "feat/audiokit-native-instruments-2026-11-04"
-      - "feat/native-charts-20261105"
-      - "feat/native-expo-navigation-rail-20261105"
-    paths:
-      - "packages/native-controls/**"
-      - "packages/native-navigation/**"
-      - "packages/reserved-regions/**"
-      - "packages/hardware-keys/**"
-      - "packages/platform-services/**"
-      - "packages/core/**"
-      - "packages/native-charts/**"
-      - "examples/native-instruments/**"
-      - "examples/native-feel/**"
-      - "tooling/consumer*"
-      - "tooling/consumer-fixtures/**"
-      - "tooling/pack-release.mjs"
-      - "tooling/workspace-pack-artifact.mjs"
-      - "tooling/tests/workspace-pack-artifact.test.mjs"
-      - "tooling/native/**"
-      - "tooling/app-identity/**"
-      - "tooling/tests/media-acceptance.test.mjs"
-      - "tooling/tests/native-ui-acceptance.test.mjs"
-      - "tooling/tests/native-ui-transport.test.mjs"
-      - "tooling/tests/native-artifact.test.mjs"
-      - "tooling/tests/metro-warmup.test.mjs"
-      - ".github/workflows/native-controls-port.yml"
-      - "packages/expo-controls/**"
-      - "packages/ui/**"
-      - "pnpm-workspace.yaml"
-      - "pnpm-lock.yaml"
   workflow_dispatch:
   # The release calls this exact workflow at the same candidate commit.
   workflow_call:
