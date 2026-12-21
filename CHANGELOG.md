@@ -8,4 +8,8 @@
 - Choose the packages your app needs from 21 GitHub release archives. Check each download against `SHA256SUMS`.
 - Use the [component catalog](docs/library/README.md) to check import paths, platform coverage and evidence before choosing a preview component.
 
+### Changed
+
+- Repository CI only: the UI, overlay and spatial Chromium suites run from one workflow, `browser.yml`, with the same artifacts and release gates. Workflows no longer re-run tests that the main test list already runs, or watch feature branches that were merged in November.
+
 [2.0.0]: https://github.com/mikevocalz/NYC-Tron-UI/releases/tag/v2.0.0

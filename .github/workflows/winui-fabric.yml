@@ -37,8 +37,6 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: "24.19.0"
-      - name: Validate actual XAML Fabric native bridge sources
-        run: node --test packages/windows-fluent/rnw-fabric/tests/*.test.mjs
       - name: Test drop completion and cancellation races
         working-directory: packages/windows-fluent/rnw-fabric
         run: |
