@@ -414,7 +414,7 @@
             "packages/expo-controls/src/components/CalendarDateRangePicker.native.tsx",
             "packages/expo-controls/src/components/CalendarDateRangePicker.web.tsx",
             "packages/expo-controls/src/components/CalendarDateRangePicker.shared.tsx",
-            "packages/expo-controls/src/components/date-range-model.test.mjs",
+            "packages/expo-controls/tests/date-range-model.test.mjs",
             "packages/ui/tests/browser/dashboard-actions-range.spec.mjs"
           ]
         },
@@ -436,7 +436,7 @@
           "status": "open",
           "reason": "Assertion sources exist. Capture rendered browser and model results that exercise this exact public import.",
           "evidence": [
-            "packages/expo-controls/src/components/date-range-model.test.mjs",
+            "packages/expo-controls/tests/date-range-model.test.mjs",
             "packages/ui/tests/browser/dashboard-actions-range.spec.mjs"
           ]
         },
