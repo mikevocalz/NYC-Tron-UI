@@ -116,6 +116,9 @@
             "ModelHandoffParams": [
               "@nyc-tron/core/dist/spatial-interactions.d.ts#ModelHandoffParams"
             ],
+            "NO_RESERVED_REGIONS": [
+              "@nyc-tron/core/dist/folds.d.ts#NO_RESERVED_REGIONS"
+            ],
             "NativePlatform": [
               "@nyc-tron/core/dist/navigation.d.ts#NativePlatform"
             ],
@@ -296,6 +299,9 @@
             "rayPlaneHit": [
               "@nyc-tron/core/dist/spatial-interactions.d.ts#rayPlaneHit"
             ],
+            "reservedRegionsEqual": [
+              "@nyc-tron/core/dist/folds.d.ts#reservedRegionsEqual"
+            ],
             "resolveNavigationShell": [
               "@nyc-tron/core/dist/navigation.d.ts#resolveNavigationShell"
             ],
@@ -377,6 +383,30 @@
           }
         }
       ],
+      "./binding-registry": [
+        {
+          "target": "./dist/binding-registry.d.ts",
+          "conditions": {
+            "types": "./dist/binding-registry.d.ts",
+            "react-native": "./dist/binding-registry.js",
+            "default": "./dist/binding-registry.js"
+          },
+          "symbols": {
+            "BindingRegistration": [
+              "@nyc-tron/core/dist/binding-registry.d.ts#BindingRegistration"
+            ],
+            "BindingRegistry": [
+              "@nyc-tron/core/dist/binding-registry.d.ts#BindingRegistry"
+            ],
+            "KeyedBinding": [
+              "@nyc-tron/core/dist/binding-registry.d.ts#KeyedBinding"
+            ],
+            "createBindingRegistry": [
+              "@nyc-tron/core/dist/binding-registry.d.ts#createBindingRegistry"
+            ]
+          }
+        }
+      ],
       "./folds": [
         {
           "target": "./dist/folds.d.ts",
@@ -403,6 +433,9 @@
             ],
             "FoldState": [
               "@nyc-tron/core/dist/folds.d.ts#FoldState"
+            ],
+            "NO_RESERVED_REGIONS": [
+              "@nyc-tron/core/dist/folds.d.ts#NO_RESERVED_REGIONS"
             ],
             "Rect": [
               "@nyc-tron/core/dist/folds.d.ts#Rect"
@@ -448,6 +481,9 @@
             ],
             "foldPostureFromRegions": [
               "@nyc-tron/core/dist/folds.d.ts#foldPostureFromRegions"
+            ],
+            "reservedRegionsEqual": [
+              "@nyc-tron/core/dist/folds.d.ts#reservedRegionsEqual"
             ],
             "resolveTrailingInspectorLayout": [
               "@nyc-tron/core/dist/folds.d.ts#resolveTrailingInspectorLayout"
@@ -5481,6 +5517,42 @@
           }
         }
       ],
+      "./components/forms/civil-date": [
+        {
+          "target": "./dist/components/forms/civil-date.d.ts",
+          "conditions": {
+            "types": "./dist/components/forms/civil-date.d.ts",
+            "react-native": "./dist/components/forms/civil-date.js",
+            "default": "./dist/components/forms/civil-date.js"
+          },
+          "symbols": {
+            "CivilBounds": [
+              "@nyc-tron/ui/dist/components/forms/civil-date.d.ts#CivilBounds"
+            ],
+            "CivilParts": [
+              "@nyc-tron/ui/dist/components/forms/civil-date.d.ts#CivilParts"
+            ],
+            "assertCivilBounds": [
+              "@nyc-tron/ui/dist/components/forms/civil-date.d.ts#assertCivilBounds"
+            ],
+            "daysInMonth": [
+              "@nyc-tron/ui/dist/components/forms/civil-date.d.ts#daysInMonth"
+            ],
+            "isCivilDay": [
+              "@nyc-tron/ui/dist/components/forms/civil-date.d.ts#isCivilDay"
+            ],
+            "isLeapYear": [
+              "@nyc-tron/ui/dist/components/forms/civil-date.d.ts#isLeapYear"
+            ],
+            "parseCivil": [
+              "@nyc-tron/ui/dist/components/forms/civil-date.d.ts#parseCivil"
+            ],
+            "withinCivilBounds": [
+              "@nyc-tron/ui/dist/components/forms/civil-date.d.ts#withinCivilBounds"
+            ]
+          }
+        }
+      ],
       "./components/forms/option-groups": [
         {
           "target": "./dist/components/forms/option-groups.d.ts",
@@ -8588,6 +8660,36 @@
         "typescript@6.0.3/lib/lib.es5.d.ts#Readonly"
       ]
     },
+    "@nyc-tron/core/dist/binding-registry.d.ts#BindingRegistration": {
+      "signatures": [
+        "export interface BindingRegistration {\n    remove(): void;\n}"
+      ],
+      "references": []
+    },
+    "@nyc-tron/core/dist/binding-registry.d.ts#BindingRegistry": {
+      "signatures": [
+        "export interface BindingRegistry<T extends KeyedBinding> {\n    register(bindings: readonly T[]): BindingRegistration;\n}"
+      ],
+      "references": [
+        "@nyc-tron/core/dist/binding-registry.d.ts#BindingRegistration",
+        "@nyc-tron/core/dist/binding-registry.d.ts#KeyedBinding"
+      ]
+    },
+    "@nyc-tron/core/dist/binding-registry.d.ts#KeyedBinding": {
+      "signatures": [
+        "export interface KeyedBinding {\n    readonly binding: string;\n}"
+      ],
+      "references": []
+    },
+    "@nyc-tron/core/dist/binding-registry.d.ts#createBindingRegistry": {
+      "signatures": [
+        "export declare function createBindingRegistry<T extends KeyedBinding>(push: (bindings: T[]) => void): BindingRegistry<T>;"
+      ],
+      "references": [
+        "@nyc-tron/core/dist/binding-registry.d.ts#BindingRegistry",
+        "@nyc-tron/core/dist/binding-registry.d.ts#KeyedBinding"
+      ]
+    },
     "@nyc-tron/core/dist/folds.d.ts#FoldFeature": {
       "signatures": [
         "export interface FoldFeature {\n    readonly bounds: Rect;\n    readonly orientation: \"vertical\" | \"horizontal\";\n    readonly separating: boolean;\n    readonly occlusion: \"none\" | \"full\";\n}"
@@ -8630,6 +8732,14 @@
         "export type FoldState = \"flat\" | \"halfOpened\";"
       ],
       "references": []
+    },
+    "@nyc-tron/core/dist/folds.d.ts#NO_RESERVED_REGIONS": {
+      "signatures": [
+        "export declare const NO_RESERVED_REGIONS: readonly ReservedRegion[];"
+      ],
+      "references": [
+        "@nyc-tron/core/dist/folds.d.ts#ReservedRegion"
+      ]
     },
     "@nyc-tron/core/dist/folds.d.ts#Rect": {
       "signatures": [
@@ -8749,6 +8859,14 @@
       ],
       "references": [
         "@nyc-tron/core/dist/folds.d.ts#FoldPosture",
+        "@nyc-tron/core/dist/folds.d.ts#ReservedRegion"
+      ]
+    },
+    "@nyc-tron/core/dist/folds.d.ts#reservedRegionsEqual": {
+      "signatures": [
+        "export declare function reservedRegionsEqual(a: readonly ReservedRegion[], b: readonly ReservedRegion[]): boolean;"
+      ],
+      "references": [
         "@nyc-tron/core/dist/folds.d.ts#ReservedRegion"
       ]
     },
@@ -15898,6 +16016,60 @@
       ],
       "references": [
         "@nyc-tron/ui/dist/components/forms/choice-keys.d.ts#WebKey"
+      ]
+    },
+    "@nyc-tron/ui/dist/components/forms/civil-date.d.ts#CivilBounds": {
+      "signatures": [
+        "export interface CivilBounds {\n    min?: string;\n    max?: string;\n}"
+      ],
+      "references": []
+    },
+    "@nyc-tron/ui/dist/components/forms/civil-date.d.ts#CivilParts": {
+      "signatures": [
+        "export interface CivilParts {\n    year: number;\n    month: number;\n    day: number;\n}"
+      ],
+      "references": []
+    },
+    "@nyc-tron/ui/dist/components/forms/civil-date.d.ts#assertCivilBounds": {
+      "signatures": [
+        "export declare function assertCivilBounds({ min, max }: CivilBounds, message?: string): void;"
+      ],
+      "references": [
+        "@nyc-tron/ui/dist/components/forms/civil-date.d.ts#CivilBounds"
+      ]
+    },
+    "@nyc-tron/ui/dist/components/forms/civil-date.d.ts#daysInMonth": {
+      "signatures": [
+        "export declare const daysInMonth: (year: number, month: number) => number;"
+      ],
+      "references": []
+    },
+    "@nyc-tron/ui/dist/components/forms/civil-date.d.ts#isCivilDay": {
+      "signatures": [
+        "export declare const isCivilDay: (value: string) => boolean;"
+      ],
+      "references": []
+    },
+    "@nyc-tron/ui/dist/components/forms/civil-date.d.ts#isLeapYear": {
+      "signatures": [
+        "export declare const isLeapYear: (year: number) => boolean;"
+      ],
+      "references": []
+    },
+    "@nyc-tron/ui/dist/components/forms/civil-date.d.ts#parseCivil": {
+      "signatures": [
+        "export declare function parseCivil(value: string): CivilParts | undefined;"
+      ],
+      "references": [
+        "@nyc-tron/ui/dist/components/forms/civil-date.d.ts#CivilParts"
+      ]
+    },
+    "@nyc-tron/ui/dist/components/forms/civil-date.d.ts#withinCivilBounds": {
+      "signatures": [
+        "export declare const withinCivilBounds: (value: string, { min, max }: CivilBounds) => boolean;"
+      ],
+      "references": [
+        "@nyc-tron/ui/dist/components/forms/civil-date.d.ts#CivilBounds"
       ]
     },
     "@nyc-tron/ui/dist/components/forms/currency-input-model.d.ts#CurrencyInputCodec": {

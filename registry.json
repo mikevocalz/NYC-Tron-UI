@@ -349,6 +349,11 @@
           "path": "tooling/registry/stage/packages/ui/src/components/Select.tsx",
           "type": "registry:ui",
           "target": "@components/nyc-tron/ui/components/Select.tsx"
+        },
+        {
+          "path": "tooling/registry/stage/packages/ui/src/components/platform-host.ts",
+          "type": "registry:lib",
+          "target": "@components/nyc-tron/ui/components/platform-host.ts"
         }
       ],
       "meta": {
@@ -675,6 +680,7 @@
           "FoldOrientation",
           "FoldPosture",
           "FoldState",
+          "NO_RESERVED_REGIONS",
           "Rect",
           "ReservedRegion",
           "TrailingInspectorLayout",
@@ -690,6 +696,7 @@
           "foldLayoutsFromRegions",
           "foldLayoutsIntersectingRow",
           "foldPostureFromRegions",
+          "reservedRegionsEqual",
           "resolveTrailingInspectorLayout",
           "resolveUsableRegions",
           "resolveVerticalFoldPanePlan",
@@ -1929,6 +1936,11 @@
           "path": "tooling/registry/stage/packages/ui/src/components/feedback/toast-model.ts",
           "type": "registry:lib",
           "target": "@components/nyc-tron/ui/components/feedback/toast-model.ts"
+        },
+        {
+          "path": "tooling/registry/stage/packages/ui/src/components/platform-host.ts",
+          "type": "registry:lib",
+          "target": "@components/nyc-tron/ui/components/platform-host.ts"
         }
       ],
       "meta": {
@@ -1979,6 +1991,11 @@
           "path": "tooling/registry/stage/packages/ui/src/components/feedback/announce.ts",
           "type": "registry:lib",
           "target": "@components/nyc-tron/ui/components/feedback/announce.ts"
+        },
+        {
+          "path": "tooling/registry/stage/packages/ui/src/components/platform-host.ts",
+          "type": "registry:lib",
+          "target": "@components/nyc-tron/ui/components/platform-host.ts"
         }
       ],
       "meta": {
@@ -2303,6 +2320,7 @@
       ],
       "registryDependencies": [
         "@nyc-tron/forms/choice-keys",
+        "@nyc-tron/forms/civil-date",
         "@nyc-tron/styles",
         "@nyc-tron/useLocalStore"
       ],
@@ -2646,6 +2664,11 @@
           "path": "tooling/registry/stage/packages/ui/src/components/forms/choice-keys.ts",
           "type": "registry:lib",
           "target": "@components/nyc-tron/ui/components/forms/choice-keys.ts"
+        },
+        {
+          "path": "tooling/registry/stage/packages/ui/src/components/roving-focus.ts",
+          "type": "registry:lib",
+          "target": "@components/nyc-tron/ui/components/roving-focus.ts"
         }
       ],
       "meta": {
@@ -2661,6 +2684,36 @@
           "rovingStop",
           "typeaheadIndex",
           "webKey"
+        ]
+      }
+    },
+    {
+      "name": "forms/civil-date",
+      "type": "registry:lib",
+      "title": "forms civil date",
+      "description": "React Native source for @nyc-tron/ui/components/forms/civil-date.",
+      "categories": [
+        "utility"
+      ],
+      "files": [
+        {
+          "path": "tooling/registry/stage/packages/ui/src/components/forms/civil-date.ts",
+          "type": "registry:lib",
+          "target": "@components/nyc-tron/ui/components/forms/civil-date.ts"
+        }
+      ],
+      "meta": {
+        "package": "@nyc-tron/ui",
+        "subpath": "@nyc-tron/ui/components/forms/civil-date",
+        "exports": [
+          "CivilBounds",
+          "CivilParts",
+          "assertCivilBounds",
+          "daysInMonth",
+          "isCivilDay",
+          "isLeapYear",
+          "parseCivil",
+          "withinCivilBounds"
         ]
       }
     },
@@ -2802,6 +2855,9 @@
       "categories": [
         "utility"
       ],
+      "registryDependencies": [
+        "@nyc-tron/shell/slider-model"
+      ],
       "files": [
         {
           "path": "tooling/registry/stage/packages/ui/src/components/gestures/adjust-keys.ts",
@@ -2920,6 +2976,11 @@
           "path": "tooling/registry/stage/packages/ui/src/components/gestures/drag-controller.ts",
           "type": "registry:lib",
           "target": "@components/nyc-tron/ui/components/gestures/drag-controller.ts"
+        },
+        {
+          "path": "tooling/registry/stage/packages/ui/src/components/gestures/gesture-lifecycle.ts",
+          "type": "registry:lib",
+          "target": "@components/nyc-tron/ui/components/gestures/gesture-lifecycle.ts"
         }
       ],
       "meta": {
@@ -3118,6 +3179,11 @@
         "utility"
       ],
       "files": [
+        {
+          "path": "tooling/registry/stage/packages/ui/src/components/gestures/gesture-lifecycle.ts",
+          "type": "registry:lib",
+          "target": "@components/nyc-tron/ui/components/gestures/gesture-lifecycle.ts"
+        },
         {
           "path": "tooling/registry/stage/packages/ui/src/components/gestures/value-gesture.ts",
           "type": "registry:lib",
@@ -3647,6 +3713,11 @@
           "path": "tooling/registry/stage/packages/ui/src/components/overlays/CommandPopover.tsx",
           "type": "registry:ui",
           "target": "@components/nyc-tron/ui/components/overlays/CommandPopover.tsx"
+        },
+        {
+          "path": "tooling/registry/stage/packages/ui/src/components/platform-host.ts",
+          "type": "registry:lib",
+          "target": "@components/nyc-tron/ui/components/platform-host.ts"
         }
       ],
       "meta": {
@@ -3968,6 +4039,11 @@
           "path": "tooling/registry/stage/packages/ui/src/components/overlays/measure-anchor.ts",
           "type": "registry:lib",
           "target": "@components/nyc-tron/ui/components/overlays/measure-anchor.ts"
+        },
+        {
+          "path": "tooling/registry/stage/packages/ui/src/components/overlays/window-frame.ts",
+          "type": "registry:lib",
+          "target": "@components/nyc-tron/ui/components/overlays/window-frame.ts"
         }
       ],
       "meta": {
@@ -4202,10 +4278,21 @@
       ],
       "registryDependencies": [
         "@nyc-tron/overlays/CommandPopover",
+        "@nyc-tron/overlays/measure-anchor",
         "@nyc-tron/overlays/popover-position",
         "@nyc-tron/shell/shell-keys"
       ],
       "files": [
+        {
+          "path": "tooling/registry/stage/packages/ui/src/components/overlays/window-frame.ts",
+          "type": "registry:lib",
+          "target": "@components/nyc-tron/ui/components/overlays/window-frame.ts"
+        },
+        {
+          "path": "tooling/registry/stage/packages/ui/src/components/platform-host.ts",
+          "type": "registry:lib",
+          "target": "@components/nyc-tron/ui/components/platform-host.ts"
+        },
         {
           "path": "tooling/registry/stage/packages/ui/src/components/shell/ContextMenu.tsx",
           "type": "registry:ui",
@@ -4406,6 +4493,11 @@
         "@nyc-tron/shell/a11y-model"
       ],
       "files": [
+        {
+          "path": "tooling/registry/stage/packages/ui/src/components/platform-host.ts",
+          "type": "registry:lib",
+          "target": "@components/nyc-tron/ui/components/platform-host.ts"
+        },
         {
           "path": "tooling/registry/stage/packages/ui/src/components/shell/FocusAndA11yLayer.tsx",
           "type": "registry:ui",
@@ -4653,11 +4745,22 @@
       ],
       "registryDependencies": [
         "@nyc-tron/overlays/CommandPopover",
+        "@nyc-tron/overlays/measure-anchor",
         "@nyc-tron/overlays/popover-position",
         "@nyc-tron/shell/shell-keys",
         "@nyc-tron/styles"
       ],
       "files": [
+        {
+          "path": "tooling/registry/stage/packages/ui/src/components/overlays/window-frame.ts",
+          "type": "registry:lib",
+          "target": "@components/nyc-tron/ui/components/overlays/window-frame.ts"
+        },
+        {
+          "path": "tooling/registry/stage/packages/ui/src/components/platform-host.ts",
+          "type": "registry:lib",
+          "target": "@components/nyc-tron/ui/components/platform-host.ts"
+        },
         {
           "path": "tooling/registry/stage/packages/ui/src/components/shell/MenuButton.tsx",
           "type": "registry:ui",
@@ -4909,6 +5012,11 @@
           "path": "tooling/registry/stage/packages/ui/src/components/shell/RangeSlider.tsx",
           "type": "registry:ui",
           "target": "@components/nyc-tron/ui/components/shell/RangeSlider.tsx"
+        },
+        {
+          "path": "tooling/registry/stage/packages/ui/src/components/shell/useScopedValueDrag.ts",
+          "type": "registry:lib",
+          "target": "@components/nyc-tron/ui/components/shell/useScopedValueDrag.ts"
         }
       ],
       "meta": {
@@ -5001,6 +5109,11 @@
           "path": "tooling/registry/stage/packages/ui/src/components/shell/RotaryKnob.tsx",
           "type": "registry:ui",
           "target": "@components/nyc-tron/ui/components/shell/RotaryKnob.tsx"
+        },
+        {
+          "path": "tooling/registry/stage/packages/ui/src/components/shell/useScopedValueDrag.ts",
+          "type": "registry:lib",
+          "target": "@components/nyc-tron/ui/components/shell/useScopedValueDrag.ts"
         }
       ],
       "meta": {
@@ -5048,6 +5161,11 @@
           "path": "tooling/registry/stage/packages/ui/src/components/shell/SliderField.tsx",
           "type": "registry:ui",
           "target": "@components/nyc-tron/ui/components/shell/SliderField.tsx"
+        },
+        {
+          "path": "tooling/registry/stage/packages/ui/src/components/shell/useScopedValueDrag.ts",
+          "type": "registry:lib",
+          "target": "@components/nyc-tron/ui/components/shell/useScopedValueDrag.ts"
         }
       ],
       "meta": {
@@ -5199,12 +5317,18 @@
       ],
       "registryDependencies": [
         "@nyc-tron/overlays/CommandPopover",
+        "@nyc-tron/overlays/measure-anchor",
         "@nyc-tron/overlays/popover-position",
         "@nyc-tron/shell/shell-keys",
         "@nyc-tron/shell/tool-rail-model",
         "@nyc-tron/styles"
       ],
       "files": [
+        {
+          "path": "tooling/registry/stage/packages/ui/src/components/overlays/window-frame.ts",
+          "type": "registry:lib",
+          "target": "@components/nyc-tron/ui/components/overlays/window-frame.ts"
+        },
         {
           "path": "tooling/registry/stage/packages/ui/src/components/shell/ToolRail.tsx",
           "type": "registry:ui",
@@ -5929,6 +6053,11 @@
         "utility"
       ],
       "files": [
+        {
+          "path": "tooling/registry/stage/packages/ui/src/components/roving-focus.ts",
+          "type": "registry:lib",
+          "target": "@components/nyc-tron/ui/components/roving-focus.ts"
+        },
         {
           "path": "tooling/registry/stage/packages/ui/src/components/shell/shell-keys.ts",
           "type": "registry:lib",
