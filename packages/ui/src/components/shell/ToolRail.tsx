@@ -4,6 +4,7 @@ import {createStore,type StoreApi} from "zustand/vanilla";
 import {useStore} from "zustand";
 import {CommandPopover} from "../overlays/CommandPopover.tsx";
 import type {Rect2D} from "../overlays/popover-position.ts";
+import {measurableView,measureWindowFrame} from "../overlays/window-frame.ts";
 import {joinClasses} from "../styles.ts";
 import {nodeIsRTL,rovingTarget,shellKey,type ShellAxis} from "./shell-keys.ts";
 import {shownVariantId,toolIsActive,validateRailTools,type RailTool} from "./tool-rail-model.ts";
@@ -72,11 +73,11 @@ export function ToolRail({
   const openFlyout=(i:number)=>{
     const p=current(),tool=p?.tools.find(t=>t.id===tools[i]?.id);
     if(!tool?.variants?.length||tool.disabled||!regions.some(r=>r.width>0&&r.height>0))return;
-    const node=refs.current[i] as unknown as {measureInWindow?:(cb:(x:number,y:number,w:number,h:number)=>void)=>void}|null;
+    const view=measurableView(refs.current[i]);
     const ticket=++request.current;
-    node?.measureInWindow?.((x,y,width,height)=>{
-      if(current()&&request.current===ticket&&[x,y,width,height].every(Number.isFinite)&&width>0&&height>0)store.setState({flyout:{toolId:tool.id,anchor:{x,y,width,height},boundary,request:ticket}});
-    });
+    if(view)measureWindowFrame(view,anchor=>{
+      if(anchor&&current()&&request.current===ticket)store.setState({flyout:{toolId:tool.id,anchor,boundary,request:ticket}});
+    },{nonEmpty:true});
   };
   const onKeyDown=(i:number)=>(event:unknown)=>{
     if(!current())return;

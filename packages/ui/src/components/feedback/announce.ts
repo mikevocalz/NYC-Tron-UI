@@ -1,5 +1,6 @@
 import { useEffect, useRef } from "react";
 import { AccessibilityInfo, Platform } from "react-native";
+import { isQtHost } from "../platform-host.ts";
 
 /**
  * Speak `text` at low priority after current speech. react-native-web has no
@@ -11,7 +12,7 @@ import { AccessibilityInfo, Platform } from "react-native";
 export function announce(text: string): void {
   const info: Partial<typeof AccessibilityInfo> = AccessibilityInfo;
   if (typeof info.announceForAccessibilityWithOptions === "function") {
-    const qt=String(Platform.OS)==="qnx"||String(Platform.OS)==="marathon";
+    const qt=isQtHost();
     info.announceForAccessibilityWithOptions(text, qt?{priority:"low"}:{queue:true,priority:"low"});
   } else {
     info.announceForAccessibility?.(text);

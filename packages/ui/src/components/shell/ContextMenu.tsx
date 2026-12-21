@@ -4,6 +4,8 @@ import {createStore,type StoreApi} from "zustand/vanilla";
 import {useStore} from "zustand";
 import {CommandPopover,type CommandMenuItem} from "../overlays/CommandPopover.tsx";
 import {hasUsableRegion,type Rect2D} from "../overlays/popover-position.ts";
+import {measurableView,measureWindowFrame} from "../overlays/window-frame.ts";
+import {isQtHost} from "../platform-host.ts";
 import {shellKey} from "./shell-keys.ts";
 
 export type {CommandMenuItem} from "../overlays/CommandPopover.tsx";
@@ -57,7 +59,7 @@ export function ContextMenu({
   const target=useRef<ComponentRef<typeof Pressable>>(null);
   const wasOpen=useRef(false);
   useLayoutEffect(()=>{
-    if(wasOpen.current&&!anchor&&(String(Platform.OS)==="qnx"||String(Platform.OS)==="marathon"))target.current?.focus?.();
+    if(wasOpen.current&&!anchor&&isQtHost())target.current?.focus?.();
     wasOpen.current=anchor!==undefined;
   },[anchor]);
   const regions=usableRegions??[{x:0,y:0,width:window.width,height:window.height}];
@@ -75,9 +77,9 @@ export function ContextMenu({
     p.onOpen?.(source);
   };
   const openBeside=(source:ContextMenuSource)=>{
-    const node=target.current as unknown as {measureInWindow?:(cb:(x:number,y:number,w:number,h:number)=>void)=>void}|null;
+    const view=measurableView(target.current);
     const ticket=++request.current;
-    node?.measureInWindow?.((x,y,w,h)=>{if(ticket===request.current&&current()&&[x,y,w,h].every(Number.isFinite)&&w>0&&h>0)openAt({x,y,width:w,height:h},source);});
+    if(view)measureWindowFrame(view,rect=>{if(rect&&ticket===request.current&&current())openAt(rect,source);},{nonEmpty:true});
   };
   return <>
     <Pressable {...rest} ref={target} disabled={disabled}
