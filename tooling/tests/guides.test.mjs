@@ -9,7 +9,8 @@ import { fileURLToPath } from 'node:url';
 import { GUIDE_SOURCES, documentedExample, guides, parseGuide, publishedVersion, resolveGuides } from '../../website/guides.mjs';
 
 const root = resolve(fileURLToPath(new URL('../..', import.meta.url)));
-const text = path => readFileSync(join(root, path), 'utf8');
+// Windows checkouts convert to CRLF; compare the text the parser sees.
+const text = path => readFileSync(join(root, path), 'utf8').replace(/\r\n/g, '\n');
 const uiVersion = JSON.parse(text('packages/ui/package.json')).version;
 
 test('every site guide is read from one Markdown file', () => {
