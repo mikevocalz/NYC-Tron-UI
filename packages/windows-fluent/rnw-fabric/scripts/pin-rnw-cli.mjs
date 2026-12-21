@@ -1,7 +1,7 @@
 // Pins the @react-native-community/cli major that react-native-windows (RNW)
 // shells out to, and fails when the consumer resolves anything else.
 //
-// RNW 0.85.0 runs `npx --yes --no-workspaces @react-native-community/cli ...`
+// RNW 0.85.0 through 0.85.4 run `npx --yes --no-workspaces @react-native-community/cli ...`
 // from PropertySheets/Codegen.props (CodegenCommand), Bundle.props
 // (BundleCliCommand) and Autolink.props (AutolinkCommand). A bare package name
 // resolves the registry "latest" tag, not the consumer's local copy. cli 21.0.0

@@ -303,9 +303,9 @@
       ],
       "references": [
         "@nyc-tron/windows-fluent-fabric/dist/TronNavigationView.windows.d.ts#TronNavigationViewProps",
-        "@types/react@19.3.0/index.d.ts#$module",
-        "@types/react@19.3.0/index.d.ts#React.JSX",
-        "@types/react@19.3.0/index.d.ts#React.JSX.Element"
+        "@types/react@19.3.4/index.d.ts#$module",
+        "@types/react@19.3.4/index.d.ts#React.JSX",
+        "@types/react@19.3.4/index.d.ts#React.JSX.Element"
       ]
     },
     "@nyc-tron/windows-fluent-fabric/dist/TronNavigationView.windows.d.ts#TronNavigationViewHandle": {
@@ -321,7 +321,7 @@
       "references": [
         "@nyc-tron/windows-fluent-fabric/dist/TronNavigationView.windows.d.ts#Destination",
         "@nyc-tron/windows-fluent-fabric/dist/TronNavigationView.windows.d.ts#TronNavigationViewHandle",
-        "@types/react@19.3.0/index.d.ts#React.Ref",
+        "@types/react@19.3.4/index.d.ts#React.Ref",
         "react-native@0.85.3/Libraries/StyleSheet/StyleSheet.d.ts#StyleProp",
         "react-native@0.85.3/Libraries/StyleSheet/StyleSheetTypes.d.ts#ViewStyle",
         "typescript@5.9.3/lib/lib.es2022.error.d.ts#Error",
@@ -354,9 +354,9 @@
       ],
       "references": [
         "@nyc-tron/windows-fluent-fabric/dist/drag-drop.windows.d.ts#WindowsDragSourceProps",
-        "@types/react@19.3.0/index.d.ts#$module",
-        "@types/react@19.3.0/index.d.ts#React.JSX",
-        "@types/react@19.3.0/index.d.ts#React.JSX.Element"
+        "@types/react@19.3.4/index.d.ts#$module",
+        "@types/react@19.3.4/index.d.ts#React.JSX",
+        "@types/react@19.3.4/index.d.ts#React.JSX.Element"
       ]
     },
     "@nyc-tron/windows-fluent-fabric/dist/drag-drop.windows.d.ts#WindowsDragSourceProps": {
@@ -374,9 +374,9 @@
       ],
       "references": [
         "@nyc-tron/windows-fluent-fabric/dist/drag-drop.windows.d.ts#WindowsDropTargetProps",
-        "@types/react@19.3.0/index.d.ts#$module",
-        "@types/react@19.3.0/index.d.ts#React.JSX",
-        "@types/react@19.3.0/index.d.ts#React.JSX.Element"
+        "@types/react@19.3.4/index.d.ts#$module",
+        "@types/react@19.3.4/index.d.ts#React.JSX",
+        "@types/react@19.3.4/index.d.ts#React.JSX.Element"
       ]
     },
     "@nyc-tron/windows-fluent-fabric/dist/drag-drop.windows.d.ts#WindowsDropTargetProps": {
@@ -468,9 +468,9 @@
       ],
       "references": [
         "@nyc-tron/windows-fluent-fabric/dist/navigation-host.windows.d.ts#WindowsNavigationHostProps",
-        "@types/react@19.3.0/index.d.ts#$module",
-        "@types/react@19.3.0/index.d.ts#React.JSX",
-        "@types/react@19.3.0/index.d.ts#React.JSX.Element"
+        "@types/react@19.3.4/index.d.ts#$module",
+        "@types/react@19.3.4/index.d.ts#React.JSX",
+        "@types/react@19.3.4/index.d.ts#React.JSX.Element"
       ]
     },
     "@nyc-tron/windows-fluent-fabric/dist/navigation-host.windows.d.ts#WindowsNavigationHostProps": {
@@ -542,9 +542,9 @@
       ],
       "references": [
         "@nyc-tron/windows-fluent-fabric/dist/overlay-types.d.ts#WindowsMenuProps",
-        "@types/react@19.3.0/index.d.ts#$module",
-        "@types/react@19.3.0/index.d.ts#React.JSX",
-        "@types/react@19.3.0/index.d.ts#React.JSX.Element"
+        "@types/react@19.3.4/index.d.ts#$module",
+        "@types/react@19.3.4/index.d.ts#React.JSX",
+        "@types/react@19.3.4/index.d.ts#React.JSX.Element"
       ]
     },
     "@nyc-tron/windows-fluent-fabric/dist/overlays.windows.d.ts#WindowsInspector": {
@@ -561,9 +561,9 @@
       ],
       "references": [
         "@nyc-tron/windows-fluent-fabric/dist/overlay-types.d.ts#WindowsMenuProps",
-        "@types/react@19.3.0/index.d.ts#$module",
-        "@types/react@19.3.0/index.d.ts#React.JSX",
-        "@types/react@19.3.0/index.d.ts#React.JSX.Element"
+        "@types/react@19.3.4/index.d.ts#$module",
+        "@types/react@19.3.4/index.d.ts#React.JSX",
+        "@types/react@19.3.4/index.d.ts#React.JSX.Element"
       ]
     },
     "@nyc-tron/windows-fluent-fabric/dist/overlays.windows.d.ts#WindowsPopover": {
@@ -572,9 +572,9 @@
       ],
       "references": [
         "@nyc-tron/windows-fluent-fabric/dist/overlay-types.d.ts#WindowsPopoverProps",
-        "@types/react@19.3.0/index.d.ts#$module",
-        "@types/react@19.3.0/index.d.ts#React.JSX",
-        "@types/react@19.3.0/index.d.ts#React.JSX.Element"
+        "@types/react@19.3.4/index.d.ts#$module",
+        "@types/react@19.3.4/index.d.ts#React.JSX",
+        "@types/react@19.3.4/index.d.ts#React.JSX.Element"
       ]
     },
     "@nyc-tron/windows-fluent-fabric/dist/overlays.windows.d.ts#WindowsTooltip": {
@@ -583,9 +583,9 @@
       ],
       "references": [
         "@nyc-tron/windows-fluent-fabric/dist/overlay-types.d.ts#WindowsTooltipProps",
-        "@types/react@19.3.0/index.d.ts#$module",
-        "@types/react@19.3.0/index.d.ts#React.JSX",
-        "@types/react@19.3.0/index.d.ts#React.JSX.Element"
+        "@types/react@19.3.4/index.d.ts#$module",
+        "@types/react@19.3.4/index.d.ts#React.JSX",
+        "@types/react@19.3.4/index.d.ts#React.JSX.Element"
       ]
     },
     "@nyc-tron/windows-fluent-fabric/dist/window-chrome.d.ts#WindowsChromeBridge": {
@@ -907,32 +907,32 @@
         "export interface WindowsNavigationState {\n    readonly items: readonly WindowsDestination[];\n    readonly footerItems?: readonly WindowsDestination[];\n    readonly selectedId: string | null;\n    readonly paneMode: WindowsPaneMode;\n    readonly paneOpen: boolean;\n    readonly paneTitle?: string;\n    readonly settingsVisible?: boolean;\n}"
       ]
     },
-    "@types/react@19.3.0/index.d.ts#$module": {
+    "@types/react@19.3.4/index.d.ts#$module": {
       "package": "@types/react",
-      "version": "19.3.0",
+      "version": "19.3.4",
       "file": "index.d.ts",
       "symbol": "$module",
       "signatures": []
     },
-    "@types/react@19.3.0/index.d.ts#React.JSX": {
+    "@types/react@19.3.4/index.d.ts#React.JSX": {
       "package": "@types/react",
-      "version": "19.3.0",
+      "version": "19.3.4",
       "file": "index.d.ts",
       "symbol": "React.JSX",
       "signatures": []
     },
-    "@types/react@19.3.0/index.d.ts#React.JSX.Element": {
+    "@types/react@19.3.4/index.d.ts#React.JSX.Element": {
       "package": "@types/react",
-      "version": "19.3.0",
+      "version": "19.3.4",
       "file": "index.d.ts",
       "symbol": "React.JSX.Element",
       "signatures": [
         "interface Element extends React.ReactElement<any, any> {\n}"
       ]
     },
-    "@types/react@19.3.0/index.d.ts#React.Ref": {
+    "@types/react@19.3.4/index.d.ts#React.Ref": {
       "package": "@types/react",
-      "version": "19.3.0",
+      "version": "19.3.4",
       "file": "index.d.ts",
       "symbol": "React.Ref",
       "signatures": [
