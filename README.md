@@ -33,8 +33,8 @@ Component stability labels follow the owner-confirmed manifest
 Coding agents should start at [llms.txt](llms.txt), a short index in the
 [llms.txt](https://llmstxt.org/) format that links one text file per component
 group under [llms/](llms/). [llms-full.txt](llms-full.txt) holds every component
-and guide in one file. [registry/components.json](registry/components.json) is
-the machine-readable index (schema: [registry/schema.json](registry/schema.json)):
+and guide in one file. [agent-index/components.json](agent-index/components.json) is
+the machine-readable index (schema: [agent-index/schema.json](agent-index/schema.json)):
 one item per public component export with its import statement, props summary,
 minimal example, accessibility notes, proposed stability and recorded platform
 status. The registry indexes package imports; it is not a copy-in source
@@ -57,7 +57,7 @@ stale.
 
 The [source registry](r/registry.json) lets an app own a copy of a component.
 For updates through versioned packages, use the release archives instead.
-The [package index](registry/components.json) remains the reference for public
+The [package index](agent-index/components.json) remains the reference for public
 imports and platform evidence.
 
 In a React Native app with TypeScript, Uniwind and the semantic theme configured,

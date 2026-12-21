@@ -20,4 +20,4 @@ jobs:
       - name: Check generated files, including new items
         run: |
           git add --intent-to-add r
-          git diff --exit-code -- r registry.json registry-excluded.json components.json
+          git diff --exit-code -- r registry-excluded.json components.json

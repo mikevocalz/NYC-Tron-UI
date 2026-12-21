@@ -1,6 +1,6 @@
 // Agent-facing index of the library: llms.txt, llms-full.txt, one text file per
 // component group under llms/, and a machine-readable registry with its JSON
-// schema under registry/. Everything is derived from the generated inventory
+// schema under agent-index/. Everything is derived from the generated inventory
 // (docs/library/components.json) and the documentation catalog built by
 // tooling/library-docs.mjs generateDocs(); nothing here is hand-written per
 // component. Output is deterministic: sorted, LF line endings, no timestamps.
@@ -20,8 +20,8 @@ const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 export const REPOSITORY = 'https://github.com/mikevocalz/NYC-Tron-UI';
 export const RAW_BASE = 'https://raw.githubusercontent.com/mikevocalz/NYC-Tron-UI/main/';
 export const INVENTORY_PATH = 'docs/library/components.json';
-export const REGISTRY_PATH = 'registry/components.json';
-export const SCHEMA_PATH = 'registry/schema.json';
+export const REGISTRY_PATH = 'agent-index/components.json';
+export const SCHEMA_PATH = 'agent-index/schema.json';
 export const GROUP_DIR = 'llms';
 const PLATFORM_ORDER = ['ios', 'android', 'web', 'macos', 'windows', 'visionos', 'quest', 'pico'];
 const compare = (a, b) => a < b ? -1 : a > b ? 1 : 0;
@@ -39,8 +39,6 @@ export function groupFor(pkg, importPath) {
   const parts = importPath.slice(pkg.length + 1).split('/');
   if (parts[0] !== 'components' || parts.length < 2) return { id: 'ui-other', title: '@nyc-tron/ui (other subpaths)', importPrefix: pkg };
   if (parts.length === 2) return { id: 'ui-components', title: '@nyc-tron/ui/components (top level)', importPrefix: pkg + '/components' };
-  if (parts[1] === 'forge' && parts.length === 3) return { id: 'ui-forge', title: '@nyc-tron/ui/components/forge (top level)', importPrefix: pkg + '/components/forge' };
-  if (parts[1] === 'forge') return { id: 'ui-forge-' + parts[2], title: pkg + '/components/forge/' + parts[2], importPrefix: pkg + '/components/forge/' + parts[2] };
   return { id: 'ui-' + parts[1], title: pkg + '/components/' + parts[1], importPrefix: pkg + '/components/' + parts[1] };
 }
 

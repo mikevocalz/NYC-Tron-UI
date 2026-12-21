@@ -16,7 +16,7 @@
       ],
       "files": [
         {
-          "path": "tooling/registry/stage/packages/ui/src/components/Button.tsx",
+          "path": "packages/ui/src/components/Button.tsx",
           "type": "registry:ui",
           "target": "@components/nyc-tron/ui/components/Button.tsx"
         }
@@ -50,7 +50,7 @@
       ],
       "files": [
         {
-          "path": "tooling/registry/stage/packages/ui/src/components/Card.tsx",
+          "path": "packages/ui/src/components/Card.tsx",
           "type": "registry:ui",
           "target": "@components/nyc-tron/ui/components/Card.tsx"
         }
@@ -86,7 +86,7 @@
       ],
       "files": [
         {
-          "path": "tooling/registry/stage/packages/ui/src/components/DragGrabHandle.tsx",
+          "path": "packages/ui/src/components/DragGrabHandle.tsx",
           "type": "registry:ui",
           "target": "@components/nyc-tron/ui/components/DragGrabHandle.tsx"
         }
@@ -119,7 +119,7 @@
       ],
       "files": [
         {
-          "path": "tooling/registry/stage/packages/ui/src/components/FieldGroup.tsx",
+          "path": "packages/ui/src/components/FieldGroup.tsx",
           "type": "registry:ui",
           "target": "@components/nyc-tron/ui/components/FieldGroup.tsx"
         }
@@ -153,7 +153,7 @@
       ],
       "files": [
         {
-          "path": "tooling/registry/stage/packages/ui/src/components/IconButton.tsx",
+          "path": "packages/ui/src/components/IconButton.tsx",
           "type": "registry:ui",
           "target": "@components/nyc-tron/ui/components/IconButton.tsx"
         }
@@ -188,22 +188,22 @@
       ],
       "files": [
         {
-          "path": "tooling/registry/stage/packages/ui/src/components/LinkButton.native.tsx",
+          "path": "packages/ui/src/components/LinkButton.native.tsx",
           "type": "registry:ui",
           "target": "@components/nyc-tron/ui/components/LinkButton.native.tsx"
         },
         {
-          "path": "tooling/registry/stage/packages/ui/src/components/LinkButton.shared.tsx",
+          "path": "packages/ui/src/components/LinkButton.shared.tsx",
           "type": "registry:ui",
           "target": "@components/nyc-tron/ui/components/LinkButton.shared.tsx"
         },
         {
-          "path": "tooling/registry/stage/packages/ui/src/components/LinkButton.web.tsx",
+          "path": "packages/ui/src/components/LinkButton.web.tsx",
           "type": "registry:ui",
           "target": "@components/nyc-tron/ui/components/LinkButton.web.tsx"
         },
         {
-          "path": "tooling/registry/stage/packages/ui/src/components/html/types.ts",
+          "path": "packages/ui/src/components/html/types.ts",
           "type": "registry:lib",
           "target": "@components/nyc-tron/ui/components/html/types.ts"
         }
@@ -236,7 +236,7 @@
       ],
       "files": [
         {
-          "path": "tooling/registry/stage/packages/ui/src/components/List.tsx",
+          "path": "packages/ui/src/components/List.tsx",
           "type": "registry:ui",
           "target": "@components/nyc-tron/ui/components/List.tsx"
         }
@@ -272,7 +272,7 @@
       ],
       "files": [
         {
-          "path": "tooling/registry/stage/packages/ui/src/components/NavigationRail.tsx",
+          "path": "packages/ui/src/components/NavigationRail.tsx",
           "type": "registry:ui",
           "target": "@components/nyc-tron/ui/components/NavigationRail.tsx"
         }
@@ -308,7 +308,7 @@
       ],
       "files": [
         {
-          "path": "tooling/registry/stage/packages/ui/src/components/SegmentedControl.tsx",
+          "path": "packages/ui/src/components/SegmentedControl.tsx",
           "type": "registry:ui",
           "target": "@components/nyc-tron/ui/components/SegmentedControl.tsx"
         }
@@ -346,7 +346,7 @@
       ],
       "files": [
         {
-          "path": "tooling/registry/stage/packages/ui/src/components/Select.tsx",
+          "path": "packages/ui/src/components/Select.tsx",
           "type": "registry:ui",
           "target": "@components/nyc-tron/ui/components/Select.tsx"
         }
@@ -388,7 +388,7 @@
       ],
       "files": [
         {
-          "path": "tooling/registry/stage/packages/ui/src/components/TabBar.tsx",
+          "path": "packages/ui/src/components/TabBar.tsx",
           "type": "registry:ui",
           "target": "@components/nyc-tron/ui/components/TabBar.tsx"
         }
@@ -422,7 +422,7 @@
       ],
       "files": [
         {
-          "path": "tooling/registry/stage/packages/ui/src/components/TextField.tsx",
+          "path": "packages/ui/src/components/TextField.tsx",
           "type": "registry:ui",
           "target": "@components/nyc-tron/ui/components/TextField.tsx"
         }
@@ -455,7 +455,7 @@
       ],
       "files": [
         {
-          "path": "tooling/registry/stage/packages/ui/src/components/Toolbar.tsx",
+          "path": "packages/ui/src/components/Toolbar.tsx",
           "type": "registry:ui",
           "target": "@components/nyc-tron/ui/components/Toolbar.tsx"
         }
@@ -491,7 +491,7 @@
       ],
       "files": [
         {
-          "path": "tooling/registry/stage/packages/ui/src/components/content/Image.tsx",
+          "path": "packages/ui/src/components/content/Image.tsx",
           "type": "registry:ui",
           "target": "@components/nyc-tron/ui/components/content/Image.tsx"
         }
@@ -530,7 +530,7 @@
       ],
       "files": [
         {
-          "path": "tooling/registry/stage/packages/ui/src/components/content/KeyValueList.tsx",
+          "path": "packages/ui/src/components/content/KeyValueList.tsx",
           "type": "registry:ui",
           "target": "@components/nyc-tron/ui/components/content/KeyValueList.tsx"
         }
@@ -567,7 +567,7 @@
       ],
       "files": [
         {
-          "path": "tooling/registry/stage/packages/ui/src/components/content/MaskedValue.tsx",
+          "path": "packages/ui/src/components/content/MaskedValue.tsx",
           "type": "registry:ui",
           "target": "@components/nyc-tron/ui/components/content/MaskedValue.tsx"
         }
@@ -598,7 +598,7 @@
       ],
       "files": [
         {
-          "path": "tooling/registry/stage/packages/ui/src/components/content/Photo.tsx",
+          "path": "packages/ui/src/components/content/Photo.tsx",
           "type": "registry:ui",
           "target": "@components/nyc-tron/ui/components/content/Photo.tsx"
         }
@@ -627,12 +627,12 @@
       ],
       "files": [
         {
-          "path": "tooling/registry/stage/packages/ui/src/components/content/Timestamp.tsx",
+          "path": "packages/ui/src/components/content/Timestamp.tsx",
           "type": "registry:ui",
           "target": "@components/nyc-tron/ui/components/content/Timestamp.tsx"
         },
         {
-          "path": "tooling/registry/stage/packages/ui/src/components/content/timestamp-model.ts",
+          "path": "packages/ui/src/components/content/timestamp-model.ts",
           "type": "registry:lib",
           "target": "@components/nyc-tron/ui/components/content/timestamp-model.ts"
         }
@@ -660,7 +660,7 @@
       ],
       "files": [
         {
-          "path": "tooling/registry/stage/packages/core/src/folds.ts",
+          "path": "packages/core/src/folds.ts",
           "type": "registry:lib",
           "target": "@lib/nyc-tron/core/folds.ts"
         }
@@ -708,7 +708,7 @@
       ],
       "files": [
         {
-          "path": "tooling/registry/stage/packages/core/src/overlays.ts",
+          "path": "packages/core/src/overlays.ts",
           "type": "registry:lib",
           "target": "@lib/nyc-tron/core/overlays.ts"
         }
@@ -740,7 +740,7 @@
       ],
       "files": [
         {
-          "path": "tooling/registry/stage/packages/core/src/presets/tron.ts",
+          "path": "packages/core/src/presets/tron.ts",
           "type": "registry:lib",
           "target": "@lib/nyc-tron/core/presets/tron.ts"
         }
@@ -766,7 +766,7 @@
       ],
       "files": [
         {
-          "path": "tooling/registry/stage/packages/core/src/theme.ts",
+          "path": "packages/core/src/theme.ts",
           "type": "registry:lib",
           "target": "@lib/nyc-tron/core/theme.ts"
         }
@@ -805,7 +805,7 @@
       ],
       "files": [
         {
-          "path": "tooling/registry/stage/packages/core/src/window-chrome.ts",
+          "path": "packages/core/src/window-chrome.ts",
           "type": "registry:lib",
           "target": "@lib/nyc-tron/core/window-chrome.ts"
         }
@@ -852,7 +852,7 @@
       ],
       "files": [
         {
-          "path": "tooling/registry/stage/packages/core/src/window-lifecycle.ts",
+          "path": "packages/core/src/window-lifecycle.ts",
           "type": "registry:lib",
           "target": "@lib/nyc-tron/core/window-lifecycle.ts"
         }
@@ -911,7 +911,7 @@
       ],
       "files": [
         {
-          "path": "tooling/registry/stage/packages/ui/src/components/data/Checklist.tsx",
+          "path": "packages/ui/src/components/data/Checklist.tsx",
           "type": "registry:ui",
           "target": "@components/nyc-tron/ui/components/data/Checklist.tsx"
         }
@@ -952,17 +952,17 @@
       ],
       "files": [
         {
-          "path": "tooling/registry/stage/packages/ui/src/components/data/DataTable.tsx",
+          "path": "packages/ui/src/components/data/DataTable.tsx",
           "type": "registry:ui",
           "target": "@components/nyc-tron/ui/components/data/DataTable.tsx"
         },
         {
-          "path": "tooling/registry/stage/packages/ui/src/components/data/table-controls.ts",
+          "path": "packages/ui/src/components/data/table-controls.ts",
           "type": "registry:lib",
           "target": "@components/nyc-tron/ui/components/data/table-controls.ts"
         },
         {
-          "path": "tooling/registry/stage/packages/ui/src/components/data/table-layout.ts",
+          "path": "packages/ui/src/components/data/table-layout.ts",
           "type": "registry:lib",
           "target": "@components/nyc-tron/ui/components/data/table-layout.ts"
         }
@@ -1005,12 +1005,12 @@
       ],
       "files": [
         {
-          "path": "tooling/registry/stage/packages/ui/src/components/data/DaySchedule.tsx",
+          "path": "packages/ui/src/components/data/DaySchedule.tsx",
           "type": "registry:ui",
           "target": "@components/nyc-tron/ui/components/data/DaySchedule.tsx"
         },
         {
-          "path": "tooling/registry/stage/packages/ui/src/components/data/day-schedule-model.ts",
+          "path": "packages/ui/src/components/data/day-schedule-model.ts",
           "type": "registry:lib",
           "target": "@components/nyc-tron/ui/components/data/day-schedule-model.ts"
         }
@@ -1045,12 +1045,12 @@
       ],
       "files": [
         {
-          "path": "tooling/registry/stage/packages/ui/src/components/data/FilterBar.tsx",
+          "path": "packages/ui/src/components/data/FilterBar.tsx",
           "type": "registry:ui",
           "target": "@components/nyc-tron/ui/components/data/FilterBar.tsx"
         },
         {
-          "path": "tooling/registry/stage/packages/ui/src/components/feedback/glyphs.tsx",
+          "path": "packages/ui/src/components/feedback/glyphs.tsx",
           "type": "registry:ui",
           "target": "@components/nyc-tron/ui/components/feedback/glyphs.tsx"
         }
@@ -1087,12 +1087,12 @@
       ],
       "files": [
         {
-          "path": "tooling/registry/stage/packages/ui/src/components/data/Pagination.tsx",
+          "path": "packages/ui/src/components/data/Pagination.tsx",
           "type": "registry:ui",
           "target": "@components/nyc-tron/ui/components/data/Pagination.tsx"
         },
         {
-          "path": "tooling/registry/stage/packages/ui/src/components/data/pagination-model.ts",
+          "path": "packages/ui/src/components/data/pagination-model.ts",
           "type": "registry:lib",
           "target": "@components/nyc-tron/ui/components/data/pagination-model.ts"
         }
@@ -1125,12 +1125,12 @@
       ],
       "files": [
         {
-          "path": "tooling/registry/stage/packages/ui/src/components/data/RelationshipPicker.tsx",
+          "path": "packages/ui/src/components/data/RelationshipPicker.tsx",
           "type": "registry:ui",
           "target": "@components/nyc-tron/ui/components/data/RelationshipPicker.tsx"
         },
         {
-          "path": "tooling/registry/stage/packages/ui/src/components/data/dashboard-actions-model.ts",
+          "path": "packages/ui/src/components/data/dashboard-actions-model.ts",
           "type": "registry:lib",
           "target": "@components/nyc-tron/ui/components/data/dashboard-actions-model.ts"
         }
@@ -1165,12 +1165,12 @@
       ],
       "files": [
         {
-          "path": "tooling/registry/stage/packages/ui/src/components/data/SortableList.tsx",
+          "path": "packages/ui/src/components/data/SortableList.tsx",
           "type": "registry:ui",
           "target": "@components/nyc-tron/ui/components/data/SortableList.tsx"
         },
         {
-          "path": "tooling/registry/stage/packages/ui/src/components/data/dashboard-actions-model.ts",
+          "path": "packages/ui/src/components/data/dashboard-actions-model.ts",
           "type": "registry:lib",
           "target": "@components/nyc-tron/ui/components/data/dashboard-actions-model.ts"
         }
@@ -1204,7 +1204,7 @@
       ],
       "files": [
         {
-          "path": "tooling/registry/stage/packages/ui/src/components/data/StatCard.tsx",
+          "path": "packages/ui/src/components/data/StatCard.tsx",
           "type": "registry:ui",
           "target": "@components/nyc-tron/ui/components/data/StatCard.tsx"
         }
@@ -1239,7 +1239,7 @@
       ],
       "files": [
         {
-          "path": "tooling/registry/stage/packages/ui/src/components/data/Timeline.tsx",
+          "path": "packages/ui/src/components/data/Timeline.tsx",
           "type": "registry:ui",
           "target": "@components/nyc-tron/ui/components/data/Timeline.tsx"
         }
@@ -1277,7 +1277,7 @@
       ],
       "files": [
         {
-          "path": "tooling/registry/stage/packages/ui/src/components/data/TreeGrid.tsx",
+          "path": "packages/ui/src/components/data/TreeGrid.tsx",
           "type": "registry:ui",
           "target": "@components/nyc-tron/ui/components/data/TreeGrid.tsx"
         }
@@ -1313,12 +1313,12 @@
       ],
       "files": [
         {
-          "path": "tooling/registry/stage/packages/ui/src/components/data/VirtualList.tsx",
+          "path": "packages/ui/src/components/data/VirtualList.tsx",
           "type": "registry:ui",
           "target": "@components/nyc-tron/ui/components/data/VirtualList.tsx"
         },
         {
-          "path": "tooling/registry/stage/packages/ui/src/components/data/virtual-list-model.ts",
+          "path": "packages/ui/src/components/data/virtual-list-model.ts",
           "type": "registry:lib",
           "target": "@components/nyc-tron/ui/components/data/virtual-list-model.ts"
         }
@@ -1348,7 +1348,7 @@
       ],
       "files": [
         {
-          "path": "tooling/registry/stage/packages/ui/src/components/data/tree-grid.ts",
+          "path": "packages/ui/src/components/data/tree-grid.ts",
           "type": "registry:lib",
           "target": "@components/nyc-tron/ui/components/data/tree-grid.ts"
         }
@@ -1383,7 +1383,7 @@
       ],
       "files": [
         {
-          "path": "tooling/registry/stage/packages/ui/src/components/data/tree-row-heights.ts",
+          "path": "packages/ui/src/components/data/tree-row-heights.ts",
           "type": "registry:lib",
           "target": "@components/nyc-tron/ui/components/data/tree-row-heights.ts"
         }
@@ -1411,7 +1411,7 @@
       ],
       "files": [
         {
-          "path": "tooling/registry/stage/packages/ui/src/components/feedback/Badge.tsx",
+          "path": "packages/ui/src/components/feedback/Badge.tsx",
           "type": "registry:ui",
           "target": "@components/nyc-tron/ui/components/feedback/Badge.tsx"
         }
@@ -1444,12 +1444,12 @@
       ],
       "files": [
         {
-          "path": "tooling/registry/stage/packages/ui/src/components/feedback/Banner.tsx",
+          "path": "packages/ui/src/components/feedback/Banner.tsx",
           "type": "registry:ui",
           "target": "@components/nyc-tron/ui/components/feedback/Banner.tsx"
         },
         {
-          "path": "tooling/registry/stage/packages/ui/src/components/feedback/glyphs.tsx",
+          "path": "packages/ui/src/components/feedback/glyphs.tsx",
           "type": "registry:ui",
           "target": "@components/nyc-tron/ui/components/feedback/glyphs.tsx"
         }
@@ -1485,37 +1485,37 @@
       ],
       "files": [
         {
-          "path": "tooling/registry/stage/packages/ui/src/components/feedback/CircularProgress.kit.tsx",
+          "path": "packages/ui/src/components/feedback/CircularProgress.kit.tsx",
           "type": "registry:ui",
           "target": "@components/nyc-tron/ui/components/feedback/CircularProgress.kit.tsx"
         },
         {
-          "path": "tooling/registry/stage/packages/ui/src/components/feedback/CircularProgress.native.tsx",
+          "path": "packages/ui/src/components/feedback/CircularProgress.native.tsx",
           "type": "registry:ui",
           "target": "@components/nyc-tron/ui/components/feedback/CircularProgress.native.tsx"
         },
         {
-          "path": "tooling/registry/stage/packages/ui/src/components/feedback/CircularProgress.types.ts",
+          "path": "packages/ui/src/components/feedback/CircularProgress.types.ts",
           "type": "registry:lib",
           "target": "@components/nyc-tron/ui/components/feedback/CircularProgress.types.ts"
         },
         {
-          "path": "tooling/registry/stage/packages/ui/src/components/feedback/CircularProgress.web.tsx",
+          "path": "packages/ui/src/components/feedback/CircularProgress.web.tsx",
           "type": "registry:ui",
           "target": "@components/nyc-tron/ui/components/feedback/CircularProgress.web.tsx"
         },
         {
-          "path": "tooling/registry/stage/packages/ui/src/components/feedback/ProgressBar.shared.tsx",
+          "path": "packages/ui/src/components/feedback/ProgressBar.shared.tsx",
           "type": "registry:ui",
           "target": "@components/nyc-tron/ui/components/feedback/ProgressBar.shared.tsx"
         },
         {
-          "path": "tooling/registry/stage/packages/ui/src/components/feedback/ProgressBar.types.ts",
+          "path": "packages/ui/src/components/feedback/ProgressBar.types.ts",
           "type": "registry:lib",
           "target": "@components/nyc-tron/ui/components/feedback/ProgressBar.types.ts"
         },
         {
-          "path": "tooling/registry/stage/packages/ui/src/components/feedback/progress-model.ts",
+          "path": "packages/ui/src/components/feedback/progress-model.ts",
           "type": "registry:lib",
           "target": "@components/nyc-tron/ui/components/feedback/progress-model.ts"
         }
@@ -1552,7 +1552,7 @@
       ],
       "files": [
         {
-          "path": "tooling/registry/stage/packages/ui/src/components/feedback/CopyButton.tsx",
+          "path": "packages/ui/src/components/feedback/CopyButton.tsx",
           "type": "registry:ui",
           "target": "@components/nyc-tron/ui/components/feedback/CopyButton.tsx"
         }
@@ -1584,7 +1584,7 @@
       ],
       "files": [
         {
-          "path": "tooling/registry/stage/packages/ui/src/components/feedback/EmptyState.tsx",
+          "path": "packages/ui/src/components/feedback/EmptyState.tsx",
           "type": "registry:ui",
           "target": "@components/nyc-tron/ui/components/feedback/EmptyState.tsx"
         }
@@ -1617,12 +1617,12 @@
       ],
       "files": [
         {
-          "path": "tooling/registry/stage/packages/ui/src/components/feedback/ErrorMessage.tsx",
+          "path": "packages/ui/src/components/feedback/ErrorMessage.tsx",
           "type": "registry:ui",
           "target": "@components/nyc-tron/ui/components/feedback/ErrorMessage.tsx"
         },
         {
-          "path": "tooling/registry/stage/packages/ui/src/components/feedback/glyphs.tsx",
+          "path": "packages/ui/src/components/feedback/glyphs.tsx",
           "type": "registry:ui",
           "target": "@components/nyc-tron/ui/components/feedback/glyphs.tsx"
         }
@@ -1653,7 +1653,7 @@
       ],
       "files": [
         {
-          "path": "tooling/registry/stage/packages/ui/src/components/feedback/LoadingSkeleton.tsx",
+          "path": "packages/ui/src/components/feedback/LoadingSkeleton.tsx",
           "type": "registry:ui",
           "target": "@components/nyc-tron/ui/components/feedback/LoadingSkeleton.tsx"
         }
@@ -1685,7 +1685,7 @@
       ],
       "files": [
         {
-          "path": "tooling/registry/stage/packages/ui/src/components/feedback/NotificationPreview.tsx",
+          "path": "packages/ui/src/components/feedback/NotificationPreview.tsx",
           "type": "registry:ui",
           "target": "@components/nyc-tron/ui/components/feedback/NotificationPreview.tsx"
         }
@@ -1719,32 +1719,32 @@
       ],
       "files": [
         {
-          "path": "tooling/registry/stage/packages/ui/src/components/feedback/ProgressBar.kit.tsx",
+          "path": "packages/ui/src/components/feedback/ProgressBar.kit.tsx",
           "type": "registry:ui",
           "target": "@components/nyc-tron/ui/components/feedback/ProgressBar.kit.tsx"
         },
         {
-          "path": "tooling/registry/stage/packages/ui/src/components/feedback/ProgressBar.native.tsx",
+          "path": "packages/ui/src/components/feedback/ProgressBar.native.tsx",
           "type": "registry:ui",
           "target": "@components/nyc-tron/ui/components/feedback/ProgressBar.native.tsx"
         },
         {
-          "path": "tooling/registry/stage/packages/ui/src/components/feedback/ProgressBar.shared.tsx",
+          "path": "packages/ui/src/components/feedback/ProgressBar.shared.tsx",
           "type": "registry:ui",
           "target": "@components/nyc-tron/ui/components/feedback/ProgressBar.shared.tsx"
         },
         {
-          "path": "tooling/registry/stage/packages/ui/src/components/feedback/ProgressBar.types.ts",
+          "path": "packages/ui/src/components/feedback/ProgressBar.types.ts",
           "type": "registry:lib",
           "target": "@components/nyc-tron/ui/components/feedback/ProgressBar.types.ts"
         },
         {
-          "path": "tooling/registry/stage/packages/ui/src/components/feedback/ProgressBar.web.tsx",
+          "path": "packages/ui/src/components/feedback/ProgressBar.web.tsx",
           "type": "registry:ui",
           "target": "@components/nyc-tron/ui/components/feedback/ProgressBar.web.tsx"
         },
         {
-          "path": "tooling/registry/stage/packages/ui/src/components/feedback/progress-model.ts",
+          "path": "packages/ui/src/components/feedback/progress-model.ts",
           "type": "registry:lib",
           "target": "@components/nyc-tron/ui/components/feedback/progress-model.ts"
         }
@@ -1786,37 +1786,37 @@
       ],
       "files": [
         {
-          "path": "tooling/registry/stage/packages/ui/src/components/feedback/ProgressBar.shared.tsx",
+          "path": "packages/ui/src/components/feedback/ProgressBar.shared.tsx",
           "type": "registry:ui",
           "target": "@components/nyc-tron/ui/components/feedback/ProgressBar.shared.tsx"
         },
         {
-          "path": "tooling/registry/stage/packages/ui/src/components/feedback/ProgressBar.types.ts",
+          "path": "packages/ui/src/components/feedback/ProgressBar.types.ts",
           "type": "registry:lib",
           "target": "@components/nyc-tron/ui/components/feedback/ProgressBar.types.ts"
         },
         {
-          "path": "tooling/registry/stage/packages/ui/src/components/feedback/Spinner.kit.tsx",
+          "path": "packages/ui/src/components/feedback/Spinner.kit.tsx",
           "type": "registry:ui",
           "target": "@components/nyc-tron/ui/components/feedback/Spinner.kit.tsx"
         },
         {
-          "path": "tooling/registry/stage/packages/ui/src/components/feedback/Spinner.native.tsx",
+          "path": "packages/ui/src/components/feedback/Spinner.native.tsx",
           "type": "registry:ui",
           "target": "@components/nyc-tron/ui/components/feedback/Spinner.native.tsx"
         },
         {
-          "path": "tooling/registry/stage/packages/ui/src/components/feedback/Spinner.types.ts",
+          "path": "packages/ui/src/components/feedback/Spinner.types.ts",
           "type": "registry:lib",
           "target": "@components/nyc-tron/ui/components/feedback/Spinner.types.ts"
         },
         {
-          "path": "tooling/registry/stage/packages/ui/src/components/feedback/Spinner.web.tsx",
+          "path": "packages/ui/src/components/feedback/Spinner.web.tsx",
           "type": "registry:ui",
           "target": "@components/nyc-tron/ui/components/feedback/Spinner.web.tsx"
         },
         {
-          "path": "tooling/registry/stage/packages/ui/src/components/feedback/progress-model.ts",
+          "path": "packages/ui/src/components/feedback/progress-model.ts",
           "type": "registry:lib",
           "target": "@components/nyc-tron/ui/components/feedback/progress-model.ts"
         }
@@ -1853,7 +1853,7 @@
       ],
       "files": [
         {
-          "path": "tooling/registry/stage/packages/ui/src/components/feedback/StatusDot.tsx",
+          "path": "packages/ui/src/components/feedback/StatusDot.tsx",
           "type": "registry:ui",
           "target": "@components/nyc-tron/ui/components/feedback/StatusDot.tsx"
         }
@@ -1891,42 +1891,42 @@
       ],
       "files": [
         {
-          "path": "tooling/registry/stage/packages/ui/src/components/feedback/Toast.kit.tsx",
+          "path": "packages/ui/src/components/feedback/Toast.kit.tsx",
           "type": "registry:ui",
           "target": "@components/nyc-tron/ui/components/feedback/Toast.kit.tsx"
         },
         {
-          "path": "tooling/registry/stage/packages/ui/src/components/feedback/Toast.native.tsx",
+          "path": "packages/ui/src/components/feedback/Toast.native.tsx",
           "type": "registry:ui",
           "target": "@components/nyc-tron/ui/components/feedback/Toast.native.tsx"
         },
         {
-          "path": "tooling/registry/stage/packages/ui/src/components/feedback/Toast.shared.tsx",
+          "path": "packages/ui/src/components/feedback/Toast.shared.tsx",
           "type": "registry:ui",
           "target": "@components/nyc-tron/ui/components/feedback/Toast.shared.tsx"
         },
         {
-          "path": "tooling/registry/stage/packages/ui/src/components/feedback/Toast.types.ts",
+          "path": "packages/ui/src/components/feedback/Toast.types.ts",
           "type": "registry:lib",
           "target": "@components/nyc-tron/ui/components/feedback/Toast.types.ts"
         },
         {
-          "path": "tooling/registry/stage/packages/ui/src/components/feedback/Toast.web.tsx",
+          "path": "packages/ui/src/components/feedback/Toast.web.tsx",
           "type": "registry:ui",
           "target": "@components/nyc-tron/ui/components/feedback/Toast.web.tsx"
         },
         {
-          "path": "tooling/registry/stage/packages/ui/src/components/feedback/glyphs.tsx",
+          "path": "packages/ui/src/components/feedback/glyphs.tsx",
           "type": "registry:ui",
           "target": "@components/nyc-tron/ui/components/feedback/glyphs.tsx"
         },
         {
-          "path": "tooling/registry/stage/packages/ui/src/components/feedback/progress-model.ts",
+          "path": "packages/ui/src/components/feedback/progress-model.ts",
           "type": "registry:lib",
           "target": "@components/nyc-tron/ui/components/feedback/progress-model.ts"
         },
         {
-          "path": "tooling/registry/stage/packages/ui/src/components/feedback/toast-model.ts",
+          "path": "packages/ui/src/components/feedback/toast-model.ts",
           "type": "registry:lib",
           "target": "@components/nyc-tron/ui/components/feedback/toast-model.ts"
         }
@@ -1976,7 +1976,7 @@
       ],
       "files": [
         {
-          "path": "tooling/registry/stage/packages/ui/src/components/feedback/announce.ts",
+          "path": "packages/ui/src/components/feedback/announce.ts",
           "type": "registry:lib",
           "target": "@components/nyc-tron/ui/components/feedback/announce.ts"
         }
@@ -2014,37 +2014,37 @@
       ],
       "files": [
         {
-          "path": "tooling/registry/stage/packages/ui/src/components/files/DropZone.native.tsx",
+          "path": "packages/ui/src/components/files/DropZone.native.tsx",
           "type": "registry:ui",
           "target": "@components/nyc-tron/ui/components/files/DropZone.native.tsx"
         },
         {
-          "path": "tooling/registry/stage/packages/ui/src/components/files/DropZone.qnx.tsx",
+          "path": "packages/ui/src/components/files/DropZone.qnx.tsx",
           "type": "registry:ui",
           "target": "@components/nyc-tron/ui/components/files/DropZone.qnx.tsx"
         },
         {
-          "path": "tooling/registry/stage/packages/ui/src/components/files/DropZone.session.ts",
+          "path": "packages/ui/src/components/files/DropZone.session.ts",
           "type": "registry:lib",
           "target": "@components/nyc-tron/ui/components/files/DropZone.session.ts"
         },
         {
-          "path": "tooling/registry/stage/packages/ui/src/components/files/DropZone.shared.tsx",
+          "path": "packages/ui/src/components/files/DropZone.shared.tsx",
           "type": "registry:ui",
           "target": "@components/nyc-tron/ui/components/files/DropZone.shared.tsx"
         },
         {
-          "path": "tooling/registry/stage/packages/ui/src/components/files/DropZone.types.ts",
+          "path": "packages/ui/src/components/files/DropZone.types.ts",
           "type": "registry:lib",
           "target": "@components/nyc-tron/ui/components/files/DropZone.types.ts"
         },
         {
-          "path": "tooling/registry/stage/packages/ui/src/components/files/DropZone.web.tsx",
+          "path": "packages/ui/src/components/files/DropZone.web.tsx",
           "type": "registry:ui",
           "target": "@components/nyc-tron/ui/components/files/DropZone.web.tsx"
         },
         {
-          "path": "tooling/registry/stage/packages/ui/src/components/files/FilePicker.types.ts",
+          "path": "packages/ui/src/components/files/FilePicker.types.ts",
           "type": "registry:lib",
           "target": "@components/nyc-tron/ui/components/files/FilePicker.types.ts"
         }
@@ -2093,22 +2093,22 @@
       ],
       "files": [
         {
-          "path": "tooling/registry/stage/packages/ui/src/components/files/FileImportExportSheet.native.tsx",
+          "path": "packages/ui/src/components/files/FileImportExportSheet.native.tsx",
           "type": "registry:ui",
           "target": "@components/nyc-tron/ui/components/files/FileImportExportSheet.native.tsx"
         },
         {
-          "path": "tooling/registry/stage/packages/ui/src/components/files/FileImportExportSheet.shared.tsx",
+          "path": "packages/ui/src/components/files/FileImportExportSheet.shared.tsx",
           "type": "registry:ui",
           "target": "@components/nyc-tron/ui/components/files/FileImportExportSheet.shared.tsx"
         },
         {
-          "path": "tooling/registry/stage/packages/ui/src/components/files/FileImportExportSheet.web.tsx",
+          "path": "packages/ui/src/components/files/FileImportExportSheet.web.tsx",
           "type": "registry:ui",
           "target": "@components/nyc-tron/ui/components/files/FileImportExportSheet.web.tsx"
         },
         {
-          "path": "tooling/registry/stage/packages/ui/src/components/files/FilePicker.types.ts",
+          "path": "packages/ui/src/components/files/FilePicker.types.ts",
           "type": "registry:lib",
           "target": "@components/nyc-tron/ui/components/files/FilePicker.types.ts"
         }
@@ -2146,17 +2146,17 @@
       ],
       "files": [
         {
-          "path": "tooling/registry/stage/packages/ui/src/components/files/FilePicker.native.tsx",
+          "path": "packages/ui/src/components/files/FilePicker.native.tsx",
           "type": "registry:ui",
           "target": "@components/nyc-tron/ui/components/files/FilePicker.native.tsx"
         },
         {
-          "path": "tooling/registry/stage/packages/ui/src/components/files/FilePicker.types.ts",
+          "path": "packages/ui/src/components/files/FilePicker.types.ts",
           "type": "registry:lib",
           "target": "@components/nyc-tron/ui/components/files/FilePicker.types.ts"
         },
         {
-          "path": "tooling/registry/stage/packages/ui/src/components/files/FilePicker.web.tsx",
+          "path": "packages/ui/src/components/files/FilePicker.web.tsx",
           "type": "registry:ui",
           "target": "@components/nyc-tron/ui/components/files/FilePicker.web.tsx"
         }
@@ -2191,12 +2191,12 @@
       ],
       "files": [
         {
-          "path": "tooling/registry/stage/packages/ui/src/components/data/dashboard-actions-model.ts",
+          "path": "packages/ui/src/components/data/dashboard-actions-model.ts",
           "type": "registry:lib",
           "target": "@components/nyc-tron/ui/components/data/dashboard-actions-model.ts"
         },
         {
-          "path": "tooling/registry/stage/packages/ui/src/components/files/UploadManager.tsx",
+          "path": "packages/ui/src/components/files/UploadManager.tsx",
           "type": "registry:ui",
           "target": "@components/nyc-tron/ui/components/files/UploadManager.tsx"
         }
@@ -2227,7 +2227,7 @@
       ],
       "files": [
         {
-          "path": "tooling/registry/stage/packages/ui/src/components/files/drop-model.ts",
+          "path": "packages/ui/src/components/files/drop-model.ts",
           "type": "registry:lib",
           "target": "@components/nyc-tron/ui/components/files/drop-model.ts"
         }
@@ -2256,7 +2256,7 @@
       ],
       "files": [
         {
-          "path": "tooling/registry/stage/packages/ui/src/components/files/file-transfer-model.ts",
+          "path": "packages/ui/src/components/files/file-transfer-model.ts",
           "type": "registry:lib",
           "target": "@components/nyc-tron/ui/components/files/file-transfer-model.ts"
         }
@@ -2308,12 +2308,12 @@
       ],
       "files": [
         {
-          "path": "tooling/registry/stage/packages/ui/src/components/forms/CalendarMonthGrid.tsx",
+          "path": "packages/ui/src/components/forms/CalendarMonthGrid.tsx",
           "type": "registry:ui",
           "target": "@components/nyc-tron/ui/components/forms/CalendarMonthGrid.tsx"
         },
         {
-          "path": "tooling/registry/stage/packages/ui/src/components/forms/calendar-month-model.ts",
+          "path": "packages/ui/src/components/forms/calendar-month-model.ts",
           "type": "registry:lib",
           "target": "@components/nyc-tron/ui/components/forms/calendar-month-model.ts"
         }
@@ -2350,42 +2350,42 @@
       ],
       "files": [
         {
-          "path": "tooling/registry/stage/packages/ui/src/components/expo-ui-web-model.ts",
+          "path": "packages/ui/src/components/expo-ui-web-model.ts",
           "type": "registry:lib",
           "target": "@components/nyc-tron/ui/components/expo-ui-web-model.ts"
         },
         {
-          "path": "tooling/registry/stage/packages/ui/src/components/forms/Checkbox.kit.tsx",
+          "path": "packages/ui/src/components/forms/Checkbox.kit.tsx",
           "type": "registry:ui",
           "target": "@components/nyc-tron/ui/components/forms/Checkbox.kit.tsx"
         },
         {
-          "path": "tooling/registry/stage/packages/ui/src/components/forms/Checkbox.native.tsx",
+          "path": "packages/ui/src/components/forms/Checkbox.native.tsx",
           "type": "registry:ui",
           "target": "@components/nyc-tron/ui/components/forms/Checkbox.native.tsx"
         },
         {
-          "path": "tooling/registry/stage/packages/ui/src/components/forms/Checkbox.tsx",
+          "path": "packages/ui/src/components/forms/Checkbox.tsx",
           "type": "registry:ui",
           "target": "@components/nyc-tron/ui/components/forms/Checkbox.tsx"
         },
         {
-          "path": "tooling/registry/stage/packages/ui/src/components/forms/Checkbox.types.ts",
+          "path": "packages/ui/src/components/forms/Checkbox.types.ts",
           "type": "registry:lib",
           "target": "@components/nyc-tron/ui/components/forms/Checkbox.types.ts"
         },
         {
-          "path": "tooling/registry/stage/packages/ui/src/components/forms/WebToggleTarget.tsx",
+          "path": "packages/ui/src/components/forms/WebToggleTarget.tsx",
           "type": "registry:ui",
           "target": "@components/nyc-tron/ui/components/forms/WebToggleTarget.tsx"
         },
         {
-          "path": "tooling/registry/stage/packages/ui/src/components/forms/toggle-model.ts",
+          "path": "packages/ui/src/components/forms/toggle-model.ts",
           "type": "registry:lib",
           "target": "@components/nyc-tron/ui/components/forms/toggle-model.ts"
         },
         {
-          "path": "tooling/registry/stage/packages/ui/src/components/useWebAriaPatch.ts",
+          "path": "packages/ui/src/components/useWebAriaPatch.ts",
           "type": "registry:lib",
           "target": "@components/nyc-tron/ui/components/useWebAriaPatch.ts"
         }
@@ -2423,12 +2423,12 @@
       ],
       "files": [
         {
-          "path": "tooling/registry/stage/packages/ui/src/components/forms/Field.tsx",
+          "path": "packages/ui/src/components/forms/Field.tsx",
           "type": "registry:ui",
           "target": "@components/nyc-tron/ui/components/forms/Field.tsx"
         },
         {
-          "path": "tooling/registry/stage/packages/ui/src/components/forms/field-model.ts",
+          "path": "packages/ui/src/components/forms/field-model.ts",
           "type": "registry:lib",
           "target": "@components/nyc-tron/ui/components/forms/field-model.ts"
         }
@@ -2471,12 +2471,12 @@
       ],
       "files": [
         {
-          "path": "tooling/registry/stage/packages/ui/src/components/forms/OTPInput.tsx",
+          "path": "packages/ui/src/components/forms/OTPInput.tsx",
           "type": "registry:ui",
           "target": "@components/nyc-tron/ui/components/forms/OTPInput.tsx"
         },
         {
-          "path": "tooling/registry/stage/packages/ui/src/components/forms/otp-input-model.ts",
+          "path": "packages/ui/src/components/forms/otp-input-model.ts",
           "type": "registry:lib",
           "target": "@components/nyc-tron/ui/components/forms/otp-input-model.ts"
         }
@@ -2509,12 +2509,12 @@
       ],
       "files": [
         {
-          "path": "tooling/registry/stage/packages/ui/src/components/forms/SearchBar.tsx",
+          "path": "packages/ui/src/components/forms/SearchBar.tsx",
           "type": "registry:ui",
           "target": "@components/nyc-tron/ui/components/forms/SearchBar.tsx"
         },
         {
-          "path": "tooling/registry/stage/packages/ui/src/components/forms/search-timezone-model.ts",
+          "path": "packages/ui/src/components/forms/search-timezone-model.ts",
           "type": "registry:lib",
           "target": "@components/nyc-tron/ui/components/forms/search-timezone-model.ts"
         }
@@ -2546,7 +2546,7 @@
       ],
       "files": [
         {
-          "path": "tooling/registry/stage/packages/ui/src/components/forms/SettingSwitch.tsx",
+          "path": "packages/ui/src/components/forms/SettingSwitch.tsx",
           "type": "registry:ui",
           "target": "@components/nyc-tron/ui/components/forms/SettingSwitch.tsx"
         }
@@ -2579,12 +2579,12 @@
       ],
       "files": [
         {
-          "path": "tooling/registry/stage/packages/ui/src/components/forms/TimezonePicker.tsx",
+          "path": "packages/ui/src/components/forms/TimezonePicker.tsx",
           "type": "registry:ui",
           "target": "@components/nyc-tron/ui/components/forms/TimezonePicker.tsx"
         },
         {
-          "path": "tooling/registry/stage/packages/ui/src/components/forms/search-timezone-model.ts",
+          "path": "packages/ui/src/components/forms/search-timezone-model.ts",
           "type": "registry:lib",
           "target": "@components/nyc-tron/ui/components/forms/search-timezone-model.ts"
         }
@@ -2617,7 +2617,7 @@
       ],
       "files": [
         {
-          "path": "tooling/registry/stage/packages/ui/src/components/forms/YearGrid.tsx",
+          "path": "packages/ui/src/components/forms/YearGrid.tsx",
           "type": "registry:ui",
           "target": "@components/nyc-tron/ui/components/forms/YearGrid.tsx"
         }
@@ -2643,7 +2643,7 @@
       ],
       "files": [
         {
-          "path": "tooling/registry/stage/packages/ui/src/components/forms/choice-keys.ts",
+          "path": "packages/ui/src/components/forms/choice-keys.ts",
           "type": "registry:lib",
           "target": "@components/nyc-tron/ui/components/forms/choice-keys.ts"
         }
@@ -2674,7 +2674,7 @@
       ],
       "files": [
         {
-          "path": "tooling/registry/stage/packages/ui/src/components/forms/option-groups.ts",
+          "path": "packages/ui/src/components/forms/option-groups.ts",
           "type": "registry:lib",
           "target": "@components/nyc-tron/ui/components/forms/option-groups.ts"
         }
@@ -2699,7 +2699,7 @@
       ],
       "files": [
         {
-          "path": "tooling/registry/stage/packages/ui/src/components/forms/toggle-a11y.ts",
+          "path": "packages/ui/src/components/forms/toggle-a11y.ts",
           "type": "registry:lib",
           "target": "@components/nyc-tron/ui/components/forms/toggle-a11y.ts"
         }
@@ -2732,12 +2732,12 @@
       ],
       "files": [
         {
-          "path": "tooling/registry/stage/packages/ui/src/components/gestures/GestureHandlerDrag.kit.tsx",
+          "path": "packages/ui/src/components/gestures/GestureHandlerDrag.kit.tsx",
           "type": "registry:ui",
           "target": "@components/nyc-tron/ui/components/gestures/GestureHandlerDrag.kit.tsx"
         },
         {
-          "path": "tooling/registry/stage/packages/ui/src/components/gestures/GestureHandlerDrag.tsx",
+          "path": "packages/ui/src/components/gestures/GestureHandlerDrag.tsx",
           "type": "registry:ui",
           "target": "@components/nyc-tron/ui/components/gestures/GestureHandlerDrag.tsx"
         }
@@ -2771,12 +2771,12 @@
       ],
       "files": [
         {
-          "path": "tooling/registry/stage/packages/ui/src/components/gestures/PanResponderDrag.tsx",
+          "path": "packages/ui/src/components/gestures/PanResponderDrag.tsx",
           "type": "registry:ui",
           "target": "@components/nyc-tron/ui/components/gestures/PanResponderDrag.tsx"
         },
         {
-          "path": "tooling/registry/stage/packages/ui/src/components/gestures/pan-responder-config.ts",
+          "path": "packages/ui/src/components/gestures/pan-responder-config.ts",
           "type": "registry:lib",
           "target": "@components/nyc-tron/ui/components/gestures/pan-responder-config.ts"
         }
@@ -2804,7 +2804,7 @@
       ],
       "files": [
         {
-          "path": "tooling/registry/stage/packages/ui/src/components/gestures/adjust-keys.ts",
+          "path": "packages/ui/src/components/gestures/adjust-keys.ts",
           "type": "registry:lib",
           "target": "@components/nyc-tron/ui/components/gestures/adjust-keys.ts"
         }
@@ -2831,7 +2831,7 @@
       ],
       "files": [
         {
-          "path": "tooling/registry/stage/packages/ui/src/components/gestures/canvas-gesture-relations.ts",
+          "path": "packages/ui/src/components/gestures/canvas-gesture-relations.ts",
           "type": "registry:lib",
           "target": "@components/nyc-tron/ui/components/gestures/canvas-gesture-relations.ts"
         }
@@ -2862,7 +2862,7 @@
       ],
       "files": [
         {
-          "path": "tooling/registry/stage/packages/ui/src/components/gestures/canvas-responder.ts",
+          "path": "packages/ui/src/components/gestures/canvas-responder.ts",
           "type": "registry:lib",
           "target": "@components/nyc-tron/ui/components/gestures/canvas-responder.ts"
         }
@@ -2888,7 +2888,7 @@
       ],
       "files": [
         {
-          "path": "tooling/registry/stage/packages/ui/src/components/gestures/coordinate-admission.ts",
+          "path": "packages/ui/src/components/gestures/coordinate-admission.ts",
           "type": "registry:lib",
           "target": "@components/nyc-tron/ui/components/gestures/coordinate-admission.ts"
         }
@@ -2917,7 +2917,7 @@
       ],
       "files": [
         {
-          "path": "tooling/registry/stage/packages/ui/src/components/gestures/drag-controller.ts",
+          "path": "packages/ui/src/components/gestures/drag-controller.ts",
           "type": "registry:lib",
           "target": "@components/nyc-tron/ui/components/gestures/drag-controller.ts"
         }
@@ -2942,7 +2942,7 @@
       ],
       "files": [
         {
-          "path": "tooling/registry/stage/packages/ui/src/components/gestures/drag-transport.ts",
+          "path": "packages/ui/src/components/gestures/drag-transport.ts",
           "type": "registry:lib",
           "target": "@components/nyc-tron/ui/components/gestures/drag-transport.ts"
         }
@@ -2972,7 +2972,7 @@
       ],
       "files": [
         {
-          "path": "tooling/registry/stage/packages/ui/src/components/gestures/editor-interaction-scope.ts",
+          "path": "packages/ui/src/components/gestures/editor-interaction-scope.ts",
           "type": "registry:lib",
           "target": "@components/nyc-tron/ui/components/gestures/editor-interaction-scope.ts"
         }
@@ -3000,7 +3000,7 @@
       ],
       "files": [
         {
-          "path": "tooling/registry/stage/packages/ui/src/components/gestures/local-pointer.ts",
+          "path": "packages/ui/src/components/gestures/local-pointer.ts",
           "type": "registry:lib",
           "target": "@components/nyc-tron/ui/components/gestures/local-pointer.ts"
         }
@@ -3028,7 +3028,7 @@
       ],
       "files": [
         {
-          "path": "tooling/registry/stage/packages/ui/src/components/gestures/measured-drop-owner.ts",
+          "path": "packages/ui/src/components/gestures/measured-drop-owner.ts",
           "type": "registry:lib",
           "target": "@components/nyc-tron/ui/components/gestures/measured-drop-owner.ts"
         }
@@ -3058,7 +3058,7 @@
       ],
       "files": [
         {
-          "path": "tooling/registry/stage/packages/ui/src/components/gestures/useEditorPan.ts",
+          "path": "packages/ui/src/components/gestures/useEditorPan.ts",
           "type": "registry:lib",
           "target": "@components/nyc-tron/ui/components/gestures/useEditorPan.ts"
         }
@@ -3092,7 +3092,7 @@
       ],
       "files": [
         {
-          "path": "tooling/registry/stage/packages/ui/src/components/gestures/useLocalPointer.ts",
+          "path": "packages/ui/src/components/gestures/useLocalPointer.ts",
           "type": "registry:lib",
           "target": "@components/nyc-tron/ui/components/gestures/useLocalPointer.ts"
         }
@@ -3119,7 +3119,7 @@
       ],
       "files": [
         {
-          "path": "tooling/registry/stage/packages/ui/src/components/gestures/value-gesture.ts",
+          "path": "packages/ui/src/components/gestures/value-gesture.ts",
           "type": "registry:lib",
           "target": "@components/nyc-tron/ui/components/gestures/value-gesture.ts"
         }
@@ -3148,32 +3148,32 @@
       ],
       "files": [
         {
-          "path": "tooling/registry/stage/packages/ui/src/components/html/Input.tsx",
+          "path": "packages/ui/src/components/html/Input.tsx",
           "type": "registry:ui",
           "target": "@components/nyc-tron/ui/components/html/Input.tsx"
         },
         {
-          "path": "tooling/registry/stage/packages/ui/src/components/html/Input.web.tsx",
+          "path": "packages/ui/src/components/html/Input.web.tsx",
           "type": "registry:ui",
           "target": "@components/nyc-tron/ui/components/html/Input.web.tsx"
         },
         {
-          "path": "tooling/registry/stage/packages/ui/src/components/html/form-submit-context.ts",
+          "path": "packages/ui/src/components/html/form-submit-context.ts",
           "type": "registry:lib",
           "target": "@components/nyc-tron/ui/components/html/form-submit-context.ts"
         },
         {
-          "path": "tooling/registry/stage/packages/ui/src/components/html/semantic.native.tsx",
+          "path": "packages/ui/src/components/html/semantic.native.tsx",
           "type": "registry:ui",
           "target": "@components/nyc-tron/ui/components/html/semantic.native.tsx"
         },
         {
-          "path": "tooling/registry/stage/packages/ui/src/components/html/semantic.web.tsx",
+          "path": "packages/ui/src/components/html/semantic.web.tsx",
           "type": "registry:ui",
           "target": "@components/nyc-tron/ui/components/html/semantic.web.tsx"
         },
         {
-          "path": "tooling/registry/stage/packages/ui/src/components/html/types.ts",
+          "path": "packages/ui/src/components/html/types.ts",
           "type": "registry:lib",
           "target": "@components/nyc-tron/ui/components/html/types.ts"
         }
@@ -3239,7 +3239,7 @@
       ],
       "files": [
         {
-          "path": "tooling/registry/stage/packages/ui/src/components/layout/AdaptiveColumns.tsx",
+          "path": "packages/ui/src/components/layout/AdaptiveColumns.tsx",
           "type": "registry:ui",
           "target": "@components/nyc-tron/ui/components/layout/AdaptiveColumns.tsx"
         }
@@ -3272,7 +3272,7 @@
       ],
       "files": [
         {
-          "path": "tooling/registry/stage/packages/ui/src/components/layout/Collapsible.tsx",
+          "path": "packages/ui/src/components/layout/Collapsible.tsx",
           "type": "registry:ui",
           "target": "@components/nyc-tron/ui/components/layout/Collapsible.tsx"
         }
@@ -3301,7 +3301,7 @@
       ],
       "files": [
         {
-          "path": "tooling/registry/stage/packages/ui/src/components/layout/ContentFrame.tsx",
+          "path": "packages/ui/src/components/layout/ContentFrame.tsx",
           "type": "registry:ui",
           "target": "@components/nyc-tron/ui/components/layout/ContentFrame.tsx"
         }
@@ -3332,12 +3332,12 @@
       ],
       "files": [
         {
-          "path": "tooling/registry/stage/packages/ui/src/components/layout/Divider.tsx",
+          "path": "packages/ui/src/components/layout/Divider.tsx",
           "type": "registry:ui",
           "target": "@components/nyc-tron/ui/components/layout/Divider.tsx"
         },
         {
-          "path": "tooling/registry/stage/packages/ui/src/components/layout/stack-spacing.ts",
+          "path": "packages/ui/src/components/layout/stack-spacing.ts",
           "type": "registry:lib",
           "target": "@components/nyc-tron/ui/components/layout/stack-spacing.ts"
         }
@@ -3368,7 +3368,7 @@
       ],
       "files": [
         {
-          "path": "tooling/registry/stage/packages/ui/src/components/layout/SceneFrame.tsx",
+          "path": "packages/ui/src/components/layout/SceneFrame.tsx",
           "type": "registry:ui",
           "target": "@components/nyc-tron/ui/components/layout/SceneFrame.tsx"
         }
@@ -3399,7 +3399,7 @@
       ],
       "files": [
         {
-          "path": "tooling/registry/stage/packages/ui/src/components/local-store.ts",
+          "path": "packages/ui/src/components/local-store.ts",
           "type": "registry:lib",
           "target": "@components/nyc-tron/ui/components/local-store.ts"
         }
@@ -3430,7 +3430,7 @@
       ],
       "files": [
         {
-          "path": "tooling/registry/stage/packages/ui/src/components/navigation/CollapsibleDrawer.tsx",
+          "path": "packages/ui/src/components/navigation/CollapsibleDrawer.tsx",
           "type": "registry:ui",
           "target": "@components/nyc-tron/ui/components/navigation/CollapsibleDrawer.tsx"
         }
@@ -3460,7 +3460,7 @@
       ],
       "files": [
         {
-          "path": "tooling/registry/stage/packages/ui/src/components/navigation/drawer-model.ts",
+          "path": "packages/ui/src/components/navigation/drawer-model.ts",
           "type": "registry:lib",
           "target": "@components/nyc-tron/ui/components/navigation/drawer-model.ts"
         }
@@ -3493,22 +3493,22 @@
       ],
       "files": [
         {
-          "path": "tooling/registry/stage/packages/ui/src/components/overlays/AlertDialog.native.tsx",
+          "path": "packages/ui/src/components/overlays/AlertDialog.native.tsx",
           "type": "registry:ui",
           "target": "@components/nyc-tron/ui/components/overlays/AlertDialog.native.tsx"
         },
         {
-          "path": "tooling/registry/stage/packages/ui/src/components/overlays/AlertDialog.types.ts",
+          "path": "packages/ui/src/components/overlays/AlertDialog.types.ts",
           "type": "registry:lib",
           "target": "@components/nyc-tron/ui/components/overlays/AlertDialog.types.ts"
         },
         {
-          "path": "tooling/registry/stage/packages/ui/src/components/overlays/AlertDialog.web.tsx",
+          "path": "packages/ui/src/components/overlays/AlertDialog.web.tsx",
           "type": "registry:ui",
           "target": "@components/nyc-tron/ui/components/overlays/AlertDialog.web.tsx"
         },
         {
-          "path": "tooling/registry/stage/packages/ui/src/components/overlays/dialog-model.ts",
+          "path": "packages/ui/src/components/overlays/dialog-model.ts",
           "type": "registry:lib",
           "target": "@components/nyc-tron/ui/components/overlays/dialog-model.ts"
         }
@@ -3551,17 +3551,17 @@
       ],
       "files": [
         {
-          "path": "tooling/registry/stage/packages/ui/src/components/overlays/AnchoredPopover.tsx",
+          "path": "packages/ui/src/components/overlays/AnchoredPopover.tsx",
           "type": "registry:ui",
           "target": "@components/nyc-tron/ui/components/overlays/AnchoredPopover.tsx"
         },
         {
-          "path": "tooling/registry/stage/packages/ui/src/components/overlays/dialog-model.ts",
+          "path": "packages/ui/src/components/overlays/dialog-model.ts",
           "type": "registry:lib",
           "target": "@components/nyc-tron/ui/components/overlays/dialog-model.ts"
         },
         {
-          "path": "tooling/registry/stage/packages/ui/src/components/overlays/overlay-stops.ts",
+          "path": "packages/ui/src/components/overlays/overlay-stops.ts",
           "type": "registry:lib",
           "target": "@components/nyc-tron/ui/components/overlays/overlay-stops.ts"
         }
@@ -3604,7 +3604,7 @@
       ],
       "files": [
         {
-          "path": "tooling/registry/stage/packages/ui/src/components/overlays/CommandPalette.tsx",
+          "path": "packages/ui/src/components/overlays/CommandPalette.tsx",
           "type": "registry:ui",
           "target": "@components/nyc-tron/ui/components/overlays/CommandPalette.tsx"
         }
@@ -3644,7 +3644,7 @@
       ],
       "files": [
         {
-          "path": "tooling/registry/stage/packages/ui/src/components/overlays/CommandPopover.tsx",
+          "path": "packages/ui/src/components/overlays/CommandPopover.tsx",
           "type": "registry:ui",
           "target": "@components/nyc-tron/ui/components/overlays/CommandPopover.tsx"
         }
@@ -3683,27 +3683,27 @@
       ],
       "files": [
         {
-          "path": "tooling/registry/stage/packages/ui/src/components/overlays/Dialog.native.tsx",
+          "path": "packages/ui/src/components/overlays/Dialog.native.tsx",
           "type": "registry:ui",
           "target": "@components/nyc-tron/ui/components/overlays/Dialog.native.tsx"
         },
         {
-          "path": "tooling/registry/stage/packages/ui/src/components/overlays/Dialog.types.ts",
+          "path": "packages/ui/src/components/overlays/Dialog.types.ts",
           "type": "registry:lib",
           "target": "@components/nyc-tron/ui/components/overlays/Dialog.types.ts"
         },
         {
-          "path": "tooling/registry/stage/packages/ui/src/components/overlays/Dialog.web.tsx",
+          "path": "packages/ui/src/components/overlays/Dialog.web.tsx",
           "type": "registry:ui",
           "target": "@components/nyc-tron/ui/components/overlays/Dialog.web.tsx"
         },
         {
-          "path": "tooling/registry/stage/packages/ui/src/components/overlays/dialog-model.ts",
+          "path": "packages/ui/src/components/overlays/dialog-model.ts",
           "type": "registry:lib",
           "target": "@components/nyc-tron/ui/components/overlays/dialog-model.ts"
         },
         {
-          "path": "tooling/registry/stage/packages/ui/src/components/overlays/overlay-stops.ts",
+          "path": "packages/ui/src/components/overlays/overlay-stops.ts",
           "type": "registry:lib",
           "target": "@components/nyc-tron/ui/components/overlays/overlay-stops.ts"
         }
@@ -3744,32 +3744,32 @@
       ],
       "files": [
         {
-          "path": "tooling/registry/stage/packages/ui/src/components/overlays/Dialog.types.ts",
+          "path": "packages/ui/src/components/overlays/Dialog.types.ts",
           "type": "registry:lib",
           "target": "@components/nyc-tron/ui/components/overlays/Dialog.types.ts"
         },
         {
-          "path": "tooling/registry/stage/packages/ui/src/components/overlays/Lightbox.native.tsx",
+          "path": "packages/ui/src/components/overlays/Lightbox.native.tsx",
           "type": "registry:ui",
           "target": "@components/nyc-tron/ui/components/overlays/Lightbox.native.tsx"
         },
         {
-          "path": "tooling/registry/stage/packages/ui/src/components/overlays/Lightbox.shared.tsx",
+          "path": "packages/ui/src/components/overlays/Lightbox.shared.tsx",
           "type": "registry:ui",
           "target": "@components/nyc-tron/ui/components/overlays/Lightbox.shared.tsx"
         },
         {
-          "path": "tooling/registry/stage/packages/ui/src/components/overlays/Lightbox.web.tsx",
+          "path": "packages/ui/src/components/overlays/Lightbox.web.tsx",
           "type": "registry:ui",
           "target": "@components/nyc-tron/ui/components/overlays/Lightbox.web.tsx"
         },
         {
-          "path": "tooling/registry/stage/packages/ui/src/components/overlays/dialog-model.ts",
+          "path": "packages/ui/src/components/overlays/dialog-model.ts",
           "type": "registry:lib",
           "target": "@components/nyc-tron/ui/components/overlays/dialog-model.ts"
         },
         {
-          "path": "tooling/registry/stage/packages/ui/src/components/overlays/lightbox-model.ts",
+          "path": "packages/ui/src/components/overlays/lightbox-model.ts",
           "type": "registry:lib",
           "target": "@components/nyc-tron/ui/components/overlays/lightbox-model.ts"
         }
@@ -3803,12 +3803,12 @@
       ],
       "files": [
         {
-          "path": "tooling/registry/stage/packages/ui/src/components/overlays/Portal.tsx",
+          "path": "packages/ui/src/components/overlays/Portal.tsx",
           "type": "registry:ui",
           "target": "@components/nyc-tron/ui/components/overlays/Portal.tsx"
         },
         {
-          "path": "tooling/registry/stage/packages/ui/src/components/overlays/portal-store.ts",
+          "path": "packages/ui/src/components/overlays/portal-store.ts",
           "type": "registry:lib",
           "target": "@components/nyc-tron/ui/components/overlays/portal-store.ts"
         }
@@ -3847,7 +3847,7 @@
       ],
       "files": [
         {
-          "path": "tooling/registry/stage/packages/ui/src/components/overlays/anchored-popover-types.ts",
+          "path": "packages/ui/src/components/overlays/anchored-popover-types.ts",
           "type": "registry:lib",
           "target": "@components/nyc-tron/ui/components/overlays/anchored-popover-types.ts"
         }
@@ -3883,7 +3883,7 @@
       ],
       "files": [
         {
-          "path": "tooling/registry/stage/packages/ui/src/components/overlays/command-filter.ts",
+          "path": "packages/ui/src/components/overlays/command-filter.ts",
           "type": "registry:lib",
           "target": "@components/nyc-tron/ui/components/overlays/command-filter.ts"
         }
@@ -3911,7 +3911,7 @@
       ],
       "files": [
         {
-          "path": "tooling/registry/stage/packages/ui/src/components/overlays/focus-cycle.ts",
+          "path": "packages/ui/src/components/overlays/focus-cycle.ts",
           "type": "registry:lib",
           "target": "@components/nyc-tron/ui/components/overlays/focus-cycle.ts"
         }
@@ -3935,7 +3935,7 @@
       ],
       "files": [
         {
-          "path": "tooling/registry/stage/packages/ui/src/components/overlays/focus-restore.ts",
+          "path": "packages/ui/src/components/overlays/focus-restore.ts",
           "type": "registry:lib",
           "target": "@components/nyc-tron/ui/components/overlays/focus-restore.ts"
         }
@@ -3965,7 +3965,7 @@
       ],
       "files": [
         {
-          "path": "tooling/registry/stage/packages/ui/src/components/overlays/measure-anchor.ts",
+          "path": "packages/ui/src/components/overlays/measure-anchor.ts",
           "type": "registry:lib",
           "target": "@components/nyc-tron/ui/components/overlays/measure-anchor.ts"
         }
@@ -3993,7 +3993,7 @@
       ],
       "files": [
         {
-          "path": "tooling/registry/stage/packages/ui/src/components/overlays/popover-position.ts",
+          "path": "packages/ui/src/components/overlays/popover-position.ts",
           "type": "registry:lib",
           "target": "@components/nyc-tron/ui/components/overlays/popover-position.ts"
         }
@@ -4027,7 +4027,7 @@
       ],
       "files": [
         {
-          "path": "tooling/registry/stage/packages/ui/src/components/overlays/useTriggerAnchor.ts",
+          "path": "packages/ui/src/components/overlays/useTriggerAnchor.ts",
           "type": "registry:lib",
           "target": "@components/nyc-tron/ui/components/overlays/useTriggerAnchor.ts"
         }
@@ -4064,7 +4064,7 @@
       ],
       "files": [
         {
-          "path": "tooling/registry/stage/packages/ui/src/index.ts",
+          "path": "packages/ui/src/index.ts",
           "type": "registry:lib",
           "target": "@components/nyc-tron/ui/index.ts"
         }
@@ -4112,7 +4112,7 @@
       ],
       "files": [
         {
-          "path": "tooling/registry/stage/packages/ui/src/components/shell/AdaptiveDock.tsx",
+          "path": "packages/ui/src/components/shell/AdaptiveDock.tsx",
           "type": "registry:ui",
           "target": "@components/nyc-tron/ui/components/shell/AdaptiveDock.tsx"
         }
@@ -4163,7 +4163,7 @@
       ],
       "files": [
         {
-          "path": "tooling/registry/stage/packages/ui/src/components/shell/AssetBrowser.tsx",
+          "path": "packages/ui/src/components/shell/AssetBrowser.tsx",
           "type": "registry:ui",
           "target": "@components/nyc-tron/ui/components/shell/AssetBrowser.tsx"
         }
@@ -4207,7 +4207,7 @@
       ],
       "files": [
         {
-          "path": "tooling/registry/stage/packages/ui/src/components/shell/ContextMenu.tsx",
+          "path": "packages/ui/src/components/shell/ContextMenu.tsx",
           "type": "registry:ui",
           "target": "@components/nyc-tron/ui/components/shell/ContextMenu.tsx"
         }
@@ -4253,7 +4253,7 @@
       ],
       "files": [
         {
-          "path": "tooling/registry/stage/packages/ui/src/components/shell/ContextualToolbar.tsx",
+          "path": "packages/ui/src/components/shell/ContextualToolbar.tsx",
           "type": "registry:ui",
           "target": "@components/nyc-tron/ui/components/shell/ContextualToolbar.tsx"
         }
@@ -4291,7 +4291,7 @@
       ],
       "files": [
         {
-          "path": "tooling/registry/stage/packages/ui/src/components/shell/DocumentTabBar.tsx",
+          "path": "packages/ui/src/components/shell/DocumentTabBar.tsx",
           "type": "registry:ui",
           "target": "@components/nyc-tron/ui/components/shell/DocumentTabBar.tsx"
         }
@@ -4334,7 +4334,7 @@
       ],
       "files": [
         {
-          "path": "tooling/registry/stage/packages/ui/src/components/shell/FindReplaceContent.tsx",
+          "path": "packages/ui/src/components/shell/FindReplaceContent.tsx",
           "type": "registry:ui",
           "target": "@components/nyc-tron/ui/components/shell/FindReplaceContent.tsx"
         }
@@ -4375,7 +4375,7 @@
       ],
       "files": [
         {
-          "path": "tooling/registry/stage/packages/ui/src/components/shell/FindReplacePopover.tsx",
+          "path": "packages/ui/src/components/shell/FindReplacePopover.tsx",
           "type": "registry:ui",
           "target": "@components/nyc-tron/ui/components/shell/FindReplacePopover.tsx"
         }
@@ -4407,7 +4407,7 @@
       ],
       "files": [
         {
-          "path": "tooling/registry/stage/packages/ui/src/components/shell/FocusAndA11yLayer.tsx",
+          "path": "packages/ui/src/components/shell/FocusAndA11yLayer.tsx",
           "type": "registry:ui",
           "target": "@components/nyc-tron/ui/components/shell/FocusAndA11yLayer.tsx"
         }
@@ -4452,7 +4452,7 @@
       ],
       "files": [
         {
-          "path": "tooling/registry/stage/packages/ui/src/components/shell/HistoryPanel.tsx",
+          "path": "packages/ui/src/components/shell/HistoryPanel.tsx",
           "type": "registry:ui",
           "target": "@components/nyc-tron/ui/components/shell/HistoryPanel.tsx"
         }
@@ -4491,7 +4491,7 @@
       ],
       "files": [
         {
-          "path": "tooling/registry/stage/packages/ui/src/components/shell/InspectorPanel.tsx",
+          "path": "packages/ui/src/components/shell/InspectorPanel.tsx",
           "type": "registry:ui",
           "target": "@components/nyc-tron/ui/components/shell/InspectorPanel.tsx"
         }
@@ -4529,7 +4529,7 @@
       ],
       "files": [
         {
-          "path": "tooling/registry/stage/packages/ui/src/components/shell/InspectorSearch.tsx",
+          "path": "packages/ui/src/components/shell/InspectorSearch.tsx",
           "type": "registry:ui",
           "target": "@components/nyc-tron/ui/components/shell/InspectorSearch.tsx"
         }
@@ -4567,7 +4567,7 @@
       ],
       "files": [
         {
-          "path": "tooling/registry/stage/packages/ui/src/components/shell/InspectorSection.tsx",
+          "path": "packages/ui/src/components/shell/InspectorSection.tsx",
           "type": "registry:ui",
           "target": "@components/nyc-tron/ui/components/shell/InspectorSection.tsx"
         }
@@ -4611,7 +4611,7 @@
       ],
       "files": [
         {
-          "path": "tooling/registry/stage/packages/ui/src/components/shell/KeyboardShortcutHUD.tsx",
+          "path": "packages/ui/src/components/shell/KeyboardShortcutHUD.tsx",
           "type": "registry:ui",
           "target": "@components/nyc-tron/ui/components/shell/KeyboardShortcutHUD.tsx"
         }
@@ -4659,7 +4659,7 @@
       ],
       "files": [
         {
-          "path": "tooling/registry/stage/packages/ui/src/components/shell/MenuButton.tsx",
+          "path": "packages/ui/src/components/shell/MenuButton.tsx",
           "type": "registry:ui",
           "target": "@components/nyc-tron/ui/components/shell/MenuButton.tsx"
         }
@@ -4695,7 +4695,7 @@
       ],
       "files": [
         {
-          "path": "tooling/registry/stage/packages/ui/src/components/shell/NumericScrubField.tsx",
+          "path": "packages/ui/src/components/shell/NumericScrubField.tsx",
           "type": "registry:ui",
           "target": "@components/nyc-tron/ui/components/shell/NumericScrubField.tsx"
         }
@@ -4732,7 +4732,7 @@
       ],
       "files": [
         {
-          "path": "tooling/registry/stage/packages/ui/src/components/shell/PaneSplitter.tsx",
+          "path": "packages/ui/src/components/shell/PaneSplitter.tsx",
           "type": "registry:ui",
           "target": "@components/nyc-tron/ui/components/shell/PaneSplitter.tsx"
         }
@@ -4776,7 +4776,7 @@
       ],
       "files": [
         {
-          "path": "tooling/registry/stage/packages/ui/src/components/shell/PrecisionScrubber.tsx",
+          "path": "packages/ui/src/components/shell/PrecisionScrubber.tsx",
           "type": "registry:ui",
           "target": "@components/nyc-tron/ui/components/shell/PrecisionScrubber.tsx"
         }
@@ -4816,7 +4816,7 @@
       ],
       "files": [
         {
-          "path": "tooling/registry/stage/packages/ui/src/components/shell/PresetGallery.tsx",
+          "path": "packages/ui/src/components/shell/PresetGallery.tsx",
           "type": "registry:ui",
           "target": "@components/nyc-tron/ui/components/shell/PresetGallery.tsx"
         }
@@ -4858,7 +4858,7 @@
       ],
       "files": [
         {
-          "path": "tooling/registry/stage/packages/ui/src/components/shell/PropertyRow.tsx",
+          "path": "packages/ui/src/components/shell/PropertyRow.tsx",
           "type": "registry:ui",
           "target": "@components/nyc-tron/ui/components/shell/PropertyRow.tsx"
         }
@@ -4906,7 +4906,7 @@
       ],
       "files": [
         {
-          "path": "tooling/registry/stage/packages/ui/src/components/shell/RangeSlider.tsx",
+          "path": "packages/ui/src/components/shell/RangeSlider.tsx",
           "type": "registry:ui",
           "target": "@components/nyc-tron/ui/components/shell/RangeSlider.tsx"
         }
@@ -4948,7 +4948,7 @@
       ],
       "files": [
         {
-          "path": "tooling/registry/stage/packages/ui/src/components/shell/RibbonTabs.tsx",
+          "path": "packages/ui/src/components/shell/RibbonTabs.tsx",
           "type": "registry:ui",
           "target": "@components/nyc-tron/ui/components/shell/RibbonTabs.tsx"
         }
@@ -4998,7 +4998,7 @@
       ],
       "files": [
         {
-          "path": "tooling/registry/stage/packages/ui/src/components/shell/RotaryKnob.tsx",
+          "path": "packages/ui/src/components/shell/RotaryKnob.tsx",
           "type": "registry:ui",
           "target": "@components/nyc-tron/ui/components/shell/RotaryKnob.tsx"
         }
@@ -5045,7 +5045,7 @@
       ],
       "files": [
         {
-          "path": "tooling/registry/stage/packages/ui/src/components/shell/SliderField.tsx",
+          "path": "packages/ui/src/components/shell/SliderField.tsx",
           "type": "registry:ui",
           "target": "@components/nyc-tron/ui/components/shell/SliderField.tsx"
         }
@@ -5083,7 +5083,7 @@
       ],
       "files": [
         {
-          "path": "tooling/registry/stage/packages/ui/src/components/shell/SplitButton.tsx",
+          "path": "packages/ui/src/components/shell/SplitButton.tsx",
           "type": "registry:ui",
           "target": "@components/nyc-tron/ui/components/shell/SplitButton.tsx"
         }
@@ -5118,7 +5118,7 @@
       ],
       "files": [
         {
-          "path": "tooling/registry/stage/packages/ui/src/components/shell/StatusBar.tsx",
+          "path": "packages/ui/src/components/shell/StatusBar.tsx",
           "type": "registry:ui",
           "target": "@components/nyc-tron/ui/components/shell/StatusBar.tsx"
         }
@@ -5161,7 +5161,7 @@
       ],
       "files": [
         {
-          "path": "tooling/registry/stage/packages/ui/src/components/shell/ToastAndProgress.tsx",
+          "path": "packages/ui/src/components/shell/ToastAndProgress.tsx",
           "type": "registry:ui",
           "target": "@components/nyc-tron/ui/components/shell/ToastAndProgress.tsx"
         }
@@ -5206,7 +5206,7 @@
       ],
       "files": [
         {
-          "path": "tooling/registry/stage/packages/ui/src/components/shell/ToolRail.tsx",
+          "path": "packages/ui/src/components/shell/ToolRail.tsx",
           "type": "registry:ui",
           "target": "@components/nyc-tron/ui/components/shell/ToolRail.tsx"
         }
@@ -5252,7 +5252,7 @@
       ],
       "files": [
         {
-          "path": "tooling/registry/stage/packages/ui/src/components/shell/UnitInput.tsx",
+          "path": "packages/ui/src/components/shell/UnitInput.tsx",
           "type": "registry:ui",
           "target": "@components/nyc-tron/ui/components/shell/UnitInput.tsx"
         }
@@ -5300,7 +5300,7 @@
       ],
       "files": [
         {
-          "path": "tooling/registry/stage/packages/ui/src/components/shell/WorkspaceHost.tsx",
+          "path": "packages/ui/src/components/shell/WorkspaceHost.tsx",
           "type": "registry:ui",
           "target": "@components/nyc-tron/ui/components/shell/WorkspaceHost.tsx"
         }
@@ -5349,7 +5349,7 @@
       ],
       "files": [
         {
-          "path": "tooling/registry/stage/packages/ui/src/components/shell/WorkspacePresetSwitcher.tsx",
+          "path": "packages/ui/src/components/shell/WorkspacePresetSwitcher.tsx",
           "type": "registry:ui",
           "target": "@components/nyc-tron/ui/components/shell/WorkspacePresetSwitcher.tsx"
         }
@@ -5382,7 +5382,7 @@
       ],
       "files": [
         {
-          "path": "tooling/registry/stage/packages/ui/src/components/shell/a11y-audit.ts",
+          "path": "packages/ui/src/components/shell/a11y-audit.ts",
           "type": "registry:lib",
           "target": "@components/nyc-tron/ui/components/shell/a11y-audit.ts"
         }
@@ -5408,7 +5408,7 @@
       ],
       "files": [
         {
-          "path": "tooling/registry/stage/packages/ui/src/components/shell/a11y-model.ts",
+          "path": "packages/ui/src/components/shell/a11y-model.ts",
           "type": "registry:lib",
           "target": "@components/nyc-tron/ui/components/shell/a11y-model.ts"
         }
@@ -5440,7 +5440,7 @@
       ],
       "files": [
         {
-          "path": "tooling/registry/stage/packages/ui/src/components/shell/asset-browser-model.ts",
+          "path": "packages/ui/src/components/shell/asset-browser-model.ts",
           "type": "registry:lib",
           "target": "@components/nyc-tron/ui/components/shell/asset-browser-model.ts"
         }
@@ -5471,7 +5471,7 @@
       ],
       "files": [
         {
-          "path": "tooling/registry/stage/packages/ui/src/components/shell/contextual-toolbar-model.ts",
+          "path": "packages/ui/src/components/shell/contextual-toolbar-model.ts",
           "type": "registry:lib",
           "target": "@components/nyc-tron/ui/components/shell/contextual-toolbar-model.ts"
         }
@@ -5503,7 +5503,7 @@
       ],
       "files": [
         {
-          "path": "tooling/registry/stage/packages/ui/src/components/shell/dock-model.ts",
+          "path": "packages/ui/src/components/shell/dock-model.ts",
           "type": "registry:lib",
           "target": "@components/nyc-tron/ui/components/shell/dock-model.ts"
         }
@@ -5540,7 +5540,7 @@
       ],
       "files": [
         {
-          "path": "tooling/registry/stage/packages/ui/src/components/shell/document-tabs-model.ts",
+          "path": "packages/ui/src/components/shell/document-tabs-model.ts",
           "type": "registry:lib",
           "target": "@components/nyc-tron/ui/components/shell/document-tabs-model.ts"
         }
@@ -5567,7 +5567,7 @@
       ],
       "files": [
         {
-          "path": "tooling/registry/stage/packages/ui/src/components/shell/find-replace-model.ts",
+          "path": "packages/ui/src/components/shell/find-replace-model.ts",
           "type": "registry:lib",
           "target": "@components/nyc-tron/ui/components/shell/find-replace-model.ts"
         }
@@ -5598,7 +5598,7 @@
       ],
       "files": [
         {
-          "path": "tooling/registry/stage/packages/ui/src/components/shell/history-model.ts",
+          "path": "packages/ui/src/components/shell/history-model.ts",
           "type": "registry:lib",
           "target": "@components/nyc-tron/ui/components/shell/history-model.ts"
         }
@@ -5629,7 +5629,7 @@
       ],
       "files": [
         {
-          "path": "tooling/registry/stage/packages/ui/src/components/shell/inspector-context.ts",
+          "path": "packages/ui/src/components/shell/inspector-context.ts",
           "type": "registry:lib",
           "target": "@components/nyc-tron/ui/components/shell/inspector-context.ts"
         }
@@ -5665,7 +5665,7 @@
       ],
       "files": [
         {
-          "path": "tooling/registry/stage/packages/ui/src/components/shell/inspector-model.ts",
+          "path": "packages/ui/src/components/shell/inspector-model.ts",
           "type": "registry:lib",
           "target": "@components/nyc-tron/ui/components/shell/inspector-model.ts"
         }
@@ -5699,7 +5699,7 @@
       ],
       "files": [
         {
-          "path": "tooling/registry/stage/packages/ui/src/components/shell/keyboard-map.ts",
+          "path": "packages/ui/src/components/shell/keyboard-map.ts",
           "type": "registry:lib",
           "target": "@components/nyc-tron/ui/components/shell/keyboard-map.ts"
         }
@@ -5731,7 +5731,7 @@
       ],
       "files": [
         {
-          "path": "tooling/registry/stage/packages/ui/src/components/shell/precision.ts",
+          "path": "packages/ui/src/components/shell/precision.ts",
           "type": "registry:lib",
           "target": "@components/nyc-tron/ui/components/shell/precision.ts"
         }
@@ -5782,7 +5782,7 @@
       ],
       "files": [
         {
-          "path": "tooling/registry/stage/packages/ui/src/components/shell/precision-scrubber-model.ts",
+          "path": "packages/ui/src/components/shell/precision-scrubber-model.ts",
           "type": "registry:lib",
           "target": "@components/nyc-tron/ui/components/shell/precision-scrubber-model.ts"
         }
@@ -5811,7 +5811,7 @@
       ],
       "files": [
         {
-          "path": "tooling/registry/stage/packages/ui/src/components/shell/preset-model.ts",
+          "path": "packages/ui/src/components/shell/preset-model.ts",
           "type": "registry:lib",
           "target": "@components/nyc-tron/ui/components/shell/preset-model.ts"
         }
@@ -5839,7 +5839,7 @@
       ],
       "files": [
         {
-          "path": "tooling/registry/stage/packages/ui/src/components/shell/progress-model.ts",
+          "path": "packages/ui/src/components/shell/progress-model.ts",
           "type": "registry:lib",
           "target": "@components/nyc-tron/ui/components/shell/progress-model.ts"
         }
@@ -5869,7 +5869,7 @@
       ],
       "files": [
         {
-          "path": "tooling/registry/stage/packages/ui/src/components/shell/ribbon-model.ts",
+          "path": "packages/ui/src/components/shell/ribbon-model.ts",
           "type": "registry:lib",
           "target": "@components/nyc-tron/ui/components/shell/ribbon-model.ts"
         }
@@ -5904,7 +5904,7 @@
       ],
       "files": [
         {
-          "path": "tooling/registry/stage/packages/ui/src/components/shell/screen-reader-focus.ts",
+          "path": "packages/ui/src/components/shell/screen-reader-focus.ts",
           "type": "registry:lib",
           "target": "@components/nyc-tron/ui/components/shell/screen-reader-focus.ts"
         }
@@ -5930,7 +5930,7 @@
       ],
       "files": [
         {
-          "path": "tooling/registry/stage/packages/ui/src/components/shell/shell-keys.ts",
+          "path": "packages/ui/src/components/shell/shell-keys.ts",
           "type": "registry:lib",
           "target": "@components/nyc-tron/ui/components/shell/shell-keys.ts"
         }
@@ -5958,7 +5958,7 @@
       ],
       "files": [
         {
-          "path": "tooling/registry/stage/packages/ui/src/components/shell/shortcut-model.ts",
+          "path": "packages/ui/src/components/shell/shortcut-model.ts",
           "type": "registry:lib",
           "target": "@components/nyc-tron/ui/components/shell/shortcut-model.ts"
         }
@@ -5995,7 +5995,7 @@
       ],
       "files": [
         {
-          "path": "tooling/registry/stage/packages/ui/src/components/shell/slider-model.ts",
+          "path": "packages/ui/src/components/shell/slider-model.ts",
           "type": "registry:lib",
           "target": "@components/nyc-tron/ui/components/shell/slider-model.ts"
         }
@@ -6035,7 +6035,7 @@
       ],
       "files": [
         {
-          "path": "tooling/registry/stage/packages/ui/src/components/shell/splitter-model.ts",
+          "path": "packages/ui/src/components/shell/splitter-model.ts",
           "type": "registry:lib",
           "target": "@components/nyc-tron/ui/components/shell/splitter-model.ts"
         }
@@ -6067,7 +6067,7 @@
       ],
       "files": [
         {
-          "path": "tooling/registry/stage/packages/ui/src/components/shell/status-model.ts",
+          "path": "packages/ui/src/components/shell/status-model.ts",
           "type": "registry:lib",
           "target": "@components/nyc-tron/ui/components/shell/status-model.ts"
         }
@@ -6097,7 +6097,7 @@
       ],
       "files": [
         {
-          "path": "tooling/registry/stage/packages/ui/src/components/shell/tool-rail-model.ts",
+          "path": "packages/ui/src/components/shell/tool-rail-model.ts",
           "type": "registry:lib",
           "target": "@components/nyc-tron/ui/components/shell/tool-rail-model.ts"
         }
@@ -6128,7 +6128,7 @@
       ],
       "files": [
         {
-          "path": "tooling/registry/stage/packages/ui/src/components/shell/unit-expression.ts",
+          "path": "packages/ui/src/components/shell/unit-expression.ts",
           "type": "registry:lib",
           "target": "@components/nyc-tron/ui/components/shell/unit-expression.ts"
         }
@@ -6164,12 +6164,12 @@
       ],
       "files": [
         {
-          "path": "tooling/registry/stage/packages/ui/src/components/shell/action-owner.ts",
+          "path": "packages/ui/src/components/shell/action-owner.ts",
           "type": "registry:lib",
           "target": "@components/nyc-tron/ui/components/shell/action-owner.ts"
         },
         {
-          "path": "tooling/registry/stage/packages/ui/src/components/shell/useOwnedAction.ts",
+          "path": "packages/ui/src/components/shell/useOwnedAction.ts",
           "type": "registry:lib",
           "target": "@components/nyc-tron/ui/components/shell/useOwnedAction.ts"
         }
@@ -6201,7 +6201,7 @@
       ],
       "files": [
         {
-          "path": "tooling/registry/stage/packages/ui/src/components/shell/workspace-model.ts",
+          "path": "packages/ui/src/components/shell/workspace-model.ts",
           "type": "registry:lib",
           "target": "@components/nyc-tron/ui/components/shell/workspace-model.ts"
         }
@@ -6237,7 +6237,7 @@
       ],
       "files": [
         {
-          "path": "tooling/registry/stage/packages/ui/src/components/shell/workspace-preset-model.ts",
+          "path": "packages/ui/src/components/shell/workspace-preset-model.ts",
           "type": "registry:lib",
           "target": "@components/nyc-tron/ui/components/shell/workspace-preset-model.ts"
         }
@@ -6272,7 +6272,7 @@
       ],
       "files": [
         {
-          "path": "tooling/registry/stage/packages/ui/src/components/styles.ts",
+          "path": "packages/ui/src/components/styles.ts",
           "type": "registry:lib",
           "target": "@components/nyc-tron/ui/components/styles.ts"
         }
@@ -6298,7 +6298,7 @@
       ],
       "files": [
         {
-          "path": "tooling/registry/stage/packages/ui/src/components/theme/NightScope.tsx",
+          "path": "packages/ui/src/components/theme/NightScope.tsx",
           "type": "registry:ui",
           "target": "@components/nyc-tron/ui/components/theme/NightScope.tsx"
         }
@@ -6336,27 +6336,27 @@
       ],
       "files": [
         {
-          "path": "tooling/registry/stage/packages/ui/src/components/theme/TronThemeProvider.native.tsx",
+          "path": "packages/ui/src/components/theme/TronThemeProvider.native.tsx",
           "type": "registry:ui",
           "target": "@components/nyc-tron/ui/components/theme/TronThemeProvider.native.tsx"
         },
         {
-          "path": "tooling/registry/stage/packages/ui/src/components/theme/TronThemeProvider.shared.tsx",
+          "path": "packages/ui/src/components/theme/TronThemeProvider.shared.tsx",
           "type": "registry:ui",
           "target": "@components/nyc-tron/ui/components/theme/TronThemeProvider.shared.tsx"
         },
         {
-          "path": "tooling/registry/stage/packages/ui/src/components/theme/TronThemeProvider.types.ts",
+          "path": "packages/ui/src/components/theme/TronThemeProvider.types.ts",
           "type": "registry:lib",
           "target": "@components/nyc-tron/ui/components/theme/TronThemeProvider.types.ts"
         },
         {
-          "path": "tooling/registry/stage/packages/ui/src/components/theme/TronThemeProvider.web.tsx",
+          "path": "packages/ui/src/components/theme/TronThemeProvider.web.tsx",
           "type": "registry:ui",
           "target": "@components/nyc-tron/ui/components/theme/TronThemeProvider.web.tsx"
         },
         {
-          "path": "tooling/registry/stage/packages/ui/src/components/theme/theme-provider-model.ts",
+          "path": "packages/ui/src/components/theme/theme-provider-model.ts",
           "type": "registry:lib",
           "target": "@components/nyc-tron/ui/components/theme/theme-provider-model.ts"
         }
@@ -6395,7 +6395,7 @@
       ],
       "files": [
         {
-          "path": "tooling/registry/stage/packages/ui/src/components/useLocalStore.ts",
+          "path": "packages/ui/src/components/useLocalStore.ts",
           "type": "registry:lib",
           "target": "@components/nyc-tron/ui/components/useLocalStore.ts"
         }
@@ -6428,7 +6428,7 @@
       ],
       "files": [
         {
-          "path": "tooling/registry/stage/packages/ui/src/components/window/WindowTitleBar.tsx",
+          "path": "packages/ui/src/components/window/WindowTitleBar.tsx",
           "type": "registry:ui",
           "target": "@components/nyc-tron/ui/components/window/WindowTitleBar.tsx"
         }
