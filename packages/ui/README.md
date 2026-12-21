@@ -2,7 +2,8 @@
 
 React Native components for NYC-Tron UI. Import each component by its subpath;
 the package root exports only `Button`, `Card`, `NavigationRail`,
-`NavigationShell` and `TextField`.
+`RailLayout` and `TextField` (plus `NavigationShell`, the deprecated old name
+of `RailLayout`).
 
 ```tsx
 import { Button } from "@nyc-tron/ui/components/Button";

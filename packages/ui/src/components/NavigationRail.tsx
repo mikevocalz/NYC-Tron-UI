@@ -79,7 +79,7 @@ export interface NavigationRailProps extends Omit<ViewProps,"children"> {
   itemClassName?:string;
   selectedItemClassName?:string;
   labelClassName?:string;
-  /** Inner border placement when standalone. NavigationShell owns the composed edge. */
+  /** Inner border placement when standalone. RailLayout owns the composed edge. */
   edge?:RailEdge;
   /** The same enclosing view receives style, className and testID. */
   ref?:Ref<ComponentRef<typeof View>>;
@@ -218,7 +218,8 @@ export function NavigationRail({
     </View>
   );
 }
-export interface NavigationShellProps extends Omit<ViewProps,"children"> {
+/** Props for {@linkcode RailLayout}. */
+export interface RailLayoutProps extends Omit<ViewProps,"children"> {
   children:ReactNode;
   rail:ReactNode;
   /** Physical placement, independent of text direction. */
@@ -231,10 +232,13 @@ export interface NavigationShellProps extends Omit<ViewProps,"children"> {
   ref?:Ref<ComponentRef<typeof View>>;
 }
 
-/** Preserves the physical edge without resetting the rail or content locale. */
-export function NavigationShell({
+/**
+ * Places a rail at a physical edge beside the content. Preserves the physical
+ * edge without resetting the rail or content locale.
+ */
+export function RailLayout({
  children,rail,edge,className,contentClassName,isRTL,style,ref,...props
-}:NavigationShellProps){
+}:RailLayoutProps){
  const [host,connect]=useHostView(ref);
  const web=Platform.OS==="web";
  const [inheritedRTL,direction]=useNavigationStore(()=>false);
@@ -266,3 +270,12 @@ export function NavigationShell({
     {edge==="left"?[railSlot,content]:[content,railSlot]}
   </View>;
 }
+
+/**
+ * @deprecated Use `RailLayout`. Same component. `NavigationShell` is also the
+ * name of the shell-kind type in `@nyc-tron/core/navigation` and of the
+ * `@nyc-tron/nitro-ui` layout, so this name is kept only for existing imports.
+ */
+export const NavigationShell:typeof RailLayout=RailLayout;
+/** @deprecated Use `RailLayoutProps`. */
+export type NavigationShellProps=RailLayoutProps;
