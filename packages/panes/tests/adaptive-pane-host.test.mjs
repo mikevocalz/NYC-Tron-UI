@@ -157,3 +157,28 @@ test("explicit features and posture win over regions; regions still need a conta
   assert.doesNotThrow(() => h.render({...noContainer, regions:[{ ...duoHinge, active:false,
     orientation:undefined, state:undefined, occlusionType:undefined, separating:undefined }]}));
 });
+
+test("pane and close-button names come from labels, with the old names as defaults", () => {
+  const h = harness();
+  const labels = { detail: "Lesson", master: "Lessons", inspector: "Notes", closeInspector: "Close notes" };
+  const tree = h.render({...base, inspectorOpen:true, onDismissInspector(){}, labels});
+  for (const name of ["Lesson", "Notes", "Close notes"]) assert.ok(find(tree, name), name);
+  assert.equal(find(tree, "Inspector pane"), undefined);
+  const plain = h.render({...base, inspectorOpen:true, onDismissInspector(){}});
+  for (const name of ["Detail pane", "Inspector pane", "Close inspector"]) assert.ok(find(plain, name), name);
+});
+
+test("an overlay inspector as wide as the detail pane covers it like a sheet (shared pane rules)", () => {
+  const h = harness();
+  // Wide enough for an overlay inspector, but the inspector is at least as wide as the detail pane.
+  const tree = h.render({...base, container: { x:0, y:0, width:520, height:700 },
+    masterConfig: { present:false, minWidth:220, preferredWidth:300 },
+    detailConfig: { minWidth:200 }, inspectorConfig: { minWidth:260, preferredWidth:520 },
+    inspectorOpen:true, onDismissInspector(){}});
+  const detail = find(tree, "Detail pane"), inspector = find(tree, "Inspector pane");
+  assert.equal(inspector.props.accessibilityViewIsModal, true);
+  assert.equal(detail.props.accessibilityElementsHidden, true);
+  assert.equal(detail.props.importantForAccessibility, "no-hide-descendants");
+  const source = readFileSync(resolve(root, "packages/panes/src/components/AdaptivePaneHost.tsx"), "utf8");
+  assert.match(source, /describePaneLayout\(plan, \{/);
+});

@@ -4,7 +4,10 @@ import {
 } from "react-native";
 import { createStore, type StoreApi } from "zustand/vanilla";
 import { useStore } from "zustand";
-import { resolvePanePlan, type PanePlanInput, type PanePlan } from "@nyc-tron/core/pane-plan";
+import {
+  DEFAULT_PANE_HOST_LABELS, describePaneLayout, resolvePanePlan,
+  type PaneHostLabels, type PaneLayer, type PanePlanInput, type PanePlan,
+} from "@nyc-tron/core/pane-plan";
 import {
   foldFeaturesFromRegions, foldPostureFromRegions,
   type FoldFeature, type Rect, type ReservedRegion,
@@ -50,6 +53,8 @@ export interface AdaptivePaneHostProps extends Omit<ViewProps, "children"> {
   readonly masterClassName?: string;
   readonly detailClassName?: string;
   readonly inspectorClassName?: string;
+  /** Pane names read by screen readers and the close buttons. The app supplies translations. */
+  readonly labels?: Partial<PaneHostLabels>;
   readonly onPlanChange?: (plan: PanePlan) => void;
 }
 
@@ -69,8 +74,9 @@ export function AdaptivePaneHost({
   onDismissMaster, onDismissInspector, posture: postureProp, isRTL = false,
   container, features: featuresProp, regions, includeOcclusions = false,
   className, masterClassName, detailClassName,
-  inspectorClassName, onPlanChange, onLayout, style, ...rest
+  inspectorClassName, labels: labelsProp, onPlanChange, onLayout, style, ...rest
 }: AdaptivePaneHostProps) {
+  const labels = { ...DEFAULT_PANE_HOST_LABELS, ...labelsProp };
   const sizeStore = useRef<StoreApi<Size> | null>(null);
   if (!sizeStore.current) sizeStore.current = createStore<Size>(() => ({ width: 0, height: 0 }));
   const store = sizeStore.current;
@@ -111,16 +117,16 @@ export function AdaptivePaneHost({
     onLayout?.(event);
   };
 
-  const masterVisible = Boolean(plan && plan.master.placement !== "hidden");
-  const inspectorVisible = Boolean(plan && inspector && plan.inspector.placement !== "closed");
-  const isMasterOverlay = plan?.master.placement === "overlay";
-  const isInspectorSheet = inspectorVisible && plan?.inspector.placement === "contained-sheet";
-  const isInspectorModal = inspectorVisible && (isInspectorSheet || isMasterOverlay);
-  // A compact master overlay or a full-width inspector sheet covers the
-  // detail pane, so screen readers must not reach the content behind it.
-  const detailCovered = isMasterOverlay || isInspectorSheet;
-  const dismissTop = inspectorVisible ? onDismissInspector :
-    isMasterOverlay ? onDismissMaster : undefined;
+  // Visibility, covering, modality and dismissal follow the rules shared with
+  // the nitro-ui host (@nyc-tron/core/pane-plan describePaneLayout).
+  const layout = plan ? describePaneLayout(plan, {
+    hasInspector: Boolean(inspector),
+    canDismissMaster: Boolean(onDismissMaster),
+    canDismissInspector: Boolean(onDismissInspector),
+    isRTL,
+  }) : null;
+  const dismissTop = layout?.dismissTarget === "inspector" ? onDismissInspector :
+    layout?.dismissTarget === "master" ? onDismissMaster : undefined;
   const dismissRef = useRef(dismissTop);
   dismissRef.current = dismissTop;
   const backActive = Boolean(dismissTop);
@@ -135,64 +141,63 @@ export function AdaptivePaneHost({
   const dir = isRTL ? "rtl" : "ltr";
   const paneRoot: ViewStyle = { direction: dir, flex: 1 };
   const content = (child: ReactNode, label: string, classes: string | undefined,
-    position: ViewStyle, visible: boolean, rank: number,
-    a11yHidden = !visible, modal = false, dismiss?: () => void,
-    closeLabel?: string, closeEdge: "left" | "right" = "right") => (
+    layer: PaneLayer | undefined, fallback: ViewStyle, dismiss?: () => void, closeLabel?: string) => {
+    // Before the first layout only the detail pane shows, filling the host.
+    const visible = layer ? layer.visible : fallback.display !== "none";
+    const a11yHidden = layer ? layer.covered : !visible;
+    const closable = Boolean(layer?.closable && dismiss);
+    return (
     <View
       accessibilityLabel={label}
-      accessibilityViewIsModal={modal}
-      onAccessibilityEscape={visible && !a11yHidden ? dismiss : undefined}
+      accessibilityViewIsModal={layer?.modal ?? false}
+      onAccessibilityEscape={closable ? dismiss : undefined}
       accessibilityElementsHidden={a11yHidden}
       importantForAccessibility={a11yHidden ? "no-hide-descendants" : "auto"}
       pointerEvents={visible && !a11yHidden ? "auto" : "none"}
       {...{ className: css("overflow-hidden bg-surface-raised", classes) }}
-      style={[position, { zIndex: rank, display: visible ? "flex" : "none" }, paneRoot]}
+      style={[layer ? rectStyle(layer.rect) : fallback, { zIndex: layer?.rank ?? 1, display: visible ? "flex" : "none" }, paneRoot]}
     >
       {child}
-      {visible && !a11yHidden && dismiss && closeLabel ? (
+      {closable && closeLabel ? (
         <Pressable accessibilityRole="button" accessibilityLabel={closeLabel}
           onPress={dismiss}
           // Dismissal must be inside the modal accessibility subtree.
           style={{
             position: "absolute", zIndex: 1, top: 4,
-            [closeEdge]: 4, minWidth: 44, minHeight: 44,
+            [layer!.closeEdge]: 4, minWidth: 44, minHeight: 44,
             alignItems: "center", justifyContent: "center",
             backgroundColor: "rgba(0,0,0,0.12)",
           }}
         ><Text accessibilityElementsHidden importantForAccessibility="no-hide-descendants">×</Text></Pressable>
       ) : null}
     </View>
-  );
+    );
+  };
 
   return (
     <View {...rest} onLayout={measured}
       {...{ className: css("flex-1", className) }}
       // Physical positions remain LTR; content restores RTL independently.
       style={[{ position: "relative", direction: "ltr", overflow: "hidden" }, style]}>
-      {content(detail, "Detail pane", detailClassName,
-        plan ? rectStyle(plan.detail.rect) : { position: "absolute", top: 0, bottom: 0, left: 0, right: 0 },
-        true, 1, detailCovered)}
-      {isMasterOverlay && plan ? (
+      {content(detail, labels.detail, detailClassName, layout?.detail,
+        { position: "absolute", top: 0, bottom: 0, left: 0, right: 0 })}
+      {layout?.scrim ? (
         <Pressable
           accessibilityRole="button"
-          accessibilityLabel="Close master pane"
+          accessibilityLabel={labels.closeMaster}
           accessible={false}
           accessibilityElementsHidden
           importantForAccessibility="no-hide-descendants"
           onPress={onDismissMaster}
           disabled={!onDismissMaster}
-          style={{ ...rectStyle(plan.detail.rect), zIndex: 2,
+          style={{ ...rectStyle(layout.scrim), zIndex: 2,
             backgroundColor: "rgba(0,0,0,0.18)" }}
         />
       ) : null}
-      {content(master, "Master pane", masterClassName,
-        plan ? rectStyle(plan.master.rect) : { display: "none" },
-        masterVisible, 3, !masterVisible || isInspectorModal, isMasterOverlay && !isInspectorModal,
-        isMasterOverlay ? onDismissMaster : undefined, "Close master pane", isRTL ? "left" : "right")}
-      {inspector ? content(inspector, "Inspector pane", inspectorClassName,
-        plan ? rectStyle(plan.inspector.rect) : { display: "none" },
-        inspectorVisible, 4, !inspectorVisible, isInspectorModal,
-        onDismissInspector, "Close inspector", plan?.inspector.edge) : null}
+      {content(master, labels.master, masterClassName, layout?.master, { display: "none" },
+        onDismissMaster, labels.closeMaster)}
+      {inspector ? content(inspector, labels.inspector, inspectorClassName, layout?.inspector, { display: "none" },
+        onDismissInspector, labels.closeInspector) : null}
     </View>
   );
 }
