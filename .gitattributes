@@ -19,4 +19,5 @@ agent-index/components.json linguist-generated=true
 
 # Build-process records stay in the repository but out of `git archive` and
 # GitHub source downloads. See internal/README.md.
+/internal export-ignore
 /internal/** export-ignore
