@@ -253,7 +253,7 @@ ranges are unchanged. Major updates are left for a separate change.
 | @types/react | 19.3.4 | Bumped from 19.3.0. |
 | react-native-gesture-handler | 3.5.1 | Bumped from 3.5.0. Peer range stays `>=3.3.0 <4`. |
 | react-native-svg | 15.16.2 | Bumped from 15.16.0 and 15.16.1. |
-| react-native-web | 0.22.0 (kitchen sink) | Bumped from 0.22.0-rc.0. The browser suites and the site stay on 0.21.4, because 0.22 is a breaking 0.x release for them. |
+| react-native-web | 0.22.0 | Kitchen sink bumped from 0.22.0-rc.0. The three browser suites and the site move from 0.21.4; see [React Native Web 0.22](#react-native-web-022). |
 | uniwind | 1.14.1 | Bumped from 1.13.2. |
 | mediabunny | 1.66.8 | Bumped from 1.65.2. |
 | @tanstack/react-table | 9.3.1 | Hold 9.3.3. It was published on 2026-12-20, inside pnpm's minimum release age. |
@@ -269,6 +269,48 @@ The SDK 59 qualification consumers in `tooling/v2` now pin the same Expo
 [the adapter qualification](v2/expo59-adapter-qualification.md) and
 [the UI supplement](v2/expo59-ui-supplement.md) were recorded with 59.0.0 and
 need a new run on these pins.
+
+### React Native Web 0.22
+
+The browser suites (`packages/ui`, `packages/spatial` and
+`packages/expo-controls` under `tests/browser`) and the documentation site pin
+react-native-web 0.22.0, the version the kitchen sink and the SDK 59
+qualification consumers already use. What the
+[0.22.0 release notes](https://github.com/necolas/react-native-web/releases/tag/0.22.0)
+change for this repository, checked against the published 0.21.4 and 0.22.0
+packages:
+
+- It ships ES modules only (`"type": "module"`, no `dist/cjs`) behind an
+  `exports` map. Deep imports go through `react-native-web/dist/...`, and the
+  asset registry moves from `react-native-web/asset-registry.js` to the
+  `react-native-web/asset-registry` export. Nothing here imports either path.
+- `CheckBox`, `InteractionManager`, `Picker`, `ProgressBar`, `Touchable` and
+  `YellowBox` are no longer exported. Nothing here imports them from
+  `react-native`.
+- Peers are React and React DOM 19 only, plus optional `react-native` and
+  `@types/react`. Its dependencies drop `fbjs`, `inline-style-prefixer` and
+  `@babel/runtime`, and `@react-native/normalize-colors` moves from `^0.74.1`
+  to `^0.89.0`. The site now installs one copy of `@react-native/normalize-colors`
+  (0.89.1, shared with React Native 0.89.1) instead of three.
+- `forwardedProps` exports arrays instead of objects. The overlay suite's
+  test-only `className` forwarding patch
+  (`packages/expo-controls/tests/browser/server.mjs`) now edits the array form.
+- `AccessibilityInfo.announceForAccessibilityWithOptions` exists and, like
+  `announceForAccessibility`, does nothing on web.
+- `TextInput` drops `blurOnSubmit` and reads `submitBehavior`. `CommandPalette`
+  and `UnitInput` already pass `submitBehavior="submit"`, so Enter still
+  submits without moving focus; the `blurOnSubmit` they also pass for earlier
+  versions is ignored.
+- `Switch` drops `activeThumbColor`. `InspectorSection` also passes
+  `thumbColor` with the same token, so the thumb color does not change.
+- Behaviour that only a browser run shows: `Text` now defaults to
+  `flexShrink: 0`, `minWidth: 0` and `minHeight: 0`; `aria-disabled` no longer
+  adds the native `disabled` attribute; `TextInput` no longer sets
+  `autocomplete="on"`; `onLayout` reports `x` and `y`. The Chromium suites are
+  the check for these.
+
+The workspace lockfile keeps `@react-native/normalize-colors` 0.89.0 beside
+0.89.1: `expo-system-ui` 59.0.0, the newest SDK 59 release, pins 0.89.0 exactly.
 
 ## Post-rc.2 dependency refresh candidate (2026-11-13)
 
