@@ -12,15 +12,16 @@ import {
 import {
   menuAnchor, onVisibilityChanged, padding, semantics, testID as composeTestID,
 } from "@expo/ui/jetpack-compose/modifiers";
+import { Select } from "@nyc-tron/ui/components/Select";
 import {
-  dropdownOptions, joinDropdownClasses, selectedOptionLabel, validateDropdownOptions,
+  dropdownOptionLabel, dropdownOptions, joinDropdownClasses, selectedOptionLabel, validateDropdownOptions,
   type NativeDropdownGroup, type NativeDropdownOption, type NativeDropdownProps,
 } from "./NativeDropdown.types.ts";
 export type {
   NativeDropdownProps, NativeDropdownOption, NativeDropdownGroup,
   NativeDropdownBaseProps, NativeDropdownOptionsChoice, NativeDropdownGroupsChoice,
 } from "./NativeDropdown.types.ts";
-export { validateDropdownOptions, dropdownOptions } from "./NativeDropdown.types.ts";
+export { validateDropdownOptions, dropdownOptions, dropdownOptionLabel } from "./NativeDropdown.types.ts";
 
 /*
  * Accessibility decision: the label goes into the platform picker itself,
@@ -54,6 +55,16 @@ export { validateDropdownOptions, dropdownOptions } from "./NativeDropdown.types
  * 58), so importing the SwiftUI views on Android, or the Compose views on
  * iOS, registers nothing and logs nothing.
  */
+/**
+ * Platform picker for iOS (SwiftUI Picker) and Android (Material exposed
+ * dropdown). A disabled option uses the token Select instead, because neither
+ * picker bridge can show an unavailable row.
+ *
+ * @deprecated Use `Select` from `@nyc-tron/expo-controls/Select`, the one
+ * dropdown contract: the same `label`, `value`, `onValueChange`, `options` and
+ * `groups`, plus `description` and `error`. It renders this picker on iOS and
+ * Android.
+ */
 export function NativeDropdown(props:NativeDropdownProps){
   const {
     label,value,onValueChange,disabled=false,appearance="menu",colorScheme,
@@ -61,6 +72,10 @@ export function NativeDropdown(props:NativeDropdownProps){
   }=props;
   const options=dropdownOptions(props);
   validateDropdownOptions(value,options);
+  if(options.some(option=>option.disabled)){
+    const shared={...rest,style,className,label,value,disabled,testID,labelClassName,accessibilityLabel,accessibilityHint,onValueChange};
+    return groups===undefined?<Select {...shared} options={options}/>:<Select {...shared} groups={groups}/>;
+  }
   const enabled=!disabled && options.length>0;
   const choose=(next:string)=>{if(enabled && next!==value)onValueChange(next);};
   return <View {...rest} style={style}
@@ -90,7 +105,7 @@ export function NativeDropdown(props:NativeDropdownProps){
 }
 
 const swiftUIOption=(option:NativeDropdownOption)=>
-  <SwiftUIText key={option.value} modifiers={[tag(option.value)]}>{option.label}</SwiftUIText>;
+  <SwiftUIText key={option.value} modifiers={[tag(option.value)]}>{dropdownOptionLabel(option)}</SwiftUIText>;
 
 interface ComposeDropdownProps {
   readonly label:string;
@@ -119,7 +134,7 @@ function ComposeDropdown({label,hint,value,options,groups,enabled,onChoose,testI
   const setExpanded=(next:boolean)=>store.setState({expanded:next});
   const item=(option:NativeDropdownOption)=><DropdownMenuItem key={option.value}
     onClick={enabled?()=>{onChoose(option.value);setExpanded(false);}:undefined}>
-    <DropdownMenuItem.Text><ComposeText>{option.label}</ComposeText></DropdownMenuItem.Text>
+    <DropdownMenuItem.Text><ComposeText>{dropdownOptionLabel(option)}</ComposeText></DropdownMenuItem.Text>
   </DropdownMenuItem>;
   return <ExposedDropdownMenuBox expanded={expanded}
     onExpandedChange={enabled?setExpanded:undefined}>

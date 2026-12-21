@@ -177,7 +177,8 @@ for(const os of ["qnx","marathon"]){
   test(`${os}: every shared leaf and root import with Expo absent`,()=>{
     const h=harness(os);
     const root=h.leaf(".");
-    assert.deepEqual(Object.keys(root),["NativeDropdown"]);
+    // Select is the dropdown contract; NativeDropdown stays as its deprecated older name.
+    assert.deepEqual(Object.keys(root).sort(),["NativeDropdown","Select"]);
     for(const name of leaves)assert.equal(typeof h.leaf(name)[name],"function",name);
     assert.equal(typeof h.leaf("menu-model").normalizeMenuActions,"function");
     const tooltip=h.leaf("Tooltip").Tooltip;

@@ -104,9 +104,10 @@ test('verified Expo modifiers attach help to the iOS and Android interactive ele
       menuAnchor: modifier('menuAnchor'), onVisibilityChanged: modifier('visibility'),
       semantics: modifier('semantics'), testID: modifier('testID'),
     },
+    '@nyc-tron/ui/components/Select': { Select: 'TokenSelect' },
     './NativeDropdown.types.ts': {
       dropdownOptions: props => props.options, joinDropdownClasses: (...parts) => parts.filter(Boolean).join(' '),
-      validateDropdownOptions() {},
+      validateDropdownOptions() {}, dropdownOptionLabel: option => option.label ?? option.value,
       selectedOptionLabel: (value, items) => items.find(option => option.value === value).label,
     },
   });
@@ -140,4 +141,37 @@ test('description and error are the canonical names; hint and errorText still wo
     assert.equal(shown.props.children, message);
     assert.equal(shown.props.accessibilityRole === 'alert', alert);
   }
+});
+
+test('NativeDropdown takes Select option shapes and keeps unavailable rows in the token Select', async () => {
+  const types = await import('../src/components/NativeDropdown.types.ts');
+  // A missing label shows the value; a blank label is still rejected.
+  types.validateDropdownOptions('rail', [{ value: 'rail' }, { value: 'bus', label: 'Bus' }]);
+  assert.throws(() => types.validateDropdownOptions('rail', [{ value: 'rail', label: ' ' }]), TypeError);
+  assert.equal(types.selectedOptionLabel('rail', [{ value: 'rail' }]), 'rail');
+  assert.equal(types.dropdownOptionLabel({ value: 'bus', label: 'Bus' }), 'Bus');
+  const Platform = { OS: 'ios' };
+  const noop = () => ({});
+  const { NativeDropdown } = evaluate('NativeDropdown.native.tsx', {
+    react: { useEffect() {}, useRef: current => ({ current }) },
+    'react-native': { Platform, View: 'View', Text: 'Text' },
+    zustand: { useStore: (store, select) => select(store.getState()) },
+    'zustand/vanilla': { createStore: init => ({ getState: init }) },
+    '@expo/ui': { Host: 'Host' },
+    '@expo/ui/swift-ui': { Picker: 'SwiftPicker', Text: 'SwiftText', Section: 'SwiftSection' },
+    '@expo/ui/swift-ui/modifiers': { accessibilityHint: noop, accessibilityLabel: noop, disabled: noop, pickerStyle: noop, tag: noop },
+    '@expo/ui/jetpack-compose': { ExposedDropdownMenuBox: 'MenuBox', ExposedDropdownMenu: 'Menu', TextField: 'Anchor', Text: 'ComposeText', DropdownMenuItem: { Text: 'ItemText' }, HorizontalDivider: 'Divider' },
+    '@expo/ui/jetpack-compose/modifiers': { menuAnchor: noop, onVisibilityChanged: noop, semantics: noop, testID: noop, padding: noop },
+    '@nyc-tron/ui/components/Select': { Select: 'TokenSelect' },
+    './NativeDropdown.types.ts': types,
+  });
+  const plain = NativeDropdown({ label: 'Mode', value: 'rail', onValueChange, options: [{ value: 'rail' }, { value: 'bus' }] });
+  const picker = plain.props.children[1].props.children;
+  assert.equal(picker.type, 'SwiftPicker');
+  assert.deepEqual(picker.props.children.map(item => item.props.children), ['rail', 'bus']);
+  const locked = NativeDropdown({ label: 'Mode', value: 'rail', onValueChange, options: [{ value: 'rail' }, { value: 'bus', disabled: true }] });
+  assert.equal(locked.type, 'TokenSelect');
+  assert.equal(locked.props.options[1].disabled, true);
+  for (const file of ['NativeDropdown.tsx', 'NativeDropdown.native.tsx', 'NativeDropdown.shared.tsx'])
+    assert.match(readFileSync(new URL('../src/components/' + file, import.meta.url), 'utf8'), /@deprecated Use `Select` from `@nyc-tron\/expo-controls\/Select`/, file);
 });
