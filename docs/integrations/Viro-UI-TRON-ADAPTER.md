@@ -5,7 +5,7 @@
 The first implementation slice is in the renderer-owned repositories:
 
 - [Viro External #95](https://github.com/mikevocalz/viro-external/pull/95) adds the optional `@viro-external/nyc-tron` theme adapter.
-- [ReactVision Viro #99](https://github.com/mikevocalz/viro/pull/99) adds semantic foreground palette roles required to preserve NYC-Tron's contrast pairs.
+- [mikevocalz/viro #99](https://github.com/mikevocalz/viro/pull/99) adds semantic foreground palette roles required to preserve NYC-Tron's contrast pairs.
 
 These PRs are under review; their CI and dependency integration gates must pass before merge. The current implementation is a theme/palette bridge and reuse of existing Viro External panel components. It is **not** a complete NYC-Tron-to-Viro component renderer, spatial-host adapter, or platform-qualified release.
 
