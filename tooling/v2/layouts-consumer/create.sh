@@ -4,7 +4,7 @@
 #   tooling/v2/layouts-consumer/create.sh <packs-dir> <destination-parent>
 #
 # <packs-dir> holds the tarballs from `node tooling/pack-release.mjs`. The
-# script scaffolds a NitroUI 0.3.0 app with create-nitro-ui, replaces its
+# script scaffolds a NitroUI 0.7.0 app with create-nitro-ui, replaces its
 # source with this directory's src/, and installs @nyc-tron/core,
 # @nyc-tron/ui and @nyc-tron/nitro-layouts from the tarballs. Run the app
 # with `bun run ios` / `bun run android` from the printed directory.
@@ -15,7 +15,7 @@ here=$(cd "$(dirname "$0")" && pwd)
 app="$parent/TronLayoutsConsumer"
 [ ! -e "$app" ] || { echo "$app exists; remove it first" >&2; exit 1; }
 cd "$parent"
-bunx create-nitro-ui@0.3.0 TronLayoutsConsumer
+bunx create-nitro-ui@0.7.0 TronLayoutsConsumer
 cd "$app"
 rm -rf src
 cp -R "$here/src" src
@@ -27,7 +27,7 @@ printf '[install]\npeer = false\n' > bunfig.toml
 # Tarballs go in as file: dependencies. @nyc-tron/ui and the layouts package
 # declare @nyc-tron/core as a peer, which is not on npm, so overrides point
 # every request for it at the same tarball. The v2 contract (#98) pins one
-# Nitro runtime, nitro-core 1.0.0-nightly.145; NitroUI 0.3.0 publishes
+# Nitro runtime, nitro-core 1.0.0-nightly.145; NitroUI 0.7.0 publishes
 # exact .137 dependencies, so nitro-core and nitrogen are overridden too.
 node -e '
 const fs = require("fs"), [core, ui, layouts] = process.argv.slice(1);

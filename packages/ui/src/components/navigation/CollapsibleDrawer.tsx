@@ -4,6 +4,7 @@ import {
 } from "react-native";
 import { drawerGeometry, type DrawerMode } from "./drawer-model.ts";
 import { joinClasses } from "../styles.ts";
+import { accessibilityStateForRole } from "../web-aria-state.ts";
 
 export interface DrawerDestination {
   readonly id: string;
@@ -84,7 +85,9 @@ export function CollapsibleDrawer({
         <Pressable key={item.id}
           accessibilityRole="button"
           accessibilityLabel={nameFromText ? undefined : item.label}
-          accessibilityState={{ selected, disabled: !!item.disabled }}
+          accessibilityState={accessibilityStateForRole("button", { selected, disabled: !!item.disabled })}
+          // Web marks the current destination the way navigation links do.
+          {...(Platform.OS === "web" ? { "aria-current": selected ? "page" as const : undefined } : {})}
           disabled={item.disabled}
           onPress={() => activate(item)}
           {...{ className: joinClasses(

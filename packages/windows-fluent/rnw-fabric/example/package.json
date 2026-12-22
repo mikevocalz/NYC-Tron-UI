@@ -24,6 +24,7 @@
     "@react-native/babel-preset": "0.85.3",
     "@react-native/metro-config": "0.85.3",
     "@types/react": "^19.2.0",
-    "typescript": "~5.9.3"
+    "typescript": "7.1.2",
+    "@typescript/typescript6": "6.0.2"
   }
 }
