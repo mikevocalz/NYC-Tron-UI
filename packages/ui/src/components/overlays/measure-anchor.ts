@@ -1,4 +1,5 @@
 import type {Rect2D} from "./popover-position.ts";
+import {measurableView,measureWindowFrame} from "./window-frame.ts";
 
 /** A host view that can report its frame in window coordinates (RN and RN web both can). */
 export type MeasurableView={measureInWindow?:(callback:(x:number,y:number,width:number,height:number)=>void)=>void};
@@ -10,14 +11,9 @@ export type MeasurableView={measureInWindow?:(callback:(x:number,y:number,width:
  * keep the popover closed instead of placing it at the window origin.
  */
 export function measureAnchor(node:unknown):Promise<Rect2D|undefined>{
-  const view=node as MeasurableView|null|undefined;
-  if(!view||typeof view.measureInWindow!=="function")return Promise.resolve(undefined);
-  return new Promise(resolve=>{
-    view.measureInWindow!((x,y,width,height)=>{
-      const ok=[x,y,width,height].every(Number.isFinite)&&width>=0&&height>=0;
-      resolve(ok?{x,y,width,height}:undefined);
-    });
-  });
+  const view=measurableView(node);
+  if(!view)return Promise.resolve(undefined);
+  return new Promise(resolve=>measureWindowFrame(view,resolve));
 }
 
 /**

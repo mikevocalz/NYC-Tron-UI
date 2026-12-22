@@ -1,17 +1,16 @@
-import {useLayoutEffect,useRef,type ComponentRef} from "react";
+import {useRef} from "react";
 import {I18nManager,Platform,Text,View,type ViewProps} from "react-native";
-import {createStore,type StoreApi} from "zustand/vanilla";
 import {useStore} from "zustand";
 import {assertRange,formatStepValue,stepDecimalPlaces,type RangeConfig} from "./precision.ts";
-import {createDragController,type DragController} from "../gestures/drag-controller.ts";
 import type {DragPoint,DragTransport} from "../gestures/drag-transport.ts";
 import {PanResponderDrag} from "../gestures/PanResponderDrag.tsx";
 import {joinClasses} from "../styles.ts";
-import {nodeIsRTL,shellKey} from "./shell-keys.ts";
+import {nodeIsRTL} from "./shell-keys.ts";
 import {
-  applySliderKey,fractionOf,moveRangeThumb,nearestThumb,normalizeRange,sliderKeyAction,valueAtOffset,
+  applySliderKey,fractionOf,moveRangeThumb,nearestThumb,normalizeRange,valueAtOffset,
   type RangeThumb,type RangeValue,
 } from "./slider-model.ts";
+import {useScopedValueDrag} from "./useScopedValueDrag.ts";
 import {UnitInput} from "./UnitInput.tsx";
 import type {UnitContext} from "./unit-expression.ts";
 
@@ -42,7 +41,7 @@ export interface RangeSliderProps extends Omit<ViewProps,"children">,RangeConfig
   unstyled?:boolean;
 }
 
-type Local={preview:RangeValue|undefined;thumb:RangeThumb|undefined;track:{x:number;width:number}|undefined;focus:RangeThumb|undefined};
+type Local={preview:RangeValue|undefined;thumb:RangeThumb|undefined;focus:RangeThumb|undefined};
 
 /**
  * Controlled two-handle range with editable endpoints. A press on the track
@@ -61,62 +60,50 @@ export function RangeSlider({
   if(!label.trim()||!scope.trim()||scope.length>512)throw new RangeError("Invalid control identity");
   const committed=normalizeRange(value,range,minGap);
   const boundary=JSON.stringify([scope,revision,disabled,min,max,step,detents,value,context,unit,minGap]);
-  const mounted=useRef(false),gestureScope=useRef<string|null>(null);
-  const local=useRef<StoreApi<Local>|null>(null);
-  if(!local.current)local.current=createStore<Local>(()=>({preview:undefined,thumb:undefined,track:undefined,focus:undefined}));
-  const store=local.current;
+  const rtl=useRef(I18nManager.isRTL);
+  const pending=useRef<DragPoint|undefined>(undefined);
+  const {store,latest,target:track,geometry,allowed,drag,measure,keyDown}=useScopedValueDrag({
+    boundary,disabled,values:{boundary,committed,range,minGap,disabled,onPreview,onCommit},
+    initial:():Local=>({preview:undefined,thumb:undefined,focus:undefined}),
+    geometry:{
+      read:(x,_y,width)=>Number.isFinite(x)&&Number.isFinite(width)&&width>0?{x,width}:undefined,
+      same:(a,b)=>a.x===b.x&&a.width===b.width,
+      measured:()=>{rtl.current=nodeIsRTL(track.current)||I18nManager.isRTL;},
+    },
+    drag:{
+      start:()=>{
+        const p=latest.current;
+        const v=pending.current?at(pending.current):undefined;
+        const thumb=v===undefined?"high":nearestThumb(p.committed,v);
+        const next=v===undefined?p.committed:moveRangeThumb(p.committed,thumb,v,p.range,p.minGap);
+        store.setState({thumb,preview:next});
+        p.onPreview?.(next);
+      },
+      move:point=>{
+        const s=store.getState(),p=latest.current,v=at(point);
+        if(!s.thumb||v===undefined)return;
+        const next=moveRangeThumb(s.preview??p.committed,s.thumb,v,p.range,p.minGap);
+        store.setState({preview:next});
+        p.onPreview?.(next);
+      },
+      commit:valid=>{
+        const next=store.getState().preview,p=latest.current;
+        store.setState({preview:undefined,thumb:undefined});
+        if(valid&&next&&(next[0]!==p.committed[0]||next[1]!==p.committed[1]))p.onCommit(next);
+        else if(valid)p.onPreview?.(p.committed);
+      },
+      cancel:valid=>{
+        store.setState({preview:undefined,thumb:undefined});
+        if(valid)latest.current.onPreview?.(latest.current.committed);
+      },
+    },
+  });
   const preview=useStore(store,s=>s.preview);
   const focus=useStore(store,s=>s.focus);
-  const track=useRef<ComponentRef<typeof View>>(null);
-  const rtl=useRef(I18nManager.isRTL);
-  const latest=useRef({boundary,committed,range,minGap,disabled,onPreview,onCommit});
-  useLayoutEffect(()=>{latest.current={boundary,committed,range,minGap,disabled,onPreview,onCommit};});
-  const allowed=()=>mounted.current&&!disabled&&latest.current.boundary===boundary;
-  const validDrag=()=>mounted.current&&!latest.current.disabled&&gestureScope.current===latest.current.boundary;
-  const measure=()=>track.current?.measureInWindow?.((x,_y,width)=>{
-    if(mounted.current&&latest.current.boundary===boundary&&Number.isFinite(x)&&Number.isFinite(width)&&width>0){const before=store.getState().track;if(before&&(before.x!==x||before.width!==width))controller.current?.cancel();store.setState({track:{x,width}});}
-    rtl.current=nodeIsRTL(track.current)||I18nManager.isRTL;
-  });
   const at=(point:DragPoint)=>{
-    const t=store.getState().track;
+    const t=geometry.current;
     return t?valueAtOffset(point.x-t.x,t.width,latest.current.range,rtl.current):undefined;
   };
-  const pending=useRef<DragPoint|undefined>(undefined);
-  const controller=useRef<DragController|null>(null);
-  if(!controller.current)controller.current=createDragController({
-    disabled:()=>!mounted.current||!!latest.current.disabled,
-    start:()=>{gestureScope.current=latest.current.boundary;
-      const p=latest.current;
-      const v=pending.current?at(pending.current):undefined;
-      const thumb=v===undefined?"high":nearestThumb(p.committed,v);
-      const next=v===undefined?p.committed:moveRangeThumb(p.committed,thumb,v,p.range,p.minGap);
-      store.setState({thumb,preview:next});
-      p.onPreview?.(next);
-    },
-    move:point=>{
-      if(!validDrag())return;
-      const s=store.getState(),p=latest.current,v=at(point);
-      if(!s.thumb||v===undefined)return;
-      const next=moveRangeThumb(s.preview??p.committed,s.thumb,v,p.range,p.minGap);
-      store.setState({preview:next});
-      p.onPreview?.(next);
-    },
-    commit:()=>{
-      const valid=validDrag();gestureScope.current=null;
-      const next=store.getState().preview,p=latest.current;
-      store.setState({preview:undefined,thumb:undefined});
-      if(valid&&next&&(next[0]!==p.committed[0]||next[1]!==p.committed[1]))p.onCommit(next);
-      else if(valid)p.onPreview?.(p.committed);
-    },
-    cancel:()=>{
-      const valid=validDrag();gestureScope.current=null;
-      store.setState({preview:undefined,thumb:undefined});
-      if(valid)latest.current.onPreview?.(latest.current.committed);
-    },
-  });
-  const drag=controller.current;
-  useLayoutEffect(()=>{mounted.current=true;return()=>{mounted.current=false;gestureScope.current=null;drag.cancel();};},[drag]);
-  useLayoutEffect(()=>{drag.cancel();measure();},[boundary,drag]);
 
   const shown=preview??committed;
   const [lo,hi]=[fractionOf(shown[0],range),fractionOf(shown[1],range)];
@@ -130,16 +117,7 @@ export function RangeSlider({
     const i=thumbIndex[thumb];
     const v=shown[i];
     const name=`${label} ${thumbLabels[i]}`;
-    const onKeyDown=(event:unknown)=>{
-      if(!allowed())return;
-      const k=shellKey(event);
-      if(k.key==="Escape"){drag.cancel();return;}
-      if(k.ctrlKey||k.metaKey)return;
-      const action=sliderKeyAction(k.key,{rtl:nodeIsRTL(k.target)||I18nManager.isRTL,shift:k.shiftKey,alt:k.altKey});
-      if(!action)return;
-      k.preventDefault();
-      commitThumb(thumb,applySliderKey(committed[i],action,range));
-    };
+    const onKeyDown=keyDown(action=>commitThumb(thumb,applySliderKey(committed[i],action,range)),{flipInRTL:true});
     return <View key={thumb} accessible accessibilityRole="adjustable" accessibilityLabel={name}
       aria-valuemin={thumb==="low"?min:committed[0]+minGap} aria-valuemax={thumb==="high"?max:committed[1]-minGap}
       aria-valuenow={v} aria-valuetext={formatStepValue(v,step)+(unit??"")} aria-disabled={disabled}

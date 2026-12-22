@@ -9,9 +9,10 @@ The [completeness report](../library/completeness.json) has 214 open rows.
 Its source commit identifies the original audit. The follow-up below updates
 the consumer regressions, documentation and historical run references.
 The [Expo UI report](../library/expo-ui-coverage.json) compares the
-installed 58.0.28 sources with 59.0.0: 120 mapped exports, 15 layout mappings,
-eight upstream infrastructure entries, and 71 missing rows with reasons.
-Both Expo versions expose the same 214 named component exports in scope.
+installed 58.0.28 sources with 59.0.4: 125 mapped exports, 15 layout mappings,
+nine upstream infrastructure entries, and 74 missing rows with reasons.
+58.0.28 and 59.0.0 expose the same 214 named component exports in scope;
+59.0.4 adds nine Jetpack Compose exports, for 223.
 A mapping identifies an owner for the core task. It does not certify parity.
 
 ## Integrated candidate
@@ -24,7 +25,7 @@ A mapping identifies an owner for the core task. It does not certify parity.
 twelve family branches. The completion branch advanced to its head
 `52436ca1` after all 46 checks passed. The original draft rollup and family
 PRs were closed separately. The tested checkout `3556efbf` has the same
-source tree. The [evidence index](../library/evidence.json) links the
+source tree. The [evidence index](../../internal/library-evidence/evidence.json) links the
 installed archives, job logs and artifact digests.
 
 - The [Expo 58 kitchen sink](https://github.com/mikevocalz/NYC-Tron-UI/actions/runs/49337188367)
@@ -83,16 +84,16 @@ comparisons and the limits of screenshot evidence.
 
 ## Installed export evidence
 
-At `c0b42710`, the [browser consumer](../library/evidence/v2-packed-browser/browser-candidate.json)
+At `c0b42710`, the [browser consumer](../../internal/library-evidence/v2-packed-browser/browser-candidate.json)
 installed ten archives. A diagnostic matched the imported symbols against
 React's committed component types. All 194 browser-compatible export identities
-appeared on [21 routes](../library/evidence/v2-packed-browser/mounts.json).
+appeared on [21 routes](../../internal/library-evidence/v2-packed-browser/mounts.json).
 Aliases can share a component instance. The same identities appeared under
-SpatialEntry at five [WebXR stages](../library/evidence/v2-packed-browser/xr-mounts.json)
+SpatialEntry at five [WebXR stages](../../internal/library-evidence/v2-packed-browser/xr-mounts.json)
 with an emulated host and session. These measurements cover rendering only.
 The interaction suite separately exposed a nested dialog focus failure.
 
-[Desktop evidence](../library/evidence/v2-desktop.json) accounts for the
+[Desktop evidence](../../internal/library-evidence/v2-desktop.json) accounts for the
 other 20 exports at `3556efbf`. The native fixtures mounted nine direct
 AppKit exports and seven direct Windows exports. SidebarItem declarations
 became native Spark rows. AppKit Popover and Windows TronNavigationView were
@@ -152,7 +153,7 @@ the root import.
 
 The rc.3 merge passed `pnpm verify` (1,080 passed, two skipped), the documentation
 catalog build, its four tests, and nine packed catalog Chromium cases. The
-[historical evidence index](../library/evidence.json) records the installed
+[historical evidence index](../../internal/library-evidence/evidence.json) records the installed
 Chromium kitchen sink against that same commit. Chromium executed 124
 assertions over both import modes and appearances. This is not an iOS,
 Android, or candidate-release receipt. The 248-test packed Chromium sweep had

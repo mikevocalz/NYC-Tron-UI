@@ -7,11 +7,14 @@
  * Every step is plain calendar arithmetic, never a Date in UTC or the device
  * zone, so a day never shifts across a time-zone or daylight-saving boundary.
  */
-const DAY=/^(\d{4})-(\d{2})-(\d{2})$/;
-const MONTH_DAYS=[31,28,31,30,31,30,31,31,30,31,30,31] as const;
+import {
+  assertCivilBounds,daysInMonth,isCivilDay,parseCivil,withinCivilBounds,type CivilBounds,type CivilParts,
+} from "./civil-date.ts";
+
+export {daysInMonth,isCivilDay,parseCivil};
+export type {CivilBounds,CivilParts};
 
 export type Weekday=0|1|2|3|4|5|6;
-export interface CivilParts { year:number; month:number; day:number }
 export interface MonthCell {
   /** The civil date in this cell. */
   date:string;
@@ -19,19 +22,8 @@ export interface MonthCell {
   inMonth:boolean;
 }
 
-const leap=(year:number)=>year%4===0&&(year%100!==0||year%400===0);
-export const daysInMonth=(year:number,month:number):number=>MONTH_DAYS[month-1]!+(month===2&&leap(year)?1:0);
 const pad=(value:number,width=2)=>String(value).padStart(width,"0");
 export const formatCivil=({year,month,day}:CivilParts):string=>`${pad(year,4)}-${pad(month)}-${pad(day)}`;
-
-export function parseCivil(value:string):CivilParts|undefined{
-  const match=DAY.exec(value);
-  if(!match)return undefined;
-  const year=Number(match[1]),month=Number(match[2]),day=Number(match[3]);
-  if(year<1||month<1||month>12||day<1||day>daysInMonth(year,month))return undefined;
-  return {year,month,day};
-}
-export const isCivilDay=(value:string):boolean=>parseCivil(value)!==undefined;
 
 /** Sakamoto's method: 0 is Sunday. */
 export function weekdayOf({year,month,day}:CivilParts):Weekday{
@@ -84,14 +76,10 @@ export function monthMatrix(month:string,weekStartsOn:Weekday=0):MonthCell[][]{
   }));
 }
 
-export interface CivilBounds { min?:string; max?:string }
-export function checkBounds({min,max}:CivilBounds):void{
-  if((min!==undefined&&!isCivilDay(min))||(max!==undefined&&!isCivilDay(max))||(min!==undefined&&max!==undefined&&min>max)){
-    throw new RangeError("Calendar bounds must be civil dates in chronological order");
-  }
+export function checkBounds(bounds:CivilBounds):void{
+  assertCivilBounds(bounds,"Calendar bounds must be civil dates in chronological order");
 }
-export const withinBounds=(date:string,{min,max}:CivilBounds):boolean=>
-  isCivilDay(date)&&(min===undefined||date>=min)&&(max===undefined||date<=max);
+export const withinBounds=(date:string,bounds:CivilBounds):boolean=>withinCivilBounds(date,bounds);
 
 /**
  * The day a grid key moves focus to (WAI-ARIA APG date picker grid). Arrows

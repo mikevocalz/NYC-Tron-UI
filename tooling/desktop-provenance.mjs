@@ -4,7 +4,9 @@ import { createHash } from 'node:crypto';
 import { resolve } from 'node:path';
 import { isMainModule } from './library-components.mjs';
 const packages=['@nyc-tron/core','@nyc-tron/windows-fluent'];
-const history='docs/completion/reports/standalone-v1-2026-11-23-desktop-provenance';
+const history='internal/completion/reports/standalone-v1-2026-11-23-desktop-provenance';
+// The published proof names the folder where the records sat at rc.3.
+const recordedHistory='docs/completion/reports/standalone-v1-2026-11-23-desktop-provenance';
 const sha=bytes=>createHash('sha256').update(bytes).digest('hex');
 const publishedRc3={
  tag:'v1.0.0-rc.3',
@@ -47,10 +49,11 @@ export function collectProof(root=process.cwd()){
   schemaVersion:1,kind:'desktop-release-provenance',from:'1.0.0-rc.2',to:'1.0.0-rc.3',
   allowedInternalPackages:packages,checker:'tooling/api-signatures.mjs (unchanged; no normalization)',
   snapshots:Object.keys(publishedRc3.snapshots).map(lane=>{
-   const original=history+'/api-signatures-'+lane+'-rc2.json';
-   // Keep the recorded path as it appeared in the published tree.
+   const file='/api-signatures-'+lane+'-rc2.json';
+   // Keep the recorded paths as they appeared in the published tree.
+   const original=recordedHistory+file;
    const candidate='docs/api-signatures-'+lane+'.json';
-   return {lane,original,candidate,...proveIdentityOnly(readFileSync(resolve(root,original)),readPublishedRc3(root,lane))};
+   return {lane,original,candidate,...proveIdentityOnly(readFileSync(resolve(root,history+file)),readPublishedRc3(root,lane))};
   })
  };
 }

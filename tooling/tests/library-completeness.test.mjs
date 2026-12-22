@@ -5,6 +5,8 @@ import { readFileSync } from 'node:fs';
 import { generateCompleteness } from '../library-completeness.mjs';
 
 const file = name => JSON.parse(readFileSync(new URL('../../docs/library/' + name, import.meta.url), 'utf8'));
+// Historical run receipts and their index are build-process records under internal/.
+const evidenceFile = name => JSON.parse(readFileSync(new URL('../../internal/library-evidence/' + name, import.meta.url), 'utf8'));
 const manifest = file('components.json');
 const audit = file('completeness-audit.json');
 
@@ -36,7 +38,7 @@ test('the gate rejects silent gaps, invented exports and unsupported pass claims
 });
 
 test('historical kitchen and adapter checks match the recorded host, component and import mode', () => {
-  const { historicalRuns } = file('evidence.json');
+  const { historicalRuns } = evidenceFile('evidence.json');
   const byId = new Map(manifest.components.map(component => [component.id, component]));
   const linked = audit.rows.filter(row => row.checks.evidence.status === "met" && row.checks.evidence.evidence?.some(path => path.includes('/actions/runs/')));
   assert.ok(linked.length > 0);
@@ -54,7 +56,7 @@ test('historical kitchen and adapter checks match the recorded host, component a
 });
 
 test('installed kitchen model and browser results cover the same ten public imports', () => {
-  const { historicalRuns } = file('evidence.json');
+  const { historicalRuns } = evidenceFile('evidence.json');
   const byId = new Map(audit.rows.map(row => [row.id, row.checks.tests]));
   const imports = manifest.components.filter(entry => entry.package === '@nyc-tron/ui'
     && ['Button', 'Card', 'TextField', 'NavigationRail', 'NavigationShell'].includes(entry.symbol));
@@ -72,9 +74,9 @@ test('installed kitchen model and browser results cover the same ten public impo
 });
 
 test('installed browser mounts are bound to a clean archive manifest and actual rendered export IDs', () => {
-  const run = file('evidence.json').historicalRuns.find(entry => entry.surface === 'installed public component mounts');
+  const run = evidenceFile('evidence.json').historicalRuns.find(entry => entry.surface === 'installed public component mounts');
   const [observations, candidate, spatial] = run.artifacts.map(artifact => {
-    const text = readFileSync(new URL('../../docs/library/' + artifact.path, import.meta.url), 'utf8').replaceAll('\r\n', '\n');
+    const text = readFileSync(new URL('../../internal/library-evidence/' + artifact.path, import.meta.url), 'utf8').replaceAll('\r\n', '\n');
     assert.equal(createHash('sha256').update(text).digest('hex'), artifact.sha256);
     return JSON.parse(text);
   });
@@ -119,9 +121,9 @@ test('installed browser mounts are bound to a clean archive manifest and actual 
 });
 
 test('desktop fixture evidence distinguishes direct imports from internal and declaration-only use', () => {
-  const path = 'evidence/v2-desktop.json';
-  const desktop = file(path);
-  const index = file('evidence.json');
+  const path = 'v2-desktop.json';
+  const desktop = evidenceFile(path);
+  const index = evidenceFile('evidence.json');
   const rows = new Map(audit.rows.map(row => [row.id, row.checks.evidence]));
   const digest = createHash('sha256').update(JSON.stringify(desktop, null, 2) + '\n').digest('hex');
   for (const run of desktop.runs) {

@@ -5,6 +5,7 @@
   "@nyc-tron/core": [
     ".",
     "./advanced-catalog",
+    "./binding-registry",
     "./folds",
     "./navigation",
     "./overlays",
@@ -185,6 +186,7 @@
     "./components/forms/YearGrid",
     "./components/forms/app-form",
     "./components/forms/choice-keys",
+    "./components/forms/civil-date",
     "./components/forms/option-groups",
     "./components/forms/toggle-a11y",
     "./components/gestures/GestureHandlerDrag",

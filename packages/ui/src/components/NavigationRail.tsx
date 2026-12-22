@@ -126,6 +126,20 @@ export function NavigationRail({
     else if(inRail&&active instanceof HTMLElement)active.blur();
   },[web,local.focused,focusedAvailable,stop,store,host]);
 
+  // An input method owns its composing keys. React Native Web 0.22 starts a
+  // press on a composing Space or Enter over a tab, and prevents its default,
+  // before the rail's own key handler can step aside, so they stop here.
+  useLayoutEffect(()=>{
+    const root=host.current as unknown as EventTarget|null;
+    if(!web||typeof root?.addEventListener!=="function")return;
+    const composing=(event:Event)=>{
+      const key=event as KeyboardEvent;
+      if(key.isComposing||key.keyCode===229)event.stopPropagation();
+    };
+    root.addEventListener("keydown",composing,true);
+    return ()=>root.removeEventListener("keydown",composing,true);
+  },[web,host]);
+
   const rememberFocus=(id:string|null)=>store.set(current=>
     current.focused===id?current:{...current,focused:id});
   const press=(id:string)=>{
@@ -186,7 +200,10 @@ export function NavigationRail({
           disabled={item.disabled}
           accessibilityRole="tab"
           {...(ios?{accessibilityRole:"button" as const}:null)}
-          accessibilityLabel={item.label}
+          // An expanded web rail names each tab from its visible label (WCAG
+          // 2.5.3 Label in Name; the icon is hidden). Native screen readers and
+          // the collapsed rail, which shows only an icon or initial, keep it.
+          accessibilityLabel={web&&!collapsed?undefined:item.label}
           accessibilityState={{selected:active,disabled:disabled[index]}}
           aria-selected={active}
           aria-disabled={item.disabled}

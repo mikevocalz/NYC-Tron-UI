@@ -3,6 +3,7 @@ import { Platform, Pressable, ScrollView, Text, View, type ViewProps } from "rea
 import { useStore } from "zustand";
 import { createStore, type StoreApi } from "zustand/vanilla";
 import { joinClasses } from "./styles.ts";
+import { isQtHost } from "./platform-host.ts";
 import { isModified, nextChoiceIndex, typeaheadIndex, webKey } from "./forms/choice-keys.ts";
 import { flattenOptionGroups, validateOptionGroups, type OptionGroup } from "./forms/option-groups.ts";
 
@@ -94,7 +95,7 @@ export function Select(props:SelectProps){
   // The canonical names win over the deprecated ones.
   const description=descriptionProp??hint,errorText=errorProp??errorTextProp;
   const styled=!unstyled,web=Platform.OS==="web";
-  const qt=String(Platform.OS)==="qnx"||String(Platform.OS)==="marathon";
+  const qt=isQtHost();
   const keyboard=web||qt;
   const id=useId().replace(/:/g,"");
   const local=useRef<StoreApi<OpenState>|null>(null);

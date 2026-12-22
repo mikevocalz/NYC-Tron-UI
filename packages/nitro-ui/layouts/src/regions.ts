@@ -1,8 +1,9 @@
 // Native region records -> @nyc-tron/core/folds ReservedRegion. Pure.
 import type { ReservedRegion } from "@nyc-tron/core/folds";
+import { NO_RESERVED_REGIONS, reservedRegionsEqual } from "@nyc-tron/core/folds";
 import type { ReservedRegionRecord } from "./specs/ReservedRegionRecord.ts";
 
-export const NO_REGIONS: readonly ReservedRegion[] = Object.freeze([]);
+export const NO_REGIONS: readonly ReservedRegion[] = NO_RESERVED_REGIONS;
 
 const finite = (n: number) => Number.isFinite(n);
 
@@ -35,14 +36,5 @@ export function toReservedRegions(records: readonly ReservedRegionRecord[]): rea
 
 /** Structural equality, so an unchanged report never re-renders a pane host. */
 export function regionsEqual(a: readonly ReservedRegion[], b: readonly ReservedRegion[]): boolean {
-  if (a === b) return true;
-  if (a.length !== b.length) return false;
-  return a.every((r, i) => {
-    const s = b[i]!;
-    return r.kind === s.kind && r.x === s.x && r.y === s.y && r.width === s.width &&
-      r.height === s.height && r.active === s.active && r.orientation === s.orientation &&
-      r.state === s.state && r.occlusionType === s.occlusionType && r.separating === s.separating &&
-      r.margins.top === s.margins.top && r.margins.left === s.margins.left &&
-      r.margins.bottom === s.margins.bottom && r.margins.right === s.margins.right;
-  });
+  return reservedRegionsEqual(a, b);
 }

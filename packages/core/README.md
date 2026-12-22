@@ -10,7 +10,8 @@ import { validateSpatialPanelSet } from "@nyc-tron/core/spatial";
 ```
 
 Subpaths: `navigation`, `folds`, `spatial`, `spatial-interactions`, `theme`,
-`advanced-catalog`, `presets/infrax`, `presets/tron`, `theme.css`, `pane-plan`, `window-lifecycle`. No peer dependencies.
+`advanced-catalog`, `presets/infrax`, `presets/tron`, `theme.css`, `pane-plan`, `window-lifecycle`,
+`overlays`, `window-chrome`, `binding-registry`. No peer dependencies.
 
 `presets/tron` holds the optional default `tronLightTheme` and `tronDarkTheme`;
 `theme.css` is the same values as a Uniwind stylesheet for CSS `@import`
@@ -22,6 +23,10 @@ and perform OS operations; the model does not create windows or own documents.
 The existing `@nyc-tron/panes/window-lifecycle` entry re-exports this same model.
 An isolated desktop host can import core directly without installing React,
 React Native or the pane renderer.
+
+`binding-registry` merges the keyboard bindings of every mounted keyboard hook
+into one list for a native module; `folds` also exports the shared empty
+region report and region equality used by the reserved-region hooks.
 
 `resolveUsableRegions` takes the measured container and obstructions in window
 coordinates, then returns rectangles **relative to that container**. For a safe

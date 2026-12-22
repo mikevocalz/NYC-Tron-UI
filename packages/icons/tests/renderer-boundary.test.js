@@ -126,3 +126,28 @@ test("web icons pass only ARIA attributes to the DOM, never RN-only props",()=>{
   assert.equal(labelled.props["aria-hidden"],undefined);
  }finally{globalThis.__iconTestPlatform.OS="ios";}
 });
+
+// React Native Web 0.22 writes accessibilityState.selected as aria-selected,
+// which ARIA does not allow on a button. Web gives a toggle aria-pressed and
+// an ordinary action button no pressed state; native keeps the selected trait.
+test("icon button exposes selection as aria-pressed on web and the selected trait on native",()=>{
+ const make=props=>ForgeIconButton({name:"file/save",label:"Save",onPress(){},...props});
+ globalThis.__iconTestPlatform.OS="web";
+ try{
+  const action=make({});
+  assert.deepEqual(action.props.accessibilityState,{disabled:false,busy:false});
+  assert.equal("aria-pressed" in action.props,false);
+  const toggle=make({selected:true});
+  assert.deepEqual(toggle.props.accessibilityState,{disabled:false,busy:false});
+  assert.equal(toggle.props["aria-pressed"],true);
+  assert.equal(make({selected:false}).props["aria-pressed"],false);
+ }finally{globalThis.__iconTestPlatform.OS="ios";}
+ for(const os of ["ios","android"]){
+  globalThis.__iconTestPlatform.OS=os;
+  try{
+   assert.deepEqual(make({}).props.accessibilityState,{selected:false,disabled:false,busy:false});
+   assert.deepEqual(make({selected:true}).props.accessibilityState,{selected:true,disabled:false,busy:false});
+   assert.equal(make({selected:true}).props["aria-pressed"],undefined);
+  }finally{globalThis.__iconTestPlatform.OS="ios";}
+ }
+});

@@ -50,19 +50,19 @@
   "inputs": [
     {
       "path": "docs/api-signatures.json",
-      "sha256": "1be4ee4a0c7be219924e39eabfffa3765357628cf02ef1182f400e93368945f7"
+      "sha256": "4d29af065d972b7ab30343c1bc60e94a2a1d36b11ba357c70059ecdebd5911a6"
     },
     {
       "path": "docs/api-signatures-windows.json",
-      "sha256": "0460fd17dfe43b45ee3ba89a37a2768c4fff91e08348705397537da71c9f4b41"
+      "sha256": "e84b0c59f79da88d1e9a9c5049f3723a02532d61006566bac338e903bbb64a1e"
     },
     {
       "path": "docs/api-signatures-macos.json",
-      "sha256": "4f63b57f290faed83d49001a1cd6402fbd3163912faaaf5cadc8fa2caecafe2c"
+      "sha256": "6b32e665cc9012719a0f5b9d2c8a2530a9ebb6d0a8543945e3d441dbc2159ad2"
     },
     {
       "path": "docs/api-surface.json",
-      "sha256": "0d4d8c5938d298b1cb6721b981c82e41db73f41b75075f89eab7af6c9ed7e72c"
+      "sha256": "bec4862304d16009dd86bfc6fe6fcdf308c17f4f9766b99a6fde017956f8638a"
     },
     {
       "path": "docs/desktop-support.json",
@@ -71,7 +71,7 @@
   ],
   "summary": {
     "packageCount": 21,
-    "publicSymbolExportCount": 1940,
+    "publicSymbolExportCount": 1956,
     "componentCount": 218,
     "declarationIdentityCount": 195,
     "proposedStable": 10,
@@ -87,7 +87,7 @@
     },
     {
       "package": "@nyc-tron/core",
-      "exportCount": 15,
+      "exportCount": 16,
       "componentExposureCount": 0,
       "snapshot": "docs/api-signatures.json"
     },
@@ -189,7 +189,7 @@
     },
     {
       "package": "@nyc-tron/ui",
-      "exportCount": 170,
+      "exportCount": 171,
       "componentExposureCount": 158,
       "snapshot": "docs/api-signatures.json"
     },
@@ -14486,6 +14486,34 @@
       ]
     },
     {
+      "declarationIdentity": "@nyc-tron/core/dist/binding-registry.d.ts#BindingRegistration",
+      "reason": "type-only declaration",
+      "exports": [
+        "@nyc-tron/core/binding-registry#BindingRegistration"
+      ]
+    },
+    {
+      "declarationIdentity": "@nyc-tron/core/dist/binding-registry.d.ts#BindingRegistry",
+      "reason": "type-only declaration",
+      "exports": [
+        "@nyc-tron/core/binding-registry#BindingRegistry"
+      ]
+    },
+    {
+      "declarationIdentity": "@nyc-tron/core/dist/binding-registry.d.ts#KeyedBinding",
+      "reason": "type-only declaration",
+      "exports": [
+        "@nyc-tron/core/binding-registry#KeyedBinding"
+      ]
+    },
+    {
+      "declarationIdentity": "@nyc-tron/core/dist/binding-registry.d.ts#createBindingRegistry",
+      "reason": "callable model/helper with a non-React return type",
+      "exports": [
+        "@nyc-tron/core/binding-registry#createBindingRegistry"
+      ]
+    },
+    {
       "declarationIdentity": "@nyc-tron/core/dist/folds.d.ts#FoldFeature",
       "reason": "type-only declaration",
       "exports": [
@@ -14537,6 +14565,14 @@
         "@nyc-tron/core/folds#FoldState",
         "@nyc-tron/reserved-regions#FoldState",
         "@nyc-tron/reserved-regions/payload#FoldState"
+      ]
+    },
+    {
+      "declarationIdentity": "@nyc-tron/core/dist/folds.d.ts#NO_RESERVED_REGIONS",
+      "reason": "non-callable exported value",
+      "exports": [
+        "@nyc-tron/core#NO_RESERVED_REGIONS",
+        "@nyc-tron/core/folds#NO_RESERVED_REGIONS"
       ]
     },
     {
@@ -14659,6 +14695,14 @@
       "exports": [
         "@nyc-tron/core#foldPostureFromRegions",
         "@nyc-tron/core/folds#foldPostureFromRegions"
+      ]
+    },
+    {
+      "declarationIdentity": "@nyc-tron/core/dist/folds.d.ts#reservedRegionsEqual",
+      "reason": "callable model/helper with a non-React return type",
+      "exports": [
+        "@nyc-tron/core#reservedRegionsEqual",
+        "@nyc-tron/core/folds#reservedRegionsEqual"
       ]
     },
     {
@@ -20131,6 +20175,62 @@
       "reason": "callable model/helper with a non-React return type",
       "exports": [
         "@nyc-tron/ui/components/forms/choice-keys#webKey"
+      ]
+    },
+    {
+      "declarationIdentity": "@nyc-tron/ui/dist/components/forms/civil-date.d.ts#CivilBounds",
+      "reason": "type-only declaration",
+      "exports": [
+        "@nyc-tron/ui/components/forms/civil-date#CivilBounds"
+      ]
+    },
+    {
+      "declarationIdentity": "@nyc-tron/ui/dist/components/forms/civil-date.d.ts#CivilParts",
+      "reason": "type-only declaration",
+      "exports": [
+        "@nyc-tron/ui/components/forms/civil-date#CivilParts"
+      ]
+    },
+    {
+      "declarationIdentity": "@nyc-tron/ui/dist/components/forms/civil-date.d.ts#assertCivilBounds",
+      "reason": "callable model/helper with a non-React return type",
+      "exports": [
+        "@nyc-tron/ui/components/forms/civil-date#assertCivilBounds"
+      ]
+    },
+    {
+      "declarationIdentity": "@nyc-tron/ui/dist/components/forms/civil-date.d.ts#daysInMonth",
+      "reason": "callable model/helper with a non-React return type",
+      "exports": [
+        "@nyc-tron/ui/components/forms/civil-date#daysInMonth"
+      ]
+    },
+    {
+      "declarationIdentity": "@nyc-tron/ui/dist/components/forms/civil-date.d.ts#isCivilDay",
+      "reason": "callable model/helper with a non-React return type",
+      "exports": [
+        "@nyc-tron/ui/components/forms/civil-date#isCivilDay"
+      ]
+    },
+    {
+      "declarationIdentity": "@nyc-tron/ui/dist/components/forms/civil-date.d.ts#isLeapYear",
+      "reason": "callable model/helper with a non-React return type",
+      "exports": [
+        "@nyc-tron/ui/components/forms/civil-date#isLeapYear"
+      ]
+    },
+    {
+      "declarationIdentity": "@nyc-tron/ui/dist/components/forms/civil-date.d.ts#parseCivil",
+      "reason": "callable model/helper with a non-React return type",
+      "exports": [
+        "@nyc-tron/ui/components/forms/civil-date#parseCivil"
+      ]
+    },
+    {
+      "declarationIdentity": "@nyc-tron/ui/dist/components/forms/civil-date.d.ts#withinCivilBounds",
+      "reason": "callable model/helper with a non-React return type",
+      "exports": [
+        "@nyc-tron/ui/components/forms/civil-date#withinCivilBounds"
       ]
     },
     {

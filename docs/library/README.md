@@ -98,7 +98,7 @@ covers the control's core task. Its behavior and platform evidence remain in
 the separate completeness audit.
 
 Run `node tooling/expo-ui-coverage.mjs` to check the installed
-`@expo/ui@59.0.0` source against the recorded historical inventory.
+`@expo/ui@59.0.4` source against the recorded historical inventory.
 Pass `--sdk59 <package-directory>` to check an unpacked copy of that version.
 Change the
 [decision table](expo-ui-coverage-decisions.tsv) before regenerating with
@@ -106,7 +106,7 @@ Change the
 
 ## Forge lookup
 
-[forge-imports.json](forge-imports.json) is a separate downstream row-to-import
+[forge-imports.json](../../internal/forge-imports/forge-imports.json) is a separate downstream row-to-import
 lookup, including the baseline and five later window additions. It preserves
 external owners without inventing Tron imports. Rows whose controls moved in
 D10 carry `forgeImportPaths` (`@nitro-forge/editor-controls/...`) instead of
@@ -116,7 +116,7 @@ list of the 453 removed subpaths and their replacements, and fails if a moved
 subpath is still a Tron export. It contains no acceptance
 statuses and does not determine this manifest or release readiness.
 
-`tooling/library-cross-reference.mjs --ledger <full-ledger.json> --write`
+`internal/forge-imports/library-cross-reference.mjs --ledger <full-ledger.json> --write`
 explicitly regenerates that lookup. The source-ledger digest records its input.
 It hashes `JSON.stringify` of the parsed ledger, so LF/CRLF formatting does not
 change it. Raw-file and Git blob checksums use different inputs.
@@ -124,7 +124,7 @@ Tron's tests validate the recorded import paths against local exports without
 reading a downstream ledger. T4/F1 audit the transfer and pin its provenance.
 
 The T2 evidence and limitations are in the
-[dated report](../completion/reports/standalone-v1-2026-11-22-T2.md).
+[dated report](../../internal/completion/reports/standalone-v1-2026-11-22-T2.md).
 
 ## Standalone release gate
 
@@ -149,7 +149,7 @@ each public import. New reviews must account for every ID, keep aliases
 consistent and retain a stable set. Regenerate the manifest and docs after a
 reviewed decision. The generator cannot approve labels or distribution.
 
-The checked-in [evidence index](evidence.json) lists historical runs and no
+The checked-in [evidence index](../../internal/library-evidence/evidence.json) lists historical runs and no
 candidate receipts. The release workflow builds a fresh index for the exact
 archives under test. Its `evidence.json` contains checksum-bound receipt descriptors `{path, sha256}`.
 Paths are relative to the index. Each receipt's artifact paths are relative to
@@ -174,7 +174,7 @@ The workflow packs 17 workspace archives and reuses the tested Core, UI,
 Windows Fabric and AppKit archives. The 16-archive rule applies to v1.
 Stable publication requires the owner's authenticated GitHub comment
 approving the exact version and SHA-256 digest of the raw `SHA256SUMS` file.
-The [distribution review](../completion/distribution-review.json) still
+The [distribution review](../../internal/completion/distribution-review.json) still
 records a pending v1 decision.
 
 The release workflow uses `--require-library` even for prereleases. Missing

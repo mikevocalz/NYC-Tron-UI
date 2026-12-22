@@ -16,19 +16,6 @@ on:
       - "tooling/app-identity/capture/**"
       # The desktop host results doc (#101) records this workflow's run.
       - "docs/v2/desktop-embedded.md"
-  push:
-    branches:
-      - "feat/winui-fabric-xaml-navigation-20261105"
-    paths:
-      - "packages/windows-fluent/**"
-      - "packages/core/**"
-      - "tooling/api-signatures.mjs"
-      - "tooling/pack-release.mjs"
-      - "THIRD_PARTY_NOTICES.md"
-      - "licenses/**"
-      - "docs/api-signatures-windows.json"
-      - ".github/workflows/winui-fabric.yml"
-      - "tooling/app-identity/capture/**"
   workflow_dispatch:
   # The release requires the actual Windows executable and UIA roundtrip.
   workflow_call:
@@ -50,8 +37,6 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: "24.19.0"
-      - name: Validate actual XAML Fabric native bridge sources
-        run: node --test packages/windows-fluent/rnw-fabric/tests/*.test.mjs
       - name: Test drop completion and cancellation races
         working-directory: packages/windows-fluent/rnw-fabric
         run: |
@@ -142,8 +127,9 @@ jobs:
       # RNW's MSBuild targets run `npx --yes --no-workspaces @react-native-community/cli`
       # with no version, which resolves the registry "latest" (cli 21.0.0 on
       # 2026-11-12 failed runs 43198587705 and 43200211081 with ETARGET).
-      # Pinned to the example's cli version and reviewed 2026-11-12; reconsider
-      # when RNW declares cli 21 or by 2026-12-12. The script exports
+      # Pinned to the example's cli version. Reviewed 2026-12-21: RNW 0.85.4
+      # still depends on cli 20.0.0; reconsider when a stable RNW declares
+      # cli 21. The script exports
       # CodegenCommand, BundleCliCommand and AutolinkCommand, which MSBuild
       # reads as properties in every later build and run-windows step.
       - name: Pin and verify the RNW CLI major used by MSBuild

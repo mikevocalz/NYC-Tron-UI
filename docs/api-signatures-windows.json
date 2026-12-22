@@ -1,6 +1,6 @@
 {
   "format": 1,
-  "typescript": "5.9.3",
+  "typescript": "6.0.3",
   "packages": {
     "@nyc-tron/windows-fluent-fabric": {
       ".": [
@@ -303,9 +303,9 @@
       ],
       "references": [
         "@nyc-tron/windows-fluent-fabric/dist/TronNavigationView.windows.d.ts#TronNavigationViewProps",
-        "@types/react@19.3.0/index.d.ts#$module",
-        "@types/react@19.3.0/index.d.ts#React.JSX",
-        "@types/react@19.3.0/index.d.ts#React.JSX.Element"
+        "@types/react@19.3.4/index.d.ts#$module",
+        "@types/react@19.3.4/index.d.ts#React.JSX",
+        "@types/react@19.3.4/index.d.ts#React.JSX.Element"
       ]
     },
     "@nyc-tron/windows-fluent-fabric/dist/TronNavigationView.windows.d.ts#TronNavigationViewHandle": {
@@ -321,11 +321,11 @@
       "references": [
         "@nyc-tron/windows-fluent-fabric/dist/TronNavigationView.windows.d.ts#Destination",
         "@nyc-tron/windows-fluent-fabric/dist/TronNavigationView.windows.d.ts#TronNavigationViewHandle",
-        "@types/react@19.3.0/index.d.ts#React.Ref",
+        "@types/react@19.3.4/index.d.ts#React.Ref",
         "react-native@0.85.3/Libraries/StyleSheet/StyleSheet.d.ts#StyleProp",
         "react-native@0.85.3/Libraries/StyleSheet/StyleSheetTypes.d.ts#ViewStyle",
-        "typescript@5.9.3/lib/lib.es2022.error.d.ts#Error",
-        "typescript@5.9.3/lib/lib.es5.d.ts#Error"
+        "typescript@6.0.3/lib/lib.es2022.error.d.ts#Error",
+        "typescript@6.0.3/lib/lib.es5.d.ts#Error"
       ]
     },
     "@nyc-tron/windows-fluent-fabric/dist/TronNavigationView.windows.d.ts#validateDestinations": {
@@ -344,8 +344,8 @@
         "@nyc-tron/windows-fluent-fabric/dist/window-types.d.ts#WindowsWindowHost",
         "react-native@0.85.3/Libraries/StyleSheet/StyleSheet.d.ts#StyleProp",
         "react-native@0.85.3/Libraries/StyleSheet/StyleSheetTypes.d.ts#ViewStyle",
-        "typescript@5.9.3/lib/lib.es2022.error.d.ts#Error",
-        "typescript@5.9.3/lib/lib.es5.d.ts#Error"
+        "typescript@6.0.3/lib/lib.es2022.error.d.ts#Error",
+        "typescript@6.0.3/lib/lib.es5.d.ts#Error"
       ]
     },
     "@nyc-tron/windows-fluent-fabric/dist/drag-drop.windows.d.ts#WindowsDragSource": {
@@ -354,9 +354,9 @@
       ],
       "references": [
         "@nyc-tron/windows-fluent-fabric/dist/drag-drop.windows.d.ts#WindowsDragSourceProps",
-        "@types/react@19.3.0/index.d.ts#$module",
-        "@types/react@19.3.0/index.d.ts#React.JSX",
-        "@types/react@19.3.0/index.d.ts#React.JSX.Element"
+        "@types/react@19.3.4/index.d.ts#$module",
+        "@types/react@19.3.4/index.d.ts#React.JSX",
+        "@types/react@19.3.4/index.d.ts#React.JSX.Element"
       ]
     },
     "@nyc-tron/windows-fluent-fabric/dist/drag-drop.windows.d.ts#WindowsDragSourceProps": {
@@ -374,9 +374,9 @@
       ],
       "references": [
         "@nyc-tron/windows-fluent-fabric/dist/drag-drop.windows.d.ts#WindowsDropTargetProps",
-        "@types/react@19.3.0/index.d.ts#$module",
-        "@types/react@19.3.0/index.d.ts#React.JSX",
-        "@types/react@19.3.0/index.d.ts#React.JSX.Element"
+        "@types/react@19.3.4/index.d.ts#$module",
+        "@types/react@19.3.4/index.d.ts#React.JSX",
+        "@types/react@19.3.4/index.d.ts#React.JSX.Element"
       ]
     },
     "@nyc-tron/windows-fluent-fabric/dist/drag-drop.windows.d.ts#WindowsDropTargetProps": {
@@ -386,11 +386,11 @@
       "references": [
         "@nyc-tron/core@2.0.0/dist/window-lifecycle.d.ts#DragOffer",
         "@nyc-tron/windows-fluent-fabric/dist/drag-drop.windows.d.ts#SurfaceProps",
-        "typescript@5.9.3/lib/lib.es2015.iterable.d.ts#Promise",
-        "typescript@5.9.3/lib/lib.es2015.promise.d.ts#Promise",
-        "typescript@5.9.3/lib/lib.es2015.symbol.wellknown.d.ts#Promise",
-        "typescript@5.9.3/lib/lib.es2018.promise.d.ts#Promise",
-        "typescript@5.9.3/lib/lib.es5.d.ts#Promise"
+        "typescript@6.0.3/lib/lib.es2015.iterable.d.ts#Promise",
+        "typescript@6.0.3/lib/lib.es2015.promise.d.ts#Promise",
+        "typescript@6.0.3/lib/lib.es2015.symbol.wellknown.d.ts#Promise",
+        "typescript@6.0.3/lib/lib.es2018.promise.d.ts#Promise",
+        "typescript@6.0.3/lib/lib.es5.d.ts#Promise"
       ]
     },
     "@nyc-tron/windows-fluent-fabric/dist/native-drag-controller.d.ts#WindowsNativeDragTransport": {
@@ -398,11 +398,11 @@
         "export interface WindowsNativeDragTransport {\n    startNativeDrag?(owner: string, sourceId: string, token: string, requestId: string): Promise<string>;\n    resolveNativeDrop?(owner: string, token: string, requestId: string, accepted: boolean): Promise<boolean>;\n    cancelNativeDrag?(owner: string, requestOrToken: string): Promise<void>;\n    onNativeDrag?(listener: (json: string) => void): {\n        remove(): void;\n    };\n}"
       ],
       "references": [
-        "typescript@5.9.3/lib/lib.es2015.iterable.d.ts#Promise",
-        "typescript@5.9.3/lib/lib.es2015.promise.d.ts#Promise",
-        "typescript@5.9.3/lib/lib.es2015.symbol.wellknown.d.ts#Promise",
-        "typescript@5.9.3/lib/lib.es2018.promise.d.ts#Promise",
-        "typescript@5.9.3/lib/lib.es5.d.ts#Promise"
+        "typescript@6.0.3/lib/lib.es2015.iterable.d.ts#Promise",
+        "typescript@6.0.3/lib/lib.es2015.promise.d.ts#Promise",
+        "typescript@6.0.3/lib/lib.es2015.symbol.wellknown.d.ts#Promise",
+        "typescript@6.0.3/lib/lib.es2018.promise.d.ts#Promise",
+        "typescript@6.0.3/lib/lib.es5.d.ts#Promise"
       ]
     },
     "@nyc-tron/windows-fluent-fabric/dist/navigation-binding.d.ts#FocusTarget": {
@@ -468,9 +468,9 @@
       ],
       "references": [
         "@nyc-tron/windows-fluent-fabric/dist/navigation-host.windows.d.ts#WindowsNavigationHostProps",
-        "@types/react@19.3.0/index.d.ts#$module",
-        "@types/react@19.3.0/index.d.ts#React.JSX",
-        "@types/react@19.3.0/index.d.ts#React.JSX.Element"
+        "@types/react@19.3.4/index.d.ts#$module",
+        "@types/react@19.3.4/index.d.ts#React.JSX",
+        "@types/react@19.3.4/index.d.ts#React.JSX.Element"
       ]
     },
     "@nyc-tron/windows-fluent-fabric/dist/navigation-host.windows.d.ts#WindowsNavigationHostProps": {
@@ -481,8 +481,8 @@
         "@nyc-tron/windows-fluent-fabric/dist/navigation-binding.d.ts#WindowsNavigationBinding",
         "react-native@0.85.3/Libraries/StyleSheet/StyleSheet.d.ts#StyleProp",
         "react-native@0.85.3/Libraries/StyleSheet/StyleSheetTypes.d.ts#ViewStyle",
-        "typescript@5.9.3/lib/lib.es2022.error.d.ts#Error",
-        "typescript@5.9.3/lib/lib.es5.d.ts#Error"
+        "typescript@6.0.3/lib/lib.es2022.error.d.ts#Error",
+        "typescript@6.0.3/lib/lib.es5.d.ts#Error"
       ]
     },
     "@nyc-tron/windows-fluent-fabric/dist/overlay-types.d.ts#WindowsInspectorEditRequest": {
@@ -513,8 +513,8 @@
       "references": [
         "react-native@0.85.3/Libraries/StyleSheet/StyleSheet.d.ts#StyleProp",
         "react-native@0.85.3/Libraries/StyleSheet/StyleSheetTypes.d.ts#ViewStyle",
-        "typescript@5.9.3/lib/lib.es2022.error.d.ts#Error",
-        "typescript@5.9.3/lib/lib.es5.d.ts#Error"
+        "typescript@6.0.3/lib/lib.es2022.error.d.ts#Error",
+        "typescript@6.0.3/lib/lib.es5.d.ts#Error"
       ]
     },
     "@nyc-tron/windows-fluent-fabric/dist/overlay-types.d.ts#WindowsPopoverProps": {
@@ -542,9 +542,9 @@
       ],
       "references": [
         "@nyc-tron/windows-fluent-fabric/dist/overlay-types.d.ts#WindowsMenuProps",
-        "@types/react@19.3.0/index.d.ts#$module",
-        "@types/react@19.3.0/index.d.ts#React.JSX",
-        "@types/react@19.3.0/index.d.ts#React.JSX.Element"
+        "@types/react@19.3.4/index.d.ts#$module",
+        "@types/react@19.3.4/index.d.ts#React.JSX",
+        "@types/react@19.3.4/index.d.ts#React.JSX.Element"
       ]
     },
     "@nyc-tron/windows-fluent-fabric/dist/overlays.windows.d.ts#WindowsInspector": {
@@ -561,9 +561,9 @@
       ],
       "references": [
         "@nyc-tron/windows-fluent-fabric/dist/overlay-types.d.ts#WindowsMenuProps",
-        "@types/react@19.3.0/index.d.ts#$module",
-        "@types/react@19.3.0/index.d.ts#React.JSX",
-        "@types/react@19.3.0/index.d.ts#React.JSX.Element"
+        "@types/react@19.3.4/index.d.ts#$module",
+        "@types/react@19.3.4/index.d.ts#React.JSX",
+        "@types/react@19.3.4/index.d.ts#React.JSX.Element"
       ]
     },
     "@nyc-tron/windows-fluent-fabric/dist/overlays.windows.d.ts#WindowsPopover": {
@@ -572,9 +572,9 @@
       ],
       "references": [
         "@nyc-tron/windows-fluent-fabric/dist/overlay-types.d.ts#WindowsPopoverProps",
-        "@types/react@19.3.0/index.d.ts#$module",
-        "@types/react@19.3.0/index.d.ts#React.JSX",
-        "@types/react@19.3.0/index.d.ts#React.JSX.Element"
+        "@types/react@19.3.4/index.d.ts#$module",
+        "@types/react@19.3.4/index.d.ts#React.JSX",
+        "@types/react@19.3.4/index.d.ts#React.JSX.Element"
       ]
     },
     "@nyc-tron/windows-fluent-fabric/dist/overlays.windows.d.ts#WindowsTooltip": {
@@ -583,9 +583,9 @@
       ],
       "references": [
         "@nyc-tron/windows-fluent-fabric/dist/overlay-types.d.ts#WindowsTooltipProps",
-        "@types/react@19.3.0/index.d.ts#$module",
-        "@types/react@19.3.0/index.d.ts#React.JSX",
-        "@types/react@19.3.0/index.d.ts#React.JSX.Element"
+        "@types/react@19.3.4/index.d.ts#$module",
+        "@types/react@19.3.4/index.d.ts#React.JSX",
+        "@types/react@19.3.4/index.d.ts#React.JSX.Element"
       ]
     },
     "@nyc-tron/windows-fluent-fabric/dist/window-chrome.d.ts#WindowsChromeBridge": {
@@ -605,11 +605,11 @@
       ],
       "references": [
         "@nyc-tron/windows-fluent-fabric/dist/window-types.d.ts#WindowsWindowOwner",
-        "typescript@5.9.3/lib/lib.es2015.iterable.d.ts#Promise",
-        "typescript@5.9.3/lib/lib.es2015.promise.d.ts#Promise",
-        "typescript@5.9.3/lib/lib.es2015.symbol.wellknown.d.ts#Promise",
-        "typescript@5.9.3/lib/lib.es2018.promise.d.ts#Promise",
-        "typescript@5.9.3/lib/lib.es5.d.ts#Promise"
+        "typescript@6.0.3/lib/lib.es2015.iterable.d.ts#Promise",
+        "typescript@6.0.3/lib/lib.es2015.promise.d.ts#Promise",
+        "typescript@6.0.3/lib/lib.es2015.symbol.wellknown.d.ts#Promise",
+        "typescript@6.0.3/lib/lib.es2018.promise.d.ts#Promise",
+        "typescript@6.0.3/lib/lib.es5.d.ts#Promise"
       ]
     },
     "@nyc-tron/windows-fluent-fabric/dist/window-chrome.d.ts#WindowsChromeHost": {
@@ -636,11 +636,11 @@
       ],
       "references": [
         "@nyc-tron/windows-fluent-fabric/dist/native-drag-controller.d.ts#WindowsNativeDragTransport",
-        "typescript@5.9.3/lib/lib.es2015.iterable.d.ts#Promise",
-        "typescript@5.9.3/lib/lib.es2015.promise.d.ts#Promise",
-        "typescript@5.9.3/lib/lib.es2015.symbol.wellknown.d.ts#Promise",
-        "typescript@5.9.3/lib/lib.es2018.promise.d.ts#Promise",
-        "typescript@5.9.3/lib/lib.es5.d.ts#Promise"
+        "typescript@6.0.3/lib/lib.es2015.iterable.d.ts#Promise",
+        "typescript@6.0.3/lib/lib.es2015.promise.d.ts#Promise",
+        "typescript@6.0.3/lib/lib.es2015.symbol.wellknown.d.ts#Promise",
+        "typescript@6.0.3/lib/lib.es2018.promise.d.ts#Promise",
+        "typescript@6.0.3/lib/lib.es5.d.ts#Promise"
       ]
     },
     "@nyc-tron/windows-fluent-fabric/dist/window-controller.d.ts#connectWindowsWindowHost": {
@@ -651,11 +651,11 @@
         "@nyc-tron/windows-fluent-fabric/dist/window-controller.d.ts#WindowsDesktopTransport",
         "@nyc-tron/windows-fluent-fabric/dist/window-types.d.ts#WindowsWindowHost",
         "@nyc-tron/windows-fluent-fabric/dist/window-types.d.ts#WindowsWindowHostOptions",
-        "typescript@5.9.3/lib/lib.es2015.iterable.d.ts#Promise",
-        "typescript@5.9.3/lib/lib.es2015.promise.d.ts#Promise",
-        "typescript@5.9.3/lib/lib.es2015.symbol.wellknown.d.ts#Promise",
-        "typescript@5.9.3/lib/lib.es2018.promise.d.ts#Promise",
-        "typescript@5.9.3/lib/lib.es5.d.ts#Promise"
+        "typescript@6.0.3/lib/lib.es2015.iterable.d.ts#Promise",
+        "typescript@6.0.3/lib/lib.es2015.promise.d.ts#Promise",
+        "typescript@6.0.3/lib/lib.es2015.symbol.wellknown.d.ts#Promise",
+        "typescript@6.0.3/lib/lib.es2018.promise.d.ts#Promise",
+        "typescript@6.0.3/lib/lib.es5.d.ts#Promise"
       ]
     },
     "@nyc-tron/windows-fluent-fabric/dist/window-types.d.ts#WindowsCloseRequest": {
@@ -748,11 +748,11 @@
         "@nyc-tron/windows-fluent-fabric/dist/window-types.d.ts#WindowsOpenWindow",
         "@nyc-tron/windows-fluent-fabric/dist/window-types.d.ts#WindowsTitleBar",
         "@nyc-tron/windows-fluent-fabric/dist/window-types.d.ts#WindowsTitleBarStyle",
-        "typescript@5.9.3/lib/lib.es2015.iterable.d.ts#Promise",
-        "typescript@5.9.3/lib/lib.es2015.promise.d.ts#Promise",
-        "typescript@5.9.3/lib/lib.es2015.symbol.wellknown.d.ts#Promise",
-        "typescript@5.9.3/lib/lib.es2018.promise.d.ts#Promise",
-        "typescript@5.9.3/lib/lib.es5.d.ts#Promise"
+        "typescript@6.0.3/lib/lib.es2015.iterable.d.ts#Promise",
+        "typescript@6.0.3/lib/lib.es2015.promise.d.ts#Promise",
+        "typescript@6.0.3/lib/lib.es2015.symbol.wellknown.d.ts#Promise",
+        "typescript@6.0.3/lib/lib.es2018.promise.d.ts#Promise",
+        "typescript@6.0.3/lib/lib.es5.d.ts#Promise"
       ]
     },
     "@nyc-tron/windows-fluent-fabric/dist/window-types.d.ts#WindowsWindowHostOptions": {
@@ -762,8 +762,8 @@
       "references": [
         "@nyc-tron/windows-fluent-fabric/dist/window-types.d.ts#WindowsCloseRequest",
         "@nyc-tron/windows-fluent-fabric/dist/window-types.d.ts#WindowsWindowOwner",
-        "typescript@5.9.3/lib/lib.es2022.error.d.ts#Error",
-        "typescript@5.9.3/lib/lib.es5.d.ts#Error"
+        "typescript@6.0.3/lib/lib.es2022.error.d.ts#Error",
+        "typescript@6.0.3/lib/lib.es5.d.ts#Error"
       ]
     },
     "@nyc-tron/windows-fluent-fabric/dist/window-types.d.ts#WindowsWindowOwner": {
@@ -781,11 +781,11 @@
       "references": [
         "@nyc-tron/windows-fluent-fabric/dist/window-types.d.ts#WindowsWindowHost",
         "@nyc-tron/windows-fluent-fabric/dist/window-types.d.ts#WindowsWindowHostOptions",
-        "typescript@5.9.3/lib/lib.es2015.iterable.d.ts#Promise",
-        "typescript@5.9.3/lib/lib.es2015.promise.d.ts#Promise",
-        "typescript@5.9.3/lib/lib.es2015.symbol.wellknown.d.ts#Promise",
-        "typescript@5.9.3/lib/lib.es2018.promise.d.ts#Promise",
-        "typescript@5.9.3/lib/lib.es5.d.ts#Promise"
+        "typescript@6.0.3/lib/lib.es2015.iterable.d.ts#Promise",
+        "typescript@6.0.3/lib/lib.es2015.promise.d.ts#Promise",
+        "typescript@6.0.3/lib/lib.es2015.symbol.wellknown.d.ts#Promise",
+        "typescript@6.0.3/lib/lib.es2018.promise.d.ts#Promise",
+        "typescript@6.0.3/lib/lib.es5.d.ts#Promise"
       ]
     }
   },
@@ -907,32 +907,32 @@
         "export interface WindowsNavigationState {\n    readonly items: readonly WindowsDestination[];\n    readonly footerItems?: readonly WindowsDestination[];\n    readonly selectedId: string | null;\n    readonly paneMode: WindowsPaneMode;\n    readonly paneOpen: boolean;\n    readonly paneTitle?: string;\n    readonly settingsVisible?: boolean;\n}"
       ]
     },
-    "@types/react@19.3.0/index.d.ts#$module": {
+    "@types/react@19.3.4/index.d.ts#$module": {
       "package": "@types/react",
-      "version": "19.3.0",
+      "version": "19.3.4",
       "file": "index.d.ts",
       "symbol": "$module",
       "signatures": []
     },
-    "@types/react@19.3.0/index.d.ts#React.JSX": {
+    "@types/react@19.3.4/index.d.ts#React.JSX": {
       "package": "@types/react",
-      "version": "19.3.0",
+      "version": "19.3.4",
       "file": "index.d.ts",
       "symbol": "React.JSX",
       "signatures": []
     },
-    "@types/react@19.3.0/index.d.ts#React.JSX.Element": {
+    "@types/react@19.3.4/index.d.ts#React.JSX.Element": {
       "package": "@types/react",
-      "version": "19.3.0",
+      "version": "19.3.4",
       "file": "index.d.ts",
       "symbol": "React.JSX.Element",
       "signatures": [
         "interface Element extends React.ReactElement<any, any> {\n}"
       ]
     },
-    "@types/react@19.3.0/index.d.ts#React.Ref": {
+    "@types/react@19.3.4/index.d.ts#React.Ref": {
       "package": "@types/react",
-      "version": "19.3.0",
+      "version": "19.3.4",
       "file": "index.d.ts",
       "symbol": "React.Ref",
       "signatures": [
@@ -957,54 +957,54 @@
         "export interface ViewStyle extends FlexStyle, ShadowStyleIOS, TransformsStyle {\n    backfaceVisibility?: 'visible' | 'hidden' | undefined;\n    backgroundColor?: ColorValue | undefined;\n    borderBlockColor?: ColorValue | undefined;\n    borderBlockEndColor?: ColorValue | undefined;\n    borderBlockStartColor?: ColorValue | undefined;\n    borderBottomColor?: ColorValue | undefined;\n    borderBottomEndRadius?: AnimatableNumericValue | string | undefined;\n    borderBottomLeftRadius?: AnimatableNumericValue | string | undefined;\n    borderBottomRightRadius?: AnimatableNumericValue | string | undefined;\n    borderBottomStartRadius?: AnimatableNumericValue | string | undefined;\n    borderColor?: ColorValue | undefined;\n    borderCurve?: 'circular' | 'continuous' | undefined;\n    borderEndColor?: ColorValue | undefined;\n    borderEndEndRadius?: AnimatableNumericValue | string | undefined;\n    borderEndStartRadius?: AnimatableNumericValue | string | undefined;\n    borderLeftColor?: ColorValue | undefined;\n    borderRadius?: AnimatableNumericValue | string | undefined;\n    borderRightColor?: ColorValue | undefined;\n    borderStartColor?: ColorValue | undefined;\n    borderStartEndRadius?: AnimatableNumericValue | string | undefined;\n    borderStartStartRadius?: AnimatableNumericValue | string | undefined;\n    borderStyle?: 'solid' | 'dotted' | 'dashed' | undefined;\n    borderTopColor?: ColorValue | undefined;\n    borderTopEndRadius?: AnimatableNumericValue | string | undefined;\n    borderTopLeftRadius?: AnimatableNumericValue | string | undefined;\n    borderTopRightRadius?: AnimatableNumericValue | string | undefined;\n    borderTopStartRadius?: AnimatableNumericValue | string | undefined;\n    outlineColor?: ColorValue | undefined;\n    outlineOffset?: AnimatableNumericValue | undefined;\n    outlineStyle?: 'solid' | 'dotted' | 'dashed' | undefined;\n    outlineWidth?: AnimatableNumericValue | undefined;\n    opacity?: AnimatableNumericValue | undefined;\n    elevation?: number | undefined;\n    pointerEvents?: 'box-none' | 'none' | 'box-only' | 'auto' | undefined;\n    isolation?: 'auto' | 'isolate' | undefined;\n    cursor?: CursorValue | undefined;\n    boxShadow?: ReadonlyArray<BoxShadowValue> | string | undefined;\n    filter?: ReadonlyArray<FilterFunction> | string | undefined;\n    mixBlendMode?: BlendMode | undefined;\n    experimental_backgroundImage?: ReadonlyArray<BackgroundImageValue> | string | undefined;\n    experimental_backgroundSize?: ReadonlyArray<BackgroundSizeValue> | string | undefined;\n    experimental_backgroundPosition?: ReadonlyArray<BackgroundPositionValue> | string | undefined;\n    experimental_backgroundRepeat?: ReadonlyArray<BackgroundRepeatValue> | string | undefined;\n}"
       ]
     },
-    "typescript@5.9.3/lib/lib.es2015.iterable.d.ts#Promise": {
+    "typescript@6.0.3/lib/lib.es2015.iterable.d.ts#Promise": {
       "package": "typescript",
-      "version": "5.9.3",
+      "version": "6.0.3",
       "file": "lib/lib.es2015.iterable.d.ts",
       "symbol": "Promise",
       "signatures": [
         "interface Promise<T> {\n}"
       ]
     },
-    "typescript@5.9.3/lib/lib.es2015.promise.d.ts#Promise": {
+    "typescript@6.0.3/lib/lib.es2015.promise.d.ts#Promise": {
       "package": "typescript",
-      "version": "5.9.3",
+      "version": "6.0.3",
       "file": "lib/lib.es2015.promise.d.ts",
       "symbol": "Promise",
       "signatures": [
         "Promise: PromiseConstructor"
       ]
     },
-    "typescript@5.9.3/lib/lib.es2015.symbol.wellknown.d.ts#Promise": {
+    "typescript@6.0.3/lib/lib.es2015.symbol.wellknown.d.ts#Promise": {
       "package": "typescript",
-      "version": "5.9.3",
+      "version": "6.0.3",
       "file": "lib/lib.es2015.symbol.wellknown.d.ts",
       "symbol": "Promise",
       "signatures": [
         "interface Promise<T> {\n    readonly [Symbol.toStringTag]: string;\n}"
       ]
     },
-    "typescript@5.9.3/lib/lib.es2018.promise.d.ts#Promise": {
+    "typescript@6.0.3/lib/lib.es2018.promise.d.ts#Promise": {
       "package": "typescript",
-      "version": "5.9.3",
+      "version": "6.0.3",
       "file": "lib/lib.es2018.promise.d.ts",
       "symbol": "Promise",
       "signatures": [
         "interface Promise<T> {\n    finally(onfinally?: (() => void) | undefined | null): Promise<T>;\n}"
       ]
     },
-    "typescript@5.9.3/lib/lib.es2022.error.d.ts#Error": {
+    "typescript@6.0.3/lib/lib.es2022.error.d.ts#Error": {
       "package": "typescript",
-      "version": "5.9.3",
+      "version": "6.0.3",
       "file": "lib/lib.es2022.error.d.ts",
       "symbol": "Error",
       "signatures": [
         "interface Error {\n    cause?: unknown;\n}"
       ]
     },
-    "typescript@5.9.3/lib/lib.es5.d.ts#Error": {
+    "typescript@6.0.3/lib/lib.es5.d.ts#Error": {
       "package": "typescript",
-      "version": "5.9.3",
+      "version": "6.0.3",
       "file": "lib/lib.es5.d.ts",
       "symbol": "Error",
       "signatures": [
@@ -1012,9 +1012,9 @@
         "Error: ErrorConstructor"
       ]
     },
-    "typescript@5.9.3/lib/lib.es5.d.ts#Promise": {
+    "typescript@6.0.3/lib/lib.es5.d.ts#Promise": {
       "package": "typescript",
-      "version": "5.9.3",
+      "version": "6.0.3",
       "file": "lib/lib.es5.d.ts",
       "symbol": "Promise",
       "signatures": [

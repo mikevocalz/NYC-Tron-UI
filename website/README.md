@@ -29,6 +29,35 @@ generate the gallery. Verification additionally checks example types,
 navigation, the Storybook manager and accessibility on sampled templates.
 Commit the regenerated `docs/library/documentation.json` with source changes.
 
+## Edit a guide
+
+The nine guides are Markdown files. [guides.mjs](guides.mjs) lists them in
+site order and turns each one into the page data at build time; the same
+objects produce `llms/guides.txt` and the guides in `llms-full.txt`. Edit the
+Markdown, then regenerate and check:
+
+```sh
+node tooling/llms.mjs --write
+node --test tooling/tests/guides.test.mjs
+npm --prefix website run verify
+```
+
+| Guide | Source |
+| --- | --- |
+| Getting started, Installation, Theming, Platform support | [docs/guides/](../docs/guides/) |
+| Migration | [docs/MIGRATION.md](../docs/MIGRATION.md) |
+| Changelog | [CHANGELOG.md](../CHANGELOG.md) |
+| Versioning policy | [docs/VERSIONING.md](../docs/VERSIONING.md) |
+| Contributing | [CONTRIBUTING.md](../CONTRIBUTING.md) |
+| Distribution proposal | [docs/DISTRIBUTION_PROPOSAL.md](../docs/DISTRIBUTION_PROPOSAL.md) |
+
+Each file starts with a `# Title` and a one-paragraph description. Use `##`
+sections, paragraphs, `-` lists and at most one fenced code block per section;
+put the code block last in its section, because the page shows it after the
+text. A link to another guide's Markdown file becomes a site link. Tables are
+rejected. Release download URLs must use the version in
+`packages/ui/package.json`; the build fails otherwise.
+
 ## Author a preview
 
 1. Add a working example in `src/stories` using an actual component and
@@ -53,10 +82,30 @@ bundle generation do not establish device runtime acceptance.
 
 ## GitHub Pages
 
-The public site serves the contents of `website/dist` from the root of the
-`gh-pages` branch. Keep `.nojekyll`, the Storybook assets and thumbnails
-together with the docs. The deployment job in `library-docs.yml` targets
-GitHub Actions publishing when that source is selected for the repository.
+The public site serves the contents of `website/dist` from the site root:
+`components/`, `guides/`, `storybook/`, `previews/` and `.nojekyll`. Keep the
+Storybook assets and thumbnails together with the docs.
+
+[library-docs.yml](../.github/workflows/library-docs.yml) builds and verifies
+the site, then its `deploy` job publishes `website/dist` with
+`actions/deploy-pages` on every push to `main` and on a manual run from `main`
+(Actions > Library documentation > Run workflow). The job publishes only when
+the repository's Pages source is **GitHub Actions** (Settings > Pages > Build
+and deployment > Source). The current site was published by hand to the
+`gh-pages` branch with the same layout, so switching the source keeps every
+URL.
+
+To publish by hand instead, build the site and push the contents of
+`website/dist` to the root of `gh-pages`:
+
+```sh
+npm --prefix website run verify
+git worktree add /tmp/gh-pages gh-pages
+rsync -a --delete --exclude .git website/dist/ /tmp/gh-pages/
+git -C /tmp/gh-pages add -A
+git -C /tmp/gh-pages commit -m "Publish documentation from $(git rev-parse --short HEAD)"
+git -C /tmp/gh-pages push origin gh-pages
+```
 
 To test the project prefix locally, run
 `DOCS_PREFIX=/NYC-Tron-UI npm --prefix website start` and visit
