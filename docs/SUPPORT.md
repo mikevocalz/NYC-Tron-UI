@@ -253,12 +253,12 @@ ranges are unchanged. Major updates are left for a separate change.
 | @types/react | 19.3.4 | Bumped from 19.3.0. |
 | react-native-gesture-handler | 3.5.1 | Bumped from 3.5.0. Peer range stays `>=3.3.0 <4`. |
 | react-native-svg | 15.16.2 | Bumped from 15.16.0 and 15.16.1. |
-| react-native-web | 0.22.0 (kitchen sink) | Bumped from 0.22.0-rc.0. The browser suites and the site stay on 0.21.4, because 0.22 is a breaking 0.x release for them. |
+| react-native-web | 0.22.0 | Kitchen sink bumped from 0.22.0-rc.0. The three browser suites and the site move from 0.21.4; see [React Native Web 0.22](#react-native-web-022). |
 | uniwind | 1.14.1 | Bumped from 1.13.2. |
 | mediabunny | 1.66.8 | Bumped from 1.65.2. |
 | @tanstack/react-table | 9.3.1 | Hold 9.3.3. It was published on 2026-12-20, inside pnpm's minimum release age. |
-| Browser suites and site | | playwright 1.66.1, axe-core 4.14.1, tailwindcss and `@tailwindcss/cli` 4.3.5, iwer 2.9.2, zustand 5.1.0, Storybook 10.6.11. The site host's vite stays 8.4.4 because 8.4.5 was published on the day of this check. |
-| Storybook device app | | Expo 59.0.5, gesture handler 3.5.1, Reanimated 4.8.1, Worklets 0.14.2, react-native-svg 15.16.2, date-time picker 9.3.1, slider 5.2.2, Storybook 10.6.11, uniwind 1.14.1, zustand 5.1.0. |
+| Browser suites and site | | playwright 1.66.1, axe-core 4.14.1, tailwindcss and `@tailwindcss/cli` 4.3.5, iwer 2.9.2, zustand 5.1.0. The site host's vite stays 8.4.4 because 8.4.5 was published on the day of this check. Storybook and the site's own vite: see [Storybook 11 and Vite 8](#storybook-11-and-vite-8). |
+| Storybook device app | | Expo 59.0.5, gesture handler 3.5.1, Reanimated 4.8.1, Worklets 0.14.2, react-native-svg 15.16.2, date-time picker 9.3.1, slider 5.2.2, uniwind 1.14.1, zustand 5.1.0. Storybook: see [Storybook 11 and Vite 8](#storybook-11-and-vite-8). |
 | react-native-windows | 0.85.4 | Bumped from 0.85.0 in the RNW lane. `@react-native-community/cli` stays 20.0.0, the version RNW 0.85.4 depends on. |
 | Spark lane | | The `react-native-enriched-markdown` override moves from 1.1.1 (Spark 0.0.2's peer) to 1.2.0 (Spark 0.0.11's peer), and zustand to 5.1.0. React Native macOS 0.83.0, `expo-desktop` 1.0.6 and the 55.83.10 template stay: Spark 0.0.11 pins `expo-desktop` 1.0.6, and every template release through 55.83.15 pins React Native macOS 0.83.0. |
 | NitroUI (layouts host) | 0.7.0 | `nitro-ui-renderer` and `nitro-ui-runtime` move from 0.3.0 in `packages/nitro-ui/layouts`, and the layouts consumer script scaffolds with `create-nitro-ui@0.7.0`. NitroUI 0.7.0 still publishes exact `nitro-core` `1.0.0-alpha.nightly.137` dependencies; the workspace override keeps one `nitro-core`, `1.0.0-nightly.145.g8bde43445887`, and Nitrogen output is unchanged. Upgrade notes: [0.4.0](https://github.com/margelo/nitro-ui/blob/v0.7.0/scripts/release-notes/0.4.0.md) to [0.7.0](https://github.com/margelo/nitro-ui/blob/v0.7.0/scripts/release-notes/0.7.0.md); none of the removed APIs (`createListDataSource`, `scaleZ`, `Linking` in `nitro-ui-core`) is used. 0.7.0 was published on 2026-12-20, inside pnpm's one-day minimum release age until 2026-12-21 17:14 UTC; a frozen install of this lockfile fails before then. |
@@ -270,6 +270,104 @@ The SDK 59 qualification consumers in `tooling/v2` now pin the same Expo
 [the adapter qualification](v2/expo59-adapter-qualification.md) and
 [the UI supplement](v2/expo59-ui-supplement.md) were recorded with 59.0.0 and
 need a new run on these pins.
+
+### React Native Web 0.22
+
+The browser suites (`packages/ui`, `packages/spatial` and
+`packages/expo-controls` under `tests/browser`) and the documentation site pin
+react-native-web 0.22.0, the version the kitchen sink and the SDK 59
+qualification consumers already use. What the
+[0.22.0 release notes](https://github.com/necolas/react-native-web/releases/tag/0.22.0)
+change for this repository, checked against the published 0.21.4 and 0.22.0
+packages:
+
+- It ships ES modules only (`"type": "module"`, no `dist/cjs`) behind an
+  `exports` map. Deep imports go through `react-native-web/dist/...`, and the
+  asset registry moves from `react-native-web/asset-registry.js` to the
+  `react-native-web/asset-registry` export. Nothing here imports either path.
+- `CheckBox`, `InteractionManager`, `Picker`, `ProgressBar`, `Touchable` and
+  `YellowBox` are no longer exported. Nothing here imports them from
+  `react-native`.
+- Peers are React and React DOM 19 only, plus optional `react-native` and
+  `@types/react`. Its dependencies drop `fbjs`, `inline-style-prefixer` and
+  `@babel/runtime`, and `@react-native/normalize-colors` moves from `^0.74.1`
+  to `^0.89.0`. The site now installs one copy of `@react-native/normalize-colors`
+  (0.89.1, shared with React Native 0.89.1) instead of three.
+- `forwardedProps` exports arrays instead of objects. The overlay suite's
+  test-only `className` forwarding patch
+  (`packages/expo-controls/tests/browser/server.mjs`) now edits the array form.
+- `AccessibilityInfo.announceForAccessibilityWithOptions` exists and, like
+  `announceForAccessibility`, does nothing on web.
+- `TextInput` drops `blurOnSubmit` and reads `submitBehavior`. `CommandPalette`
+  and `UnitInput` already pass `submitBehavior="submit"`, so Enter still
+  submits without moving focus; the `blurOnSubmit` they also pass for earlier
+  versions is ignored.
+- `Switch` drops `activeThumbColor`. `InspectorSection` also passes
+  `thumbColor` with the same token, so the thumb color does not change.
+- Behaviour that only a browser run shows: `Text` now defaults to
+  `flexShrink: 0`, `minWidth: 0` and `minHeight: 0`; `aria-disabled` no longer
+  adds the native `disabled` attribute; `TextInput` no longer sets
+  `autocomplete="on"`; `onLayout` reports `x` and `y`. The Chromium suites are
+  the check for these.
+- `accessibilityState` `selected`, `checked` and `expanded` become
+  `aria-selected`, `aria-checked` and `aria-expanded` whatever the role, and
+  `accessibilityValue.text` becomes `aria-valuetext`. ARIA allows each only on
+  some roles, so on the web the components drop a state their role cannot
+  carry (`web-aria-state.ts`) and say it the role's own way: `aria-pressed` on
+  a toggle button, `aria-current` on the current row or drawer destination,
+  and a description for the data table's sort order. iOS, Android and QNX keep
+  the full state.
+- `Modal` closes on the Escape keydown, unless the keydown was prevented, and
+  every open `Modal` listens for it (0.21 closed the active one on keyup).
+  `Dialog`, `AlertDialog`, `Lightbox`, `AnchoredPopover`, the web `Sheet` and
+  shortcut recording in `KeyboardShortcutHUD` prevent the keydown and close on
+  the release (`overlays/escape-key.ts`), so one press still closes only the
+  overlay that holds focus.
+- The `Modal` focus trap moves to the last control when a redirect lands on
+  the first one twice. `Dialog` retries its initial focus after such a
+  redirect instead of leaving a confirmation on its destructive button, and
+  still leaves focus the user moved meanwhile.
+- `Pressable` also presses `tab`, `checkbox`, `radio` and `switch` roles on the
+  Space keyup and prevents a composing key's default. The file transfer
+  checkbox and format choices ignore that keyup press, as the form toggles do,
+  and `NavigationRail` stops composing keys before React Native Web sees them.
+- A `heading` role renders an `h1` to `h6` element with no `role` attribute.
+
+The workspace lockfile keeps `@react-native/normalize-colors` 0.89.0 beside
+0.89.1: `expo-system-ui` 59.0.0, the newest SDK 59 release, pins 0.89.0 exactly.
+
+### Storybook 11 and Vite 8
+
+The site's Storybook (`website/.storybook`, built by `website/stories.mjs`)
+moves from Storybook 10.6.11 to 11.0.7 (`storybook`, `@storybook/react-vite`
+and `@storybook/addon-docs`) and its vite from 7.3.8 to 8.4.4. The on-device
+Storybook (`examples/storybook-native/app`) moves from `@storybook/react-native`
+10.7.3 to 11.0.1 with `storybook` 11.0.7. Checked against the
+[Storybook migration guide](https://storybook.js.org/docs/migration-guide),
+the [Vite 8 migration guide](https://vite.dev/guide/migration) and the
+[React Native Storybook 10 to 11 migration notes](https://github.com/storybookjs/react-native/blob/next/MIGRATION.md#from-version-10-to-11):
+
+- `storybook automigrate` found one migration, `story-sort-to-main`: the
+  sidebar order moves from `parameters.options.storySort` in `preview.tsx` to
+  `storySorts` in `main.ts`. The built index still lists NeonBlade/Index first.
+  `storybook doctor` reports no other problem.
+- The site keeps `typescript.reactDocgen: false`; its stories are prebuilt and
+  declare their own controls. Storybook 11 deprecates that option for removal
+  in Storybook 12, and its server docgen does not run with the TypeScript 7.1.2
+  npm installs for the `typescript` peer.
+- With `@storybook/addon-docs` installed, every story now shows a Code panel.
+- Vite 8 bundles with Rolldown and Oxc. The site's `viteFinal` sets only
+  `base`, `resolve.dedupe`, `resolve.alias` and `build.chunkSizeWarningLimit`,
+  none of which the migration renames. The Storybook build takes about 2 s
+  instead of 17 s and prints one `MODULE_LEVEL_DIRECTIVE` warning per
+  `"use client"` file in react-native-web, as Vite 7 did.
+- vite 8.4.5 was published on 2026-12-21, inside pnpm's minimum release age,
+  so the site pins 8.4.4 like the site host (`website/start`).
+- React Native Storybook 11 builds Controls into `@storybook/react-native`.
+  `@storybook/addon-ondevice-controls` is deprecated, so the device app drops
+  it and its `deviceAddons` entry. The date-time picker, slider and bottom
+  sheet stay: they are optional peers the built-in Controls use for native
+  pickers. `expo export` bundles the app for Android and iOS.
 
 ## Post-rc.2 dependency refresh candidate (2026-11-13)
 

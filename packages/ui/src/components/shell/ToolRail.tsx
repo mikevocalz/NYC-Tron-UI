@@ -5,6 +5,7 @@ import {useStore} from "zustand";
 import {CommandPopover} from "../overlays/CommandPopover.tsx";
 import type {Rect2D} from "../overlays/popover-position.ts";
 import {joinClasses} from "../styles.ts";
+import {accessibilityStateForRole} from "../web-aria-state.ts";
 import {nodeIsRTL,rovingTarget,shellKey,type ShellAxis} from "./shell-keys.ts";
 import {shownVariantId,toolIsActive,validateRailTools,type RailTool} from "./tool-rail-model.ts";
 
@@ -111,7 +112,8 @@ export function ToolRail({
       return <Pressable key={tool.id} ref={node=>{refs.current[i]=node;}}
         accessibilityRole="button" accessibilityLabel={name}
         accessibilityHint={[shortcut?"Shortcut "+shortcut:"",grouped?"Long press for more tools.":""].filter(Boolean).join(". ")||undefined}
-        accessibilityState={{selected:active,disabled:disabled||!!tool.disabled}} aria-pressed={active}
+        accessibilityState={accessibilityStateForRole("button",{selected:active,disabled:disabled||!!tool.disabled})}
+        {...(Platform.OS==="web"?{"aria-pressed":active}:{})}
         {...(grouped?{"aria-haspopup":"menu" as const}:{})}
         accessibilityActions={grouped?[{name:"activate"},{name:"showVariants",label:"More "+tool.label+" tools"}]:undefined}
         onAccessibilityAction={grouped?event=>{

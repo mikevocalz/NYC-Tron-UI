@@ -14,7 +14,7 @@ const forwardClassName={name:"forward-class-name",setup(b){
   b.onLoad({filter:/react-native-web[\\/]dist[\\/]modules[\\/](forwardedProps|createDOMProps)[\\/]index\.js$/},async args=>{
     let text=await readFile(args.path,"utf8");
     const patched=args.path.includes("forwardedProps")
-      ?text.replace("export var defaultProps = {","export var defaultProps = {\n  className: true,")
+      ?text.replace("const defaultProps = [","const defaultProps = [\n\t\"className\",")
       :text.replace("domProps.className = className;","domProps.className = props.className ? className + \" \" + props.className : className;")
         .replace("if (className) {","if (className || props.className) {");
     if(patched===text)throw new Error("className forwarding patch no longer applies to "+args.path);

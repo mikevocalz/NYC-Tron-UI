@@ -19,6 +19,11 @@
           "path": "tooling/registry/stage/packages/ui/src/components/Button.tsx",
           "type": "registry:ui",
           "target": "@components/nyc-tron/ui/components/Button.tsx"
+        },
+        {
+          "path": "tooling/registry/stage/packages/ui/src/components/web-aria-state.ts",
+          "type": "registry:lib",
+          "target": "@components/nyc-tron/ui/components/web-aria-state.ts"
         }
       ],
       "meta": {
@@ -156,6 +161,11 @@
           "path": "tooling/registry/stage/packages/ui/src/components/IconButton.tsx",
           "type": "registry:ui",
           "target": "@components/nyc-tron/ui/components/IconButton.tsx"
+        },
+        {
+          "path": "tooling/registry/stage/packages/ui/src/components/web-aria-state.ts",
+          "type": "registry:lib",
+          "target": "@components/nyc-tron/ui/components/web-aria-state.ts"
         }
       ],
       "meta": {
@@ -239,6 +249,11 @@
           "path": "tooling/registry/stage/packages/ui/src/components/List.tsx",
           "type": "registry:ui",
           "target": "@components/nyc-tron/ui/components/List.tsx"
+        },
+        {
+          "path": "tooling/registry/stage/packages/ui/src/components/web-aria-state.ts",
+          "type": "registry:lib",
+          "target": "@components/nyc-tron/ui/components/web-aria-state.ts"
         }
       ],
       "meta": {
@@ -2086,6 +2101,7 @@
         "@nyc-tron/TextField",
         "@nyc-tron/files/FilePicker",
         "@nyc-tron/files/file-transfer-model",
+        "@nyc-tron/forms/choice-keys",
         "@nyc-tron/overlays/focus-restore",
         "@nyc-tron/overlays/popover-position",
         "@nyc-tron/shell/shell-keys",
@@ -2111,6 +2127,11 @@
           "path": "tooling/registry/stage/packages/ui/src/components/files/FilePicker.types.ts",
           "type": "registry:lib",
           "target": "@components/nyc-tron/ui/components/files/FilePicker.types.ts"
+        },
+        {
+          "path": "tooling/registry/stage/packages/ui/src/components/forms/toggle-model.ts",
+          "type": "registry:lib",
+          "target": "@components/nyc-tron/ui/components/forms/toggle-model.ts"
         }
       ],
       "meta": {
@@ -3433,6 +3454,11 @@
           "path": "tooling/registry/stage/packages/ui/src/components/navigation/CollapsibleDrawer.tsx",
           "type": "registry:ui",
           "target": "@components/nyc-tron/ui/components/navigation/CollapsibleDrawer.tsx"
+        },
+        {
+          "path": "tooling/registry/stage/packages/ui/src/components/web-aria-state.ts",
+          "type": "registry:lib",
+          "target": "@components/nyc-tron/ui/components/web-aria-state.ts"
         }
       ],
       "meta": {
@@ -3559,6 +3585,11 @@
           "path": "tooling/registry/stage/packages/ui/src/components/overlays/dialog-model.ts",
           "type": "registry:lib",
           "target": "@components/nyc-tron/ui/components/overlays/dialog-model.ts"
+        },
+        {
+          "path": "tooling/registry/stage/packages/ui/src/components/overlays/escape-key.ts",
+          "type": "registry:lib",
+          "target": "@components/nyc-tron/ui/components/overlays/escape-key.ts"
         },
         {
           "path": "tooling/registry/stage/packages/ui/src/components/overlays/overlay-stops.ts",
@@ -3701,6 +3732,11 @@
           "path": "tooling/registry/stage/packages/ui/src/components/overlays/dialog-model.ts",
           "type": "registry:lib",
           "target": "@components/nyc-tron/ui/components/overlays/dialog-model.ts"
+        },
+        {
+          "path": "tooling/registry/stage/packages/ui/src/components/overlays/escape-key.ts",
+          "type": "registry:lib",
+          "target": "@components/nyc-tron/ui/components/overlays/escape-key.ts"
         },
         {
           "path": "tooling/registry/stage/packages/ui/src/components/overlays/overlay-stops.ts",
@@ -4256,6 +4292,11 @@
           "path": "tooling/registry/stage/packages/ui/src/components/shell/ContextualToolbar.tsx",
           "type": "registry:ui",
           "target": "@components/nyc-tron/ui/components/shell/ContextualToolbar.tsx"
+        },
+        {
+          "path": "tooling/registry/stage/packages/ui/src/components/web-aria-state.ts",
+          "type": "registry:lib",
+          "target": "@components/nyc-tron/ui/components/web-aria-state.ts"
         }
       ],
       "meta": {
@@ -4611,6 +4652,11 @@
       ],
       "files": [
         {
+          "path": "tooling/registry/stage/packages/ui/src/components/overlays/escape-key.ts",
+          "type": "registry:lib",
+          "target": "@components/nyc-tron/ui/components/overlays/escape-key.ts"
+        },
+        {
           "path": "tooling/registry/stage/packages/ui/src/components/shell/KeyboardShortcutHUD.tsx",
           "type": "registry:ui",
           "target": "@components/nyc-tron/ui/components/shell/KeyboardShortcutHUD.tsx"
@@ -4819,6 +4865,11 @@
           "path": "tooling/registry/stage/packages/ui/src/components/shell/PresetGallery.tsx",
           "type": "registry:ui",
           "target": "@components/nyc-tron/ui/components/shell/PresetGallery.tsx"
+        },
+        {
+          "path": "tooling/registry/stage/packages/ui/src/components/web-aria-state.ts",
+          "type": "registry:lib",
+          "target": "@components/nyc-tron/ui/components/web-aria-state.ts"
         }
       ],
       "meta": {
@@ -4951,6 +5002,11 @@
           "path": "tooling/registry/stage/packages/ui/src/components/shell/RibbonTabs.tsx",
           "type": "registry:ui",
           "target": "@components/nyc-tron/ui/components/shell/RibbonTabs.tsx"
+        },
+        {
+          "path": "tooling/registry/stage/packages/ui/src/components/web-aria-state.ts",
+          "type": "registry:lib",
+          "target": "@components/nyc-tron/ui/components/web-aria-state.ts"
         }
       ],
       "meta": {
@@ -5209,6 +5265,11 @@
           "path": "tooling/registry/stage/packages/ui/src/components/shell/ToolRail.tsx",
           "type": "registry:ui",
           "target": "@components/nyc-tron/ui/components/shell/ToolRail.tsx"
+        },
+        {
+          "path": "tooling/registry/stage/packages/ui/src/components/web-aria-state.ts",
+          "type": "registry:lib",
+          "target": "@components/nyc-tron/ui/components/web-aria-state.ts"
         }
       ],
       "meta": {
@@ -6427,6 +6488,11 @@
         "@nyc-tron/styles"
       ],
       "files": [
+        {
+          "path": "tooling/registry/stage/packages/ui/src/components/web-aria-state.ts",
+          "type": "registry:lib",
+          "target": "@components/nyc-tron/ui/components/web-aria-state.ts"
+        },
         {
           "path": "tooling/registry/stage/packages/ui/src/components/window/WindowTitleBar.tsx",
           "type": "registry:ui",
