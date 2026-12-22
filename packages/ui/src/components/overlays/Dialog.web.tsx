@@ -9,6 +9,7 @@ import {useId,useLayoutEffect,useRef,useSyncExternalStore,type ComponentRef} fro
 import {AccessibilityInfo,Modal,Platform,Pressable,ScrollView,Text,View,type ViewProps} from "react-native";
 import {overlayStops} from "./overlay-stops.ts";
 import {cycleFocusIndex} from "./focus-cycle.ts";
+import {closeOnEscapeRelease} from "./escape-key.ts";
 import {useRestoreFocus} from "./focus-restore.ts";
 import {TABBABLE_SELECTOR,canDismiss,dialogAnimation,dialogFramePadding,dialogMaxWidth,dialogNaming,
   type DialogDismissReason} from "./dialog-model.ts";
@@ -79,6 +80,7 @@ export function Dialog({
   const fallbackAnchor=useRef<ComponentRef<typeof View>|null>(null);
   const modal=useRef<ComponentRef<typeof Modal>|null>(null);
   const focusFrame=useRef<number|null>(null);
+  const focusWatch=useRef<(()=>void)|null>(null);
   const activateObserver=useRef<MutationObserver|null>(null);
   useRestoreFocus(open);
   useLayoutEffect(()=>()=>{
@@ -88,6 +90,7 @@ export function Dialog({
       cancelAnimationFrame(focusFrame.current);
       focusFrame.current=null;
     }
+    focusWatch.current?.();
   },[open]);
 
   const latest=useRef({open,dismissible,closeOnBackdrop,busy,onOpenChange,onDismiss});
@@ -116,29 +119,46 @@ export function Dialog({
     }
     const enqueueFocus=()=>{
       if(focusFrame.current!==null)cancelAnimationFrame(focusFrame.current);
+      focusWatch.current?.();
       // RN Web switches the modal role before the outgoing focus trap's
       // passive cleanup. Back off on redirects so a high refresh rate cannot
       // exhaust recovery before React has had a chance to release the trap.
       const delays=[16,32,64,128];
       let retryAt=0,attempt=0;
+      // A focus change that this request did not make (a click, Tab) means
+      // the user has moved; a redirect inside its own focus() call does not.
+      // React Native Web 0.22's trap reads an outgoing trap's redirect as a
+      // wrap and moves to the panel's last control, the destructive one in a
+      // confirmation, so a redirect is retried rather than taken as landed.
+      let focusing=false,moved=false;
+      const doc=(globalThis as {document?:Document}).document;
+      const onFocusIn=()=>{if(!focusing)moved=true;};
+      doc?.addEventListener("focusin",onFocusIn,true);
+      const finish=()=>{
+        doc?.removeEventListener("focusin",onFocusIn,true);
+        if(focusWatch.current===finish)focusWatch.current=null;
+      };
+      focusWatch.current=finish;
       const focusPanel=(now:number)=>{
         focusFrame.current=null;
         const root=node();
-        if(!root||!latest.current.open)return;
-        if(host?.getAttribute&&host.getAttribute("role")!=="dialog")return;
+        if(!root||!latest.current.open){finish();return;}
+        if(host?.getAttribute&&host.getAttribute("role")!=="dialog"){finish();return;}
         const active=root.ownerDocument.activeElement;
-        if(attempt>0&&active!==root&&root.contains(active))return;
+        // Focus the user moved into the panel meanwhile stays where it is.
+        if(moved&&active!==root&&root.contains(active)){finish();return;}
         if(now<retryAt){
           focusFrame.current=requestAnimationFrame(focusPanel);
           return;
         }
         const preferred=initialFocusRef?.current;
         const target=preferred&&typeof preferred.focus==="function"?preferred:stops()[0]??root;
-        target.focus?.();
+        focusing=true;
+        try{target.focus?.();}finally{focusing=false;}
         const focused=root.ownerDocument.activeElement;
-        if(focused===target||focused!==root&&root.contains(focused))return;
-        const delay=delays[attempt++];
-        if(delay===undefined)return;
+        const delay=focused===target||focused&&(target as {contains?:(node:Node)=>boolean}).contains?.(focused)
+          ?undefined:delays[attempt++];
+        if(delay===undefined){finish();return;}
         retryAt=now+delay;
         focusFrame.current=requestAnimationFrame(focusPanel);
       };
@@ -163,7 +183,7 @@ export function Dialog({
   };
   const onKeyDown=(event:KeyEvent)=>{
     if(!latest.current.open)return;
-    const data=(event.nativeEvent??event) as unknown as {key:string;shiftKey?:boolean};
+    const data=(event.nativeEvent??event) as unknown as {key:string;shiftKey?:boolean;repeat?:boolean};
     if(Platform.OS!=="web"){
       if(data.key==="Escape"){
         event.preventDefault?.();event.stopPropagation?.();
@@ -176,9 +196,8 @@ export function Dialog({
     // DOM ancestors. Do not trap keys from a child dialog in this panel.
     if(!root?.contains(event.target as unknown as Node))return;
     if(data.key==="Escape"){
-      event.preventDefault?.();event.stopPropagation?.();
-      // RN Web dispatches one keyup to the active Modal. Closing on keydown
-      // would route that release to the parent after the child disappears.
+      // The focused dialog closes on the release; the Modal under it stays open.
+      closeOnEscapeRelease(event,data,()=>request("escape"));
       return;
     }
     if(data.key!=="Tab")return;

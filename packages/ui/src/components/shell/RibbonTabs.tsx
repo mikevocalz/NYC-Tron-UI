@@ -2,6 +2,7 @@ import {useRef,useLayoutEffect,type ComponentRef} from "react";
 import {I18nManager,Platform,Pressable,ScrollView,Text,View,type ViewProps} from "react-native";
 import type {Rect2D} from "../overlays/popover-position.ts";
 import {joinClasses} from "../styles.ts";
+import {accessibilityStateForRole} from "../web-aria-state.ts";
 import {MenuButton} from "./MenuButton.tsx";
 import {SplitButton} from "./SplitButton.tsx";
 import {nodeIsRTL,rovingTarget,shellKey} from "./shell-keys.ts";
@@ -73,7 +74,8 @@ export function RibbonTabs({
       onPick={item=>invoke(c.id,item)}/>;
     const toggle=c.pressed!==undefined;
     return <Pressable key={c.id} accessibilityRole="button" accessibilityLabel={c.label} disabled={disabled||c.disabled}
-      accessibilityState={{disabled:disabled||!!c.disabled,...(toggle?{selected:c.pressed}:{})}} aria-pressed={toggle?c.pressed:undefined}
+      accessibilityState={accessibilityStateForRole("button",{disabled:disabled||!!c.disabled,...(toggle?{selected:c.pressed}:{})})}
+      {...(Platform.OS==="web"&&toggle?{"aria-pressed":c.pressed}:{})}
       onPress={()=>invoke(c.id)}
       {...{className:joinClasses("min-h-11 min-w-11 flex-row items-center gap-2 px-2",
         styled&&"rounded-control focus-visible:ring-2 focus-visible:ring-focus",
