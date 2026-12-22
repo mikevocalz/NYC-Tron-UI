@@ -1,5 +1,4 @@
 using System;
-using Microsoft.UI.Dispatching;
 using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Controls;
 using Microsoft.UI.Xaml.Input;
@@ -65,7 +64,7 @@ public partial class App : Application
 
     private void AwaitReplacement(Window closed, int remaining)
     {
-        closed.DispatcherQueue.TryEnqueue(DispatcherQueuePriority.Low, () =>
+        closed.DispatcherQueue.TryEnqueue(Microsoft.UI.Dispatching.DispatcherQueuePriority.Low, () =>
         {
             Window? replacement = null;
             try
