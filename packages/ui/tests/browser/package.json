@@ -6,7 +6,7 @@
     "test": "playwright test"
   },
   "dependencies": {
-    "@expo/ui": "59.0.0",
+    "@expo/ui": "59.0.4",
     "@react-native/assets-registry": "0.88.2",
     "@tailwindcss/cli": "4.3.5",
     "axe-core": "4.14.1",

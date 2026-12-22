@@ -8,7 +8,7 @@
     "typecheck": "tsc --noEmit -p tsconfig.json"
   },
   "dependencies": {
-    "@expo/ui": "59.0.0",
+    "@expo/ui": "59.0.4",
     "@nyc-tron/core": "workspace:*",
     "@nyc-tron/expo-controls": "workspace:*",
     "@nyc-tron/panes": "workspace:*",

@@ -57,7 +57,7 @@
     }
   },
   "devDependencies": {
-    "@expo/ui": "59.0.0",
+    "@expo/ui": "59.0.4",
     "expo": "59.0.5",
     "react": "19.3.0",
     "react-dom": "19.3.0",
