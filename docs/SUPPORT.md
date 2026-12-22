@@ -257,8 +257,8 @@ ranges are unchanged. Major updates are left for a separate change.
 | uniwind | 1.14.1 | Bumped from 1.13.2. |
 | mediabunny | 1.66.8 | Bumped from 1.65.2. |
 | @tanstack/react-table | 9.3.1 | Hold 9.3.3. It was published on 2026-12-20, inside pnpm's minimum release age. |
-| Browser suites and site | | playwright 1.66.1, axe-core 4.14.1, tailwindcss and `@tailwindcss/cli` 4.3.5, iwer 2.9.2, zustand 5.1.0, Storybook 10.6.11. The site host's vite stays 8.4.4 because 8.4.5 was published on the day of this check. |
-| Storybook device app | | Expo 59.0.5, gesture handler 3.5.1, Reanimated 4.8.1, Worklets 0.14.2, react-native-svg 15.16.2, date-time picker 9.3.1, slider 5.2.2, Storybook 10.6.11, uniwind 1.14.1, zustand 5.1.0. |
+| Browser suites and site | | playwright 1.66.1, axe-core 4.14.1, tailwindcss and `@tailwindcss/cli` 4.3.5, iwer 2.9.2, zustand 5.1.0. The site host's vite stays 8.4.4 because 8.4.5 was published on the day of this check. Storybook and the site's own vite: see [Storybook 11 and Vite 8](#storybook-11-and-vite-8). |
+| Storybook device app | | Expo 59.0.5, gesture handler 3.5.1, Reanimated 4.8.1, Worklets 0.14.2, react-native-svg 15.16.2, date-time picker 9.3.1, slider 5.2.2, uniwind 1.14.1, zustand 5.1.0. Storybook: see [Storybook 11 and Vite 8](#storybook-11-and-vite-8). |
 | react-native-windows | 0.85.4 | Bumped from 0.85.0 in the RNW lane. `@react-native-community/cli` stays 20.0.0, the version RNW 0.85.4 depends on. |
 | Spark lane | | The `react-native-enriched-markdown` override moves from 1.1.1 (Spark 0.0.2's peer) to 1.2.0 (Spark 0.0.11's peer), and zustand to 5.1.0. React Native macOS 0.83.0, `expo-desktop` 1.0.6 and the 55.83.10 template stay: Spark 0.0.11 pins `expo-desktop` 1.0.6, and every template release through 55.83.15 pins React Native macOS 0.83.0. |
 
@@ -334,6 +334,39 @@ packages:
 
 The workspace lockfile keeps `@react-native/normalize-colors` 0.89.0 beside
 0.89.1: `expo-system-ui` 59.0.0, the newest SDK 59 release, pins 0.89.0 exactly.
+
+### Storybook 11 and Vite 8
+
+The site's Storybook (`website/.storybook`, built by `website/stories.mjs`)
+moves from Storybook 10.6.11 to 11.0.7 (`storybook`, `@storybook/react-vite`
+and `@storybook/addon-docs`) and its vite from 7.3.8 to 8.4.4. The on-device
+Storybook (`examples/storybook-native/app`) moves from `@storybook/react-native`
+10.7.3 to 11.0.1 with `storybook` 11.0.7. Checked against the
+[Storybook migration guide](https://storybook.js.org/docs/migration-guide),
+the [Vite 8 migration guide](https://vite.dev/guide/migration) and the
+[React Native Storybook 10 to 11 migration notes](https://github.com/storybookjs/react-native/blob/next/MIGRATION.md#from-version-10-to-11):
+
+- `storybook automigrate` found one migration, `story-sort-to-main`: the
+  sidebar order moves from `parameters.options.storySort` in `preview.tsx` to
+  `storySorts` in `main.ts`. The built index still lists NeonBlade/Index first.
+  `storybook doctor` reports no other problem.
+- The site keeps `typescript.reactDocgen: false`; its stories are prebuilt and
+  declare their own controls. Storybook 11 deprecates that option for removal
+  in Storybook 12, and its server docgen does not run with the TypeScript 7.1.2
+  npm installs for the `typescript` peer.
+- With `@storybook/addon-docs` installed, every story now shows a Code panel.
+- Vite 8 bundles with Rolldown and Oxc. The site's `viteFinal` sets only
+  `base`, `resolve.dedupe`, `resolve.alias` and `build.chunkSizeWarningLimit`,
+  none of which the migration renames. The Storybook build takes about 2 s
+  instead of 17 s and prints one `MODULE_LEVEL_DIRECTIVE` warning per
+  `"use client"` file in react-native-web, as Vite 7 did.
+- vite 8.4.5 was published on 2026-12-21, inside pnpm's minimum release age,
+  so the site pins 8.4.4 like the site host (`website/start`).
+- React Native Storybook 11 builds Controls into `@storybook/react-native`.
+  `@storybook/addon-ondevice-controls` is deprecated, so the device app drops
+  it and its `deviceAddons` entry. The date-time picker, slider and bottom
+  sheet stay: they are optional peers the built-in Controls use for native
+  pickers. `expo export` bundles the app for Android and iOS.
 
 ## Post-rc.2 dependency refresh candidate (2026-11-13)
 

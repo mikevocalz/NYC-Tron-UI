@@ -22,7 +22,6 @@ export default {
   initialGlobals:{theme:'light',preset:'classic',motion:'system'},
   parameters:{
     layout:'fullscreen', controls:{expanded:true},
-    options:{storySort:{order:['NeonBlade',['Index'],'UI',['Button']]}},
     viewport:{options:{
       phone:viewport('Phone',390,844), tablet:viewport('Portrait tablet',820,1180),
       landscape:viewport('Landscape tablet',1180,820),
