@@ -21,6 +21,12 @@
   "devDependencies": {
     "@types/react": "~19.3.0",
     "@typescript/typescript6": "6.0.2",
-    "typescript": "7.0.2"
+    "typescript": "7.0.2",
+    "@react-native/metro-config": "0.89.1",
+    "@expo/metro-runtime": "59.0.3",
+    "expo": "59.0.4",
+    "react-native": "0.89.1",
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
   }
 }

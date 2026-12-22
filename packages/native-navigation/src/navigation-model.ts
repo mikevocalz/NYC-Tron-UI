@@ -3,6 +3,7 @@ export interface NativeNavigationItem {
   readonly id: string;
   readonly label: string;
   readonly glyph?: string;
+  readonly androidDrawable?: string;
   readonly disabled?: boolean;
 }
 export function validateNavigationItems(

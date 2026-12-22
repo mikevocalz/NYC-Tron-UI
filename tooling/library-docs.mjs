@@ -74,6 +74,40 @@ function example(c,v){const snapshot=snapshots.get(v?.snapshot);const required=(
  if(c.package==='@nyc-tron/ui'&&c.symbol==='Button')code=`import { Button } from ${JSON.stringify(c.importPath)};\n\nexport default function Example() {\n  return <Button title="Hello" onPress={() => {}} />;\n}\n`;
  if(c.package==='@nyc-tron/ui'&&c.symbol==='Card')code=`import { Text } from "react-native";\nimport { Card } from ${JSON.stringify(c.importPath)};\n\nexport default function Example() {\n  return <Card><Text>App-owned content</Text></Card>;\n}\n`;
  if(c.package==='@nyc-tron/ui'&&c.symbol==='TextField')code=`import { create } from "zustand";\nimport { TextField } from ${JSON.stringify(c.importPath)};\n\nconst useDraft = create<{ value: string; setValue: (value: string) => void }>((set) => ({ value: "", setValue: (value) => set({value}) }));\nexport default function Example() {\n  const value = useDraft(s => s.value);\n  const setValue = useDraft(s => s.setValue);\n  return <TextField id="name" label="Project name" value={value} onChangeText={setValue} />;\n}\n`;
+ if(c.package==='@nyc-tron/panes'&&c.symbol==='SplitView')code=`import { Text } from "react-native";
+import { SplitView } from ${JSON.stringify(c.importPath)};
+
+// Use in an Expo Router SDK 59 layout. Content renders the active child route.
+export default function Layout() {
+  return (
+    <SplitView showInspector>
+      <SplitView.Column>
+        <Text>Projects</Text>
+      </SplitView.Column>
+      <SplitView.Content />
+      <SplitView.Inspector>
+        <Text>Project settings</Text>
+      </SplitView.Inspector>
+    </SplitView>
+  );
+}
+`;
+ if(c.package==='@nyc-tron/panes'&&c.symbol==='AdaptiveSplitView')code=`import { Text } from "react-native";
+import { AdaptiveSplitView } from ${JSON.stringify(c.importPath)};
+
+export default function Example() {
+  return (
+    <AdaptiveSplitView topColumnForCollapsing="secondary">
+      <AdaptiveSplitView.Column minWidth={240} preferredWidth={320}>
+        <Text>Projects</Text>
+      </AdaptiveSplitView.Column>
+      <AdaptiveSplitView.Content>
+        <Text>Project details</Text>
+      </AdaptiveSplitView.Content>
+    </AdaptiveSplitView>
+  );
+}
+`;
  if(c.package==='@nyc-tron/ui'&&c.symbol==='Dialog')code=`import { Text } from "react-native";
 import { create } from "zustand";
 import { Button } from "@nyc-tron/ui/components/Button";
