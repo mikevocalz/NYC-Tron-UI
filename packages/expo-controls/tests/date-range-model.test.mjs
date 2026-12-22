@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { editDateRange, isDateRange, sameDateRange } from "./date-range-model.ts";
+import { editDateRange, isDateRange, sameDateRange } from "../src/components/date-range-model.ts";
 
 const bounds = { min: "2028-02-28", max: "2028-03-02" };
 test("starting a selection stays partial until an inclusive end is selected", () => {
