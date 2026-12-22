@@ -106,15 +106,26 @@ export function ForgeIcon({
        React.createElement(IconPaths,{name,variant:"filled",color:view.color,
          size:view.size}))));
 }
-/** Accessible min-44pt hit target. Host owns selection via Zustand/other store. */
-export function ForgeIconButton({name,label,onPress,selected=false,disabled=false,
+/**
+ * Accessible min-44pt hit target. Host owns selection via Zustand/other store.
+ * Native exposes `selected` as the selected trait. ARIA allows aria-selected
+ * only on tabs, options, rows, cells and tree items, so on web a button that
+ * is passed `selected` is a toggle with aria-pressed, and one that is not
+ * passed it is a plain action button.
+ */
+export function ForgeIconButton({name,label,onPress,selected:toggled,disabled=false,
  loading=false,size="default",testID,...rest}){
  if(typeof label!=="string"||!label.trim())
    throw new TypeError("ForgeIconButton requires an accessible label");
+ const selected=toggled??false;
+ const state={disabled:disabled||loading,busy:loading};
  return React.createElement(Pressable,{
    testID,disabled:disabled||loading,onPress,
    accessibilityRole:"button",accessibilityLabel:label,
-   accessibilityState:{selected,disabled:disabled||loading,busy:loading},hitSlop:4,
+   ...(web()
+     ?{accessibilityState:state,...(toggled===undefined?{}:{"aria-pressed":selected})}
+     :{accessibilityState:{selected,...state}}),
+   hitSlop:4,
    style:{minWidth:44,minHeight:44,justifyContent:"center",alignItems:"center"}
  },({pressed})=>React.createElement(ForgeIcon,{
    ...rest,accessibilityLabel:undefined,name,selected,disabled,loading,size,pressed

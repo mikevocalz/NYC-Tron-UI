@@ -11,6 +11,7 @@ import {Modal,Platform,Pressable,View,type ViewProps} from "react-native";
 import {joinClasses} from "../styles.ts";
 import {useLocalStore} from "../useLocalStore.ts";
 import {useRestoreFocus} from "./focus-restore.ts";
+import {closeOnEscapeRelease} from "./escape-key.ts";
 import {SheetSurface,useSheet} from "./Sheet.shared.tsx";
 import {adjacentSheetSnap,nearestSheetSnap,requireSheetTitle,SHEET_HEADER_MIN,SHEET_TARGET_SIZE,sheetViewport,visibleSheetSnapHeight} from "./sheet-model.ts";
 import type {SheetProps} from "./Sheet.types.ts";
@@ -40,7 +41,7 @@ const DRAG_THRESHOLD=8;
 
 type Drag={id:number;startY:number;startHeight:number};
 
-/** Browser sheet. React Native Web's Modal owns the portal, tab trap, and Escape routing. */
+/** Browser sheet. React Native Web's Modal owns the portal and tab trap; the sheet closes on Escape itself. */
 export function Sheet(props:SheetProps){
   const model=useSheet(props);
   const {visible,index,snaps,commands,dismissSystem}=model;
@@ -135,8 +136,11 @@ export function Sheet(props:SheetProps){
       <View style={{flex:1,justifyContent:"flex-end"}} onKeyDown={event=>{
         // Portal events also bubble through their React owners. The covered
         // dialog must not trap Tab or dismiss when this sheet owns the key.
-        const {key}=(event.nativeEvent??event) as {key:string};
-        if(key==="Tab"||key==="Escape")event.stopPropagation();
+        const data=(event.nativeEvent??event) as {key:string;repeat?:boolean};
+        if(data.key==="Tab")event.stopPropagation();
+        // Stopping the keydown here also keeps it from the Modal's own
+        // document listener, so the sheet closes itself on the release.
+        else if(data.key==="Escape")closeOnEscapeRelease(event,data,dismissSystem);
       }}>
         <Pressable onPress={dismissSystem} focusable={false} aria-hidden
           style={{position:"absolute",top:0,right:0,bottom:0,left:0}} {...{className:"bg-surface-sunken opacity-80"}}/>

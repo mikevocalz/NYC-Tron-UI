@@ -20,6 +20,7 @@ const config: StorybookConfig = {
       },
       build:{chunkSizeWarningLimit:2500}
     });
-  }
+  },
+  storySorts:[{order:['NeonBlade',['Index'],'UI',['Button']]}]
 };
 export default config;
