@@ -11,5 +11,6 @@
 ### Changed
 
 - Repository CI only: the UI, overlay and spatial Chromium suites run from one workflow, `browser.yml`, with the same artifacts and release gates. Workflows no longer re-run tests that the main test list already runs, or watch feature branches that were merged in November.
+- The repository no longer installs `react-native-skia` or `expo-linear-gradient` for development or the native example; nothing in it imports them. Package peer ranges and runtime dependencies are unchanged.
 
 [2.0.0]: https://github.com/mikevocalz/NYC-Tron-UI/releases/tag/v2.0.0
