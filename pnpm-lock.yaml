@@ -549,11 +549,11 @@ importers:
         specifier: 1.0.0-nightly.145.g8bde43445887
         version: 1.0.0-nightly.145.g8bde43445887
       nitro-ui-renderer:
-        specifier: 0.3.0
-        version: 0.3.0(@types/react@19.3.4)
+        specifier: 0.7.0
+        version: 0.7.0(@types/react@19.3.4)
       nitro-ui-runtime:
-        specifier: 0.3.0
-        version: 0.3.0
+        specifier: 0.7.0
+        version: 0.7.0
       nitrogen:
         specifier: 1.0.0-nightly.145.g8bde43445887
         version: 1.0.0-nightly.145.g8bde43445887
@@ -3254,20 +3254,20 @@ packages:
   nitro-core@1.0.0-nightly.145.g8bde43445887:
     resolution: {integrity: sha512-y/KY4fE1TkavViRy7EnQ4zf4M0I6BPHokm8PDCWf02wqrpyP9h/d+mjeaMYmsYWUYZaXBqQglh2xLPeiU4fZkw==}
 
-  nitro-networking@0.3.0:
-    resolution: {integrity: sha512-sdSaHV0ey6v80WbwilxNxSdt5YtLErzzInOTjvyA0c5SXU2JJ7aG5oqTiYkz1xoDNZhxYpfYwW1RoH1jSxmVyQ==}
+  nitro-networking@0.7.0:
+    resolution: {integrity: sha512-c5K/TDcQXsYI5eK8kuor4IhWnHGUb5zNNQyZvLqSmkuMPDxbWdQ9ly58KeQrJwLgikNNtgRHjt2L0z2n8R6tlw==}
 
-  nitro-ui-core@0.3.0:
-    resolution: {integrity: sha512-YYS5Y/zgC9geXHI299I6QhCCleMZvNg/L2DJT7kSeSSLfIuWttqwqnVLFyz81HRgGdUKuEcMoJ13ES+oghDwbw==}
+  nitro-ui-core@0.7.0:
+    resolution: {integrity: sha512-JCdDT0GSrlWyC6rWbwoD4dTOVbY1NzZtmYRdtHXxUnJuPo0i2NW19oY/xWAvv7qDeQjPsD+5QCcMsIQ/CYVMXA==}
 
-  nitro-ui-layout@0.3.0:
-    resolution: {integrity: sha512-zKSXK8Svb97YZS8yFdueKotVzE4cUe0thzGr31/ZS5jdu39bf41QzwV56M+z8YRZPphbNiFxvC+zvOsnSe4Kfw==}
+  nitro-ui-layout@0.7.0:
+    resolution: {integrity: sha512-VRG/O7TruthZWvmas1WGpwMVYsj5IS89ui2pGhfxEwcC12qwRxvzBmy2kTV6BnidAWoSFdIc0gssofKHp7ikkg==}
 
-  nitro-ui-renderer@0.3.0:
-    resolution: {integrity: sha512-12FmDUAehxJqRpDS/GedThOEi7bPbEHWjJ6Lt/BpFXnBPid69xrjPyf04W1c1FohUvnYdCoKHaNsvdF3Comvjg==}
+  nitro-ui-renderer@0.7.0:
+    resolution: {integrity: sha512-/kvpmfp5hu3Y0qeb+0PgN7sfdA2ZcJV4q2QWexU8daZJgvcKIu7FrdzMuttHLpqlEf/Fe0amhXGUxGXSb8mU/Q==}
 
-  nitro-ui-runtime@0.3.0:
-    resolution: {integrity: sha512-+Sz0dsM21m+blTlVXQ9ccrFWt8S67CLLhcgXs6DXPlsLR+I+eFSukKx4UpmCXRKUctrfMdDXbRsOhwkaFROPvA==}
+  nitro-ui-runtime@0.7.0:
+    resolution: {integrity: sha512-Md5+OoN1ehub8WEpd9oR2KySNz2YuQ2L22Sze/sO+aYPfyUi6WNw10Ff4BGWOiC4nbFyOOK5JZFWpZTAZXxgwg==}
 
   nitrogen@1.0.0-nightly.145.g8bde43445887:
     resolution: {integrity: sha512-Z0BgQbbLAnvkDJZSWIYsAzU0X84IyHEULgnMSagWuZuHuzbxiUCGr7QaCsjce1f3LV/Ybelpt2dkgqTifjnaxA==}
@@ -6477,34 +6477,36 @@ snapshots:
 
   nitro-core@1.0.0-nightly.145.g8bde43445887: {}
 
-  nitro-networking@0.3.0:
+  nitro-networking@0.7.0:
     dependencies:
       event-target-shim: 5.0.1
       nitro-core: 1.0.0-nightly.145.g8bde43445887
       web-streams-polyfill: 4.2.0
 
-  nitro-ui-core@0.3.0:
+  nitro-ui-core@0.7.0:
     dependencies:
       nitro-core: 1.0.0-nightly.145.g8bde43445887
 
-  nitro-ui-layout@0.3.0: {}
+  nitro-ui-layout@0.7.0: {}
 
-  nitro-ui-renderer@0.3.0(@types/react@19.3.4):
+  nitro-ui-renderer@0.7.0(@types/react@19.3.4):
     dependencies:
       '@types/react-reconciler': 0.34.1(@types/react@19.3.4)
       nitro-core: 1.0.0-nightly.145.g8bde43445887
-      nitro-ui-layout: 0.3.0
-      nitro-ui-runtime: 0.3.0
+      nitro-ui-core: 0.7.0
+      nitro-ui-layout: 0.7.0
+      nitro-ui-runtime: 0.7.0
       react: 19.3.0
       react-reconciler: 0.34.0(react@19.3.0)
+      sf-symbols-typescript: 2.2.0
     transitivePeerDependencies:
       - '@types/react'
 
-  nitro-ui-runtime@0.3.0:
+  nitro-ui-runtime@0.7.0:
     dependencies:
       nitro-core: 1.0.0-nightly.145.g8bde43445887
-      nitro-networking: 0.3.0
-      nitro-ui-core: 0.3.0
+      nitro-networking: 0.7.0
+      nitro-ui-core: 0.7.0
 
   nitrogen@1.0.0-nightly.145.g8bde43445887:
     dependencies:

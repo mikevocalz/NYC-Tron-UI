@@ -13,11 +13,11 @@ using `@nyc-tron/panes`, `@nyc-tron/reserved-regions`,
 
 ## Requirements
 
-- NitroUI 0.3.0 (`nitro-ui-renderer@0.3.0`, `nitro-ui-cli@0.3.0`) on iOS 16+ and
+- NitroUI 0.7.0 (`nitro-ui-renderer@0.7.0`, `nitro-ui-cli@0.7.0`) on iOS 16+ and
   Android 8+ (API 26, NitroUI's floor). Hardware keys need Android 9 (API 28).
 - Pin `nitro-core` and `nitrogen` to `1.0.0-nightly.145.g8bde43445887`.
-  Override NitroUI 0.3.0’s transitive core pin in the host as shown in
-  [the example setup](../../../tooling/v2/layouts-consumer/create.sh).
+  Override NitroUI 0.7.0’s transitive core pin (`1.0.0-alpha.nightly.137`)
+  in the host as shown in [the example setup](../../../tooling/v2/layouts-consumer/create.sh).
   All native modules must resolve the same core.
 - Fold regions on iOS need the iOS 27.1 SDK and runtime
   (`UIView.reservedRegions`). Earlier SDKs compile and report no regions.
@@ -71,13 +71,13 @@ function Root() {
   Android.
 - `AccessibleView` is a NitroUI container with a label, role (`region`,
   `button`, `tab`, `header`), selection, hidden subtree and modal focus. NitroUI
-  0.3.0's `View` has none of these.
+  0.7.0's `View` has none of these.
 - Colors come from the app's `TronTheme` through `TronNitroThemeContext`, with
   Tron's neutral presets as the fallback.
 
 ## Known gaps
 
-- NitroUI 0.3.0 has no RTL layout direction and no window-level Back API
+- NitroUI 0.7.0 has no RTL layout direction and no window-level Back API
   outside its stack navigator; RTL is passed as `isRTL` and Back goes through
   `onAndroidBackPress`.
 - `accessibilityViewIsModal` and the escape gesture are iOS behaviors. On
