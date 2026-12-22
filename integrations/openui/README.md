@@ -30,7 +30,7 @@ pnpm --filter @nyc-tron/core build
 pnpm --filter @nyc-tron/ui build
 node tooling/pack-release.mjs .build/openui-preview --packages core,ui
 cd integrations/openui
-pnpm --ignore-workspace install --no-frozen-lockfile --ignore-scripts
+pnpm --ignore-workspace install --frozen-lockfile --ignore-scripts
 pnpm --ignore-workspace typecheck
 pnpm --ignore-workspace build
 pnpm --ignore-workspace test
@@ -38,9 +38,10 @@ pnpm --ignore-workspace pack --pack-destination ../../.build/openui-preview
 ```
 
 Stop if any step fails. Verify the files actually produced in
-`.build/openui-preview`; the preview's own separate dependency lock and clean
-pack/install qualification are still outstanding. This procedure is not a
-stable-release or reproducible-build claim.
+`.build/openui-preview`. The preview keeps its own `pnpm-lock.yaml`; update it
+with `pnpm --ignore-workspace install --lockfile-only` when a dependency
+changes. Installing the packed archive into a clean consumer app is still
+outstanding. This procedure is not a stable-release or reproducible-build claim.
 
 ## Install into a compatible test app
 
@@ -139,6 +140,6 @@ These are the first six deliberately narrow component contracts. Charts, data ta
 
 See [DEMO.md](DEMO.md) for a deterministic streaming fixture and manual acceptance matrix. Run `pnpm --ignore-workspace test` to exercise the real upstream parser and prompt/allowlist contract. Source tests do not establish rendered browser/native accessibility or performance.
 
-Local verification: six parser/validation/action-policy tests passed against extracted upstream 1.3.1 npm packages. Full installation and TypeScript build attempts were terminated by the task environment; the separate CI lane is intended to surface dependency/build issues. No web, simulator, physical device, native desktop, QNX or XR acceptance claim is made.
+CI verification: the OpenUI preview lane installs from the preview's lockfile with `--frozen-lockfile`, then runs TypeScript, the build, the six parser/validation/action-policy tests against the upstream 1.3.1 npm packages, and pack. No web, simulator, physical device, native desktop, QNX or XR acceptance claim is made.
 
 Upstream OpenUI is MIT licensed; this adapter imports rather than copies upstream code. The root Tron MIT license applies to the adapter.
