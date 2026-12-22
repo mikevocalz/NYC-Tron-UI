@@ -32,5 +32,6 @@ Each old name still works and points to the new one.
 - `PrecisionScrubber` replaces `NumericScrubField`.
 - `TronIcon`, `TronIconButton` and the `TronIcon*` types replace the `ForgeIcon` names. The icon `appearance` option has no effect.
 - `EmptyState` `tone`, `KeyValueList` `surface` and `ErrorMessage` `surface` have no effect.
+- The repository no longer installs `react-native-skia` or `expo-linear-gradient` for development or the native example; nothing in it imports them. Package peer ranges and runtime dependencies are unchanged.
 
 [2.0.0]: https://github.com/mikevocalz/NYC-Tron-UI/releases/tag/v2.0.0
