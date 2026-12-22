@@ -12,7 +12,8 @@ const compile=ts.transpileModule(readFileSync(path,"utf8"),{compilerOptions:{
 const node=(type,props)=>({type,props});
 const mocks={
  "@expo/ui":{Host:"Host"},
- expo:{requireNativeView:()=>"TronNavigationRailView"},
+ "react-native":{Platform:{OS:"android"}},
+ expo:{requireOptionalNativeModule:name=>name==="NYCTronNavigation"?{}:null,requireNativeView:()=>"TronNavigationRailView"},
  "react/jsx-runtime":{jsx:node},
  "./navigation-model.js":navigationModel,
 };

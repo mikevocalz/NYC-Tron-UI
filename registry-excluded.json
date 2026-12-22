@@ -539,9 +539,10 @@
       "reason": "The package ships native code. A registry add copies files; it cannot run pod install, gradle, CMake, nitrogen or a WinUI build.",
       "install": "Install @nyc-tron/native-navigation from the release tarball (README, Installing from a release), then rebuild the native app.",
       "exports": [
-        "NativeNavigationRail"
+        "NativeNavigationRail",
+        "materialRailAvailable"
       ],
-      "description": "JS-side entry of @nyc-tron/native-navigation, exports NativeNavigationRail. Backed by native code (CocoaPods 1, Gradle 1, Kotlin 2, Swift 2)."
+      "description": "JS-side entry of @nyc-tron/native-navigation, exports NativeNavigationRail, materialRailAvailable. Backed by native code (CocoaPods 1, Gradle 1, Kotlin 2, Swift 2)."
     },
     {
       "kind": "native",

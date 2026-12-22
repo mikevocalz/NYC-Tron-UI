@@ -6,7 +6,7 @@ and iOS **SwiftUI Button** controls. It uses the
 `ExpoUIView` native-view DSL, not yet-unsupported Expo Modules v2 view macros.
 
 On iOS and Android, `@nyc-tron/native-navigation/NativeNavigationRail` requires
-Expo and `@expo/ui` in an SDK 58 development app. The QNX Metro condition
+Expo and `@expo/ui` in an SDK 59 development app. The QNX Metro condition
 selects a scrollable React Native rail rendered through Qt Quick with the same
 controlled props. It needs neither Expo peer. The host supplies theme colors,
 focus traversal and the selected route. Verify keyboard activation and
@@ -17,21 +17,21 @@ RIGHT even with RTL content, per the pinned foldable layout skill.
 Web app navigation remains a header plus compact bottom tabs; the package's
 functional RN web fallback does not force a web side rail.
 
-```tsx
-import { NativeNavigationRail } from "@nyc-tron/native-navigation/NativeNavigationRail";
+Use the shared `NavigationRail` from `@nyc-tron/ui/components/NavigationRail`.
+On Android it selects this package's Compose Material 3 renderer when linked.
+Install the matching Expo UI package and rebuild the native client. Pass a drawable
+resource name with each React icon for Android. Custom React-only icons keep
+the portable renderer. The shell controls edge, header, drawer and account.
 
-// Host NavigationShell places this on the physical RIGHT.
-<NativeNavigationRail
-  items={[{id:"home",label:"Home",glyph:"⌂"},{id:"class",label:"Classes",glyph:"▤"}]}
-  selectedId={routeId}
-  onSelectionChange={navigate}
-  height={usableRailHeight}
-  activeColor={theme.colors.primary}
-  foregroundColor={theme.colors.foreground}
-  backgroundColor={theme.colors.surface}
-  indicatorColor={theme.colors.primaryContainer}
-/>;
+```tsx
+import { NavigationRail } from "@nyc-tron/ui/components/NavigationRail";
+
+<NavigationRail edge="right" alignTop style={{ width: 82, flex: 1 }}
+  items={[{id:"home",label:"Home",androidDrawable:"ic_home"}]}
+  selectedId={routeId} onSelectionChange={navigate} />
 ```
+
+The direct native entry remains available for existing integrations.
 
 ### Selected indicator
 

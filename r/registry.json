@@ -275,6 +275,11 @@
           "path": "tooling/registry/stage/packages/ui/src/components/NavigationRail.tsx",
           "type": "registry:ui",
           "target": "@components/nyc-tron/ui/components/NavigationRail.tsx"
+        },
+        {
+          "path": "tooling/registry/stage/packages/ui/src/components/android-rail.ts",
+          "type": "registry:lib",
+          "target": "@components/nyc-tron/ui/components/android-rail.ts"
         }
       ],
       "meta": {
@@ -287,6 +292,7 @@
           "NavigationShell",
           "NavigationShellProps"
         ],
+        "renderer": "Portable React Native rail. Install the package for automatic Android Compose support.",
         "packageDocs": "llms/ui-components.txt",
         "peers": {
           "react": ">=19.0.0",

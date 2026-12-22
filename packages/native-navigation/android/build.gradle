@@ -25,9 +25,13 @@ repositories {
   maven { url uri(new File(expoUiPackage, "android/local-maven-repo")) }
 }
 dependencies {
-  implementation "expo.modules.ui:expo.modules.ui:${expoUiManifest.version}"
+  if (findProject(':expo-ui') != null) {
+    implementation project(':expo-ui')
+  } else {
+    implementation "expo.modules.ui:expo.modules.ui:${expoUiManifest.version}"
+  }
   implementation 'com.facebook.react:react-android'
-  implementation 'androidx.compose.foundation:foundation-android:1.12.1'
-  implementation 'androidx.compose.ui:ui-android:1.12.1'
-  implementation 'androidx.compose.material3:material3-android:1.5.0-beta01'
+  implementation 'androidx.compose.foundation:foundation-android:1.13.0'
+  implementation 'androidx.compose.ui:ui-android:1.13.0'
+  implementation 'androidx.compose.material3:material3-android:1.5.0'
 }

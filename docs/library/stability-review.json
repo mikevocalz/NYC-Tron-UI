@@ -174,7 +174,7 @@
   },
   "note": "Stable: Button, Card and TextField in @nyc-tron/ui (root and direct import of each, six exports). Every other component export is preview, including NavigationRail and NavigationShell, which the proposal had listed as stable. This label decision is separate from archive distribution approval.",
   "v2PreviewScope": {
-    "proposalSha256": "a20389f356308e845039fedb014d9bfe10c283a7d347f1943ad456bc81501cb1",
+    "proposalSha256": "7b8caa9dff9ff9f471681cc4d26316a9014aa59c5cdcce1833c94128c553c4ec",
     "exports": [
       "@nyc-tron/expo-controls/CalendarDatePicker#CalendarDatePicker",
       "@nyc-tron/expo-controls/CalendarDatePicker#CalendarTimePicker",
@@ -225,7 +225,10 @@
       "@nyc-tron/ui/components/layout/Collapsible#Collapsible",
       "@nyc-tron/ui/components/layout/Divider#Divider",
       "@nyc-tron/ui/components/layout/SceneFrame#SceneFrame",
-      "@nyc-tron/ui/components/overlays/Lightbox#Lightbox"
+      "@nyc-tron/ui/components/overlays/Lightbox#Lightbox",
+      "@nyc-tron/panes#AdaptiveSplitView",
+      "@nyc-tron/panes/AdaptiveSplitView#AdaptiveSplitView",
+      "@nyc-tron/panes/SplitView#SplitView"
     ]
   }
 }

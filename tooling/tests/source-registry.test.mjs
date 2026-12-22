@@ -41,3 +41,14 @@ test("source copies retain licenses, attribution, and working references to pack
     }
   }
 });
+
+test("portable rail and root stay installable without loading a native bridge", () => {
+  const rail = json("r/NavigationRail.json");
+  assert.match(rail.meta.renderer, /Portable React Native/);
+  assert.ok(json("r/root.json").registryDependencies.some(name => name.endsWith("/NavigationRail")));
+  const loader = rail.files.find(file => file.path.endsWith("/android-rail.ts"));
+  assert.ok(loader);
+  assert.match(loader.content, /return null;/);
+  assert.deepEqual(unscannedModuleForms(loader.content), []);
+  assert.match(text("packages/ui/src/components/android-rail.ts"), /require\("@nyc-tron\/native-navigation\/NativeNavigationRail"\)/);
+});
