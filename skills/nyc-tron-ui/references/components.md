@@ -51,8 +51,11 @@ The import column points to the preferred path, including for root aliases.
 | `@nyc-tron/native-controls/XYPad#XYPad` | `import { XYPad } from "@nyc-tron/native-controls/XYPad";` | [XYPad](../../../llms/native-controls.txt) |
 | `@nyc-tron/native-navigation/NativeNavigationRail#NativeNavigationRail` | `import { NativeNavigationRail } from "@nyc-tron/native-navigation/NativeNavigationRail";` | [NativeNavigationRail](../../../llms/native-navigation.txt) |
 | `@nyc-tron/panes#AdaptivePaneHost` | `import { AdaptivePaneHost } from "@nyc-tron/panes/AdaptivePaneHost";` | [AdaptivePaneHost](../../../llms/panes.txt) |
+| `@nyc-tron/panes#AdaptiveSplitView` | `import { AdaptiveSplitView } from "@nyc-tron/panes/AdaptiveSplitView";` | [AdaptiveSplitView](../../../llms/panes.txt) |
 | `@nyc-tron/panes/AdaptivePaneHost#AdaptivePaneHost` | `import { AdaptivePaneHost } from "@nyc-tron/panes/AdaptivePaneHost";` | [AdaptivePaneHost](../../../llms/panes.txt) |
+| `@nyc-tron/panes/AdaptiveSplitView#AdaptiveSplitView` | `import { AdaptiveSplitView } from "@nyc-tron/panes/AdaptiveSplitView";` | [AdaptiveSplitView](../../../llms/panes.txt) |
 | `@nyc-tron/panes/SafeAreaFoldableLayout#SafeAreaFoldableLayout` | `import { SafeAreaFoldableLayout } from "@nyc-tron/panes/SafeAreaFoldableLayout";` | [SafeAreaFoldableLayout](../../../llms/panes.txt) |
+| `@nyc-tron/panes/SplitView#SplitView` | `import { SplitView } from "@nyc-tron/panes/SplitView";` | [SplitView](../../../llms/panes.txt) |
 | `@nyc-tron/reserved-regions#ReservedRegionsOverride` | `import { ReservedRegionsOverride } from "@nyc-tron/reserved-regions/ReservedRegionsOverride";` | [ReservedRegionsOverride](../../../llms/reserved-regions.txt) |
 | `@nyc-tron/reserved-regions/ReservedRegionsOverride#ReservedRegionsOverride` | `import { ReservedRegionsOverride } from "@nyc-tron/reserved-regions/ReservedRegionsOverride";` | [ReservedRegionsOverride](../../../llms/reserved-regions.txt) |
 | `@nyc-tron/spatial/SpatialEntry#SpatialEntry` | `import { SpatialEntry } from "@nyc-tron/spatial/SpatialEntry";` | [SpatialEntry](../../../llms/spatial.txt) |

@@ -3,10 +3,10 @@
   "verification": {
     "path": "website/generated/verification.json"
   },
-  "manifestSha256": "35868e25657f853e9c0c437ab6785707fcd74e5762fbc873ceced5e633e243d2",
+  "manifestSha256": "e4f14185f18157af0be7b80369071d7a1c6217ed5b8cfd5a528312ee99b93459",
   "ownerConfirmation": "confirmed",
   "source": "website/src/App.tsx",
-  "componentCount": 218,
+  "componentCount": 221,
   "components": [
     {
       "id": "@nyc-tron/expo-controls#NativeDropdown",
@@ -1298,7 +1298,7 @@
       "proposedStability": "preview",
       "example": "website/generated/examples/native-navigation-nativenavigationrail-d76a4db5d6.tsx",
       "pageSha256": "00ae70f532aba46bce681691d2e1186ab0d176d867877eae8a8310d94dd2ed86",
-      "dataSha256": "c6f319b68d2ed93c1361b5351aa5f531aeae467b89749a4dd73720d7c3771971",
+      "dataSha256": "07812be3dd61055f8f5ba3a3f69a009910b012ee279c77d40eacc7f8a3424fa7",
       "pageSourceSha256": "799a29edc4414d9d8a1c27af10dfc02a62d913a8c2f365630635f6fefca7b809",
       "exampleSha256": "eb90ba557a57c60216aeb88c7bd6aead8989bb8ee384432b8604bf287647cf2b",
       "exampleStatus": "platform example; runtime verification pending",
@@ -1327,9 +1327,37 @@
       "proposedStability": "preview",
       "example": "website/generated/examples/panes-adaptivepanehost-1b377d55d0.tsx",
       "pageSha256": "5d779826b6665c4da78bf667a8b3af95b8cf5f0a55262e71bc6f5621e00e4979",
-      "dataSha256": "e38ad3ed2cc7901220c53273578250344a207cafadd43c251d2cd2b6ca398fb5",
+      "dataSha256": "01590cf6dd255ceb85d39df4133cea5e54ef1eff5b91f5260fdbce680722b515",
       "pageSourceSha256": "799a29edc4414d9d8a1c27af10dfc02a62d913a8c2f365630635f6fefca7b809",
       "exampleSha256": "ead804f5a6acb398e41b5a628aac1ecdfe745c4baa7d4d891dc9b775a0dd2376",
+      "exampleStatus": "platform example; runtime verification pending",
+      "unresolvedExampleProps": []
+    },
+    {
+      "id": "@nyc-tron/panes#AdaptiveSplitView",
+      "importPath": "@nyc-tron/panes",
+      "symbol": "AdaptiveSplitView",
+      "route": "/components/panes-adaptivesplitview-cfcd856e8b/",
+      "page": "website/dist/components/panes-adaptivesplitview-cfcd856e8b/index.html",
+      "pageSource": "website/src/App.tsx",
+      "data": "website/dist/data/components/panes-adaptivesplitview-cfcd856e8b.json",
+      "propsSources": [
+        {
+          "snapshot": "docs/api-signatures.json",
+          "declaration": "@nyc-tron/panes/dist/components/AdaptiveSplitView.d.ts#AdaptiveSplitView"
+        }
+      ],
+      "accessibilityNotes": [
+        "Provide a meaningful accessible name for interactive content. Preserve focus order, text scaling and reduced-motion preferences.",
+        "The platform table records measured support, not screen-reader speech or physical input acceptance."
+      ],
+      "stability": "preview",
+      "proposedStability": "preview",
+      "example": "website/generated/examples/panes-adaptivesplitview-cfcd856e8b.tsx",
+      "pageSha256": "a65b933ba363b15e049ad3fe9c39555ec09f2e1dc43b7fe42f71d8d9127e44a4",
+      "dataSha256": "89979e6d26014e1c1acb09b4b4276aeb508fb126c53003b52e8b153c74321b6c",
+      "pageSourceSha256": "799a29edc4414d9d8a1c27af10dfc02a62d913a8c2f365630635f6fefca7b809",
+      "exampleSha256": "115b5d3494dbe17eaec334fa26437617cf1bbeb2bb8d7f616fade5479b91f1fe",
       "exampleStatus": "platform example; runtime verification pending",
       "unresolvedExampleProps": []
     },
@@ -1356,9 +1384,37 @@
       "proposedStability": "preview",
       "example": "website/generated/examples/panes-adaptivepanehost-863c15960c.tsx",
       "pageSha256": "5d779826b6665c4da78bf667a8b3af95b8cf5f0a55262e71bc6f5621e00e4979",
-      "dataSha256": "46e57718131c363dacef9fd0fefcf73def69cfc5f330e63f874dba8cc1835e3c",
+      "dataSha256": "c648030396f2c3652f93e10ff9e574d3c977198a72355290e81ca8964d621a96",
       "pageSourceSha256": "799a29edc4414d9d8a1c27af10dfc02a62d913a8c2f365630635f6fefca7b809",
       "exampleSha256": "17ed92dc16018d815ba5135a762195e9ad300dc3285f4406c68cd4b86603353d",
+      "exampleStatus": "platform example; runtime verification pending",
+      "unresolvedExampleProps": []
+    },
+    {
+      "id": "@nyc-tron/panes/AdaptiveSplitView#AdaptiveSplitView",
+      "importPath": "@nyc-tron/panes/AdaptiveSplitView",
+      "symbol": "AdaptiveSplitView",
+      "route": "/components/panes-adaptivesplitview-93e6cff9ad/",
+      "page": "website/dist/components/panes-adaptivesplitview-93e6cff9ad/index.html",
+      "pageSource": "website/src/App.tsx",
+      "data": "website/dist/data/components/panes-adaptivesplitview-93e6cff9ad.json",
+      "propsSources": [
+        {
+          "snapshot": "docs/api-signatures.json",
+          "declaration": "@nyc-tron/panes/dist/components/AdaptiveSplitView.d.ts#AdaptiveSplitView"
+        }
+      ],
+      "accessibilityNotes": [
+        "Provide a meaningful accessible name for interactive content. Preserve focus order, text scaling and reduced-motion preferences.",
+        "The platform table records measured support, not screen-reader speech or physical input acceptance."
+      ],
+      "stability": "preview",
+      "proposedStability": "preview",
+      "example": "website/generated/examples/panes-adaptivesplitview-93e6cff9ad.tsx",
+      "pageSha256": "a65b933ba363b15e049ad3fe9c39555ec09f2e1dc43b7fe42f71d8d9127e44a4",
+      "dataSha256": "4a841a0280b3ef8350bbb4802c3dcfc4bed80b126140367ad94c4c0e19afc2a7",
+      "pageSourceSha256": "799a29edc4414d9d8a1c27af10dfc02a62d913a8c2f365630635f6fefca7b809",
+      "exampleSha256": "e1cb9a51929b6105dd2d8fb7e9a3b10761d4eb4bad251b11b75cc8ee388652ce",
       "exampleStatus": "platform example; runtime verification pending",
       "unresolvedExampleProps": []
     },
@@ -1384,9 +1440,38 @@
       "proposedStability": "preview",
       "example": "website/generated/examples/panes-safeareafoldablelayout-603f21ca03.tsx",
       "pageSha256": "b16129e4a68a446c3252df1c39fc8ace48f5312a56782cc361509e9d502a26e9",
-      "dataSha256": "c57bd743647f48921e4c9be8855e8d55e57c7a796fe887fc81d5d7a90c42bac8",
+      "dataSha256": "345e96524a7b3a1ce86a8862d8140184db5bdd33e4fe55614dca583219f84fae",
       "pageSourceSha256": "799a29edc4414d9d8a1c27af10dfc02a62d913a8c2f365630635f6fefca7b809",
       "exampleSha256": "5995f6e45908ec7511321dd375e7eb9653e67d212eec6ebb0bc627ac3aa58094",
+      "exampleStatus": "platform example; runtime verification pending",
+      "unresolvedExampleProps": []
+    },
+    {
+      "id": "@nyc-tron/panes/SplitView#SplitView",
+      "importPath": "@nyc-tron/panes/SplitView",
+      "symbol": "SplitView",
+      "route": "/components/panes-splitview-2ea43a1d91/",
+      "page": "website/dist/components/panes-splitview-2ea43a1d91/index.html",
+      "pageSource": "website/src/App.tsx",
+      "data": "website/dist/data/components/panes-splitview-2ea43a1d91.json",
+      "propsSources": [
+        {
+          "snapshot": "docs/api-signatures.json",
+          "declaration": "@nyc-tron/panes/dist/components/SplitView.d.ts#SplitView"
+        }
+      ],
+      "accessibilityNotes": [
+        "Provide a meaningful accessible name for interactive content. Preserve focus order, text scaling and reduced-motion preferences.",
+        "The platform table records measured support, not screen-reader speech or physical input acceptance.",
+        "Source-declared roles: button. Verify the active role, name and value in the mounted host; source inspection is not assistive-technology output."
+      ],
+      "stability": "preview",
+      "proposedStability": "preview",
+      "example": "website/generated/examples/panes-splitview-2ea43a1d91.tsx",
+      "pageSha256": "a58ff28a8891d40705389575908730e772c7f27693e52fc28159efb7704174e3",
+      "dataSha256": "56bc4abbb8438dcc193eb0ebc1d7ecebdc2787590fd036212b378948eba097f7",
+      "pageSourceSha256": "799a29edc4414d9d8a1c27af10dfc02a62d913a8c2f365630635f6fefca7b809",
+      "exampleSha256": "6594f4211acb2a3ba6ff44694f5d844f21c172e42d973f400b1affa1a39171f0",
       "exampleStatus": "platform example; runtime verification pending",
       "unresolvedExampleProps": []
     },
@@ -1557,7 +1642,7 @@
       "proposedStability": "stable",
       "example": "website/generated/examples/ui-navigationrail-2327cf8240.tsx",
       "pageSha256": "63636db797e9d6be324244b7ff468cea25e037e9699241e3493934f60ee87094",
-      "dataSha256": "f065f42b8ccb63d725af8280f87ca9bfe24a36de7aa85a776448d356b5cf73e1",
+      "dataSha256": "fed658ecce8c3f6a93d9e906bc24a3bd1b00c0715299e7763a88c73c786b1298",
       "pageSourceSha256": "799a29edc4414d9d8a1c27af10dfc02a62d913a8c2f365630635f6fefca7b809",
       "exampleSha256": "44925c87feaec45656476a38128c3bc8e50e80bedd9806ce5f79edcdb4af3330",
       "exampleStatus": "interactive fixture available",
@@ -1940,7 +2025,7 @@
       "proposedStability": "stable",
       "example": "website/generated/examples/ui-navigationrail-ac84598ecb.tsx",
       "pageSha256": "63636db797e9d6be324244b7ff468cea25e037e9699241e3493934f60ee87094",
-      "dataSha256": "cb301b2f0c684410dc4796d68b6fdcca26197b29aa3265f77f32ecad030e89d3",
+      "dataSha256": "f1cc868d5f18a832a523eeb9989d4b77c618ffeadaf04e71bb978103531ddca3",
       "pageSourceSha256": "799a29edc4414d9d8a1c27af10dfc02a62d913a8c2f365630635f6fefca7b809",
       "exampleSha256": "6ca72b4fa086409c43df983f4c1f715853c383e11e73ba6a0e997f9c645e1b6a",
       "exampleStatus": "interactive fixture available",

@@ -1,12 +1,12 @@
 {
   "schemaVersion": 1,
   "sourceCommit": "6c944e66dfe7686324aa7fca9bd95ad0db1db5ff",
-  "exportProposalSha256": "4fb7effb78f9800ea8dd989f0af68844edc64872d8dc9e572ea66c5f87289bcc",
+  "exportProposalSha256": "bb7c27881cdd5a54f6afcc07aea4d75f2c464785e4145e165d8e839eb8bc16cb",
   "summary": {
-    "exports": 218,
+    "exports": 221,
     "complete": 0,
-    "open": 218,
-    "openChecks": 2075
+    "open": 221,
+    "openChecks": 2111
   },
   "components": [
     {
@@ -4696,6 +4696,60 @@
       }
     },
     {
+      "id": "@nyc-tron/panes#AdaptiveSplitView",
+      "status": "open",
+      "checks": {
+        "platforms": {
+          "status": "open",
+          "reason": "Verify pane layout on an Android foldable, iPad and web."
+        },
+        "api": {
+          "status": "open",
+          "reason": "Review the compound column, content and inspector contracts with a consuming app."
+        },
+        "states": {
+          "status": "open",
+          "reason": "Check selection and focus retention across compact and expanded layouts."
+        },
+        "sizesAndVariants": {
+          "status": "open",
+          "reason": "Measure column sizing with the keyboard open and with separating hinges."
+        },
+        "theming": {
+          "status": "open",
+          "reason": "Check light, dark and high contrast themes with app-owned content."
+        },
+        "accessibility": {
+          "status": "open",
+          "reason": "Verify screen reader traversal, focus restoration and text scaling."
+        },
+        "composition": {
+          "status": "open",
+          "reason": "Check primary and supplementary columns together with the inspector."
+        },
+        "spatial": {
+          "status": "open",
+          "reason": "Evaluate pane visibility and focus before claiming spatial support."
+        },
+        "tests": {
+          "status": "open",
+          "reason": "Collect component-specific runtime results for the supported hosts."
+        },
+        "docs": {
+          "status": "open",
+          "reason": "Collect the published documentation verification receipt for this export."
+        },
+        "kitchenSink": {
+          "status": "open",
+          "reason": "Add a runnable split layout fixture and capture its interaction results."
+        },
+        "evidence": {
+          "status": "open",
+          "reason": "Collect platform-specific evidence for this preview export."
+        }
+      }
+    },
+    {
       "id": "@nyc-tron/panes/AdaptivePaneHost#AdaptivePaneHost",
       "status": "open",
       "checks": {
@@ -4768,6 +4822,60 @@
       }
     },
     {
+      "id": "@nyc-tron/panes/AdaptiveSplitView#AdaptiveSplitView",
+      "status": "open",
+      "checks": {
+        "platforms": {
+          "status": "open",
+          "reason": "Verify pane layout on an Android foldable, iPad and web."
+        },
+        "api": {
+          "status": "open",
+          "reason": "Review the compound column, content and inspector contracts with a consuming app."
+        },
+        "states": {
+          "status": "open",
+          "reason": "Check selection and focus retention across compact and expanded layouts."
+        },
+        "sizesAndVariants": {
+          "status": "open",
+          "reason": "Measure column sizing with the keyboard open and with separating hinges."
+        },
+        "theming": {
+          "status": "open",
+          "reason": "Check light, dark and high contrast themes with app-owned content."
+        },
+        "accessibility": {
+          "status": "open",
+          "reason": "Verify screen reader traversal, focus restoration and text scaling."
+        },
+        "composition": {
+          "status": "open",
+          "reason": "Check primary and supplementary columns together with the inspector."
+        },
+        "spatial": {
+          "status": "open",
+          "reason": "Evaluate pane visibility and focus before claiming spatial support."
+        },
+        "tests": {
+          "status": "open",
+          "reason": "Collect component-specific runtime results for the supported hosts."
+        },
+        "docs": {
+          "status": "open",
+          "reason": "Collect the published documentation verification receipt for this export."
+        },
+        "kitchenSink": {
+          "status": "open",
+          "reason": "Add a runnable split layout fixture and capture its interaction results."
+        },
+        "evidence": {
+          "status": "open",
+          "reason": "Collect platform-specific evidence for this preview export."
+        }
+      }
+    },
+    {
       "id": "@nyc-tron/panes/SafeAreaFoldableLayout#SafeAreaFoldableLayout",
       "status": "open",
       "checks": {
@@ -4836,6 +4944,60 @@
             "internal/library-evidence/evidence.json",
             "internal/library-evidence/v2-packed-browser/mounts.json"
           ]
+        }
+      }
+    },
+    {
+      "id": "@nyc-tron/panes/SplitView#SplitView",
+      "status": "open",
+      "checks": {
+        "platforms": {
+          "status": "open",
+          "reason": "Verify the optional Expo Router adapter in an SDK 59 host on iOS, Android and web."
+        },
+        "api": {
+          "status": "open",
+          "reason": "Check route registration, focus and back behavior in an Expo Router project."
+        },
+        "states": {
+          "status": "open",
+          "reason": "Exercise deep links and restoration across collapse and expansion."
+        },
+        "sizesAndVariants": {
+          "status": "open",
+          "reason": "Measure column sizing with the keyboard open and with separating hinges."
+        },
+        "theming": {
+          "status": "open",
+          "reason": "Check light, dark and high contrast themes with app-owned content."
+        },
+        "accessibility": {
+          "status": "open",
+          "reason": "Verify screen reader traversal, focus restoration and text scaling."
+        },
+        "composition": {
+          "status": "open",
+          "reason": "Check nested routes with the optional Expo peer installed."
+        },
+        "spatial": {
+          "status": "open",
+          "reason": "Evaluate pane visibility and focus before claiming spatial support."
+        },
+        "tests": {
+          "status": "open",
+          "reason": "Collect component-specific runtime results for the supported hosts."
+        },
+        "docs": {
+          "status": "open",
+          "reason": "Collect the published documentation verification receipt for this export."
+        },
+        "kitchenSink": {
+          "status": "open",
+          "reason": "Add a runnable split layout fixture and capture its interaction results."
+        },
+        "evidence": {
+          "status": "open",
+          "reason": "Collect platform-specific evidence for this preview export."
         }
       }
     },

@@ -416,10 +416,15 @@ import { NavigationRail } from "@nyc-tron/ui/components/NavigationRail";
 - Also exported as: `@nyc-tron/ui#NavigationRail` (package root barrel; use the subpath import above)
 
 Props:
+- `activeColor?: string | undefined`
+- `alignTop?: boolean | undefined`
+- `backgroundColor?: string | undefined`
 - `className?: string | undefined`
 - `collapsed?: boolean | undefined`
 - `defaultSelectedId?: string | null | undefined`
 - `edge?: RailEdge | undefined`
+- `foregroundColor?: string | undefined`
+- `indicatorColor?: string | undefined`
 - `itemClassName?: string | undefined`
 - `items: readonly NavigationItem[]` (required)
 - `labelClassName?: string | undefined`

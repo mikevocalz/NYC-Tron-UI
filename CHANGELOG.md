@@ -6,7 +6,7 @@ Changes by release and migration notes.
 
 ### Added
 
-- Initial release of NYC-Tron UI. Every public component export is stable, through both the UI entry point and its individual import.
+- Initial release of NYC-Tron UI. Every public component export is stable, through both the UI entry point and its individual import, except `SplitView` and `AdaptiveSplitView` in `@nyc-tron/panes`, which are preview.
 - Choose the packages your app needs from 21 GitHub release archives, including five spatial provider packages. Check each download against `SHA256SUMS`.
 - Use the [component catalog](docs/library/README.md) to check import paths, platform coverage and evidence before choosing a component.
 - `@nyc-tron/core/binding-registry` merges the keyboard bindings of every mounted hook into one list, `@nyc-tron/core/folds` exports `NO_RESERVED_REGIONS` and `reservedRegionsEqual`, and `@nyc-tron/ui/components/forms/civil-date` validates calendar days and bounds for the calendar grid and the Expo date pickers.

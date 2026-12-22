@@ -226,5 +226,13 @@
       "@nyc-tron/windows-fluent-fabric/overlays#WindowsTooltip": "stable"
     }
   },
-  "note": "Stable: Button, Card and TextField in @nyc-tron/ui (root and direct import of each, six exports). Every other component export is preview, including NavigationRail and NavigationShell, which the proposal had listed as stable. This label decision is separate from archive distribution approval."
+  "note": "Stable: Button, Card and TextField in @nyc-tron/ui (root and direct import of each, six exports). Every other component export is preview, including NavigationRail and NavigationShell, which the proposal had listed as stable. This label decision is separate from archive distribution approval.",
+  "v2PreviewScope": {
+    "proposalSha256": "bb7c27881cdd5a54f6afcc07aea4d75f2c464785e4145e165d8e839eb8bc16cb",
+    "exports": [
+      "@nyc-tron/panes#AdaptiveSplitView",
+      "@nyc-tron/panes/AdaptiveSplitView#AdaptiveSplitView",
+      "@nyc-tron/panes/SplitView#SplitView"
+    ]
+  }
 }

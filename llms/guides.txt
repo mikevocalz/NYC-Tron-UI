@@ -262,7 +262,7 @@ Changes by release and migration notes.
 
 ### 2.0.0 - 2026-12-19: Added
 
-Initial release of NYC-Tron UI. Every public component export is stable, through both the UI entry point and its individual import.
+Initial release of NYC-Tron UI. Every public component export is stable, through both the UI entry point and its individual import, except SplitView and AdaptiveSplitView in @nyc-tron/panes, which are preview.
 
 Choose the packages your app needs from 21 GitHub release archives, including five spatial provider packages. Check each download against SHA256SUMS.
 

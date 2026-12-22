@@ -91,6 +91,40 @@ export default function Example() {
   );
 }
 `;
+ if(c.package==='@nyc-tron/panes'&&c.symbol==='SplitView')code=`import { Text } from "react-native";
+import { SplitView } from ${JSON.stringify(c.importPath)};
+
+// Use in an Expo Router SDK 59 layout. Content renders the active child route.
+export default function Layout() {
+  return (
+    <SplitView showInspector>
+      <SplitView.Column>
+        <Text>Projects</Text>
+      </SplitView.Column>
+      <SplitView.Content />
+      <SplitView.Inspector>
+        <Text>Project settings</Text>
+      </SplitView.Inspector>
+    </SplitView>
+  );
+}
+`;
+ if(c.package==='@nyc-tron/panes'&&c.symbol==='AdaptiveSplitView')code=`import { Text } from "react-native";
+import { AdaptiveSplitView } from ${JSON.stringify(c.importPath)};
+
+export default function Example() {
+  return (
+    <AdaptiveSplitView topColumnForCollapsing="secondary">
+      <AdaptiveSplitView.Column minWidth={240} preferredWidth={320}>
+        <Text>Projects</Text>
+      </AdaptiveSplitView.Column>
+      <AdaptiveSplitView.Content>
+        <Text>Project details</Text>
+      </AdaptiveSplitView.Content>
+    </AdaptiveSplitView>
+  );
+}
+`;
  if(c.package==='@nyc-tron/ui'&&c.symbol==='Dialog')code=`import { Text } from "react-native";
 import { create } from "zustand";
 import { Button } from "@nyc-tron/ui/components/Button";
