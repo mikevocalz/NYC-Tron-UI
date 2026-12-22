@@ -308,6 +308,29 @@ packages:
   adds the native `disabled` attribute; `TextInput` no longer sets
   `autocomplete="on"`; `onLayout` reports `x` and `y`. The Chromium suites are
   the check for these.
+- `accessibilityState` `selected`, `checked` and `expanded` become
+  `aria-selected`, `aria-checked` and `aria-expanded` whatever the role, and
+  `accessibilityValue.text` becomes `aria-valuetext`. ARIA allows each only on
+  some roles, so on the web the components drop a state their role cannot
+  carry (`web-aria-state.ts`) and say it the role's own way: `aria-pressed` on
+  a toggle button, `aria-current` on the current row or drawer destination,
+  and a description for the data table's sort order. iOS, Android and QNX keep
+  the full state.
+- `Modal` closes on the Escape keydown, unless the keydown was prevented, and
+  every open `Modal` listens for it (0.21 closed the active one on keyup).
+  `Dialog`, `AlertDialog`, `Lightbox`, `AnchoredPopover`, the web `Sheet` and
+  shortcut recording in `KeyboardShortcutHUD` prevent the keydown and close on
+  the release (`overlays/escape-key.ts`), so one press still closes only the
+  overlay that holds focus.
+- The `Modal` focus trap moves to the last control when a redirect lands on
+  the first one twice. `Dialog` retries its initial focus after such a
+  redirect instead of leaving a confirmation on its destructive button, and
+  still leaves focus the user moved meanwhile.
+- `Pressable` also presses `tab`, `checkbox`, `radio` and `switch` roles on the
+  Space keyup and prevents a composing key's default. The file transfer
+  checkbox and format choices ignore that keyup press, as the form toggles do,
+  and `NavigationRail` stops composing keys before React Native Web sees them.
+- A `heading` role renders an `h1` to `h6` element with no `role` attribute.
 
 The workspace lockfile keeps `@react-native/normalize-colors` 0.89.0 beside
 0.89.1: `expo-system-ui` 59.0.0, the newest SDK 59 release, pins 0.89.0 exactly.
