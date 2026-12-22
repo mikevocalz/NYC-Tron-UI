@@ -14,7 +14,7 @@ The device model and the build flavor are never read.
 
 ## Install
 
-Add the package and its config plugin to an Expo SDK 58 app:
+Add the package and its config plugin to an Expo SDK 59 app:
 
 ```json
 {

@@ -153,3 +153,33 @@ test("AssetBrowser preserves defaults and measures composed headers for offscree
   assert.throws(() => h.renderAssets({ ...props, height: 43 }), /at least 44/);
   assert.throws(() => h.renderAssets({ ...props, height: Infinity }), /at least 44/);
 });
+
+test("AssetBrowser tree exposes folder state and keeps keyboard focus distinct from selection", () => {
+  const h = harness("web");
+  let expandedIds = [];
+  const selected = [];
+  const render = () => h.renderAssets({ locationId:"place", revision:"1", path:[], selectedIds:[],
+    entries:[{id:"root",kind:"folder",name:"Folder"},{id:"child",parentId:"root",kind:"file",name:"Notes"}],
+    onOpen:()=>{}, onNavigate:()=>{}, onSelectionChange:ids=>selected.push([...ids]),
+    tree:{expandedIds,onExpandedIdsChange:ids=>{expandedIds=[...ids];}} });
+  const items = () => byType(render(),"Pressable").filter(node=>node.props.role==="treeitem");
+  const key = (row,key) => row.props.onKeyDown({key});
+  const [root] = items();
+  assert.equal(byType(render(),"FlatList")[0].props.role,"tree");
+  assert.equal(root.props["aria-expanded"],false);
+  key(root,"ArrowRight");
+  assert.deepEqual(expandedIds,["root"]);
+  const [parent,child] = items();
+  assert.equal(parent.props["aria-expanded"],true);
+  assert.equal(child.props["aria-level"],2);
+  assert.equal(child.props["aria-expanded"],undefined);
+  key(parent,"ArrowRight");
+  assert.equal(items()[1].props.tabIndex,0);
+  key(child,"ArrowLeft");
+  assert.equal(items()[0].props.tabIndex,0);
+  assert.deepEqual(selected,[]);
+  key(child," ");
+  assert.deepEqual(selected,[["child"]]);
+  parent.props.onAccessibilityAction({nativeEvent:{actionName:"toggle"}});
+  assert.equal(items().length,1);
+});

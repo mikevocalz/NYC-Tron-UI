@@ -1472,7 +1472,7 @@
         "general components"
       ],
       "dependencies": [
-        "@expo/ui@^58.0.0"
+        "@expo/ui@^59.0.0"
       ],
       "registryDependencies": [
         "@nyc-tron/styles"
@@ -1706,12 +1706,17 @@
         "general components"
       ],
       "dependencies": [
-        "@expo/ui@^58.0.0"
+        "@expo/ui@^59.0.0"
       ],
       "registryDependencies": [
         "@nyc-tron/styles"
       ],
       "files": [
+        {
+          "path": "tooling/registry/stage/packages/ui/src/components/feedback/ProgressBar.kit.tsx",
+          "type": "registry:ui",
+          "target": "@components/nyc-tron/ui/components/feedback/ProgressBar.kit.tsx"
+        },
         {
           "path": "tooling/registry/stage/packages/ui/src/components/feedback/ProgressBar.native.tsx",
           "type": "registry:ui",
@@ -1768,12 +1773,27 @@
         "general components"
       ],
       "dependencies": [
-        "@expo/ui@^58.0.0"
+        "@expo/ui@^59.0.0"
       ],
       "registryDependencies": [
         "@nyc-tron/styles"
       ],
       "files": [
+        {
+          "path": "tooling/registry/stage/packages/ui/src/components/feedback/ProgressBar.shared.tsx",
+          "type": "registry:ui",
+          "target": "@components/nyc-tron/ui/components/feedback/ProgressBar.shared.tsx"
+        },
+        {
+          "path": "tooling/registry/stage/packages/ui/src/components/feedback/ProgressBar.types.ts",
+          "type": "registry:lib",
+          "target": "@components/nyc-tron/ui/components/feedback/ProgressBar.types.ts"
+        },
+        {
+          "path": "tooling/registry/stage/packages/ui/src/components/feedback/Spinner.kit.tsx",
+          "type": "registry:ui",
+          "target": "@components/nyc-tron/ui/components/feedback/Spinner.kit.tsx"
+        },
         {
           "path": "tooling/registry/stage/packages/ui/src/components/feedback/Spinner.native.tsx",
           "type": "registry:ui",
@@ -1788,6 +1808,11 @@
           "path": "tooling/registry/stage/packages/ui/src/components/feedback/Spinner.web.tsx",
           "type": "registry:ui",
           "target": "@components/nyc-tron/ui/components/feedback/Spinner.web.tsx"
+        },
+        {
+          "path": "tooling/registry/stage/packages/ui/src/components/feedback/progress-model.ts",
+          "type": "registry:lib",
+          "target": "@components/nyc-tron/ui/components/feedback/progress-model.ts"
         }
       ],
       "meta": {
@@ -1851,13 +1876,19 @@
         "general components"
       ],
       "dependencies": [
-        "@expo/ui@^58.0.0"
+        "@expo/ui@^59.0.0"
       ],
       "registryDependencies": [
         "@nyc-tron/Button",
+        "@nyc-tron/feedback/announce",
         "@nyc-tron/styles"
       ],
       "files": [
+        {
+          "path": "tooling/registry/stage/packages/ui/src/components/feedback/Toast.kit.tsx",
+          "type": "registry:ui",
+          "target": "@components/nyc-tron/ui/components/feedback/Toast.kit.tsx"
+        },
         {
           "path": "tooling/registry/stage/packages/ui/src/components/feedback/Toast.native.tsx",
           "type": "registry:ui",
@@ -1972,13 +2003,24 @@
       "registryDependencies": [
         "@nyc-tron/files/FilePicker",
         "@nyc-tron/files/drop-model",
-        "@nyc-tron/styles"
+        "@nyc-tron/styles",
+        "@nyc-tron/useLocalStore"
       ],
       "files": [
         {
           "path": "tooling/registry/stage/packages/ui/src/components/files/DropZone.native.tsx",
           "type": "registry:ui",
           "target": "@components/nyc-tron/ui/components/files/DropZone.native.tsx"
+        },
+        {
+          "path": "tooling/registry/stage/packages/ui/src/components/files/DropZone.qnx.tsx",
+          "type": "registry:ui",
+          "target": "@components/nyc-tron/ui/components/files/DropZone.qnx.tsx"
+        },
+        {
+          "path": "tooling/registry/stage/packages/ui/src/components/files/DropZone.session.ts",
+          "type": "registry:lib",
+          "target": "@components/nyc-tron/ui/components/files/DropZone.session.ts"
         },
         {
           "path": "tooling/registry/stage/packages/ui/src/components/files/DropZone.shared.tsx",
@@ -1994,6 +2036,11 @@
           "path": "tooling/registry/stage/packages/ui/src/components/files/DropZone.web.tsx",
           "type": "registry:ui",
           "target": "@components/nyc-tron/ui/components/files/DropZone.web.tsx"
+        },
+        {
+          "path": "tooling/registry/stage/packages/ui/src/components/files/FilePicker.types.ts",
+          "type": "registry:lib",
+          "target": "@components/nyc-tron/ui/components/files/FilePicker.types.ts"
         }
       ],
       "meta": {
@@ -2289,7 +2336,7 @@
         "general components"
       ],
       "dependencies": [
-        "@expo/ui@^58.0.0"
+        "@expo/ui@^59.0.0"
       ],
       "registryDependencies": [
         "@nyc-tron/forms/choice-keys",
@@ -2674,9 +2721,15 @@
         "react-native-gesture-handler@>=3.3.0 <4"
       ],
       "registryDependencies": [
+        "@nyc-tron/gestures/PanResponderDrag",
         "@nyc-tron/gestures/drag-transport"
       ],
       "files": [
+        {
+          "path": "tooling/registry/stage/packages/ui/src/components/gestures/GestureHandlerDrag.kit.tsx",
+          "type": "registry:ui",
+          "target": "@components/nyc-tron/ui/components/gestures/GestureHandlerDrag.kit.tsx"
+        },
         {
           "path": "tooling/registry/stage/packages/ui/src/components/gestures/GestureHandlerDrag.tsx",
           "type": "registry:ui",
@@ -3426,7 +3479,7 @@
         "general components"
       ],
       "dependencies": [
-        "@expo/ui@^58.0.0"
+        "@expo/ui@^59.0.0"
       ],
       "registryDependencies": [
         "@nyc-tron/Button",
@@ -3614,7 +3667,7 @@
         "general components"
       ],
       "dependencies": [
-        "@expo/ui@^58.0.0"
+        "@expo/ui@^59.0.0"
       ],
       "registryDependencies": [
         "@nyc-tron/Button",
@@ -5395,6 +5448,7 @@
           "AssetRequest",
           "AssetSort",
           "assetDisplayName",
+          "assetTree",
           "filterAssets",
           "formatAssetBytes",
           "selectAsset"

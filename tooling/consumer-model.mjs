@@ -7,10 +7,10 @@ export function consumerDependencies(dependencies, archives, required = []) {
   for (const name of new Set([...Object.keys(result), ...required])) {
     if (!name.startsWith("@nyc-tron/")) continue;
     if (name === "@nyc-tron/windows-fluent-fabric") {
-      throw new Error("The RNW 0.85 adapter cannot enter an Expo 58 consumer");
+      throw new Error("The RNW 0.85 adapter cannot enter an Expo 59 consumer");
     }
     if (name === "@nyc-tron/macos-appkit") {
-      throw new Error("The Spark / Expo 55 AppKit adapter cannot enter an Expo 58 consumer");
+      throw new Error("The Spark / Expo 55 AppKit adapter cannot enter an Expo 59 consumer");
     }
     const archive = archives.get(name);
     if (!archive) throw new Error("Missing release tarball for consumer dependency " + name);

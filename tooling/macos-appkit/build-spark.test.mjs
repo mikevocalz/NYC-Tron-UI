@@ -15,7 +15,13 @@ const diagnostic = [
   'Spark stopped: pod install failed (exit 1).',
 ].join('\n');
 
+const noPrompt = diagnostic.replace(/fatal: unable to access .*/, "fatal: could not read Username for 'https://github.com': Device not configured");
+const interrupted = noPrompt.replace('Spark stopped:', 'fatal: expected flush after ref listing\nSpark stopped:');
+
 for (const [scenario, output, status] of [
+  ['credential prompt without interrupted listing', noPrompt, 25],
+  ['interrupted listing on another tag', interrupted.replace('v1.1.6', 'v1.1.7'), 25],
+  ['interrupted GitHub listing still verifies archive', interrupted, 1],
   ['success', 'built', 0],
   ['compiler failure', 'Swift compilation failed', 25],
   ['different tag', diagnostic.replace('v1.1.6', 'v1.1.7'), 25],

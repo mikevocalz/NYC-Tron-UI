@@ -18,6 +18,14 @@ name: Editor native draft route retention and save
           point: "93%,50%"
       - assertNotVisible:
           text: "^!, Open debugger to view warnings[.]$"
+# Let XCTest register the session digitizer on a static label before
+# sending the first action. No application action is retried.
+- runFlow:
+    when:
+      platform: iOS
+    commands:
+      - tapOn: "A personal workspace"
+      - assertVisible: "A personal workspace"
 - tapOn: "Editor"
 - assertVisible: "Quiet forms"
 - scrollUntilVisible:

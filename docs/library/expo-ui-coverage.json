@@ -3,11 +3,11 @@
   "scope": "Named component exports from the SwiftUI, Compose, universal and community public entrypoints. Default aliases and slots only accessible through a compound parent are not counted twice. A named slot export has its own row. A covered row identifies the existing owner of the core task, not a passed completeness audit.",
   "sourceFingerprintEncoding": "SHA-256 of UTF-8 source text with CRLF normalized to LF. Declaring source deltas do not measure native or transitive changes.",
   "inventories": {
-    "installed": {
+    "historical": {
       "version": "58.0.28",
       "sha256": "6bb9cfc633d4159d1d35d86b96b617f484c8a3d28ba2deac44e1ea8c2e4cdb79"
     },
-    "reference": {
+    "installed": {
       "version": "59.0.0",
       "sha256": "a84b4f23b3b742f4337ee3bcf899e62d7d4f9cbdf1c57cdaa6bbb85227c0ef9d"
     }

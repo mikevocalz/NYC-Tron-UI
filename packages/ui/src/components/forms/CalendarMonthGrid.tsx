@@ -45,9 +45,40 @@ export interface CalendarMonthGridProps {
 }
 
 type DayRef=ComponentRef<typeof Pressable>;
-const MONTH_DATE=(date:string)=>{const p=parseCivil(date)!;return new Date(Date.UTC(p.year,p.month-1,p.day,12));};
-// Formatting reads the civil date in UTC, so the label never moves a day for the device's zone.
-const format=(locale:string|undefined,options:Intl.DateTimeFormatOptions)=>new Intl.DateTimeFormat(locale,{...options,timeZone:"UTC"});
+// Hermes on QNX may be built without ICU. Keep the civil calendar usable
+// without an Intl polyfill, and avoid Date.UTC interpreting 1..99 as 1901..1999.
+const MONTH_DATE=(date:string)=>{
+  const p=parseCivil(date)!;
+  const day=new Date(0);
+  day.setUTCFullYear(p.year,p.month-1,p.day);
+  day.setUTCHours(12);
+  return day;
+};
+const months="January February March April May June July August September October November December".split(" ");
+const weekdays="Sunday Monday Tuesday Wednesday Thursday Friday Saturday".split(" ");
+function format(locale:string|undefined,options:Intl.DateTimeFormatOptions){
+  if(typeof Intl!=="undefined"&&typeof Intl.DateTimeFormat==="function"){
+    return new Intl.DateTimeFormat(locale,{...options,timeZone:"UTC",calendar:"gregory"});
+  }
+  return {format(day:Date){
+    const name=weekdays[day.getUTCDay()]!;
+    if(!options.month)return options.weekday==="narrow"?name[0]!:name;
+    const month=months[day.getUTCMonth()]!;
+    return options.day?`${name}, ${month} ${day.getUTCDate()}, ${day.getUTCFullYear()}`:`${month} ${day.getUTCFullYear()}`;
+  }};
+}
+
+// Gregorian weekdays repeat every 400 years. At the two calendar edges,
+// use a complete cycle for layout and leave out-of-range cells blank.
+function visibleWeeks(month:string,start:Weekday){
+  const delta=month.startsWith("0001")?400:month.startsWith("9999")?-400:0;
+  if(!delta)return monthMatrix(month,start);
+  const shifted=String(Number(month.slice(0,4))+delta).padStart(4,"0")+month.slice(4);
+  return monthMatrix(shifted,start).map(week=>week.map(cell=>{
+    const year=Number(cell.date.slice(0,4))-delta;
+    return {...cell,date:year<1||year>9999?"":String(year).padStart(4,"0")+cell.date.slice(4)};
+  }));
+}
 
 function Chevron({direction}:{direction:"previous"|"next"}){
   // Two border edges of a rotated square; borders survive forced colors.
@@ -84,13 +115,13 @@ export function CalendarMonthGrid({
     const target=addMonths(focused,delta);
     move(minimumDate!==undefined&&target<minimumDate?minimumDate:maximumDate!==undefined&&target>maximumDate?maximumDate:target,false);
   };
-  const previousEnabled=!disabled&&(minimumDate===undefined||monthKey(addMonths(month,-1))>=monthKey(minimumDate));
-  const nextEnabled=!disabled&&(maximumDate===undefined||monthKey(addMonths(month,1))<=monthKey(maximumDate));
+  const previousEnabled=!disabled&&month!=="0001-01-01"&&(minimumDate===undefined||monthKey(addMonths(month,-1))>=monthKey(minimumDate));
+  const nextEnabled=!disabled&&month!=="9999-12-01"&&(maximumDate===undefined||monthKey(addMonths(month,1))<=monthKey(maximumDate));
   const title=format(locale,{month:"long",year:"numeric"}).format(MONTH_DATE(month));
   const dayName=format(locale,{weekday:"long",year:"numeric",month:"long",day:"numeric"});
   const weekdayShort=format(locale,{weekday:"narrow"});
   const weekdayLong=format(locale,{weekday:"long"});
-  const matrix=monthMatrix(month,weekStartsOn);
+  const matrix=visibleWeeks(month,weekStartsOn);
   const choose=(date:string)=>{
     if(disabled||!withinBounds(date,bounds))return;
     move(date,false);
@@ -125,16 +156,17 @@ export function CalendarMonthGrid({
       </View>
       <View {...{role:Platform.OS==="web"?"grid":undefined}} aria-labelledby={titleId}>
         <View role="row" style={{flexDirection:"row"}}>
-          {matrix[0]!.map(({date})=>{
+          {matrix[1]!.map(({date})=>{
             const day=MONTH_DATE(date);
             return <View key={date} role="columnheader" aria-label={weekdayLong.format(day)} style={{flex:1,alignItems:"center",paddingVertical:4}}>
               <Text aria-hidden {...{className:"text-xs text-text-muted"}}>{weekdayShort.format(day)}</Text>
             </View>;
           })}
         </View>
-        {matrix.map(week=>(
-          <View key={week[0]!.date} role="row" style={{flexDirection:"row"}}>
-            {week.map(({date,inMonth})=>{
+        {matrix.map((week,row)=>(
+          <View key={week[0]!.date||row} role="row" style={{flexDirection:"row"}}>
+            {week.map(({date,inMonth},column)=>{
+              if(!date)return <View key={column} aria-hidden style={{flex:1,minWidth:40}}/>;
               const isSelected=date===selected;
               const isToday=date===today;
               const enabled=!disabled&&withinBounds(date,bounds);

@@ -55,7 +55,7 @@ jobs:
           retention-days: 14
           path: ${{ runner.temp }}/appkit-shared/
   native:
-    name: Spark 0.0.3 ARM64 AppKit compile and native acceptance
+    name: Spark 0.0.11 ARM64 AppKit compile and native acceptance
     needs: packages
     # GitHub's macos-15 label is ARM64; macos-15-intel is a different lane.
     # Assert the actual architecture below rather than treating the label as proof.
@@ -242,7 +242,7 @@ jobs:
           path: ${{ runner.temp }}/nyc-tron-appkit-tested-package/
 
   # Gate T4 measurement: which public @nyc-tron/ui exports build and render in
-  # the Spark 0.0.3 / React Native macOS 0.83 lane. These jobs record results
+  # the Spark 0.0.11 / React Native macOS 0.83 lane. These jobs record results
   # per export and component; a component that fails is data, not a job
   # failure. Only harness errors fail them. They do not run when the release
   # workflow calls this file, so the release gate is unchanged.
@@ -282,7 +282,7 @@ jobs:
           retention-days: 14
           path: ${{ runner.temp }}/ui-coverage-web/
   ui-coverage-macos:
-    name: UI desktop coverage in the Spark 0.0.3 AppKit lane
+    name: UI desktop coverage in the Spark 0.0.11 AppKit lane
     if: github.workflow != 'NYC-Tron release tarballs'
     needs: ui-coverage-inputs
     runs-on: macos-15

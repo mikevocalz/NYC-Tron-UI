@@ -5,6 +5,14 @@ name: Workspace pilot document round trip
     stopApp: false
 - assertVisible: "^Harbor(, unsaved changes)?$"
 - assertVisible: "Canvas edits 1"
+# Let XCTest register the session digitizer on a static label before
+# sending the first action. No application action is retried.
+- runFlow:
+    when:
+      platform: iOS
+    commands:
+      - tapOn: "Canvas edits 1"
+      - assertVisible: "Canvas edits 1"
 - tapOn: "Next workspace document"
 - assertVisible: "Studio"
 - assertVisible: "Canvas edits 0"
