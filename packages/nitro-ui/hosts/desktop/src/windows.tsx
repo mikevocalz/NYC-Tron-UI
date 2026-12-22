@@ -1,40 +1,27 @@
 import {Label as Text} from './theme.tsx'
-import {useLayoutEffect, useMemo} from 'react'
-import {ScrollView, ScrollViewContent, TapGestureRecognizer, View} from 'nitro-ui-renderer'
+import {View} from 'nitro-ui-renderer'
 import {WinControl,useWinUI,type WindowsProps} from './WinControl.tsx'
 import {KeyboardShortcuts} from './KeyboardShortcuts.ts'
-import {dispatcher,type Toolbar,type Action} from './model.ts'
+import type {Toolbar} from './model.ts'
 
-function Command({item,selected,invoke}: {item:Action,selected?:boolean,invoke:(id:string)=>void}) {
-  const tap = useMemo(() => new TapGestureRecognizer(),[])
-  useLayoutEffect(() => {
-    tap.onTap = () => invoke(item.id)
-    return () => { tap.onTap = undefined }
-  },[tap,item.id,invoke])
-  return <View gestureRecognizers={item.disabled ? [] : [tap]} layout={{padding:10}}
-    style={{opacity:item.disabled ? 0.55 : 1}}>
-    <Text fontWeight={selected ? 'bold' : 'regular'}>{item.label}</Text>
-  </View>
+// nitro-ui-windows 0.0.10 makes a tappable View a UIA Button, but not a tab stop, and it has no
+// selected state. Commands therefore render only as the bridge's ListView and CommandBar, which
+// take keyboard focus, activate with Enter or Space and report selection to Narrator. Until the
+// launch hook installs the bridge, shortcuts stay bound and the surface shows a status line.
+function Pending({title}:{title?:string}) {
+  return <View layout={{padding:10}}><Text>{(title ? title + ': ' : '') + 'loading commands'}</Text></View>
 }
 
 export function SourceList(props: WindowsProps) {
-  if (useWinUI()) return <><KeyboardShortcuts platform="windows" {...props}/><WinControl kind="list" {...props}/></>
-  const select = dispatcher(props)
-  return <ScrollView layout={{flex:1}}><ScrollViewContent>
-    <KeyboardShortcuts platform="windows" {...props}/>
-    {props.items.map(item => <Command key={item.id} item={item} selected={props.selectedId === item.id} invoke={select}/>)}
-  </ScrollViewContent></ScrollView>
+  const native = useWinUI()
+  return <><KeyboardShortcuts platform="windows" {...props}/>
+    {native ? <WinControl kind="list" {...props}/> : <Pending title={props.title}/>}</>
 }
 export function WindowToolbar(props: Toolbar & WindowsProps) {
-  if (useWinUI()) return <><KeyboardShortcuts platform="windows" {...props}/><WinControl kind="toolbar" {...props}/></>
-  const select = dispatcher(props)
-  return <View layout={{flexDirection:'row',alignItems:'center',flexWrap:'wrap'}}>
-    <KeyboardShortcuts platform="windows" {...props}/>
-    <Text layout={{flex:1}}>{props.title}</Text>
-    {props.items.map(item => <Command key={item.id} item={item} invoke={select}/>)}
-  </View>
+  const native = useWinUI()
+  return <><KeyboardShortcuts platform="windows" {...props}/>
+    {native ? <WinControl kind="toolbar" {...props}/> : <Pending title={props.title}/>}</>
 }
-
 
 export function MenuBar(props:Toolbar) {
   const native = useWinUI()

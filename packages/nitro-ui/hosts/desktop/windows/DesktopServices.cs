@@ -33,7 +33,8 @@ public static class FilePicker
     }
 }
 
-// Keep a strong reference until Closed, including when a host cancels a close.
+// Window.Closed is cancelable: a later handler can set Handled and keep the window open.
+// Keep each entry until its AppWindow is destroyed so Show, Close and CloseAll still find it.
 public sealed class WindowManager
 {
     private readonly Dictionary<string, Window> open = new(StringComparer.Ordinal);
@@ -46,7 +47,12 @@ public sealed class WindowManager
             var content = createContent();
             window = new Window { Title = title, Content = content };
             open.Add(id, window);
-            window.Closed += (_, _) => open.Remove(id);
+            var registered = window;
+            window.AppWindow.Destroying += (_, _) =>
+            {
+                if (open.TryGetValue(id, out var current) && ReferenceEquals(current, registered))
+                    open.Remove(id);
+            };
         }
         window.Activate();
         return window;

@@ -1,6 +1,7 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import {bridgeReady,subscribe,mount,listen,nextToken} from '../src/winBridge.ts'
+import {readFileSync} from 'node:fs'
 
 test('WinUI launch switches renderer and forwards the actual view and props',()=>{
   assert.equal(bridgeReady(),false)
@@ -31,4 +32,10 @@ test('commands are scoped to a mounted root and late callbacks are ignored',()=>
   remove()
   globalThis.__tronDispatch(a,'late',false)
   assert.deepEqual(events,[['delete',true]])
+})
+test('Windows commands render only as focusable native controls',()=>{
+  // A tappable NitroUI View on Windows is no tab stop and carries no selected state.
+  const source = readFileSync(new URL('../src/windows.tsx',import.meta.url),'utf8')
+  assert.doesNotMatch(source,/TapGestureRecognizer|gestureRecognizers/)
+  for (const kind of ['list','toolbar']) assert.match(source,new RegExp(`native \\? <WinControl kind="${kind}"`))
 })
