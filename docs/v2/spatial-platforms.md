@@ -87,7 +87,7 @@ session state lives in a per-instance Zustand store.
 | Check | Result | Evidence |
 | --- | --- | --- |
 | Contract, WebXR and Viro unit tests (controlled doubles) | pass | `node tooling/run-tests.mjs` |
-| Chromium (Playwright 1.62.1), no headset | `navigator.xr` present, no device: status "No headset found…", no enter button, inline Save works by pointer and keyboard, 44 px target | `packages/spatial/tests/browser`, CI workflow `spatial-browser.yml` |
+| Chromium (Playwright 1.62.1), no headset | `navigator.xr` present, no device: status "No headset found…", no enter button, inline Save works by pointer and keyboard, 44 px target | `packages/spatial/tests/browser`, CI workflow `browser.yml` (spatial harness) |
 | Chromium with Meta IWER 2.9.0 emulating a Quest 3 | enter, frames rendered with a viewer pose, `hidden` → paused, `visible` → running, keyboard exit stops frames, a session ended outside the page returns inline with a notice, inline state kept | same spec; captures in the CI artifact `spatial-browser-captures` |
 
 | visionOS provider | Expo module layer builds in a packaged Expo 58 iOS app, which on the iOS 27.1 simulator shows the inline fallback; the pure Swift layer type-checks for `arm64-apple-xros1.0`, the xrsimulator SDK and the iOS 16.4 simulator (Swift 6, Xcode 27.1); a SwiftUI visionOS host that declares all four scenes builds for `generic/platform=visionOS Simulator` | [spatial-visionos.md](spatial-visionos.md) |

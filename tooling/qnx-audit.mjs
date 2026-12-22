@@ -9,7 +9,7 @@ const root = fileURLToPath(new URL("..", import.meta.url));
 const desktop = new Set(["@nyc-tron/windows-fluent-fabric", "@nyc-tron/macos-appkit"]);
 
 export function auditQnx(directory = root) {
-  const registry = JSON.parse(readFileSync(join(directory, "registry/components.json"), "utf8"));
+  const registry = JSON.parse(readFileSync(join(directory, "agent-index/components.json"), "utf8"));
   const auditor = createSourceAuditor(directory, "qnx");
   const seen = new Set();
   const rows = registry.items.map(({ id, importPath, package: pkg, preferred }) => {

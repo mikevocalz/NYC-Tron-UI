@@ -1,5 +1,6 @@
 import type { ReactNode,Ref,ComponentRef } from "react";
 import { ActivityIndicator, Platform, Pressable, StyleSheet, Text, View, type PressableProps } from "react-native";
+import { accessibilityStateForRole } from "./web-aria-state.ts";
 import { joinClasses } from "./styles.ts";
 
 /**
@@ -96,7 +97,8 @@ export function Button({
       disabled={off}
       accessibilityRole="button"
       accessibilityLabel={rest.accessibilityLabel??title}
-      accessibilityState={{...rest.accessibilityState,disabled:off,busy:loading}}
+      // A caller's selected or checked state stays native-only on a web button (see web-aria-state.ts).
+      accessibilityState={accessibilityStateForRole(rest.role??"button",{...rest.accessibilityState,disabled:off,busy:loading})}
       aria-disabled={off}
       aria-busy={loading}
       onPress={onPress}

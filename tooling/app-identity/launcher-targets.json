@@ -11,7 +11,7 @@
    "lines": 1,
    "boxWidth": 85.0,
    "method": "Settings label ink 46.7 pt matches the system font at 12 pt (46.8 pt advance). Box: ink width of the truncated label \"NYC-TronInstr...\" (85.0 pt). Labels up to 85.7 pt advance render unchanged; \"Probe nnnnnniii\" (87.6 pt) renders tightened to 82.7 pt ink and \"Probe nnnnnnnn\" (92.7 pt) loses its space; \"NYC-Tron Instruments Demo\" (162.0 pt) truncates.",
-   "evidence": "docs/completion/evidence/t3-app-identity-20261112/ios26.5-iphone17-home-crop-89579c9.png",
+   "evidence": "internal/completion/evidence/t3-app-identity-20261112/ios26.5-iphone17-home-crop-89579c9.png",
    "ciCapture": {
     "runId": "43224655686",
     "commit": "89579c9",
@@ -32,7 +32,7 @@
    "lines": 1,
    "boxWidth": 85.0,
    "method": "\"Tron Lab\" ink 49.0 pt, the same as on iPhone, so the label uses the same 12 pt font. The long probe truncates to \"TronLabInstrum...\" with 86.5 pt of ink, one line. No tightening ladder was run on iPad, so the iPhone box (85.0 pt, below the 86.5 pt truncated ink) is enforced here too.",
-   "evidence": "docs/completion/evidence/t3-app-identity-20261112/ipados26.5-ipadpro11-home-crop-89579c9.png"
+   "evidence": "internal/completion/evidence/t3-app-identity-20261112/ipados26.5-ipadpro11-home-crop-89579c9.png"
   },
   {
    "id": "android-launcher3",
@@ -44,7 +44,7 @@
    "lines": 1,
    "boxWidth": 63.6,
    "method": "Unshrunk labels (Calendar, Camera, Clock, Contacts, Files, Gallery, Phone, Search, Settings) match Roboto at 13.9 to 14.5 dp of ink. Box: 167 px / 2.625 = 63.6 dp, the widest ink of any label, truncated (\"NYC-Tro...\", \"Probe nn...\") or shrunk. Launcher3 shrinks labels up to about 69.4 dp (\"Probe nniiii\", \"Messaging\") before truncating; the check treats any shrink as overflow.",
-   "evidence": "docs/completion/evidence/t3-app-identity-20261112/android36-launcher3-allapps-crop-89579c9.png",
+   "evidence": "internal/completion/evidence/t3-app-identity-20261112/android36-launcher3-allapps-crop-89579c9.png",
    "ciCapture": {
     "runId": "43224655686",
     "commit": "89579c9",
@@ -73,7 +73,7 @@
    "lines": 1,
    "boxWidth": 94.5,
    "method": "Untruncated labels match SF 13 pt: \"Microsoft Edge\" 92 px ink (91.9 pt advance), \"Tron\" 27 px (27.0 pt). \"Google Chrome\" (94.5 pt) renders whole; truncated labels carry 86 to 98 px of ink (\"Tron A...Demo\" 86, \"NYCTr...erence\" 90, \"Google...Testing\" 98). Box: 94.5 pt, the widest label seen unchanged. Launchpad and the Dock tooltip show the bundle file name, which Spark takes from `name`; CFBundleName and CFBundleDisplayName do not reach them (run 43246515091); the Dock shows it only as a hover tooltip with no box.",
-   "evidence": "docs/completion/evidence/t3-app-identity-20261112/macos15.8-launchpad-page2-b60fddd.png",
+   "evidence": "internal/completion/evidence/t3-app-identity-20261112/macos15.8-launchpad-page2-b60fddd.png",
    "ciCapture": {
     "runId": "43252017103",
     "commit": "b60fddd",
@@ -97,7 +97,7 @@
    "status": "not-run",
    "reason": "Captured, not measured: no Segoe UI advance table is committed (the font is not redistributable), so the check cannot measure Windows. At 89579c9 (run 43224656120) Start shows the packaged example as \"Tron WinUI\" on one line under Recommended and in the All list, after prepare-host.mjs wrote displayName into Package.appxmanifest. The short and long probe shortcuts (Start Menu .lnk files pointing at notepad.exe) did not appear in the All list, so the neighbours in the capture are system apps (Terminal, Uninstall).",
    "captured": { "runId": "43224656120", "commit": "89579c9", "os": "Windows Server 2025 Datacenter 10.0.26100, 1024x768 at 96 dpi" },
-   "evidence": "docs/completion/evidence/t3-app-identity-20261112/winserver2025-start-all-apps-89579c9.png"
+   "evidence": "internal/completion/evidence/t3-app-identity-20261112/winserver2025-start-all-apps-89579c9.png"
   },
   {
    "id": "windows-taskbar",
@@ -106,7 +106,7 @@
    "status": "not-run",
    "reason": "Captured, not measured: no Segoe UI table, and the taskbar has no fixed label box. With labels on, buttons size to their label until the bar is crowded: at 89579c9 (run 43224656120) the \"Tron WinUI\" button is 113 px wide beside \"Untitled - Notepad\" (100 px of label ink) and \"Default\"; at 18d1d4a the older title \"NYCTronWindowsExample\" was cut to 92 px of ink in a crowded bar. The label is the window title, which prepare-host.mjs now sets to displayName.",
    "captured": { "runId": "43224656120", "commit": "89579c9", "os": "Windows Server 2025 Datacenter 10.0.26100, 1024x768 at 96 dpi" },
-   "evidence": "docs/completion/evidence/t3-app-identity-20261112/winserver2025-taskbar-89579c9.png"
+   "evidence": "internal/completion/evidence/t3-app-identity-20261112/winserver2025-taskbar-89579c9.png"
   },
   {
    "id": "visionos-home",
@@ -114,7 +114,7 @@
    "surface": "visionOS Home View label",
    "status": "not-run",
    "reason": "Captured, not measured: the Home View is a perspective render with no XCUITest frames in this job, so there is no pt scale for the label ink. At 89579c9 (run 43224655686, Apple Vision Pro simulator, visionOS 26.5) the iOS simulator build installs and shows \"Tron\", \"Tron Lab\" (one line) and \"Tron Lab Instruments De...\" (truncated), icons the same size.",
-   "evidence": "docs/completion/evidence/t3-app-identity-20261112/visionos26.5-home-crop-89579c9.png"
+   "evidence": "internal/completion/evidence/t3-app-identity-20261112/visionos26.5-home-crop-89579c9.png"
   },
   {
    "id": "quest-library",

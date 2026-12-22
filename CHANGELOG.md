@@ -1,15 +1,39 @@
 # Changelog
 
+Changes by release and migration notes.
+
 ## [2.0.0] - 2026-12-19
 
 ### Added
 
-- Initial release of NYC-Tron UI. Button, Card, and TextField are stable through both the UI entry point and their individual imports. All other component exports are preview.
-- Choose the packages your app needs from 21 GitHub release archives. Check each download against `SHA256SUMS`.
-- Use the [component catalog](docs/library/README.md) to check import paths, platform coverage and evidence before choosing a preview component.
+- Initial release of NYC-Tron UI. Every public component export is stable, through both the UI entry point and its individual import.
+- Choose the packages your app needs from 21 GitHub release archives, including five spatial provider packages. Check each download against `SHA256SUMS`.
+- Use the [component catalog](docs/library/README.md) to check import paths, platform coverage and evidence before choosing a component.
+- `@nyc-tron/core/binding-registry` merges the keyboard bindings of every mounted hook into one list, `@nyc-tron/core/folds` exports `NO_RESERVED_REGIONS` and `reservedRegionsEqual`, and `@nyc-tron/ui/components/forms/civil-date` validates calendar days and bounds for the calendar grid and the Expo date pickers.
 
 ### Changed
 
+- The site guides, `llms/guides.txt` and `llms-full.txt` are generated from the Markdown guides under `docs/` (see `website/guides.mjs`), so there is one copy of each guide.
+- The agent component index moved from `registry/` to `agent-index/` (`agent-index/components.json` and `agent-index/schema.json`). Update any raw URL that pointed at `registry/components.json`.
+- `r/registry.json` is the only tracked copy of the shadcn registry index; the build input is generated during `node tooling/registry/build-registry.mjs`.
+- Build-process records (phase reports, run evidence, dated Qt reports, the Forge import lookup, old agent profiles) moved from `docs/`, `.argent/` and `.github/agents/` to `internal/`. That folder is not in any package or release archive and is left out of source downloads. Raw URLs under `docs/completion/` now live under `internal/completion/`.
+- Repository CI only: the UI, overlay and spatial Chromium suites run from one workflow, `browser.yml`, with the same artifacts and release gates. Workflows no longer re-run tests that the main test list already runs, or watch feature branches that were merged in November.
 - The repository no longer installs `react-native-skia` or `expo-linear-gradient` for development or the native example; nothing in it imports them. Package peer ranges and runtime dependencies are unchanged.
+- Development, example and test dependencies move to the newest patch or minor release on their current major, including Expo SDK 59.0.5, TypeScript 7.1.2, pnpm 12.30.1, Playwright 1.66.1 and React Native Windows 0.85.4. Package peer ranges are unchanged. [Support](docs/SUPPORT.md#dependency-refresh-2026-12-21) lists each version and every hold.
+- The browser test suites and the documentation site move to react-native-web 0.22.0, the version the kitchen sink already uses. [Support](docs/SUPPORT.md#react-native-web-022) lists what 0.22 changes here.
+- On react-native-web 0.22, web controls write only the ARIA states their role allows (`aria-pressed` for toggle buttons, `aria-current` for the current row or drawer destination), one Escape still closes only the focused dialog, popover or sheet, and a confirmation's initial focus no longer lands on its destructive button. [Support](docs/SUPPORT.md#react-native-web-022) lists each change. Native platforms are unchanged.
+- The documentation site's Storybook moves to Storybook 11 and Vite 8, and the on-device Storybook example to React Native Storybook 11, whose built-in Controls replace `@storybook/addon-ondevice-controls`. [Support](docs/SUPPORT.md#storybook-11-and-vite-8) lists the changes.
+- `@nyc-tron/nitro-layouts` builds against NitroUI 0.7.0 (`nitro-ui-renderer` and `nitro-ui-runtime`, from 0.3.0), and the layouts consumer script scaffolds a NitroUI 0.7.0 app. The workspace still resolves a single `nitro-core`, `1.0.0-nightly.145.g8bde43445887`. Its exports and generated Nitro bindings are unchanged.
+- The React Native Windows lane compiles with TypeScript 7.1.2 and the AppKit (Spark) lane with TypeScript 6.0.3, both from 5.9.3. Expo 55's CLI in the Spark lane needs the TypeScript JavaScript API, which TypeScript 7 does not have. Both lanes keep `@react-native-community/cli` 20, the major that React Native Windows 0.85.4 and `expo-desktop` 1.0.6 depend on, and stay on React Native 0.85 and 0.83 until React Native Windows and React Native macOS publish newer releases.
+- Development and example installs use `@expo/ui` 59.0.4 (from 59.0.0); peer ranges stay `^59.0.0`. The [Expo UI coverage report](docs/library/expo-ui-coverage.json) now tracks 223 exports, including its nine new Jetpack Compose exports: the modal and permanent navigation drawers, their sheets and `NavigationDrawerItem` map to `CollapsibleDrawer`; the dismissible drawer, its sheet and `ListDetailPaneScaffold` are recorded as missing; `BackHandler` is upstream host infrastructure.
+- On the web, a pressable `ListItem`, an expanded `NavigationRail` tab and an expanded `CollapsibleDrawer` destination take their accessible name from their visible text instead of an `aria-label`, so the name contains what is shown (WCAG 2.5.3 Label in Name). iOS and Android keep the explicit label, and a collapsed rail or compact drawer keeps it everywhere.
+- Keyboard focus, slider drag, anchor measuring, Qt host detection, civil-date, reserved-region and key-binding helpers that were copied between components and packages now share one implementation each. Every existing import path, export name and behaviour is unchanged.
+
+## Earlier prereleases
+
+The v1.0.0 release candidates moved the editor controls to `@nitro-forge/editor-controls` (rc.3) and shipped sixteen archives (rc.2). The [migration guide](docs/MIGRATION.md) lists the import changes.
+
+- [v1.0.0-rc.3 release](https://github.com/mikevocalz/NYC-Tron-UI/releases/tag/v1.0.0-rc.3)
+- [v1.0.0-rc.2 release](https://github.com/mikevocalz/NYC-Tron-UI/releases/tag/v1.0.0-rc.2)
 
 [2.0.0]: https://github.com/mikevocalz/NYC-Tron-UI/releases/tag/v2.0.0

@@ -1,14 +1,13 @@
-import {useLayoutEffect,useRef,type ComponentRef} from "react";
+import {useRef} from "react";
 import {I18nManager,Platform,Pressable,Text,View,type ViewProps} from "react-native";
-import {createStore,type StoreApi} from "zustand/vanilla";
 import {useStore} from "zustand";
 import {assertRange,formatStepValue,stepDecimalPlaces,type RangeConfig} from "./precision.ts";
-import {createDragController,type DragController} from "../gestures/drag-controller.ts";
 import type {DragPoint,DragTransport} from "../gestures/drag-transport.ts";
 import {PanResponderDrag} from "../gestures/PanResponderDrag.tsx";
 import {joinClasses} from "../styles.ts";
-import {nodeIsRTL,shellKey} from "./shell-keys.ts";
-import {applySliderKey,fractionOf,sliderKeyAction,valueAtOffset} from "./slider-model.ts";
+import {nodeIsRTL} from "./shell-keys.ts";
+import {applySliderKey,fractionOf,valueAtOffset} from "./slider-model.ts";
+import {useScopedValueDrag} from "./useScopedValueDrag.ts";
 import {UnitInput} from "./UnitInput.tsx";
 import type {UnitContext} from "./unit-expression.ts";
 
@@ -38,7 +37,7 @@ export interface SliderFieldProps extends Omit<ViewProps,"children">,RangeConfig
   unstyled?:boolean;
 }
 
-type Local={preview:number|undefined;track:{x:number;width:number}|undefined;focused:boolean};
+type Local={preview:number|undefined;focused:boolean};
 
 /**
  * Controlled precision slider with typed entry, reset and a bounded range.
@@ -58,72 +57,51 @@ export function SliderField({
   if(!Number.isFinite(value)||defaultValue!==undefined&&(!Number.isFinite(defaultValue)||defaultValue<min||defaultValue>max))throw new RangeError("Invalid slider value/default");
   if(!label.trim()||!scope.trim()||scope.length>512)throw new RangeError("Invalid control identity");
   const boundary=JSON.stringify([scope,revision,disabled,min,max,step,detents,value,context,unit,defaultValue]);
-  const mounted=useRef(false),gestureScope=useRef<string|null>(null);
-  const local=useRef<StoreApi<Local>|null>(null);
-  if(!local.current)local.current=createStore<Local>(()=>({preview:undefined,track:undefined,focused:false}));
-  const store=local.current;
+  const rtl=useRef(I18nManager.isRTL);
+  const pending=useRef<DragPoint|undefined>(undefined);
+  const {store,latest,target:track,geometry,allowed,drag,measure,keyDown}=useScopedValueDrag({
+    boundary,disabled,values:{boundary,value,range,disabled,onPreview,onCommit},
+    initial:():Local=>({preview:undefined,focused:false}),
+    geometry:{
+      read:(x,_y,width)=>Number.isFinite(x)&&Number.isFinite(width)&&width>0?{x,width}:undefined,
+      same:(a,b)=>a.x===b.x&&a.width===b.width,
+      measured:()=>{rtl.current=nodeIsRTL(track.current)||I18nManager.isRTL;},
+    },
+    drag:{
+      start:()=>{
+        const next=pending.current?at(pending.current):latest.current.value;
+        store.setState({preview:next});
+        latest.current.onPreview?.(next);
+      },
+      move:point=>{
+        const next=at(point);
+        if(next===store.getState().preview)return;
+        store.setState({preview:next});
+        latest.current.onPreview?.(next);
+      },
+      commit:valid=>{
+        const next=store.getState().preview;
+        store.setState({preview:undefined});
+        if(valid&&next!==undefined&&next!==latest.current.value)latest.current.onCommit(next);
+        else if(valid)latest.current.onPreview?.(latest.current.value);
+      },
+      cancel:valid=>{
+        store.setState({preview:undefined});
+        if(valid)latest.current.onPreview?.(latest.current.value);
+      },
+    },
+  });
   const preview=useStore(store,s=>s.preview);
   const focused=useStore(store,s=>s.focused);
-  const track=useRef<ComponentRef<typeof View>>(null);
-  const rtl=useRef(I18nManager.isRTL);
-  const latest=useRef({boundary,value,range,disabled,onPreview,onCommit});
-  useLayoutEffect(()=>{latest.current={boundary,value,range,disabled,onPreview,onCommit};});
-  const allowed=()=>mounted.current&&!disabled&&latest.current.boundary===boundary;
-  const validDrag=()=>mounted.current&&!latest.current.disabled&&gestureScope.current===latest.current.boundary;
-  const measure=()=>track.current?.measureInWindow?.((x,_y,width)=>{
-    if(mounted.current&&latest.current.boundary===boundary&&Number.isFinite(x)&&Number.isFinite(width)&&width>0){const before=store.getState().track;if(before&&(before.x!==x||before.width!==width))controller.current?.cancel();store.setState({track:{x,width}});}
-    rtl.current=nodeIsRTL(track.current)||I18nManager.isRTL;
-  });
   const at=(point:DragPoint)=>{
-    const t=store.getState().track;
+    const t=geometry.current;
     return t?valueAtOffset(point.x-t.x,t.width,latest.current.range,rtl.current):latest.current.value;
   };
-  const pending=useRef<DragPoint|undefined>(undefined);
-  const controller=useRef<DragController|null>(null);
-  if(!controller.current)controller.current=createDragController({
-    disabled:()=>!mounted.current||!!latest.current.disabled,
-    start:()=>{gestureScope.current=latest.current.boundary;
-      const next=pending.current?at(pending.current):latest.current.value;
-      store.setState({preview:next});
-      latest.current.onPreview?.(next);
-    },
-    move:point=>{
-      if(!validDrag())return;
-      const next=at(point);
-      if(next===store.getState().preview)return;
-      store.setState({preview:next});
-      latest.current.onPreview?.(next);
-    },
-    commit:()=>{
-      const valid=validDrag();gestureScope.current=null;
-      const next=store.getState().preview;
-      store.setState({preview:undefined});
-      if(valid&&next!==undefined&&next!==latest.current.value)latest.current.onCommit(next);
-      else if(valid)latest.current.onPreview?.(latest.current.value);
-    },
-    cancel:()=>{
-      const valid=validDrag();gestureScope.current=null;
-      store.setState({preview:undefined});
-      if(valid)latest.current.onPreview?.(latest.current.value);
-    },
-  });
-  const drag=controller.current;
-  useLayoutEffect(()=>{mounted.current=true;return()=>{mounted.current=false;gestureScope.current=null;drag.cancel();};},[drag]);
-  useLayoutEffect(()=>{drag.cancel();measure();},[boundary,drag]);
 
   const shown=preview??value;
   const fraction=fractionOf(shown,range);
   const commit=(next:number)=>{if(allowed()&&next!==latest.current.value)latest.current.onCommit(next);};
-  const onKeyDown=(event:unknown)=>{
-    if(!allowed())return;
-    const k=shellKey(event);
-    if(k.key==="Escape"){drag.cancel();return;}
-    if(k.ctrlKey||k.metaKey)return;
-    const action=sliderKeyAction(k.key,{rtl:nodeIsRTL(k.target)||I18nManager.isRTL,shift:k.shiftKey,alt:k.altKey});
-    if(!action)return;
-    k.preventDefault();
-    commit(applySliderKey(value,action,range));
-  };
+  const onKeyDown=keyDown(action=>commit(applySliderKey(value,action,range)),{flipInRTL:true});
   const text=formatStepValue(shown,step)+(unit??"");
   const canReset=defaultValue!==undefined&&defaultValue!==value;
   return <View {...rest} {...{className:joinClasses("gap-1",className)}} style={[{opacity:disabled?0.5:1},style]}>

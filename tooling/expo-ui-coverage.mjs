@@ -7,7 +7,7 @@ const root = fileURLToPath(new URL('..', import.meta.url));
 // Historical diff data only. Never install a second SDK for this report.
 const baselineVersion = '58.0.28';
 const baselineDigest = '6bb9cfc633d4159d1d35d86b96b617f484c8a3d28ba2deac44e1ea8c2e4cdb79';
-const sdk59 = '59.0.0';
+const sdk59 = '59.0.4';
 const compare = (a, b) => a < b ? -1 : a > b ? 1 : 0;
 const json = path => JSON.parse(readFileSync(path, 'utf8'));
 const fail = message => { throw new Error('Expo UI coverage: ' + message); };
@@ -166,7 +166,7 @@ export function referenceFromCoverage(report, expectedDigest, version = sdk59) {
 
 // Pin the source-based SDK 59 inventory so normal verification only needs the
 // supported workspace install. Qualifying a different SDK updates this pin.
-const referenceDigest = 'a84b4f23b3b742f4337ee3bcf899e62d7d4f9cbdf1c57cdaa6bbb85227c0ef9d';
+const referenceDigest = 'bafc1786118627916b7e4239c5227ed02669a3651389a18a305c41887555146a';
 
 if (isMainModule(import.meta.url)) {
   const args = process.argv.slice(2);

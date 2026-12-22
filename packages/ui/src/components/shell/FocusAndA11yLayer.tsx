@@ -2,6 +2,7 @@ import {createContext,use,useEffect,useMemo,useRef,type ReactNode} from "react";
 import {AccessibilityInfo,Platform,Text,View} from "react-native";
 import {createStore,type StoreApi} from "zustand/vanilla";
 import {useStore} from "zustand";
+import {isQtHost} from "../platform-host.ts";
 import {initialA11yState,modalityAfterKey,queueAnnouncement,type A11yPreferences,type A11yState,type Politeness} from "./a11y-model.ts";
 
 export type {A11yPreferences,InputModality,Politeness} from "./a11y-model.ts";
@@ -66,7 +67,7 @@ export function FocusAndA11yLayer({children,initial}:FocusAndA11yLayerProps){
     // Other platforms retain their existing rejected-read fallback.
     const read=(query:()=>Promise<boolean>|undefined,receive:(value:boolean)=>void)=>{
       try{query()?.then(receive,error=>{
-        if(alive&&(String(Platform.OS)==="qnx"||String(Platform.OS)==="marathon")&&!unavailableQtPreference(error))store.setState({readFailure:{error}});
+        if(alive&&isQtHost()&&!unavailableQtPreference(error))store.setState({readFailure:{error}});
       });}catch(error){if(!unavailableQtPreference(error))fail(error);}
     };
     const listen=(event:"reduceMotionChanged"|"screenReaderChanged"|"darkerSystemColorsChanged"|"highTextContrastChanged",receive:(value:boolean)=>void)=>{
@@ -82,7 +83,7 @@ export function FocusAndA11yLayer({children,initial}:FocusAndA11yLayerProps){
       read(()=>AccessibilityInfo.isDarkerSystemColorsEnabled(),v=>set({highContrast:v}));
       listen("darkerSystemColorsChanged",v=>set({highContrast:!!v}));
     }
-    if(Platform.OS==="android"||String(Platform.OS)==="qnx"||String(Platform.OS)==="marathon"){
+    if(Platform.OS==="android"||isQtHost()){
       read(()=>AccessibilityInfo.isHighTextContrastEnabled(),v=>set({highContrast:v}));
       listen("highTextContrastChanged",v=>set({highContrast:!!v}));
     }

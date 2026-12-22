@@ -28,38 +28,6 @@ on:
       - "packages/ui/**"
       - "pnpm-workspace.yaml"
       - "pnpm-lock.yaml"
-  push:
-    branches:
-      - "feat/audiokit-native-instruments-2026-11-04"
-      - "feat/native-charts-20261105"
-      - "feat/native-expo-navigation-rail-20261105"
-    paths:
-      - "packages/native-controls/**"
-      - "packages/native-navigation/**"
-      - "packages/reserved-regions/**"
-      - "packages/hardware-keys/**"
-      - "packages/platform-services/**"
-      - "packages/core/**"
-      - "packages/native-charts/**"
-      - "examples/native-instruments/**"
-      - "examples/native-feel/**"
-      - "tooling/consumer*"
-      - "tooling/consumer-fixtures/**"
-      - "tooling/pack-release.mjs"
-      - "tooling/workspace-pack-artifact.mjs"
-      - "tooling/tests/workspace-pack-artifact.test.mjs"
-      - "tooling/native/**"
-      - "tooling/app-identity/**"
-      - "tooling/tests/media-acceptance.test.mjs"
-      - "tooling/tests/native-ui-acceptance.test.mjs"
-      - "tooling/tests/native-ui-transport.test.mjs"
-      - "tooling/tests/native-artifact.test.mjs"
-      - "tooling/tests/metro-warmup.test.mjs"
-      - ".github/workflows/native-controls-port.yml"
-      - "packages/expo-controls/**"
-      - "packages/ui/**"
-      - "pnpm-workspace.yaml"
-      - "pnpm-lock.yaml"
   workflow_dispatch:
   # The release calls this exact workflow at the same candidate commit.
   workflow_call:
@@ -87,25 +55,15 @@ jobs:
           node-version: "24.19.0"
       - run: corepack enable
       - run: corepack pnpm install --frozen-lockfile
-      - run: node --test packages/native-controls/tests/*.test.mjs packages/native-navigation/tests/*.test.mjs
-      - run: node --test packages/reserved-regions/tests/*.test.mjs
-      - run: node --experimental-strip-types --test packages/hardware-keys/tests/*.test.mjs
-      - run: node --experimental-strip-types --test packages/platform-services/tests/*.test.mjs
-      - run: node --experimental-strip-types --test tooling/tests/media-acceptance.test.mjs
-      - run: node --test tooling/tests/native-ui-acceptance.test.mjs tooling/tests/workspace-evidence.test.mjs
-      - run: node --test tooling/tests/native-ui-transport.test.mjs
-      - run: node --test tooling/tests/native-artifact.test.mjs
-      - run: node --test tooling/tests/metro-warmup.test.mjs
-      - run: node --test tooling/tests/workspace-pack-artifact.test.mjs tooling/tests/consumer-release.test.mjs
-      - run: node --experimental-strip-types --test packages/native-charts/tests/*.test.mjs
+      # The package and tooling tests for these packages are in the root test
+      # list (tooling/test-files.mjs), which ci.yml runs on every pull request
+      # and release.yml runs through ci.yml.
       - run: corepack pnpm --dir packages/native-controls typecheck
       - run: corepack pnpm --dir packages/native-navigation typecheck
       - run: corepack pnpm --dir packages/native-charts typecheck
       # Exports resolve to dist, and the example also renders @nyc-tron/expo-controls
       # and @nyc-tron/ui, so build the whole workspace before typechecking it.
       - run: corepack pnpm build
-      - run: corepack pnpm --dir packages/native-controls build
-      - run: corepack pnpm --dir packages/native-navigation build
       - run: corepack pnpm --dir examples/native-instruments typecheck
       - name: Pack the exact workspace packages once for native acceptance
         run: node tooling/pack-release.mjs "$RUNNER_TEMP/nyc-tron-packs"

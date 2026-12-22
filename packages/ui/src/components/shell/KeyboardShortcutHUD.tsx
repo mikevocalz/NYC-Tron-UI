@@ -4,6 +4,7 @@ import {createStore,type StoreApi} from "zustand/vanilla";
 import {useStore} from "zustand";
 import {placePopover,hasUsableRegion,type Rect2D} from "../overlays/popover-position.ts";
 import {useRestoreFocus} from "../overlays/focus-restore.ts";
+import {closeOnEscapeRelease} from "../overlays/escape-key.ts";
 import {joinClasses} from "../styles.ts";
 import {InspectorSearch} from "./InspectorSearch.tsx";
 import {matchesQuery} from "./inspector-model.ts";
@@ -109,10 +110,14 @@ export function KeyboardShortcutHUD({
   };
   const record=(id:string)=>(event:unknown)=>{
     const k=shellKey(event);
+    // Plain Escape cancels recording, not the whole sheet: the sheet's Modal
+    // skips the prevented keydown and recording stops on the release.
+    if(k.key==="Escape"&&!k.ctrlKey&&!k.metaKey&&!k.altKey&&!k.shiftKey){
+      const n=(event as {nativeEvent?:{repeat?:boolean};repeat?:boolean});
+      closeOnEscapeRelease(k,n.nativeEvent??n,stop);
+      return;
+    }
     k.preventDefault();k.stopPropagation();
-    // Plain Escape cancels recording through the Modal's onRequestClose, which React Native
-    // Web fires on keyup; stopping here would let that keyup close the whole sheet.
-    if(k.key==="Escape"&&!k.ctrlKey&&!k.metaKey&&!k.altKey&&!k.shiftKey)return;
     take(id,{key:k.key,ctrlKey:k.ctrlKey,metaKey:k.metaKey,altKey:k.altKey,shiftKey:k.shiftKey});
   };
   // Native recording: the hardware source owns the keys while a row records. A plain

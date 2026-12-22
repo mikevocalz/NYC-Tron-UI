@@ -116,6 +116,9 @@
             "ModelHandoffParams": [
               "@nyc-tron/core/dist/spatial-interactions.d.ts#ModelHandoffParams"
             ],
+            "NO_RESERVED_REGIONS": [
+              "@nyc-tron/core/dist/folds.d.ts#NO_RESERVED_REGIONS"
+            ],
             "NativePlatform": [
               "@nyc-tron/core/dist/navigation.d.ts#NativePlatform"
             ],
@@ -296,6 +299,9 @@
             "rayPlaneHit": [
               "@nyc-tron/core/dist/spatial-interactions.d.ts#rayPlaneHit"
             ],
+            "reservedRegionsEqual": [
+              "@nyc-tron/core/dist/folds.d.ts#reservedRegionsEqual"
+            ],
             "resolveNavigationShell": [
               "@nyc-tron/core/dist/navigation.d.ts#resolveNavigationShell"
             ],
@@ -377,6 +383,30 @@
           }
         }
       ],
+      "./binding-registry": [
+        {
+          "target": "./dist/binding-registry.d.ts",
+          "conditions": {
+            "types": "./dist/binding-registry.d.ts",
+            "react-native": "./dist/binding-registry.js",
+            "default": "./dist/binding-registry.js"
+          },
+          "symbols": {
+            "BindingRegistration": [
+              "@nyc-tron/core/dist/binding-registry.d.ts#BindingRegistration"
+            ],
+            "BindingRegistry": [
+              "@nyc-tron/core/dist/binding-registry.d.ts#BindingRegistry"
+            ],
+            "KeyedBinding": [
+              "@nyc-tron/core/dist/binding-registry.d.ts#KeyedBinding"
+            ],
+            "createBindingRegistry": [
+              "@nyc-tron/core/dist/binding-registry.d.ts#createBindingRegistry"
+            ]
+          }
+        }
+      ],
       "./folds": [
         {
           "target": "./dist/folds.d.ts",
@@ -403,6 +433,9 @@
             ],
             "FoldState": [
               "@nyc-tron/core/dist/folds.d.ts#FoldState"
+            ],
+            "NO_RESERVED_REGIONS": [
+              "@nyc-tron/core/dist/folds.d.ts#NO_RESERVED_REGIONS"
             ],
             "Rect": [
               "@nyc-tron/core/dist/folds.d.ts#Rect"
@@ -448,6 +481,9 @@
             ],
             "foldPostureFromRegions": [
               "@nyc-tron/core/dist/folds.d.ts#foldPostureFromRegions"
+            ],
+            "reservedRegionsEqual": [
+              "@nyc-tron/core/dist/folds.d.ts#reservedRegionsEqual"
             ],
             "resolveTrailingInspectorLayout": [
               "@nyc-tron/core/dist/folds.d.ts#resolveTrailingInspectorLayout"
@@ -5481,6 +5517,42 @@
           }
         }
       ],
+      "./components/forms/civil-date": [
+        {
+          "target": "./dist/components/forms/civil-date.d.ts",
+          "conditions": {
+            "types": "./dist/components/forms/civil-date.d.ts",
+            "react-native": "./dist/components/forms/civil-date.js",
+            "default": "./dist/components/forms/civil-date.js"
+          },
+          "symbols": {
+            "CivilBounds": [
+              "@nyc-tron/ui/dist/components/forms/civil-date.d.ts#CivilBounds"
+            ],
+            "CivilParts": [
+              "@nyc-tron/ui/dist/components/forms/civil-date.d.ts#CivilParts"
+            ],
+            "assertCivilBounds": [
+              "@nyc-tron/ui/dist/components/forms/civil-date.d.ts#assertCivilBounds"
+            ],
+            "daysInMonth": [
+              "@nyc-tron/ui/dist/components/forms/civil-date.d.ts#daysInMonth"
+            ],
+            "isCivilDay": [
+              "@nyc-tron/ui/dist/components/forms/civil-date.d.ts#isCivilDay"
+            ],
+            "isLeapYear": [
+              "@nyc-tron/ui/dist/components/forms/civil-date.d.ts#isLeapYear"
+            ],
+            "parseCivil": [
+              "@nyc-tron/ui/dist/components/forms/civil-date.d.ts#parseCivil"
+            ],
+            "withinCivilBounds": [
+              "@nyc-tron/ui/dist/components/forms/civil-date.d.ts#withinCivilBounds"
+            ]
+          }
+        }
+      ],
       "./components/forms/option-groups": [
         {
           "target": "./dist/components/forms/option-groups.d.ts",
@@ -8588,6 +8660,36 @@
         "typescript@6.0.3/lib/lib.es5.d.ts#Readonly"
       ]
     },
+    "@nyc-tron/core/dist/binding-registry.d.ts#BindingRegistration": {
+      "signatures": [
+        "export interface BindingRegistration {\n    remove(): void;\n}"
+      ],
+      "references": []
+    },
+    "@nyc-tron/core/dist/binding-registry.d.ts#BindingRegistry": {
+      "signatures": [
+        "export interface BindingRegistry<T extends KeyedBinding> {\n    register(bindings: readonly T[]): BindingRegistration;\n}"
+      ],
+      "references": [
+        "@nyc-tron/core/dist/binding-registry.d.ts#BindingRegistration",
+        "@nyc-tron/core/dist/binding-registry.d.ts#KeyedBinding"
+      ]
+    },
+    "@nyc-tron/core/dist/binding-registry.d.ts#KeyedBinding": {
+      "signatures": [
+        "export interface KeyedBinding {\n    readonly binding: string;\n}"
+      ],
+      "references": []
+    },
+    "@nyc-tron/core/dist/binding-registry.d.ts#createBindingRegistry": {
+      "signatures": [
+        "export declare function createBindingRegistry<T extends KeyedBinding>(push: (bindings: T[]) => void): BindingRegistry<T>;"
+      ],
+      "references": [
+        "@nyc-tron/core/dist/binding-registry.d.ts#BindingRegistry",
+        "@nyc-tron/core/dist/binding-registry.d.ts#KeyedBinding"
+      ]
+    },
     "@nyc-tron/core/dist/folds.d.ts#FoldFeature": {
       "signatures": [
         "export interface FoldFeature {\n    readonly bounds: Rect;\n    readonly orientation: \"vertical\" | \"horizontal\";\n    readonly separating: boolean;\n    readonly occlusion: \"none\" | \"full\";\n}"
@@ -8630,6 +8732,14 @@
         "export type FoldState = \"flat\" | \"halfOpened\";"
       ],
       "references": []
+    },
+    "@nyc-tron/core/dist/folds.d.ts#NO_RESERVED_REGIONS": {
+      "signatures": [
+        "export declare const NO_RESERVED_REGIONS: readonly ReservedRegion[];"
+      ],
+      "references": [
+        "@nyc-tron/core/dist/folds.d.ts#ReservedRegion"
+      ]
     },
     "@nyc-tron/core/dist/folds.d.ts#Rect": {
       "signatures": [
@@ -8749,6 +8859,14 @@
       ],
       "references": [
         "@nyc-tron/core/dist/folds.d.ts#FoldPosture",
+        "@nyc-tron/core/dist/folds.d.ts#ReservedRegion"
+      ]
+    },
+    "@nyc-tron/core/dist/folds.d.ts#reservedRegionsEqual": {
+      "signatures": [
+        "export declare function reservedRegionsEqual(a: readonly ReservedRegion[], b: readonly ReservedRegion[]): boolean;"
+      ],
+      "references": [
         "@nyc-tron/core/dist/folds.d.ts#ReservedRegion"
       ]
     },
@@ -9939,9 +10057,9 @@
       ],
       "references": [
         "@nyc-tron/expo-controls/dist/components/CalendarDatePicker.types.d.ts#CalendarDatePickerProps",
-        "@types/react@19.3.0/index.d.ts#$module",
-        "@types/react@19.3.0/index.d.ts#React.JSX",
-        "@types/react@19.3.0/index.d.ts#React.JSX.Element"
+        "@types/react@19.3.4/index.d.ts#$module",
+        "@types/react@19.3.4/index.d.ts#React.JSX",
+        "@types/react@19.3.4/index.d.ts#React.JSX.Element"
       ]
     },
     "@nyc-tron/expo-controls/dist/components/CalendarDatePicker.web.d.ts#CalendarTimePicker": {
@@ -9950,9 +10068,9 @@
       ],
       "references": [
         "@nyc-tron/expo-controls/dist/components/CalendarDatePicker.types.d.ts#CalendarTimePickerProps",
-        "@types/react@19.3.0/index.d.ts#$module",
-        "@types/react@19.3.0/index.d.ts#React.JSX",
-        "@types/react@19.3.0/index.d.ts#React.JSX.Element"
+        "@types/react@19.3.4/index.d.ts#$module",
+        "@types/react@19.3.4/index.d.ts#React.JSX",
+        "@types/react@19.3.4/index.d.ts#React.JSX.Element"
       ]
     },
     "@nyc-tron/expo-controls/dist/components/CalendarDateRangePicker.shared.d.ts#CalendarDateRangePickerProps": {
@@ -9971,10 +10089,10 @@
       "references": [
         "@nyc-tron/expo-controls/dist/components/CalendarDatePicker.types.d.ts#CalendarDatePickerProps",
         "@nyc-tron/expo-controls/dist/components/CalendarDateRangePicker.shared.d.ts#CalendarDateRangePickerProps",
-        "@types/react@19.3.0/index.d.ts#$module",
-        "@types/react@19.3.0/index.d.ts#React.ComponentType",
-        "@types/react@19.3.0/index.d.ts#React.JSX",
-        "@types/react@19.3.0/index.d.ts#React.JSX.Element"
+        "@types/react@19.3.4/index.d.ts#$module",
+        "@types/react@19.3.4/index.d.ts#React.ComponentType",
+        "@types/react@19.3.4/index.d.ts#React.JSX",
+        "@types/react@19.3.4/index.d.ts#React.JSX.Element"
       ]
     },
     "@nyc-tron/expo-controls/dist/components/CalendarDateRangePicker.web.d.ts#CalendarDateRangePicker": {
@@ -9987,9 +10105,9 @@
         "@nyc-tron/expo-controls/dist/components/date-range-model.d.ts#CivilDateRange",
         "@nyc-tron/expo-controls/dist/components/date-range-model.d.ts#DateRangePreset",
         "@nyc-tron/expo-controls/dist/components/date-range-model.d.ts#DateRangeValue",
-        "@types/react@19.3.0/index.d.ts#$module",
-        "@types/react@19.3.0/index.d.ts#React.JSX",
-        "@types/react@19.3.0/index.d.ts#React.JSX.Element"
+        "@types/react@19.3.4/index.d.ts#$module",
+        "@types/react@19.3.4/index.d.ts#React.JSX",
+        "@types/react@19.3.4/index.d.ts#React.JSX.Element"
       ]
     },
     "@nyc-tron/expo-controls/dist/components/ContextMenu.types.d.ts#ContextMenuProps": {
@@ -9998,7 +10116,7 @@
       ],
       "references": [
         "@nyc-tron/expo-controls/dist/components/menu-model.d.ts#TronMenuAction",
-        "@types/react@19.3.0/index.d.ts#React.ReactNode"
+        "@types/react@19.3.4/index.d.ts#React.ReactNode"
       ]
     },
     "@nyc-tron/expo-controls/dist/components/ContextMenu.web.d.ts#ContextMenu": {
@@ -10007,9 +10125,9 @@
       ],
       "references": [
         "@nyc-tron/expo-controls/dist/components/ContextMenu.types.d.ts#ContextMenuProps",
-        "@types/react@19.3.0/index.d.ts#$module",
-        "@types/react@19.3.0/index.d.ts#React.JSX",
-        "@types/react@19.3.0/index.d.ts#React.JSX.Element"
+        "@types/react@19.3.4/index.d.ts#$module",
+        "@types/react@19.3.4/index.d.ts#React.JSX",
+        "@types/react@19.3.4/index.d.ts#React.JSX.Element"
       ]
     },
     "@nyc-tron/expo-controls/dist/components/NativeActionMenu.types.d.ts#NativeActionMenuProps": {
@@ -10018,7 +10136,7 @@
       ],
       "references": [
         "@nyc-tron/expo-controls/dist/components/menu-model.d.ts#TronMenuAction",
-        "@types/react@19.3.0/index.d.ts#React.ReactNode"
+        "@types/react@19.3.4/index.d.ts#React.ReactNode"
       ]
     },
     "@nyc-tron/expo-controls/dist/components/NativeActionMenu.web.d.ts#NativeActionMenu": {
@@ -10027,9 +10145,9 @@
       ],
       "references": [
         "@nyc-tron/expo-controls/dist/components/NativeActionMenu.types.d.ts#NativeActionMenuProps",
-        "@types/react@19.3.0/index.d.ts#$module",
-        "@types/react@19.3.0/index.d.ts#React.JSX",
-        "@types/react@19.3.0/index.d.ts#React.JSX.Element"
+        "@types/react@19.3.4/index.d.ts#$module",
+        "@types/react@19.3.4/index.d.ts#React.JSX",
+        "@types/react@19.3.4/index.d.ts#React.JSX.Element"
       ]
     },
     "@nyc-tron/expo-controls/dist/components/NativeDropdown.d.ts#NativeDropdown": {
@@ -10038,9 +10156,9 @@
       ],
       "references": [
         "@nyc-tron/expo-controls/dist/components/NativeDropdown.types.d.ts#NativeDropdownProps",
-        "@types/react@19.3.0/index.d.ts#$module",
-        "@types/react@19.3.0/index.d.ts#React.JSX",
-        "@types/react@19.3.0/index.d.ts#React.JSX.Element"
+        "@types/react@19.3.4/index.d.ts#$module",
+        "@types/react@19.3.4/index.d.ts#React.JSX",
+        "@types/react@19.3.4/index.d.ts#React.JSX.Element"
       ]
     },
     "@nyc-tron/expo-controls/dist/components/NativeDropdown.types.d.ts#NativeDropdownBaseProps": {
@@ -10154,9 +10272,9 @@
       "references": [
         "@nyc-tron/expo-controls/dist/components/NativePopover.types.d.ts#NativePopoverProps",
         "@nyc-tron/expo-controls/dist/components/native-appearance.d.ts#NativeAppearanceProps",
-        "@types/react@19.3.0/index.d.ts#$module",
-        "@types/react@19.3.0/index.d.ts#React.JSX",
-        "@types/react@19.3.0/index.d.ts#React.JSX.Element"
+        "@types/react@19.3.4/index.d.ts#$module",
+        "@types/react@19.3.4/index.d.ts#React.JSX",
+        "@types/react@19.3.4/index.d.ts#React.JSX.Element"
       ]
     },
     "@nyc-tron/expo-controls/dist/components/NativeSliderField.types.d.ts#NativeSliderFieldProps": {
@@ -10174,9 +10292,9 @@
       "references": [
         "@nyc-tron/expo-controls/dist/components/NativeSliderField.types.d.ts#NativeSliderFieldProps",
         "@nyc-tron/expo-controls/dist/components/native-appearance.d.ts#NativeAppearanceProps",
-        "@types/react@19.3.0/index.d.ts#$module",
-        "@types/react@19.3.0/index.d.ts#React.JSX",
-        "@types/react@19.3.0/index.d.ts#React.JSX.Element"
+        "@types/react@19.3.4/index.d.ts#$module",
+        "@types/react@19.3.4/index.d.ts#React.JSX",
+        "@types/react@19.3.4/index.d.ts#React.JSX.Element"
       ]
     },
     "@nyc-tron/expo-controls/dist/components/NativeSplitButton.types.d.ts#NativeSplitButtonProps": {
@@ -10194,9 +10312,9 @@
       ],
       "references": [
         "@nyc-tron/expo-controls/dist/components/NativeSplitButton.types.d.ts#NativeSplitButtonProps",
-        "@types/react@19.3.0/index.d.ts#$module",
-        "@types/react@19.3.0/index.d.ts#React.JSX",
-        "@types/react@19.3.0/index.d.ts#React.JSX.Element"
+        "@types/react@19.3.4/index.d.ts#$module",
+        "@types/react@19.3.4/index.d.ts#React.JSX",
+        "@types/react@19.3.4/index.d.ts#React.JSX.Element"
       ]
     },
     "@nyc-tron/expo-controls/dist/components/Tooltip.types.d.ts#TooltipProps": {
@@ -10205,7 +10323,7 @@
       ],
       "references": [
         "@nyc-tron/expo-controls/dist/components/native-appearance.d.ts#NativeAppearanceProps",
-        "@types/react@19.3.0/index.d.ts#React.ReactElement"
+        "@types/react@19.3.4/index.d.ts#React.ReactElement"
       ]
     },
     "@nyc-tron/expo-controls/dist/components/Tooltip.web.d.ts#Tooltip": {
@@ -10214,9 +10332,9 @@
       ],
       "references": [
         "@nyc-tron/expo-controls/dist/components/Tooltip.types.d.ts#TooltipProps",
-        "@types/react@19.3.0/index.d.ts#$module",
-        "@types/react@19.3.0/index.d.ts#React.JSX",
-        "@types/react@19.3.0/index.d.ts#React.JSX.Element"
+        "@types/react@19.3.4/index.d.ts#$module",
+        "@types/react@19.3.4/index.d.ts#React.JSX",
+        "@types/react@19.3.4/index.d.ts#React.JSX.Element"
       ]
     },
     "@nyc-tron/expo-controls/dist/components/date-range-model.d.ts#CivilDateRange": {
@@ -10434,7 +10552,7 @@
       ],
       "references": [
         "@nyc-tron/icons/dist/TronIcon.d.ts#TronIconProps",
-        "@types/react@19.3.0/index.d.ts#React.ReactNode"
+        "@types/react@19.3.4/index.d.ts#React.ReactNode"
       ]
     },
     "@nyc-tron/icons/dist/TronIcon.d.ts#TronIconButton": {
@@ -10443,7 +10561,7 @@
       ],
       "references": [
         "@nyc-tron/icons/dist/TronIcon.d.ts#TronIconButtonProps",
-        "@types/react@19.3.0/index.d.ts#React.ReactNode"
+        "@types/react@19.3.4/index.d.ts#React.ReactNode"
       ]
     },
     "@nyc-tron/icons/dist/TronIcon.d.ts#TronIconButtonProps": {
@@ -10460,7 +10578,7 @@
       ],
       "references": [
         "@nyc-tron/icons/dist/index.d.ts#ForgeIconOptions",
-        "@types/react@19.3.0/index.d.ts#React.ReactNode"
+        "@types/react@19.3.4/index.d.ts#React.ReactNode"
       ]
     },
     "@nyc-tron/icons/dist/index.d.ts#ForgeIconOptions": {
@@ -10647,9 +10765,9 @@
       ],
       "references": [
         "@nyc-tron/native-charts/dist/NativeChart.types.d.ts#NativeChartProps",
-        "@types/react@19.3.0/index.d.ts#$module",
-        "@types/react@19.3.0/index.d.ts#React.JSX",
-        "@types/react@19.3.0/index.d.ts#React.JSX.Element"
+        "@types/react@19.3.4/index.d.ts#$module",
+        "@types/react@19.3.4/index.d.ts#React.JSX",
+        "@types/react@19.3.4/index.d.ts#React.JSX.Element"
       ]
     },
     "@nyc-tron/native-charts/dist/NativeChart.types.d.ts#CHART_UNAVAILABLE_MESSAGE": {
@@ -10755,9 +10873,9 @@
       ],
       "references": [
         "@nyc-tron/native-controls/dist/ArcKnob.types.d.ts#ArcKnobProps",
-        "@types/react@19.3.0/index.d.ts#$module",
-        "@types/react@19.3.0/index.d.ts#React.JSX",
-        "@types/react@19.3.0/index.d.ts#React.JSX.Element"
+        "@types/react@19.3.4/index.d.ts#$module",
+        "@types/react@19.3.4/index.d.ts#React.JSX",
+        "@types/react@19.3.4/index.d.ts#React.JSX.Element"
       ]
     },
     "@nyc-tron/native-controls/dist/ArcKnob.types.d.ts#ArcKnobProps": {
@@ -10778,9 +10896,9 @@
       ],
       "references": [
         "@nyc-tron/native-controls/dist/DisplayP3DiscLayer.types.d.ts#DisplayP3DiscLayerProps",
-        "@types/react@19.3.0/index.d.ts#$module",
-        "@types/react@19.3.0/index.d.ts#React.JSX",
-        "@types/react@19.3.0/index.d.ts#React.JSX.Element"
+        "@types/react@19.3.4/index.d.ts#$module",
+        "@types/react@19.3.4/index.d.ts#React.JSX",
+        "@types/react@19.3.4/index.d.ts#React.JSX.Element"
       ]
     },
     "@nyc-tron/native-controls/dist/DisplayP3DiscLayer.types.d.ts#DisplayP3DiscLayerProps": {
@@ -10795,9 +10913,9 @@
       ],
       "references": [
         "@nyc-tron/native-controls/dist/NativePointerInput.types.d.ts#NativePointerInputProps",
-        "@types/react@19.3.0/index.d.ts#$module",
-        "@types/react@19.3.0/index.d.ts#React.JSX",
-        "@types/react@19.3.0/index.d.ts#React.JSX.Element"
+        "@types/react@19.3.4/index.d.ts#$module",
+        "@types/react@19.3.4/index.d.ts#React.JSX",
+        "@types/react@19.3.4/index.d.ts#React.JSX.Element"
       ]
     },
     "@nyc-tron/native-controls/dist/NativePointerInput.types.d.ts#NativePointerInputProps": {
@@ -10815,9 +10933,9 @@
       ],
       "references": [
         "@nyc-tron/native-controls/dist/NativeVideoPlayer.types.d.ts#NativeVideoPlayerProps",
-        "@types/react@19.3.0/index.d.ts#$module",
-        "@types/react@19.3.0/index.d.ts#React.JSX",
-        "@types/react@19.3.0/index.d.ts#React.JSX.Element"
+        "@types/react@19.3.4/index.d.ts#$module",
+        "@types/react@19.3.4/index.d.ts#React.JSX",
+        "@types/react@19.3.4/index.d.ts#React.JSX.Element"
       ]
     },
     "@nyc-tron/native-controls/dist/NativeVideoPlayer.types.d.ts#NativeVideoPlayerProps": {
@@ -10840,9 +10958,9 @@
       ],
       "references": [
         "@nyc-tron/native-controls/dist/XYPad.types.d.ts#XYPadProps",
-        "@types/react@19.3.0/index.d.ts#$module",
-        "@types/react@19.3.0/index.d.ts#React.JSX",
-        "@types/react@19.3.0/index.d.ts#React.JSX.Element"
+        "@types/react@19.3.4/index.d.ts#$module",
+        "@types/react@19.3.4/index.d.ts#React.JSX",
+        "@types/react@19.3.4/index.d.ts#React.JSX.Element"
       ]
     },
     "@nyc-tron/native-controls/dist/XYPad.types.d.ts#XYPadProps": {
@@ -10926,9 +11044,9 @@
       ],
       "references": [
         "@nyc-tron/native-navigation/dist/NativeNavigationRail.types.d.ts#NativeRailProps",
-        "@types/react@19.3.0/index.d.ts#$module",
-        "@types/react@19.3.0/index.d.ts#React.JSX",
-        "@types/react@19.3.0/index.d.ts#React.JSX.Element"
+        "@types/react@19.3.4/index.d.ts#$module",
+        "@types/react@19.3.4/index.d.ts#React.JSX",
+        "@types/react@19.3.4/index.d.ts#React.JSX.Element"
       ]
     },
     "@nyc-tron/native-navigation/dist/NativeNavigationRail.types.d.ts#NativeRailProps": {
@@ -10985,9 +11103,9 @@
       ],
       "references": [
         "@nyc-tron/panes/dist/components/AdaptivePaneHost.d.ts#AdaptivePaneHostProps",
-        "@types/react@19.3.0/index.d.ts#$module",
-        "@types/react@19.3.0/index.d.ts#React.JSX",
-        "@types/react@19.3.0/index.d.ts#React.JSX.Element"
+        "@types/react@19.3.4/index.d.ts#$module",
+        "@types/react@19.3.4/index.d.ts#React.JSX",
+        "@types/react@19.3.4/index.d.ts#React.JSX.Element"
       ]
     },
     "@nyc-tron/panes/dist/components/AdaptivePaneHost.d.ts#AdaptivePaneHostProps": {
@@ -11003,7 +11121,7 @@
         "@nyc-tron/panes/dist/components/AdaptivePaneHost.d.ts#Detail",
         "@nyc-tron/panes/dist/components/AdaptivePaneHost.d.ts#Inspector",
         "@nyc-tron/panes/dist/components/AdaptivePaneHost.d.ts#Master",
-        "@types/react@19.3.0/index.d.ts#React.ReactNode",
+        "@types/react@19.3.4/index.d.ts#React.ReactNode",
         "react-native@0.89.1/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#ViewProps",
         "typescript@6.0.3/lib/lib.es5.d.ts#Omit"
       ]
@@ -11039,9 +11157,9 @@
       ],
       "references": [
         "@nyc-tron/panes/dist/components/SafeAreaFoldableLayout.d.ts#SafeAreaFoldableLayoutProps",
-        "@types/react@19.3.0/index.d.ts#$module",
-        "@types/react@19.3.0/index.d.ts#React.JSX",
-        "@types/react@19.3.0/index.d.ts#React.JSX.Element"
+        "@types/react@19.3.4/index.d.ts#$module",
+        "@types/react@19.3.4/index.d.ts#React.JSX",
+        "@types/react@19.3.4/index.d.ts#React.JSX.Element"
       ]
     },
     "@nyc-tron/panes/dist/components/SafeAreaFoldableLayout.d.ts#SafeAreaFoldableLayoutProps": {
@@ -11668,9 +11786,9 @@
       ],
       "references": [
         "@nyc-tron/reserved-regions/dist/ReservedRegionsOverride.d.ts#ReservedRegionsOverrideProps",
-        "@types/react@19.3.0/index.d.ts#$module",
-        "@types/react@19.3.0/index.d.ts#React.JSX",
-        "@types/react@19.3.0/index.d.ts#React.JSX.Element"
+        "@types/react@19.3.4/index.d.ts#$module",
+        "@types/react@19.3.4/index.d.ts#React.JSX",
+        "@types/react@19.3.4/index.d.ts#React.JSX.Element"
       ]
     },
     "@nyc-tron/reserved-regions/dist/ReservedRegionsOverride.d.ts#ReservedRegionsOverrideProps": {
@@ -11679,7 +11797,7 @@
       ],
       "references": [
         "@nyc-tron/core/dist/folds.d.ts#ReservedRegion",
-        "@types/react@19.3.0/index.d.ts#React.ReactNode"
+        "@types/react@19.3.4/index.d.ts#React.ReactNode"
       ]
     },
     "@nyc-tron/reserved-regions/dist/ReservedRegionsOverride.d.ts#useReservedRegionsOverride": {
@@ -12421,7 +12539,7 @@
       ],
       "references": [
         "@nyc-tron/spatial-quest/dist/index.d.ts#QuestPanelProps",
-        "@types/react@19.3.0/index.d.ts#React.ComponentType"
+        "@types/react@19.3.4/index.d.ts#React.ComponentType"
       ]
     },
     "@nyc-tron/spatial-quest/dist/native-contract.d.ts#AppStateEvent": {
@@ -12936,9 +13054,9 @@
       ],
       "references": [
         "@nyc-tron/spatial/dist/SpatialEntry.d.ts#SpatialEntryProps",
-        "@types/react@19.3.0/index.d.ts#$module",
-        "@types/react@19.3.0/index.d.ts#React.JSX",
-        "@types/react@19.3.0/index.d.ts#React.JSX.Element"
+        "@types/react@19.3.4/index.d.ts#$module",
+        "@types/react@19.3.4/index.d.ts#React.JSX",
+        "@types/react@19.3.4/index.d.ts#React.JSX.Element"
       ]
     },
     "@nyc-tron/spatial/dist/SpatialEntry.d.ts#SpatialEntryLabels": {
@@ -12956,7 +13074,7 @@
         "@nyc-tron/core/dist/spatial-provider.d.ts#SpatialSessionSnapshot",
         "@nyc-tron/core/dist/spatial-provider.d.ts#SpatialStartRequest",
         "@nyc-tron/spatial/dist/SpatialEntry.d.ts#SpatialEntryLabels",
-        "@types/react@19.3.0/index.d.ts#React.ReactNode"
+        "@types/react@19.3.4/index.d.ts#React.ReactNode"
       ]
     },
     "@nyc-tron/spatial/dist/viro.d.ts#ViroImmersiveHost": {
@@ -13085,9 +13203,9 @@
       ],
       "references": [
         "@nyc-tron/ui/dist/components/Button.d.ts#ButtonProps",
-        "@types/react@19.3.0/index.d.ts#$module",
-        "@types/react@19.3.0/index.d.ts#React.JSX",
-        "@types/react@19.3.0/index.d.ts#React.JSX.Element"
+        "@types/react@19.3.4/index.d.ts#$module",
+        "@types/react@19.3.4/index.d.ts#React.JSX",
+        "@types/react@19.3.4/index.d.ts#React.JSX.Element"
       ]
     },
     "@nyc-tron/ui/dist/components/Button.d.ts#ButtonProps": {
@@ -13097,9 +13215,9 @@
       "references": [
         "@nyc-tron/ui/dist/components/Button.d.ts#ButtonSize",
         "@nyc-tron/ui/dist/components/Button.d.ts#ButtonVariant",
-        "@types/react@19.3.0/index.d.ts#React.ComponentRef",
-        "@types/react@19.3.0/index.d.ts#React.ReactNode",
-        "@types/react@19.3.0/index.d.ts#React.Ref",
+        "@types/react@19.3.4/index.d.ts#React.ComponentRef",
+        "@types/react@19.3.4/index.d.ts#React.ReactNode",
+        "@types/react@19.3.4/index.d.ts#React.Ref",
         "react-native@0.89.1/types_generated/Libraries/Components/Pressable/Pressable.d.ts#$$Pressable",
         "react-native@0.89.1/types_generated/Libraries/Components/Pressable/Pressable.d.ts#PressableProps",
         "typescript@6.0.3/lib/lib.es5.d.ts#Omit"
@@ -13123,9 +13241,9 @@
       ],
       "references": [
         "@nyc-tron/ui/dist/components/Card.d.ts#CardProps",
-        "@types/react@19.3.0/index.d.ts#$module",
-        "@types/react@19.3.0/index.d.ts#React.JSX",
-        "@types/react@19.3.0/index.d.ts#React.JSX.Element"
+        "@types/react@19.3.4/index.d.ts#$module",
+        "@types/react@19.3.4/index.d.ts#React.JSX",
+        "@types/react@19.3.4/index.d.ts#React.JSX.Element"
       ]
     },
     "@nyc-tron/ui/dist/components/Card.d.ts#CardProps": {
@@ -13134,7 +13252,7 @@
       ],
       "references": [
         "@nyc-tron/ui/dist/components/Card.d.ts#CardSurface",
-        "@types/react@19.3.0/index.d.ts#React.ReactNode",
+        "@types/react@19.3.4/index.d.ts#React.ReactNode",
         "react-native@0.89.1/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#ViewProps",
         "typescript@6.0.3/lib/lib.es5.d.ts#Omit"
       ]
@@ -13151,9 +13269,9 @@
       ],
       "references": [
         "@nyc-tron/ui/dist/components/DragGrabHandle.d.ts#DragGrabHandleProps",
-        "@types/react@19.3.0/index.d.ts#$module",
-        "@types/react@19.3.0/index.d.ts#React.JSX",
-        "@types/react@19.3.0/index.d.ts#React.JSX.Element"
+        "@types/react@19.3.4/index.d.ts#$module",
+        "@types/react@19.3.4/index.d.ts#React.JSX",
+        "@types/react@19.3.4/index.d.ts#React.JSX.Element"
       ]
     },
     "@nyc-tron/ui/dist/components/DragGrabHandle.d.ts#DragGrabHandleProps": {
@@ -13163,7 +13281,7 @@
       "references": [
         "@nyc-tron/ui/dist/components/gestures/drag-transport.d.ts#DragPoint",
         "@nyc-tron/ui/dist/components/gestures/drag-transport.d.ts#DragTransport",
-        "@types/react@19.3.0/index.d.ts#React.ReactNode",
+        "@types/react@19.3.4/index.d.ts#React.ReactNode",
         "react-native@0.89.1/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#ViewProps",
         "typescript@6.0.3/lib/lib.es5.d.ts#Omit"
       ]
@@ -13182,7 +13300,7 @@
         "export interface FieldGroupProps extends Omit<ViewProps, \"children\"> {\n    children?: ReactNode;\n    className?: string;\n}"
       ],
       "references": [
-        "@types/react@19.3.0/index.d.ts#React.ReactNode",
+        "@types/react@19.3.4/index.d.ts#React.ReactNode",
         "react-native@0.89.1/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#ViewProps",
         "typescript@6.0.3/lib/lib.es5.d.ts#Omit"
       ]
@@ -13193,9 +13311,9 @@
       ],
       "references": [
         "@nyc-tron/ui/dist/components/FieldGroup.d.ts#FieldGroupProps",
-        "@types/react@19.3.0/index.d.ts#$module",
-        "@types/react@19.3.0/index.d.ts#React.JSX",
-        "@types/react@19.3.0/index.d.ts#React.JSX.Element"
+        "@types/react@19.3.4/index.d.ts#$module",
+        "@types/react@19.3.4/index.d.ts#React.JSX",
+        "@types/react@19.3.4/index.d.ts#React.JSX.Element"
       ]
     },
     "@nyc-tron/ui/dist/components/FieldGroup.d.ts#FieldSection": {
@@ -13204,9 +13322,9 @@
       ],
       "references": [
         "@nyc-tron/ui/dist/components/FieldGroup.d.ts#FieldSectionProps",
-        "@types/react@19.3.0/index.d.ts#$module",
-        "@types/react@19.3.0/index.d.ts#React.JSX",
-        "@types/react@19.3.0/index.d.ts#React.JSX.Element"
+        "@types/react@19.3.4/index.d.ts#$module",
+        "@types/react@19.3.4/index.d.ts#React.JSX",
+        "@types/react@19.3.4/index.d.ts#React.JSX.Element"
       ]
     },
     "@nyc-tron/ui/dist/components/FieldGroup.d.ts#FieldSectionProps": {
@@ -13214,7 +13332,7 @@
         "export interface FieldSectionProps extends Omit<ViewProps, \"children\" | \"role\"> {\n    title?: string;\n    footer?: string;\n    children?: ReactNode;\n    titleUppercase?: boolean;\n    className?: string;\n    titleClassName?: string;\n    bodyClassName?: string;\n    unstyled?: boolean;\n}"
       ],
       "references": [
-        "@types/react@19.3.0/index.d.ts#React.ReactNode",
+        "@types/react@19.3.4/index.d.ts#React.ReactNode",
         "react-native@0.89.1/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#ViewProps",
         "typescript@6.0.3/lib/lib.es5.d.ts#Omit"
       ]
@@ -13225,9 +13343,9 @@
       ],
       "references": [
         "@nyc-tron/ui/dist/components/IconButton.d.ts#IconButtonProps",
-        "@types/react@19.3.0/index.d.ts#$module",
-        "@types/react@19.3.0/index.d.ts#React.JSX",
-        "@types/react@19.3.0/index.d.ts#React.JSX.Element"
+        "@types/react@19.3.4/index.d.ts#$module",
+        "@types/react@19.3.4/index.d.ts#React.JSX",
+        "@types/react@19.3.4/index.d.ts#React.JSX.Element"
       ]
     },
     "@nyc-tron/ui/dist/components/IconButton.d.ts#IconButtonProps": {
@@ -13236,7 +13354,7 @@
       ],
       "references": [
         "@nyc-tron/ui/dist/components/IconButton.d.ts#IconButtonVariant",
-        "@types/react@19.3.0/index.d.ts#React.ReactNode",
+        "@types/react@19.3.4/index.d.ts#React.ReactNode",
         "react-native@0.89.1/types_generated/Libraries/Components/Pressable/Pressable.d.ts#PressableProps",
         "react-native@0.89.1/types_generated/Libraries/Components/Pressable/Pressable.d.ts#style",
         "typescript@6.0.3/lib/lib.es5.d.ts#Omit"
@@ -13272,9 +13390,9 @@
       ],
       "references": [
         "@nyc-tron/ui/dist/components/LinkButton.shared.d.ts#LinkButtonProps",
-        "@types/react@19.3.0/index.d.ts#$module",
-        "@types/react@19.3.0/index.d.ts#React.JSX",
-        "@types/react@19.3.0/index.d.ts#React.JSX.Element"
+        "@types/react@19.3.4/index.d.ts#$module",
+        "@types/react@19.3.4/index.d.ts#React.JSX",
+        "@types/react@19.3.4/index.d.ts#React.JSX.Element"
       ]
     },
     "@nyc-tron/ui/dist/components/List.d.ts#List": {
@@ -13283,9 +13401,9 @@
       ],
       "references": [
         "@nyc-tron/ui/dist/components/List.d.ts#ListProps",
-        "@types/react@19.3.0/index.d.ts#$module",
-        "@types/react@19.3.0/index.d.ts#React.JSX",
-        "@types/react@19.3.0/index.d.ts#React.JSX.Element"
+        "@types/react@19.3.4/index.d.ts#$module",
+        "@types/react@19.3.4/index.d.ts#React.JSX",
+        "@types/react@19.3.4/index.d.ts#React.JSX.Element"
       ]
     },
     "@nyc-tron/ui/dist/components/List.d.ts#ListItem": {
@@ -13294,9 +13412,9 @@
       ],
       "references": [
         "@nyc-tron/ui/dist/components/List.d.ts#ListItemProps",
-        "@types/react@19.3.0/index.d.ts#$module",
-        "@types/react@19.3.0/index.d.ts#React.JSX",
-        "@types/react@19.3.0/index.d.ts#React.JSX.Element"
+        "@types/react@19.3.4/index.d.ts#$module",
+        "@types/react@19.3.4/index.d.ts#React.JSX",
+        "@types/react@19.3.4/index.d.ts#React.JSX.Element"
       ]
     },
     "@nyc-tron/ui/dist/components/List.d.ts#ListItemProps": {
@@ -13304,7 +13422,7 @@
         "export interface ListItemProps extends Omit<ViewProps, \"children\" | \"role\"> {\n    children?: ReactNode;\n    supportingText?: string;\n    leading?: ReactNode;\n    trailing?: ReactNode;\n    onPress?: () => void;\n    selected?: boolean;\n    disabled?: boolean;\n    accessibilityHint?: string;\n    className?: string;\n    titleClassName?: string;\n    supportingClassName?: string;\n    unstyled?: boolean;\n}"
       ],
       "references": [
-        "@types/react@19.3.0/index.d.ts#React.ReactNode",
+        "@types/react@19.3.4/index.d.ts#React.ReactNode",
         "react-native@0.89.1/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#ViewProps",
         "typescript@6.0.3/lib/lib.es5.d.ts#Omit"
       ]
@@ -13314,7 +13432,7 @@
         "export interface ListProps extends Omit<ViewProps, \"children\" | \"role\"> {\n    children?: ReactNode;\n    \"aria-label\"?: string;\n    className?: string;\n    unstyled?: boolean;\n}"
       ],
       "references": [
-        "@types/react@19.3.0/index.d.ts#React.ReactNode",
+        "@types/react@19.3.4/index.d.ts#React.ReactNode",
         "react-native@0.89.1/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#ViewProps",
         "typescript@6.0.3/lib/lib.es5.d.ts#Omit"
       ]
@@ -13324,7 +13442,7 @@
         "export interface NavigationItem {\n    readonly id: string;\n    readonly label: string;\n    readonly icon?: ReactNode;\n    readonly disabled?: boolean;\n}"
       ],
       "references": [
-        "@types/react@19.3.0/index.d.ts#React.ReactNode"
+        "@types/react@19.3.4/index.d.ts#React.ReactNode"
       ]
     },
     "@nyc-tron/ui/dist/components/NavigationRail.d.ts#NavigationRail": {
@@ -13333,9 +13451,9 @@
       ],
       "references": [
         "@nyc-tron/ui/dist/components/NavigationRail.d.ts#NavigationRailProps",
-        "@types/react@19.3.0/index.d.ts#$module",
-        "@types/react@19.3.0/index.d.ts#React.JSX",
-        "@types/react@19.3.0/index.d.ts#React.JSX.Element"
+        "@types/react@19.3.4/index.d.ts#$module",
+        "@types/react@19.3.4/index.d.ts#React.JSX",
+        "@types/react@19.3.4/index.d.ts#React.JSX.Element"
       ]
     },
     "@nyc-tron/ui/dist/components/NavigationRail.d.ts#NavigationRailProps": {
@@ -13345,8 +13463,8 @@
       "references": [
         "@nyc-tron/ui/dist/components/NavigationRail.d.ts#NavigationItem",
         "@nyc-tron/ui/dist/components/NavigationRail.d.ts#RailEdge",
-        "@types/react@19.3.0/index.d.ts#React.ComponentRef",
-        "@types/react@19.3.0/index.d.ts#React.Ref",
+        "@types/react@19.3.4/index.d.ts#React.ComponentRef",
+        "@types/react@19.3.4/index.d.ts#React.Ref",
         "react-native@0.89.1/types_generated/Libraries/Components/View/View.d.ts#$$View",
         "react-native@0.89.1/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#ViewProps",
         "typescript@6.0.3/lib/lib.es5.d.ts#Omit"
@@ -13358,9 +13476,9 @@
       ],
       "references": [
         "@nyc-tron/ui/dist/components/NavigationRail.d.ts#NavigationShellProps",
-        "@types/react@19.3.0/index.d.ts#$module",
-        "@types/react@19.3.0/index.d.ts#React.JSX",
-        "@types/react@19.3.0/index.d.ts#React.JSX.Element"
+        "@types/react@19.3.4/index.d.ts#$module",
+        "@types/react@19.3.4/index.d.ts#React.JSX",
+        "@types/react@19.3.4/index.d.ts#React.JSX.Element"
       ]
     },
     "@nyc-tron/ui/dist/components/NavigationRail.d.ts#NavigationShellProps": {
@@ -13369,9 +13487,9 @@
       ],
       "references": [
         "@nyc-tron/ui/dist/components/NavigationRail.d.ts#RailEdge",
-        "@types/react@19.3.0/index.d.ts#React.ComponentRef",
-        "@types/react@19.3.0/index.d.ts#React.ReactNode",
-        "@types/react@19.3.0/index.d.ts#React.Ref",
+        "@types/react@19.3.4/index.d.ts#React.ComponentRef",
+        "@types/react@19.3.4/index.d.ts#React.ReactNode",
+        "@types/react@19.3.4/index.d.ts#React.Ref",
         "react-native@0.89.1/types_generated/Libraries/Components/View/View.d.ts#$$View",
         "react-native@0.89.1/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#ViewProps",
         "typescript@6.0.3/lib/lib.es5.d.ts#Omit"
@@ -13389,9 +13507,9 @@
       ],
       "references": [
         "@nyc-tron/ui/dist/components/SegmentedControl.d.ts#SegmentedControlProps",
-        "@types/react@19.3.0/index.d.ts#$module",
-        "@types/react@19.3.0/index.d.ts#React.JSX",
-        "@types/react@19.3.0/index.d.ts#React.JSX.Element"
+        "@types/react@19.3.4/index.d.ts#$module",
+        "@types/react@19.3.4/index.d.ts#React.JSX",
+        "@types/react@19.3.4/index.d.ts#React.JSX.Element"
       ]
     },
     "@nyc-tron/ui/dist/components/SegmentedControl.d.ts#SegmentedControlProps": {
@@ -13419,9 +13537,9 @@
       ],
       "references": [
         "@nyc-tron/ui/dist/components/Select.d.ts#SelectProps",
-        "@types/react@19.3.0/index.d.ts#$module",
-        "@types/react@19.3.0/index.d.ts#React.JSX",
-        "@types/react@19.3.0/index.d.ts#React.JSX.Element"
+        "@types/react@19.3.4/index.d.ts#$module",
+        "@types/react@19.3.4/index.d.ts#React.JSX",
+        "@types/react@19.3.4/index.d.ts#React.JSX.Element"
       ]
     },
     "@nyc-tron/ui/dist/components/Select.d.ts#SelectBaseProps": {
@@ -13490,9 +13608,9 @@
       ],
       "references": [
         "@nyc-tron/ui/dist/components/TabBar.d.ts#TabBarProps",
-        "@types/react@19.3.0/index.d.ts#$module",
-        "@types/react@19.3.0/index.d.ts#React.JSX",
-        "@types/react@19.3.0/index.d.ts#React.JSX.Element"
+        "@types/react@19.3.4/index.d.ts#$module",
+        "@types/react@19.3.4/index.d.ts#React.JSX",
+        "@types/react@19.3.4/index.d.ts#React.JSX.Element"
       ]
     },
     "@nyc-tron/ui/dist/components/TabBar.d.ts#TabBarProps": {
@@ -13511,7 +13629,7 @@
       ],
       "references": [
         "@nyc-tron/ui/dist/components/TabBar.d.ts#TabIconState",
-        "@types/react@19.3.0/index.d.ts#React.ReactNode"
+        "@types/react@19.3.4/index.d.ts#React.ReactNode"
       ]
     },
     "@nyc-tron/ui/dist/components/TabBar.d.ts#TabIconState": {
@@ -13526,9 +13644,9 @@
       ],
       "references": [
         "@nyc-tron/ui/dist/components/TextField.d.ts#TextFieldProps",
-        "@types/react@19.3.0/index.d.ts#$module",
-        "@types/react@19.3.0/index.d.ts#React.JSX",
-        "@types/react@19.3.0/index.d.ts#React.JSX.Element"
+        "@types/react@19.3.4/index.d.ts#$module",
+        "@types/react@19.3.4/index.d.ts#React.JSX",
+        "@types/react@19.3.4/index.d.ts#React.JSX.Element"
       ]
     },
     "@nyc-tron/ui/dist/components/TextField.d.ts#TextFieldProps": {
@@ -13536,9 +13654,9 @@
         "export interface TextFieldProps extends TextInputProps {\n    id: string;\n    label: string;\n    helperText?: string;\n    errorText?: string;\n    startAdornment?: ReactNode;\n    className?: string;\n    inputClassName?: string;\n    labelClassName?: string;\n    unstyled?: boolean;\n    ref?: Ref<ComponentRef<typeof TextInput>>;\n}"
       ],
       "references": [
-        "@types/react@19.3.0/index.d.ts#React.ComponentRef",
-        "@types/react@19.3.0/index.d.ts#React.ReactNode",
-        "@types/react@19.3.0/index.d.ts#React.Ref",
+        "@types/react@19.3.4/index.d.ts#React.ComponentRef",
+        "@types/react@19.3.4/index.d.ts#React.ReactNode",
+        "@types/react@19.3.4/index.d.ts#React.Ref",
         "react-native@0.89.1/types_generated/Libraries/Components/TextInput/TextInput.d.ts#$$TextInput",
         "react-native@0.89.1/types_generated/Libraries/Components/TextInput/TextInput.flow.d.ts#TextInputProps"
       ]
@@ -13549,9 +13667,9 @@
       ],
       "references": [
         "@nyc-tron/ui/dist/components/Toolbar.d.ts#ToolbarProps",
-        "@types/react@19.3.0/index.d.ts#$module",
-        "@types/react@19.3.0/index.d.ts#React.JSX",
-        "@types/react@19.3.0/index.d.ts#React.JSX.Element"
+        "@types/react@19.3.4/index.d.ts#$module",
+        "@types/react@19.3.4/index.d.ts#React.JSX",
+        "@types/react@19.3.4/index.d.ts#React.JSX.Element"
       ]
     },
     "@nyc-tron/ui/dist/components/Toolbar.d.ts#ToolbarProps": {
@@ -13559,7 +13677,7 @@
         "export interface ToolbarProps extends Omit<ViewProps, \"children\" | \"role\"> {\n    title?: string;\n    leading?: ReactNode;\n    actions?: ReactNode;\n    density?: \"default\" | \"compact\";\n    actionsLabel?: string;\n    className?: string;\n    titleClassName?: string;\n    unstyled?: boolean;\n}"
       ],
       "references": [
-        "@types/react@19.3.0/index.d.ts#React.ReactNode",
+        "@types/react@19.3.4/index.d.ts#React.ReactNode",
         "react-native@0.89.1/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#ViewProps",
         "typescript@6.0.3/lib/lib.es5.d.ts#Omit"
       ]
@@ -13570,9 +13688,9 @@
       ],
       "references": [
         "@nyc-tron/ui/dist/components/content/Avatar.d.ts#AvatarProps",
-        "@types/react@19.3.0/index.d.ts#$module",
-        "@types/react@19.3.0/index.d.ts#React.JSX",
-        "@types/react@19.3.0/index.d.ts#React.JSX.Element"
+        "@types/react@19.3.4/index.d.ts#$module",
+        "@types/react@19.3.4/index.d.ts#React.JSX",
+        "@types/react@19.3.4/index.d.ts#React.JSX.Element"
       ]
     },
     "@nyc-tron/ui/dist/components/content/Avatar.d.ts#AvatarProps": {
@@ -13601,9 +13719,9 @@
       ],
       "references": [
         "@nyc-tron/ui/dist/components/content/Image.d.ts#ImageProps",
-        "@types/react@19.3.0/index.d.ts#$module",
-        "@types/react@19.3.0/index.d.ts#React.JSX",
-        "@types/react@19.3.0/index.d.ts#React.JSX.Element"
+        "@types/react@19.3.4/index.d.ts#$module",
+        "@types/react@19.3.4/index.d.ts#React.JSX",
+        "@types/react@19.3.4/index.d.ts#React.JSX.Element"
       ]
     },
     "@nyc-tron/ui/dist/components/content/Image.d.ts#ImageProps": {
@@ -13612,7 +13730,7 @@
       ],
       "references": [
         "@nyc-tron/ui/dist/components/content/Image.d.ts#ContentImageSource",
-        "@types/react@19.3.0/index.d.ts#React.ReactNode",
+        "@types/react@19.3.4/index.d.ts#React.ReactNode",
         "react-native@0.89.1/types_generated/Libraries/Image/ImageResizeMode.d.ts#ImageResizeMode",
         "react-native@0.89.1/types_generated/Libraries/StyleSheet/StyleSheetTypes.d.ts#StyleProp",
         "react-native@0.89.1/types_generated/Libraries/StyleSheet/StyleSheetTypes.d.ts#ViewStyle"
@@ -13623,7 +13741,7 @@
         "export interface KeyValueItem {\n    key: string;\n    label: string;\n    value: ReactNode;\n    action?: ReactNode;\n}"
       ],
       "references": [
-        "@types/react@19.3.0/index.d.ts#React.ReactNode"
+        "@types/react@19.3.4/index.d.ts#React.ReactNode"
       ]
     },
     "@nyc-tron/ui/dist/components/content/KeyValueList.d.ts#KeyValueList": {
@@ -13632,9 +13750,9 @@
       ],
       "references": [
         "@nyc-tron/ui/dist/components/content/KeyValueList.d.ts#KeyValueListProps",
-        "@types/react@19.3.0/index.d.ts#$module",
-        "@types/react@19.3.0/index.d.ts#React.JSX",
-        "@types/react@19.3.0/index.d.ts#React.JSX.Element"
+        "@types/react@19.3.4/index.d.ts#$module",
+        "@types/react@19.3.4/index.d.ts#React.JSX",
+        "@types/react@19.3.4/index.d.ts#React.JSX.Element"
       ]
     },
     "@nyc-tron/ui/dist/components/content/KeyValueList.d.ts#KeyValueListProps": {
@@ -13653,9 +13771,9 @@
       ],
       "references": [
         "@nyc-tron/ui/dist/components/content/MaskedValue.d.ts#MaskedValueProps",
-        "@types/react@19.3.0/index.d.ts#$module",
-        "@types/react@19.3.0/index.d.ts#React.JSX",
-        "@types/react@19.3.0/index.d.ts#React.JSX.Element"
+        "@types/react@19.3.4/index.d.ts#$module",
+        "@types/react@19.3.4/index.d.ts#React.JSX",
+        "@types/react@19.3.4/index.d.ts#React.JSX.Element"
       ]
     },
     "@nyc-tron/ui/dist/components/content/MaskedValue.d.ts#MaskedValueProps": {
@@ -13670,9 +13788,9 @@
       ],
       "references": [
         "@nyc-tron/ui/dist/components/content/Photo.d.ts#PhotoProps",
-        "@types/react@19.3.0/index.d.ts#$module",
-        "@types/react@19.3.0/index.d.ts#React.JSX",
-        "@types/react@19.3.0/index.d.ts#React.JSX.Element"
+        "@types/react@19.3.4/index.d.ts#$module",
+        "@types/react@19.3.4/index.d.ts#React.JSX",
+        "@types/react@19.3.4/index.d.ts#React.JSX.Element"
       ]
     },
     "@nyc-tron/ui/dist/components/content/Photo.d.ts#PhotoProps": {
@@ -13699,9 +13817,9 @@
       ],
       "references": [
         "@nyc-tron/ui/dist/components/content/Timestamp.d.ts#TimestampProps",
-        "@types/react@19.3.0/index.d.ts#$module",
-        "@types/react@19.3.0/index.d.ts#React.JSX",
-        "@types/react@19.3.0/index.d.ts#React.JSX.Element"
+        "@types/react@19.3.4/index.d.ts#$module",
+        "@types/react@19.3.4/index.d.ts#React.JSX",
+        "@types/react@19.3.4/index.d.ts#React.JSX.Element"
       ]
     },
     "@nyc-tron/ui/dist/components/content/Timestamp.d.ts#TimestampProps": {
@@ -13741,9 +13859,9 @@
       ],
       "references": [
         "@nyc-tron/ui/dist/components/data/Checklist.d.ts#CheckRowProps",
-        "@types/react@19.3.0/index.d.ts#$module",
-        "@types/react@19.3.0/index.d.ts#React.JSX",
-        "@types/react@19.3.0/index.d.ts#React.JSX.Element"
+        "@types/react@19.3.4/index.d.ts#$module",
+        "@types/react@19.3.4/index.d.ts#React.JSX",
+        "@types/react@19.3.4/index.d.ts#React.JSX.Element"
       ]
     },
     "@nyc-tron/ui/dist/components/data/Checklist.d.ts#CheckRowProps": {
@@ -13752,7 +13870,7 @@
       ],
       "references": [
         "@nyc-tron/ui/dist/components/data/Checklist.d.ts#CheckResult",
-        "@types/react@19.3.0/index.d.ts#React.ReactNode"
+        "@types/react@19.3.4/index.d.ts#React.ReactNode"
       ]
     },
     "@nyc-tron/ui/dist/components/data/Checklist.d.ts#Checklist": {
@@ -13761,9 +13879,9 @@
       ],
       "references": [
         "@nyc-tron/ui/dist/components/data/Checklist.d.ts#ChecklistProps",
-        "@types/react@19.3.0/index.d.ts#$module",
-        "@types/react@19.3.0/index.d.ts#React.JSX",
-        "@types/react@19.3.0/index.d.ts#React.JSX.Element"
+        "@types/react@19.3.4/index.d.ts#$module",
+        "@types/react@19.3.4/index.d.ts#React.JSX",
+        "@types/react@19.3.4/index.d.ts#React.JSX.Element"
       ]
     },
     "@nyc-tron/ui/dist/components/data/Checklist.d.ts#ChecklistProps": {
@@ -13771,7 +13889,7 @@
         "export interface ChecklistProps {\n    label: string;\n    children?: ReactNode;\n    className?: string;\n    testID?: string;\n}"
       ],
       "references": [
-        "@types/react@19.3.0/index.d.ts#React.ReactNode"
+        "@types/react@19.3.4/index.d.ts#React.ReactNode"
       ]
     },
     "@nyc-tron/ui/dist/components/data/DataTable.d.ts#DataTable": {
@@ -13781,9 +13899,9 @@
       "references": [
         "@nyc-tron/ui/dist/components/data/DataTable.d.ts#DataTableProps",
         "@tanstack/table-core@9.3.1/dist/types/type-utils.d.ts#RowData",
-        "@types/react@19.3.0/index.d.ts#$module",
-        "@types/react@19.3.0/index.d.ts#React.JSX",
-        "@types/react@19.3.0/index.d.ts#React.JSX.Element"
+        "@types/react@19.3.4/index.d.ts#$module",
+        "@types/react@19.3.4/index.d.ts#React.JSX",
+        "@types/react@19.3.4/index.d.ts#React.JSX.Element"
       ]
     },
     "@nyc-tron/ui/dist/components/data/DataTable.d.ts#DataTableProps": {
@@ -13800,7 +13918,7 @@
         "@nyc-tron/ui/dist/components/data/table-layout.d.ts#DataTableLayout",
         "@tanstack/table-core@9.3.1/dist/types/Row.d.ts#Row",
         "@tanstack/table-core@9.3.1/dist/types/type-utils.d.ts#RowData",
-        "@types/react@19.3.0/index.d.ts#React.ReactNode",
+        "@types/react@19.3.4/index.d.ts#React.ReactNode",
         "react-native@0.89.1/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#ViewProps",
         "typescript@6.0.3/lib/lib.es5.d.ts#Omit"
       ]
@@ -13861,9 +13979,9 @@
       ],
       "references": [
         "@nyc-tron/ui/dist/components/data/DaySchedule.d.ts#DayScheduleProps",
-        "@types/react@19.3.0/index.d.ts#$module",
-        "@types/react@19.3.0/index.d.ts#React.JSX",
-        "@types/react@19.3.0/index.d.ts#React.JSX.Element"
+        "@types/react@19.3.4/index.d.ts#$module",
+        "@types/react@19.3.4/index.d.ts#React.JSX",
+        "@types/react@19.3.4/index.d.ts#React.JSX.Element"
       ]
     },
     "@nyc-tron/ui/dist/components/data/DaySchedule.d.ts#DayScheduleLabels": {
@@ -13879,7 +13997,7 @@
       "references": [
         "@nyc-tron/ui/dist/components/data/DaySchedule.d.ts#DayScheduleLabels",
         "@nyc-tron/ui/dist/components/data/day-schedule-model.d.ts#DayScheduleEntry",
-        "@types/react@19.3.0/index.d.ts#React.ReactNode",
+        "@types/react@19.3.4/index.d.ts#React.ReactNode",
         "react-native@0.89.1/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#ViewProps",
         "typescript@6.0.3/lib/lib.es5.d.ts#Omit"
       ]
@@ -13890,9 +14008,9 @@
       ],
       "references": [
         "@nyc-tron/ui/dist/components/data/FilterBar.d.ts#FilterBarProps",
-        "@types/react@19.3.0/index.d.ts#$module",
-        "@types/react@19.3.0/index.d.ts#React.JSX",
-        "@types/react@19.3.0/index.d.ts#React.JSX.Element"
+        "@types/react@19.3.4/index.d.ts#$module",
+        "@types/react@19.3.4/index.d.ts#React.JSX",
+        "@types/react@19.3.4/index.d.ts#React.JSX.Element"
       ]
     },
     "@nyc-tron/ui/dist/components/data/FilterBar.d.ts#FilterBarLabels": {
@@ -13907,7 +14025,7 @@
       ],
       "references": [
         "@nyc-tron/ui/dist/components/data/FilterBar.d.ts#FilterBarLabels",
-        "@types/react@19.3.0/index.d.ts#React.ReactNode"
+        "@types/react@19.3.4/index.d.ts#React.ReactNode"
       ]
     },
     "@nyc-tron/ui/dist/components/data/FilterBar.d.ts#FilterChip": {
@@ -13916,9 +14034,9 @@
       ],
       "references": [
         "@nyc-tron/ui/dist/components/data/FilterBar.d.ts#FilterChipProps",
-        "@types/react@19.3.0/index.d.ts#$module",
-        "@types/react@19.3.0/index.d.ts#React.JSX",
-        "@types/react@19.3.0/index.d.ts#React.JSX.Element"
+        "@types/react@19.3.4/index.d.ts#$module",
+        "@types/react@19.3.4/index.d.ts#React.JSX",
+        "@types/react@19.3.4/index.d.ts#React.JSX.Element"
       ]
     },
     "@nyc-tron/ui/dist/components/data/FilterBar.d.ts#FilterChipProps": {
@@ -13933,9 +14051,9 @@
       ],
       "references": [
         "@nyc-tron/ui/dist/components/data/Pagination.d.ts#PaginationProps",
-        "@types/react@19.3.0/index.d.ts#$module",
-        "@types/react@19.3.0/index.d.ts#React.JSX",
-        "@types/react@19.3.0/index.d.ts#React.JSX.Element"
+        "@types/react@19.3.4/index.d.ts#$module",
+        "@types/react@19.3.4/index.d.ts#React.JSX",
+        "@types/react@19.3.4/index.d.ts#React.JSX.Element"
       ]
     },
     "@nyc-tron/ui/dist/components/data/Pagination.d.ts#PaginationLabels": {
@@ -13966,9 +14084,9 @@
       ],
       "references": [
         "@nyc-tron/ui/dist/components/data/RelationshipPicker.d.ts#RelationshipPickerProps",
-        "@types/react@19.3.0/index.d.ts#$module",
-        "@types/react@19.3.0/index.d.ts#React.JSX",
-        "@types/react@19.3.0/index.d.ts#React.JSX.Element"
+        "@types/react@19.3.4/index.d.ts#$module",
+        "@types/react@19.3.4/index.d.ts#React.JSX",
+        "@types/react@19.3.4/index.d.ts#React.JSX.Element"
       ]
     },
     "@nyc-tron/ui/dist/components/data/RelationshipPicker.d.ts#RelationshipPickerProps": {
@@ -13984,7 +14102,7 @@
         "export interface SortableItem {\n    readonly id: string;\n    readonly label: string;\n    readonly content?: ReactNode;\n}"
       ],
       "references": [
-        "@types/react@19.3.0/index.d.ts#React.ReactNode"
+        "@types/react@19.3.4/index.d.ts#React.ReactNode"
       ]
     },
     "@nyc-tron/ui/dist/components/data/SortableList.d.ts#SortableList": {
@@ -13993,9 +14111,9 @@
       ],
       "references": [
         "@nyc-tron/ui/dist/components/data/SortableList.d.ts#SortableListProps",
-        "@types/react@19.3.0/index.d.ts#$module",
-        "@types/react@19.3.0/index.d.ts#React.JSX",
-        "@types/react@19.3.0/index.d.ts#React.JSX.Element"
+        "@types/react@19.3.4/index.d.ts#$module",
+        "@types/react@19.3.4/index.d.ts#React.JSX",
+        "@types/react@19.3.4/index.d.ts#React.JSX.Element"
       ]
     },
     "@nyc-tron/ui/dist/components/data/SortableList.d.ts#SortableListProps": {
@@ -14012,9 +14130,9 @@
       ],
       "references": [
         "@nyc-tron/ui/dist/components/data/StatCard.d.ts#StatCardProps",
-        "@types/react@19.3.0/index.d.ts#$module",
-        "@types/react@19.3.0/index.d.ts#React.JSX",
-        "@types/react@19.3.0/index.d.ts#React.JSX.Element"
+        "@types/react@19.3.4/index.d.ts#$module",
+        "@types/react@19.3.4/index.d.ts#React.JSX",
+        "@types/react@19.3.4/index.d.ts#React.JSX.Element"
       ]
     },
     "@nyc-tron/ui/dist/components/data/StatCard.d.ts#StatCardProps": {
@@ -14024,7 +14142,7 @@
       "references": [
         "@nyc-tron/ui/dist/components/Card.d.ts#CardProps",
         "@nyc-tron/ui/dist/components/data/StatCard.d.ts#StatTrend",
-        "@types/react@19.3.0/index.d.ts#React.ReactNode",
+        "@types/react@19.3.4/index.d.ts#React.ReactNode",
         "typescript@6.0.3/lib/lib.es5.d.ts#Omit"
       ]
     },
@@ -14040,9 +14158,9 @@
       ],
       "references": [
         "@nyc-tron/ui/dist/components/data/Timeline.d.ts#TimelineProps",
-        "@types/react@19.3.0/index.d.ts#$module",
-        "@types/react@19.3.0/index.d.ts#React.JSX",
-        "@types/react@19.3.0/index.d.ts#React.JSX.Element"
+        "@types/react@19.3.4/index.d.ts#$module",
+        "@types/react@19.3.4/index.d.ts#React.JSX",
+        "@types/react@19.3.4/index.d.ts#React.JSX.Element"
       ]
     },
     "@nyc-tron/ui/dist/components/data/Timeline.d.ts#TimelineEntry": {
@@ -14051,7 +14169,7 @@
       ],
       "references": [
         "@nyc-tron/ui/dist/components/feedback/StatusDot.d.ts#StatusDotTone",
-        "@types/react@19.3.0/index.d.ts#React.ReactNode",
+        "@types/react@19.3.4/index.d.ts#React.ReactNode",
         "typescript@6.0.3/lib/lib.es2015.symbol.wellknown.d.ts#Date",
         "typescript@6.0.3/lib/lib.es2020.date.d.ts#Date",
         "typescript@6.0.3/lib/lib.es5.d.ts#Date",
@@ -14065,7 +14183,7 @@
       "references": [
         "@nyc-tron/ui/dist/components/content/Timestamp.d.ts#TimestampProps",
         "@nyc-tron/ui/dist/components/data/Timeline.d.ts#TimelineEntry",
-        "@types/react@19.3.0/index.d.ts#React.ReactNode",
+        "@types/react@19.3.4/index.d.ts#React.ReactNode",
         "typescript@6.0.3/lib/lib.es5.d.ts#Pick"
       ]
     },
@@ -14075,9 +14193,9 @@
       ],
       "references": [
         "@nyc-tron/ui/dist/components/data/TreeGrid.d.ts#TreeGridProps",
-        "@types/react@19.3.0/index.d.ts#$module",
-        "@types/react@19.3.0/index.d.ts#React.JSX",
-        "@types/react@19.3.0/index.d.ts#React.JSX.Element"
+        "@types/react@19.3.4/index.d.ts#$module",
+        "@types/react@19.3.4/index.d.ts#React.JSX",
+        "@types/react@19.3.4/index.d.ts#React.JSX.Element"
       ]
     },
     "@nyc-tron/ui/dist/components/data/TreeGrid.d.ts#TreeGridColumn": {
@@ -14093,7 +14211,7 @@
       "references": [
         "@nyc-tron/ui/dist/components/data/TreeGrid.d.ts#TreeGridColumn",
         "@nyc-tron/ui/dist/components/data/tree-grid.d.ts#TreeGridNode",
-        "@types/react@19.3.0/index.d.ts#React.ReactNode",
+        "@types/react@19.3.4/index.d.ts#React.ReactNode",
         "react-native@0.89.1/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#ViewProps",
         "typescript@6.0.3/lib/lib.es5.d.ts#Omit"
       ]
@@ -14104,9 +14222,9 @@
       ],
       "references": [
         "@nyc-tron/ui/dist/components/data/VirtualList.d.ts#VirtualListProps",
-        "@types/react@19.3.0/index.d.ts#$module",
-        "@types/react@19.3.0/index.d.ts#React.JSX",
-        "@types/react@19.3.0/index.d.ts#React.JSX.Element"
+        "@types/react@19.3.4/index.d.ts#$module",
+        "@types/react@19.3.4/index.d.ts#React.JSX",
+        "@types/react@19.3.4/index.d.ts#React.JSX.Element"
       ]
     },
     "@nyc-tron/ui/dist/components/data/VirtualList.d.ts#VirtualListHandle": {
@@ -14121,8 +14239,8 @@
       ],
       "references": [
         "@nyc-tron/ui/dist/components/data/VirtualList.d.ts#VirtualListHandle",
-        "@types/react@19.3.0/index.d.ts#React.ReactNode",
-        "@types/react@19.3.0/index.d.ts#React.Ref",
+        "@types/react@19.3.4/index.d.ts#React.ReactNode",
+        "@types/react@19.3.4/index.d.ts#React.Ref",
         "react-native@0.89.1/types_generated/Libraries/StyleSheet/StyleSheetTypes.d.ts#StyleProp",
         "react-native@0.89.1/types_generated/Libraries/StyleSheet/StyleSheetTypes.d.ts#ViewStyle"
       ]
@@ -14280,9 +14398,9 @@
       ],
       "references": [
         "@nyc-tron/ui/dist/components/feedback/Badge.d.ts#BadgeProps",
-        "@types/react@19.3.0/index.d.ts#$module",
-        "@types/react@19.3.0/index.d.ts#React.JSX",
-        "@types/react@19.3.0/index.d.ts#React.JSX.Element"
+        "@types/react@19.3.4/index.d.ts#$module",
+        "@types/react@19.3.4/index.d.ts#React.JSX",
+        "@types/react@19.3.4/index.d.ts#React.JSX.Element"
       ]
     },
     "@nyc-tron/ui/dist/components/feedback/Badge.d.ts#BadgeProps": {
@@ -14314,9 +14432,9 @@
       ],
       "references": [
         "@nyc-tron/ui/dist/components/feedback/Banner.d.ts#BannerProps",
-        "@types/react@19.3.0/index.d.ts#$module",
-        "@types/react@19.3.0/index.d.ts#React.JSX",
-        "@types/react@19.3.0/index.d.ts#React.JSX.Element"
+        "@types/react@19.3.4/index.d.ts#$module",
+        "@types/react@19.3.4/index.d.ts#React.JSX",
+        "@types/react@19.3.4/index.d.ts#React.JSX.Element"
       ]
     },
     "@nyc-tron/ui/dist/components/feedback/Banner.d.ts#BannerProps": {
@@ -14325,7 +14443,7 @@
       ],
       "references": [
         "@nyc-tron/ui/dist/components/feedback/Banner.d.ts#BannerTone",
-        "@types/react@19.3.0/index.d.ts#React.ReactNode",
+        "@types/react@19.3.4/index.d.ts#React.ReactNode",
         "react-native@0.89.1/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#ViewProps",
         "typescript@6.0.3/lib/lib.es5.d.ts#Omit"
       ]
@@ -14354,9 +14472,9 @@
       ],
       "references": [
         "@nyc-tron/ui/dist/components/feedback/CircularProgress.types.d.ts#CircularProgressProps",
-        "@types/react@19.3.0/index.d.ts#$module",
-        "@types/react@19.3.0/index.d.ts#React.JSX",
-        "@types/react@19.3.0/index.d.ts#React.JSX.Element"
+        "@types/react@19.3.4/index.d.ts#$module",
+        "@types/react@19.3.4/index.d.ts#React.JSX",
+        "@types/react@19.3.4/index.d.ts#React.JSX.Element"
       ]
     },
     "@nyc-tron/ui/dist/components/feedback/CopyButton.d.ts#CopyButton": {
@@ -14365,9 +14483,9 @@
       ],
       "references": [
         "@nyc-tron/ui/dist/components/feedback/CopyButton.d.ts#CopyButtonProps",
-        "@types/react@19.3.0/index.d.ts#$module",
-        "@types/react@19.3.0/index.d.ts#React.JSX",
-        "@types/react@19.3.0/index.d.ts#React.JSX.Element"
+        "@types/react@19.3.4/index.d.ts#$module",
+        "@types/react@19.3.4/index.d.ts#React.JSX",
+        "@types/react@19.3.4/index.d.ts#React.JSX.Element"
       ]
     },
     "@nyc-tron/ui/dist/components/feedback/CopyButton.d.ts#CopyButtonProps": {
@@ -14388,9 +14506,9 @@
       ],
       "references": [
         "@nyc-tron/ui/dist/components/feedback/EmptyState.d.ts#EmptyStateProps",
-        "@types/react@19.3.0/index.d.ts#$module",
-        "@types/react@19.3.0/index.d.ts#React.JSX",
-        "@types/react@19.3.0/index.d.ts#React.JSX.Element"
+        "@types/react@19.3.4/index.d.ts#$module",
+        "@types/react@19.3.4/index.d.ts#React.JSX",
+        "@types/react@19.3.4/index.d.ts#React.JSX.Element"
       ]
     },
     "@nyc-tron/ui/dist/components/feedback/EmptyState.d.ts#EmptyStateExit": {
@@ -14405,7 +14523,7 @@
       ],
       "references": [
         "@nyc-tron/ui/dist/components/feedback/EmptyState.d.ts#EmptyStateExit",
-        "@types/react@19.3.0/index.d.ts#React.ReactNode",
+        "@types/react@19.3.4/index.d.ts#React.ReactNode",
         "react-native@0.89.1/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#ViewProps",
         "typescript@6.0.3/lib/lib.es5.d.ts#Omit"
       ]
@@ -14416,9 +14534,9 @@
       ],
       "references": [
         "@nyc-tron/ui/dist/components/feedback/ErrorMessage.d.ts#ErrorMessageProps",
-        "@types/react@19.3.0/index.d.ts#$module",
-        "@types/react@19.3.0/index.d.ts#React.JSX",
-        "@types/react@19.3.0/index.d.ts#React.JSX.Element"
+        "@types/react@19.3.4/index.d.ts#$module",
+        "@types/react@19.3.4/index.d.ts#React.JSX",
+        "@types/react@19.3.4/index.d.ts#React.JSX.Element"
       ]
     },
     "@nyc-tron/ui/dist/components/feedback/ErrorMessage.d.ts#ErrorMessageProps": {
@@ -14436,9 +14554,9 @@
       ],
       "references": [
         "@nyc-tron/ui/dist/components/feedback/LoadingSkeleton.d.ts#LoadingSkeletonProps",
-        "@types/react@19.3.0/index.d.ts#$module",
-        "@types/react@19.3.0/index.d.ts#React.JSX",
-        "@types/react@19.3.0/index.d.ts#React.JSX.Element"
+        "@types/react@19.3.4/index.d.ts#$module",
+        "@types/react@19.3.4/index.d.ts#React.JSX",
+        "@types/react@19.3.4/index.d.ts#React.JSX.Element"
       ]
     },
     "@nyc-tron/ui/dist/components/feedback/LoadingSkeleton.d.ts#LoadingSkeletonProps": {
@@ -14463,9 +14581,9 @@
       ],
       "references": [
         "@nyc-tron/ui/dist/components/feedback/NotificationPreview.d.ts#NotificationPreviewProps",
-        "@types/react@19.3.0/index.d.ts#$module",
-        "@types/react@19.3.0/index.d.ts#React.JSX",
-        "@types/react@19.3.0/index.d.ts#React.JSX.Element"
+        "@types/react@19.3.4/index.d.ts#$module",
+        "@types/react@19.3.4/index.d.ts#React.JSX",
+        "@types/react@19.3.4/index.d.ts#React.JSX.Element"
       ]
     },
     "@nyc-tron/ui/dist/components/feedback/NotificationPreview.d.ts#NotificationPreviewProps": {
@@ -14482,8 +14600,8 @@
         "@nyc-tron/ui/dist/components/feedback/ProgressBar.types.d.ts#ProgressBarSize",
         "@nyc-tron/ui/dist/components/feedback/ProgressBar.types.d.ts#ProgressBarTone",
         "@nyc-tron/ui/dist/components/feedback/progress-model.d.ts#ProgressValueContext",
-        "@types/react@19.3.0/index.d.ts#React.ComponentRef",
-        "@types/react@19.3.0/index.d.ts#React.Ref",
+        "@types/react@19.3.4/index.d.ts#React.ComponentRef",
+        "@types/react@19.3.4/index.d.ts#React.Ref",
         "react-native@0.89.1/types_generated/Libraries/Components/View/View.d.ts#$$View",
         "react-native@0.89.1/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#ViewProps",
         "typescript@6.0.3/lib/lib.es5.d.ts#Omit"
@@ -14507,9 +14625,9 @@
       ],
       "references": [
         "@nyc-tron/ui/dist/components/feedback/ProgressBar.types.d.ts#ProgressBarProps",
-        "@types/react@19.3.0/index.d.ts#$module",
-        "@types/react@19.3.0/index.d.ts#React.JSX",
-        "@types/react@19.3.0/index.d.ts#React.JSX.Element"
+        "@types/react@19.3.4/index.d.ts#$module",
+        "@types/react@19.3.4/index.d.ts#React.JSX",
+        "@types/react@19.3.4/index.d.ts#React.JSX.Element"
       ]
     },
     "@nyc-tron/ui/dist/components/feedback/Spinner.types.d.ts#SpinnerProps": {
@@ -14518,8 +14636,8 @@
       ],
       "references": [
         "@nyc-tron/ui/dist/components/feedback/Spinner.types.d.ts#SpinnerSize",
-        "@types/react@19.3.0/index.d.ts#React.ComponentRef",
-        "@types/react@19.3.0/index.d.ts#React.Ref",
+        "@types/react@19.3.4/index.d.ts#React.ComponentRef",
+        "@types/react@19.3.4/index.d.ts#React.Ref",
         "react-native@0.89.1/types_generated/Libraries/Components/View/View.d.ts#$$View",
         "react-native@0.89.1/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#ViewProps",
         "typescript@6.0.3/lib/lib.es5.d.ts#Omit"
@@ -14537,9 +14655,9 @@
       ],
       "references": [
         "@nyc-tron/ui/dist/components/feedback/Spinner.types.d.ts#SpinnerProps",
-        "@types/react@19.3.0/index.d.ts#$module",
-        "@types/react@19.3.0/index.d.ts#React.JSX",
-        "@types/react@19.3.0/index.d.ts#React.JSX.Element"
+        "@types/react@19.3.4/index.d.ts#$module",
+        "@types/react@19.3.4/index.d.ts#React.JSX",
+        "@types/react@19.3.4/index.d.ts#React.JSX.Element"
       ]
     },
     "@nyc-tron/ui/dist/components/feedback/StatusDot.d.ts#StatusDot": {
@@ -14548,9 +14666,9 @@
       ],
       "references": [
         "@nyc-tron/ui/dist/components/feedback/StatusDot.d.ts#StatusDotProps",
-        "@types/react@19.3.0/index.d.ts#$module",
-        "@types/react@19.3.0/index.d.ts#React.JSX",
-        "@types/react@19.3.0/index.d.ts#React.JSX.Element"
+        "@types/react@19.3.4/index.d.ts#$module",
+        "@types/react@19.3.4/index.d.ts#React.JSX",
+        "@types/react@19.3.4/index.d.ts#React.JSX.Element"
       ]
     },
     "@nyc-tron/ui/dist/components/feedback/StatusDot.d.ts#StatusDotProps": {
@@ -14582,9 +14700,9 @@
       ],
       "references": [
         "@nyc-tron/ui/dist/components/feedback/Toast.types.d.ts#ToastProps",
-        "@types/react@19.3.0/index.d.ts#$module",
-        "@types/react@19.3.0/index.d.ts#React.JSX",
-        "@types/react@19.3.0/index.d.ts#React.JSX.Element"
+        "@types/react@19.3.4/index.d.ts#$module",
+        "@types/react@19.3.4/index.d.ts#React.JSX",
+        "@types/react@19.3.4/index.d.ts#React.JSX.Element"
       ]
     },
     "@nyc-tron/ui/dist/components/feedback/Toast.shared.d.ts#useToast": {
@@ -14623,9 +14741,9 @@
         "@nyc-tron/ui/dist/components/feedback/toast-model.d.ts#ToastAction",
         "@nyc-tron/ui/dist/components/feedback/toast-model.d.ts#ToastLive",
         "@nyc-tron/ui/dist/components/feedback/toast-model.d.ts#ToastTone",
-        "@types/react@19.3.0/index.d.ts#React.ComponentRef",
-        "@types/react@19.3.0/index.d.ts#React.ReactNode",
-        "@types/react@19.3.0/index.d.ts#React.Ref",
+        "@types/react@19.3.4/index.d.ts#React.ComponentRef",
+        "@types/react@19.3.4/index.d.ts#React.ReactNode",
+        "@types/react@19.3.4/index.d.ts#React.Ref",
         "react-native@0.89.1/types_generated/Libraries/Components/View/View.d.ts#$$View",
         "react-native@0.89.1/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#ViewProps",
         "typescript@6.0.3/lib/lib.es5.d.ts#Omit"
@@ -14640,7 +14758,7 @@
         "@nyc-tron/ui/dist/components/feedback/Toast.types.d.ts#ToastPlacement",
         "@nyc-tron/ui/dist/components/feedback/Toast.types.d.ts#ToastViewportProps",
         "@nyc-tron/ui/dist/components/feedback/toast-model.d.ts#ToastStore",
-        "@types/react@19.3.0/index.d.ts#React.ReactNode",
+        "@types/react@19.3.4/index.d.ts#React.ReactNode",
         "typescript@6.0.3/lib/lib.es5.d.ts#Omit"
       ]
     },
@@ -14661,9 +14779,9 @@
       ],
       "references": [
         "@nyc-tron/ui/dist/components/feedback/Toast.types.d.ts#ToastProviderProps",
-        "@types/react@19.3.0/index.d.ts#$module",
-        "@types/react@19.3.0/index.d.ts#React.JSX",
-        "@types/react@19.3.0/index.d.ts#React.JSX.Element"
+        "@types/react@19.3.4/index.d.ts#$module",
+        "@types/react@19.3.4/index.d.ts#React.JSX",
+        "@types/react@19.3.4/index.d.ts#React.JSX.Element"
       ]
     },
     "@nyc-tron/ui/dist/components/feedback/Toast.web.d.ts#ToastViewport": {
@@ -14672,9 +14790,9 @@
       ],
       "references": [
         "@nyc-tron/ui/dist/components/feedback/Toast.types.d.ts#ToastViewportProps",
-        "@types/react@19.3.0/index.d.ts#$module",
-        "@types/react@19.3.0/index.d.ts#React.JSX",
-        "@types/react@19.3.0/index.d.ts#React.JSX.Element"
+        "@types/react@19.3.4/index.d.ts#$module",
+        "@types/react@19.3.4/index.d.ts#React.JSX",
+        "@types/react@19.3.4/index.d.ts#React.JSX.Element"
       ]
     },
     "@nyc-tron/ui/dist/components/feedback/announce.d.ts#announce": {
@@ -14803,8 +14921,8 @@
       "references": [
         "@nyc-tron/ui/dist/components/files/DropZone.types.d.ts#DropAssets",
         "@nyc-tron/ui/dist/components/files/FilePicker.types.d.ts#NativeDocumentSource",
-        "@types/react@19.3.0/index.d.ts#React.ComponentRef",
-        "@types/react@19.3.0/index.d.ts#React.ReactNode",
+        "@types/react@19.3.4/index.d.ts#React.ComponentRef",
+        "@types/react@19.3.4/index.d.ts#React.ReactNode",
         "react-native@0.89.1/src/types/globals.d.ts#global.File",
         "react-native@0.89.1/types_generated/Libraries/Components/View/View.d.ts#$$View",
         "react-native@0.89.1/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#ViewProps",
@@ -14831,9 +14949,9 @@
       ],
       "references": [
         "@nyc-tron/ui/dist/components/files/DropZone.types.d.ts#DropZoneProps",
-        "@types/react@19.3.0/index.d.ts#$module",
-        "@types/react@19.3.0/index.d.ts#React.JSX",
-        "@types/react@19.3.0/index.d.ts#React.JSX.Element"
+        "@types/react@19.3.4/index.d.ts#$module",
+        "@types/react@19.3.4/index.d.ts#React.JSX",
+        "@types/react@19.3.4/index.d.ts#React.JSX.Element"
       ]
     },
     "@nyc-tron/ui/dist/components/files/FileImportExportSheet.shared.d.ts#FileImportExportSheetProps": {
@@ -14863,9 +14981,9 @@
       ],
       "references": [
         "@nyc-tron/ui/dist/components/files/FileImportExportSheet.shared.d.ts#FileImportExportSheetProps",
-        "@types/react@19.3.0/index.d.ts#$module",
-        "@types/react@19.3.0/index.d.ts#React.JSX",
-        "@types/react@19.3.0/index.d.ts#React.JSX.Element"
+        "@types/react@19.3.4/index.d.ts#$module",
+        "@types/react@19.3.4/index.d.ts#React.JSX",
+        "@types/react@19.3.4/index.d.ts#React.JSX.Element"
       ]
     },
     "@nyc-tron/ui/dist/components/files/FilePicker.types.d.ts#FilePickerProps": {
@@ -14906,9 +15024,9 @@
       ],
       "references": [
         "@nyc-tron/ui/dist/components/files/FilePicker.types.d.ts#FilePickerProps",
-        "@types/react@19.3.0/index.d.ts#$module",
-        "@types/react@19.3.0/index.d.ts#React.JSX",
-        "@types/react@19.3.0/index.d.ts#React.JSX.Element"
+        "@types/react@19.3.4/index.d.ts#$module",
+        "@types/react@19.3.4/index.d.ts#React.JSX",
+        "@types/react@19.3.4/index.d.ts#React.JSX.Element"
       ]
     },
     "@nyc-tron/ui/dist/components/files/UploadManager.d.ts#UploadManager": {
@@ -14917,9 +15035,9 @@
       ],
       "references": [
         "@nyc-tron/ui/dist/components/files/UploadManager.d.ts#UploadManagerProps",
-        "@types/react@19.3.0/index.d.ts#$module",
-        "@types/react@19.3.0/index.d.ts#React.JSX",
-        "@types/react@19.3.0/index.d.ts#React.JSX.Element"
+        "@types/react@19.3.4/index.d.ts#$module",
+        "@types/react@19.3.4/index.d.ts#React.JSX",
+        "@types/react@19.3.4/index.d.ts#React.JSX.Element"
       ]
     },
     "@nyc-tron/ui/dist/components/files/UploadManager.d.ts#UploadManagerProps": {
@@ -14929,7 +15047,7 @@
       "references": [
         "@nyc-tron/ui/dist/components/files/UploadManager.d.ts#UploadRow",
         "@nyc-tron/ui/dist/components/files/UploadManager.d.ts#UploadStatus",
-        "@types/react@19.3.0/index.d.ts#React.ReactNode",
+        "@types/react@19.3.4/index.d.ts#React.ReactNode",
         "typescript@6.0.3/lib/lib.es5.d.ts#Partial",
         "typescript@6.0.3/lib/lib.es5.d.ts#Readonly",
         "typescript@6.0.3/lib/lib.es5.d.ts#Record"
@@ -15212,9 +15330,9 @@
       ],
       "references": [
         "@nyc-tron/ui/dist/components/forms/CalendarMonthGrid.d.ts#CalendarMonthGridProps",
-        "@types/react@19.3.0/index.d.ts#$module",
-        "@types/react@19.3.0/index.d.ts#React.JSX",
-        "@types/react@19.3.0/index.d.ts#React.JSX.Element"
+        "@types/react@19.3.4/index.d.ts#$module",
+        "@types/react@19.3.4/index.d.ts#React.JSX",
+        "@types/react@19.3.4/index.d.ts#React.JSX.Element"
       ]
     },
     "@nyc-tron/ui/dist/components/forms/CalendarMonthGrid.d.ts#CalendarMonthGridLabels": {
@@ -15238,9 +15356,9 @@
       ],
       "references": [
         "@nyc-tron/ui/dist/components/forms/Checkbox.types.d.ts#CheckboxProps",
-        "@types/react@19.3.0/index.d.ts#$module",
-        "@types/react@19.3.0/index.d.ts#React.JSX",
-        "@types/react@19.3.0/index.d.ts#React.JSX.Element"
+        "@types/react@19.3.4/index.d.ts#$module",
+        "@types/react@19.3.4/index.d.ts#React.JSX",
+        "@types/react@19.3.4/index.d.ts#React.JSX.Element"
       ]
     },
     "@nyc-tron/ui/dist/components/forms/Checkbox.types.d.ts#CheckboxProps": {
@@ -15249,8 +15367,8 @@
       ],
       "references": [
         "@nyc-tron/ui/dist/components/forms/toggle-model.d.ts#CheckedState",
-        "@types/react@19.3.0/index.d.ts#React.ComponentRef",
-        "@types/react@19.3.0/index.d.ts#React.Ref",
+        "@types/react@19.3.4/index.d.ts#React.ComponentRef",
+        "@types/react@19.3.4/index.d.ts#React.Ref",
         "react-native@0.89.1/types_generated/Libraries/Components/Pressable/Pressable.d.ts#PressableProps",
         "react-native@0.89.1/types_generated/Libraries/Components/View/View.d.ts#$$View",
         "react-native@0.89.1/types_generated/Libraries/StyleSheet/StyleSheet.d.ts#ColorValue",
@@ -15265,9 +15383,9 @@
       ],
       "references": [
         "@nyc-tron/ui/dist/components/forms/CurrencyInput.d.ts#CurrencyInputProps",
-        "@types/react@19.3.0/index.d.ts#$module",
-        "@types/react@19.3.0/index.d.ts#React.JSX",
-        "@types/react@19.3.0/index.d.ts#React.JSX.Element"
+        "@types/react@19.3.4/index.d.ts#$module",
+        "@types/react@19.3.4/index.d.ts#React.JSX",
+        "@types/react@19.3.4/index.d.ts#React.JSX.Element"
       ]
     },
     "@nyc-tron/ui/dist/components/forms/CurrencyInput.d.ts#CurrencyInputProps": {
@@ -15287,9 +15405,9 @@
       ],
       "references": [
         "@nyc-tron/ui/dist/components/forms/Field.d.ts#FieldProps",
-        "@types/react@19.3.0/index.d.ts#$module",
-        "@types/react@19.3.0/index.d.ts#React.JSX",
-        "@types/react@19.3.0/index.d.ts#React.JSX.Element"
+        "@types/react@19.3.4/index.d.ts#$module",
+        "@types/react@19.3.4/index.d.ts#React.JSX",
+        "@types/react@19.3.4/index.d.ts#React.JSX.Element"
       ]
     },
     "@nyc-tron/ui/dist/components/forms/Field.d.ts#FieldProps": {
@@ -15298,9 +15416,9 @@
       ],
       "references": [
         "@nyc-tron/ui/dist/components/forms/Field.d.ts#FieldRenderProps",
-        "@types/react@19.3.0/index.d.ts#React.ComponentRef",
-        "@types/react@19.3.0/index.d.ts#React.ReactNode",
-        "@types/react@19.3.0/index.d.ts#React.Ref",
+        "@types/react@19.3.4/index.d.ts#React.ComponentRef",
+        "@types/react@19.3.4/index.d.ts#React.ReactNode",
+        "@types/react@19.3.4/index.d.ts#React.Ref",
         "react-native@0.89.1/types_generated/Libraries/Components/View/View.d.ts#$$View",
         "react-native@0.89.1/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#ViewProps",
         "typescript@6.0.3/lib/lib.es5.d.ts#Omit"
@@ -15321,9 +15439,9 @@
       ],
       "references": [
         "@nyc-tron/ui/dist/components/forms/Field.d.ts#HelperTextProps",
-        "@types/react@19.3.0/index.d.ts#$module",
-        "@types/react@19.3.0/index.d.ts#React.JSX",
-        "@types/react@19.3.0/index.d.ts#React.JSX.Element"
+        "@types/react@19.3.4/index.d.ts#$module",
+        "@types/react@19.3.4/index.d.ts#React.JSX",
+        "@types/react@19.3.4/index.d.ts#React.JSX.Element"
       ]
     },
     "@nyc-tron/ui/dist/components/forms/Field.d.ts#HelperTextProps": {
@@ -15331,8 +15449,8 @@
         "export interface HelperTextProps {\n    children?: string;\n    tone?: \"default\" | \"error\";\n    nativeID?: string;\n    testID?: string;\n    className?: string;\n    textClassName?: string;\n    unstyled?: boolean;\n    ref?: Ref<ComponentRef<typeof View>>;\n}"
       ],
       "references": [
-        "@types/react@19.3.0/index.d.ts#React.ComponentRef",
-        "@types/react@19.3.0/index.d.ts#React.Ref",
+        "@types/react@19.3.4/index.d.ts#React.ComponentRef",
+        "@types/react@19.3.4/index.d.ts#React.Ref",
         "react-native@0.89.1/types_generated/Libraries/Components/View/View.d.ts#$$View"
       ]
     },
@@ -15342,9 +15460,9 @@
       ],
       "references": [
         "@nyc-tron/ui/dist/components/forms/Field.d.ts#LabelProps",
-        "@types/react@19.3.0/index.d.ts#$module",
-        "@types/react@19.3.0/index.d.ts#React.JSX",
-        "@types/react@19.3.0/index.d.ts#React.JSX.Element"
+        "@types/react@19.3.4/index.d.ts#$module",
+        "@types/react@19.3.4/index.d.ts#React.JSX",
+        "@types/react@19.3.4/index.d.ts#React.JSX.Element"
       ]
     },
     "@nyc-tron/ui/dist/components/forms/Field.d.ts#LabelProps": {
@@ -15352,9 +15470,9 @@
         "export interface LabelProps extends Omit<TextProps, \"children\"> {\n    children: ReactNode;\n    nativeID?: string;\n    required?: boolean;\n    requiredText?: string;\n    disabled?: boolean;\n    className?: string;\n    requiredClassName?: string;\n    unstyled?: boolean;\n    ref?: Ref<ComponentRef<typeof Text>>;\n}"
       ],
       "references": [
-        "@types/react@19.3.0/index.d.ts#React.ComponentRef",
-        "@types/react@19.3.0/index.d.ts#React.ReactNode",
-        "@types/react@19.3.0/index.d.ts#React.Ref",
+        "@types/react@19.3.4/index.d.ts#React.ComponentRef",
+        "@types/react@19.3.4/index.d.ts#React.ReactNode",
+        "@types/react@19.3.4/index.d.ts#React.Ref",
         "react-native@0.89.1/types_generated/Libraries/Text/Text.d.ts#$$Text",
         "react-native@0.89.1/types_generated/Libraries/Text/TextProps.d.ts#TextProps",
         "typescript@6.0.3/lib/lib.es5.d.ts#Omit"
@@ -15382,9 +15500,9 @@
       ],
       "references": [
         "@nyc-tron/ui/dist/components/forms/OTPInput.d.ts#OTPInputProps",
-        "@types/react@19.3.0/index.d.ts#$module",
-        "@types/react@19.3.0/index.d.ts#React.JSX",
-        "@types/react@19.3.0/index.d.ts#React.JSX.Element"
+        "@types/react@19.3.4/index.d.ts#$module",
+        "@types/react@19.3.4/index.d.ts#React.JSX",
+        "@types/react@19.3.4/index.d.ts#React.JSX.Element"
       ]
     },
     "@nyc-tron/ui/dist/components/forms/OTPInput.d.ts#OTPInputProps": {
@@ -15417,7 +15535,7 @@
       "references": [
         "@nyc-tron/ui/dist/components/forms/Radio.types.d.ts#RadioGroupItemProps",
         "@nyc-tron/ui/dist/components/forms/Radio.types.d.ts#RadioGroupProps",
-        "@types/react@19.3.0/index.d.ts#React.ComponentType"
+        "@types/react@19.3.4/index.d.ts#React.ComponentType"
       ]
     },
     "@nyc-tron/ui/dist/components/forms/OptionPicker.shared.d.ts#createOptionPicker": {
@@ -15427,9 +15545,9 @@
       "references": [
         "@nyc-tron/ui/dist/components/forms/OptionPicker.shared.d.ts#OptionPickerProps",
         "@nyc-tron/ui/dist/components/forms/OptionPicker.shared.d.ts#RadioComponents",
-        "@types/react@19.3.0/index.d.ts#$module",
-        "@types/react@19.3.0/index.d.ts#React.JSX",
-        "@types/react@19.3.0/index.d.ts#React.JSX.Element"
+        "@types/react@19.3.4/index.d.ts#$module",
+        "@types/react@19.3.4/index.d.ts#React.JSX",
+        "@types/react@19.3.4/index.d.ts#React.JSX.Element"
       ]
     },
     "@nyc-tron/ui/dist/components/forms/OptionPicker.web.d.ts#OptionPicker": {
@@ -15440,9 +15558,9 @@
         "@nyc-tron/ui/dist/components/forms/OptionPicker.shared.d.ts#OptionPickerProps",
         "@nyc-tron/ui/dist/components/forms/OptionPicker.shared.d.ts#PickerOption",
         "@nyc-tron/ui/dist/components/forms/OptionPicker.shared.d.ts#createOptionPicker",
-        "@types/react@19.3.0/index.d.ts#$module",
-        "@types/react@19.3.0/index.d.ts#React.JSX",
-        "@types/react@19.3.0/index.d.ts#React.JSX.Element"
+        "@types/react@19.3.4/index.d.ts#$module",
+        "@types/react@19.3.4/index.d.ts#React.JSX",
+        "@types/react@19.3.4/index.d.ts#React.JSX.Element"
       ]
     },
     "@nyc-tron/ui/dist/components/forms/Radio.types.d.ts#RadioGroupItemProps": {
@@ -15450,8 +15568,8 @@
         "export interface RadioGroupItemProps extends Omit<PressableProps, \"children\" | \"disabled\" | \"onPress\" | \"style\"> {\n    ref?: Ref<ComponentRef<typeof View>>;\n    value: string;\n    label?: string;\n    description?: string;\n    disabled?: boolean;\n    style?: StyleProp<ViewStyle>;\n    className?: string;\n    indicatorClassName?: string;\n    dotClassName?: string;\n    labelClassName?: string;\n    descriptionClassName?: string;\n    unstyled?: boolean;\n}"
       ],
       "references": [
-        "@types/react@19.3.0/index.d.ts#React.ComponentRef",
-        "@types/react@19.3.0/index.d.ts#React.Ref",
+        "@types/react@19.3.4/index.d.ts#React.ComponentRef",
+        "@types/react@19.3.4/index.d.ts#React.Ref",
         "react-native@0.89.1/types_generated/Libraries/Components/Pressable/Pressable.d.ts#PressableProps",
         "react-native@0.89.1/types_generated/Libraries/Components/View/View.d.ts#$$View",
         "react-native@0.89.1/types_generated/Libraries/StyleSheet/StyleSheetTypes.d.ts#StyleProp",
@@ -15464,9 +15582,9 @@
         "export interface RadioGroupProps extends Omit<ViewProps, \"children\" | \"role\"> {\n    ref?: Ref<ComponentRef<typeof View>>;\n    value: string;\n    onValueChange: (value: string) => void;\n    label?: string;\n    orientation?: \"vertical\" | \"horizontal\";\n    disabled?: boolean;\n    colorScheme?: \"light\" | \"dark\";\n    children?: ReactNode;\n    className?: string;\n    labelClassName?: string;\n    itemsClassName?: string;\n    unstyled?: boolean;\n}"
       ],
       "references": [
-        "@types/react@19.3.0/index.d.ts#React.ComponentRef",
-        "@types/react@19.3.0/index.d.ts#React.ReactNode",
-        "@types/react@19.3.0/index.d.ts#React.Ref",
+        "@types/react@19.3.4/index.d.ts#React.ComponentRef",
+        "@types/react@19.3.4/index.d.ts#React.ReactNode",
+        "@types/react@19.3.4/index.d.ts#React.Ref",
         "react-native@0.89.1/types_generated/Libraries/Components/View/View.d.ts#$$View",
         "react-native@0.89.1/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#ViewProps",
         "typescript@6.0.3/lib/lib.es5.d.ts#Omit"
@@ -15494,9 +15612,9 @@
       ],
       "references": [
         "@nyc-tron/ui/dist/components/forms/Radio.types.d.ts#RadioGroupProps",
-        "@types/react@19.3.0/index.d.ts#$module",
-        "@types/react@19.3.0/index.d.ts#React.JSX",
-        "@types/react@19.3.0/index.d.ts#React.JSX.Element"
+        "@types/react@19.3.4/index.d.ts#$module",
+        "@types/react@19.3.4/index.d.ts#React.JSX",
+        "@types/react@19.3.4/index.d.ts#React.JSX.Element"
       ]
     },
     "@nyc-tron/ui/dist/components/forms/Radio.web.d.ts#RadioGroupItem": {
@@ -15505,9 +15623,9 @@
       ],
       "references": [
         "@nyc-tron/ui/dist/components/forms/Radio.types.d.ts#RadioGroupItemProps",
-        "@types/react@19.3.0/index.d.ts#$module",
-        "@types/react@19.3.0/index.d.ts#React.JSX",
-        "@types/react@19.3.0/index.d.ts#React.JSX.Element"
+        "@types/react@19.3.4/index.d.ts#$module",
+        "@types/react@19.3.4/index.d.ts#React.JSX",
+        "@types/react@19.3.4/index.d.ts#React.JSX.Element"
       ]
     },
     "@nyc-tron/ui/dist/components/forms/SearchBar.d.ts#SearchBar": {
@@ -15516,9 +15634,9 @@
       ],
       "references": [
         "@nyc-tron/ui/dist/components/forms/SearchBar.d.ts#SearchBarProps",
-        "@types/react@19.3.0/index.d.ts#$module",
-        "@types/react@19.3.0/index.d.ts#React.JSX",
-        "@types/react@19.3.0/index.d.ts#React.JSX.Element"
+        "@types/react@19.3.4/index.d.ts#$module",
+        "@types/react@19.3.4/index.d.ts#React.JSX",
+        "@types/react@19.3.4/index.d.ts#React.JSX.Element"
       ]
     },
     "@nyc-tron/ui/dist/components/forms/SearchBar.d.ts#SearchBarProps": {
@@ -15532,9 +15650,9 @@
         "export declare function SettingSwitch({ label, on, onChange, disabled, styled, hint }: {\n    label: string;\n    on: boolean;\n    onChange: (on: boolean) => void;\n    disabled: boolean;\n    styled: boolean;\n    hint?: string | undefined;\n}): import(\"react\").JSX.Element;"
       ],
       "references": [
-        "@types/react@19.3.0/index.d.ts#$module",
-        "@types/react@19.3.0/index.d.ts#React.JSX",
-        "@types/react@19.3.0/index.d.ts#React.JSX.Element"
+        "@types/react@19.3.4/index.d.ts#$module",
+        "@types/react@19.3.4/index.d.ts#React.JSX",
+        "@types/react@19.3.4/index.d.ts#React.JSX.Element"
       ]
     },
     "@nyc-tron/ui/dist/components/forms/Switch.d.ts#Switch": {
@@ -15543,9 +15661,9 @@
       ],
       "references": [
         "@nyc-tron/ui/dist/components/forms/Switch.types.d.ts#SwitchProps",
-        "@types/react@19.3.0/index.d.ts#$module",
-        "@types/react@19.3.0/index.d.ts#React.JSX",
-        "@types/react@19.3.0/index.d.ts#React.JSX.Element"
+        "@types/react@19.3.4/index.d.ts#$module",
+        "@types/react@19.3.4/index.d.ts#React.JSX",
+        "@types/react@19.3.4/index.d.ts#React.JSX.Element"
       ]
     },
     "@nyc-tron/ui/dist/components/forms/Switch.types.d.ts#SwitchProps": {
@@ -15554,8 +15672,8 @@
       ],
       "references": [
         "@nyc-tron/ui/dist/components/forms/toggle-model.d.ts#SwitchSize",
-        "@types/react@19.3.0/index.d.ts#React.ComponentRef",
-        "@types/react@19.3.0/index.d.ts#React.Ref",
+        "@types/react@19.3.4/index.d.ts#React.ComponentRef",
+        "@types/react@19.3.4/index.d.ts#React.Ref",
         "react-native@0.89.1/types_generated/Libraries/Components/Pressable/Pressable.d.ts#PressableProps",
         "react-native@0.89.1/types_generated/Libraries/Components/View/View.d.ts#$$View",
         "react-native@0.89.1/types_generated/Libraries/StyleSheet/StyleSheet.d.ts#ColorValue",
@@ -15570,9 +15688,9 @@
       ],
       "references": [
         "@nyc-tron/ui/dist/components/forms/Textarea.types.d.ts#TextareaProps",
-        "@types/react@19.3.0/index.d.ts#$module",
-        "@types/react@19.3.0/index.d.ts#React.JSX",
-        "@types/react@19.3.0/index.d.ts#React.JSX.Element"
+        "@types/react@19.3.4/index.d.ts#$module",
+        "@types/react@19.3.4/index.d.ts#React.JSX",
+        "@types/react@19.3.4/index.d.ts#React.JSX.Element"
       ]
     },
     "@nyc-tron/ui/dist/components/forms/Textarea.types.d.ts#TextareaProps": {
@@ -15581,8 +15699,8 @@
       ],
       "references": [
         "@nyc-tron/ui/dist/components/forms/field-model.d.ts#CounterState",
-        "@types/react@19.3.0/index.d.ts#React.ComponentRef",
-        "@types/react@19.3.0/index.d.ts#React.Ref",
+        "@types/react@19.3.4/index.d.ts#React.ComponentRef",
+        "@types/react@19.3.4/index.d.ts#React.Ref",
         "react-native@0.89.1/types_generated/Libraries/Components/TextInput/TextInput.d.ts#$$TextInput",
         "react-native@0.89.1/types_generated/Libraries/Components/TextInput/TextInput.flow.d.ts#TextInputProps",
         "react-native@0.89.1/types_generated/Libraries/Components/TextInput/TextInput.flow.d.ts#onBlur",
@@ -15598,9 +15716,9 @@
       ],
       "references": [
         "@nyc-tron/ui/dist/components/forms/TimezonePicker.d.ts#TimezonePickerProps",
-        "@types/react@19.3.0/index.d.ts#$module",
-        "@types/react@19.3.0/index.d.ts#React.JSX",
-        "@types/react@19.3.0/index.d.ts#React.JSX.Element"
+        "@types/react@19.3.4/index.d.ts#$module",
+        "@types/react@19.3.4/index.d.ts#React.JSX",
+        "@types/react@19.3.4/index.d.ts#React.JSX.Element"
       ]
     },
     "@nyc-tron/ui/dist/components/forms/TimezonePicker.d.ts#TimezonePickerProps": {
@@ -15615,9 +15733,9 @@
       ],
       "references": [
         "@nyc-tron/ui/dist/components/forms/YearGrid.d.ts#YearGridProps",
-        "@types/react@19.3.0/index.d.ts#$module",
-        "@types/react@19.3.0/index.d.ts#React.JSX",
-        "@types/react@19.3.0/index.d.ts#React.JSX.Element"
+        "@types/react@19.3.4/index.d.ts#$module",
+        "@types/react@19.3.4/index.d.ts#React.JSX",
+        "@types/react@19.3.4/index.d.ts#React.JSX.Element"
       ]
     },
     "@nyc-tron/ui/dist/components/forms/YearGrid.d.ts#YearGridProps": {
@@ -15649,9 +15767,9 @@
       ],
       "references": [
         "@nyc-tron/ui/dist/components/forms/app-form.shared.d.ts#BoundSelectProps",
-        "@types/react@19.3.0/index.d.ts#$module",
-        "@types/react@19.3.0/index.d.ts#React.JSX",
-        "@types/react@19.3.0/index.d.ts#React.JSX.Element"
+        "@types/react@19.3.4/index.d.ts#$module",
+        "@types/react@19.3.4/index.d.ts#React.JSX",
+        "@types/react@19.3.4/index.d.ts#React.JSX.Element"
       ]
     },
     "@nyc-tron/ui/dist/components/forms/app-form.shared.d.ts#BoundSelectProps": {
@@ -15669,9 +15787,9 @@
       ],
       "references": [
         "@nyc-tron/ui/dist/components/forms/app-form.shared.d.ts#BoundSubmitButtonProps",
-        "@types/react@19.3.0/index.d.ts#$module",
-        "@types/react@19.3.0/index.d.ts#React.JSX",
-        "@types/react@19.3.0/index.d.ts#React.JSX.Element"
+        "@types/react@19.3.4/index.d.ts#$module",
+        "@types/react@19.3.4/index.d.ts#React.JSX",
+        "@types/react@19.3.4/index.d.ts#React.JSX.Element"
       ]
     },
     "@nyc-tron/ui/dist/components/forms/app-form.shared.d.ts#BoundSubmitButtonProps": {
@@ -15698,9 +15816,9 @@
       ],
       "references": [
         "@nyc-tron/ui/dist/components/forms/app-form.shared.d.ts#BoundTextFieldProps",
-        "@types/react@19.3.0/index.d.ts#$module",
-        "@types/react@19.3.0/index.d.ts#React.JSX",
-        "@types/react@19.3.0/index.d.ts#React.JSX.Element"
+        "@types/react@19.3.4/index.d.ts#$module",
+        "@types/react@19.3.4/index.d.ts#React.JSX",
+        "@types/react@19.3.4/index.d.ts#React.JSX.Element"
       ]
     },
     "@nyc-tron/ui/dist/components/forms/app-form.shared.d.ts#BoundTextFieldProps": {
@@ -15731,7 +15849,7 @@
         "@nyc-tron/ui/dist/components/forms/app-form.shared.d.ts#BoundSwitchProps",
         "@nyc-tron/ui/dist/components/forms/app-form.shared.d.ts#BoundTextField",
         "@nyc-tron/ui/dist/components/forms/app-form.shared.d.ts#BoundTextareaProps",
-        "@types/react@19.3.0/index.d.ts#React.ComponentType"
+        "@types/react@19.3.4/index.d.ts#React.ComponentType"
       ]
     },
     "@nyc-tron/ui/dist/components/forms/app-form.shared.d.ts#TronFormComponents": {
@@ -15811,7 +15929,7 @@
         "export declare const useFormStore: typeof useStore;"
       ],
       "references": [
-        "@tanstack/react-store@0.11.2/dist/useStore.d.ts#useStore"
+        "@tanstack/react-store@0.11.4/dist/useStore.d.ts#useStore"
       ]
     },
     "@nyc-tron/ui/dist/components/forms/app-form.web.d.ts#useAppForm": {
@@ -15898,6 +16016,60 @@
       ],
       "references": [
         "@nyc-tron/ui/dist/components/forms/choice-keys.d.ts#WebKey"
+      ]
+    },
+    "@nyc-tron/ui/dist/components/forms/civil-date.d.ts#CivilBounds": {
+      "signatures": [
+        "export interface CivilBounds {\n    min?: string;\n    max?: string;\n}"
+      ],
+      "references": []
+    },
+    "@nyc-tron/ui/dist/components/forms/civil-date.d.ts#CivilParts": {
+      "signatures": [
+        "export interface CivilParts {\n    year: number;\n    month: number;\n    day: number;\n}"
+      ],
+      "references": []
+    },
+    "@nyc-tron/ui/dist/components/forms/civil-date.d.ts#assertCivilBounds": {
+      "signatures": [
+        "export declare function assertCivilBounds({ min, max }: CivilBounds, message?: string): void;"
+      ],
+      "references": [
+        "@nyc-tron/ui/dist/components/forms/civil-date.d.ts#CivilBounds"
+      ]
+    },
+    "@nyc-tron/ui/dist/components/forms/civil-date.d.ts#daysInMonth": {
+      "signatures": [
+        "export declare const daysInMonth: (year: number, month: number) => number;"
+      ],
+      "references": []
+    },
+    "@nyc-tron/ui/dist/components/forms/civil-date.d.ts#isCivilDay": {
+      "signatures": [
+        "export declare const isCivilDay: (value: string) => boolean;"
+      ],
+      "references": []
+    },
+    "@nyc-tron/ui/dist/components/forms/civil-date.d.ts#isLeapYear": {
+      "signatures": [
+        "export declare const isLeapYear: (year: number) => boolean;"
+      ],
+      "references": []
+    },
+    "@nyc-tron/ui/dist/components/forms/civil-date.d.ts#parseCivil": {
+      "signatures": [
+        "export declare function parseCivil(value: string): CivilParts | undefined;"
+      ],
+      "references": [
+        "@nyc-tron/ui/dist/components/forms/civil-date.d.ts#CivilParts"
+      ]
+    },
+    "@nyc-tron/ui/dist/components/forms/civil-date.d.ts#withinCivilBounds": {
+      "signatures": [
+        "export declare const withinCivilBounds: (value: string, { min, max }: CivilBounds) => boolean;"
+      ],
+      "references": [
+        "@nyc-tron/ui/dist/components/forms/civil-date.d.ts#CivilBounds"
       ]
     },
     "@nyc-tron/ui/dist/components/forms/currency-input-model.d.ts#CurrencyInputCodec": {
@@ -16003,9 +16175,9 @@
       ],
       "references": [
         "@nyc-tron/ui/dist/components/gestures/drag-transport.d.ts#DragTransportProps",
-        "@types/react@19.3.0/index.d.ts#$module",
-        "@types/react@19.3.0/index.d.ts#React.JSX",
-        "@types/react@19.3.0/index.d.ts#React.JSX.Element"
+        "@types/react@19.3.4/index.d.ts#$module",
+        "@types/react@19.3.4/index.d.ts#React.JSX",
+        "@types/react@19.3.4/index.d.ts#React.JSX.Element"
       ]
     },
     "@nyc-tron/ui/dist/components/gestures/PanResponderDrag.d.ts#PanResponderDrag": {
@@ -16014,9 +16186,9 @@
       ],
       "references": [
         "@nyc-tron/ui/dist/components/gestures/drag-transport.d.ts#DragTransportProps",
-        "@types/react@19.3.0/index.d.ts#$module",
-        "@types/react@19.3.0/index.d.ts#React.JSXElementConstructor",
-        "@types/react@19.3.0/index.d.ts#React.ReactElement"
+        "@types/react@19.3.4/index.d.ts#$module",
+        "@types/react@19.3.4/index.d.ts#React.JSXElementConstructor",
+        "@types/react@19.3.4/index.d.ts#React.ReactElement"
       ]
     },
     "@nyc-tron/ui/dist/components/gestures/adjust-keys.d.ts#AdjustIntent": {
@@ -16038,10 +16210,10 @@
         "export declare const CanvasGestureRelations: import(\"react\").Context<{\n    gestures: Array<PanGesture | PinchGesture>;\n    onePointerPan: boolean;\n}>;"
       ],
       "references": [
-        "@types/react@19.3.0/index.d.ts#$module",
-        "@types/react@19.3.0/index.d.ts#React.Context",
-        "react-native-gesture-handler@3.5.0/lib/typescript/v3/hooks/gestures/pan/PanTypes.d.ts#PanGesture",
-        "react-native-gesture-handler@3.5.0/lib/typescript/v3/hooks/gestures/pinch/PinchTypes.d.ts#PinchGesture",
+        "@types/react@19.3.4/index.d.ts#$module",
+        "@types/react@19.3.4/index.d.ts#React.Context",
+        "react-native-gesture-handler@3.5.1/lib/typescript/v3/hooks/gestures/pan/PanTypes.d.ts#PanGesture",
+        "react-native-gesture-handler@3.5.1/lib/typescript/v3/hooks/gestures/pinch/PinchTypes.d.ts#PinchGesture",
         "typescript@6.0.3/lib/lib.es2015.core.d.ts#Array",
         "typescript@6.0.3/lib/lib.es2015.iterable.d.ts#Array",
         "typescript@6.0.3/lib/lib.es2015.symbol.wellknown.d.ts#Array",
@@ -16123,7 +16295,7 @@
       ],
       "references": [
         "@nyc-tron/ui/dist/components/gestures/drag-transport.d.ts#DragTransportProps",
-        "@types/react@19.3.0/index.d.ts#React.ComponentType"
+        "@types/react@19.3.4/index.d.ts#React.ComponentType"
       ]
     },
     "@nyc-tron/ui/dist/components/gestures/drag-transport.d.ts#DragTransportProps": {
@@ -16132,7 +16304,7 @@
       ],
       "references": [
         "@nyc-tron/ui/dist/components/gestures/drag-transport.d.ts#DragPoint",
-        "@types/react@19.3.0/index.d.ts#React.ReactElement"
+        "@types/react@19.3.4/index.d.ts#React.ReactElement"
       ]
     },
     "@nyc-tron/ui/dist/components/gestures/drag-transport.d.ts#KeyEventLike": {
@@ -16154,8 +16326,8 @@
         "export declare const EditorInteractionScope: import(\"react\").Context<string | null>;"
       ],
       "references": [
-        "@types/react@19.3.0/index.d.ts#$module",
-        "@types/react@19.3.0/index.d.ts#React.Context"
+        "@types/react@19.3.4/index.d.ts#$module",
+        "@types/react@19.3.4/index.d.ts#React.Context"
       ]
     },
     "@nyc-tron/ui/dist/components/gestures/editor-interaction-scope.d.ts#useEditorBoundary": {
@@ -16214,8 +16386,8 @@
         "export declare function useEditorPan({ disabled, boundary, onBegin, onMove, onRelease, onCancel }: {\n    disabled?: boolean;\n    boundary?: string | number;\n    onBegin: () => void;\n    onMove: (dx: number, dy: number) => void;\n    onRelease: () => void;\n    onCancel: () => void;\n}): import(\"react-native-gesture-handler\").PanGesture;"
       ],
       "references": [
-        "react-native-gesture-handler@3.5.0/lib/typescript/index.d.ts#$module",
-        "react-native-gesture-handler@3.5.0/lib/typescript/v3/hooks/gestures/pan/PanTypes.d.ts#PanGesture"
+        "react-native-gesture-handler@3.5.1/lib/typescript/index.d.ts#$module",
+        "react-native-gesture-handler@3.5.1/lib/typescript/v3/hooks/gestures/pan/PanTypes.d.ts#PanGesture"
       ]
     },
     "@nyc-tron/ui/dist/components/gestures/useLocalPointer.d.ts#useLocalPointer": {
@@ -16254,9 +16426,9 @@
       ],
       "references": [
         "@nyc-tron/ui/dist/components/html/types.d.ts#InputProps",
-        "@types/react@19.3.0/index.d.ts#$module",
-        "@types/react@19.3.0/index.d.ts#React.JSX",
-        "@types/react@19.3.0/index.d.ts#React.JSX.Element"
+        "@types/react@19.3.4/index.d.ts#$module",
+        "@types/react@19.3.4/index.d.ts#React.JSX",
+        "@types/react@19.3.4/index.d.ts#React.JSX.Element"
       ]
     },
     "@nyc-tron/ui/dist/components/html/semantic.web.d.ts#Article": {
@@ -16265,9 +16437,9 @@
       ],
       "references": [
         "@nyc-tron/ui/dist/components/html/types.d.ts#SemanticBlockProps",
-        "@types/react@19.3.0/index.d.ts#$module",
-        "@types/react@19.3.0/index.d.ts#React.JSXElementConstructor",
-        "@types/react@19.3.0/index.d.ts#React.ReactElement"
+        "@types/react@19.3.4/index.d.ts#$module",
+        "@types/react@19.3.4/index.d.ts#React.JSXElementConstructor",
+        "@types/react@19.3.4/index.d.ts#React.ReactElement"
       ]
     },
     "@nyc-tron/ui/dist/components/html/semantic.web.d.ts#Aside": {
@@ -16276,9 +16448,9 @@
       ],
       "references": [
         "@nyc-tron/ui/dist/components/html/types.d.ts#SemanticBlockProps",
-        "@types/react@19.3.0/index.d.ts#$module",
-        "@types/react@19.3.0/index.d.ts#React.JSXElementConstructor",
-        "@types/react@19.3.0/index.d.ts#React.ReactElement"
+        "@types/react@19.3.4/index.d.ts#$module",
+        "@types/react@19.3.4/index.d.ts#React.JSXElementConstructor",
+        "@types/react@19.3.4/index.d.ts#React.ReactElement"
       ]
     },
     "@nyc-tron/ui/dist/components/html/semantic.web.d.ts#Fieldset": {
@@ -16287,9 +16459,9 @@
       ],
       "references": [
         "@nyc-tron/ui/dist/components/html/types.d.ts#SemanticBlockProps",
-        "@types/react@19.3.0/index.d.ts#$module",
-        "@types/react@19.3.0/index.d.ts#React.JSXElementConstructor",
-        "@types/react@19.3.0/index.d.ts#React.ReactElement"
+        "@types/react@19.3.4/index.d.ts#$module",
+        "@types/react@19.3.4/index.d.ts#React.JSXElementConstructor",
+        "@types/react@19.3.4/index.d.ts#React.ReactElement"
       ]
     },
     "@nyc-tron/ui/dist/components/html/semantic.web.d.ts#Footer": {
@@ -16298,9 +16470,9 @@
       ],
       "references": [
         "@nyc-tron/ui/dist/components/html/types.d.ts#SemanticBlockProps",
-        "@types/react@19.3.0/index.d.ts#$module",
-        "@types/react@19.3.0/index.d.ts#React.JSXElementConstructor",
-        "@types/react@19.3.0/index.d.ts#React.ReactElement"
+        "@types/react@19.3.4/index.d.ts#$module",
+        "@types/react@19.3.4/index.d.ts#React.JSXElementConstructor",
+        "@types/react@19.3.4/index.d.ts#React.ReactElement"
       ]
     },
     "@nyc-tron/ui/dist/components/html/semantic.web.d.ts#Form": {
@@ -16309,9 +16481,9 @@
       ],
       "references": [
         "@nyc-tron/ui/dist/components/html/types.d.ts#SemanticFormProps",
-        "@types/react@19.3.0/index.d.ts#$module",
-        "@types/react@19.3.0/index.d.ts#React.JSXElementConstructor",
-        "@types/react@19.3.0/index.d.ts#React.ReactElement"
+        "@types/react@19.3.4/index.d.ts#$module",
+        "@types/react@19.3.4/index.d.ts#React.JSXElementConstructor",
+        "@types/react@19.3.4/index.d.ts#React.ReactElement"
       ]
     },
     "@nyc-tron/ui/dist/components/html/semantic.web.d.ts#FormSubmitButton": {
@@ -16320,9 +16492,9 @@
       ],
       "references": [
         "@nyc-tron/ui/dist/components/html/types.d.ts#SemanticSubmitButtonProps",
-        "@types/react@19.3.0/index.d.ts#$module",
-        "@types/react@19.3.0/index.d.ts#React.JSXElementConstructor",
-        "@types/react@19.3.0/index.d.ts#React.ReactElement"
+        "@types/react@19.3.4/index.d.ts#$module",
+        "@types/react@19.3.4/index.d.ts#React.JSXElementConstructor",
+        "@types/react@19.3.4/index.d.ts#React.ReactElement"
       ]
     },
     "@nyc-tron/ui/dist/components/html/semantic.web.d.ts#Header": {
@@ -16331,9 +16503,9 @@
       ],
       "references": [
         "@nyc-tron/ui/dist/components/html/types.d.ts#SemanticBlockProps",
-        "@types/react@19.3.0/index.d.ts#$module",
-        "@types/react@19.3.0/index.d.ts#React.JSXElementConstructor",
-        "@types/react@19.3.0/index.d.ts#React.ReactElement"
+        "@types/react@19.3.4/index.d.ts#$module",
+        "@types/react@19.3.4/index.d.ts#React.JSXElementConstructor",
+        "@types/react@19.3.4/index.d.ts#React.ReactElement"
       ]
     },
     "@nyc-tron/ui/dist/components/html/semantic.web.d.ts#Heading": {
@@ -16343,9 +16515,9 @@
       "references": [
         "@nyc-tron/ui/dist/components/html/types.d.ts#HeadingProps",
         "@nyc-tron/ui/dist/components/html/types.d.ts#SemanticTextProps",
-        "@types/react@19.3.0/index.d.ts#$module",
-        "@types/react@19.3.0/index.d.ts#React.JSXElementConstructor",
-        "@types/react@19.3.0/index.d.ts#React.ReactElement"
+        "@types/react@19.3.4/index.d.ts#$module",
+        "@types/react@19.3.4/index.d.ts#React.JSXElementConstructor",
+        "@types/react@19.3.4/index.d.ts#React.ReactElement"
       ]
     },
     "@nyc-tron/ui/dist/components/html/semantic.web.d.ts#Label": {
@@ -16355,9 +16527,9 @@
       "references": [
         "@nyc-tron/ui/dist/components/html/types.d.ts#SemanticLabelProps",
         "@nyc-tron/ui/dist/components/html/types.d.ts#SemanticTextProps",
-        "@types/react@19.3.0/index.d.ts#$module",
-        "@types/react@19.3.0/index.d.ts#React.JSXElementConstructor",
-        "@types/react@19.3.0/index.d.ts#React.ReactElement"
+        "@types/react@19.3.4/index.d.ts#$module",
+        "@types/react@19.3.4/index.d.ts#React.JSXElementConstructor",
+        "@types/react@19.3.4/index.d.ts#React.ReactElement"
       ]
     },
     "@nyc-tron/ui/dist/components/html/semantic.web.d.ts#Legend": {
@@ -16366,9 +16538,9 @@
       ],
       "references": [
         "@nyc-tron/ui/dist/components/html/types.d.ts#SemanticTextProps",
-        "@types/react@19.3.0/index.d.ts#$module",
-        "@types/react@19.3.0/index.d.ts#React.JSXElementConstructor",
-        "@types/react@19.3.0/index.d.ts#React.ReactElement"
+        "@types/react@19.3.4/index.d.ts#$module",
+        "@types/react@19.3.4/index.d.ts#React.JSXElementConstructor",
+        "@types/react@19.3.4/index.d.ts#React.ReactElement"
       ]
     },
     "@nyc-tron/ui/dist/components/html/semantic.web.d.ts#Link": {
@@ -16378,9 +16550,9 @@
       "references": [
         "@nyc-tron/ui/dist/components/html/types.d.ts#LinkProps",
         "@nyc-tron/ui/dist/components/html/types.d.ts#SemanticTextProps",
-        "@types/react@19.3.0/index.d.ts#$module",
-        "@types/react@19.3.0/index.d.ts#React.JSXElementConstructor",
-        "@types/react@19.3.0/index.d.ts#React.ReactElement"
+        "@types/react@19.3.4/index.d.ts#$module",
+        "@types/react@19.3.4/index.d.ts#React.JSXElementConstructor",
+        "@types/react@19.3.4/index.d.ts#React.ReactElement"
       ]
     },
     "@nyc-tron/ui/dist/components/html/semantic.web.d.ts#Main": {
@@ -16389,9 +16561,9 @@
       ],
       "references": [
         "@nyc-tron/ui/dist/components/html/types.d.ts#SemanticBlockProps",
-        "@types/react@19.3.0/index.d.ts#$module",
-        "@types/react@19.3.0/index.d.ts#React.JSXElementConstructor",
-        "@types/react@19.3.0/index.d.ts#React.ReactElement"
+        "@types/react@19.3.4/index.d.ts#$module",
+        "@types/react@19.3.4/index.d.ts#React.JSXElementConstructor",
+        "@types/react@19.3.4/index.d.ts#React.ReactElement"
       ]
     },
     "@nyc-tron/ui/dist/components/html/semantic.web.d.ts#Nav": {
@@ -16400,9 +16572,9 @@
       ],
       "references": [
         "@nyc-tron/ui/dist/components/html/types.d.ts#SemanticBlockProps",
-        "@types/react@19.3.0/index.d.ts#$module",
-        "@types/react@19.3.0/index.d.ts#React.JSXElementConstructor",
-        "@types/react@19.3.0/index.d.ts#React.ReactElement"
+        "@types/react@19.3.4/index.d.ts#$module",
+        "@types/react@19.3.4/index.d.ts#React.JSXElementConstructor",
+        "@types/react@19.3.4/index.d.ts#React.ReactElement"
       ]
     },
     "@nyc-tron/ui/dist/components/html/semantic.web.d.ts#Page": {
@@ -16411,9 +16583,9 @@
       ],
       "references": [
         "@nyc-tron/ui/dist/components/html/types.d.ts#SemanticBlockProps",
-        "@types/react@19.3.0/index.d.ts#$module",
-        "@types/react@19.3.0/index.d.ts#React.JSXElementConstructor",
-        "@types/react@19.3.0/index.d.ts#React.ReactElement"
+        "@types/react@19.3.4/index.d.ts#$module",
+        "@types/react@19.3.4/index.d.ts#React.JSXElementConstructor",
+        "@types/react@19.3.4/index.d.ts#React.ReactElement"
       ]
     },
     "@nyc-tron/ui/dist/components/html/semantic.web.d.ts#Paragraph": {
@@ -16422,9 +16594,9 @@
       ],
       "references": [
         "@nyc-tron/ui/dist/components/html/types.d.ts#SemanticTextProps",
-        "@types/react@19.3.0/index.d.ts#$module",
-        "@types/react@19.3.0/index.d.ts#React.JSXElementConstructor",
-        "@types/react@19.3.0/index.d.ts#React.ReactElement"
+        "@types/react@19.3.4/index.d.ts#$module",
+        "@types/react@19.3.4/index.d.ts#React.JSXElementConstructor",
+        "@types/react@19.3.4/index.d.ts#React.ReactElement"
       ]
     },
     "@nyc-tron/ui/dist/components/html/semantic.web.d.ts#Section": {
@@ -16433,9 +16605,9 @@
       ],
       "references": [
         "@nyc-tron/ui/dist/components/html/types.d.ts#SemanticBlockProps",
-        "@types/react@19.3.0/index.d.ts#$module",
-        "@types/react@19.3.0/index.d.ts#React.JSXElementConstructor",
-        "@types/react@19.3.0/index.d.ts#React.ReactElement"
+        "@types/react@19.3.4/index.d.ts#$module",
+        "@types/react@19.3.4/index.d.ts#React.JSXElementConstructor",
+        "@types/react@19.3.4/index.d.ts#React.ReactElement"
       ]
     },
     "@nyc-tron/ui/dist/components/html/semantic.web.d.ts#Table": {
@@ -16444,9 +16616,9 @@
       ],
       "references": [
         "@nyc-tron/ui/dist/components/html/types.d.ts#SemanticTableProps",
-        "@types/react@19.3.0/index.d.ts#$module",
-        "@types/react@19.3.0/index.d.ts#React.JSXElementConstructor",
-        "@types/react@19.3.0/index.d.ts#React.ReactElement"
+        "@types/react@19.3.4/index.d.ts#$module",
+        "@types/react@19.3.4/index.d.ts#React.JSXElementConstructor",
+        "@types/react@19.3.4/index.d.ts#React.ReactElement"
       ]
     },
     "@nyc-tron/ui/dist/components/html/semantic.web.d.ts#TableBody": {
@@ -16455,9 +16627,9 @@
       ],
       "references": [
         "@nyc-tron/ui/dist/components/html/types.d.ts#SemanticTableProps",
-        "@types/react@19.3.0/index.d.ts#$module",
-        "@types/react@19.3.0/index.d.ts#React.JSXElementConstructor",
-        "@types/react@19.3.0/index.d.ts#React.ReactElement"
+        "@types/react@19.3.4/index.d.ts#$module",
+        "@types/react@19.3.4/index.d.ts#React.JSXElementConstructor",
+        "@types/react@19.3.4/index.d.ts#React.ReactElement"
       ]
     },
     "@nyc-tron/ui/dist/components/html/semantic.web.d.ts#TableCaption": {
@@ -16466,9 +16638,9 @@
       ],
       "references": [
         "@nyc-tron/ui/dist/components/html/types.d.ts#SemanticTableProps",
-        "@types/react@19.3.0/index.d.ts#$module",
-        "@types/react@19.3.0/index.d.ts#React.JSXElementConstructor",
-        "@types/react@19.3.0/index.d.ts#React.ReactElement"
+        "@types/react@19.3.4/index.d.ts#$module",
+        "@types/react@19.3.4/index.d.ts#React.JSXElementConstructor",
+        "@types/react@19.3.4/index.d.ts#React.ReactElement"
       ]
     },
     "@nyc-tron/ui/dist/components/html/semantic.web.d.ts#TableCell": {
@@ -16477,9 +16649,9 @@
       ],
       "references": [
         "@nyc-tron/ui/dist/components/html/types.d.ts#SemanticTableCellProps",
-        "@types/react@19.3.0/index.d.ts#$module",
-        "@types/react@19.3.0/index.d.ts#React.JSXElementConstructor",
-        "@types/react@19.3.0/index.d.ts#React.ReactElement"
+        "@types/react@19.3.4/index.d.ts#$module",
+        "@types/react@19.3.4/index.d.ts#React.JSXElementConstructor",
+        "@types/react@19.3.4/index.d.ts#React.ReactElement"
       ]
     },
     "@nyc-tron/ui/dist/components/html/semantic.web.d.ts#TableHead": {
@@ -16488,9 +16660,9 @@
       ],
       "references": [
         "@nyc-tron/ui/dist/components/html/types.d.ts#SemanticTableProps",
-        "@types/react@19.3.0/index.d.ts#$module",
-        "@types/react@19.3.0/index.d.ts#React.JSXElementConstructor",
-        "@types/react@19.3.0/index.d.ts#React.ReactElement"
+        "@types/react@19.3.4/index.d.ts#$module",
+        "@types/react@19.3.4/index.d.ts#React.JSXElementConstructor",
+        "@types/react@19.3.4/index.d.ts#React.ReactElement"
       ]
     },
     "@nyc-tron/ui/dist/components/html/semantic.web.d.ts#TableHeaderCell": {
@@ -16499,9 +16671,9 @@
       ],
       "references": [
         "@nyc-tron/ui/dist/components/html/types.d.ts#TableHeaderCellProps",
-        "@types/react@19.3.0/index.d.ts#$module",
-        "@types/react@19.3.0/index.d.ts#React.JSXElementConstructor",
-        "@types/react@19.3.0/index.d.ts#React.ReactElement"
+        "@types/react@19.3.4/index.d.ts#$module",
+        "@types/react@19.3.4/index.d.ts#React.JSXElementConstructor",
+        "@types/react@19.3.4/index.d.ts#React.ReactElement"
       ]
     },
     "@nyc-tron/ui/dist/components/html/semantic.web.d.ts#TableRow": {
@@ -16510,9 +16682,9 @@
       ],
       "references": [
         "@nyc-tron/ui/dist/components/html/types.d.ts#SemanticTableProps",
-        "@types/react@19.3.0/index.d.ts#$module",
-        "@types/react@19.3.0/index.d.ts#React.JSXElementConstructor",
-        "@types/react@19.3.0/index.d.ts#React.ReactElement"
+        "@types/react@19.3.4/index.d.ts#$module",
+        "@types/react@19.3.4/index.d.ts#React.JSXElementConstructor",
+        "@types/react@19.3.4/index.d.ts#React.ReactElement"
       ]
     },
     "@nyc-tron/ui/dist/components/html/semantic.web.d.ts#Text": {
@@ -16521,9 +16693,9 @@
       ],
       "references": [
         "@nyc-tron/ui/dist/components/html/types.d.ts#SemanticTextProps",
-        "@types/react@19.3.0/index.d.ts#$module",
-        "@types/react@19.3.0/index.d.ts#React.JSXElementConstructor",
-        "@types/react@19.3.0/index.d.ts#React.ReactElement"
+        "@types/react@19.3.4/index.d.ts#$module",
+        "@types/react@19.3.4/index.d.ts#React.JSXElementConstructor",
+        "@types/react@19.3.4/index.d.ts#React.ReactElement"
       ]
     },
     "@nyc-tron/ui/dist/components/html/types.d.ts#DataAttributes": {
@@ -16578,7 +16750,7 @@
       ],
       "references": [
         "@nyc-tron/ui/dist/components/html/types.d.ts#DataAttributes",
-        "@types/react@19.3.0/index.d.ts#React.ReactNode",
+        "@types/react@19.3.4/index.d.ts#React.ReactNode",
         "typescript@6.0.3/lib/lib.es5.d.ts#Readonly",
         "typescript@6.0.3/lib/lib.es5.d.ts#Record"
       ]
@@ -16658,9 +16830,9 @@
       ],
       "references": [
         "@nyc-tron/ui/dist/components/layout/AdaptiveColumns.d.ts#AdaptiveColumnProps",
-        "@types/react@19.3.0/index.d.ts#$module",
-        "@types/react@19.3.0/index.d.ts#React.JSX",
-        "@types/react@19.3.0/index.d.ts#React.JSX.Element"
+        "@types/react@19.3.4/index.d.ts#$module",
+        "@types/react@19.3.4/index.d.ts#React.JSX",
+        "@types/react@19.3.4/index.d.ts#React.JSX.Element"
       ]
     },
     "@nyc-tron/ui/dist/components/layout/AdaptiveColumns.d.ts#AdaptiveColumnProps": {
@@ -16694,9 +16866,9 @@
       ],
       "references": [
         "@nyc-tron/ui/dist/components/layout/AdaptiveColumns.d.ts#AdaptiveColumnsProps",
-        "@types/react@19.3.0/index.d.ts#$module",
-        "@types/react@19.3.0/index.d.ts#React.JSX",
-        "@types/react@19.3.0/index.d.ts#React.JSX.Element"
+        "@types/react@19.3.4/index.d.ts#$module",
+        "@types/react@19.3.4/index.d.ts#React.JSX",
+        "@types/react@19.3.4/index.d.ts#React.JSX.Element"
       ]
     },
     "@nyc-tron/ui/dist/components/layout/Collapsible.d.ts#Collapsible": {
@@ -16705,9 +16877,9 @@
       ],
       "references": [
         "@nyc-tron/ui/dist/components/layout/Collapsible.d.ts#CollapsibleProps",
-        "@types/react@19.3.0/index.d.ts#$module",
-        "@types/react@19.3.0/index.d.ts#React.JSX",
-        "@types/react@19.3.0/index.d.ts#React.JSX.Element"
+        "@types/react@19.3.4/index.d.ts#$module",
+        "@types/react@19.3.4/index.d.ts#React.JSX",
+        "@types/react@19.3.4/index.d.ts#React.JSX.Element"
       ]
     },
     "@nyc-tron/ui/dist/components/layout/Collapsible.d.ts#CollapsibleProps": {
@@ -16715,7 +16887,7 @@
         "export interface CollapsibleProps {\n    label: string;\n    open: boolean;\n    onOpenChange: (open: boolean) => void;\n    children?: ReactNode;\n    disabled?: boolean;\n    className?: string;\n    headerClassName?: string;\n    bodyClassName?: string;\n    testID?: string;\n}"
       ],
       "references": [
-        "@types/react@19.3.0/index.d.ts#React.ReactNode"
+        "@types/react@19.3.4/index.d.ts#React.ReactNode"
       ]
     },
     "@nyc-tron/ui/dist/components/layout/ContentFrame.d.ts#ContentFrame": {
@@ -16724,9 +16896,9 @@
       ],
       "references": [
         "@nyc-tron/ui/dist/components/layout/ContentFrame.d.ts#ContentFrameProps",
-        "@types/react@19.3.0/index.d.ts#$module",
-        "@types/react@19.3.0/index.d.ts#React.JSX",
-        "@types/react@19.3.0/index.d.ts#React.JSX.Element"
+        "@types/react@19.3.4/index.d.ts#$module",
+        "@types/react@19.3.4/index.d.ts#React.JSX",
+        "@types/react@19.3.4/index.d.ts#React.JSX.Element"
       ]
     },
     "@nyc-tron/ui/dist/components/layout/ContentFrame.d.ts#ContentFrameProps": {
@@ -16743,9 +16915,9 @@
       ],
       "references": [
         "@nyc-tron/ui/dist/components/layout/Divider.d.ts#DividerProps",
-        "@types/react@19.3.0/index.d.ts#$module",
-        "@types/react@19.3.0/index.d.ts#React.JSX",
-        "@types/react@19.3.0/index.d.ts#React.JSX.Element"
+        "@types/react@19.3.4/index.d.ts#$module",
+        "@types/react@19.3.4/index.d.ts#React.JSX",
+        "@types/react@19.3.4/index.d.ts#React.JSX.Element"
       ]
     },
     "@nyc-tron/ui/dist/components/layout/Divider.d.ts#DividerProps": {
@@ -16764,9 +16936,9 @@
       ],
       "references": [
         "@nyc-tron/ui/dist/components/layout/SceneFrame.d.ts#SceneFrameProps",
-        "@types/react@19.3.0/index.d.ts#$module",
-        "@types/react@19.3.0/index.d.ts#React.JSX",
-        "@types/react@19.3.0/index.d.ts#React.JSX.Element"
+        "@types/react@19.3.4/index.d.ts#$module",
+        "@types/react@19.3.4/index.d.ts#React.JSX",
+        "@types/react@19.3.4/index.d.ts#React.JSX.Element"
       ]
     },
     "@nyc-tron/ui/dist/components/layout/SceneFrame.d.ts#SceneFrameProps": {
@@ -16811,9 +16983,9 @@
       ],
       "references": [
         "@nyc-tron/ui/dist/components/navigation/CollapsibleDrawer.d.ts#CollapsibleDrawerProps",
-        "@types/react@19.3.0/index.d.ts#$module",
-        "@types/react@19.3.0/index.d.ts#React.JSX",
-        "@types/react@19.3.0/index.d.ts#React.JSX.Element"
+        "@types/react@19.3.4/index.d.ts#$module",
+        "@types/react@19.3.4/index.d.ts#React.JSX",
+        "@types/react@19.3.4/index.d.ts#React.JSX.Element"
       ]
     },
     "@nyc-tron/ui/dist/components/navigation/CollapsibleDrawer.d.ts#CollapsibleDrawerProps": {
@@ -16823,7 +16995,7 @@
       "references": [
         "@nyc-tron/ui/dist/components/navigation/CollapsibleDrawer.d.ts#DrawerDestination",
         "@nyc-tron/ui/dist/components/navigation/drawer-model.d.ts#DrawerMode",
-        "@types/react@19.3.0/index.d.ts#React.ReactNode",
+        "@types/react@19.3.4/index.d.ts#React.ReactNode",
         "react-native@0.89.1/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#ViewProps",
         "typescript@6.0.3/lib/lib.es5.d.ts#Omit"
       ]
@@ -16833,7 +17005,7 @@
         "export interface DrawerDestination {\n    readonly id: string;\n    readonly label: string;\n    readonly icon?: ReactNode;\n    readonly disabled?: boolean;\n}"
       ],
       "references": [
-        "@types/react@19.3.0/index.d.ts#React.ReactNode"
+        "@types/react@19.3.4/index.d.ts#React.ReactNode"
       ]
     },
     "@nyc-tron/ui/dist/components/navigation/drawer-model.d.ts#DrawerGeometry": {
@@ -16872,9 +17044,9 @@
       "references": [
         "@nyc-tron/ui/dist/components/overlays/dialog-model.d.ts#AlertDialogTone",
         "@nyc-tron/ui/dist/components/overlays/dialog-model.d.ts#DialogSize",
-        "@types/react@19.3.0/index.d.ts#React.ComponentRef",
-        "@types/react@19.3.0/index.d.ts#React.ReactNode",
-        "@types/react@19.3.0/index.d.ts#React.Ref",
+        "@types/react@19.3.4/index.d.ts#React.ComponentRef",
+        "@types/react@19.3.4/index.d.ts#React.ReactNode",
+        "@types/react@19.3.4/index.d.ts#React.Ref",
         "react-native@0.89.1/types_generated/Libraries/Components/View/View.d.ts#$$View"
       ]
     },
@@ -16884,9 +17056,9 @@
       ],
       "references": [
         "@nyc-tron/ui/dist/components/overlays/AlertDialog.types.d.ts#AlertDialogProps",
-        "@types/react@19.3.0/index.d.ts#$module",
-        "@types/react@19.3.0/index.d.ts#React.JSX",
-        "@types/react@19.3.0/index.d.ts#React.JSX.Element"
+        "@types/react@19.3.4/index.d.ts#$module",
+        "@types/react@19.3.4/index.d.ts#React.JSX",
+        "@types/react@19.3.4/index.d.ts#React.JSX.Element"
       ]
     },
     "@nyc-tron/ui/dist/components/overlays/AnchoredPopover.d.ts#AnchoredPopover": {
@@ -16895,9 +17067,9 @@
       ],
       "references": [
         "@nyc-tron/ui/dist/components/overlays/anchored-popover-types.d.ts#PopoverProps",
-        "@types/react@19.3.0/index.d.ts#$module",
-        "@types/react@19.3.0/index.d.ts#React.JSX",
-        "@types/react@19.3.0/index.d.ts#React.JSX.Element"
+        "@types/react@19.3.4/index.d.ts#$module",
+        "@types/react@19.3.4/index.d.ts#React.JSX",
+        "@types/react@19.3.4/index.d.ts#React.JSX.Element"
       ]
     },
     "@nyc-tron/ui/dist/components/overlays/CommandPalette.d.ts#CommandPalette": {
@@ -16906,9 +17078,9 @@
       ],
       "references": [
         "@nyc-tron/ui/dist/components/overlays/CommandPalette.d.ts#CommandPaletteProps",
-        "@types/react@19.3.0/index.d.ts#$module",
-        "@types/react@19.3.0/index.d.ts#React.JSX",
-        "@types/react@19.3.0/index.d.ts#React.JSX.Element"
+        "@types/react@19.3.4/index.d.ts#$module",
+        "@types/react@19.3.4/index.d.ts#React.JSX",
+        "@types/react@19.3.4/index.d.ts#React.JSX.Element"
       ]
     },
     "@nyc-tron/ui/dist/components/overlays/CommandPalette.d.ts#CommandPaletteProps": {
@@ -16926,9 +17098,9 @@
       ],
       "references": [
         "@nyc-tron/ui/dist/components/overlays/CommandPopover.d.ts#CommandPopoverProps",
-        "@types/react@19.3.0/index.d.ts#$module",
-        "@types/react@19.3.0/index.d.ts#React.JSX",
-        "@types/react@19.3.0/index.d.ts#React.JSX.Element"
+        "@types/react@19.3.4/index.d.ts#$module",
+        "@types/react@19.3.4/index.d.ts#React.JSX",
+        "@types/react@19.3.4/index.d.ts#React.JSX.Element"
       ]
     },
     "@nyc-tron/ui/dist/components/overlays/CommandPopover.d.ts#CommandPopoverProps": {
@@ -16948,10 +17120,10 @@
         "@nyc-tron/ui/dist/components/overlays/dialog-model.d.ts#DialogDismissReason",
         "@nyc-tron/ui/dist/components/overlays/dialog-model.d.ts#DialogInsets",
         "@nyc-tron/ui/dist/components/overlays/dialog-model.d.ts#DialogSize",
-        "@types/react@19.3.0/index.d.ts#React.ComponentRef",
-        "@types/react@19.3.0/index.d.ts#React.ReactNode",
-        "@types/react@19.3.0/index.d.ts#React.Ref",
-        "@types/react@19.3.0/index.d.ts#React.RefObject",
+        "@types/react@19.3.4/index.d.ts#React.ComponentRef",
+        "@types/react@19.3.4/index.d.ts#React.ReactNode",
+        "@types/react@19.3.4/index.d.ts#React.Ref",
+        "@types/react@19.3.4/index.d.ts#React.RefObject",
         "react-native@0.89.1/types_generated/Libraries/Components/View/View.d.ts#$$View"
       ]
     },
@@ -16970,9 +17142,9 @@
       "references": [
         "@nyc-tron/ui/dist/components/overlays/Dialog.types.d.ts#DialogOptions",
         "@nyc-tron/ui/dist/components/overlays/Dialog.types.d.ts#DialogProps",
-        "@types/react@19.3.0/index.d.ts#$module",
-        "@types/react@19.3.0/index.d.ts#React.JSX",
-        "@types/react@19.3.0/index.d.ts#React.JSX.Element"
+        "@types/react@19.3.4/index.d.ts#$module",
+        "@types/react@19.3.4/index.d.ts#React.JSX",
+        "@types/react@19.3.4/index.d.ts#React.JSX.Element"
       ]
     },
     "@nyc-tron/ui/dist/components/overlays/Lightbox.shared.d.ts#LightboxImage": {
@@ -17006,9 +17178,9 @@
       ],
       "references": [
         "@nyc-tron/ui/dist/components/overlays/Lightbox.shared.d.ts#LightboxProps",
-        "@types/react@19.3.0/index.d.ts#$module",
-        "@types/react@19.3.0/index.d.ts#React.JSX",
-        "@types/react@19.3.0/index.d.ts#React.JSX.Element"
+        "@types/react@19.3.4/index.d.ts#$module",
+        "@types/react@19.3.4/index.d.ts#React.JSX",
+        "@types/react@19.3.4/index.d.ts#React.JSX.Element"
       ]
     },
     "@nyc-tron/ui/dist/components/overlays/Portal.d.ts#Portal": {
@@ -17017,9 +17189,9 @@
       ],
       "references": [
         "@nyc-tron/ui/dist/components/overlays/Portal.d.ts#PortalProps",
-        "@types/react@19.3.0/index.d.ts#$module",
-        "@types/react@19.3.0/index.d.ts#React.JSX",
-        "@types/react@19.3.0/index.d.ts#React.JSX.Element"
+        "@types/react@19.3.4/index.d.ts#$module",
+        "@types/react@19.3.4/index.d.ts#React.JSX",
+        "@types/react@19.3.4/index.d.ts#React.JSX.Element"
       ]
     },
     "@nyc-tron/ui/dist/components/overlays/Portal.d.ts#PortalHost": {
@@ -17028,9 +17200,9 @@
       ],
       "references": [
         "@nyc-tron/ui/dist/components/overlays/Portal.d.ts#PortalHostProps",
-        "@types/react@19.3.0/index.d.ts#$module",
-        "@types/react@19.3.0/index.d.ts#React.JSX",
-        "@types/react@19.3.0/index.d.ts#React.JSX.Element"
+        "@types/react@19.3.4/index.d.ts#$module",
+        "@types/react@19.3.4/index.d.ts#React.JSX",
+        "@types/react@19.3.4/index.d.ts#React.JSX.Element"
       ]
     },
     "@nyc-tron/ui/dist/components/overlays/Portal.d.ts#PortalHostProps": {
@@ -17038,8 +17210,8 @@
         "export interface PortalHostProps extends Omit<ViewProps, \"children\"> {\n    ref?: Ref<ComponentRef<typeof View>>;\n    name?: string;\n    fill?: boolean;\n    className?: string;\n    unstyled?: boolean;\n}"
       ],
       "references": [
-        "@types/react@19.3.0/index.d.ts#React.ComponentRef",
-        "@types/react@19.3.0/index.d.ts#React.Ref",
+        "@types/react@19.3.4/index.d.ts#React.ComponentRef",
+        "@types/react@19.3.4/index.d.ts#React.Ref",
         "react-native@0.89.1/types_generated/Libraries/Components/View/View.d.ts#$$View",
         "react-native@0.89.1/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#ViewProps",
         "typescript@6.0.3/lib/lib.es5.d.ts#Omit"
@@ -17050,7 +17222,7 @@
         "export interface PortalProps {\n    host?: string;\n    children?: ReactNode;\n}"
       ],
       "references": [
-        "@types/react@19.3.0/index.d.ts#React.ReactNode"
+        "@types/react@19.3.4/index.d.ts#React.ReactNode"
       ]
     },
     "@nyc-tron/ui/dist/components/overlays/Portal.d.ts#PortalProvider": {
@@ -17059,9 +17231,9 @@
       ],
       "references": [
         "@nyc-tron/ui/dist/components/overlays/Portal.d.ts#PortalProviderProps",
-        "@types/react@19.3.0/index.d.ts#$module",
-        "@types/react@19.3.0/index.d.ts#React.JSX",
-        "@types/react@19.3.0/index.d.ts#React.JSX.Element"
+        "@types/react@19.3.4/index.d.ts#$module",
+        "@types/react@19.3.4/index.d.ts#React.JSX",
+        "@types/react@19.3.4/index.d.ts#React.JSX.Element"
       ]
     },
     "@nyc-tron/ui/dist/components/overlays/Portal.d.ts#PortalProviderProps": {
@@ -17070,7 +17242,7 @@
       ],
       "references": [
         "@nyc-tron/ui/dist/components/overlays/portal-store.d.ts#PortalStore",
-        "@types/react@19.3.0/index.d.ts#React.ReactNode"
+        "@types/react@19.3.4/index.d.ts#React.ReactNode"
       ]
     },
     "@nyc-tron/ui/dist/components/overlays/Sheet.d.ts#Sheet": {
@@ -17079,9 +17251,9 @@
       ],
       "references": [
         "@nyc-tron/ui/dist/components/overlays/Sheet.types.d.ts#SheetProps",
-        "@types/react@19.3.0/index.d.ts#$module",
-        "@types/react@19.3.0/index.d.ts#React.JSX",
-        "@types/react@19.3.0/index.d.ts#React.JSX.Element"
+        "@types/react@19.3.4/index.d.ts#$module",
+        "@types/react@19.3.4/index.d.ts#React.JSX",
+        "@types/react@19.3.4/index.d.ts#React.JSX.Element"
       ]
     },
     "@nyc-tron/ui/dist/components/overlays/Sheet.types.d.ts#SheetController": {
@@ -17097,9 +17269,9 @@
       "references": [
         "@nyc-tron/ui/dist/components/overlays/Sheet.types.d.ts#SheetController",
         "@nyc-tron/ui/dist/components/overlays/sheet-model.d.ts#SheetSnapPoint",
-        "@types/react@19.3.0/index.d.ts#React.ComponentRef",
-        "@types/react@19.3.0/index.d.ts#React.ReactNode",
-        "@types/react@19.3.0/index.d.ts#React.Ref",
+        "@types/react@19.3.4/index.d.ts#React.ComponentRef",
+        "@types/react@19.3.4/index.d.ts#React.ReactNode",
+        "@types/react@19.3.4/index.d.ts#React.Ref",
         "react-native@0.89.1/types_generated/Libraries/Components/View/View.d.ts#$$View",
         "react-native@0.89.1/types_generated/Libraries/StyleSheet/StyleSheetTypes.d.ts#StyleProp",
         "react-native@0.89.1/types_generated/Libraries/StyleSheet/StyleSheetTypes.d.ts#ViewStyle"
@@ -17119,7 +17291,7 @@
         "export interface PopoverBaseProps {\n    readonly scope?: string;\n    readonly open: boolean;\n    readonly onOpenChange: (open: boolean) => void;\n    readonly accessibilityLabel: string;\n    readonly children: ReactNode;\n    readonly width?: number;\n    readonly maxHeight?: number;\n    readonly className?: string;\n    readonly testID?: string;\n}"
       ],
       "references": [
-        "@types/react@19.3.0/index.d.ts#React.ReactNode"
+        "@types/react@19.3.4/index.d.ts#React.ReactNode"
       ]
     },
     "@nyc-tron/ui/dist/components/overlays/anchored-popover-types.d.ts#PopoverProps": {
@@ -17139,7 +17311,7 @@
         "@nyc-tron/core/dist/overlays.d.ts#Rect2D",
         "@nyc-tron/ui/dist/components/overlays/anchored-popover-types.d.ts#PopoverBaseProps",
         "@nyc-tron/ui/dist/components/overlays/anchored-popover-types.d.ts#PopoverTriggerState",
-        "@types/react@19.3.0/index.d.ts#React.ReactNode"
+        "@types/react@19.3.4/index.d.ts#React.ReactNode"
       ]
     },
     "@nyc-tron/ui/dist/components/overlays/anchored-popover-types.d.ts#PopoverTriggerState": {
@@ -17172,7 +17344,7 @@
       "references": [
         "@nyc-tron/ui/dist/components/overlays/anchored-popover-types.d.ts#PopoverTriggerProps",
         "@nyc-tron/ui/dist/components/overlays/anchored-popover-types.d.ts#PopoverTriggerState",
-        "@types/react@19.3.0/index.d.ts#React.ReactNode"
+        "@types/react@19.3.4/index.d.ts#React.ReactNode"
       ]
     },
     "@nyc-tron/ui/dist/components/overlays/command-filter.d.ts#PaletteCommand": {
@@ -17325,8 +17497,8 @@
       ],
       "references": [
         "@nyc-tron/core/dist/overlays.d.ts#Rect2D",
-        "@types/react@19.3.0/index.d.ts#React.ComponentRef",
-        "@types/react@19.3.0/index.d.ts#React.RefObject",
+        "@types/react@19.3.4/index.d.ts#React.ComponentRef",
+        "@types/react@19.3.4/index.d.ts#React.RefObject",
         "react-native@0.89.1/types_generated/Libraries/Components/View/View.d.ts#$$View"
       ]
     },
@@ -17344,9 +17516,9 @@
       ],
       "references": [
         "@nyc-tron/ui/dist/components/shell/AdaptiveDock.d.ts#AdaptiveDockProps",
-        "@types/react@19.3.0/index.d.ts#$module",
-        "@types/react@19.3.0/index.d.ts#React.JSX",
-        "@types/react@19.3.0/index.d.ts#React.JSX.Element"
+        "@types/react@19.3.4/index.d.ts#$module",
+        "@types/react@19.3.4/index.d.ts#React.JSX",
+        "@types/react@19.3.4/index.d.ts#React.JSX.Element"
       ]
     },
     "@nyc-tron/ui/dist/components/shell/AdaptiveDock.d.ts#AdaptiveDockProps": {
@@ -17359,7 +17531,7 @@
         "@nyc-tron/ui/dist/components/shell/AdaptiveDock.d.ts#DockPanel",
         "@nyc-tron/ui/dist/components/shell/dock-model.d.ts#DockDefaults",
         "@nyc-tron/ui/dist/components/shell/dock-model.d.ts#DockLayout",
-        "@types/react@19.3.0/index.d.ts#React.ReactNode",
+        "@types/react@19.3.4/index.d.ts#React.ReactNode",
         "react-native@0.89.1/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#ViewProps",
         "typescript@6.0.3/lib/lib.es5.d.ts#Omit",
         "typescript@6.0.3/lib/lib.es5.d.ts#Partial"
@@ -17370,7 +17542,7 @@
         "export interface DockPanel {\n    readonly id: string;\n    readonly title: string;\n    readonly content: ReactNode;\n}"
       ],
       "references": [
-        "@types/react@19.3.0/index.d.ts#React.ReactNode"
+        "@types/react@19.3.4/index.d.ts#React.ReactNode"
       ]
     },
     "@nyc-tron/ui/dist/components/shell/AssetBrowser.d.ts#AssetBrowser": {
@@ -17379,9 +17551,9 @@
       ],
       "references": [
         "@nyc-tron/ui/dist/components/shell/AssetBrowser.d.ts#AssetBrowserProps",
-        "@types/react@19.3.0/index.d.ts#$module",
-        "@types/react@19.3.0/index.d.ts#React.JSX",
-        "@types/react@19.3.0/index.d.ts#React.JSX.Element"
+        "@types/react@19.3.4/index.d.ts#$module",
+        "@types/react@19.3.4/index.d.ts#React.JSX",
+        "@types/react@19.3.4/index.d.ts#React.JSX.Element"
       ]
     },
     "@nyc-tron/ui/dist/components/shell/AssetBrowser.d.ts#AssetBrowserProps": {
@@ -17392,7 +17564,7 @@
         "@nyc-tron/ui/dist/components/shell/asset-browser-model.d.ts#AssetEntry",
         "@nyc-tron/ui/dist/components/shell/asset-browser-model.d.ts#AssetLocation",
         "@nyc-tron/ui/dist/components/shell/asset-browser-model.d.ts#AssetRequest",
-        "@types/react@19.3.0/index.d.ts#React.ReactNode",
+        "@types/react@19.3.4/index.d.ts#React.ReactNode",
         "react-native@0.89.1/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#ViewProps",
         "typescript@6.0.3/lib/lib.dom.d.ts#AbortSignal",
         "typescript@6.0.3/lib/lib.es2015.iterable.d.ts#Promise",
@@ -17409,9 +17581,9 @@
       ],
       "references": [
         "@nyc-tron/ui/dist/components/shell/ContextMenu.d.ts#ContextMenuProps",
-        "@types/react@19.3.0/index.d.ts#$module",
-        "@types/react@19.3.0/index.d.ts#React.JSX",
-        "@types/react@19.3.0/index.d.ts#React.JSX.Element"
+        "@types/react@19.3.4/index.d.ts#$module",
+        "@types/react@19.3.4/index.d.ts#React.JSX",
+        "@types/react@19.3.4/index.d.ts#React.JSX.Element"
       ]
     },
     "@nyc-tron/ui/dist/components/shell/ContextMenu.d.ts#ContextMenuProps": {
@@ -17422,7 +17594,7 @@
         "@nyc-tron/core/dist/overlays.d.ts#CommandMenuItem",
         "@nyc-tron/core/dist/overlays.d.ts#Rect2D",
         "@nyc-tron/ui/dist/components/shell/ContextMenu.d.ts#ContextMenuSource",
-        "@types/react@19.3.0/index.d.ts#React.ReactNode",
+        "@types/react@19.3.4/index.d.ts#React.ReactNode",
         "react-native@0.89.1/types_generated/Libraries/Components/Pressable/Pressable.d.ts#PressableProps",
         "typescript@6.0.3/lib/lib.es5.d.ts#Omit"
       ]
@@ -17453,9 +17625,9 @@
       ],
       "references": [
         "@nyc-tron/ui/dist/components/shell/ContextualToolbar.d.ts#ContextualToolbarProps",
-        "@types/react@19.3.0/index.d.ts#$module",
-        "@types/react@19.3.0/index.d.ts#React.JSX",
-        "@types/react@19.3.0/index.d.ts#React.JSX.Element"
+        "@types/react@19.3.4/index.d.ts#$module",
+        "@types/react@19.3.4/index.d.ts#React.JSX",
+        "@types/react@19.3.4/index.d.ts#React.JSX.Element"
       ]
     },
     "@nyc-tron/ui/dist/components/shell/ContextualToolbar.d.ts#ContextualToolbarItem": {
@@ -17464,7 +17636,7 @@
       ],
       "references": [
         "@nyc-tron/ui/dist/components/shell/contextual-toolbar-model.d.ts#ToolbarItemSpec",
-        "@types/react@19.3.0/index.d.ts#React.ReactNode"
+        "@types/react@19.3.4/index.d.ts#React.ReactNode"
       ]
     },
     "@nyc-tron/ui/dist/components/shell/ContextualToolbar.d.ts#ContextualToolbarProps": {
@@ -17483,9 +17655,9 @@
       ],
       "references": [
         "@nyc-tron/ui/dist/components/shell/DocumentTabBar.d.ts#DocumentTabBarProps",
-        "@types/react@19.3.0/index.d.ts#$module",
-        "@types/react@19.3.0/index.d.ts#React.JSX",
-        "@types/react@19.3.0/index.d.ts#React.JSX.Element"
+        "@types/react@19.3.4/index.d.ts#$module",
+        "@types/react@19.3.4/index.d.ts#React.JSX",
+        "@types/react@19.3.4/index.d.ts#React.JSX.Element"
       ]
     },
     "@nyc-tron/ui/dist/components/shell/DocumentTabBar.d.ts#DocumentTabBarProps": {
@@ -17504,9 +17676,9 @@
       ],
       "references": [
         "@nyc-tron/ui/dist/components/shell/FindReplaceContent.d.ts#FindReplaceContentProps",
-        "@types/react@19.3.0/index.d.ts#$module",
-        "@types/react@19.3.0/index.d.ts#React.JSX",
-        "@types/react@19.3.0/index.d.ts#React.JSX.Element"
+        "@types/react@19.3.4/index.d.ts#$module",
+        "@types/react@19.3.4/index.d.ts#React.JSX",
+        "@types/react@19.3.4/index.d.ts#React.JSX.Element"
       ]
     },
     "@nyc-tron/ui/dist/components/shell/FindReplaceContent.d.ts#FindReplaceContentProps": {
@@ -17533,9 +17705,9 @@
       ],
       "references": [
         "@nyc-tron/ui/dist/components/shell/FindReplacePopover.d.ts#FindReplacePopoverProps",
-        "@types/react@19.3.0/index.d.ts#$module",
-        "@types/react@19.3.0/index.d.ts#React.JSX",
-        "@types/react@19.3.0/index.d.ts#React.JSX.Element"
+        "@types/react@19.3.4/index.d.ts#$module",
+        "@types/react@19.3.4/index.d.ts#React.JSX",
+        "@types/react@19.3.4/index.d.ts#React.JSX.Element"
       ]
     },
     "@nyc-tron/ui/dist/components/shell/FindReplacePopover.d.ts#FindReplacePopoverProps": {
@@ -17555,9 +17727,9 @@
       ],
       "references": [
         "@nyc-tron/ui/dist/components/shell/FocusAndA11yLayer.d.ts#FocusAndA11yLayerProps",
-        "@types/react@19.3.0/index.d.ts#$module",
-        "@types/react@19.3.0/index.d.ts#React.JSX",
-        "@types/react@19.3.0/index.d.ts#React.JSX.Element"
+        "@types/react@19.3.4/index.d.ts#$module",
+        "@types/react@19.3.4/index.d.ts#React.JSX",
+        "@types/react@19.3.4/index.d.ts#React.JSX.Element"
       ]
     },
     "@nyc-tron/ui/dist/components/shell/FocusAndA11yLayer.d.ts#FocusAndA11yLayerProps": {
@@ -17566,7 +17738,7 @@
       ],
       "references": [
         "@nyc-tron/ui/dist/components/shell/a11y-model.d.ts#A11yPreferences",
-        "@types/react@19.3.0/index.d.ts#React.ReactNode",
+        "@types/react@19.3.4/index.d.ts#React.ReactNode",
         "typescript@6.0.3/lib/lib.es5.d.ts#Partial"
       ]
     },
@@ -17592,9 +17764,9 @@
       ],
       "references": [
         "@nyc-tron/ui/dist/components/shell/HistoryPanel.d.ts#HistoryPanelProps",
-        "@types/react@19.3.0/index.d.ts#$module",
-        "@types/react@19.3.0/index.d.ts#React.JSX",
-        "@types/react@19.3.0/index.d.ts#React.JSX.Element"
+        "@types/react@19.3.4/index.d.ts#$module",
+        "@types/react@19.3.4/index.d.ts#React.JSX",
+        "@types/react@19.3.4/index.d.ts#React.JSX.Element"
       ]
     },
     "@nyc-tron/ui/dist/components/shell/HistoryPanel.d.ts#HistoryPanelProps": {
@@ -17620,9 +17792,9 @@
       ],
       "references": [
         "@nyc-tron/ui/dist/components/shell/InspectorPanel.d.ts#InspectorPanelProps",
-        "@types/react@19.3.0/index.d.ts#$module",
-        "@types/react@19.3.0/index.d.ts#React.JSX",
-        "@types/react@19.3.0/index.d.ts#React.JSX.Element"
+        "@types/react@19.3.4/index.d.ts#$module",
+        "@types/react@19.3.4/index.d.ts#React.JSX",
+        "@types/react@19.3.4/index.d.ts#React.JSX.Element"
       ]
     },
     "@nyc-tron/ui/dist/components/shell/InspectorPanel.d.ts#InspectorPanelProps": {
@@ -17631,7 +17803,7 @@
       ],
       "references": [
         "@nyc-tron/ui/dist/components/shell/inspector-model.d.ts#InspectorSelection",
-        "@types/react@19.3.0/index.d.ts#React.ReactNode",
+        "@types/react@19.3.4/index.d.ts#React.ReactNode",
         "react-native@0.89.1/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#ViewProps",
         "typescript@6.0.3/lib/lib.es5.d.ts#Omit"
       ]
@@ -17642,9 +17814,9 @@
       ],
       "references": [
         "@nyc-tron/ui/dist/components/shell/InspectorSearch.d.ts#InspectorSearchProps",
-        "@types/react@19.3.0/index.d.ts#$module",
-        "@types/react@19.3.0/index.d.ts#React.JSX",
-        "@types/react@19.3.0/index.d.ts#React.JSX.Element"
+        "@types/react@19.3.4/index.d.ts#$module",
+        "@types/react@19.3.4/index.d.ts#React.JSX",
+        "@types/react@19.3.4/index.d.ts#React.JSX.Element"
       ]
     },
     "@nyc-tron/ui/dist/components/shell/InspectorSearch.d.ts#InspectorSearchProps": {
@@ -17662,9 +17834,9 @@
       ],
       "references": [
         "@nyc-tron/ui/dist/components/shell/InspectorSection.d.ts#InspectorSectionProps",
-        "@types/react@19.3.0/index.d.ts#$module",
-        "@types/react@19.3.0/index.d.ts#React.JSX",
-        "@types/react@19.3.0/index.d.ts#React.JSX.Element"
+        "@types/react@19.3.4/index.d.ts#$module",
+        "@types/react@19.3.4/index.d.ts#React.JSX",
+        "@types/react@19.3.4/index.d.ts#React.JSX.Element"
       ]
     },
     "@nyc-tron/ui/dist/components/shell/InspectorSection.d.ts#InspectorSectionProps": {
@@ -17672,7 +17844,7 @@
         "export interface InspectorSectionProps extends Omit<ViewProps, \"children\"> {\n    title: string;\n    expanded: boolean;\n    onExpandedChange: (expanded: boolean) => void;\n    enabled?: boolean;\n    onEnabledChange?: (enabled: boolean) => void;\n    onReset?: () => void;\n    modified?: boolean;\n    children: ReactNode;\n    className?: string;\n    unstyled?: boolean;\n}"
       ],
       "references": [
-        "@types/react@19.3.0/index.d.ts#React.ReactNode",
+        "@types/react@19.3.4/index.d.ts#React.ReactNode",
         "react-native@0.89.1/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#ViewProps",
         "typescript@6.0.3/lib/lib.es5.d.ts#Omit"
       ]
@@ -17683,9 +17855,9 @@
       ],
       "references": [
         "@nyc-tron/ui/dist/components/shell/KeyboardShortcutHUD.d.ts#KeyboardShortcutHUDProps",
-        "@types/react@19.3.0/index.d.ts#$module",
-        "@types/react@19.3.0/index.d.ts#React.JSX",
-        "@types/react@19.3.0/index.d.ts#React.JSX.Element"
+        "@types/react@19.3.4/index.d.ts#$module",
+        "@types/react@19.3.4/index.d.ts#React.JSX",
+        "@types/react@19.3.4/index.d.ts#React.JSX.Element"
       ]
     },
     "@nyc-tron/ui/dist/components/shell/KeyboardShortcutHUD.d.ts#KeyboardShortcutHUDProps": {
@@ -17711,9 +17883,9 @@
       ],
       "references": [
         "@nyc-tron/ui/dist/components/shell/MenuButton.d.ts#MenuButtonProps",
-        "@types/react@19.3.0/index.d.ts#$module",
-        "@types/react@19.3.0/index.d.ts#React.JSX",
-        "@types/react@19.3.0/index.d.ts#React.JSX.Element"
+        "@types/react@19.3.4/index.d.ts#$module",
+        "@types/react@19.3.4/index.d.ts#React.JSX",
+        "@types/react@19.3.4/index.d.ts#React.JSX.Element"
       ]
     },
     "@nyc-tron/ui/dist/components/shell/MenuButton.d.ts#MenuButtonProps": {
@@ -17723,9 +17895,9 @@
       "references": [
         "@nyc-tron/core/dist/overlays.d.ts#CommandMenuItem",
         "@nyc-tron/core/dist/overlays.d.ts#Rect2D",
-        "@types/react@19.3.0/index.d.ts#React.ComponentRef",
-        "@types/react@19.3.0/index.d.ts#React.ReactNode",
-        "@types/react@19.3.0/index.d.ts#React.Ref",
+        "@types/react@19.3.4/index.d.ts#React.ComponentRef",
+        "@types/react@19.3.4/index.d.ts#React.ReactNode",
+        "@types/react@19.3.4/index.d.ts#React.Ref",
         "react-native@0.89.1/types_generated/Libraries/Components/Pressable/Pressable.d.ts#$$Pressable",
         "react-native@0.89.1/types_generated/Libraries/Components/Pressable/Pressable.d.ts#PressableProps",
         "typescript@6.0.3/lib/lib.es5.d.ts#Omit"
@@ -17737,9 +17909,9 @@
       ],
       "references": [
         "@nyc-tron/ui/dist/components/shell/PaneSplitter.d.ts#PaneSplitterProps",
-        "@types/react@19.3.0/index.d.ts#$module",
-        "@types/react@19.3.0/index.d.ts#React.JSX",
-        "@types/react@19.3.0/index.d.ts#React.JSX.Element"
+        "@types/react@19.3.4/index.d.ts#$module",
+        "@types/react@19.3.4/index.d.ts#React.JSX",
+        "@types/react@19.3.4/index.d.ts#React.JSX.Element"
       ]
     },
     "@nyc-tron/ui/dist/components/shell/PaneSplitter.d.ts#PaneSplitterProps": {
@@ -17751,7 +17923,7 @@
         "@nyc-tron/core/dist/folds.d.ts#Rect",
         "@nyc-tron/ui/dist/components/gestures/drag-transport.d.ts#DragTransport",
         "@nyc-tron/ui/dist/components/shell/splitter-model.d.ts#SplitAxis",
-        "@types/react@19.3.0/index.d.ts#React.ReactNode",
+        "@types/react@19.3.4/index.d.ts#React.ReactNode",
         "react-native@0.89.1/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#ViewProps",
         "typescript@6.0.3/lib/lib.es5.d.ts#Omit"
       ]
@@ -17762,9 +17934,9 @@
       ],
       "references": [
         "@nyc-tron/ui/dist/components/shell/PrecisionScrubber.d.ts#PrecisionScrubberProps",
-        "@types/react@19.3.0/index.d.ts#$module",
-        "@types/react@19.3.0/index.d.ts#React.JSX",
-        "@types/react@19.3.0/index.d.ts#React.JSX.Element"
+        "@types/react@19.3.4/index.d.ts#$module",
+        "@types/react@19.3.4/index.d.ts#React.JSX",
+        "@types/react@19.3.4/index.d.ts#React.JSX.Element"
       ]
     },
     "@nyc-tron/ui/dist/components/shell/PrecisionScrubber.d.ts#PrecisionScrubberProps": {
@@ -17784,7 +17956,7 @@
         "export interface Preset {\n    readonly id: string;\n    readonly name: string;\n    readonly preview: ReactNode;\n    readonly favorite?: boolean;\n}"
       ],
       "references": [
-        "@types/react@19.3.0/index.d.ts#React.ReactNode"
+        "@types/react@19.3.4/index.d.ts#React.ReactNode"
       ]
     },
     "@nyc-tron/ui/dist/components/shell/PresetGallery.d.ts#PresetGallery": {
@@ -17793,9 +17965,9 @@
       ],
       "references": [
         "@nyc-tron/ui/dist/components/shell/PresetGallery.d.ts#PresetGalleryProps",
-        "@types/react@19.3.0/index.d.ts#$module",
-        "@types/react@19.3.0/index.d.ts#React.JSX",
-        "@types/react@19.3.0/index.d.ts#React.JSX.Element"
+        "@types/react@19.3.4/index.d.ts#$module",
+        "@types/react@19.3.4/index.d.ts#React.JSX",
+        "@types/react@19.3.4/index.d.ts#React.JSX.Element"
       ]
     },
     "@nyc-tron/ui/dist/components/shell/PresetGallery.d.ts#PresetGalleryProps": {
@@ -17827,9 +17999,9 @@
       ],
       "references": [
         "@nyc-tron/ui/dist/components/shell/PropertyRow.d.ts#PropertyRowProps",
-        "@types/react@19.3.0/index.d.ts#$module",
-        "@types/react@19.3.0/index.d.ts#React.JSX",
-        "@types/react@19.3.0/index.d.ts#React.JSX.Element"
+        "@types/react@19.3.4/index.d.ts#$module",
+        "@types/react@19.3.4/index.d.ts#React.JSX",
+        "@types/react@19.3.4/index.d.ts#React.JSX.Element"
       ]
     },
     "@nyc-tron/ui/dist/components/shell/PropertyRow.d.ts#PropertyRowProps": {
@@ -17839,7 +18011,7 @@
       "references": [
         "@nyc-tron/ui/dist/components/shell/PropertyRow.d.ts#PropertyEditorState",
         "@nyc-tron/ui/dist/components/shell/PropertyRow.d.ts#PropertyOverride",
-        "@types/react@19.3.0/index.d.ts#React.ReactNode",
+        "@types/react@19.3.4/index.d.ts#React.ReactNode",
         "react-native@0.89.1/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#ViewProps",
         "typescript@6.0.3/lib/lib.es5.d.ts#Omit"
       ]
@@ -17850,9 +18022,9 @@
       ],
       "references": [
         "@nyc-tron/ui/dist/components/shell/RangeSlider.d.ts#RangeSliderProps",
-        "@types/react@19.3.0/index.d.ts#$module",
-        "@types/react@19.3.0/index.d.ts#React.JSX",
-        "@types/react@19.3.0/index.d.ts#React.JSX.Element"
+        "@types/react@19.3.4/index.d.ts#$module",
+        "@types/react@19.3.4/index.d.ts#React.JSX",
+        "@types/react@19.3.4/index.d.ts#React.JSX.Element"
       ]
     },
     "@nyc-tron/ui/dist/components/shell/RangeSlider.d.ts#RangeSliderProps": {
@@ -17874,9 +18046,9 @@
       ],
       "references": [
         "@nyc-tron/ui/dist/components/shell/RibbonTabs.d.ts#RibbonTabsProps",
-        "@types/react@19.3.0/index.d.ts#$module",
-        "@types/react@19.3.0/index.d.ts#React.JSX",
-        "@types/react@19.3.0/index.d.ts#React.JSX.Element"
+        "@types/react@19.3.4/index.d.ts#$module",
+        "@types/react@19.3.4/index.d.ts#React.JSX",
+        "@types/react@19.3.4/index.d.ts#React.JSX.Element"
       ]
     },
     "@nyc-tron/ui/dist/components/shell/RibbonTabs.d.ts#RibbonTabsProps": {
@@ -17902,9 +18074,9 @@
       ],
       "references": [
         "@nyc-tron/ui/dist/components/shell/RotaryKnob.d.ts#RotaryKnobProps",
-        "@types/react@19.3.0/index.d.ts#$module",
-        "@types/react@19.3.0/index.d.ts#React.JSX",
-        "@types/react@19.3.0/index.d.ts#React.JSX.Element"
+        "@types/react@19.3.4/index.d.ts#$module",
+        "@types/react@19.3.4/index.d.ts#React.JSX",
+        "@types/react@19.3.4/index.d.ts#React.JSX.Element"
       ]
     },
     "@nyc-tron/ui/dist/components/shell/RotaryKnob.d.ts#RotaryKnobProps": {
@@ -17926,9 +18098,9 @@
       ],
       "references": [
         "@nyc-tron/ui/dist/components/shell/SliderField.d.ts#SliderFieldProps",
-        "@types/react@19.3.0/index.d.ts#$module",
-        "@types/react@19.3.0/index.d.ts#React.JSX",
-        "@types/react@19.3.0/index.d.ts#React.JSX.Element"
+        "@types/react@19.3.4/index.d.ts#$module",
+        "@types/react@19.3.4/index.d.ts#React.JSX",
+        "@types/react@19.3.4/index.d.ts#React.JSX.Element"
       ]
     },
     "@nyc-tron/ui/dist/components/shell/SliderField.d.ts#SliderFieldProps": {
@@ -17949,9 +18121,9 @@
       ],
       "references": [
         "@nyc-tron/ui/dist/components/shell/SplitButton.d.ts#SplitButtonProps",
-        "@types/react@19.3.0/index.d.ts#$module",
-        "@types/react@19.3.0/index.d.ts#React.JSX",
-        "@types/react@19.3.0/index.d.ts#React.JSX.Element"
+        "@types/react@19.3.4/index.d.ts#$module",
+        "@types/react@19.3.4/index.d.ts#React.JSX",
+        "@types/react@19.3.4/index.d.ts#React.JSX.Element"
       ]
     },
     "@nyc-tron/ui/dist/components/shell/SplitButton.d.ts#SplitButtonProps": {
@@ -17961,7 +18133,7 @@
       "references": [
         "@nyc-tron/core/dist/overlays.d.ts#CommandMenuItem",
         "@nyc-tron/core/dist/overlays.d.ts#Rect2D",
-        "@types/react@19.3.0/index.d.ts#React.ReactNode",
+        "@types/react@19.3.4/index.d.ts#React.ReactNode",
         "react-native@0.89.1/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#ViewProps",
         "typescript@6.0.3/lib/lib.es5.d.ts#Omit"
       ]
@@ -17972,9 +18144,9 @@
       ],
       "references": [
         "@nyc-tron/ui/dist/components/shell/StatusBar.d.ts#StatusBarProps",
-        "@types/react@19.3.0/index.d.ts#$module",
-        "@types/react@19.3.0/index.d.ts#React.JSX",
-        "@types/react@19.3.0/index.d.ts#React.JSX.Element"
+        "@types/react@19.3.4/index.d.ts#$module",
+        "@types/react@19.3.4/index.d.ts#React.JSX",
+        "@types/react@19.3.4/index.d.ts#React.JSX.Element"
       ]
     },
     "@nyc-tron/ui/dist/components/shell/StatusBar.d.ts#StatusBarProps": {
@@ -17987,7 +18159,7 @@
         "@nyc-tron/ui/dist/components/shell/StatusBar.d.ts#StatusZoom",
         "@nyc-tron/ui/dist/components/shell/status-model.d.ts#SelectionNoun",
         "@nyc-tron/ui/dist/components/shell/status-model.d.ts#StatusActivity",
-        "@types/react@19.3.0/index.d.ts#React.ReactNode",
+        "@types/react@19.3.4/index.d.ts#React.ReactNode",
         "react-native@0.89.1/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#ViewProps",
         "typescript@6.0.3/lib/lib.es5.d.ts#Omit"
       ]
@@ -18010,9 +18182,9 @@
       ],
       "references": [
         "@nyc-tron/ui/dist/components/shell/ToastAndProgress.d.ts#ToastAndProgressProps",
-        "@types/react@19.3.0/index.d.ts#$module",
-        "@types/react@19.3.0/index.d.ts#React.JSX",
-        "@types/react@19.3.0/index.d.ts#React.JSX.Element"
+        "@types/react@19.3.4/index.d.ts#$module",
+        "@types/react@19.3.4/index.d.ts#React.JSX",
+        "@types/react@19.3.4/index.d.ts#React.JSX.Element"
       ]
     },
     "@nyc-tron/ui/dist/components/shell/ToastAndProgress.d.ts#ToastAndProgressProps": {
@@ -18039,9 +18211,9 @@
       ],
       "references": [
         "@nyc-tron/ui/dist/components/shell/ToolRail.d.ts#ToolRailProps",
-        "@types/react@19.3.0/index.d.ts#$module",
-        "@types/react@19.3.0/index.d.ts#React.JSX",
-        "@types/react@19.3.0/index.d.ts#React.JSX.Element"
+        "@types/react@19.3.4/index.d.ts#$module",
+        "@types/react@19.3.4/index.d.ts#React.JSX",
+        "@types/react@19.3.4/index.d.ts#React.JSX.Element"
       ]
     },
     "@nyc-tron/ui/dist/components/shell/ToolRail.d.ts#ToolRailProps": {
@@ -18063,9 +18235,9 @@
       ],
       "references": [
         "@nyc-tron/ui/dist/components/shell/UnitInput.d.ts#UnitInputProps",
-        "@types/react@19.3.0/index.d.ts#$module",
-        "@types/react@19.3.0/index.d.ts#React.JSX",
-        "@types/react@19.3.0/index.d.ts#React.JSX.Element"
+        "@types/react@19.3.4/index.d.ts#$module",
+        "@types/react@19.3.4/index.d.ts#React.JSX",
+        "@types/react@19.3.4/index.d.ts#React.JSX.Element"
       ]
     },
     "@nyc-tron/ui/dist/components/shell/UnitInput.d.ts#UnitInputProps": {
@@ -18085,9 +18257,9 @@
       ],
       "references": [
         "@nyc-tron/ui/dist/components/shell/WorkspaceHost.d.ts#WorkspaceHostProps",
-        "@types/react@19.3.0/index.d.ts#$module",
-        "@types/react@19.3.0/index.d.ts#React.JSX",
-        "@types/react@19.3.0/index.d.ts#React.JSX.Element"
+        "@types/react@19.3.4/index.d.ts#$module",
+        "@types/react@19.3.4/index.d.ts#React.JSX",
+        "@types/react@19.3.4/index.d.ts#React.JSX.Element"
       ]
     },
     "@nyc-tron/ui/dist/components/shell/WorkspaceHost.d.ts#WorkspaceHostMode": {
@@ -18096,7 +18268,7 @@
       ],
       "references": [
         "@nyc-tron/ui/dist/components/shell/workspace-model.d.ts#WorkspaceMode",
-        "@types/react@19.3.0/index.d.ts#React.ReactNode"
+        "@types/react@19.3.4/index.d.ts#React.ReactNode"
       ]
     },
     "@nyc-tron/ui/dist/components/shell/WorkspaceHost.d.ts#WorkspaceHostProps": {
@@ -18111,7 +18283,7 @@
         "@nyc-tron/ui/dist/components/shell/dock-model.d.ts#DockDefaults",
         "@nyc-tron/ui/dist/components/shell/dock-model.d.ts#DockLayout",
         "@nyc-tron/ui/dist/components/shell/workspace-model.d.ts#WorkspaceDocument",
-        "@types/react@19.3.0/index.d.ts#React.ReactNode",
+        "@types/react@19.3.4/index.d.ts#React.ReactNode",
         "react-native@0.89.1/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#ViewProps",
         "typescript@6.0.3/lib/lib.es5.d.ts#Omit",
         "typescript@6.0.3/lib/lib.es5.d.ts#Partial",
@@ -18125,9 +18297,9 @@
       ],
       "references": [
         "@nyc-tron/ui/dist/components/shell/WorkspacePresetSwitcher.d.ts#WorkspacePresetSwitcherProps",
-        "@types/react@19.3.0/index.d.ts#$module",
-        "@types/react@19.3.0/index.d.ts#React.JSX",
-        "@types/react@19.3.0/index.d.ts#React.JSX.Element"
+        "@types/react@19.3.4/index.d.ts#$module",
+        "@types/react@19.3.4/index.d.ts#React.JSX",
+        "@types/react@19.3.4/index.d.ts#React.JSX.Element"
       ]
     },
     "@nyc-tron/ui/dist/components/shell/WorkspacePresetSwitcher.d.ts#WorkspacePresetSwitcherProps": {
@@ -18634,8 +18806,8 @@
       ],
       "references": [
         "@nyc-tron/ui/dist/components/shell/inspector-context.d.ts#InspectorPanelContextValue",
-        "@types/react@19.3.0/index.d.ts#$module",
-        "@types/react@19.3.0/index.d.ts#React.Context"
+        "@types/react@19.3.4/index.d.ts#$module",
+        "@types/react@19.3.4/index.d.ts#React.Context"
       ]
     },
     "@nyc-tron/ui/dist/components/shell/inspector-context.d.ts#InspectorPanelContextValue": {
@@ -18653,8 +18825,8 @@
       ],
       "references": [
         "@nyc-tron/ui/dist/components/shell/inspector-context.d.ts#InspectorSectionContextValue",
-        "@types/react@19.3.0/index.d.ts#$module",
-        "@types/react@19.3.0/index.d.ts#React.Context"
+        "@types/react@19.3.4/index.d.ts#$module",
+        "@types/react@19.3.4/index.d.ts#React.Context"
       ]
     },
     "@nyc-tron/ui/dist/components/shell/inspector-context.d.ts#InspectorSectionContextValue": {
@@ -19157,7 +19329,7 @@
         "export interface RibbonButton {\n    readonly kind: \"button\";\n    readonly id: string;\n    readonly label: string;\n    readonly icon?: ReactNode;\n    readonly pressed?: boolean;\n    readonly disabled?: boolean;\n}"
       ],
       "references": [
-        "@types/react@19.3.0/index.d.ts#React.ReactNode"
+        "@types/react@19.3.4/index.d.ts#React.ReactNode"
       ]
     },
     "@nyc-tron/ui/dist/components/shell/ribbon-model.d.ts#RibbonCommand": {
@@ -19183,7 +19355,7 @@
         "export interface RibbonGalleryItem {\n    readonly id: string;\n    readonly label: string;\n    readonly preview: ReactNode;\n}"
       ],
       "references": [
-        "@types/react@19.3.0/index.d.ts#React.ReactNode"
+        "@types/react@19.3.4/index.d.ts#React.ReactNode"
       ]
     },
     "@nyc-tron/ui/dist/components/shell/ribbon-model.d.ts#RibbonGroup": {
@@ -19200,7 +19372,7 @@
       ],
       "references": [
         "@nyc-tron/core/dist/overlays.d.ts#CommandMenuItem",
-        "@types/react@19.3.0/index.d.ts#React.ReactNode"
+        "@types/react@19.3.4/index.d.ts#React.ReactNode"
       ]
     },
     "@nyc-tron/ui/dist/components/shell/ribbon-model.d.ts#RibbonTab": {
@@ -19641,7 +19813,7 @@
         "export type ToolIcon = ReactNode | ((state: {\n    active: boolean;\n}) => ReactNode);"
       ],
       "references": [
-        "@types/react@19.3.0/index.d.ts#React.ReactNode"
+        "@types/react@19.3.4/index.d.ts#React.ReactNode"
       ]
     },
     "@nyc-tron/ui/dist/components/shell/tool-rail-model.d.ts#shownVariantId": {
@@ -19968,9 +20140,9 @@
       ],
       "references": [
         "@nyc-tron/ui/dist/components/theme/NightScope.d.ts#NightScopeProps",
-        "@types/react@19.3.0/index.d.ts#$module",
-        "@types/react@19.3.0/index.d.ts#React.JSX",
-        "@types/react@19.3.0/index.d.ts#React.JSX.Element"
+        "@types/react@19.3.4/index.d.ts#$module",
+        "@types/react@19.3.4/index.d.ts#React.JSX",
+        "@types/react@19.3.4/index.d.ts#React.JSX.Element"
       ]
     },
     "@nyc-tron/ui/dist/components/theme/NightScope.d.ts#NightScopeProps": {
@@ -19978,7 +20150,7 @@
         "export interface NightScopeProps {\n    children: ReactNode;\n    scheme?: string;\n}"
       ],
       "references": [
-        "@types/react@19.3.0/index.d.ts#React.ReactNode"
+        "@types/react@19.3.4/index.d.ts#React.ReactNode"
       ]
     },
     "@nyc-tron/ui/dist/components/theme/TronThemeProvider.shared.d.ts#useTronTheme": {
@@ -20007,7 +20179,7 @@
       "references": [
         "@nyc-tron/core/dist/theme.d.ts#TronTheme",
         "@nyc-tron/ui/dist/components/theme/theme-provider-model.d.ts#TronColorSchemePreference",
-        "@types/react@19.3.0/index.d.ts#React.ReactNode"
+        "@types/react@19.3.4/index.d.ts#React.ReactNode"
       ]
     },
     "@nyc-tron/ui/dist/components/theme/TronThemeProvider.web.d.ts#TronThemeProvider": {
@@ -20016,9 +20188,9 @@
       ],
       "references": [
         "@nyc-tron/ui/dist/components/theme/TronThemeProvider.types.d.ts#TronThemeProviderProps",
-        "@types/react@19.3.0/index.d.ts#$module",
-        "@types/react@19.3.0/index.d.ts#React.JSX",
-        "@types/react@19.3.0/index.d.ts#React.JSX.Element"
+        "@types/react@19.3.4/index.d.ts#$module",
+        "@types/react@19.3.4/index.d.ts#React.JSX",
+        "@types/react@19.3.4/index.d.ts#React.JSX.Element"
       ]
     },
     "@nyc-tron/ui/dist/components/theme/theme-provider-model.d.ts#TronColorSchemePreference": {
@@ -20065,9 +20237,9 @@
       ],
       "references": [
         "@nyc-tron/ui/dist/components/window/WindowTitleBar.d.ts#WindowTitleBarProps",
-        "@types/react@19.3.0/index.d.ts#$module",
-        "@types/react@19.3.0/index.d.ts#React.JSX",
-        "@types/react@19.3.0/index.d.ts#React.JSX.Element"
+        "@types/react@19.3.4/index.d.ts#$module",
+        "@types/react@19.3.4/index.d.ts#React.JSX",
+        "@types/react@19.3.4/index.d.ts#React.JSX.Element"
       ]
     },
     "@nyc-tron/ui/dist/components/window/WindowTitleBar.d.ts#WindowTitleBarProps": {
@@ -20079,7 +20251,7 @@
         "@nyc-tron/core/dist/window-chrome.d.ts#WindowChromeController",
         "@nyc-tron/core/dist/window-chrome.d.ts#WindowCommandResult",
         "@nyc-tron/core/dist/window-chrome.d.ts#WindowControlLabels",
-        "@types/react@19.3.0/index.d.ts#React.ReactNode",
+        "@types/react@19.3.4/index.d.ts#React.ReactNode",
         "react-native@0.89.1/types_generated/Libraries/StyleSheet/StyleSheetTypes.d.ts#StyleProp",
         "react-native@0.89.1/types_generated/Libraries/StyleSheet/StyleSheetTypes.d.ts#ViewStyle",
         "typescript@6.0.3/lib/lib.es5.d.ts#Partial"
@@ -20270,9 +20442,9 @@
         "withForm: <TFormData, TOnMount extends undefined | FormValidateOrFn<TFormData>, TOnChange extends undefined | FormValidateOrFn<TFormData>, TOnChangeAsync extends undefined | FormAsyncValidateOrFn<TFormData>, TOnBlur extends undefined | FormValidateOrFn<TFormData>, TOnBlurAsync extends undefined | FormAsyncValidateOrFn<TFormData>, TOnSubmit extends undefined | FormValidateOrFn<TFormData>, TOnSubmitAsync extends undefined | FormAsyncValidateOrFn<TFormData>, TOnDynamic extends undefined | FormValidateOrFn<TFormData>, TOnDynamicAsync extends undefined | FormAsyncValidateOrFn<TFormData>, TOnServer extends undefined | FormAsyncValidateOrFn<TFormData>, TSubmitMeta, TRenderProps extends object = {}>({ render, props, }: WithFormProps<TFormData, TOnMount, TOnChange, TOnChangeAsync, TOnBlur, TOnBlurAsync, TOnSubmit, TOnSubmitAsync, TOnDynamic, TOnDynamicAsync, TOnServer, TSubmitMeta, TComponents, TFormComponents, TRenderProps>) => WithFormProps<UnwrapOrAny<TFormData>, UnwrapDefaultOrAny<undefined | FormValidateOrFn<TFormData>, TOnMount>, UnwrapDefaultOrAny<undefined | FormValidateOrFn<TFormData>, TOnChange>, UnwrapDefaultOrAny<undefined | FormValidateOrFn<TFormData>, TOnChangeAsync>, UnwrapDefaultOrAny<undefined | FormValidateOrFn<TFormData>, TOnBlur>, UnwrapDefaultOrAny<undefined | FormValidateOrFn<TFormData>, TOnBlurAsync>, UnwrapDefaultOrAny<undefined | FormValidateOrFn<TFormData>, TOnSubmit>, UnwrapDefaultOrAny<undefined | FormValidateOrFn<TFormData>, TOnSubmitAsync>, UnwrapDefaultOrAny<undefined | FormValidateOrFn<TFormData>, TOnDynamic>, UnwrapDefaultOrAny<undefined | FormValidateOrFn<TFormData>, TOnDynamicAsync>, UnwrapDefaultOrAny<undefined | FormValidateOrFn<TFormData>, TOnServer>, UnwrapOrAny<TSubmitMeta>, UnwrapOrAny<TComponents>, UnwrapOrAny<TFormComponents>, UnwrapOrAny<TRenderProps>>[\"render\"];"
       ]
     },
-    "@tanstack/react-store@0.11.2/dist/useStore.d.ts#useStore": {
+    "@tanstack/react-store@0.11.4/dist/useStore.d.ts#useStore": {
       "package": "@tanstack/react-store",
-      "version": "0.11.2",
+      "version": "0.11.4",
       "file": "dist/useStore.d.ts",
       "symbol": "useStore",
       "signatures": [
@@ -20385,120 +20557,120 @@
         "export type RowData = Record<string, any> | Array<any>;"
       ]
     },
-    "@types/react@19.3.0/index.d.ts#$module": {
+    "@types/react@19.3.4/index.d.ts#$module": {
       "package": "@types/react",
-      "version": "19.3.0",
+      "version": "19.3.4",
       "file": "index.d.ts",
       "symbol": "$module",
       "signatures": []
     },
-    "@types/react@19.3.0/index.d.ts#React.ComponentRef": {
+    "@types/react@19.3.4/index.d.ts#React.ComponentRef": {
       "package": "@types/react",
-      "version": "19.3.0",
+      "version": "19.3.4",
       "file": "index.d.ts",
       "symbol": "React.ComponentRef",
       "signatures": [
         "type ComponentRef<T extends ElementType> = ComponentPropsWithRef<T> extends RefAttributes<infer Method> ? Method : never;"
       ]
     },
-    "@types/react@19.3.0/index.d.ts#React.ComponentType": {
+    "@types/react@19.3.4/index.d.ts#React.ComponentType": {
       "package": "@types/react",
-      "version": "19.3.0",
+      "version": "19.3.4",
       "file": "index.d.ts",
       "symbol": "React.ComponentType",
       "signatures": [
         "type ComponentType<P = {}> = ComponentClass<P> | FunctionComponent<P>;"
       ]
     },
-    "@types/react@19.3.0/index.d.ts#React.Context": {
+    "@types/react@19.3.4/index.d.ts#React.Context": {
       "package": "@types/react",
-      "version": "19.3.0",
+      "version": "19.3.4",
       "file": "index.d.ts",
       "symbol": "React.Context",
       "signatures": [
         "interface Context<T> extends Provider<T> {\n    Provider: Provider<T>;\n    Consumer: Consumer<T>;\n    displayName?: string | undefined;\n}"
       ]
     },
-    "@types/react@19.3.0/index.d.ts#React.JSX": {
+    "@types/react@19.3.4/index.d.ts#React.JSX": {
       "package": "@types/react",
-      "version": "19.3.0",
+      "version": "19.3.4",
       "file": "index.d.ts",
       "symbol": "React.JSX",
       "signatures": []
     },
-    "@types/react@19.3.0/index.d.ts#React.JSX.Element": {
+    "@types/react@19.3.4/index.d.ts#React.JSX.Element": {
       "package": "@types/react",
-      "version": "19.3.0",
+      "version": "19.3.4",
       "file": "index.d.ts",
       "symbol": "React.JSX.Element",
       "signatures": [
         "interface Element extends React.ReactElement<any, any> {\n}"
       ]
     },
-    "@types/react@19.3.0/index.d.ts#React.JSXElementConstructor": {
+    "@types/react@19.3.4/index.d.ts#React.JSXElementConstructor": {
       "package": "@types/react",
-      "version": "19.3.0",
+      "version": "19.3.4",
       "file": "index.d.ts",
       "symbol": "React.JSXElementConstructor",
       "signatures": [
         "type JSXElementConstructor<P> = ((props: P) => ReactNode | Promise<ReactNode>) | (new (props: P, context: any) => Component<any, any>);"
       ]
     },
-    "@types/react@19.3.0/index.d.ts#React.ReactElement": {
+    "@types/react@19.3.4/index.d.ts#React.ReactElement": {
       "package": "@types/react",
-      "version": "19.3.0",
+      "version": "19.3.4",
       "file": "index.d.ts",
       "symbol": "React.ReactElement",
       "signatures": [
         "interface ReactElement<P = unknown, T extends string | JSXElementConstructor<any> = string | JSXElementConstructor<any>> {\n    type: T;\n    props: P;\n    key: string | null;\n}"
       ]
     },
-    "@types/react@19.3.0/index.d.ts#React.ReactNode": {
+    "@types/react@19.3.4/index.d.ts#React.ReactNode": {
       "package": "@types/react",
-      "version": "19.3.0",
+      "version": "19.3.4",
       "file": "index.d.ts",
       "symbol": "React.ReactNode",
       "signatures": [
         "type ReactNode = ReactElement | string | number | bigint | Iterable<ReactNode> | ReactPortal | boolean | null | undefined | DO_NOT_USE_OR_YOU_WILL_BE_FIRED_EXPERIMENTAL_REACT_NODES[keyof DO_NOT_USE_OR_YOU_WILL_BE_FIRED_EXPERIMENTAL_REACT_NODES] | Promise<AwaitedReactNode>;"
       ]
     },
-    "@types/react@19.3.0/index.d.ts#React.Ref": {
+    "@types/react@19.3.4/index.d.ts#React.Ref": {
       "package": "@types/react",
-      "version": "19.3.0",
+      "version": "19.3.4",
       "file": "index.d.ts",
       "symbol": "React.Ref",
       "signatures": [
         "type Ref<T> = RefCallback<T> | RefObject<T | null> | null;"
       ]
     },
-    "@types/react@19.3.0/index.d.ts#React.RefObject": {
+    "@types/react@19.3.4/index.d.ts#React.RefObject": {
       "package": "@types/react",
-      "version": "19.3.0",
+      "version": "19.3.4",
       "file": "index.d.ts",
       "symbol": "React.RefObject",
       "signatures": [
         "interface RefObject<T> {\n    current: T;\n}"
       ]
     },
-    "react-native-gesture-handler@3.5.0/lib/typescript/index.d.ts#$module": {
+    "react-native-gesture-handler@3.5.1/lib/typescript/index.d.ts#$module": {
       "package": "react-native-gesture-handler",
-      "version": "3.5.0",
+      "version": "3.5.1",
       "file": "lib/typescript/index.d.ts",
       "symbol": "$module",
       "signatures": []
     },
-    "react-native-gesture-handler@3.5.0/lib/typescript/v3/hooks/gestures/pan/PanTypes.d.ts#PanGesture": {
+    "react-native-gesture-handler@3.5.1/lib/typescript/v3/hooks/gestures/pan/PanTypes.d.ts#PanGesture": {
       "package": "react-native-gesture-handler",
-      "version": "3.5.0",
+      "version": "3.5.1",
       "file": "lib/typescript/v3/hooks/gestures/pan/PanTypes.d.ts",
       "symbol": "PanGesture",
       "signatures": [
         "export type PanGesture = SingleGesture<PanGestureInternalProperties, PanHandlerData, PanExtendedHandlerData>;"
       ]
     },
-    "react-native-gesture-handler@3.5.0/lib/typescript/v3/hooks/gestures/pinch/PinchTypes.d.ts#PinchGesture": {
+    "react-native-gesture-handler@3.5.1/lib/typescript/v3/hooks/gestures/pinch/PinchTypes.d.ts#PinchGesture": {
       "package": "react-native-gesture-handler",
-      "version": "3.5.0",
+      "version": "3.5.1",
       "file": "lib/typescript/v3/hooks/gestures/pinch/PinchTypes.d.ts",
       "symbol": "PinchGesture",
       "signatures": [

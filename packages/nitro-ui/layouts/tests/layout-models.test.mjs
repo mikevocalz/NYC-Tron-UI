@@ -190,6 +190,11 @@ test("empty and equal region lists keep identity", () => {
   assert.equal(regionsEqual(toReservedRegions([rec]), toReservedRegions([rec])), true);
 });
 
+test("the empty report is the shared @nyc-tron/core/folds one", async () => {
+  const folds = await import("@nyc-tron/core/folds");
+  assert.equal(NO_REGIONS, folds.NO_RESERVED_REGIONS);
+});
+
 test("binding registry merges hooks; first title wins; removal is idempotent", () => {
   const pushes = [];
   const registry = createBindingRegistry(list => pushes.push(list.map(b => b.title)));

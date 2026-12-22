@@ -3,7 +3,7 @@ import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
 import test from "node:test";
-import registry from "../../registry/components.json" with { type: "json" };
+import registry from "../../agent-index/components.json" with { type: "json" };
 import { auditQnx } from "../qnx-audit.mjs";
 
 test("QNX traces every public import and keeps hardware acceptance separate", () => {
@@ -26,7 +26,7 @@ test("a QNX entry can still reach a native provider through another export", t =
     writeFileSync(join(root, file), typeof data === "string" ? data : JSON.stringify(data));
   };
   const item = { id: "sample#Control", package: "sample", importPath: "sample" };
-  write("registry/components.json", { summary: { componentCount: 1 }, items: [item] });
+  write("agent-index/components.json", { summary: { componentCount: 1 }, items: [item] });
   write("packages/sample/package.json", { name: "sample", exports: {
     ".": { qnx: "./dist/qnx.js", "react-native": "./dist/mobile.js" },
   } });

@@ -4,6 +4,7 @@ import {placePopover,hasUsableRegion,type Rect2D} from "./popover-position.ts";
 import {cycleFocusTarget} from "./focus-cycle.ts";
 import {useRestoreFocus} from "./focus-restore.ts";
 import {joinClasses} from "../styles.ts";
+import {isQtHost} from "../platform-host.ts";
 import type { CommandMenuItem } from "@nyc-tron/core/overlays";
 export type { CommandMenuItem } from "@nyc-tron/core/overlays";
 export interface CommandPopoverProps{
@@ -45,7 +46,7 @@ export function CommandPopover({scope="commands",visible,onDismiss,onSelect,anch
  className,unstyled=false,surfaceColor,borderColor,textColor,mutedTextColor,dangerColor,
  accessibilityLabel="Commands",testID}:CommandPopoverProps){
  const styled=!unstyled;
- const desktop=Platform.OS==="web"||String(Platform.OS)==="qnx"||String(Platform.OS)==="marathon";
+ const desktop=Platform.OS==="web"||isQtHost();
  const refs=useRef(new Map<string,ComponentRef<typeof View>>());
  const available=hasUsableRegion(usableRegions);
  useRestoreFocus(visible&&available);

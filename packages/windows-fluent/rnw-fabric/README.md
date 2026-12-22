@@ -7,7 +7,7 @@ genuine WinUI 3 `NavigationView` using RNW 0.85's native XAML
 `CalendarView.cpp` (tag `react-native-windows_v0.85.0`).
 
 Do not import this package into Expo SDK 59 / RN 0.89 mobile apps.
-The Windows lane pins RNW 0.85.0 + RN 0.85.3 and is tested separately.
+The Windows lane pins RNW 0.85.4 + RN 0.85.3 and is tested separately.
 
 The UI is a real XAML island in the React Native Fabric component tree,
 not the older UWP Paper renderer or a React Native `View` pretending
@@ -109,7 +109,7 @@ Subsequent changes require their own green run. Another navigation-only green ru
 [42158305089](https://github.com/mikevocalz/NYC-Tron-UI/actions/runs/42158305089)
 (2026-11-06, commit `e95f2be1`), with the UIA smoke step passing; its
 screenshots and hashes are recorded in
-`docs/completion/evidence/windows/README.md`. Those runs do not qualify the
+`internal/completion/evidence/windows/README.md`. Those runs do not qualify the
 new desktop module. The current commit needs its own Windows native and
 UIA pass, with a matching tested-package receipt, before release.
 

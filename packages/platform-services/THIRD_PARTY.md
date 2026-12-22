@@ -1,13 +1,13 @@
 # Media decoder dependency
 
-The web frame decoder imports unmodified Mediabunny 1.65.2, licensed under
+The web frame decoder imports unmodified Mediabunny 1.66.8, licensed under
 MPL-2.0. Its license is included at `third-party/mediabunny/LICENSE`.
 
 The complete Source Code Form, including original notices, is available in the
-[exact npm source package](https://registry.npmjs.org/mediabunny/-/mediabunny-1.65.2.tgz)
-and at [upstream commit 173f6b70765fa3a6ffc1c82737514416fa559ef5](https://github.com/Vanilagy/mediabunny/tree/173f6b70765fa3a6ffc1c82737514416fa559ef5).
+[exact npm source package](https://registry.npmjs.org/mediabunny/-/mediabunny-1.66.8.tgz)
+and at [upstream commit 4a470008c6ec73c0ae614d7446e84374f78770ac](https://github.com/Vanilagy/mediabunny/tree/4a470008c6ec73c0ae614d7446e84374f78770ac).
 The npm archive includes `src/`, `dist/`, and `LICENSE`; its SHA512 integrity is
-`sha512-goZpibvo/5hkc/56WVNm93Ini+o7K4y8aXA20c/BN1B+m3L5aHQa8MTvO+S1APg/YI8kMILtrX6QCqUtxLW7bA==`.
+`sha512-/1FZuI/nWLOxvDSNTyTh5dYaVenQvAzfBm3c+jkVCiaPeuR1rSoEKS5plM8l8cJxp2TLD3BhNNtYVp4lHkh4Og==`.
 
 Review scope: MPL sections 3.1–3.4 permit a larger work under separate terms,
 require covered source availability, and preserve notices. NYC-Tron's adapter

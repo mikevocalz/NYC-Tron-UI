@@ -5,7 +5,7 @@ import {tmpdir} from 'node:os';
 import {join} from 'node:path';
 import {collectProof,proveIdentityOnly} from '../desktop-provenance.mjs';
 import {diffApiSignatures} from '../api-signatures.mjs';
-const history='docs/completion/reports/standalone-v1-2026-11-23-desktop-provenance';
+const history='internal/completion/reports/standalone-v1-2026-11-23-desktop-provenance';
 const before=readFileSync(join(history,'api-signatures-windows-rc2.json'));
 const candidate=readFileSync(join(history,'api-signatures-windows-rc3.json'));
 const encoded=value=>Buffer.from(JSON.stringify(value,null,2)+'\n');
