@@ -50,7 +50,6 @@
   "devDependencies": {
     "@nyc-tron/core": "workspace:*",
     "@types/react": "~19.3.0",
-    "@typescript/typescript6": "6.0.2",
     "expo": "59.0.0",
     "react": "19.3.0",
     "react-dom": "19.3.0",

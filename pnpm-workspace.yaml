@@ -4,14 +4,6 @@ packages:
   # NitroUI hosts are separate archives, like the RNW and AppKit desktop
   # packages: outside the release workspace inventory under packages/*.
   - "packages/nitro-ui/*"
-minimumReleaseAgeExclude:
-  - "@expo/env@2.6.0"
-  - "@expo/fingerprint@0.21.10"
-  - "@expo/image-utils@0.12.7"
-  - "@expo/inline-modules@0.2.10"
-  - "@expo/plist@0.10.2"
-  - expo-modules-cli@0.5.0
-  - react-native-skia@3.10.1
 
 # Standalone NitroUI packages must share the core used to generate the layouts.
 overrides:
