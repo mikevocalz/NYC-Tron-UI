@@ -301,6 +301,8 @@ The agent component index moved from registry/ to agent-index/ (agent-index/comp
 
 r/registry.json is the only tracked copy of the shadcn registry index; the build input is generated during node tooling/registry/build-registry.mjs.
 
+Build-process records (phase reports, run evidence, dated Qt reports, the Forge import lookup, old agent profiles) moved from docs/, .argent/ and .github/agents/ to internal/. That folder is not in any package or release archive and is left out of source downloads. Raw URLs under docs/completion/ now live under internal/completion/.
+
 ### Earlier prereleases
 
 The v1.0.0 release candidates moved the editor controls to @nitro-forge/editor-controls (rc.3) and shipped sixteen archives (rc.2). The migration guide lists the import changes.
