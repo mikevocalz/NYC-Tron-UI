@@ -1,5 +1,9 @@
-name: NYC-Tron rendered web instrument acceptance
+name: NYC-Tron rendered web acceptance in Chromium
 
+# One workflow for the three source-tree Playwright harnesses (UI instruments,
+# overlays and spatial entry), which used to be ui-browser.yml, menu-browser.yml
+# and spatial-browser.yml, plus the UI pages against the packed release archives.
+# Artifact names are unchanged.
 on:
   pull_request:
   push:
@@ -12,38 +16,80 @@ permissions:
 
 jobs:
   chromium:
+    name: chromium (${{ matrix.harness }})
     runs-on: ubuntu-24.04
     timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - harness: ui
+            directory: packages/ui/tests/browser
+            # Fixtures import workspace optional peers, and shell consumers
+            # import the built public package exports.
+            workspace-install: true
+            workspace-build: true
+            test: Exercise PrecisionScrubber, DragGrabHandle, content, form and navigation primitives, the studio shell, workspace, overlays, window chrome, media decoding and the reference app in React Native Web
+            captures-artifact: ui-browser-captures
+          - harness: overlays
+            directory: packages/expo-controls/tests/browser
+            workspace-install: false
+            workspace-build: false
+            test: Exercise the rendered RN web menu, popover, command palette and tooltip
+            failure-artifact: menu-browser-failure
+            renders-artifact: overlay-renders
+          - harness: spatial
+            directory: packages/spatial/tests/browser
+            # The fixture bundles workspace packages from source.
+            workspace-install: true
+            workspace-build: false
+            test: SpatialEntry and the WebXR provider without a headset and with Meta's IWER Quest 3 emulation
+            captures-artifact: spatial-browser-captures
     defaults:
       run:
-        working-directory: packages/ui/tests/browser
+        working-directory: ${{ matrix.directory }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
           node-version: "24.19.0"
-      - name: Install workspace optional peers used by the fixtures
+      - name: Install the workspace packages the fixtures import
+        if: matrix.workspace-install
         working-directory: .
         run: corepack enable && corepack pnpm install --frozen-lockfile --ignore-scripts
       - name: Build public package exports used by shell consumers
+        if: matrix.workspace-build
         working-directory: .
         run: corepack pnpm build
       - name: Install isolated browser test dependencies
         run: npm ci --ignore-scripts --no-audit --no-fund
       - name: Install Chromium
-        run: bash install-chromium.sh
+        run: bash "$GITHUB_WORKSPACE/packages/ui/tests/browser/install-chromium.sh"
       # The editor controls and their pages moved to Nitro Forge with the controls
       # (packages/editor-controls/tests/browser there).
-      - name: Exercise PrecisionScrubber, DragGrabHandle, content, form and navigation primitives, the studio shell, workspace, overlays, window chrome, media decoding and the reference app in React Native Web
+      - name: ${{ matrix.test }}
         run: npm test
       - uses: actions/upload-artifact@v4
-        if: always()
+        if: always() && matrix.captures-artifact
         with:
-          name: ui-browser-captures
+          name: ${{ matrix.captures-artifact }}
           path: |
-            packages/ui/tests/browser/shots/
-            packages/ui/tests/browser/test-results/
+            ${{ matrix.directory }}/shots/
+            ${{ matrix.directory }}/test-results/
           retention-days: 7
+      - uses: actions/upload-artifact@v4
+        if: failure() && matrix.failure-artifact
+        with:
+          name: ${{ matrix.failure-artifact }}
+          path: ${{ matrix.directory }}/test-results/
+          retention-days: 7
+      - uses: actions/upload-artifact@v4
+        if: always() && matrix.renders-artifact
+        with:
+          name: ${{ matrix.renders-artifact }}
+          path: ${{ matrix.directory }}/test-results/**/*.png
+          retention-days: 14
+
   packed-candidate:
     name: chromium against the packed release archives
     runs-on: ubuntu-24.04

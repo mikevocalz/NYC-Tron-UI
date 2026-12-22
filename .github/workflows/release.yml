@@ -38,14 +38,9 @@ jobs:
     uses: ./.github/workflows/ci.yml
     permissions:
       contents: read
-  ui-browser:
-    name: UI browser acceptance
-    uses: ./.github/workflows/ui-browser.yml
-    permissions:
-      contents: read
-  menu-browser:
-    name: overlay browser acceptance
-    uses: ./.github/workflows/menu-browser.yml
+  browser:
+    name: Chromium UI, overlay and spatial acceptance
+    uses: ./.github/workflows/browser.yml
     permissions:
       contents: read
   native-controls:
@@ -80,15 +75,9 @@ jobs:
     permissions:
       contents: read
 
-  spatial-browser:
-    name: spatial entry and WebXR
-    uses: ./.github/workflows/spatial-browser.yml
-    permissions:
-      contents: read
-
   release:
     name: build, test, pack and upload
-    needs: [ci, ui-browser, menu-browser, native-controls, release-consumers, windows-native, macos-appkit, native-feel, kitchen-sink, spatial-browser]
+    needs: [ci, browser, native-controls, release-consumers, windows-native, macos-appkit, native-feel, kitchen-sink]
     runs-on: ubuntu-24.04
     timeout-minutes: 30
     steps:

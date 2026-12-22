@@ -26,6 +26,7 @@ The v1.0.0 release candidates moved the editor controls to `@nitro-forge/editor-
 
 ### Changed
 
+- Repository CI only: the UI, overlay and spatial Chromium suites run from one workflow, `browser.yml`, with the same artifacts and release gates. Workflows no longer re-run tests that the main test list already runs, or watch feature branches that were merged in November.
 - The repository no longer installs `react-native-skia` or `expo-linear-gradient` for development or the native example; nothing in it imports them. Package peer ranges and runtime dependencies are unchanged.
 - Development, example and test dependencies move to the newest patch or minor release on their current major, including Expo SDK 59.0.5, TypeScript 7.1.2, pnpm 12.30.1, Playwright 1.66.1 and React Native Windows 0.85.4. Package peer ranges are unchanged. [Support](docs/SUPPORT.md#dependency-refresh-2026-12-21) lists each version and every hold.
 - The browser test suites and the documentation site move to react-native-web 0.22.0, the version the kitchen sink already uses. [Support](docs/SUPPORT.md#react-native-web-022) lists what 0.22 changes here.
