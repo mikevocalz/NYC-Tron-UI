@@ -28,6 +28,7 @@ import { ForgeIcon, ForgeIconButton, TronIcon, TronIconButton } from '../../../p
 import { NativeNavigationRail } from '../../../packages/native-navigation/src/NativeNavigationRail.web';
 import { AdaptivePaneHost } from '../../../packages/panes/src/components/AdaptivePaneHost';
 import { SafeAreaFoldableLayout } from '../../../packages/panes/src/components/SafeAreaFoldableLayout';
+import { AdaptiveSplitView } from '../../../packages/panes/src/components/AdaptiveSplitView';
 import { ReservedRegionsOverride, useReservedRegionsOverride } from '../../../packages/reserved-regions/src/ReservedRegionsOverride';
 import { SpatialEntry } from '../../../packages/spatial/src/SpatialEntry';
 
@@ -211,6 +212,25 @@ function Panes({safe=false}){
   </View>;
 }
 
+// SplitView renders Expo Router's Slot and needs a router layout, which this
+// static Storybook build does not have. Its preview shows the same columns
+// through AdaptiveSplitView, the shared route-independent host, and says so.
+function SplitColumns({routed=false}){
+  return <View style={{width:'100%',gap:8}}>
+    {routed?<Text>SplitView needs an Expo Router layout; this preview renders the same columns with AdaptiveSplitView.</Text>:null}
+    <View style={{width:'100%',height:180}}>
+      <AdaptiveSplitView>
+        <AdaptiveSplitView.Column minWidth={90} preferredWidth={124}>
+          <View style={{...box,flex:1}}><Text>Projects</Text><Text>Archive</Text></View>
+        </AdaptiveSplitView.Column>
+        <AdaptiveSplitView.Content minWidth={125}>
+          <View style={{...box,flex:1}}><Text style={{color:accent}}>Project details</Text><Text>Updated today</Text></View>
+        </AdaptiveSplitView.Content>
+      </AdaptiveSplitView>
+    </View>
+  </View>;
+}
+
 function repeated(names:string,Example:React.ComponentType){
   return Object.fromEntries(names.split(' ').map(name=>[name,Example]));
 }
@@ -239,6 +259,8 @@ export const layout: Record<string,React.ComponentType<any>> = {
   NativeNavigationRail:NavSample,
   AdaptivePaneHost:Panes,
   SafeAreaFoldableLayout:()=> <Panes safe/>,
+  AdaptiveSplitView:()=> <SplitColumns/>,
+  SplitView:()=> <SplitColumns routed/>,
   ReservedRegionsOverride:()=> <ReservedRegionsOverride regions={[]}><Panes/></ReservedRegionsOverride>,
   SpatialEntry:()=> <SpatialEntry providers={[]} request={{mode:'immersive-vr'}}
     labels={{enter:'View in VR',exit:'Exit VR',unavailable:'Inline preview · No headset provider attached'}}>
