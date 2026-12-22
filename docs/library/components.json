@@ -496,10 +496,10 @@
       "subpath": "./ContextMenu",
       "symbol": "NativeContextMenu",
       "category": "general components",
-      "stability": "preview",
+      "stability": "stable",
       "proposedStability": "preview",
       "ownerConfirmation": "confirmed",
-      "stabilityReason": "v2-only export starts in preview under the v2 completion brief.",
+      "stabilityReason": "The declared API follows semantic versioning. Platform support requires separate release evidence.",
       "declarationIdentities": [
         "@nyc-tron/expo-controls/dist/components/NativeContextMenu.web.d.ts#NativeContextMenu"
       ],
@@ -668,10 +668,10 @@
       "subpath": "./NativeContextMenu",
       "symbol": "NativeContextMenu",
       "category": "general components",
-      "stability": "preview",
+      "stability": "stable",
       "proposedStability": "preview",
       "ownerConfirmation": "confirmed",
-      "stabilityReason": "v2-only export starts in preview under the v2 completion brief.",
+      "stabilityReason": "The declared API follows semantic versioning. Platform support requires separate release evidence.",
       "declarationIdentities": [
         "@nyc-tron/expo-controls/dist/components/NativeContextMenu.web.d.ts#NativeContextMenu"
       ],
@@ -3442,10 +3442,10 @@
       "subpath": ".",
       "symbol": "RailLayout",
       "category": "general components",
-      "stability": "preview",
+      "stability": "stable",
       "proposedStability": "preview",
       "ownerConfirmation": "confirmed",
-      "stabilityReason": "v2-only export starts in preview under the v2 completion brief.",
+      "stabilityReason": "The declared API follows semantic versioning. Platform support requires separate release evidence.",
       "declarationIdentities": [
         "@nyc-tron/ui/dist/components/NavigationRail.d.ts#RailLayout"
       ],
@@ -4380,10 +4380,10 @@
       "subpath": "./components/NavigationRail",
       "symbol": "RailLayout",
       "category": "general components",
-      "stability": "preview",
+      "stability": "stable",
       "proposedStability": "preview",
       "ownerConfirmation": "confirmed",
-      "stabilityReason": "v2-only export starts in preview under the v2 completion brief.",
+      "stabilityReason": "The declared API follows semantic versioning. Platform support requires separate release evidence.",
       "declarationIdentities": [
         "@nyc-tron/ui/dist/components/NavigationRail.d.ts#RailLayout"
       ],
@@ -23368,8 +23368,7 @@
   ],
   "stabilityReview": {
     "reviewer": "mikevocalz",
-    "decision": "2026-12-20 owner direction for NYC-Tron UI v2: all public component imports have a stable API contract. Platform verification and distribution approval remain separate.",
-    "proposalSha256": "4fb7effb78f9800ea8dd989f0af68844edc64872d8dc9e572ea66c5f87289bcc",
-    "inheritedProposalSha256": "a20389f356308e845039fedb014d9bfe10c283a7d347f1943ad456bc81501cb1"
+    "decision": "2026-12-20 owner direction for NYC-Tron UI v2: all public component imports have a stable API contract. Platform verification and distribution approval remain separate. 2026-12-21 (ET): the v2 aliases RailLayout (of NavigationShell) and NativeContextMenu (of ContextMenu) are stable. The owner delegated this choice to Claude (\"U decide all\"); Claude chose stable because each name aliases an export that is already stable.",
+    "proposalSha256": "4fb7effb78f9800ea8dd989f0af68844edc64872d8dc9e572ea66c5f87289bcc"
   }
 }

@@ -790,7 +790,7 @@ import { RailLayout } from "@nyc-tron/ui/components/NavigationRail";
 
 - Id: `@nyc-tron/ui/components/NavigationRail#RailLayout`
 - Package: `@nyc-tron/ui`; category: general components
-- Stability: preview (owner-confirmed)
+- Stability: stable (owner-confirmed)
 - Platforms: not verified: ios, android, web, macos, windows, visionos, quest, pico
 - Also exported as: `@nyc-tron/ui#RailLayout` (package root barrel; use the subpath import above)
 
@@ -7933,7 +7933,7 @@ import { NativeContextMenu } from "@nyc-tron/expo-controls/ContextMenu";
 
 - Id: `@nyc-tron/expo-controls/ContextMenu#NativeContextMenu`
 - Package: `@nyc-tron/expo-controls`; category: general components
-- Stability: preview (owner-confirmed)
+- Stability: stable (owner-confirmed)
 - Platforms: not verified: ios, android, web, macos, windows, visionos, quest, pico
 - Also exported as: `@nyc-tron/expo-controls/NativeContextMenu#NativeContextMenu`
 
@@ -8083,7 +8083,7 @@ import { NativeContextMenu } from "@nyc-tron/expo-controls/NativeContextMenu";
 
 - Id: `@nyc-tron/expo-controls/NativeContextMenu#NativeContextMenu`
 - Package: `@nyc-tron/expo-controls`; category: general components
-- Stability: preview (owner-confirmed)
+- Stability: stable (owner-confirmed)
 - Platforms: not verified: ios, android, web, macos, windows, visionos, quest, pico
 - Also exported as: `@nyc-tron/expo-controls/ContextMenu#NativeContextMenu`
 

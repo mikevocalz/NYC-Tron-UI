@@ -3,7 +3,7 @@
   "verification": {
     "path": "website/generated/verification.json"
   },
-  "manifestSha256": "f9ec8d7fe72d43c78e5e3ced8320379115ae7cef9877a6af43240273daac5643",
+  "manifestSha256": "7c1c25e6e7c46216d085faf01f2aee4d16b2a89dbcdbd497609c269bab7ceb11",
   "ownerConfirmation": "confirmed",
   "source": "website/src/App.tsx",
   "componentCount": 218,
@@ -172,11 +172,11 @@
         "The platform table records measured support, not screen-reader speech or physical input acceptance.",
         "Exercise keyboard focus, activation, disabled state and Escape/dismissal in the consuming app."
       ],
-      "stability": "preview",
+      "stability": "stable",
       "proposedStability": "preview",
       "example": "website/generated/examples/expo-controls-nativecontextmenu-b62837359f.tsx",
       "pageSha256": "79ad13d3b829b68c0794ef01eca584140fab9204d7e04efceb56bb380adad8a6",
-      "dataSha256": "41e93974bf1306e87a6c06278c3a2ff624389b2f7818a66998f20f49462edfad",
+      "dataSha256": "fe2877b03ffa06d5b5179faa035893b5ab77a9792c5dbdb7a018d355a5980524",
       "pageSourceSha256": "89893576fd44d21031e7679849798e2cf9db5a2145598122cc163087e86b5caa",
       "exampleSha256": "40ca023c9e5bef8db8c84df4f38a1a3281ef56b893d46fb57dd5dd0c31c10b34",
       "exampleStatus": "platform example; runtime verification pending",
@@ -259,11 +259,11 @@
         "The platform table records measured support, not screen-reader speech or physical input acceptance.",
         "Exercise keyboard focus, activation, disabled state and Escape/dismissal in the consuming app."
       ],
-      "stability": "preview",
+      "stability": "stable",
       "proposedStability": "preview",
       "example": "website/generated/examples/expo-controls-nativecontextmenu-ec026a34c0.tsx",
       "pageSha256": "79ad13d3b829b68c0794ef01eca584140fab9204d7e04efceb56bb380adad8a6",
-      "dataSha256": "6f55f552b75f8e9cfb74297ea0fe6e0e8c6bfdf2ddb89c896f432859aff07ca2",
+      "dataSha256": "fed5920974a87a5dff4f0b7c872cc3a6ae3ee419e1f3d67633e13557e23befe9",
       "pageSourceSha256": "89893576fd44d21031e7679849798e2cf9db5a2145598122cc163087e86b5caa",
       "exampleSha256": "6c93b0c96151d5bc90167c8bf92ed180780701965caa27086cd236e4aaf8e57d",
       "exampleStatus": "platform example; runtime verification pending",
@@ -453,7 +453,7 @@
       "propsSources": [
         {
           "snapshot": "docs/api-signatures.json",
-          "declaration": "@nyc-tron/icons/dist/TronIcon.d.ts#ForgeIcon"
+          "declaration": "@nyc-tron/icons/dist/TronIcon.d.ts#TronIcon"
         }
       ],
       "accessibilityNotes": [
@@ -465,7 +465,7 @@
       "proposedStability": "preview",
       "example": "website/generated/examples/icons-forgeicon-ddc27de576.tsx",
       "pageSha256": "d8563e2dff1f31f91137b55776f6748bb948404f887cfc41d384810abe586453",
-      "dataSha256": "82053000f102a00916570764efb9853368b046610fddda8510716c2cb5c67b99",
+      "dataSha256": "7b91dc4cddd1460ceb43b4a67bd3872bc759d54427c2ed88bdf6cf0eaa53608a",
       "pageSourceSha256": "89893576fd44d21031e7679849798e2cf9db5a2145598122cc163087e86b5caa",
       "exampleSha256": "05c10b4320223ee31400eca65599512c592e4676a7e1d158d7f33f194625b105",
       "exampleStatus": "platform example; runtime verification pending",
@@ -482,7 +482,7 @@
       "propsSources": [
         {
           "snapshot": "docs/api-signatures.json",
-          "declaration": "@nyc-tron/icons/dist/TronIcon.d.ts#ForgeIconButton"
+          "declaration": "@nyc-tron/icons/dist/TronIcon.d.ts#TronIconButton"
         }
       ],
       "accessibilityNotes": [
@@ -495,7 +495,7 @@
       "proposedStability": "preview",
       "example": "website/generated/examples/icons-forgeiconbutton-a330158b41.tsx",
       "pageSha256": "bbc569fe31b32f20d0754e6b33f42f2e40507a7b62d8d51528b887bc24384c80",
-      "dataSha256": "ec5ebe2c9d3d023529f8cc445ff7dfb387629814fa16e7fadaebac7cb657cee4",
+      "dataSha256": "a83878f7d84b10eb8b3580f10732a1899c71e842c2e36cc67173f696131f1b83",
       "pageSourceSha256": "89893576fd44d21031e7679849798e2cf9db5a2145598122cc163087e86b5caa",
       "exampleSha256": "cea74318ebc872e76d9949550e13dccf809f61ba16ccfa9be191ad6400f4471f",
       "exampleStatus": "platform example; runtime verification pending",
@@ -524,7 +524,7 @@
       "proposedStability": "preview",
       "example": "website/generated/examples/icons-tronicon-4d29d48291.tsx",
       "pageSha256": "858f5396b81ab3fa4e7b1f46e7c4acf90e44750cce7105b6733906fbe65dd537",
-      "dataSha256": "b09cb6668e099c8d3572e222186fbae5f4089d96e5c90ba46306bd7eb5429361",
+      "dataSha256": "c3280e7acfd69944acc70896d44094da573e7269806565c36ff9b63e854d2a26",
       "pageSourceSha256": "89893576fd44d21031e7679849798e2cf9db5a2145598122cc163087e86b5caa",
       "exampleSha256": "322fb7e0869101bc95359530d27e7bdb7c77833b3272d2148f0a0053d79bedc5",
       "exampleStatus": "platform example; runtime verification pending",
@@ -554,7 +554,7 @@
       "proposedStability": "preview",
       "example": "website/generated/examples/icons-troniconbutton-ee313f9d9e.tsx",
       "pageSha256": "fe2c8170f3d66205e27667b9b4779bc9b64defaf052ead590237943c65bbbabb",
-      "dataSha256": "4d74481e11516021b5f974e60d9eda7b9e688b845808074702e0b0b29c6e9a30",
+      "dataSha256": "649fa2ea97ecdd669305614d5eab2423ab38c6b5ec5a8ce057ed5b408803fb5b",
       "pageSourceSha256": "89893576fd44d21031e7679849798e2cf9db5a2145598122cc163087e86b5caa",
       "exampleSha256": "ccbb042e07f02f4c5b6c2420a3d8b77e48aeae13725c8c19b3a6e8de9c89748c",
       "exampleStatus": "platform example; runtime verification pending",
@@ -571,7 +571,7 @@
       "propsSources": [
         {
           "snapshot": "docs/api-signatures.json",
-          "declaration": "@nyc-tron/icons/dist/TronIcon.d.ts#ForgeIcon"
+          "declaration": "@nyc-tron/icons/dist/TronIcon.d.ts#TronIcon"
         }
       ],
       "accessibilityNotes": [
@@ -583,7 +583,7 @@
       "proposedStability": "preview",
       "example": "website/generated/examples/icons-forgeicon-ce5dd0871f.tsx",
       "pageSha256": "d8563e2dff1f31f91137b55776f6748bb948404f887cfc41d384810abe586453",
-      "dataSha256": "40ee63c2d893b4e28b0c6e8792ebcd0f3bf1af9e8362ff62e7cfe86533c970c1",
+      "dataSha256": "f831c90d760121786b7ac921bc1dfafbf3aed7cc013e7e6fbbf8610cab3a2d9c",
       "pageSourceSha256": "89893576fd44d21031e7679849798e2cf9db5a2145598122cc163087e86b5caa",
       "exampleSha256": "96ca41e730dc79106b9fd95f54211f673bb9a89fedd072e7633453fbad4f3524",
       "exampleStatus": "platform example; runtime verification pending",
@@ -600,7 +600,7 @@
       "propsSources": [
         {
           "snapshot": "docs/api-signatures.json",
-          "declaration": "@nyc-tron/icons/dist/TronIcon.d.ts#ForgeIconButton"
+          "declaration": "@nyc-tron/icons/dist/TronIcon.d.ts#TronIconButton"
         }
       ],
       "accessibilityNotes": [
@@ -613,7 +613,7 @@
       "proposedStability": "preview",
       "example": "website/generated/examples/icons-forgeiconbutton-335402e57d.tsx",
       "pageSha256": "bbc569fe31b32f20d0754e6b33f42f2e40507a7b62d8d51528b887bc24384c80",
-      "dataSha256": "6f8f38bbf8ac03e1595279a709359dbb3cfc759cbda6e0931364e34f8738c1ce",
+      "dataSha256": "817eb9668e6d4b413e2d78ef98496738c331d0479c0cfcd900aac3c14786c828",
       "pageSourceSha256": "89893576fd44d21031e7679849798e2cf9db5a2145598122cc163087e86b5caa",
       "exampleSha256": "9867644792e0f0e184a8a51f1cac3c0c95295c1afab2361de6047042fe4c456a",
       "exampleStatus": "platform example; runtime verification pending",
@@ -642,7 +642,7 @@
       "proposedStability": "preview",
       "example": "website/generated/examples/icons-tronicon-dbfeb089c5.tsx",
       "pageSha256": "858f5396b81ab3fa4e7b1f46e7c4acf90e44750cce7105b6733906fbe65dd537",
-      "dataSha256": "3c3b2960a78d571dfe4878974f079a5505392ecb6185b1e197b39722693cedfa",
+      "dataSha256": "28df77f54c8ea98ee2b8d7e857f22bf6659ecc8058b2899d830a4084f996a45b",
       "pageSourceSha256": "89893576fd44d21031e7679849798e2cf9db5a2145598122cc163087e86b5caa",
       "exampleSha256": "65a104c38ba3211449cae36379b1cca0a78b376b51e19b2e045310e12f66a741",
       "exampleStatus": "platform example; runtime verification pending",
@@ -672,7 +672,7 @@
       "proposedStability": "preview",
       "example": "website/generated/examples/icons-troniconbutton-0d16bca307.tsx",
       "pageSha256": "fe2c8170f3d66205e27667b9b4779bc9b64defaf052ead590237943c65bbbabb",
-      "dataSha256": "41b22f40f25d1d387b6595e80ad41db14c6163c697e6ec56baebf8d78c9b43a9",
+      "dataSha256": "35f0512ed0b56b34c494045e9f04d67dbad3cd11392f9b1d7dbaf4f8743f0722",
       "pageSourceSha256": "89893576fd44d21031e7679849798e2cf9db5a2145598122cc163087e86b5caa",
       "exampleSha256": "d38a0a934795e3f89e895b39771bc7899b7702a343474261eb3f9849597c33e5",
       "exampleStatus": "platform example; runtime verification pending",
@@ -1612,11 +1612,11 @@
         "Source-declared roles: tab, tablist. Verify the active role, name and value in the mounted host; source inspection is not assistive-technology output.",
         "Exercise keyboard focus, activation, disabled state and Escape/dismissal in the consuming app."
       ],
-      "stability": "preview",
+      "stability": "stable",
       "proposedStability": "preview",
       "example": "website/generated/examples/ui-raillayout-d5ab86ce00.tsx",
       "pageSha256": "2ae28382e3ac01be0843bbceff24af7a50c1d28848a6d8a26407ffb33a0934aa",
-      "dataSha256": "1e1541e2a3baa1971919e14ee8ca826447a44372bc87c70a57718bca3a421531",
+      "dataSha256": "35d0670d015128b8c1a3af68092c7ed81a3406bb48b2171e5a3094e25fdf0993",
       "pageSourceSha256": "89893576fd44d21031e7679849798e2cf9db5a2145598122cc163087e86b5caa",
       "exampleSha256": "35e59dfb0e42a1fc115f16a559965c3c5a74be99c7064c93a8900b0dc396c576",
       "exampleStatus": "platform example; runtime verification pending",
@@ -1995,11 +1995,11 @@
         "Source-declared roles: tab, tablist. Verify the active role, name and value in the mounted host; source inspection is not assistive-technology output.",
         "Exercise keyboard focus, activation, disabled state and Escape/dismissal in the consuming app."
       ],
-      "stability": "preview",
+      "stability": "stable",
       "proposedStability": "preview",
       "example": "website/generated/examples/ui-raillayout-1acf1bb121.tsx",
       "pageSha256": "2ae28382e3ac01be0843bbceff24af7a50c1d28848a6d8a26407ffb33a0934aa",
-      "dataSha256": "b7880c6a6336fc33712ed02a8a8096193d3886b26b59e235852b309cdfb85bee",
+      "dataSha256": "2e8d38a98d2d1531232905eb60aa55679d016cf613ada7ee682eb42596096d2f",
       "pageSourceSha256": "89893576fd44d21031e7679849798e2cf9db5a2145598122cc163087e86b5caa",
       "exampleSha256": "92fb4920137c66c8cf8e2b1e2d6e8b01ecac107c0977bf7f64a5ac2f8adb5fbc",
       "exampleStatus": "platform example; runtime verification pending",
@@ -5451,19 +5451,20 @@
       "propsSources": [
         {
           "snapshot": "docs/api-signatures.json",
-          "declaration": "@nyc-tron/ui/dist/components/shell/NumericScrubField.d.ts#NumericScrubField"
+          "declaration": "@nyc-tron/ui/dist/components/shell/PrecisionScrubber.d.ts#PrecisionScrubber"
         }
       ],
       "accessibilityNotes": [
         "Provide a meaningful accessible name for interactive content. Preserve focus order, text scaling and reduced-motion preferences.",
         "The platform table records measured support, not screen-reader speech or physical input acceptance.",
+        "Source-declared roles: adjustable, button. Verify the active role, name and value in the mounted host; source inspection is not assistive-technology output.",
         "Keep the visible label associated with the control. Announce value and validation changes; offer a keyboard or non-drag alternative."
       ],
       "stability": "stable",
       "proposedStability": "preview",
       "example": "website/generated/examples/ui-numericscrubfield-aafb127d95.tsx",
       "pageSha256": "e6fee278ad7c74240701453bb94ed79091417201c62db0806fc156bcf75718ee",
-      "dataSha256": "690363d2d55a28369fe10e034cc98dc5757ec86312b99992224b84d57a86e5ce",
+      "dataSha256": "c2ab63c85f2532b06d0bea7b4df8a880b26ef046730cd954310ada3936d5c1f6",
       "pageSourceSha256": "89893576fd44d21031e7679849798e2cf9db5a2145598122cc163087e86b5caa",
       "exampleSha256": "b98560411d40246084fa24fae79a00aeab62338d9bc17c079aafdd8eb5ebdcaf",
       "exampleStatus": "platform example; runtime verification pending",
@@ -5521,7 +5522,7 @@
       "proposedStability": "preview",
       "example": "website/generated/examples/ui-precisionscrubber-89576d41f6.tsx",
       "pageSha256": "94f3e33d0ad123aec208f075e0353f4ae91a748e8aeaaa85d187aa4712be4fcb",
-      "dataSha256": "77f16819de54b49b1a120b3c79ec67bd63f7d0711033b6154bb2f35365e526af",
+      "dataSha256": "1fec82a782a4b2667b376253c4bad3748d6fc9edd8b7594f5b09b125bd913475",
       "pageSourceSha256": "89893576fd44d21031e7679849798e2cf9db5a2145598122cc163087e86b5caa",
       "exampleSha256": "d301dc64685655f443a9aa1c4b89553c527f5f211d11094a12b586b1139ef0ad",
       "exampleStatus": "platform example; runtime verification pending",

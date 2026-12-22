@@ -14,7 +14,7 @@
   "inputs": [
     {
       "path": "docs/library/components.json",
-      "sha256": "34b55685b60c59e5cf471eebb469f007162a89208d7af7229b620de38b4a01a4"
+      "sha256": "7c1c25e6e7c46216d085faf01f2aee4d16b2a89dbcdbd497609c269bab7ceb11"
     }
   ],
   "ownerConfirmation": "confirmed",
@@ -1399,10 +1399,10 @@
       "group": "expo-controls",
       "docs": "llms/expo-controls.txt",
       "stability": {
-        "label": "preview",
+        "label": "stable",
         "proposed": "preview",
         "ownerConfirmation": "confirmed",
-        "reason": "v2-only export starts in preview under the v2 completion brief."
+        "reason": "The declared API follows semantic versioning. Platform support requires separate release evidence."
       },
       "platforms": {
         "ios": "not verified",
@@ -1732,10 +1732,10 @@
       "group": "expo-controls",
       "docs": "llms/expo-controls.txt",
       "stability": {
-        "label": "preview",
+        "label": "stable",
         "proposed": "preview",
         "ownerConfirmation": "confirmed",
-        "reason": "v2-only export starts in preview under the v2 completion brief."
+        "reason": "The declared API follows semantic versioning. Platform support requires separate release evidence."
       },
       "platforms": {
         "ios": "not verified",
@@ -7101,10 +7101,10 @@
       "group": "ui-components",
       "docs": "llms/ui-components.txt",
       "stability": {
-        "label": "preview",
+        "label": "stable",
         "proposed": "preview",
         "ownerConfirmation": "confirmed",
-        "reason": "v2-only export starts in preview under the v2 completion brief."
+        "reason": "The declared API follows semantic versioning. Platform support requires separate release evidence."
       },
       "platforms": {
         "ios": "not verified",
@@ -8543,10 +8543,10 @@
       "group": "ui-components",
       "docs": "llms/ui-components.txt",
       "stability": {
-        "label": "preview",
+        "label": "stable",
         "proposed": "preview",
         "ownerConfirmation": "confirmed",
-        "reason": "v2-only export starts in preview under the v2 completion brief."
+        "reason": "The declared API follows semantic versioning. Platform support requires separate release evidence."
       },
       "platforms": {
         "ios": "not verified",
