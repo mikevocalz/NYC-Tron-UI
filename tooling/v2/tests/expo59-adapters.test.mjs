@@ -14,9 +14,9 @@ test('SDK 59 consumers resolve the original Tron peer declarations', () => {
     assert.doesNotMatch(JSON.stringify(consumer.overrides), /"(@nyc-tron\/[^"]+|@expo\/ui|expo)(@[^"]+)?":/);
   }
   const manifest = adapterManifest(kitchen);
-  assert.equal(manifest.dependencies.expo, '59.0.0');
-  assert.equal(manifest.overrides['expo-router'], '59.0.0');
-  assert.equal(manifest.dependencies['@expo/ui'], '59.0.0');
+  assert.equal(manifest.dependencies.expo, '59.0.5');
+  assert.equal(manifest.overrides['expo-router'], '59.0.5');
+  assert.equal(manifest.dependencies['@expo/ui'], '59.0.4');
   assert.equal(manifest.dependencies['react-native'], '0.89.1');
   assert.equal(manifest.dependencies['react-native-nitro-modules'], '1.0.0-nightly.145.g8bde43445887');
 });

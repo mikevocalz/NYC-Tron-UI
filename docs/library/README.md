@@ -98,7 +98,7 @@ covers the control's core task. Its behavior and platform evidence remain in
 the separate completeness audit.
 
 Run `node tooling/expo-ui-coverage.mjs` to check the installed
-`@expo/ui@59.0.0` source against the recorded historical inventory.
+`@expo/ui@59.0.4` source against the recorded historical inventory.
 Pass `--sdk59 <package-directory>` to check an unpacked copy of that version.
 Change the
 [decision table](expo-ui-coverage-decisions.tsv) before regenerating with

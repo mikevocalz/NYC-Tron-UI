@@ -9,14 +9,14 @@ import { prepareConsumer, verifyInstalledConsumer } from '../kitchen-sink/prepar
 const nitro = '1.0.0-nightly.145.g8bde43445887';
 const typescript = '6.0.3';
 const pins = Object.freeze({
-  expo: '59.0.0',
-  '@expo/ui': '59.0.0',
-  '@expo/metro-config': '59.0.0',
+  expo: '59.0.5',
+  '@expo/ui': '59.0.4',
+  '@expo/metro-config': '59.0.5',
   'expo-system-ui': '59.0.0',
-  'expo-modules-autolinking': '59.0.0',
+  'expo-modules-autolinking': '59.0.5',
   'react-native': '0.89.1',
-  'react-native-web': '0.22.0-rc.0',
-  'react-native-worklets': '0.14.0',
+  'react-native-web': '0.22.0',
+  'react-native-worklets': '0.14.2',
   'nitro-core': nitro,
   'react-native-nitro-modules': nitro,
 });
@@ -47,8 +47,8 @@ export function expo59Manifest(manifest) {
       // React peer cannot use Expo 59's bundled React 19.3.0.
       'react-server-dom-webpack': manifest.dependencies.react,
       // Keep optional Router peers on the same SDK as the qualification app.
-      'expo-router': '59.0.0',
-      'uniwind@1.13.2': {
+      'expo-router': '59.0.5',
+      'uniwind@1.14.1': {
         'react-native': '$react-native',
         'react-native-web': '$react-native-web',
       },

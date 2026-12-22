@@ -64,7 +64,7 @@ jobs:
       - name: Install isolated browser proof tools
         run: |
           mkdir -p "$RUNNER_TEMP/tools"
-          npm install --prefix "$RUNNER_TEMP/tools" --no-audit --no-fund playwright@1.65.0 axe-core@4.11.0 serve-handler@6.1.6 esbuild@0.28.2
+          npm install --prefix "$RUNNER_TEMP/tools" --no-audit --no-fund playwright@1.66.1 axe-core@4.14.1 serve-handler@6.1.6 esbuild@0.28.2
           bash "$GITHUB_WORKSPACE/packages/ui/tests/browser/install-chromium.sh" "$RUNNER_TEMP/tools"
       - name: Export the installed archive app
         working-directory: ${{ runner.temp }}/consumer

@@ -7,7 +7,7 @@ genuine WinUI 3 `NavigationView` using RNW 0.85's native XAML
 `CalendarView.cpp` (tag `react-native-windows_v0.85.0`).
 
 Do not import this package into Expo SDK 59 / RN 0.89 mobile apps.
-The Windows lane pins RNW 0.85.0 + RN 0.85.3 and is tested separately.
+The Windows lane pins RNW 0.85.4 + RN 0.85.3 and is tested separately.
 
 The UI is a real XAML island in the React Native Fabric component tree,
 not the older UWP Paper renderer or a React Native `View` pretending

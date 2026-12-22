@@ -803,8 +803,9 @@ pure state models:
   `announceIntervalMs` (2 s default); clipping is spoken at once. The bar is not
   a live region. Status lines are polite live regions that change once per
   phase; VoiceOver ignores live regions, so on iOS each phase change is also
-  announced. react-native-web has no `announceForAccessibilityWithOptions`;
-  the views fall back to the plain call there instead of throwing.
+  announced. react-native-web before 0.22 has no
+  `announceForAccessibilityWithOptions`; the views fall back to the plain call
+  there instead of throwing. In 0.22 both calls are no-ops.
 - Closing a connected `DevicePairingDialog` calls `onDone`, never `onCancel`, so
   dismissing the dialog does not disconnect the device.
 

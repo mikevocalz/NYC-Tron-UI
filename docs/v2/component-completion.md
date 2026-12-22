@@ -9,9 +9,10 @@ The [completeness report](../library/completeness.json) has 214 open rows.
 Its source commit identifies the original audit. The follow-up below updates
 the consumer regressions, documentation and historical run references.
 The [Expo UI report](../library/expo-ui-coverage.json) compares the
-installed 58.0.28 sources with 59.0.0: 120 mapped exports, 15 layout mappings,
-eight upstream infrastructure entries, and 71 missing rows with reasons.
-Both Expo versions expose the same 214 named component exports in scope.
+installed 58.0.28 sources with 59.0.4: 125 mapped exports, 15 layout mappings,
+nine upstream infrastructure entries, and 74 missing rows with reasons.
+58.0.28 and 59.0.0 expose the same 214 named component exports in scope;
+59.0.4 adds nine Jetpack Compose exports, for 223.
 A mapping identifies an owner for the core task. It does not certify parity.
 
 ## Integrated candidate

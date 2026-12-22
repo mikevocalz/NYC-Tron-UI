@@ -21,10 +21,10 @@ export const PINS = {
   "expo-drag-drop-content-view": "0.9.2",
   "expo-status-bar": "59.0.0",
   "react-dom": "19.3.0",
-  "react-native-gesture-handler": "3.5.0",
+  "react-native-gesture-handler": "3.5.1",
   "react-native-safe-area-context": "5.11.1",
   tailwindcss: "4.3.5",
-  uniwind: "1.13.2",
+  uniwind: "1.14.1",
   zustand: "5.1.0",
 };
 

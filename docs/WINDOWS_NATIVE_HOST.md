@@ -1,6 +1,6 @@
 # Windows-native UI execution lane
 
-React Native Windows (RNW) v0.85.0 targets RN0.85.3, uses Windows App SDK
+React Native Windows (RNW) v0.85.4 targets RN0.85.3, uses Windows App SDK
 1.8 and Visual Studio 2026. Shared NYC-Tron Expo58/mobile targets RN0.88.
 Therefore the native Windows control is **optional** and isolated in
 `@nyc-tron/windows-fluent-fabric`; do not downgrade mobile dependencies or import

@@ -354,7 +354,7 @@ and header; [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) lists them, and
 upstream license texts ship with the affected package under `licenses/` or
 `third-party/`, as listed by its manifest.
 
-`@nyc-tron/platform-services` depends on `mediabunny` 1.65.2, unmodified,
+`@nyc-tron/platform-services` depends on `mediabunny` 1.66.8, unmodified,
 which is MPL-2.0. Its license text ships at
 `packages/platform-services/third-party/mediabunny/LICENSE`, and
 THIRD_PARTY_NOTICES.md gives the source location. An app that distributes
