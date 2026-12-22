@@ -50,7 +50,7 @@ export function MediaDetailScreen({ model, active }: { model: ReferenceModel; ac
           <Text accessibilityRole="header" {...{ className: "text-lg font-semibold text-text" }}>Review note</Text>
           <TextField id="reference-review-note" label="Note for this frame" value={state.note} multiline maxLength={1000}
             onChangeText={note => model.store.setState({ note, noteError: undefined, noteStatus: "You have an unsaved note." })}
-            errorText={state.noteError} helperText="Save a note against the frame currently shown." />
+            error={state.noteError} description="Save a note against the frame currently shown." />
           <Button title="Save review note" disabled={media.status !== "ready"} onPress={model.saveNote} />
           <StatusLine testID="reference-note-status">{state.noteStatus}</StatusLine>
           {state.savedNote ? <View style={{ paddingTop: 16, borderTopWidth: 1, gap: 8 }} {...{ className: "border-border" }}>

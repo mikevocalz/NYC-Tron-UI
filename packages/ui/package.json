@@ -759,6 +759,11 @@
       "react-native": "./dist/components/shell/progress-model.js",
       "default": "./dist/components/shell/progress-model.js"
     },
+    "./components/shell/job-feedback-model": {
+      "types": "./dist/components/shell/job-feedback-model.d.ts",
+      "react-native": "./dist/components/shell/job-feedback-model.js",
+      "default": "./dist/components/shell/job-feedback-model.js"
+    },
     "./components/shell/NumericScrubField": {
       "types": "./dist/components/shell/NumericScrubField.d.ts",
       "react-native": "./dist/components/shell/NumericScrubField.js",
@@ -913,6 +918,7 @@
     "prepack": "pnpm build"
   },
   "peerDependencies": {
+    "@nyc-tron/native-navigation": "workspace:^",
     "@nyc-tron/core": "workspace:^",
     "@expo/ui": "^59.0.0",
     "@tanstack/react-table": "^9.0.0",
@@ -928,6 +934,7 @@
     "next": "^16.5.3"
   },
   "peerDependenciesMeta": {
+    "@nyc-tron/native-navigation": { "optional": true },
     "@nyc-tron/core": {
       "optional": true
     },

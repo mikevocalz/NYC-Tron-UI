@@ -17,6 +17,7 @@ import { NativeNavigationRail } from "@nyc-tron/native-navigation/NativeNavigati
 
 Props:
 - `activeColor?: string | undefined`
+- `alignTop?: boolean | undefined`
 - `backgroundColor?: string | undefined`
 - `enabled?: boolean | undefined`
 - `expanded?: boolean | undefined`

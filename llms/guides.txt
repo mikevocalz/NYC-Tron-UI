@@ -262,7 +262,7 @@ Changes by release and migration notes.
 
 ### 2.0.0 - 2026-12-19: Added
 
-Initial release of NYC-Tron UI. Every public component export is stable, through both the UI entry point and its individual import.
+Initial release of NYC-Tron UI. Every public component export is stable, through both the UI entry point and its individual import, except SplitView and AdaptiveSplitView in @nyc-tron/panes, which are preview.
 
 Choose the packages your app needs from 21 GitHub release archives, including five spatial provider packages. Check each download against SHA256SUMS.
 
@@ -284,6 +284,22 @@ r/registry.json is the only tracked copy of the shadcn registry index; the build
 Build-process records (phase reports, run evidence, dated Qt reports, the Forge import lookup, old agent profiles) moved from docs/, .argent/ and .github/agents/ to internal/. That folder is not in any package or release archive and is left out of source downloads. Raw URLs under docs/completion/ now live under internal/completion/.
 
 Repository CI only: the UI, overlay and spatial Chromium suites run from one workflow, browser.yml, with the same artifacts and release gates. Workflows no longer re-run tests that the main test list already runs, or watch feature branches that were merged in November.
+
+NativeActionMenu on web, QNX and Marathon now opens the shared CommandPopover next to its trigger instead of a centred menu. Groups show as named sections, checked actions are menuitemcheckbox on web, and the backdrop is named "Dismiss menu" like other menus. Menu rows have -surface-item-<id> test IDs instead of -action-<id>.
+
+CommandMenuItem and CommandPopover take checked and section per item, and CommandPopover takes initialFocus. The web NativeSplitButton and context menu show checked state and section headings.
+
+TextField, Select, OptionPicker and UnitInput take Field's description and error props. InspectorSection takes label, open and onOpenChange like Collapsible.
+
+TextField is built on Field's Label and HelperText; its output is unchanged.
+
+SettingSwitch, the InspectorSection enable switch and the find options render the portable Switch build. The kit Switch keeps its animation and reduce-motion state outside React state, so forms/Switch, forms/SettingSwitch, shell/InspectorSection and the find controls can be installed from the registry again.
+
+ToastAndProgress job rows and the StatusBar render progress use ProgressBar and Spinner. Shell notifications take tone "danger". wholePercent in feedback/progress-model is the one fraction-to-percent rule; each older percent helper keeps its own handling of bad input.
+
+NativeDropdown accepts Select's option shape: a missing label shows the value, and an unavailable option uses the token Select.
+
+@nyc-tron/panes AdaptivePaneHost uses the pane rules from @nyc-tron/core/pane-plan (describePaneLayout, moved from @nyc-tron/nitro-ui) and takes labels. Behaviour change: an overlay inspector at least as wide as the detail pane now hides the detail pane from screen readers and is modal, as a sheet is.
 
 The repository no longer installs react-native-skia or expo-linear-gradient for development or the native example; nothing in it imports them. Package peer ranges and runtime dependencies are unchanged.
 
@@ -309,6 +325,28 @@ Keyboard focus, slider drag, anchor measuring, Qt host detection, civil-date, re
 - Support: https://github.com/mikevocalz/NYC-Tron-UI/blob/main/docs/SUPPORT.md#react-native-web-022
 - Support: https://github.com/mikevocalz/NYC-Tron-UI/blob/main/docs/SUPPORT.md#storybook-11-and-vite-8
 - Expo UI coverage report: https://github.com/mikevocalz/NYC-Tron-UI/blob/main/docs/library/expo-ui-coverage.json
+
+### 2.0.0 - 2026-12-19: Deprecated
+
+Each old name still works and points to the new one.
+
+RailLayout replaces NavigationShell in @nyc-tron/ui.
+
+NativeContextMenu (also @nyc-tron/expo-controls/NativeContextMenu) replaces the expo-controls ContextMenu and ContextMenuProps.
+
+Select replaces NativeDropdown as the dropdown contract.
+
+Switch replaces SettingSwitch.
+
+description replaces helperText and hint; error replaces errorText; label, open and onOpenChange replace InspectorSection's title, expanded and onExpandedChange.
+
+shell/job-feedback-model replaces shell/progress-model; tone "error" is an alias of "danger".
+
+PrecisionScrubber replaces NumericScrubField.
+
+TronIcon, TronIconButton and the TronIcon* types replace the ForgeIcon names. The icon appearance option has no effect.
+
+EmptyState tone, KeyValueList surface and ErrorMessage surface have no effect.
 
 ### Earlier prereleases
 

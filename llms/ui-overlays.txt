@@ -192,7 +192,8 @@ Props:
 - `borderColor?: string | undefined`
 - `className?: string | undefined`
 - `dangerColor?: string | undefined`
-- `items: readonly Readonly<{ id: string; label: string; description?: string; disabled?: boolean; danger?: boolean; }>[]` (required)
+- `initialFocus?: "first" | "last" | undefined`
+- `items: readonly Readonly<{ id: string; label: string; description?: string; disabled?: boolean; danger?: boolean; checked?: boolean; section?: string; }>[]` (required)
 - `maxHeight?: number | undefined`
 - `mutedTextColor?: string | undefined`
 - `onDismiss: () => void` (required)

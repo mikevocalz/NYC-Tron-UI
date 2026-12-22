@@ -27,6 +27,7 @@
     "./ContextMenu",
     "./FindReplacePopover",
     "./NativeActionMenu",
+    "./NativeContextMenu",
     "./NativeDropdown",
     "./NativePopover",
     "./NativeSliderField",
@@ -75,7 +76,9 @@
   "@nyc-tron/panes": [
     ".",
     "./AdaptivePaneHost",
+    "./AdaptiveSplitView",
     "./SafeAreaFoldableLayout",
+    "./SplitView",
     "./window-lifecycle"
   ],
   "@nyc-tron/platform-services": [
@@ -266,6 +269,7 @@
     "./components/shell/history-model",
     "./components/shell/inspector-context",
     "./components/shell/inspector-model",
+    "./components/shell/job-feedback-model",
     "./components/shell/keyboard-map",
     "./components/shell/precision",
     "./components/shell/precision-scrubber-model",

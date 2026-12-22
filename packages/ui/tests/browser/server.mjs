@@ -39,6 +39,10 @@ const publicSubpath=file=>{
 };
 const bundleOf=entry=>build({
   plugins:[{name:"public-ui-exports",setup(builder){
+    if(entry===resolve(here,"fixtures/split-navigation.tsx")){
+      builder.onResolve({filter:/^(?:expo-router(?:\/unstable-split-view)?|expo-screen-orientation|react-native-screens|react-native-safe-area-context)$/},
+        ()=>({path:resolve(here,"split-peers.tsx")}));
+    }
     builder.onResolve({filter:/^react-native\/(?:asset-registry|Libraries\/Image\/AssetRegistry)$/},args=>({path:args.path,external:true}));
     if(consumer){
       builder.onResolve({filter:/^@nyc-tron\//},args=>({path:consumerResolve(args.path)}));

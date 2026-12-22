@@ -3,16 +3,18 @@
   "status": "confirmed",
   "approval": {
     "reviewer": "mikevocalz",
-    "decision": "2026-12-20 owner direction for NYC-Tron UI v2: all public component imports have a stable API contract. Platform verification and distribution approval remain separate.",
-    "proposalSha256": "a20389f356308e845039fedb014d9bfe10c283a7d347f1943ad456bc81501cb1",
+    "decision": "2026-12-20 owner direction for NYC-Tron UI v2: all public component imports have a stable API contract. Platform verification and distribution approval remain separate. 2026-12-21 (ET): the v2 aliases RailLayout (of NavigationShell) and NativeContextMenu (of ContextMenu) are stable. The owner delegated this choice to Claude (\"U decide all\"); Claude chose stable because each name aliases an export that is already stable.",
+    "proposalSha256": "4fb7effb78f9800ea8dd989f0af68844edc64872d8dc9e572ea66c5f87289bcc",
     "labels": {
       "@nyc-tron/expo-controls#NativeDropdown": "stable",
       "@nyc-tron/expo-controls/CalendarDatePicker#CalendarDatePicker": "stable",
       "@nyc-tron/expo-controls/CalendarDatePicker#CalendarTimePicker": "stable",
       "@nyc-tron/expo-controls/CalendarDateRangePicker#CalendarDateRangePicker": "stable",
       "@nyc-tron/expo-controls/ContextMenu#ContextMenu": "stable",
+      "@nyc-tron/expo-controls/ContextMenu#NativeContextMenu": "stable",
       "@nyc-tron/expo-controls/FindReplacePopover#FindReplacePopover": "stable",
       "@nyc-tron/expo-controls/NativeActionMenu#NativeActionMenu": "stable",
+      "@nyc-tron/expo-controls/NativeContextMenu#NativeContextMenu": "stable",
       "@nyc-tron/expo-controls/NativeDropdown#NativeDropdown": "stable",
       "@nyc-tron/expo-controls/NativePopover#NativePopover": "stable",
       "@nyc-tron/expo-controls/NativeSliderField#NativeSliderField": "stable",
@@ -59,6 +61,7 @@
       "@nyc-tron/ui#Card": "stable",
       "@nyc-tron/ui#NavigationRail": "stable",
       "@nyc-tron/ui#NavigationShell": "stable",
+      "@nyc-tron/ui#RailLayout": "stable",
       "@nyc-tron/ui#TextField": "stable",
       "@nyc-tron/ui/components/Button#Button": "stable",
       "@nyc-tron/ui/components/Card#Card": "stable",
@@ -71,6 +74,7 @@
       "@nyc-tron/ui/components/List#ListItem": "stable",
       "@nyc-tron/ui/components/NavigationRail#NavigationRail": "stable",
       "@nyc-tron/ui/components/NavigationRail#NavigationShell": "stable",
+      "@nyc-tron/ui/components/NavigationRail#RailLayout": "stable",
       "@nyc-tron/ui/components/SegmentedControl#SegmentedControl": "stable",
       "@nyc-tron/ui/components/Select#Select": "stable",
       "@nyc-tron/ui/components/TabBar#TabBar": "stable",
@@ -222,5 +226,13 @@
       "@nyc-tron/windows-fluent-fabric/overlays#WindowsTooltip": "stable"
     }
   },
-  "note": "Stable: Button, Card and TextField in @nyc-tron/ui (root and direct import of each, six exports). Every other component export is preview, including NavigationRail and NavigationShell, which the proposal had listed as stable. This label decision is separate from archive distribution approval."
+  "note": "Stable: Button, Card and TextField in @nyc-tron/ui (root and direct import of each, six exports). Every other component export is preview, including NavigationRail and NavigationShell, which the proposal had listed as stable. This label decision is separate from archive distribution approval.",
+  "v2PreviewScope": {
+    "proposalSha256": "bb7c27881cdd5a54f6afcc07aea4d75f2c464785e4145e165d8e839eb8bc16cb",
+    "exports": [
+      "@nyc-tron/panes#AdaptiveSplitView",
+      "@nyc-tron/panes/AdaptiveSplitView#AdaptiveSplitView",
+      "@nyc-tron/panes/SplitView#SplitView"
+    ]
+  }
 }

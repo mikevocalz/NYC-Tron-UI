@@ -10,7 +10,7 @@ import { FindReplacePopover } from "@nyc-tron/expo-controls/FindReplacePopover";
 import { ToastAndProgress } from "@nyc-tron/ui/components/shell/ToastAndProgress";
 import { findLiteralText, replaceLiteralText } from "@nyc-tron/ui/components/shell/find-replace-model";
 import type { AssetEntry } from "@nyc-tron/ui/components/shell/asset-browser-model";
-import type { ProgressJob, ToastMessage } from "@nyc-tron/ui/components/shell/progress-model";
+import type { ProgressJob, ToastMessage } from "@nyc-tron/ui/components/shell/job-feedback-model";
 const files: readonly AssetEntry[] = [
   { id: "folder", name: "Audio", kind: "folder" },
   { id: "take10", name: "Take 10.wav", kind: "file", mediaType: "audio/wav", byteLength: 2048 },

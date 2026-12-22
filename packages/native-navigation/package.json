@@ -14,7 +14,7 @@
   },
   "type": "module",
   "sideEffects": false,
-  "description": "Optional Expo SDK58 native SwiftUI/Compose navigation rail",
+  "description": "Optional Expo SDK 59 native SwiftUI/Compose navigation rail",
   "main": "./dist/index.js",
   "types": "./dist/index.d.ts",
   "exports": {

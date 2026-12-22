@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
-import type { ForgeIconOptions } from "./index.js";
-export interface TronIconProps extends ForgeIconOptions {
+import type { TronIconOptions } from "./index.js";
+export interface TronIconProps extends TronIconOptions {
   name: string;
   selected?: boolean;
   disabled?: boolean;
@@ -35,4 +35,10 @@ export interface TronIconButtonProps extends TronIconProps {
 }
 export declare function TronIcon(props: TronIconProps): ReactNode;
 export declare function TronIconButton(props: TronIconButtonProps): ReactNode;
-export { TronIcon as ForgeIcon, TronIconButton as ForgeIconButton };
+// Re-exported, not redeclared: the old names keep TronIcon's declaration identity.
+export {
+  /** @deprecated Use `TronIcon`. Same component. */
+  TronIcon as ForgeIcon,
+  /** @deprecated Use `TronIconButton`. Same component. */
+  TronIconButton as ForgeIconButton,
+};

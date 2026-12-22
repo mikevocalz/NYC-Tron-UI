@@ -4,7 +4,7 @@ import { useStore } from "zustand";
 import { resolveNavigationShell, type NavigationInput } from "@nyc-tron/core/navigation";
 import { AdaptivePaneHost } from "@nyc-tron/panes/AdaptivePaneHost";
 import { TabBar } from "@nyc-tron/ui/components/TabBar";
-import { NavigationRail, NavigationShell } from "@nyc-tron/ui/components/NavigationRail";
+import { NavigationRail, RailLayout } from "@nyc-tron/ui/components/NavigationRail";
 import { NightScope } from "@nyc-tron/ui/components/theme/NightScope";
 import { SettingsScreen } from "./SettingsScreen";
 import { LibraryDetailScreen } from "./LibraryDetailScreen";
@@ -80,11 +80,11 @@ export function ReferenceApp({ navigation, onRenderSample, onAppearanceChange, r
         </View>
         {!rightRail && !bottomTabs ? <TabBar aria-label="Workspace" tabs={tabs} density="compact" /> : null}
       </View>
-      <NavigationShell edge="right" isRTL={rtl} style={{ minHeight: 0 }}
+      <RailLayout edge="right" isRTL={rtl} style={{ minHeight: 0 }}
         rail={rightRail ? renderNativeRail?.({ selectedId: route, onSelect: model.navigate }) ?? <NavigationRail testID="reference-right-rail" edge="right" items={destinations} selectedId={route}
           onSelectionChange={id => model.navigate(id as ReferenceRoute)} style={{ width: 104 }} /> : null}>
         {content}
-      </NavigationShell>
+      </RailLayout>
       {bottomTabs ? <TabBar testID="reference-bottom-tabs" aria-label="Workspace" tabs={tabs} /> : null}
       {(shell.kind === "windows-drawer" || shell.kind === "macos-sidebar") ?
         <Text {...{ className: "p-3 text-sm text-text-muted" }}>This reference requires the host's native desktop navigation adapter.</Text> : null}

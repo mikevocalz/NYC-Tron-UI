@@ -11,7 +11,7 @@ import { Input, Page, Page as View, Text, Header, Main, Footer, Nav, Aside, Arti
 import { Button } from '../../packages/ui/src/components/Button';
 import { Card } from '../../packages/ui/src/components/Card';
 import { TextField } from '../../packages/ui/src/components/TextField';
-import { NavigationRail, NavigationShell } from '../../packages/ui/src/components/NavigationRail';
+import { NavigationRail, RailLayout } from '../../packages/ui/src/components/NavigationRail';
 
 const base = new URL('.', import.meta.url).pathname.slice(0,-1);
 const routePath=()=>location.pathname.slice(base.length)||'/';
@@ -27,7 +27,7 @@ function Demo({name}:any){const presses=select((s:any)=>s.presses),draft=select(
 {name==='Card'?<Card unstyled style={{padding:20,borderWidth:1,borderColor:'#b2c0d2',borderRadius:12}}><Heading level={3}>App-owned content</Heading><Paragraph>Card groups content. Your app owns the theme and the actions.</Paragraph></Card>:null}
 {name==='TextField'?<><TextField id="docs-field" label="Project name" value={draft} onChangeText={v=>state.setState({draft:v})} helperText="Your draft stays while this page resizes."/><TextField id="docs-field-error" label="Invalid project" value="" errorText="Enter a project name."/><TextField id="docs-field-disabled" label="Read-only project" value="Library" editable={false}/></>:null}
 {name==='NavigationRail'?<>{rail}<Paragraph aria-live="polite">Selected: {selected}</Paragraph></>:null}
-{name==='NavigationShell'?<NavigationShell edge="left" rail={rail}><Card unstyled style={{padding:20}}><Heading level={3}>{selected==='overview'?'Overview':'Details'}</Heading><Paragraph>Content is independent of navigation policy. This isolated fixture does not choose an app shell from viewport width.</Paragraph></Card></NavigationShell>:null}
+{(name==='NavigationShell'||name==='RailLayout')?<RailLayout edge="left" rail={rail}><Card unstyled style={{padding:20}}><Heading level={3}>{selected==='overview'?'Overview':'Details'}</Heading><Paragraph>Content is independent of navigation policy. This isolated fixture does not choose an app shell from viewport width.</Paragraph></Card></RailLayout>:null}
 </View>}
 function Props({variants}:any){return <>{variants.map((v:any,i:number)=><Section key={i} className="contract"><Heading level={3}>{variants.length>1?`Declaration variant ${i+1}`:'Props'}</Heading><Paragraph className="muted">Generated from {v.snapshot}; defaults are shown only when declared. Inherited contracts remain linked below.</Paragraph><View role="table" aria-label="Component props" tabIndex={0} className="props"><View role="row" className="prop-row prop-head"><Text role="columnheader">Prop</Text><Text role="columnheader">Type</Text><Text role="columnheader">Required</Text></View>{v.props.map((p:any)=><View key={p.name} role="row" className="prop-row"><Text role="cell" className="mono">{p.name}</Text><Text role="cell" className="mono prop-type">{p.type}</Text><Text role="cell">{p.variant?'Variant':p.required?'Yes':'No'}</Text></View>)}</View>{v.inherited.length?<Section className="inherited"><Heading level={4}>Referenced contracts</Heading>{v.inherited.map((p:any,j:number)=><Paragraph key={j}><Code>{p.type}</Code> — {p.reason}. <A href={'https://github.com/mikevocalz/NYC-Tron-UI/blob/main/'+v.snapshot}>Read the pinned declaration snapshot</A>.</Paragraph>)}</Section>:null}<Heading level={4}>Public declaration</Heading><Code>{v.signatures.join('\n')}</Code></Section>)}</>}
 // Keep identifiers intact for copying and assistive technology while

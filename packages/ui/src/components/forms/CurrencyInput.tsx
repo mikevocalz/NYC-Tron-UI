@@ -20,7 +20,7 @@ export interface CurrencyInputProps extends Omit<TextFieldProps, "value" | "defa
  * An invalid draft preserves the last valid amount; use the validity callback to gate submission.
  */
 export function CurrencyInput({
-  value, onValueChange, codec, invalidAmountText, onDraftValidityChange, errorText, onBlur, ...props
+  value, onValueChange, codec, invalidAmountText, onDraftValidityChange, error, errorText, onBlur, ...props
 }: CurrencyInputProps) {
   const [draft, setDraft] = useState<string | null>(null);
   const [invalid, setInvalid] = useState(false);
@@ -31,7 +31,7 @@ export function CurrencyInput({
   return <TextField
     {...props}
     value={draft ?? codec.format(value)}
-    errorText={errorText ?? (invalid ? invalidAmountText : undefined)}
+    error={error ?? errorText ?? (invalid ? invalidAmountText : undefined)}
     inputMode="decimal"
     keyboardType="decimal-pad"
     onChangeText={text => {

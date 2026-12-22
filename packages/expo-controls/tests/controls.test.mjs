@@ -46,7 +46,10 @@ test("native menu is iOS/Android Expo component and web has active fallback",()=
  const web=readFileSync(resolve(base,"NativeActionMenu.web.tsx"),"utf8");
  assert.match(native,/from "@expo\/ui\/community\/menu"/);
  assert.match(native,/onPressAction/);
- assert.match(web,/onPress=\{\(\)=>run\(action.id\)\}/);
+ // Web, QNX and Marathon draw the shared CommandPopover through the action adapter.
+ assert.match(web,/from "@nyc-tron\/ui\/components\/overlays\/CommandPopover"/);
+ assert.match(web,/const items=menuActionsToCommandItems\(actions\);/);
+ assert.doesNotMatch(web,/<Modal\b/);
  assert.doesNotMatch(web,/@expo\/ui\/community\/menu/);
 });
 test("dropdown caption names the picker for screen readers on every platform",()=>{
@@ -122,10 +125,10 @@ test("tooltip: Compose TooltipBox on Android, accessibilityHint only on iOS, del
 });
 test("web overlays cycle Tab inside and restore focus to the opener",()=>{
  const base=resolve("packages/expo-controls/src/components");
+ // The action menu delegates its keyboard and focus return to CommandPopover.
  const menu=readFileSync(resolve(base,"NativeActionMenu.web.tsx"),"utf8");
- assert.match(menu,/if\(key==="Tab"\)/);
- assert.match(menu,/cycleFocusTarget\(enabledMenuLeaves\(actions\)/);
- assert.match(menu,/useRestoreFocus\(open\)/);
+ assert.match(menu,/<CommandPopover /);
+ assert.match(menu,/initialFocus=\{initialFocus\}/);
  const popover=readFileSync(resolve("packages/ui/src/components/overlays/CommandPopover.tsx"),"utf8");
  assert.match(popover,/key==="Tab"\)target=cycleFocusTarget/);
  assert.match(popover,/useRestoreFocus\(visible&&available\)/);
@@ -143,10 +146,16 @@ test("new subpaths resolve to emitted native and web files",()=>{
 });
 test("every component subpath's types file declares the component, not only its props",()=>{
  const pkg=JSON.parse(readFileSync(resolve("packages/expo-controls/package.json"),"utf8"));
- for(const name of ["NativeDropdown","NativeActionMenu","NativePopover","Tooltip","NativeSliderField","NativeSplitButton","ContextMenu"]){
+ for(const name of ["NativeDropdown","NativeActionMenu","NativePopover","Tooltip","NativeSliderField","NativeSplitButton","NativeContextMenu"]){
   const src=pkg.exports["./"+name].types.replace("./dist/","packages/expo-controls/src/").replace(/\.d\.ts$/,".tsx");
   assert.match(readFileSync(resolve(src),"utf8"),new RegExp("export function "+name+"\\("),name);
  }
+ // The older ContextMenu subpath and name stay as a deprecated alias of NativeContextMenu.
+ assert.equal(pkg.exports["./NativeContextMenu"].types,"./dist/components/NativeContextMenu.web.d.ts");
+ assert.equal(pkg.exports["./NativeContextMenu"]["react-native"],"./dist/components/NativeContextMenu.native.js");
+ for(const file of ["ContextMenu.web.tsx","ContextMenu.native.tsx"])
+  assert.match(readFileSync(resolve("packages/expo-controls/src/components",file),"utf8"),
+   /@deprecated Use `NativeContextMenu`[^]*export const ContextMenu:typeof NativeContextMenu=NativeContextMenu;/,file);
 });
 test("Select resolves to the platform picker on native and the token combobox on web",()=>{
   const pkg=JSON.parse(readFileSync(new URL("../package.json",import.meta.url),"utf8"));
@@ -172,4 +181,19 @@ test("NativeSliderField commits when the OS reports the drag ended and steps map
  assert.match(native,/onValueChangeFinished=\{finish\}/);
  assert.match(native,/semantics\(\{contentDescription:label\}\)/);
  assert.match(native,/label=\{<SwiftUIText>\{label\}<\/SwiftUIText>\}/);
+});
+test("menu actions adapt to the shared CommandMenuItem model",async()=>{
+ const {menuActionsToCommandItems}=await import("../src/components/menu-model.ts");
+ const items=menuActionsToCommandItems([
+  {id:"edit",title:"Edit"},
+  {id:"view",title:"View",subactions:[{id:"grid",title:"Grid",checked:true},{id:"more",title:"More",subactions:[{id:"rulers",title:"Rulers",checked:false}]}]},
+  {id:"danger",title:"Danger",disabled:true,subactions:[{id:"delete",title:"Delete",destructive:true}]},
+ ]);
+ assert.deepEqual(items,[
+  {id:"edit",label:"Edit"},
+  {id:"grid",label:"Grid",checked:true,section:"View"},
+  {id:"rulers",label:"Rulers",checked:false,section:"View › More"},
+  {id:"delete",label:"Delete",disabled:true,danger:true,section:"Danger"},
+ ]);
+ assert.throws(()=>menuActionsToCommandItems([{id:"x",title:""}]),/title/);
 });

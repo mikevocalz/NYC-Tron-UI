@@ -14,7 +14,7 @@
   "inputs": [
     {
       "path": "docs/library/components.json",
-      "sha256": "9a1aa0ae489bbb734fad1f1aa7c2b2b8e26fa4685f651da186e56e7fc8364355"
+      "sha256": "e4f14185f18157af0be7b80369071d7a1c6217ed5b8cfd5a528312ee99b93459"
     }
   ],
   "ownerConfirmation": "confirmed",
@@ -63,11 +63,11 @@
     }
   },
   "summary": {
-    "componentCount": 214,
-    "preferredImportCount": 202,
+    "componentCount": 221,
+    "preferredImportCount": 207,
     "groupCount": 23,
     "proposedStable": 10,
-    "proposedPreview": 204
+    "proposedPreview": 211
   },
   "guides": [
     {
@@ -373,7 +373,7 @@
         {
           "title": "2.0.0 - 2026-12-19: Added",
           "paragraphs": [
-            "Initial release of NYC-Tron UI. Every public component export is stable, through both the UI entry point and its individual import.",
+            "Initial release of NYC-Tron UI. Every public component export is stable, through both the UI entry point and its individual import, except SplitView and AdaptiveSplitView in @nyc-tron/panes, which are preview.",
             "Choose the packages your app needs from 21 GitHub release archives, including five spatial provider packages. Check each download against SHA256SUMS.",
             "Use the component catalog to check import paths, platform coverage and evidence before choosing a component.",
             "@nyc-tron/core/binding-registry merges the keyboard bindings of every mounted hook into one list, @nyc-tron/core/folds exports NO_RESERVED_REGIONS and reservedRegionsEqual, and @nyc-tron/ui/components/forms/civil-date validates calendar days and bounds for the calendar grid and the Expo date pickers."
@@ -397,6 +397,14 @@
             "r/registry.json is the only tracked copy of the shadcn registry index; the build input is generated during node tooling/registry/build-registry.mjs.",
             "Build-process records (phase reports, run evidence, dated Qt reports, the Forge import lookup, old agent profiles) moved from docs/, .argent/ and .github/agents/ to internal/. That folder is not in any package or release archive and is left out of source downloads. Raw URLs under docs/completion/ now live under internal/completion/.",
             "Repository CI only: the UI, overlay and spatial Chromium suites run from one workflow, browser.yml, with the same artifacts and release gates. Workflows no longer re-run tests that the main test list already runs, or watch feature branches that were merged in November.",
+            "NativeActionMenu on web, QNX and Marathon now opens the shared CommandPopover next to its trigger instead of a centred menu. Groups show as named sections, checked actions are menuitemcheckbox on web, and the backdrop is named \"Dismiss menu\" like other menus. Menu rows have -surface-item-<id> test IDs instead of -action-<id>.",
+            "CommandMenuItem and CommandPopover take checked and section per item, and CommandPopover takes initialFocus. The web NativeSplitButton and context menu show checked state and section headings.",
+            "TextField, Select, OptionPicker and UnitInput take Field's description and error props. InspectorSection takes label, open and onOpenChange like Collapsible.",
+            "TextField is built on Field's Label and HelperText; its output is unchanged.",
+            "SettingSwitch, the InspectorSection enable switch and the find options render the portable Switch build. The kit Switch keeps its animation and reduce-motion state outside React state, so forms/Switch, forms/SettingSwitch, shell/InspectorSection and the find controls can be installed from the registry again.",
+            "ToastAndProgress job rows and the StatusBar render progress use ProgressBar and Spinner. Shell notifications take tone \"danger\". wholePercent in feedback/progress-model is the one fraction-to-percent rule; each older percent helper keeps its own handling of bad input.",
+            "NativeDropdown accepts Select's option shape: a missing label shows the value, and an unavailable option uses the token Select.",
+            "@nyc-tron/panes AdaptivePaneHost uses the pane rules from @nyc-tron/core/pane-plan (describePaneLayout, moved from @nyc-tron/nitro-ui) and takes labels. Behaviour change: an overlay inspector at least as wide as the detail pane now hides the detail pane from screen readers and is modal, as a sheet is.",
             "The repository no longer installs react-native-skia or expo-linear-gradient for development or the native example; nothing in it imports them. Package peer ranges and runtime dependencies are unchanged.",
             "Development, example and test dependencies move to the newest patch or minor release on their current major, including Expo SDK 59.0.5, TypeScript 7.1.2, pnpm 12.30.1, Playwright 1.66.1 and React Native Windows 0.85.4. Package peer ranges are unchanged. Support lists each version and every hold.",
             "The browser test suites and the documentation site move to react-native-web 0.22.0, the version the kitchen sink already uses. Support lists what 0.22 changes here.",
@@ -426,6 +434,22 @@
               "href": "https://github.com/mikevocalz/NYC-Tron-UI/blob/main/docs/library/expo-ui-coverage.json"
             }
           ]
+        },
+        {
+          "title": "2.0.0 - 2026-12-19: Deprecated",
+          "paragraphs": [
+            "Each old name still works and points to the new one.",
+            "RailLayout replaces NavigationShell in @nyc-tron/ui.",
+            "NativeContextMenu (also @nyc-tron/expo-controls/NativeContextMenu) replaces the expo-controls ContextMenu and ContextMenuProps.",
+            "Select replaces NativeDropdown as the dropdown contract.",
+            "Switch replaces SettingSwitch.",
+            "description replaces helperText and hint; error replaces errorText; label, open and onOpenChange replace InspectorSection's title, expanded and onExpandedChange.",
+            "shell/job-feedback-model replaces shell/progress-model; tone \"error\" is an alias of \"danger\".",
+            "PrecisionScrubber replaces NumericScrubField.",
+            "TronIcon, TronIconButton and the TronIcon* types replace the ForgeIcon names. The icon appearance option has no effect.",
+            "EmptyState tone, KeyValueList surface and ErrorMessage surface have no effect."
+          ],
+          "links": []
         },
         {
           "title": "Earlier prereleases",
@@ -553,8 +577,8 @@
         "general components"
       ],
       "docs": "llms/ui-components.txt",
-      "count": 46,
-      "preferredCount": 41,
+      "count": 48,
+      "preferredCount": 42,
       "symbols": [
         "Article",
         "Aside",
@@ -583,6 +607,7 @@
         "NavigationShell",
         "Page",
         "Paragraph",
+        "RailLayout",
         "Section",
         "SegmentedControl",
         "Select",
@@ -873,8 +898,8 @@
         "general components"
       ],
       "docs": "llms/expo-controls.txt",
-      "count": 13,
-      "preferredCount": 12,
+      "count": 15,
+      "preferredCount": 14,
       "symbols": [
         "CalendarDatePicker",
         "CalendarDateRangePicker",
@@ -882,6 +907,7 @@
         "ContextMenu",
         "FindReplacePopover",
         "NativeActionMenu",
+        "NativeContextMenu",
         "NativeDropdown",
         "NativePopover",
         "NativeSliderField",
@@ -985,11 +1011,13 @@
         "general components"
       ],
       "docs": "llms/panes.txt",
-      "count": 3,
-      "preferredCount": 2,
+      "count": 6,
+      "preferredCount": 4,
       "symbols": [
         "AdaptivePaneHost",
-        "SafeAreaFoldableLayout"
+        "AdaptiveSplitView",
+        "SafeAreaFoldableLayout",
+        "SplitView"
       ]
     },
     {
@@ -1530,7 +1558,7 @@
       },
       "otherContracts": [],
       "signatures": [
-        "export declare function ContextMenu({ scope, accessibilityLabel, actions, onAction, children, disabled, testID }: ContextMenuProps): import(\"react\").JSX.Element;"
+        "export declare const ContextMenu: typeof NativeContextMenu;"
       ],
       "example": {
         "status": "platform example; runtime verification pending",
@@ -1544,6 +1572,101 @@
       ],
       "declarationIdentities": [
         "@nyc-tron/expo-controls/dist/components/ContextMenu.web.d.ts#ContextMenu"
+      ]
+    },
+    {
+      "name": "expo-controls-nativecontextmenu-b62837359f",
+      "id": "@nyc-tron/expo-controls/ContextMenu#NativeContextMenu",
+      "title": "NativeContextMenu",
+      "symbol": "NativeContextMenu",
+      "description": "NativeContextMenu is a general component exported by @nyc-tron/expo-controls. Its public contract is shown below; the consuming app owns its appearance and state.",
+      "package": "@nyc-tron/expo-controls",
+      "importPath": "@nyc-tron/expo-controls/ContextMenu",
+      "import": "import { NativeContextMenu } from \"@nyc-tron/expo-controls/ContextMenu\";",
+      "preferred": true,
+      "preferredId": null,
+      "aliases": [
+        "@nyc-tron/expo-controls/NativeContextMenu#NativeContextMenu"
+      ],
+      "category": "general components",
+      "group": "expo-controls",
+      "docs": "llms/expo-controls.txt",
+      "stability": {
+        "label": "stable",
+        "proposed": "preview",
+        "ownerConfirmation": "confirmed",
+        "reason": "The declared API follows semantic versioning. Platform support requires separate release evidence."
+      },
+      "platforms": {
+        "ios": "not verified",
+        "android": "not verified",
+        "web": "not verified",
+        "macos": "not verified",
+        "windows": "not verified",
+        "visionos": "not verified",
+        "quest": "not verified",
+        "pico": "not verified"
+      },
+      "platformEvidence": [],
+      "props": [
+        {
+          "name": "accessibilityLabel",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "actions",
+          "type": "readonly TronMenuAction[]",
+          "required": true
+        },
+        {
+          "name": "children",
+          "type": "React.ReactNode",
+          "required": true
+        },
+        {
+          "name": "disabled",
+          "type": "boolean | undefined",
+          "required": false
+        },
+        {
+          "name": "onAction",
+          "type": "(id: string) => void",
+          "required": true
+        },
+        {
+          "name": "scope",
+          "type": "string | undefined",
+          "required": false
+        },
+        {
+          "name": "testID",
+          "type": "string | undefined",
+          "required": false
+        }
+      ],
+      "propsFrom": "./dist/components/ContextMenu.web.d.ts",
+      "inheritedProps": {
+        "count": 0,
+        "from": [],
+        "sources": []
+      },
+      "otherContracts": [],
+      "signatures": [
+        "export declare function NativeContextMenu({ scope, accessibilityLabel, actions, onAction, children, disabled, testID }: NativeContextMenuProps): import(\"react\").JSX.Element;"
+      ],
+      "example": {
+        "status": "platform example; runtime verification pending",
+        "code": "import * as React from \"react\";\nimport { Text } from \"react-native\";\nimport { NativeContextMenu as Component } from \"@nyc-tron/expo-controls/ContextMenu\";\n\n// Minimal controlled data. Connect callbacks to your app's Zustand store.\nconst props = {\n    \"accessibilityLabel\": \"Example\",\n    \"actions\": [],\n    \"children\": <Text>Example content</Text>,\n    \"onAction\": () => {},\n} satisfies React.ComponentProps<typeof Component>;\n\nexport default function Example() {\n  return <Component {...props} />;\n}\n",
+        "limitations": []
+      },
+      "accessibility": [
+        "Provide a meaningful accessible name for interactive content. Preserve focus order, text scaling and reduced-motion preferences.",
+        "The platform table records measured support, not screen-reader speech or physical input acceptance.",
+        "Exercise keyboard focus, activation, disabled state and Escape/dismissal in the consuming app."
+      ],
+      "declarationIdentities": [
+        "@nyc-tron/expo-controls/dist/components/NativeContextMenu.web.d.ts#NativeContextMenu"
       ]
     },
     {
@@ -1777,11 +1900,106 @@
       "accessibility": [
         "Provide a meaningful accessible name for interactive content. Preserve focus order, text scaling and reduced-motion preferences.",
         "The platform table records measured support, not screen-reader speech or physical input acceptance.",
-        "Source-declared roles: button, header, menu, menuitem. Verify the active role, name and value in the mounted host; source inspection is not assistive-technology output.",
+        "Source-declared roles: button. Verify the active role, name and value in the mounted host; source inspection is not assistive-technology output.",
         "Exercise keyboard focus, activation, disabled state and Escape/dismissal in the consuming app."
       ],
       "declarationIdentities": [
         "@nyc-tron/expo-controls/dist/components/NativeActionMenu.web.d.ts#NativeActionMenu"
+      ]
+    },
+    {
+      "name": "expo-controls-nativecontextmenu-ec026a34c0",
+      "id": "@nyc-tron/expo-controls/NativeContextMenu#NativeContextMenu",
+      "title": "NativeContextMenu",
+      "symbol": "NativeContextMenu",
+      "description": "NativeContextMenu is a general component exported by @nyc-tron/expo-controls. Its public contract is shown below; the consuming app owns its appearance and state.",
+      "package": "@nyc-tron/expo-controls",
+      "importPath": "@nyc-tron/expo-controls/NativeContextMenu",
+      "import": "import { NativeContextMenu } from \"@nyc-tron/expo-controls/NativeContextMenu\";",
+      "preferred": true,
+      "preferredId": null,
+      "aliases": [
+        "@nyc-tron/expo-controls/ContextMenu#NativeContextMenu"
+      ],
+      "category": "general components",
+      "group": "expo-controls",
+      "docs": "llms/expo-controls.txt",
+      "stability": {
+        "label": "stable",
+        "proposed": "preview",
+        "ownerConfirmation": "confirmed",
+        "reason": "The declared API follows semantic versioning. Platform support requires separate release evidence."
+      },
+      "platforms": {
+        "ios": "not verified",
+        "android": "not verified",
+        "web": "not verified",
+        "macos": "not verified",
+        "windows": "not verified",
+        "visionos": "not verified",
+        "quest": "not verified",
+        "pico": "not verified"
+      },
+      "platformEvidence": [],
+      "props": [
+        {
+          "name": "accessibilityLabel",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "actions",
+          "type": "readonly TronMenuAction[]",
+          "required": true
+        },
+        {
+          "name": "children",
+          "type": "React.ReactNode",
+          "required": true
+        },
+        {
+          "name": "disabled",
+          "type": "boolean | undefined",
+          "required": false
+        },
+        {
+          "name": "onAction",
+          "type": "(id: string) => void",
+          "required": true
+        },
+        {
+          "name": "scope",
+          "type": "string | undefined",
+          "required": false
+        },
+        {
+          "name": "testID",
+          "type": "string | undefined",
+          "required": false
+        }
+      ],
+      "propsFrom": "./dist/components/NativeContextMenu.web.d.ts",
+      "inheritedProps": {
+        "count": 0,
+        "from": [],
+        "sources": []
+      },
+      "otherContracts": [],
+      "signatures": [
+        "export declare function NativeContextMenu({ scope, accessibilityLabel, actions, onAction, children, disabled, testID }: NativeContextMenuProps): import(\"react\").JSX.Element;"
+      ],
+      "example": {
+        "status": "platform example; runtime verification pending",
+        "code": "import * as React from \"react\";\nimport { Text } from \"react-native\";\nimport { NativeContextMenu as Component } from \"@nyc-tron/expo-controls/NativeContextMenu\";\n\n// Minimal controlled data. Connect callbacks to your app's Zustand store.\nconst props = {\n    \"accessibilityLabel\": \"Example\",\n    \"actions\": [],\n    \"children\": <Text>Example content</Text>,\n    \"onAction\": () => {},\n} satisfies React.ComponentProps<typeof Component>;\n\nexport default function Example() {\n  return <Component {...props} />;\n}\n",
+        "limitations": []
+      },
+      "accessibility": [
+        "Provide a meaningful accessible name for interactive content. Preserve focus order, text scaling and reduced-motion preferences.",
+        "The platform table records measured support, not screen-reader speech or physical input acceptance.",
+        "Exercise keyboard focus, activation, disabled state and Escape/dismissal in the consuming app."
+      ],
+      "declarationIdentities": [
+        "@nyc-tron/expo-controls/dist/components/NativeContextMenu.web.d.ts#NativeContextMenu"
       ]
     },
     {
@@ -2284,8 +2502,18 @@
           "required": false
         },
         {
+          "name": "description",
+          "type": "string | undefined",
+          "required": false
+        },
+        {
           "name": "disabled",
           "type": "boolean | undefined",
+          "required": false
+        },
+        {
+          "name": "error",
+          "type": "string | undefined",
           "required": false
         },
         {
@@ -2570,7 +2798,7 @@
         },
         {
           "name": "size",
-          "type": "number | ForgeIconSize | undefined",
+          "type": "number | TronIconSize | undefined",
           "required": false
         },
         {
@@ -2732,7 +2960,7 @@
         },
         {
           "name": "size",
-          "type": "number | ForgeIconSize | undefined",
+          "type": "number | TronIconSize | undefined",
           "required": false
         },
         {
@@ -2885,7 +3113,7 @@
         },
         {
           "name": "size",
-          "type": "number | ForgeIconSize | undefined",
+          "type": "number | TronIconSize | undefined",
           "required": false
         },
         {
@@ -3047,7 +3275,7 @@
         },
         {
           "name": "size",
-          "type": "number | ForgeIconSize | undefined",
+          "type": "number | TronIconSize | undefined",
           "required": false
         },
         {
@@ -3200,7 +3428,7 @@
         },
         {
           "name": "size",
-          "type": "number | ForgeIconSize | undefined",
+          "type": "number | TronIconSize | undefined",
           "required": false
         },
         {
@@ -3362,7 +3590,7 @@
         },
         {
           "name": "size",
-          "type": "number | ForgeIconSize | undefined",
+          "type": "number | TronIconSize | undefined",
           "required": false
         },
         {
@@ -3515,7 +3743,7 @@
         },
         {
           "name": "size",
-          "type": "number | ForgeIconSize | undefined",
+          "type": "number | TronIconSize | undefined",
           "required": false
         },
         {
@@ -3677,7 +3905,7 @@
         },
         {
           "name": "size",
-          "type": "number | ForgeIconSize | undefined",
+          "type": "number | TronIconSize | undefined",
           "required": false
         },
         {
@@ -5751,6 +5979,11 @@
           "required": false
         },
         {
+          "name": "alignTop",
+          "type": "boolean | undefined",
+          "required": false
+        },
+        {
           "name": "backgroundColor",
           "type": "string | undefined",
           "required": false
@@ -5809,7 +6042,7 @@
       },
       "otherContracts": [],
       "signatures": [
-        "export declare function NativeNavigationRail({ items, selectedId, onSelectionChange, expanded, enabled, width, height, activeColor, foregroundColor, backgroundColor, indicatorColor, }: NativeRailProps): import(\"react\").JSX.Element;"
+        "export declare function NativeNavigationRail({ items, selectedId, onSelectionChange, expanded, enabled, alignTop, width, height, activeColor, foregroundColor, backgroundColor, indicatorColor, }: NativeRailProps): import(\"react\").JSX.Element;"
       ],
       "example": {
         "status": "platform example; runtime verification pending",
@@ -5866,6 +6099,11 @@
           "required": false
         },
         {
+          "name": "compactPrimary",
+          "type": "boolean | undefined",
+          "required": false
+        },
+        {
           "name": "container",
           "type": "Rect | undefined",
           "required": false
@@ -5921,6 +6159,11 @@
           "required": false
         },
         {
+          "name": "labels",
+          "type": "Partial<PaneHostLabels> | undefined",
+          "required": false
+        },
+        {
           "name": "master",
           "type": "React.ReactNode",
           "required": true
@@ -5961,6 +6204,11 @@
           "required": false
         },
         {
+          "name": "presentation",
+          "type": "Presentation | undefined",
+          "required": false
+        },
+        {
           "name": "regions",
           "type": "readonly ReservedRegion[] | undefined",
           "required": false
@@ -5979,7 +6227,7 @@
       },
       "otherContracts": [],
       "signatures": [
-        "export declare function AdaptivePaneHost({ master, detail, inspector, masterConfig, detailConfig, inspectorConfig, masterOpenOnCompact, inspectorOpen, onDismissMaster, onDismissInspector, posture: postureProp, isRTL, container, features: featuresProp, regions, includeOcclusions, className, masterClassName, detailClassName, inspectorClassName, onPlanChange, onLayout, style, ...rest }: AdaptivePaneHostProps): import(\"react\").JSX.Element;"
+        "export declare function AdaptivePaneHost({ presentation, master, detail, inspector, masterConfig, detailConfig, inspectorConfig, compactPrimary, masterOpenOnCompact, inspectorOpen, onDismissMaster, onDismissInspector, posture: postureProp, isRTL, container, features: featuresProp, regions, includeOcclusions, className, masterClassName, detailClassName, inspectorClassName, labels: labelsProp, onPlanChange, onLayout, style, ...rest }: AdaptivePaneHostProps): import(\"react\").JSX.Element;"
       ],
       "example": {
         "status": "platform example; runtime verification pending",
@@ -5993,6 +6241,170 @@
       ],
       "declarationIdentities": [
         "@nyc-tron/panes/dist/components/AdaptivePaneHost.d.ts#AdaptivePaneHost"
+      ]
+    },
+    {
+      "name": "panes-adaptivesplitview-cfcd856e8b",
+      "id": "@nyc-tron/panes#AdaptiveSplitView",
+      "title": "AdaptiveSplitView",
+      "symbol": "AdaptiveSplitView",
+      "description": "AdaptiveSplitView is a general component exported by @nyc-tron/panes. Its public contract is shown below; the consuming app owns its appearance and state.",
+      "package": "@nyc-tron/panes",
+      "importPath": "@nyc-tron/panes",
+      "import": "import { AdaptiveSplitView } from \"@nyc-tron/panes\";",
+      "preferred": false,
+      "preferredId": "@nyc-tron/panes/AdaptiveSplitView#AdaptiveSplitView",
+      "aliases": [
+        "@nyc-tron/panes/AdaptiveSplitView#AdaptiveSplitView"
+      ],
+      "category": "general components",
+      "group": "panes",
+      "docs": "llms/panes.txt",
+      "stability": {
+        "label": "preview",
+        "proposed": "preview",
+        "ownerConfirmation": "confirmed",
+        "reason": "v2-only export starts in preview under the v2 completion brief."
+      },
+      "platforms": {
+        "ios": "not verified",
+        "android": "not verified",
+        "web": "not verified",
+        "macos": "not verified",
+        "windows": "not verified",
+        "visionos": "not verified",
+        "quest": "not verified",
+        "pico": "not verified"
+      },
+      "platformEvidence": [],
+      "props": [
+        {
+          "name": "children",
+          "type": "React.ReactNode",
+          "required": true
+        },
+        {
+          "name": "className",
+          "type": "string | undefined",
+          "required": false
+        },
+        {
+          "name": "container",
+          "type": "Rect | undefined",
+          "required": false
+        },
+        {
+          "name": "detail",
+          "type": "React.ReactNode",
+          "required": false
+        },
+        {
+          "name": "detailClassName",
+          "type": "string | undefined",
+          "required": false
+        },
+        {
+          "name": "features",
+          "type": "readonly FoldFeature[] | undefined",
+          "required": false
+        },
+        {
+          "name": "includeOcclusions",
+          "type": "boolean | undefined",
+          "required": false
+        },
+        {
+          "name": "inspectorClassName",
+          "type": "string | undefined",
+          "required": false
+        },
+        {
+          "name": "isRTL",
+          "type": "boolean | undefined",
+          "required": false
+        },
+        {
+          "name": "labels",
+          "type": "Partial<PaneHostLabels> | undefined",
+          "required": false
+        },
+        {
+          "name": "masterClassName",
+          "type": "string | undefined",
+          "required": false
+        },
+        {
+          "name": "onCollapse",
+          "type": "(() => void) | undefined",
+          "required": false
+        },
+        {
+          "name": "onDismissInspector",
+          "type": "(() => void) | undefined",
+          "required": false
+        },
+        {
+          "name": "onExpand",
+          "type": "(() => void) | undefined",
+          "required": false
+        },
+        {
+          "name": "onPlanChange",
+          "type": "((plan: PanePlan) => void) | undefined",
+          "required": false
+        },
+        {
+          "name": "posture",
+          "type": "\"flat\" | \"book\" | \"tabletop\" | undefined",
+          "required": false
+        },
+        {
+          "name": "presentation",
+          "type": "Presentation | undefined",
+          "required": false
+        },
+        {
+          "name": "regions",
+          "type": "readonly ReservedRegion[] | undefined",
+          "required": false
+        },
+        {
+          "name": "showInspector",
+          "type": "boolean | undefined",
+          "required": false
+        },
+        {
+          "name": "topColumnForCollapsing",
+          "type": "\"primary\" | \"supplementary\" | \"secondary\" | undefined",
+          "required": false
+        }
+      ],
+      "propsFrom": "./dist/index.d.ts",
+      "inheritedProps": {
+        "count": 113,
+        "from": [
+          "ViewProps"
+        ],
+        "sources": [
+          "react-native@0.89.1 declarations",
+          "react-native@0.89.1/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#GestureResponderHandlers"
+        ]
+      },
+      "otherContracts": [],
+      "signatures": [
+        "export declare const AdaptiveSplitView: typeof SplitRoot & {\n    Column: typeof Column;\n    Content: typeof Content;\n    Inspector: typeof Inspector;\n};"
+      ],
+      "example": {
+        "status": "platform example; runtime verification pending",
+        "code": "import { Text } from \"react-native\";\nimport { AdaptiveSplitView } from \"@nyc-tron/panes\";\n\nexport default function Example() {\n  return (\n    <AdaptiveSplitView topColumnForCollapsing=\"secondary\">\n      <AdaptiveSplitView.Column minWidth={240} preferredWidth={320}>\n        <Text>Projects</Text>\n      </AdaptiveSplitView.Column>\n      <AdaptiveSplitView.Content>\n        <Text>Project details</Text>\n      </AdaptiveSplitView.Content>\n    </AdaptiveSplitView>\n  );\n}\n",
+        "limitations": []
+      },
+      "accessibility": [
+        "Provide a meaningful accessible name for interactive content. Preserve focus order, text scaling and reduced-motion preferences.",
+        "The platform table records measured support, not screen-reader speech or physical input acceptance."
+      ],
+      "declarationIdentities": [
+        "@nyc-tron/panes/dist/components/AdaptiveSplitView.d.ts#AdaptiveSplitView"
       ]
     },
     {
@@ -6036,6 +6448,11 @@
           "required": false
         },
         {
+          "name": "compactPrimary",
+          "type": "boolean | undefined",
+          "required": false
+        },
+        {
           "name": "container",
           "type": "Rect | undefined",
           "required": false
@@ -6091,6 +6508,11 @@
           "required": false
         },
         {
+          "name": "labels",
+          "type": "Partial<PaneHostLabels> | undefined",
+          "required": false
+        },
+        {
           "name": "master",
           "type": "React.ReactNode",
           "required": true
@@ -6131,6 +6553,11 @@
           "required": false
         },
         {
+          "name": "presentation",
+          "type": "Presentation | undefined",
+          "required": false
+        },
+        {
           "name": "regions",
           "type": "readonly ReservedRegion[] | undefined",
           "required": false
@@ -6149,7 +6576,7 @@
       },
       "otherContracts": [],
       "signatures": [
-        "export declare function AdaptivePaneHost({ master, detail, inspector, masterConfig, detailConfig, inspectorConfig, masterOpenOnCompact, inspectorOpen, onDismissMaster, onDismissInspector, posture: postureProp, isRTL, container, features: featuresProp, regions, includeOcclusions, className, masterClassName, detailClassName, inspectorClassName, onPlanChange, onLayout, style, ...rest }: AdaptivePaneHostProps): import(\"react\").JSX.Element;"
+        "export declare function AdaptivePaneHost({ presentation, master, detail, inspector, masterConfig, detailConfig, inspectorConfig, compactPrimary, masterOpenOnCompact, inspectorOpen, onDismissMaster, onDismissInspector, posture: postureProp, isRTL, container, features: featuresProp, regions, includeOcclusions, className, masterClassName, detailClassName, inspectorClassName, labels: labelsProp, onPlanChange, onLayout, style, ...rest }: AdaptivePaneHostProps): import(\"react\").JSX.Element;"
       ],
       "example": {
         "status": "platform example; runtime verification pending",
@@ -6163,6 +6590,170 @@
       ],
       "declarationIdentities": [
         "@nyc-tron/panes/dist/components/AdaptivePaneHost.d.ts#AdaptivePaneHost"
+      ]
+    },
+    {
+      "name": "panes-adaptivesplitview-93e6cff9ad",
+      "id": "@nyc-tron/panes/AdaptiveSplitView#AdaptiveSplitView",
+      "title": "AdaptiveSplitView",
+      "symbol": "AdaptiveSplitView",
+      "description": "AdaptiveSplitView is a general component exported by @nyc-tron/panes. Its public contract is shown below; the consuming app owns its appearance and state.",
+      "package": "@nyc-tron/panes",
+      "importPath": "@nyc-tron/panes/AdaptiveSplitView",
+      "import": "import { AdaptiveSplitView } from \"@nyc-tron/panes/AdaptiveSplitView\";",
+      "preferred": true,
+      "preferredId": null,
+      "aliases": [
+        "@nyc-tron/panes#AdaptiveSplitView"
+      ],
+      "category": "general components",
+      "group": "panes",
+      "docs": "llms/panes.txt",
+      "stability": {
+        "label": "preview",
+        "proposed": "preview",
+        "ownerConfirmation": "confirmed",
+        "reason": "v2-only export starts in preview under the v2 completion brief."
+      },
+      "platforms": {
+        "ios": "not verified",
+        "android": "not verified",
+        "web": "not verified",
+        "macos": "not verified",
+        "windows": "not verified",
+        "visionos": "not verified",
+        "quest": "not verified",
+        "pico": "not verified"
+      },
+      "platformEvidence": [],
+      "props": [
+        {
+          "name": "children",
+          "type": "React.ReactNode",
+          "required": true
+        },
+        {
+          "name": "className",
+          "type": "string | undefined",
+          "required": false
+        },
+        {
+          "name": "container",
+          "type": "Rect | undefined",
+          "required": false
+        },
+        {
+          "name": "detail",
+          "type": "React.ReactNode",
+          "required": false
+        },
+        {
+          "name": "detailClassName",
+          "type": "string | undefined",
+          "required": false
+        },
+        {
+          "name": "features",
+          "type": "readonly FoldFeature[] | undefined",
+          "required": false
+        },
+        {
+          "name": "includeOcclusions",
+          "type": "boolean | undefined",
+          "required": false
+        },
+        {
+          "name": "inspectorClassName",
+          "type": "string | undefined",
+          "required": false
+        },
+        {
+          "name": "isRTL",
+          "type": "boolean | undefined",
+          "required": false
+        },
+        {
+          "name": "labels",
+          "type": "Partial<PaneHostLabels> | undefined",
+          "required": false
+        },
+        {
+          "name": "masterClassName",
+          "type": "string | undefined",
+          "required": false
+        },
+        {
+          "name": "onCollapse",
+          "type": "(() => void) | undefined",
+          "required": false
+        },
+        {
+          "name": "onDismissInspector",
+          "type": "(() => void) | undefined",
+          "required": false
+        },
+        {
+          "name": "onExpand",
+          "type": "(() => void) | undefined",
+          "required": false
+        },
+        {
+          "name": "onPlanChange",
+          "type": "((plan: PanePlan) => void) | undefined",
+          "required": false
+        },
+        {
+          "name": "posture",
+          "type": "\"flat\" | \"book\" | \"tabletop\" | undefined",
+          "required": false
+        },
+        {
+          "name": "presentation",
+          "type": "Presentation | undefined",
+          "required": false
+        },
+        {
+          "name": "regions",
+          "type": "readonly ReservedRegion[] | undefined",
+          "required": false
+        },
+        {
+          "name": "showInspector",
+          "type": "boolean | undefined",
+          "required": false
+        },
+        {
+          "name": "topColumnForCollapsing",
+          "type": "\"primary\" | \"supplementary\" | \"secondary\" | undefined",
+          "required": false
+        }
+      ],
+      "propsFrom": "./dist/components/AdaptiveSplitView.d.ts",
+      "inheritedProps": {
+        "count": 113,
+        "from": [
+          "ViewProps"
+        ],
+        "sources": [
+          "react-native@0.89.1 declarations",
+          "react-native@0.89.1/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#GestureResponderHandlers"
+        ]
+      },
+      "otherContracts": [],
+      "signatures": [
+        "export declare const AdaptiveSplitView: typeof SplitRoot & {\n    Column: typeof Column;\n    Content: typeof Content;\n    Inspector: typeof Inspector;\n};"
+      ],
+      "example": {
+        "status": "platform example; runtime verification pending",
+        "code": "import { Text } from \"react-native\";\nimport { AdaptiveSplitView } from \"@nyc-tron/panes/AdaptiveSplitView\";\n\nexport default function Example() {\n  return (\n    <AdaptiveSplitView topColumnForCollapsing=\"secondary\">\n      <AdaptiveSplitView.Column minWidth={240} preferredWidth={320}>\n        <Text>Projects</Text>\n      </AdaptiveSplitView.Column>\n      <AdaptiveSplitView.Content>\n        <Text>Project details</Text>\n      </AdaptiveSplitView.Content>\n    </AdaptiveSplitView>\n  );\n}\n",
+        "limitations": []
+      },
+      "accessibility": [
+        "Provide a meaningful accessible name for interactive content. Preserve focus order, text scaling and reduced-motion preferences.",
+        "The platform table records measured support, not screen-reader speech or physical input acceptance."
+      ],
+      "declarationIdentities": [
+        "@nyc-tron/panes/dist/components/AdaptiveSplitView.d.ts#AdaptiveSplitView"
       ]
     },
     {
@@ -6201,6 +6792,11 @@
         {
           "name": "className",
           "type": "string | undefined",
+          "required": false
+        },
+        {
+          "name": "compactPrimary",
+          "type": "boolean | undefined",
           "required": false
         },
         {
@@ -6259,6 +6855,11 @@
           "required": false
         },
         {
+          "name": "labels",
+          "type": "Partial<PaneHostLabels> | undefined",
+          "required": false
+        },
+        {
           "name": "master",
           "type": "React.ReactNode",
           "required": true
@@ -6304,6 +6905,11 @@
           "required": false
         },
         {
+          "name": "presentation",
+          "type": "Presentation | undefined",
+          "required": false
+        },
+        {
           "name": "regions",
           "type": "readonly ReservedRegion[] | undefined",
           "required": false
@@ -6345,6 +6951,68 @@
       ],
       "declarationIdentities": [
         "@nyc-tron/panes/dist/components/SafeAreaFoldableLayout.d.ts#SafeAreaFoldableLayout"
+      ]
+    },
+    {
+      "name": "panes-splitview-2ea43a1d91",
+      "id": "@nyc-tron/panes/SplitView#SplitView",
+      "title": "SplitView",
+      "symbol": "SplitView",
+      "description": "SplitView is a general component exported by @nyc-tron/panes. Its public contract is shown below; the consuming app owns its appearance and state.",
+      "package": "@nyc-tron/panes",
+      "importPath": "@nyc-tron/panes/SplitView",
+      "import": "import { SplitView } from \"@nyc-tron/panes/SplitView\";",
+      "preferred": true,
+      "preferredId": null,
+      "aliases": [],
+      "category": "general components",
+      "group": "panes",
+      "docs": "llms/panes.txt",
+      "stability": {
+        "label": "preview",
+        "proposed": "preview",
+        "ownerConfirmation": "confirmed",
+        "reason": "v2-only export starts in preview under the v2 completion brief."
+      },
+      "platforms": {
+        "ios": "not verified",
+        "android": "not verified",
+        "web": "not verified",
+        "macos": "not verified",
+        "windows": "not verified",
+        "visionos": "not verified",
+        "quest": "not verified",
+        "pico": "not verified"
+      },
+      "platformEvidence": [],
+      "props": [],
+      "propsFrom": "./dist/components/SplitView.d.ts",
+      "inheritedProps": {
+        "count": 0,
+        "from": [],
+        "sources": []
+      },
+      "otherContracts": [
+        {
+          "type": "See declaration",
+          "reason": "component has a construct or generic signature"
+        }
+      ],
+      "signatures": [
+        "export declare const SplitView: Navigator;"
+      ],
+      "example": {
+        "status": "platform example; runtime verification pending",
+        "code": "import { Text } from \"react-native\";\nimport { SplitView } from \"@nyc-tron/panes/SplitView\";\n\n// Use in an Expo Router SDK 59 layout. Content renders the active child route.\nexport default function Layout() {\n  return (\n    <SplitView showInspector>\n      <SplitView.Column>\n        <Text>Projects</Text>\n      </SplitView.Column>\n      <SplitView.Content />\n      <SplitView.Inspector>\n        <Text>Project settings</Text>\n      </SplitView.Inspector>\n    </SplitView>\n  );\n}\n",
+        "limitations": []
+      },
+      "accessibility": [
+        "Provide a meaningful accessible name for interactive content. Preserve focus order, text scaling and reduced-motion preferences.",
+        "The platform table records measured support, not screen-reader speech or physical input acceptance.",
+        "Source-declared roles: button. Verify the active role, name and value in the mounted host; source inspection is not assistive-technology output."
+      ],
+      "declarationIdentities": [
+        "@nyc-tron/panes/dist/components/SplitView.d.ts#SplitView"
       ]
     },
     {
@@ -6841,6 +7509,21 @@
       ],
       "props": [
         {
+          "name": "activeColor",
+          "type": "string | undefined",
+          "required": false
+        },
+        {
+          "name": "alignTop",
+          "type": "boolean | undefined",
+          "required": false
+        },
+        {
+          "name": "backgroundColor",
+          "type": "string | undefined",
+          "required": false
+        },
+        {
           "name": "className",
           "type": "string | undefined",
           "required": false
@@ -6858,6 +7541,16 @@
         {
           "name": "edge",
           "type": "RailEdge | undefined",
+          "required": false
+        },
+        {
+          "name": "foregroundColor",
+          "type": "string | undefined",
+          "required": false
+        },
+        {
+          "name": "indicatorColor",
+          "type": "string | undefined",
           "required": false
         },
         {
@@ -6914,7 +7607,7 @@
       },
       "otherContracts": [],
       "signatures": [
-        "export declare function NavigationRail({ items, selectedId, defaultSelectedId, onSelectionChange, collapsed, edge, className, unstyled, itemClassName, selectedItemClassName, labelClassName, style, ref, onBlur, ...rest }: NavigationRailProps): import(\"react\").JSX.Element;"
+        "export declare function NavigationRail({ items, alignTop, indicatorColor, activeColor, foregroundColor, backgroundColor, selectedId, defaultSelectedId, onSelectionChange, collapsed, edge, className, unstyled, itemClassName, selectedItemClassName, labelClassName, style, ref, onBlur, ...rest }: NavigationRailProps): import(\"react\").JSX.Element;"
       ],
       "example": {
         "status": "interactive fixture available",
@@ -7017,7 +7710,7 @@
       },
       "otherContracts": [],
       "signatures": [
-        "export declare function NavigationShell({ children, rail, edge, className, contentClassName, isRTL, style, ref, ...props }: NavigationShellProps): import(\"react\").JSX.Element;"
+        "export declare const NavigationShell: typeof RailLayout;"
       ],
       "example": {
         "status": "interactive fixture available",
@@ -7031,6 +7724,107 @@
       ],
       "declarationIdentities": [
         "@nyc-tron/ui/dist/components/NavigationRail.d.ts#NavigationShell"
+      ]
+    },
+    {
+      "name": "ui-raillayout-d5ab86ce00",
+      "id": "@nyc-tron/ui#RailLayout",
+      "title": "RailLayout",
+      "symbol": "RailLayout",
+      "description": "RailLayout is a general component exported by @nyc-tron/ui. Its public contract is shown below; the consuming app owns its appearance and state.",
+      "package": "@nyc-tron/ui",
+      "importPath": "@nyc-tron/ui",
+      "import": "import { RailLayout } from \"@nyc-tron/ui\";",
+      "preferred": false,
+      "preferredId": "@nyc-tron/ui/components/NavigationRail#RailLayout",
+      "aliases": [
+        "@nyc-tron/ui/components/NavigationRail#RailLayout"
+      ],
+      "category": "general components",
+      "group": "ui-components",
+      "docs": "llms/ui-components.txt",
+      "stability": {
+        "label": "stable",
+        "proposed": "preview",
+        "ownerConfirmation": "confirmed",
+        "reason": "The declared API follows semantic versioning. Platform support requires separate release evidence."
+      },
+      "platforms": {
+        "ios": "not verified",
+        "android": "not verified",
+        "web": "not verified",
+        "macos": "not verified",
+        "windows": "not verified",
+        "visionos": "not verified",
+        "quest": "not verified",
+        "pico": "not verified"
+      },
+      "platformEvidence": [],
+      "props": [
+        {
+          "name": "children",
+          "type": "React.ReactNode",
+          "required": true
+        },
+        {
+          "name": "className",
+          "type": "string | undefined",
+          "required": false
+        },
+        {
+          "name": "contentClassName",
+          "type": "string | undefined",
+          "required": false
+        },
+        {
+          "name": "edge",
+          "type": "RailEdge",
+          "required": true
+        },
+        {
+          "name": "isRTL",
+          "type": "boolean | undefined",
+          "required": false
+        },
+        {
+          "name": "rail",
+          "type": "React.ReactNode",
+          "required": true
+        },
+        {
+          "name": "ref",
+          "type": "React.Ref<any> | undefined",
+          "required": false
+        }
+      ],
+      "propsFrom": "./dist/index.d.ts",
+      "inheritedProps": {
+        "count": 113,
+        "from": [
+          "ViewProps"
+        ],
+        "sources": [
+          "react-native@0.89.1 declarations",
+          "react-native@0.89.1/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#GestureResponderHandlers"
+        ]
+      },
+      "otherContracts": [],
+      "signatures": [
+        "export declare function RailLayout({ children, rail, edge, className, contentClassName, isRTL, style, ref, ...props }: RailLayoutProps): import(\"react\").JSX.Element;"
+      ],
+      "example": {
+        "status": "platform example; runtime verification pending",
+        "code": "import * as React from \"react\";\nimport { Text } from \"react-native\";\nimport { RailLayout as Component } from \"@nyc-tron/ui\";\n\n// Minimal controlled data. Connect callbacks to your app's Zustand store.\nconst props = {\n    \"children\": <Text>Example content</Text>,\n    \"edge\": \"left\",\n    \"rail\": <Text>Example content</Text>,\n} satisfies React.ComponentProps<typeof Component>;\n\nexport default function Example() {\n  return <Component {...props} />;\n}\n",
+        "limitations": []
+      },
+      "accessibility": [
+        "Provide a meaningful accessible name for interactive content. Preserve focus order, text scaling and reduced-motion preferences.",
+        "The platform table records measured support, not screen-reader speech or physical input acceptance.",
+        "Source-declared roles: tab, tablist. Verify the active role, name and value in the mounted host; source inspection is not assistive-technology output.",
+        "Exercise keyboard focus, activation, disabled state and Escape/dismissal in the consuming app."
+      ],
+      "declarationIdentities": [
+        "@nyc-tron/ui/dist/components/NavigationRail.d.ts#RailLayout"
       ]
     },
     {
@@ -7072,6 +7866,16 @@
       "props": [
         {
           "name": "className",
+          "type": "string | undefined",
+          "required": false
+        },
+        {
+          "name": "description",
+          "type": "string | undefined",
+          "required": false
+        },
+        {
+          "name": "error",
           "type": "string | undefined",
           "required": false
         },
@@ -7136,7 +7940,7 @@
       },
       "otherContracts": [],
       "signatures": [
-        "export declare function TextField({ id, label, helperText, errorText, startAdornment, className, inputClassName, labelClassName, editable, unstyled, ...props }: TextFieldProps): import(\"react\").JSX.Element;"
+        "export declare function TextField({ id, label, description: descriptionProp, error: errorProp, helperText, errorText, startAdornment, className, inputClassName, labelClassName, editable, unstyled, ...props }: TextFieldProps): import(\"react\").JSX.Element;"
       ],
       "example": {
         "status": "interactive fixture available",
@@ -8172,6 +8976,21 @@
       ],
       "props": [
         {
+          "name": "activeColor",
+          "type": "string | undefined",
+          "required": false
+        },
+        {
+          "name": "alignTop",
+          "type": "boolean | undefined",
+          "required": false
+        },
+        {
+          "name": "backgroundColor",
+          "type": "string | undefined",
+          "required": false
+        },
+        {
           "name": "className",
           "type": "string | undefined",
           "required": false
@@ -8189,6 +9008,16 @@
         {
           "name": "edge",
           "type": "RailEdge | undefined",
+          "required": false
+        },
+        {
+          "name": "foregroundColor",
+          "type": "string | undefined",
+          "required": false
+        },
+        {
+          "name": "indicatorColor",
+          "type": "string | undefined",
           "required": false
         },
         {
@@ -8245,7 +9074,7 @@
       },
       "otherContracts": [],
       "signatures": [
-        "export declare function NavigationRail({ items, selectedId, defaultSelectedId, onSelectionChange, collapsed, edge, className, unstyled, itemClassName, selectedItemClassName, labelClassName, style, ref, onBlur, ...rest }: NavigationRailProps): import(\"react\").JSX.Element;"
+        "export declare function NavigationRail({ items, alignTop, indicatorColor, activeColor, foregroundColor, backgroundColor, selectedId, defaultSelectedId, onSelectionChange, collapsed, edge, className, unstyled, itemClassName, selectedItemClassName, labelClassName, style, ref, onBlur, ...rest }: NavigationRailProps): import(\"react\").JSX.Element;"
       ],
       "example": {
         "status": "interactive fixture available",
@@ -8348,7 +9177,7 @@
       },
       "otherContracts": [],
       "signatures": [
-        "export declare function NavigationShell({ children, rail, edge, className, contentClassName, isRTL, style, ref, ...props }: NavigationShellProps): import(\"react\").JSX.Element;"
+        "export declare const NavigationShell: typeof RailLayout;"
       ],
       "example": {
         "status": "interactive fixture available",
@@ -8362,6 +9191,107 @@
       ],
       "declarationIdentities": [
         "@nyc-tron/ui/dist/components/NavigationRail.d.ts#NavigationShell"
+      ]
+    },
+    {
+      "name": "ui-raillayout-1acf1bb121",
+      "id": "@nyc-tron/ui/components/NavigationRail#RailLayout",
+      "title": "RailLayout",
+      "symbol": "RailLayout",
+      "description": "RailLayout is a general component exported by @nyc-tron/ui. Its public contract is shown below; the consuming app owns its appearance and state.",
+      "package": "@nyc-tron/ui",
+      "importPath": "@nyc-tron/ui/components/NavigationRail",
+      "import": "import { RailLayout } from \"@nyc-tron/ui/components/NavigationRail\";",
+      "preferred": true,
+      "preferredId": null,
+      "aliases": [
+        "@nyc-tron/ui#RailLayout"
+      ],
+      "category": "general components",
+      "group": "ui-components",
+      "docs": "llms/ui-components.txt",
+      "stability": {
+        "label": "stable",
+        "proposed": "preview",
+        "ownerConfirmation": "confirmed",
+        "reason": "The declared API follows semantic versioning. Platform support requires separate release evidence."
+      },
+      "platforms": {
+        "ios": "not verified",
+        "android": "not verified",
+        "web": "not verified",
+        "macos": "not verified",
+        "windows": "not verified",
+        "visionos": "not verified",
+        "quest": "not verified",
+        "pico": "not verified"
+      },
+      "platformEvidence": [],
+      "props": [
+        {
+          "name": "children",
+          "type": "React.ReactNode",
+          "required": true
+        },
+        {
+          "name": "className",
+          "type": "string | undefined",
+          "required": false
+        },
+        {
+          "name": "contentClassName",
+          "type": "string | undefined",
+          "required": false
+        },
+        {
+          "name": "edge",
+          "type": "RailEdge",
+          "required": true
+        },
+        {
+          "name": "isRTL",
+          "type": "boolean | undefined",
+          "required": false
+        },
+        {
+          "name": "rail",
+          "type": "React.ReactNode",
+          "required": true
+        },
+        {
+          "name": "ref",
+          "type": "React.Ref<any> | undefined",
+          "required": false
+        }
+      ],
+      "propsFrom": "./dist/components/NavigationRail.d.ts",
+      "inheritedProps": {
+        "count": 113,
+        "from": [
+          "ViewProps"
+        ],
+        "sources": [
+          "react-native@0.89.1 declarations",
+          "react-native@0.89.1/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#GestureResponderHandlers"
+        ]
+      },
+      "otherContracts": [],
+      "signatures": [
+        "export declare function RailLayout({ children, rail, edge, className, contentClassName, isRTL, style, ref, ...props }: RailLayoutProps): import(\"react\").JSX.Element;"
+      ],
+      "example": {
+        "status": "platform example; runtime verification pending",
+        "code": "import * as React from \"react\";\nimport { Text } from \"react-native\";\nimport { RailLayout as Component } from \"@nyc-tron/ui/components/NavigationRail\";\n\n// Minimal controlled data. Connect callbacks to your app's Zustand store.\nconst props = {\n    \"children\": <Text>Example content</Text>,\n    \"edge\": \"left\",\n    \"rail\": <Text>Example content</Text>,\n} satisfies React.ComponentProps<typeof Component>;\n\nexport default function Example() {\n  return <Component {...props} />;\n}\n",
+        "limitations": []
+      },
+      "accessibility": [
+        "Provide a meaningful accessible name for interactive content. Preserve focus order, text scaling and reduced-motion preferences.",
+        "The platform table records measured support, not screen-reader speech or physical input acceptance.",
+        "Source-declared roles: tab, tablist. Verify the active role, name and value in the mounted host; source inspection is not assistive-technology output.",
+        "Exercise keyboard focus, activation, disabled state and Escape/dismissal in the consuming app."
+      ],
+      "declarationIdentities": [
+        "@nyc-tron/ui/dist/components/NavigationRail.d.ts#RailLayout"
       ]
     },
     {
@@ -8534,8 +9464,18 @@
           "required": false
         },
         {
+          "name": "description",
+          "type": "string | undefined",
+          "required": false
+        },
+        {
           "name": "disabled",
           "type": "boolean | undefined",
+          "required": false
+        },
+        {
+          "name": "error",
+          "type": "string | undefined",
           "required": false
         },
         {
@@ -8773,6 +9713,16 @@
           "required": false
         },
         {
+          "name": "description",
+          "type": "string | undefined",
+          "required": false
+        },
+        {
+          "name": "error",
+          "type": "string | undefined",
+          "required": false
+        },
+        {
           "name": "errorText",
           "type": "string | undefined",
           "required": false
@@ -8833,7 +9783,7 @@
       },
       "otherContracts": [],
       "signatures": [
-        "export declare function TextField({ id, label, helperText, errorText, startAdornment, className, inputClassName, labelClassName, editable, unstyled, ...props }: TextFieldProps): import(\"react\").JSX.Element;"
+        "export declare function TextField({ id, label, description: descriptionProp, error: errorProp, helperText, errorText, startAdornment, className, inputClassName, labelClassName, editable, unstyled, ...props }: TextFieldProps): import(\"react\").JSX.Element;"
       ],
       "example": {
         "status": "interactive fixture available",
@@ -13440,6 +14390,16 @@
           "required": true
         },
         {
+          "name": "description",
+          "type": "string | undefined",
+          "required": false
+        },
+        {
+          "name": "error",
+          "type": "string | undefined",
+          "required": false
+        },
+        {
           "name": "errorText",
           "type": "string | undefined",
           "required": false
@@ -13520,7 +14480,7 @@
       },
       "otherContracts": [],
       "signatures": [
-        "export declare function CurrencyInput({ value, onValueChange, codec, invalidAmountText, onDraftValidityChange, errorText, onBlur, ...props }: CurrencyInputProps): import(\"react\").JSX.Element;"
+        "export declare function CurrencyInput({ value, onValueChange, codec, invalidAmountText, onDraftValidityChange, error, errorText, onBlur, ...props }: CurrencyInputProps): import(\"react\").JSX.Element;"
       ],
       "example": {
         "status": "interactive fixture available",
@@ -13923,6 +14883,16 @@
           "required": false
         },
         {
+          "name": "description",
+          "type": "string | undefined",
+          "required": false
+        },
+        {
+          "name": "error",
+          "type": "string | undefined",
+          "required": false
+        },
+        {
           "name": "errorText",
           "type": "string | undefined",
           "required": false
@@ -14060,7 +15030,7 @@
         }
       ],
       "signatures": [
-        "export declare const OptionPicker: ({ label, options, value, onValueChange, layout, hint, error, disabled, className, }: import(\"./OptionPicker.shared.tsx\").OptionPickerProps) => import(\"react\").JSX.Element;"
+        "export declare const OptionPicker: ({ label, options, value, onValueChange, layout, description, hint: hintProp, error, disabled, className, }: import(\"./OptionPicker.shared.tsx\").OptionPickerProps) => import(\"react\").JSX.Element;"
       ],
       "example": {
         "status": "platform example; runtime verification pending",
@@ -14642,7 +15612,7 @@
       },
       "otherContracts": [],
       "signatures": [
-        "export declare function SettingSwitch({ label, on, onChange, disabled, styled, hint }: {\n    label: string;\n    on: boolean;\n    onChange: (on: boolean) => void;\n    disabled: boolean;\n    styled: boolean;\n    hint?: string | undefined;\n}): import(\"react\").JSX.Element;"
+        "export declare function SettingSwitch({ label, on, onChange, disabled, styled, hint }: SettingSwitchProps): import(\"react\").JSX.Element;"
       ],
       "example": {
         "status": "interactive fixture available",
@@ -14651,8 +15621,7 @@
       },
       "accessibility": [
         "Provide a meaningful accessible name for interactive content. Preserve focus order, text scaling and reduced-motion preferences.",
-        "The platform table records measured support, not screen-reader speech or physical input acceptance.",
-        "Source-declared roles: switch. Verify the active role, name and value in the mounted host; source inspection is not assistive-technology output."
+        "The platform table records measured support, not screen-reader speech or physical input acceptance."
       ],
       "declarationIdentities": [
         "@nyc-tron/ui/dist/components/forms/SettingSwitch.d.ts#SettingSwitch"
@@ -19947,8 +20916,13 @@
           "required": false
         },
         {
+          "name": "initialFocus",
+          "type": "\"first\" | \"last\" | undefined",
+          "required": false
+        },
+        {
           "name": "items",
-          "type": "readonly Readonly<{ id: string; label: string; description?: string; disabled?: boolean; danger?: boolean; }>[]",
+          "type": "readonly Readonly<{ id: string; label: string; description?: string; disabled?: boolean; danger?: boolean; checked?: boolean; section?: string; }>[]",
           "required": true
         },
         {
@@ -20020,7 +20994,7 @@
       },
       "otherContracts": [],
       "signatures": [
-        "export declare function CommandPopover({ scope, visible, onDismiss, onSelect, anchor, usableRegions, items, width, maxHeight, className, unstyled, surfaceColor, borderColor, textColor, mutedTextColor, dangerColor, accessibilityLabel, testID }: CommandPopoverProps): import(\"react\").JSX.Element | null;"
+        "export declare function CommandPopover({ scope, visible, onDismiss, onSelect, anchor, usableRegions, items, width, maxHeight, className, unstyled, surfaceColor, borderColor, textColor, mutedTextColor, dangerColor, accessibilityLabel, testID, initialFocus }: CommandPopoverProps): import(\"react\").JSX.Element | null;"
       ],
       "example": {
         "status": "platform example; runtime verification pending",
@@ -21092,7 +22066,7 @@
         },
         {
           "name": "items",
-          "type": "readonly Readonly<{ id: string; label: string; description?: string; disabled?: boolean; danger?: boolean; }>[]",
+          "type": "readonly Readonly<{ id: string; label: string; description?: string; disabled?: boolean; danger?: boolean; checked?: boolean; section?: string; }>[]",
           "required": true
         },
         {
@@ -22090,8 +23064,13 @@
         },
         {
           "name": "expanded",
-          "type": "boolean",
-          "required": true
+          "type": "boolean | undefined",
+          "required": false
+        },
+        {
+          "name": "label",
+          "type": "string | undefined",
+          "required": false
         },
         {
           "name": "modified",
@@ -22105,8 +23084,13 @@
         },
         {
           "name": "onExpandedChange",
-          "type": "(expanded: boolean) => void",
-          "required": true
+          "type": "((expanded: boolean) => void) | ((expanded: boolean) => void) | undefined",
+          "required": false
+        },
+        {
+          "name": "onOpenChange",
+          "type": "((open: boolean) => void) | ((open: boolean) => void) | undefined",
+          "required": false
         },
         {
           "name": "onReset",
@@ -22114,9 +23098,14 @@
           "required": false
         },
         {
+          "name": "open",
+          "type": "boolean | undefined",
+          "required": false
+        },
+        {
           "name": "title",
-          "type": "string",
-          "required": true
+          "type": "string | undefined",
+          "required": false
         },
         {
           "name": "unstyled",
@@ -22137,11 +23126,11 @@
       },
       "otherContracts": [],
       "signatures": [
-        "export declare function InspectorSection({ title, expanded, onExpandedChange, enabled, onEnabledChange, onReset, modified, children, className, unstyled, style, ...rest }: InspectorSectionProps): import(\"react\").JSX.Element;"
+        "export declare function InspectorSection({ label, title: titleProp, open: openProp, onOpenChange, expanded: expandedProp, onExpandedChange: onExpandedChangeProp, enabled, onEnabledChange, onReset, modified, children, className, unstyled, style, ...rest }: InspectorSectionProps): import(\"react\").JSX.Element;"
       ],
       "example": {
         "status": "platform example; runtime verification pending",
-        "code": "import * as React from \"react\";\nimport { Text } from \"react-native\";\nimport { InspectorSection as Component } from \"@nyc-tron/ui/components/shell/InspectorSection\";\n\n// Minimal controlled data. Connect callbacks to your app's Zustand store.\nconst props = {\n    \"children\": <Text>Example content</Text>,\n    \"expanded\": false,\n    \"onExpandedChange\": () => {},\n    \"title\": \"Example\",\n} satisfies React.ComponentProps<typeof Component>;\n\nexport default function Example() {\n  return <Component {...props} />;\n}\n",
+        "code": "import * as React from \"react\";\nimport { Text } from \"react-native\";\nimport { InspectorSection as Component } from \"@nyc-tron/ui/components/shell/InspectorSection\";\n\n// Minimal controlled data. Connect callbacks to your app's Zustand store.\nconst props = {\n    \"children\": <Text>Example content</Text>,\n    \"label\": \"Layout\",\n    \"open\": true,\n    \"onOpenChange\": () => {},\n} satisfies React.ComponentProps<typeof Component>;\n\nexport default function Example() {\n  return <Component {...props} />;\n}\n",
         "limitations": []
       },
       "accessibility": [
@@ -22331,7 +23320,7 @@
         },
         {
           "name": "items",
-          "type": "readonly Readonly<{ id: string; label: string; description?: string; disabled?: boolean; danger?: boolean; }>[]",
+          "type": "readonly Readonly<{ id: string; label: string; description?: string; disabled?: boolean; danger?: boolean; checked?: boolean; section?: string; }>[]",
           "required": true
         },
         {
@@ -23830,7 +24819,7 @@
         },
         {
           "name": "items",
-          "type": "readonly Readonly<{ id: string; label: string; description?: string; disabled?: boolean; danger?: boolean; }>[]",
+          "type": "readonly Readonly<{ id: string; label: string; description?: string; disabled?: boolean; danger?: boolean; checked?: boolean; section?: string; }>[]",
           "required": true
         },
         {
@@ -24013,7 +25002,7 @@
       "accessibility": [
         "Provide a meaningful accessible name for interactive content. Preserve focus order, text scaling and reduced-motion preferences.",
         "The platform table records measured support, not screen-reader speech or physical input acceptance.",
-        "Source-declared roles: button, progressbar. Verify the active role, name and value in the mounted host; source inspection is not assistive-technology output."
+        "Source-declared roles: button. Verify the active role, name and value in the mounted host; source inspection is not assistive-technology output."
       ],
       "declarationIdentities": [
         "@nyc-tron/ui/dist/components/shell/StatusBar.d.ts#StatusBar"
@@ -24306,8 +25295,18 @@
           "required": false
         },
         {
+          "name": "description",
+          "type": "string | undefined",
+          "required": false
+        },
+        {
           "name": "disabled",
           "type": "boolean | undefined",
+          "required": false
+        },
+        {
+          "name": "error",
+          "type": "string | undefined",
           "required": false
         },
         {
@@ -24384,7 +25383,7 @@
       },
       "otherContracts": [],
       "signatures": [
-        "export declare function UnitInput({ label, scope, value, onCommit, context, units, onUnitChange, min, max, step, precision, disabled, hideLabel, className, unstyled, style, ...rest }: UnitInputProps): import(\"react\").JSX.Element;"
+        "export declare function UnitInput({ label, scope, value, onCommit, context, units, onUnitChange, min, max, step, precision, disabled, description, error: appError, hideLabel, className, unstyled, style, ...rest }: UnitInputProps): import(\"react\").JSX.Element;"
       ],
       "example": {
         "status": "platform example; runtime verification pending",

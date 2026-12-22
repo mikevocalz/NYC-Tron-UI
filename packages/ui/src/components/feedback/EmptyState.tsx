@@ -32,6 +32,7 @@ export interface EmptyStateProps extends Omit<ViewProps,"children"> {
   /**
    * Accepted so Forge's brand tones (`royal`, `carolina`) compile unchanged.
    * Colors come from the app's tokens, so the value does not change the render.
+   * @deprecated No effect. Colors come from the app's theme tokens; drop the prop.
    */
   tone?:string;
   className?:string;

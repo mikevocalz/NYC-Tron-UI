@@ -111,8 +111,8 @@ export function AccountScreen({
                 <TextField id="native-feel-display-name" label="Display name" value={state.draft.displayName}
                   onChangeText={displayName => edit({ displayName })} autoComplete="name"
                   onSubmitEditing={save} returnKeyType="done"
-                  helperText="The name shown in your workspace."
-                  errorText={state.nameError} />
+                  description="The name shown in your workspace."
+                  error={state.nameError} />
                 <NativeDropdown label="Default workspace" value={state.draft.workspace}
                   options={workspaces} colorScheme={nativeScheme}
                   onValueChange={workspace => edit({ workspace: workspace as Workspace })} />

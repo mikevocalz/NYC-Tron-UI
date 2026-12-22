@@ -5,10 +5,10 @@
 import { Component, type ReactNode } from "react";
 import { AppRegistry, ScrollView, Text, View } from "react-native";
 import { create } from "zustand";
-import { Card as RootCard, NavigationShell as RootShell } from "@nyc-tron/ui";
+import { Card as RootCard, NavigationShell as RootShell, RailLayout as RootRailLayout } from "@nyc-tron/ui";
 import { Card } from "@nyc-tron/ui/components/Card";
 import { FieldGroup, FieldSection } from "@nyc-tron/ui/components/FieldGroup";
-import { NavigationRail, NavigationShell } from "@nyc-tron/ui/components/NavigationRail";
+import { NavigationRail, NavigationShell, RailLayout } from "@nyc-tron/ui/components/NavigationRail";
 import { TreeGrid } from "@nyc-tron/ui/components/data/TreeGrid";
 import { ProgressBar } from "@nyc-tron/ui/components/feedback/ProgressBar";
 import { Spinner } from "@nyc-tron/ui/components/feedback/Spinner";
@@ -39,13 +39,15 @@ import { FindReplacePopover } from "@nyc-tron/ui/components/shell/FindReplacePop
 import { HistoryPanel } from "@nyc-tron/ui/components/shell/HistoryPanel";
 import { InspectorSearch } from "@nyc-tron/ui/components/shell/InspectorSearch";
 import { MenuButton } from "@nyc-tron/ui/components/shell/MenuButton";
+import { NumericScrubField } from "@nyc-tron/ui/components/shell/NumericScrubField";
 import { ToastAndProgress } from "@nyc-tron/ui/components/shell/ToastAndProgress";
 import { InspectorPanelContext, InspectorSectionContext } from "@nyc-tron/ui/components/shell/inspector-context";
 import { TronThemeProvider } from "@nyc-tron/ui/components/theme/TronThemeProvider";
 import { Button } from "@nyc-tron/ui/components/Button";
 import { NativeDropdown as RootNativeDropdown } from "@nyc-tron/expo-controls";
 import { NativeDropdown } from "@nyc-tron/expo-controls/NativeDropdown";
-import { ContextMenu } from "@nyc-tron/expo-controls/ContextMenu";
+import { ContextMenu, NativeContextMenu as AliasNativeContextMenu } from "@nyc-tron/expo-controls/ContextMenu";
+import { NativeContextMenu } from "@nyc-tron/expo-controls/NativeContextMenu";
 import { FindReplacePopover as ExpoFindReplacePopover } from "@nyc-tron/expo-controls/FindReplacePopover";
 import { NativeActionMenu } from "@nyc-tron/expo-controls/NativeActionMenu";
 import { NativePopover } from "@nyc-tron/expo-controls/NativePopover";
@@ -115,6 +117,15 @@ function Catalog() {
     <ToastProvider viewport={false}>
 
     <Entry id="Card"><Card><Text {...{ className: "text-text" }}>Card body</Text></Card><RootCard><Text {...{ className: "text-text" }}>Root Card body</Text></RootCard></Entry>
+    {/* RailLayout is the new name of NavigationShell; both names render the same component. */}
+    <Entry id="RailLayout">
+      {[RailLayout, RootRailLayout].map((Layout, index) => <View key={index} style={{ height: 160 }}>
+        <Layout edge="right" rail={<NavigationRail edge="right" label={index ? "Root layout sections" : "Layout sections"}
+          items={[{ id: "library", label: index ? "Root layout library" : "Layout library" }, { id: "editor", label: index ? "Root layout editor" : "Layout editor" }]}
+          selectedId={s.rail} onSelectionChange={rail => set({ rail })}/>}>
+          <Text {...{ className: "text-text" }}>{`Layout section: ${s.rail}`}</Text>
+        </Layout></View>)}
+    </Entry>
     <Entry id="NavigationShell">
       {[NavigationShell, RootShell].map((Shell, index) => <View key={index} style={{ height: 160 }}>
         <Shell edge="left" rail={<NavigationRail edge="left" label={index ? "Root sections" : "Sections"}
@@ -180,6 +191,8 @@ function Catalog() {
     <Entry id="HistoryPanel"><HistoryPanel documentId="doc" revision="1" cursor={s.cursor} onJump={jump => set({ cursor: typeof jump === "number" ? jump : (jump as { cursor: number }).cursor })}
       entries={[{ id: "h1", label: "Typed title" }, { id: "h2", label: "Bolded heading" }]}/></Entry>
     <Entry id="InspectorSearch"><InspectorSearch query={s.query} onQueryChange={query => set({ query })}/></Entry>
+    {/* NumericScrubField is the older name of PrecisionScrubber. */}
+    <Entry id="NumericScrubField"><NumericScrubField label="Layer opacity" value={40} min={0} max={100} step={1} unit="%" onCommit={value => log(`scrub ${value}`)}/></Entry>
     <Entry id="MenuButton"><MenuButton label="More actions" items={[{ id: "dup", label: "Duplicate" }, { id: "del", label: "Delete", danger: true }]}
       onSelect={item => log(`menu ${typeof item === "string" ? item : item.id}`)}><Text {...{ className: "text-text" }}>More</Text></MenuButton></Entry>
     <Entry id="ToastAndProgress"><ToastAndProgress scope="catalog" onDismissToast={noop} onJobAction={(id, action) => log(`job ${id} ${action}`)}
@@ -196,6 +209,10 @@ function Catalog() {
     </Entry>
     <Entry id="ContextMenu"><ContextMenu accessibilityLabel="Photo actions" actions={[{ id: "share", title: "Share" }]} onAction={id => log(`context ${id}`)}>
       <Text {...{ className: "text-text" }}>Right-click this photo</Text></ContextMenu></Entry>
+    {/* NativeContextMenu is the new name of the expo-controls ContextMenu. */}
+    <Entry id="NativeContextMenu">{[NativeContextMenu, AliasNativeContextMenu].map((Menu, index) =>
+      <Menu key={index} accessibilityLabel={index ? "Clip actions" : "Layer actions"} actions={[{ id: "copy", title: "Copy" }]} onAction={id => log(`native context ${id}`)}>
+        <Text {...{ className: "text-text" }}>{index ? "Right-click this clip" : "Right-click this layer"}</Text></Menu>)}</Entry>
     <Entry id="ExpoFindReplacePopover"><ExpoFindReplacePopover open={s.expoFindOpen} onOpenChange={expoFindOpen => set({ expoFindOpen })} trigger={<Text {...{ className: "text-text" }}>Find in note</Text>}
       document={{ id: "doc", revision: "1" }} onFind={() => ({ token: "t", total: 0, matches: [] })} onNavigate={noop} onReplace={noop}/></Entry>
     <Entry id="NativeActionMenu"><NativeActionMenu accessibilityLabel="Row actions" actions={[{ id: "archive", title: "Archive" }]} onAction={id => log(`action ${id}`)}

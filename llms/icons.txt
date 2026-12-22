@@ -31,7 +31,7 @@ Props:
 - `renderRive?: ((inputs: { name: string; selected: boolean; disabled: boolean; loading: boolean; pressed: boolean; hovered: boolean; status: "idle" | "success" | "error" | "recording"; color: string; size: number; reducedMotion: boolean; artboard: "ForgeIcon"; stateMachine: "ForgeIconStates"; }) => ReactNode) | undefined`
 - `selected?: boolean | undefined`
 - `selectedColor?: string | undefined`
-- `size?: number | ForgeIconSize | undefined`
+- `size?: number | TronIconSize | undefined`
 - `status?: "idle" | "success" | "error" | "recording" | undefined`
 - `successColor?: string | undefined`
 - `testID?: string | undefined`
@@ -87,7 +87,7 @@ Props:
 - `renderRive?: ((inputs: { name: string; selected: boolean; disabled: boolean; loading: boolean; pressed: boolean; hovered: boolean; status: "idle" | "success" | "error" | "recording"; color: string; size: number; reducedMotion: boolean; artboard: "ForgeIcon"; stateMachine: "ForgeIconStates"; }) => ReactNode) | undefined`
 - `selected?: boolean | undefined`
 - `selectedColor?: string | undefined`
-- `size?: number | ForgeIconSize | undefined`
+- `size?: number | TronIconSize | undefined`
 - `status?: "idle" | "success" | "error" | "recording" | undefined`
 - `successColor?: string | undefined`
 - `testID?: string | undefined`
@@ -144,7 +144,7 @@ Props:
 - `renderRive?: ((inputs: { name: string; selected: boolean; disabled: boolean; loading: boolean; pressed: boolean; hovered: boolean; status: "idle" | "success" | "error" | "recording"; color: string; size: number; reducedMotion: boolean; artboard: "ForgeIcon"; stateMachine: "ForgeIconStates"; }) => ReactNode) | undefined`
 - `selected?: boolean | undefined`
 - `selectedColor?: string | undefined`
-- `size?: number | ForgeIconSize | undefined`
+- `size?: number | TronIconSize | undefined`
 - `status?: "idle" | "success" | "error" | "recording" | undefined`
 - `successColor?: string | undefined`
 - `testID?: string | undefined`
@@ -200,7 +200,7 @@ Props:
 - `renderRive?: ((inputs: { name: string; selected: boolean; disabled: boolean; loading: boolean; pressed: boolean; hovered: boolean; status: "idle" | "success" | "error" | "recording"; color: string; size: number; reducedMotion: boolean; artboard: "ForgeIcon"; stateMachine: "ForgeIconStates"; }) => ReactNode) | undefined`
 - `selected?: boolean | undefined`
 - `selectedColor?: string | undefined`
-- `size?: number | ForgeIconSize | undefined`
+- `size?: number | TronIconSize | undefined`
 - `status?: "idle" | "success" | "error" | "recording" | undefined`
 - `successColor?: string | undefined`
 - `testID?: string | undefined`
@@ -257,7 +257,7 @@ Props:
 - `renderRive?: ((inputs: { name: string; selected: boolean; disabled: boolean; loading: boolean; pressed: boolean; hovered: boolean; status: "idle" | "success" | "error" | "recording"; color: string; size: number; reducedMotion: boolean; artboard: "ForgeIcon"; stateMachine: "ForgeIconStates"; }) => ReactNode) | undefined`
 - `selected?: boolean | undefined`
 - `selectedColor?: string | undefined`
-- `size?: number | ForgeIconSize | undefined`
+- `size?: number | TronIconSize | undefined`
 - `status?: "idle" | "success" | "error" | "recording" | undefined`
 - `successColor?: string | undefined`
 - `testID?: string | undefined`
@@ -313,7 +313,7 @@ Props:
 - `renderRive?: ((inputs: { name: string; selected: boolean; disabled: boolean; loading: boolean; pressed: boolean; hovered: boolean; status: "idle" | "success" | "error" | "recording"; color: string; size: number; reducedMotion: boolean; artboard: "ForgeIcon"; stateMachine: "ForgeIconStates"; }) => ReactNode) | undefined`
 - `selected?: boolean | undefined`
 - `selectedColor?: string | undefined`
-- `size?: number | ForgeIconSize | undefined`
+- `size?: number | TronIconSize | undefined`
 - `status?: "idle" | "success" | "error" | "recording" | undefined`
 - `successColor?: string | undefined`
 - `testID?: string | undefined`
@@ -370,7 +370,7 @@ Props:
 - `renderRive?: ((inputs: { name: string; selected: boolean; disabled: boolean; loading: boolean; pressed: boolean; hovered: boolean; status: "idle" | "success" | "error" | "recording"; color: string; size: number; reducedMotion: boolean; artboard: "ForgeIcon"; stateMachine: "ForgeIconStates"; }) => ReactNode) | undefined`
 - `selected?: boolean | undefined`
 - `selectedColor?: string | undefined`
-- `size?: number | ForgeIconSize | undefined`
+- `size?: number | TronIconSize | undefined`
 - `status?: "idle" | "success" | "error" | "recording" | undefined`
 - `successColor?: string | undefined`
 - `testID?: string | undefined`
@@ -426,7 +426,7 @@ Props:
 - `renderRive?: ((inputs: { name: string; selected: boolean; disabled: boolean; loading: boolean; pressed: boolean; hovered: boolean; status: "idle" | "success" | "error" | "recording"; color: string; size: number; reducedMotion: boolean; artboard: "ForgeIcon"; stateMachine: "ForgeIconStates"; }) => ReactNode) | undefined`
 - `selected?: boolean | undefined`
 - `selectedColor?: string | undefined`
-- `size?: number | ForgeIconSize | undefined`
+- `size?: number | TronIconSize | undefined`
 - `status?: "idle" | "success" | "error" | "recording" | undefined`
 - `successColor?: string | undefined`
 - `testID?: string | undefined`
