@@ -35,8 +35,16 @@ test('every current component export is inventoried across workspace and desktop
     assert.equal(review.status, 'confirmed');
     assert.equal(m.ownerConfirmation, 'confirmed');
     assert.ok(m.components.every(e => e.ownerConfirmation === 'confirmed' && e.stability === (review.approval.labels[e.id] ?? (review.v2PreviewScope?.exports.includes(e.id) ? 'preview' : undefined))));
-    assert.deepEqual(Object.keys(review.approval.labels).sort(), m.components.map(e => e.id).sort());
+    // Owner labels plus the v2 preview scope cover every export exactly once;
+    // v2-only exports start in preview, everything the owner labelled is stable.
+    const previewIds = review.v2PreviewScope?.exports ?? [];
+    assert.deepEqual([...Object.keys(review.approval.labels), ...previewIds].sort(), m.components.map(e => e.id).sort());
     for (const entry of m.components) {
+      if (previewIds.includes(entry.id)) {
+        assert.equal(entry.stability, 'preview', entry.id);
+        assert.match(entry.stabilityReason, /v2-only export starts in preview/, entry.id);
+        continue;
+      }
       assert.equal(entry.stability, 'stable', entry.id);
       assert.match(entry.stabilityReason, /semantic versioning/, entry.id);
     }

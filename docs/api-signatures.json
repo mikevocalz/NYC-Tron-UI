@@ -1765,10 +1765,10 @@
           },
           "symbols": {
             "ForgeIcon": [
-              "@nyc-tron/icons/dist/TronIcon.d.ts#ForgeIcon"
+              "@nyc-tron/icons/dist/TronIcon.d.ts#TronIcon"
             ],
             "ForgeIconButton": [
-              "@nyc-tron/icons/dist/TronIcon.d.ts#ForgeIconButton"
+              "@nyc-tron/icons/dist/TronIcon.d.ts#TronIconButton"
             ],
             "TronIcon": [
               "@nyc-tron/icons/dist/TronIcon.d.ts#TronIcon"
@@ -1873,10 +1873,10 @@
           },
           "symbols": {
             "ForgeIcon": [
-              "@nyc-tron/icons/dist/TronIcon.d.ts#ForgeIcon"
+              "@nyc-tron/icons/dist/TronIcon.d.ts#TronIcon"
             ],
             "ForgeIconButton": [
-              "@nyc-tron/icons/dist/TronIcon.d.ts#ForgeIconButton"
+              "@nyc-tron/icons/dist/TronIcon.d.ts#TronIconButton"
             ],
             "TronIcon": [
               "@nyc-tron/icons/dist/TronIcon.d.ts#TronIcon"
@@ -6965,10 +6965,10 @@
           },
           "symbols": {
             "NumericScrubField": [
-              "@nyc-tron/ui/dist/components/shell/NumericScrubField.d.ts#NumericScrubField"
+              "@nyc-tron/ui/dist/components/shell/PrecisionScrubber.d.ts#PrecisionScrubber"
             ],
             "NumericScrubFieldProps": [
-              "@nyc-tron/ui/dist/components/shell/NumericScrubField.d.ts#NumericScrubFieldProps"
+              "@nyc-tron/ui/dist/components/shell/PrecisionScrubber.d.ts#PrecisionScrubberProps"
             ]
           }
         }
@@ -10702,22 +10702,6 @@
         "@nyc-tron/ui/dist/components/shell/keyboard-map.d.ts#KeyboardMap",
         "@nyc-tron/ui/dist/components/shell/keyboard-map.d.ts#KeyboardMapEntry",
         "@nyc-tron/ui/dist/components/shell/shortcut-model.d.ts#KeyChord"
-      ]
-    },
-    "@nyc-tron/icons/dist/TronIcon.d.ts#ForgeIcon": {
-      "signatures": [
-        "export declare const ForgeIcon: typeof TronIcon;"
-      ],
-      "references": [
-        "@nyc-tron/icons/dist/TronIcon.d.ts#TronIcon"
-      ]
-    },
-    "@nyc-tron/icons/dist/TronIcon.d.ts#ForgeIconButton": {
-      "signatures": [
-        "export declare const ForgeIconButton: typeof TronIconButton;"
-      ],
-      "references": [
-        "@nyc-tron/icons/dist/TronIcon.d.ts#TronIconButton"
       ]
     },
     "@nyc-tron/icons/dist/TronIcon.d.ts#TronIcon": {
@@ -18110,22 +18094,6 @@
         "react-native@0.89.1/types_generated/Libraries/Components/Pressable/Pressable.d.ts#$$Pressable",
         "react-native@0.89.1/types_generated/Libraries/Components/Pressable/Pressable.d.ts#PressableProps",
         "typescript@6.0.3/lib/lib.es5.d.ts#Omit"
-      ]
-    },
-    "@nyc-tron/ui/dist/components/shell/NumericScrubField.d.ts#NumericScrubField": {
-      "signatures": [
-        "export declare const NumericScrubField: typeof PrecisionScrubber;"
-      ],
-      "references": [
-        "@nyc-tron/ui/dist/components/shell/PrecisionScrubber.d.ts#PrecisionScrubber"
-      ]
-    },
-    "@nyc-tron/ui/dist/components/shell/NumericScrubField.d.ts#NumericScrubFieldProps": {
-      "signatures": [
-        "export type NumericScrubFieldProps = PrecisionScrubberProps;"
-      ],
-      "references": [
-        "@nyc-tron/ui/dist/components/shell/PrecisionScrubber.d.ts#PrecisionScrubberProps"
       ]
     },
     "@nyc-tron/ui/dist/components/shell/PaneSplitter.d.ts#PaneSplitter": {

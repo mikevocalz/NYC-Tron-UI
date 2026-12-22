@@ -3,10 +3,12 @@
  * component: bounded numeric entry, pointer precision modes, cancellation,
  * screen-reader adjustment and one async-aware commit boundary.
  */
-import {PrecisionScrubber} from "./PrecisionScrubber.tsx";
-import type {PrecisionScrubberProps} from "./PrecisionScrubber.tsx";
-
-/** @deprecated Use `PrecisionScrubber` from `@nyc-tron/ui/components/shell/PrecisionScrubber`. Same component. */
-export const NumericScrubField:typeof PrecisionScrubber=PrecisionScrubber;
-/** @deprecated Use `PrecisionScrubberProps`. */
-export type NumericScrubFieldProps=PrecisionScrubberProps;
+// Re-exported, not redeclared: NumericScrubField keeps PrecisionScrubber's declaration identity.
+export {
+  /** @deprecated Use `PrecisionScrubber` from `@nyc-tron/ui/components/shell/PrecisionScrubber`. Same component. */
+  PrecisionScrubber as NumericScrubField,
+} from "./PrecisionScrubber.tsx";
+export type {
+  /** @deprecated Use `PrecisionScrubberProps`. */
+  PrecisionScrubberProps as NumericScrubFieldProps,
+} from "./PrecisionScrubber.tsx";

@@ -29,7 +29,8 @@ test("ForgeIcon names are deprecated aliases of the Tron components",async()=>{
  assert.equal(legacy.ForgeIconButton,main.TronIconButton);
  const fs=await import("node:fs");
  const dts=fs.readFileSync(new URL("../src/TronIcon.d.ts",import.meta.url),"utf8");
- assert.match(dts,/@deprecated Use `TronIcon`[^]*ForgeIcon: typeof TronIcon/);
+ assert.match(dts,/@deprecated Use `TronIcon`\. Same component\.\s*\*\/\s*TronIcon as ForgeIcon,/);
+ assert.match(dts,/@deprecated Use `TronIconButton`\. Same component\.\s*\*\/\s*TronIconButton as ForgeIconButton,/);
  const index=fs.readFileSync(new URL("../src/index.d.ts",import.meta.url),"utf8");
  for(const name of ["Variant","State","Size","Options","Presentation"])
    assert.match(index,new RegExp("@deprecated Use `TronIcon"+name+"`\\.\\s*\\*/\\s*export (type|interface) ForgeIcon"+name),name);

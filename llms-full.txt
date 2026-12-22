@@ -6641,6 +6641,7 @@ import { NumericScrubField } from "@nyc-tron/ui/components/shell/NumericScrubFie
 - Package: `@nyc-tron/ui`; category: general components
 - Stability: stable (owner-confirmed)
 - Platforms: not verified: ios, android, web, macos, windows, visionos, quest, pico (desktop measurements: docs/desktop-support.json)
+- Also exported as: `@nyc-tron/ui/components/shell/PrecisionScrubber#PrecisionScrubber`
 
 Props:
 - `accentColor?: string | undefined`
@@ -6690,6 +6691,7 @@ export default function Example() {
 Accessibility:
 - Provide a meaningful accessible name for interactive content. Preserve focus order, text scaling and reduced-motion preferences.
 - The platform table records measured support, not screen-reader speech or physical input acceptance.
+- Source-declared roles: adjustable, button. Verify the active role, name and value in the mounted host; source inspection is not assistive-technology output.
 - Keep the visible label associated with the control. Announce value and validation changes; offer a keyboard or non-drag alternative.
 
 ## PaneSplitter (@nyc-tron/ui/components/shell/PaneSplitter)
@@ -6765,6 +6767,7 @@ import { PrecisionScrubber } from "@nyc-tron/ui/components/shell/PrecisionScrubb
 - Package: `@nyc-tron/ui`; category: general components
 - Stability: stable (owner-confirmed)
 - Platforms: not verified: ios, android, web, macos, windows, visionos, quest, pico
+- Also exported as: `@nyc-tron/ui/components/shell/NumericScrubField#NumericScrubField`
 
 Props:
 - `accentColor?: string | undefined`
@@ -8431,7 +8434,7 @@ import { ForgeIcon } from "@nyc-tron/icons/native";
 - Package: `@nyc-tron/icons`; category: general components
 - Stability: stable (owner-confirmed)
 - Platforms: not verified: ios, android, web, macos, windows, visionos, quest, pico
-- Also exported as: `@nyc-tron/icons/web#ForgeIcon`
+- Also exported as: `@nyc-tron/icons/native#TronIcon`, `@nyc-tron/icons/web#ForgeIcon`, `@nyc-tron/icons/web#TronIcon`
 
 Props:
 - `accessibilityLabel?: string | undefined`
@@ -8485,7 +8488,7 @@ import { ForgeIconButton } from "@nyc-tron/icons/native";
 - Package: `@nyc-tron/icons`; category: general components
 - Stability: stable (owner-confirmed)
 - Platforms: not verified: ios, android, web, macos, windows, visionos, quest, pico
-- Also exported as: `@nyc-tron/icons/web#ForgeIconButton`
+- Also exported as: `@nyc-tron/icons/native#TronIconButton`, `@nyc-tron/icons/web#ForgeIconButton`, `@nyc-tron/icons/web#TronIconButton`
 
 Props:
 - `accessibilityLabel?: string | undefined`
@@ -8544,7 +8547,7 @@ import { TronIcon } from "@nyc-tron/icons/native";
 - Package: `@nyc-tron/icons`; category: general components
 - Stability: stable (owner-confirmed)
 - Platforms: not verified: ios, android, web, macos, windows, visionos, quest, pico
-- Also exported as: `@nyc-tron/icons/web#TronIcon`
+- Also exported as: `@nyc-tron/icons/native#ForgeIcon`, `@nyc-tron/icons/web#ForgeIcon`, `@nyc-tron/icons/web#TronIcon`
 
 Props:
 - `accessibilityLabel?: string | undefined`
@@ -8598,7 +8601,7 @@ import { TronIconButton } from "@nyc-tron/icons/native";
 - Package: `@nyc-tron/icons`; category: general components
 - Stability: stable (owner-confirmed)
 - Platforms: not verified: ios, android, web, macos, windows, visionos, quest, pico
-- Also exported as: `@nyc-tron/icons/web#TronIconButton`
+- Also exported as: `@nyc-tron/icons/native#ForgeIconButton`, `@nyc-tron/icons/web#ForgeIconButton`, `@nyc-tron/icons/web#TronIconButton`
 
 Props:
 - `accessibilityLabel?: string | undefined`
@@ -8657,7 +8660,7 @@ import { ForgeIcon } from "@nyc-tron/icons/web";
 - Package: `@nyc-tron/icons`; category: general components
 - Stability: stable (owner-confirmed)
 - Platforms: not verified: ios, android, web, macos, windows, visionos, quest, pico
-- Also exported as: `@nyc-tron/icons/native#ForgeIcon`
+- Also exported as: `@nyc-tron/icons/native#ForgeIcon`, `@nyc-tron/icons/native#TronIcon`, `@nyc-tron/icons/web#TronIcon`
 
 Props:
 - `accessibilityLabel?: string | undefined`
@@ -8711,7 +8714,7 @@ import { ForgeIconButton } from "@nyc-tron/icons/web";
 - Package: `@nyc-tron/icons`; category: general components
 - Stability: stable (owner-confirmed)
 - Platforms: not verified: ios, android, web, macos, windows, visionos, quest, pico
-- Also exported as: `@nyc-tron/icons/native#ForgeIconButton`
+- Also exported as: `@nyc-tron/icons/native#ForgeIconButton`, `@nyc-tron/icons/native#TronIconButton`, `@nyc-tron/icons/web#TronIconButton`
 
 Props:
 - `accessibilityLabel?: string | undefined`
@@ -8770,7 +8773,7 @@ import { TronIcon } from "@nyc-tron/icons/web";
 - Package: `@nyc-tron/icons`; category: general components
 - Stability: stable (owner-confirmed)
 - Platforms: not verified: ios, android, web, macos, windows, visionos, quest, pico
-- Also exported as: `@nyc-tron/icons/native#TronIcon`
+- Also exported as: `@nyc-tron/icons/native#ForgeIcon`, `@nyc-tron/icons/native#TronIcon`, `@nyc-tron/icons/web#ForgeIcon`
 
 Props:
 - `accessibilityLabel?: string | undefined`
@@ -8824,7 +8827,7 @@ import { TronIconButton } from "@nyc-tron/icons/web";
 - Package: `@nyc-tron/icons`; category: general components
 - Stability: stable (owner-confirmed)
 - Platforms: not verified: ios, android, web, macos, windows, visionos, quest, pico
-- Also exported as: `@nyc-tron/icons/native#TronIconButton`
+- Also exported as: `@nyc-tron/icons/native#ForgeIconButton`, `@nyc-tron/icons/native#TronIconButton`, `@nyc-tron/icons/web#ForgeIconButton`
 
 Props:
 - `accessibilityLabel?: string | undefined`

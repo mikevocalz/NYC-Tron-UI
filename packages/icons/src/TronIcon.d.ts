@@ -35,7 +35,10 @@ export interface TronIconButtonProps extends TronIconProps {
 }
 export declare function TronIcon(props: TronIconProps): ReactNode;
 export declare function TronIconButton(props: TronIconButtonProps): ReactNode;
-/** @deprecated Use `TronIcon`. Same component. */
-export declare const ForgeIcon: typeof TronIcon;
-/** @deprecated Use `TronIconButton`. Same component. */
-export declare const ForgeIconButton: typeof TronIconButton;
+// Re-exported, not redeclared: the old names keep TronIcon's declaration identity.
+export {
+  /** @deprecated Use `TronIcon`. Same component. */
+  TronIcon as ForgeIcon,
+  /** @deprecated Use `TronIconButton`. Same component. */
+  TronIconButton as ForgeIconButton,
+};

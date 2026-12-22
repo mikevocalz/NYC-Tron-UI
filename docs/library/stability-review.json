@@ -224,7 +224,7 @@
   },
   "note": "Stable: Button, Card and TextField in @nyc-tron/ui (root and direct import of each, six exports). Every other component export is preview, including NavigationRail and NavigationShell, which the proposal had listed as stable. This label decision is separate from archive distribution approval.",
   "v2PreviewScope": {
-    "proposalSha256": "be4f48193f47e352a32ccac6afc5279a0b62fc708ded94b7dd633710394ec5f7",
+    "proposalSha256": "4fb7effb78f9800ea8dd989f0af68844edc64872d8dc9e572ea66c5f87289bcc",
     "exports": [
       "@nyc-tron/expo-controls/ContextMenu#NativeContextMenu",
       "@nyc-tron/expo-controls/NativeContextMenu#NativeContextMenu",

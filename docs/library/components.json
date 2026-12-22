@@ -50,7 +50,7 @@
   "inputs": [
     {
       "path": "docs/api-signatures.json",
-      "sha256": "6af721c034f4ee249636e287489a3734be684232fe4a57bfe813744b3e7c9f5d"
+      "sha256": "1be4ee4a0c7be219924e39eabfffa3765357628cf02ef1182f400e93368945f7"
     },
     {
       "path": "docs/api-signatures-windows.json",
@@ -73,7 +73,7 @@
     "packageCount": 21,
     "publicSymbolExportCount": 1940,
     "componentCount": 218,
-    "declarationIdentityCount": 198,
+    "declarationIdentityCount": 195,
     "proposedStable": 10,
     "proposedPreview": 208,
     "proposedStableIdentityCount": 5
@@ -1071,17 +1071,19 @@
       "ownerConfirmation": "confirmed",
       "stabilityReason": "The declared API follows semantic versioning. Platform support requires separate release evidence.",
       "declarationIdentities": [
-        "@nyc-tron/icons/dist/TronIcon.d.ts#ForgeIcon"
+        "@nyc-tron/icons/dist/TronIcon.d.ts#TronIcon"
       ],
       "variants": [
         {
           "target": "./dist/TronIcon.d.ts",
           "snapshot": "docs/api-signatures.json",
-          "declarationIdentity": "@nyc-tron/icons/dist/TronIcon.d.ts#ForgeIcon"
+          "declarationIdentity": "@nyc-tron/icons/dist/TronIcon.d.ts#TronIcon"
         }
       ],
       "aliases": [
-        "@nyc-tron/icons/web#ForgeIcon"
+        "@nyc-tron/icons/native#TronIcon",
+        "@nyc-tron/icons/web#ForgeIcon",
+        "@nyc-tron/icons/web#TronIcon"
       ],
       "platforms": {
         "ios": {
@@ -1112,7 +1114,7 @@
       "evidence": [
         {
           "path": "docs/api-signatures.json",
-          "declaration": "@nyc-tron/icons/dist/TronIcon.d.ts#ForgeIcon",
+          "declaration": "@nyc-tron/icons/dist/TronIcon.d.ts#TronIcon",
           "kind": "public declaration snapshot; not runtime acceptance"
         }
       ]
@@ -1129,17 +1131,19 @@
       "ownerConfirmation": "confirmed",
       "stabilityReason": "The declared API follows semantic versioning. Platform support requires separate release evidence.",
       "declarationIdentities": [
-        "@nyc-tron/icons/dist/TronIcon.d.ts#ForgeIconButton"
+        "@nyc-tron/icons/dist/TronIcon.d.ts#TronIconButton"
       ],
       "variants": [
         {
           "target": "./dist/TronIcon.d.ts",
           "snapshot": "docs/api-signatures.json",
-          "declarationIdentity": "@nyc-tron/icons/dist/TronIcon.d.ts#ForgeIconButton"
+          "declarationIdentity": "@nyc-tron/icons/dist/TronIcon.d.ts#TronIconButton"
         }
       ],
       "aliases": [
-        "@nyc-tron/icons/web#ForgeIconButton"
+        "@nyc-tron/icons/native#TronIconButton",
+        "@nyc-tron/icons/web#ForgeIconButton",
+        "@nyc-tron/icons/web#TronIconButton"
       ],
       "platforms": {
         "ios": {
@@ -1170,7 +1174,7 @@
       "evidence": [
         {
           "path": "docs/api-signatures.json",
-          "declaration": "@nyc-tron/icons/dist/TronIcon.d.ts#ForgeIconButton",
+          "declaration": "@nyc-tron/icons/dist/TronIcon.d.ts#TronIconButton",
           "kind": "public declaration snapshot; not runtime acceptance"
         }
       ]
@@ -1197,6 +1201,8 @@
         }
       ],
       "aliases": [
+        "@nyc-tron/icons/native#ForgeIcon",
+        "@nyc-tron/icons/web#ForgeIcon",
         "@nyc-tron/icons/web#TronIcon"
       ],
       "platforms": {
@@ -1255,6 +1261,8 @@
         }
       ],
       "aliases": [
+        "@nyc-tron/icons/native#ForgeIconButton",
+        "@nyc-tron/icons/web#ForgeIconButton",
         "@nyc-tron/icons/web#TronIconButton"
       ],
       "platforms": {
@@ -1303,17 +1311,19 @@
       "ownerConfirmation": "confirmed",
       "stabilityReason": "The declared API follows semantic versioning. Platform support requires separate release evidence.",
       "declarationIdentities": [
-        "@nyc-tron/icons/dist/TronIcon.d.ts#ForgeIcon"
+        "@nyc-tron/icons/dist/TronIcon.d.ts#TronIcon"
       ],
       "variants": [
         {
           "target": "./dist/TronIcon.d.ts",
           "snapshot": "docs/api-signatures.json",
-          "declarationIdentity": "@nyc-tron/icons/dist/TronIcon.d.ts#ForgeIcon"
+          "declarationIdentity": "@nyc-tron/icons/dist/TronIcon.d.ts#TronIcon"
         }
       ],
       "aliases": [
-        "@nyc-tron/icons/native#ForgeIcon"
+        "@nyc-tron/icons/native#ForgeIcon",
+        "@nyc-tron/icons/native#TronIcon",
+        "@nyc-tron/icons/web#TronIcon"
       ],
       "platforms": {
         "ios": {
@@ -1344,7 +1354,7 @@
       "evidence": [
         {
           "path": "docs/api-signatures.json",
-          "declaration": "@nyc-tron/icons/dist/TronIcon.d.ts#ForgeIcon",
+          "declaration": "@nyc-tron/icons/dist/TronIcon.d.ts#TronIcon",
           "kind": "public declaration snapshot; not runtime acceptance"
         }
       ]
@@ -1361,17 +1371,19 @@
       "ownerConfirmation": "confirmed",
       "stabilityReason": "The declared API follows semantic versioning. Platform support requires separate release evidence.",
       "declarationIdentities": [
-        "@nyc-tron/icons/dist/TronIcon.d.ts#ForgeIconButton"
+        "@nyc-tron/icons/dist/TronIcon.d.ts#TronIconButton"
       ],
       "variants": [
         {
           "target": "./dist/TronIcon.d.ts",
           "snapshot": "docs/api-signatures.json",
-          "declarationIdentity": "@nyc-tron/icons/dist/TronIcon.d.ts#ForgeIconButton"
+          "declarationIdentity": "@nyc-tron/icons/dist/TronIcon.d.ts#TronIconButton"
         }
       ],
       "aliases": [
-        "@nyc-tron/icons/native#ForgeIconButton"
+        "@nyc-tron/icons/native#ForgeIconButton",
+        "@nyc-tron/icons/native#TronIconButton",
+        "@nyc-tron/icons/web#TronIconButton"
       ],
       "platforms": {
         "ios": {
@@ -1402,7 +1414,7 @@
       "evidence": [
         {
           "path": "docs/api-signatures.json",
-          "declaration": "@nyc-tron/icons/dist/TronIcon.d.ts#ForgeIconButton",
+          "declaration": "@nyc-tron/icons/dist/TronIcon.d.ts#TronIconButton",
           "kind": "public declaration snapshot; not runtime acceptance"
         }
       ]
@@ -1429,7 +1441,9 @@
         }
       ],
       "aliases": [
-        "@nyc-tron/icons/native#TronIcon"
+        "@nyc-tron/icons/native#ForgeIcon",
+        "@nyc-tron/icons/native#TronIcon",
+        "@nyc-tron/icons/web#ForgeIcon"
       ],
       "platforms": {
         "ios": {
@@ -1487,7 +1501,9 @@
         }
       ],
       "aliases": [
-        "@nyc-tron/icons/native#TronIconButton"
+        "@nyc-tron/icons/native#ForgeIconButton",
+        "@nyc-tron/icons/native#TronIconButton",
+        "@nyc-tron/icons/web#ForgeIconButton"
       ],
       "platforms": {
         "ios": {
@@ -12073,16 +12089,18 @@
       "ownerConfirmation": "confirmed",
       "stabilityReason": "The declared API follows semantic versioning. Platform support requires separate release evidence.",
       "declarationIdentities": [
-        "@nyc-tron/ui/dist/components/shell/NumericScrubField.d.ts#NumericScrubField"
+        "@nyc-tron/ui/dist/components/shell/PrecisionScrubber.d.ts#PrecisionScrubber"
       ],
       "variants": [
         {
           "target": "./dist/components/shell/NumericScrubField.d.ts",
           "snapshot": "docs/api-signatures.json",
-          "declarationIdentity": "@nyc-tron/ui/dist/components/shell/NumericScrubField.d.ts#NumericScrubField"
+          "declarationIdentity": "@nyc-tron/ui/dist/components/shell/PrecisionScrubber.d.ts#PrecisionScrubber"
         }
       ],
-      "aliases": [],
+      "aliases": [
+        "@nyc-tron/ui/components/shell/PrecisionScrubber#PrecisionScrubber"
+      ],
       "platforms": {
         "ios": {
           "status": "not verified"
@@ -12140,7 +12158,7 @@
       "evidence": [
         {
           "path": "docs/api-signatures.json",
-          "declaration": "@nyc-tron/ui/dist/components/shell/NumericScrubField.d.ts#NumericScrubField",
+          "declaration": "@nyc-tron/ui/dist/components/shell/PrecisionScrubber.d.ts#PrecisionScrubber",
           "kind": "public declaration snapshot; not runtime acceptance"
         }
       ]
@@ -12240,7 +12258,9 @@
           "declarationIdentity": "@nyc-tron/ui/dist/components/shell/PrecisionScrubber.d.ts#PrecisionScrubber"
         }
       ],
-      "aliases": [],
+      "aliases": [
+        "@nyc-tron/ui/components/shell/NumericScrubField#NumericScrubField"
+      ],
       "platforms": {
         "ios": {
           "status": "not verified"
@@ -21068,13 +21088,6 @@
       ]
     },
     {
-      "declarationIdentity": "@nyc-tron/ui/dist/components/shell/NumericScrubField.d.ts#NumericScrubFieldProps",
-      "reason": "type-only declaration",
-      "exports": [
-        "@nyc-tron/ui/components/shell/NumericScrubField#NumericScrubFieldProps"
-      ]
-    },
-    {
       "declarationIdentity": "@nyc-tron/ui/dist/components/shell/PaneSplitter.d.ts#PaneSplitterProps",
       "reason": "type-only declaration",
       "exports": [
@@ -21085,6 +21098,7 @@
       "declarationIdentity": "@nyc-tron/ui/dist/components/shell/PrecisionScrubber.d.ts#PrecisionScrubberProps",
       "reason": "type-only declaration",
       "exports": [
+        "@nyc-tron/ui/components/shell/NumericScrubField#NumericScrubFieldProps",
         "@nyc-tron/ui/components/shell/PrecisionScrubber#PrecisionScrubberProps"
       ]
     },
@@ -23355,7 +23369,7 @@
   "stabilityReview": {
     "reviewer": "mikevocalz",
     "decision": "2026-12-20 owner direction for NYC-Tron UI v2: all public component imports have a stable API contract. Platform verification and distribution approval remain separate.",
-    "proposalSha256": "be4f48193f47e352a32ccac6afc5279a0b62fc708ded94b7dd633710394ec5f7",
+    "proposalSha256": "4fb7effb78f9800ea8dd989f0af68844edc64872d8dc9e572ea66c5f87289bcc",
     "inheritedProposalSha256": "a20389f356308e845039fedb014d9bfe10c283a7d347f1943ad456bc81501cb1"
   }
 }

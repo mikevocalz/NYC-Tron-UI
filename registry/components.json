@@ -14,7 +14,7 @@
   "inputs": [
     {
       "path": "docs/library/components.json",
-      "sha256": "f9ec8d7fe72d43c78e5e3ced8320379115ae7cef9877a6af43240273daac5643"
+      "sha256": "34b55685b60c59e5cf471eebb469f007162a89208d7af7229b620de38b4a01a4"
     }
   ],
   "ownerConfirmation": "confirmed",
@@ -2508,7 +2508,9 @@
       "preferred": true,
       "preferredId": null,
       "aliases": [
-        "@nyc-tron/icons/web#ForgeIcon"
+        "@nyc-tron/icons/native#TronIcon",
+        "@nyc-tron/icons/web#ForgeIcon",
+        "@nyc-tron/icons/web#TronIcon"
       ],
       "category": "general components",
       "group": "icons",
@@ -2630,7 +2632,7 @@
       },
       "otherContracts": [],
       "signatures": [
-        "export declare const ForgeIcon: typeof TronIcon;"
+        "export declare function TronIcon(props: TronIconProps): ReactNode;"
       ],
       "example": {
         "status": "platform example; runtime verification pending",
@@ -2643,7 +2645,7 @@
         "Mark decorative graphics hidden; give meaningful graphics an accessible text alternative."
       ],
       "declarationIdentities": [
-        "@nyc-tron/icons/dist/TronIcon.d.ts#ForgeIcon"
+        "@nyc-tron/icons/dist/TronIcon.d.ts#TronIcon"
       ]
     },
     {
@@ -2658,7 +2660,9 @@
       "preferred": true,
       "preferredId": null,
       "aliases": [
-        "@nyc-tron/icons/web#ForgeIconButton"
+        "@nyc-tron/icons/native#TronIconButton",
+        "@nyc-tron/icons/web#ForgeIconButton",
+        "@nyc-tron/icons/web#TronIconButton"
       ],
       "category": "general components",
       "group": "icons",
@@ -2790,7 +2794,7 @@
       },
       "otherContracts": [],
       "signatures": [
-        "export declare const ForgeIconButton: typeof TronIconButton;"
+        "export declare function TronIconButton(props: TronIconButtonProps): ReactNode;"
       ],
       "example": {
         "status": "platform example; runtime verification pending",
@@ -2804,7 +2808,7 @@
         "Mark decorative graphics hidden; give meaningful graphics an accessible text alternative."
       ],
       "declarationIdentities": [
-        "@nyc-tron/icons/dist/TronIcon.d.ts#ForgeIconButton"
+        "@nyc-tron/icons/dist/TronIcon.d.ts#TronIconButton"
       ]
     },
     {
@@ -2819,6 +2823,8 @@
       "preferred": true,
       "preferredId": null,
       "aliases": [
+        "@nyc-tron/icons/native#ForgeIcon",
+        "@nyc-tron/icons/web#ForgeIcon",
         "@nyc-tron/icons/web#TronIcon"
       ],
       "category": "general components",
@@ -2969,6 +2975,8 @@
       "preferred": true,
       "preferredId": null,
       "aliases": [
+        "@nyc-tron/icons/native#ForgeIconButton",
+        "@nyc-tron/icons/web#ForgeIconButton",
         "@nyc-tron/icons/web#TronIconButton"
       ],
       "category": "general components",
@@ -3130,7 +3138,9 @@
       "preferred": true,
       "preferredId": null,
       "aliases": [
-        "@nyc-tron/icons/native#ForgeIcon"
+        "@nyc-tron/icons/native#ForgeIcon",
+        "@nyc-tron/icons/native#TronIcon",
+        "@nyc-tron/icons/web#TronIcon"
       ],
       "category": "general components",
       "group": "icons",
@@ -3252,7 +3262,7 @@
       },
       "otherContracts": [],
       "signatures": [
-        "export declare const ForgeIcon: typeof TronIcon;"
+        "export declare function TronIcon(props: TronIconProps): ReactNode;"
       ],
       "example": {
         "status": "platform example; runtime verification pending",
@@ -3265,7 +3275,7 @@
         "Mark decorative graphics hidden; give meaningful graphics an accessible text alternative."
       ],
       "declarationIdentities": [
-        "@nyc-tron/icons/dist/TronIcon.d.ts#ForgeIcon"
+        "@nyc-tron/icons/dist/TronIcon.d.ts#TronIcon"
       ]
     },
     {
@@ -3280,7 +3290,9 @@
       "preferred": true,
       "preferredId": null,
       "aliases": [
-        "@nyc-tron/icons/native#ForgeIconButton"
+        "@nyc-tron/icons/native#ForgeIconButton",
+        "@nyc-tron/icons/native#TronIconButton",
+        "@nyc-tron/icons/web#TronIconButton"
       ],
       "category": "general components",
       "group": "icons",
@@ -3412,7 +3424,7 @@
       },
       "otherContracts": [],
       "signatures": [
-        "export declare const ForgeIconButton: typeof TronIconButton;"
+        "export declare function TronIconButton(props: TronIconButtonProps): ReactNode;"
       ],
       "example": {
         "status": "platform example; runtime verification pending",
@@ -3426,7 +3438,7 @@
         "Mark decorative graphics hidden; give meaningful graphics an accessible text alternative."
       ],
       "declarationIdentities": [
-        "@nyc-tron/icons/dist/TronIcon.d.ts#ForgeIconButton"
+        "@nyc-tron/icons/dist/TronIcon.d.ts#TronIconButton"
       ]
     },
     {
@@ -3441,7 +3453,9 @@
       "preferred": true,
       "preferredId": null,
       "aliases": [
-        "@nyc-tron/icons/native#TronIcon"
+        "@nyc-tron/icons/native#ForgeIcon",
+        "@nyc-tron/icons/native#TronIcon",
+        "@nyc-tron/icons/web#ForgeIcon"
       ],
       "category": "general components",
       "group": "icons",
@@ -3591,7 +3605,9 @@
       "preferred": true,
       "preferredId": null,
       "aliases": [
-        "@nyc-tron/icons/native#TronIconButton"
+        "@nyc-tron/icons/native#ForgeIconButton",
+        "@nyc-tron/icons/native#TronIconButton",
+        "@nyc-tron/icons/web#ForgeIconButton"
       ],
       "category": "general components",
       "group": "icons",
@@ -22712,7 +22728,9 @@
       "import": "import { NumericScrubField } from \"@nyc-tron/ui/components/shell/NumericScrubField\";",
       "preferred": true,
       "preferredId": null,
-      "aliases": [],
+      "aliases": [
+        "@nyc-tron/ui/components/shell/PrecisionScrubber#PrecisionScrubber"
+      ],
       "category": "general components",
       "group": "ui-shell",
       "docs": "llms/ui-shell.txt",
@@ -22850,7 +22868,7 @@
       },
       "otherContracts": [],
       "signatures": [
-        "export declare const NumericScrubField: typeof PrecisionScrubber;"
+        "export declare function PrecisionScrubber({ scope, revision, ...props }: PrecisionScrubberProps): import(\"react\").JSX.Element;"
       ],
       "example": {
         "status": "platform example; runtime verification pending",
@@ -22860,10 +22878,11 @@
       "accessibility": [
         "Provide a meaningful accessible name for interactive content. Preserve focus order, text scaling and reduced-motion preferences.",
         "The platform table records measured support, not screen-reader speech or physical input acceptance.",
+        "Source-declared roles: adjustable, button. Verify the active role, name and value in the mounted host; source inspection is not assistive-technology output.",
         "Keep the visible label associated with the control. Announce value and validation changes; offer a keyboard or non-drag alternative."
       ],
       "declarationIdentities": [
-        "@nyc-tron/ui/dist/components/shell/NumericScrubField.d.ts#NumericScrubField"
+        "@nyc-tron/ui/dist/components/shell/PrecisionScrubber.d.ts#PrecisionScrubber"
       ]
     },
     {
@@ -23056,7 +23075,9 @@
       "import": "import { PrecisionScrubber } from \"@nyc-tron/ui/components/shell/PrecisionScrubber\";",
       "preferred": true,
       "preferredId": null,
-      "aliases": [],
+      "aliases": [
+        "@nyc-tron/ui/components/shell/NumericScrubField#NumericScrubField"
+      ],
       "category": "general components",
       "group": "ui-shell",
       "docs": "llms/ui-shell.txt",
