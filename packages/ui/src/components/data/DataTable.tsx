@@ -175,6 +175,12 @@ export function DataTable<T extends RowData>({
   const textClass = !unstyled ? "text-text" : undefined;
   const sortValue = (dir: false | "asc" | "desc") =>
     dir === "asc" ? "sorted ascending" : dir === "desc" ? "sorted descending" : "not sorted";
+  // Native reads the sort order as the button's value. ARIA gives a button no
+  // value (React Native Web 0.22 writes aria-valuetext, which a button may not
+  // carry), so web gives the order as the button's description.
+  const sortState = (dir: false | "asc" | "desc") => Platform.OS === "web"
+    ? { "aria-description": sortValue(dir) }
+    : { accessibilityValue: { text: sortValue(dir) } };
 
   type TableRow = (typeof rows)[number];
   const viewLabel = (row: TableRow) => getRowLinkLabel?.(row.original) ?? `View record ${row.id}`;
@@ -321,7 +327,7 @@ export function DataTable<T extends RowData>({
                   <Pressable key={header.id}
                     accessibilityRole="button"
                     accessibilityLabel={`Sort by ${labelFor(header.column.id)}`}
-                    accessibilityValue={{ text: sortValue(current) }}
+                    {...sortState(current)}
                     onPress={() => header.column.toggleSorting()}
                     {...{ className: joinClasses(
                       "min-h-11 flex-row items-center gap-2 px-3",
@@ -362,7 +368,7 @@ export function DataTable<T extends RowData>({
                   return (
                     <Pressable key={header.id} accessibilityRole={sorting ? "button" : "header"}
                       accessibilityLabel={sorting ? `Sort by ${labelFor(header.column.id)}` : labelFor(header.column.id)}
-                      accessibilityValue={sorting ? { text: sortValue(header.column.getIsSorted()) } : undefined}
+                      {...(sorting ? sortState(header.column.getIsSorted()) : {})}
                       disabled={!sorting}
                       style={{ flexGrow: visibleSpan(header), flexBasis: 0 }}
                       aria-hidden={header.isPlaceholder || undefined}
