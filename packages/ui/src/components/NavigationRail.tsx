@@ -186,7 +186,10 @@ export function NavigationRail({
           disabled={item.disabled}
           accessibilityRole="tab"
           {...(ios?{accessibilityRole:"button" as const}:null)}
-          accessibilityLabel={item.label}
+          // An expanded web rail names each tab from its visible label (WCAG
+          // 2.5.3 Label in Name; the icon is hidden). Native screen readers and
+          // the collapsed rail, which shows only an icon or initial, keep it.
+          accessibilityLabel={web&&!collapsed?undefined:item.label}
           accessibilityState={{selected:active,disabled:disabled[index]}}
           aria-selected={active}
           aria-disabled={item.disabled}

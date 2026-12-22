@@ -13,5 +13,6 @@
 - The repository no longer installs `react-native-skia` or `expo-linear-gradient` for development or the native example; nothing in it imports them. Package peer ranges and runtime dependencies are unchanged.
 - Development, example and test dependencies move to the newest patch or minor release on their current major, including Expo SDK 59.0.5, TypeScript 7.1.2, pnpm 12.30.1, Playwright 1.66.1 and React Native Windows 0.85.4. Package peer ranges are unchanged. [Support](docs/SUPPORT.md#dependency-refresh-2026-12-21) lists each version and every hold.
 - The documentation site's Storybook moves to Storybook 11 and Vite 8, and the on-device Storybook example to React Native Storybook 11, whose built-in Controls replace `@storybook/addon-ondevice-controls`. [Support](docs/SUPPORT.md#storybook-11-and-vite-8) lists the changes.
+- On the web, a pressable `ListItem`, an expanded `NavigationRail` tab and an expanded `CollapsibleDrawer` destination take their accessible name from their visible text instead of an `aria-label`, so the name contains what is shown (WCAG 2.5.3 Label in Name). iOS and Android keep the explicit label, and a collapsed rail or compact drawer keeps it everywhere.
 
 [2.0.0]: https://github.com/mikevocalz/NYC-Tron-UI/releases/tag/v2.0.0
