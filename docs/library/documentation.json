@@ -5375,9 +5375,9 @@
       "proposedStability": "preview",
       "example": "website/generated/examples/ui-inspectorsection-f2752b4055.tsx",
       "pageSha256": "b64d8d3fec288ce572cc511b14943cff52387e57b6e75c5b9b813d799633e9aa",
-      "dataSha256": "f6f18d62948465111ae2349f4a595f3e85616e6bbe892d1f295f1b6214970f7e",
+      "dataSha256": "40496d9538052f14c98777e2578110c2029b70cd7c0603c70f72111cf9ceb340",
       "pageSourceSha256": "89893576fd44d21031e7679849798e2cf9db5a2145598122cc163087e86b5caa",
-      "exampleSha256": "3b1f1f3aa8b953554af6739525025f2d333afd09ee5452e895679227171503ec",
+      "exampleSha256": "8dd9784190562701da7c344e3973966d93a8619fa6da5e444f9117c45ae6179c",
       "exampleStatus": "platform example; runtime verification pending",
       "unresolvedExampleProps": []
     },

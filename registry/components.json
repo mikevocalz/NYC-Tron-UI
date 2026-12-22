@@ -22446,7 +22446,7 @@
       ],
       "example": {
         "status": "platform example; runtime verification pending",
-        "code": "import * as React from \"react\";\nimport { Text } from \"react-native\";\nimport { InspectorSection as Component } from \"@nyc-tron/ui/components/shell/InspectorSection\";\n\n// Minimal controlled data. Connect callbacks to your app's Zustand store.\nconst props = {\n    \"children\": <Text>Example content</Text>,\n} satisfies React.ComponentProps<typeof Component>;\n\nexport default function Example() {\n  return <Component {...props} />;\n}\n",
+        "code": "import * as React from \"react\";\nimport { Text } from \"react-native\";\nimport { InspectorSection as Component } from \"@nyc-tron/ui/components/shell/InspectorSection\";\n\n// Minimal controlled data. Connect callbacks to your app's Zustand store.\nconst props = {\n    \"children\": <Text>Example content</Text>,\n    \"label\": \"Layout\",\n    \"open\": true,\n    \"onOpenChange\": () => {},\n} satisfies React.ComponentProps<typeof Component>;\n\nexport default function Example() {\n  return <Component {...props} />;\n}\n",
         "limitations": []
       },
       "accessibility": [

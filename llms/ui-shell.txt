@@ -584,6 +584,9 @@ import { InspectorSection as Component } from "@nyc-tron/ui/components/shell/Ins
 // Minimal controlled data. Connect callbacks to your app's Zustand store.
 const props = {
     "children": <Text>Example content</Text>,
+    "label": "Layout",
+    "open": true,
+    "onOpenChange": () => {},
 } satisfies React.ComponentProps<typeof Component>;
 
 export default function Example() {
