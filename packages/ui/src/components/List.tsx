@@ -72,7 +72,11 @@ export function ListItem({
     styled&&"px-3 py-2.5",styled&&selected&&"bg-primary/10 forced-colors:border-2 forced-colors:border-[Highlight]",className);
   if(!onPress)return <View {...rest} {...{className:layout}}
     {...(selected===undefined?{}:{accessibilityState:{selected}})}>{body}</View>;
-  const label=typeof children==="string"||typeof children==="number"
+  // Native screen readers hear "Title, supporting text". On the web the row is
+  // named from its own text instead (WCAG 2.5.3 Label in Name): the title and
+  // supporting lines are separate blocks, so a comma-joined aria-label never
+  // contains the visible text as checkers and speech input read it.
+  const label=Platform.OS!=="web"&&(typeof children==="string"||typeof children==="number")
     ?[String(children),supportingText].filter(Boolean).join(", "):undefined;
   return <Pressable {...rest} accessibilityRole="button" accessibilityLabel={label}
     accessibilityHint={accessibilityHint} disabled={disabled} onPress={onPress}

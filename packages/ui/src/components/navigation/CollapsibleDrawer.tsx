@@ -1,6 +1,6 @@
 import { useEffect, type ReactNode } from "react";
 import {
-  BackHandler, Pressable, ScrollView, Text, View, type ViewProps,
+  BackHandler, Platform, Pressable, ScrollView, Text, View, type ViewProps,
 } from "react-native";
 import { drawerGeometry, type DrawerMode } from "./drawer-model.ts";
 import { joinClasses } from "../styles.ts";
@@ -76,10 +76,14 @@ export function CollapsibleDrawer({
   const renderItems = (group: readonly DrawerDestination[]) =>
     group.map(item => {
       const selected = item.id === selectedId;
+      // On the web a shown label names the row from its own text (WCAG 2.5.3
+      // Label in Name); an aria-label would sit beside the glyph's visible
+      // initial. Native screen readers and the compact pane keep the label.
+      const nameFromText = Platform.OS === "web" && pane.showLabels;
       return (
         <Pressable key={item.id}
           accessibilityRole="button"
-          accessibilityLabel={item.label}
+          accessibilityLabel={nameFromText ? undefined : item.label}
           accessibilityState={{ selected, disabled: !!item.disabled }}
           disabled={item.disabled}
           onPress={() => activate(item)}
@@ -92,7 +96,7 @@ export function CollapsibleDrawer({
           ) }}
         >
           <View style={{ width: 36, alignItems: "center" }}
-            accessibilityElementsHidden importantForAccessibility="no-hide-descendants">
+            accessibilityElementsHidden aria-hidden importantForAccessibility="no-hide-descendants">
             {item.icon ?? <Text>{item.label.slice(0, 1).toUpperCase()}</Text>}
           </View>
           {pane.showLabels ? (
