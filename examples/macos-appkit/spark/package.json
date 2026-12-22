@@ -27,7 +27,7 @@
     "react-native": "0.83.10",
     "react-native-macos": "0.83.0",
     "@react-native-community/cli": "20.1.3",
-    "typescript": "5.9.3",
+    "typescript": "6.0.3",
     "@types/react": "19.2.18",
     "@react-native-runtimes/core": "0.1.0-alpha.2",
     "@nyc-tron/core": "file:vendor/nyc-tron-core-1.0.0-rc.2.tgz",
