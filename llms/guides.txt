@@ -281,16 +281,6 @@ r/registry.json is the only tracked copy of the shadcn registry index; the build
 
 Build-process records (phase reports, run evidence, dated Qt reports, the Forge import lookup, old agent profiles) moved from docs/, .argent/ and .github/agents/ to internal/. That folder is not in any package or release archive and is left out of source downloads. Raw URLs under docs/completion/ now live under internal/completion/.
 
-### Earlier prereleases
-
-The v1.0.0 release candidates moved the editor controls to @nitro-forge/editor-controls (rc.3) and shipped sixteen archives (rc.2). The migration guide lists the import changes.
-
-- migration guide: the "migration" guide in llms/guides.txt
-- v1.0.0-rc.3 release: https://github.com/mikevocalz/NYC-Tron-UI/releases/tag/v1.0.0-rc.3
-- v1.0.0-rc.2 release: https://github.com/mikevocalz/NYC-Tron-UI/releases/tag/v1.0.0-rc.2
-
-### Earlier prereleases: Changed
-
 Repository CI only: the UI, overlay and spatial Chromium suites run from one workflow, browser.yml, with the same artifacts and release gates. Workflows no longer re-run tests that the main test list already runs, or watch feature branches that were merged in November.
 
 The repository no longer installs react-native-skia or expo-linear-gradient for development or the native example; nothing in it imports them. Package peer ranges and runtime dependencies are unchanged.
@@ -315,6 +305,14 @@ On the web, a pressable ListItem, an expanded NavigationRail tab and an expanded
 - Support: https://github.com/mikevocalz/NYC-Tron-UI/blob/main/docs/SUPPORT.md#react-native-web-022
 - Support: https://github.com/mikevocalz/NYC-Tron-UI/blob/main/docs/SUPPORT.md#storybook-11-and-vite-8
 - Expo UI coverage report: https://github.com/mikevocalz/NYC-Tron-UI/blob/main/docs/library/expo-ui-coverage.json
+
+### Earlier prereleases
+
+The v1.0.0 release candidates moved the editor controls to @nitro-forge/editor-controls (rc.3) and shipped sixteen archives (rc.2). The migration guide lists the import changes.
+
+- migration guide: the "migration" guide in llms/guides.txt
+- v1.0.0-rc.3 release: https://github.com/mikevocalz/NYC-Tron-UI/releases/tag/v1.0.0-rc.3
+- v1.0.0-rc.2 release: https://github.com/mikevocalz/NYC-Tron-UI/releases/tag/v1.0.0-rc.2
 
 ## Versioning policy (versioning)
 

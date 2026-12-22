@@ -16,16 +16,6 @@ Changes by release and migration notes.
 - The agent component index moved from `registry/` to `agent-index/` (`agent-index/components.json` and `agent-index/schema.json`). Update any raw URL that pointed at `registry/components.json`.
 - `r/registry.json` is the only tracked copy of the shadcn registry index; the build input is generated during `node tooling/registry/build-registry.mjs`.
 - Build-process records (phase reports, run evidence, dated Qt reports, the Forge import lookup, old agent profiles) moved from `docs/`, `.argent/` and `.github/agents/` to `internal/`. That folder is not in any package or release archive and is left out of source downloads. Raw URLs under `docs/completion/` now live under `internal/completion/`.
-
-## Earlier prereleases
-
-The v1.0.0 release candidates moved the editor controls to `@nitro-forge/editor-controls` (rc.3) and shipped sixteen archives (rc.2). The [migration guide](docs/MIGRATION.md) lists the import changes.
-
-- [v1.0.0-rc.3 release](https://github.com/mikevocalz/NYC-Tron-UI/releases/tag/v1.0.0-rc.3)
-- [v1.0.0-rc.2 release](https://github.com/mikevocalz/NYC-Tron-UI/releases/tag/v1.0.0-rc.2)
-
-### Changed
-
 - Repository CI only: the UI, overlay and spatial Chromium suites run from one workflow, `browser.yml`, with the same artifacts and release gates. Workflows no longer re-run tests that the main test list already runs, or watch feature branches that were merged in November.
 - The repository no longer installs `react-native-skia` or `expo-linear-gradient` for development or the native example; nothing in it imports them. Package peer ranges and runtime dependencies are unchanged.
 - Development, example and test dependencies move to the newest patch or minor release on their current major, including Expo SDK 59.0.5, TypeScript 7.1.2, pnpm 12.30.1, Playwright 1.66.1 and React Native Windows 0.85.4. Package peer ranges are unchanged. [Support](docs/SUPPORT.md#dependency-refresh-2026-12-21) lists each version and every hold.
@@ -36,5 +26,12 @@ The v1.0.0 release candidates moved the editor controls to `@nitro-forge/editor-
 - The React Native Windows lane compiles with TypeScript 7.1.2 and the AppKit (Spark) lane with TypeScript 6.0.3, both from 5.9.3. Expo 55's CLI in the Spark lane needs the TypeScript JavaScript API, which TypeScript 7 does not have. Both lanes keep `@react-native-community/cli` 20, the major that React Native Windows 0.85.4 and `expo-desktop` 1.0.6 depend on, and stay on React Native 0.85 and 0.83 until React Native Windows and React Native macOS publish newer releases.
 - Development and example installs use `@expo/ui` 59.0.4 (from 59.0.0); peer ranges stay `^59.0.0`. The [Expo UI coverage report](docs/library/expo-ui-coverage.json) now tracks 223 exports, including its nine new Jetpack Compose exports: the modal and permanent navigation drawers, their sheets and `NavigationDrawerItem` map to `CollapsibleDrawer`; the dismissible drawer, its sheet and `ListDetailPaneScaffold` are recorded as missing; `BackHandler` is upstream host infrastructure.
 - On the web, a pressable `ListItem`, an expanded `NavigationRail` tab and an expanded `CollapsibleDrawer` destination take their accessible name from their visible text instead of an `aria-label`, so the name contains what is shown (WCAG 2.5.3 Label in Name). iOS and Android keep the explicit label, and a collapsed rail or compact drawer keeps it everywhere.
+
+## Earlier prereleases
+
+The v1.0.0 release candidates moved the editor controls to `@nitro-forge/editor-controls` (rc.3) and shipped sixteen archives (rc.2). The [migration guide](docs/MIGRATION.md) lists the import changes.
+
+- [v1.0.0-rc.3 release](https://github.com/mikevocalz/NYC-Tron-UI/releases/tag/v1.0.0-rc.3)
+- [v1.0.0-rc.2 release](https://github.com/mikevocalz/NYC-Tron-UI/releases/tag/v1.0.0-rc.2)
 
 [2.0.0]: https://github.com/mikevocalz/NYC-Tron-UI/releases/tag/v2.0.0
