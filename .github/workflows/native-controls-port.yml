@@ -88,6 +88,9 @@ jobs:
       - run: corepack enable
       - run: corepack pnpm install --frozen-lockfile
       - run: node --test packages/native-controls/tests/*.test.mjs packages/native-navigation/tests/*.test.mjs
+      # reserved-regions shares its region equality with @nyc-tron/core/folds,
+      # which resolves to core's built output.
+      - run: corepack pnpm --dir packages/core build
       - run: node --test packages/reserved-regions/tests/*.test.mjs
       - run: node --experimental-strip-types --test packages/hardware-keys/tests/*.test.mjs
       - run: node --experimental-strip-types --test packages/platform-services/tests/*.test.mjs
