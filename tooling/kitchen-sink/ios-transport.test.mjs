@@ -127,3 +127,84 @@ for (const outcome of ['pass','failed again','wrong target','existing report','c
     }
   });
 }
+
+// Each iOS stage is its own Maestro process on one simulator. The harness
+// releases any leftover Maestro runner before and after every session,
+// including the recovery attempt, and keeps the records beside the stage.
+const releaseRecord = (found = []) => ({ deviceId: device, found, forced: [], runnerTerminated: found.length > 0, elapsedMs: 5 });
+for (const outcome of ['pass', 'flow failure', 'recovered']) test('the iOS driver is released before and after every Maestro session: ' + outcome, t => {
+  const parent = mkdtempSync(join(tmpdir(), 'tron-release-'));
+  t.after(() => rmSync(parent, { recursive: true, force: true }));
+  const directory = join(parent, 'root'), events = [], lines = [];
+  let calls = 0;
+  const releaseDriver = udid => { assert.equal(udid, device); events.push('release'); return releaseRecord(events.length === 1 ? [4101] : []); };
+  const spawn = (_, args) => {
+    calls++; events.push('maestro');
+    if (outcome === 'recovered' && calls === 1) {
+      mkdirSync(join(directory, 'debug')); mkdirSync(join(directory, 'artifacts'));
+      writeFileSync(join(directory, 'debug', 'maestro.log'), startup(args.at(-1)).debug);
+      writeFileSync(join(directory, 'artifacts', 'xctest_runner_0000-00-00_000000.log'), runner);
+      return { status: 1, stdout: startupOutput };
+    }
+    writeFileSync(join(directory, 'report.xml'), xml(outcome === 'flow failure' ? 'Assertion is false' : ''));
+    return { status: outcome === 'flow failure' ? 1 : 0 };
+  };
+  const run = () => runMaestroFlow({ device, platform: 'ios', directory, maestro: 'fixture', source: 'same flow', label: 'ios/root', spawn, releaseDriver, write: text => lines.push(text) });
+  if (outcome === 'flow failure') assert.throws(run, /flow failed/);
+  else assert.equal(run().executionTarget.udid, device);
+  const sessions = outcome === 'recovered' ? 2 : 1;
+  assert.deepEqual(events, Array.from({ length: sessions }, () => ['release', 'maestro', 'release']).flat());
+  const records = readFileSync(directory + '-ios-driver-releases.jsonl', 'utf8').trim().split('\n').map(line => JSON.parse(line));
+  assert.deepEqual(records.map(record => [record.label, record.attempt, record.phase]),
+    Array.from({ length: sessions }, (_, index) => [['ios/root', index + 1, 'before'], ['ios/root', index + 1, 'after']]).flat());
+  assert.deepEqual(records[0].found, [4101]);
+  assert.match(lines[0], /^iOS driver release ios\/root attempt 1 before: 1 leftover runner xcodebuild session\(s\) \[4101\], 0 forced, runner app terminated/);
+  if (outcome === 'recovered') {
+    // The release records stay outside both attempt directories, so the
+    // recovery's evidence list holds only the failed attempt's own files.
+    const receipt = JSON.parse(readFileSync(directory + '-ios-transport.json', 'utf8'));
+    assert.equal(receipt.initial.length, 4);
+    assert.ok(receipt.initial.every(item => item.path.startsWith('root-initial-xctest-bootstrap-failure')));
+  }
+});
+
+test('a failed release after a passing session fails the stage; after a failed session the session failure is kept', t => {
+  const parent = mkdtempSync(join(tmpdir(), 'tron-release-'));
+  t.after(() => rmSync(parent, { recursive: true, force: true }));
+  for (const passed of [true, false]) {
+    const directory = join(parent, passed ? 'passed' : 'failed'), lines = [];
+    let releases = 0;
+    const releaseDriver = () => { if (++releases === 2) throw new Error('ps failed: EAGAIN'); return releaseRecord(); };
+    const spawn = () => { writeFileSync(join(directory, 'report.xml'), xml(passed ? '' : 'Assertion is false')); return { status: passed ? 0 : 1 }; };
+    assert.throws(() => runMaestroFlow({ device, platform: 'ios', directory, maestro: 'fixture', source: 'flow', label: 'ios/direct', spawn, releaseDriver, write: text => lines.push(text) }),
+      passed ? /ps failed: EAGAIN/ : /flow failed/);
+    assert.equal(lines.some(line => line.includes('after failed: ps failed: EAGAIN')), !passed);
+  }
+});
+
+test('the release is iOS only and does nothing off the hosted macOS runner', async t => {
+  const parent = mkdtempSync(join(tmpdir(), 'tron-release-'));
+  t.after(() => rmSync(parent, { recursive: true, force: true }));
+  const directory = join(parent, 'direct');
+  const spawn = () => { writeFileSync(join(directory, 'report.xml'), xml('')); return { status: 0 }; };
+  runMaestroFlow({ device: 'emulator-5554', platform: 'android', directory, maestro: 'fixture', source: 'flow', label: 'android/direct', spawn,
+    releaseDriver: () => assert.fail('Android has no XCTest runner') });
+  assert.throws(() => readFileSync(directory + '-ios-driver-releases.jsonl'), /ENOENT/);
+  const { hostedIosDriverRelease } = await import('./native-proof.mjs');
+  const none = () => assert.fail('nothing runs off the hosted runner');
+  for (const [platform, env] of [['linux', { GITHUB_ACTIONS: 'true', RUNNER_TEMP: '/tmp' }], ['darwin', { RUNNER_TEMP: '/tmp' }], ['darwin', { GITHUB_ACTIONS: 'true' }]]) {
+    assert.equal(hostedIosDriverRelease(device, { platform, env, spawn: none }), undefined);
+  }
+  // On the hosted runner it lists processes, stops Maestro's runner sessions for this simulator only, and terminates the runner app.
+  const calls = [];
+  const hosted = (command, args) => {
+    calls.push([command, ...args]);
+    if (command === 'ps') return { status: 0, stdout: `${process.pid + 100000} /usr/bin/xcodebuild test-without-building -xctestrun a.xctestrun -destination id=11111111-2222-3333-4444-555555555555 -derivedDataPath /tmp/maestro_xctestrunner_xcodebuild_output1\n` };
+    return { status: 0 };
+  };
+  const record = hostedIosDriverRelease(device, { platform: 'darwin', env: { GITHUB_ACTIONS: 'true', RUNNER_TEMP: '/tmp' }, spawn: hosted });
+  assert.deepEqual(record.found, []);
+  assert.equal(record.runnerTerminated, true);
+  assert.deepEqual(calls, [['ps', '-axww', '-o', 'pid=,command='], ['xcrun', 'simctl', 'terminate', device, 'dev.mobile.maestro-driver-iosUITests.xctrunner']]);
+  assert.throws(() => hostedIosDriverRelease(device, { platform: 'darwin', env: { GITHUB_ACTIONS: 'true', RUNNER_TEMP: '/tmp' }, spawn: () => ({ status: 1 }) }), /ps failed: 1/);
+});

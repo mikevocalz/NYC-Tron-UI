@@ -1,5 +1,5 @@
 import { spawnSync } from 'node:child_process';
-import { mkdirSync, readFileSync, readdirSync, realpathSync, renameSync, writeFileSync } from 'node:fs';
+import { appendFileSync, mkdirSync, readFileSync, readdirSync, realpathSync, renameSync, writeFileSync } from 'node:fs';
 import { basename, dirname, join, relative, resolve, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { isMainModule, sourceFingerprint } from '../library-components.mjs';
@@ -16,6 +16,7 @@ import { sheetFrames, sheetScreenshots, sheetDialogNativeFlow } from './native-f
 import { prepareKitchenIos } from './prepare-ios.mjs';
 import { sha256, verifyInstalledConsumer } from './prepare-consumer.mjs';
 import { KITCHEN_FLOW_TIMEOUT_MS, maestroEnvironment, verifyMaestroVersion } from './maestro-version.mjs';
+import { IOS_DRIVER_RUNNER_BUNDLE, releaseIosDriver } from '../native/ios-driver-session.mjs';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '../..');
 const files = directory => readdirSync(directory, { withFileTypes: true }).flatMap(entry => entry.isDirectory() ? files(join(directory, entry.name)) : [join(directory, entry.name)]);
@@ -49,6 +50,41 @@ export function printFlowFailure({ label, junit, debug }, write = text => proces
   if (!logs.length) section('debug output', found.length ? 'no maestro.log; files: ' + found.map(file => relative(debug, file)).slice(0, 30).join(', ') : 'no debug files');
   for (const path of logs) section(`debug ${relative(debug, path)} (last 80 lines)`, readFileSync(path, 'utf8').split('\n').slice(-80).join('\n'));
 }
+/**
+ * One Maestro XCTest runner at a time on the hosted iOS simulator.
+ *
+ * Every iOS kitchen stage is its own `maestro test` process with Maestro's
+ * default driver reinstall, and each picks a new random driver port. Maestro
+ * 2.12.1 never stops an earlier session's runner when it starts (its
+ * pre-start uninstall only probes the new port), and its exit cleanup stops
+ * the `xcodebuild test-without-building` process only if its own runner still
+ * answers at that moment, and then only with a SIGTERM it does not wait for
+ * (LocalXCTestInstaller.uninstall/close; see tooling/native/ios-driver-session.mjs
+ * for the pinned source). One job runs six such sessions on one simulator
+ * (two import modes, route-alert, sheet-dialog, two Expo 59 UI modes), so a
+ * runner left behind by any of them sits beside the next session's runner.
+ * The harness therefore stops the Maestro runner xcodebuild sessions for the
+ * selected simulator and terminates the runner app before and after every
+ * iOS session, and keeps what it found. Hosted macOS CI only: local simulator
+ * control stays Argent-owned.
+ */
+export function hostedIosDriverRelease(device, { platform = process.platform, env = process.env, spawn = spawnSync } = {}) {
+  if (platform !== 'darwin' || env.GITHUB_ACTIONS !== 'true' || !env.RUNNER_TEMP) return undefined;
+  return releaseIosDriver({ deviceId: device,
+    list: () => {
+      const listed = spawn('ps', ['-axww', '-o', 'pid=,command='], { encoding: 'utf8', timeout: 15000, maxBuffer: 8 * 1024 * 1024 });
+      if (listed.error || listed.status !== 0) throw new Error('ps failed: ' + (listed.error?.code ?? listed.status));
+      return listed.stdout;
+    },
+    // Fails when the runner is not running, which leaves nothing to terminate.
+    terminateRunner: () => {
+      const result = spawn('xcrun', ['simctl', 'terminate', device, IOS_DRIVER_RUNNER_BUNDLE], { encoding: 'utf8', timeout: 60000 });
+      return !result.error && result.status === 0;
+    } });
+}
+const describeRelease = entry => `iOS driver release ${entry.label} attempt ${entry.attempt} ${entry.phase}: ` +
+  `${entry.found.length} leftover runner xcodebuild session(s)${entry.found.length ? ' [' + entry.found.join(', ') + ']' : ''}, ` +
+  `${entry.forced.length} forced, runner app ${entry.runnerTerminated ? 'terminated' : 'not running'}, ${entry.elapsedMs} ms\n`;
 function writeReadiness(transport, output, recover) {
   const evidence = {};
   try { transport.ready(evidence, recover); }
@@ -62,9 +98,25 @@ const evidenceFiles = (directory, path) => files(path).sort().map(file => ({
 }));
 
 /** Keeps the original failed attempt separate; the canonical stage must still pass in full. */
-export function runMaestroFlow({ device, platform, directory, maestro, source, label, transport, appId = APP_ID, spawn = spawnSync }) {
+export function runMaestroFlow({ device, platform, directory, maestro, source, label, transport, appId = APP_ID, spawn = spawnSync,
+  releaseDriver = hostedIosDriverRelease, write = text => process.stderr.write(text) }) {
   if (transport?.appId && transport.appId !== appId) throw new Error('Unexpected Android transport application');
+  // Beside the stage directory, so a renamed failed attempt keeps its own
+  // files and the iOS recovery evidence checks see only Maestro's output.
+  const releases = directory + '-ios-driver-releases.jsonl';
+  let attempts = 0;
+  const release = (attemptNumber, phase) => {
+    if (platform !== 'ios') return;
+    const record = releaseDriver(device);
+    if (!record) return;
+    const entry = { label, attempt: attemptNumber, phase, ...record };
+    appendFileSync(releases, JSON.stringify(entry) + '\n');
+    write(describeRelease(entry));
+  };
   const attempt = () => {
+    const number = ++attempts;
+    // Before the session too: the stage before this one may be another process.
+    release(number, 'before');
     mkdirSync(directory);
     if (transport) writeReadiness(transport, join(directory, 'android-readiness.json'), false);
     const flow = join(directory, 'flow.yaml'), junit = join(directory, 'report.xml');
@@ -72,6 +124,13 @@ export function runMaestroFlow({ device, platform, directory, maestro, source, l
     const command = maestroFlowArguments({ device, platform, junit, directory, flow });
     const debug = join(directory, 'debug');
     const result = spawn(maestro, command, { cwd: directory, encoding: 'utf8', timeout: KITCHEN_FLOW_TIMEOUT_MS, maxBuffer: 32 * 1024 * 1024, env: maestroEnvironment() });
+    try { release(number, 'after'); }
+    catch (error) {
+      // Keep the session's own failure when both fail; a passing session
+      // cannot hand a simulator in an unknown state to the next stage.
+      if (!result.error && result.status === 0) throw error;
+      write(`iOS driver release ${label} attempt ${number} after failed: ${error?.message ?? error}\n`);
+    }
     const log = join(directory, 'maestro.log');
     const maestroLog = (result.stdout ?? '') + (result.stderr ?? '') + `\nExit code: ${result.status}\n`;
     writeFileSync(log, maestroLog);

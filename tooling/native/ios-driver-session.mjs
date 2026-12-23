@@ -12,7 +12,10 @@
 // session it stops the xcodebuild processes Maestro started for this
 // simulator and terminates the runner app, and records what it found.
 // The runner app stays installed, which is what `--no-reinstall-driver` is
-// kept for. Pinned source:
+// kept for. The installed-library kitchen (tooling/kitchen-sink/native-proof.mjs)
+// keeps Maestro's default reinstall, whose exit cleanup stops xcodebuild only
+// when its own runner still answers, and releases the same way around each
+// of its sessions. Pinned source:
 // https://github.com/mobile-dev-inc/Maestro/blob/67d8a677029261fa424a45a10d08eacd6aa0deed/maestro-ios-driver/src/main/kotlin/xcuitest/installer/LocalXCTestInstaller.kt
 // https://github.com/mobile-dev-inc/Maestro/blob/67d8a677029261fa424a45a10d08eacd6aa0deed/maestro-cli/src/main/java/maestro/cli/command/TestCommand.kt
 
