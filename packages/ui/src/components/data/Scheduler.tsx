@@ -225,7 +225,7 @@ export function Scheduler({
   const hours = Array.from({ length: endHour - startHour + 1 }, (_, index) => startHour + index);
 
   const keyboardAdjust = (event: SchedulerEvent, mode: DragMode) => {
-    if (!onEventChange || disabled || !editable || event.disabled) return;
+    if (!onEventChange || disabled || !editable || event.disabled || event.startMinute < windowStart || event.endMinute > windowEnd) return;
     const bounds = { startMinute: windowStart, endMinute: windowEnd };
     if (mode === "resize-start" && event.resizable !== false) {
       onEventChange({ ...event, ...proposeScheduleResize(event, "start", -slotMinutes, slotMinutes, slotMinutes, bounds) });
@@ -247,13 +247,46 @@ export function Scheduler({
       </Text>
     </View>
 
-    {resolvedPresentation === "agenda" ? <DaySchedule
+    {resolvedPresentation === "agenda" ? (editable && onEventChange ? <View {...{ className: "gap-3" }}>
+      {model.resources.map(resource => <View key={resource.id} {...{ className: "gap-2" }}>
+        <Text role="heading" {...{ className: "font-semibold text-text" }}>{resource.label}</Text>
+        {resource.entries.map(placed => {
+          const event = previewedEvents.find(item => item.id === placed.id);
+          if (!event) return null;
+          const canEdit = editable && !disabled && !event.disabled && !!onEventChange &&
+            event.startMinute >= windowStart && event.endMinute <= windowEnd;
+          const active = state.activeId === event.id;
+          return <View key={event.id} {...{ className: joinClasses("gap-2 rounded-card border border-border bg-surface-raised p-2", active && "opacity-80") }}>
+            <View {...{ className: "flex-row items-center gap-2" }}>
+              {canEdit && event.movable !== false ? <EventDragHandle label={labels?.moveEvent?.(event.title) ?? `Move ${event.title}`} disabled={!canEdit} transport={Transport}
+                onBegin={point => begin(event, "move", point)} onMove={move} onRelease={release} onCancel={cancel}
+                onActivate={() => keyboardAdjust(event, "move")}/> : null}
+              <Pressable accessibilityRole="button" accessibilityLabel={event.title}
+                accessibilityState={{ disabled: !onEventPress }} disabled={!onEventPress}
+                onPress={() => onEventPress?.(event)} style={{ flex: 1, minWidth: 0, minHeight: 44, justifyContent: "center" }}>
+                <Text {...{ className: "font-semibold text-text" }}>{event.title}</Text>
+                <Text {...{ className: "text-sm text-text-muted" }}>{formatMinute(event.startMinute)}–{formatMinute(event.endMinute)}</Text>
+                {event.status ? <Text {...{ className: "text-sm text-text-muted" }}>{event.status}</Text> : null}
+              </Pressable>
+            </View>
+            {canEdit && event.resizable !== false ? <View {...{ className: "flex-row flex-wrap gap-2" }}>
+              <EventDragHandle label={labels?.resizeStart?.(event.title) ?? `Resize start of ${event.title}`} disabled={!canEdit} transport={Transport}
+                onBegin={point => begin(event, "resize-start", point)} onMove={move} onRelease={release} onCancel={cancel}
+                onActivate={() => keyboardAdjust(event, "resize-start")}/>
+              <EventDragHandle label={labels?.resizeEnd?.(event.title) ?? `Resize end of ${event.title}`} disabled={!canEdit} transport={Transport}
+                onBegin={point => begin(event, "resize-end", point)} onMove={move} onRelease={release} onCancel={cancel}
+                onActivate={() => keyboardAdjust(event, "resize-end")}/>
+            </View> : null}
+          </View>;
+        })}
+      </View>)}
+    </View> : <DaySchedule
       title={title}
       description={description}
       entries={previewedEvents}
       presentation="agenda"
       className="border-0 p-0"
-    /> : <ScrollView style={{ maxHeight: 680, maxWidth: "100%" }} nestedScrollEnabled>
+    />) : <ScrollView style={{ maxHeight: 680, maxWidth: "100%" }} nestedScrollEnabled>
       <ScrollView horizontal nestedScrollEnabled keyboardShouldPersistTaps="handled">
         <View style={{ flexDirection: "row", minHeight: windowHeight + 52 }}>
           <View style={{ width: 64, height: windowHeight + 52 }}>
@@ -278,7 +311,7 @@ export function Scheduler({
                   const visibleEnd = Math.min(windowEnd, event.endMinute);
                   const top = (visibleStart - windowStart) * pixelsPerMinute;
                   const height = Math.max(44, (visibleEnd - visibleStart) * pixelsPerMinute);
-                  const canEdit = editable && !disabled && !event.disabled && !!onEventChange;
+                  const canEdit = editable && !disabled && !event.disabled && !!onEventChange && event.startMinute >= windowStart && event.endMinute <= windowEnd;
                   const moving = canEdit && event.movable !== false;
                   const resizing = canEdit && event.resizable !== false;
                   const active = state.activeId === event.id;
