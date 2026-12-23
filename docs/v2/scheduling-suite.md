@@ -158,3 +158,13 @@ A scheduling-suite PR is not ready to merge until all applicable gates pass:
 6. Moyo parity adapter and incremental migration after regression evidence.
 
 This sequence keeps the existing Moyo scheduler working while Tron earns each reusable capability.
+
+## PR #148 implementation status
+
+The branch now includes:
+- `packages/ui/src/components/data/scheduler-model.ts`: deterministic snap, move, resize, resource-column and container-width presentation calculations.
+- `packages/ui/src/components/data/Scheduler.tsx`: controlled interactive timeline/agenda composition, resource columns, drag preview/commit/cancel, drag resize handles, keyboard adjustment actions, and reuse of the existing read-only `DaySchedule` for narrow panes.
+- `packages/ui/tests/scheduler-model.test.mjs`: model tests for snapping, move/resize bounds, resource changes and responsive mode selection.
+- Scheduling-specific skill and three Copilot agent role profiles.
+
+This is not yet a merge-ready public package release. The component source still needs to be registered as a public subpath together with the generated declaration snapshot, library inventory, documentation registry and package verification outputs. The current remote GitHub editing session cannot run the repository's pinned build/doc generators or native/browser test matrix, so no passing test or platform claim is made here. Keep Moyo's existing scheduler unchanged until the adapter and parity suite are implemented and verified.
