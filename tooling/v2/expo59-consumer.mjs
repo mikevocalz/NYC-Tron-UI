@@ -14,6 +14,8 @@ const pins = Object.freeze({
   '@expo/metro-config': '59.0.0',
   'expo-system-ui': '59.0.0',
   'expo-modules-autolinking': '59.0.0',
+  // expo@59.0.0 asks for ~59.0.0, and 59.0.6 calls a React Native 0.89.1 API.
+  'expo-modules-core': '59.0.0',
   'react-native': '0.89.0',
   'react-native-web': '0.22.0-rc.0',
   'react-native-worklets': '0.14.0',
@@ -40,6 +42,7 @@ export function expo59Manifest(manifest) {
       ...manifest.overrides,
       '@expo/metro-config': '$@expo/metro-config',
       'expo-modules-autolinking': '$expo-modules-autolinking',
+      'expo-modules-core': '$expo-modules-core',
       'nitro-core': '$nitro-core',
       'react-native-nitro-modules': '$react-native-nitro-modules',
       nitrogen: '$nitrogen',
