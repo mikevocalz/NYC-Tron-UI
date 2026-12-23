@@ -7,7 +7,7 @@ import {
   assignSchedulerLanes, columnsForSchedulerView, columnIdForSchedulerEvent,
   currentTimeOffset, eventRect, eventsForSchedulerView, proposeScheduleMove,
   proposeScheduleResize, resolveSchedulerColumns, schedulerDayKey, schedulerGridHeight,
-  schedulerHourRules, type SchedulerBounds, type SchedulerDay, type SchedulerEvent,
+  schedulerHourRules, type SchedulerDay, type SchedulerEvent,
   type SchedulerResizeEdge, type SchedulerResource, type SchedulerView,
 } from "./scheduler-model.ts";
 

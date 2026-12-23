@@ -13,7 +13,7 @@ export function SchedulerEventDrag(props:SchedulerEventDragProps){
       (Math.abs(gesture.dy)>5||(latest.current.horizontalEnabled&&Math.abs(gesture.dx)>5)),
     onPanResponderTerminationRequest:()=>true,
     onPanResponderGrant:()=>offset.setValue({x:0,y:0}),
-    onPanResponderMove:Animated.event([null,{dx:offset.x,dy:offset.y}],{useNativeDriver:false}),
+    onPanResponderMove:(_,gesture)=>offset.setValue({x:latest.current.horizontalEnabled?gesture.dx:0,y:gesture.dy}),
     onPanResponderRelease:(_,gesture)=>{
       const current=latest.current;
       const dx=current.horizontalEnabled?(current.snapX>0?Math.round(gesture.dx/current.snapX)*current.snapX:gesture.dx):0;
