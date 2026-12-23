@@ -7,7 +7,7 @@ import { fileURLToPath } from 'node:url';
 import test from 'node:test';
 
 const root = new URL('../../', import.meta.url);
-const read = path => readFileSync(new URL(path, root), 'utf8');
+const read = path => readFileSync(new URL(path, root), 'utf8').replace(/\r\n/g, '\n');
 const action = read('.github/actions/android-gradle-home/action.yml');
 const initScript = read('tooling/native/ci-gradle/init.d/central-mirror.gradle');
 const properties = read('tooling/native/ci-gradle/gradle.properties');
@@ -126,7 +126,7 @@ tasks.register('repos') { doLast {
 `);
     const result = spawnSync('gradle', ['-q', '--offline', '--no-daemon', '-g', home, 'repos'], { cwd: project, encoding: 'utf8' });
     assert.equal(result.status, 0, result.stderr);
-    return Object.fromEntries(result.stdout.trim().split('\n').filter(line => /^[A-Z]+ /.test(line)).map(line => [line.slice(0, line.indexOf(' ')), line.slice(line.indexOf(' ') + 1)]));
+    return Object.fromEntries(result.stdout.replace(/\r\n/g, '\n').trim().split('\n').filter(line => /^[A-Z]+ /.test(line)).map(line => [line.slice(0, line.indexOf(' ')), line.slice(line.indexOf(' ') + 1)]));
   };
   const portal = 'Gradle Central Plugin Repository=https://plugins.gradle.org/m2';
   const implicit = run('implicit', '');
