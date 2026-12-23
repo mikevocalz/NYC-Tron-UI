@@ -3,7 +3,7 @@ import test from "node:test";
 import {
   assignSchedulerLanes, columnsForSchedulerView, currentTimeOffset, eventRect,
   eventsOverlap, proposeScheduleMove, proposeScheduleResize, resolveSchedulerColumns,
-  schedulerDayKey, schedulerWeekStart, schedulerGridHeight, zonedMinutesOfDay,
+  resolveZonedInstant, schedulerDayKey, schedulerWeekStart, schedulerGridHeight, zonedMinutesOfDay,
 } from "../src/components/data/scheduler-model.ts";
 
 const zone="America/New_York";
@@ -83,6 +83,23 @@ test("resize changes one edge and preserves the other",()=>{
   const end=proposeScheduleResize(source,"end",15,day,15,15);
   assert.equal(end.end.toISOString(),"2026-06-15T14:15:00.000Z");
   assert.equal(end.start.toISOString(),source.start.toISOString());
+});
+
+
+test("DST move resolution preserves the fold and shifts nonexistent spring times forward",()=>{
+  const fallDay={...day,dayStart:new Date("2026-11-01T04:00:00Z"),startHour:0,endHour:4};
+  const firstFold=event("fall-edt","2026-11-01T05:30:00Z","2026-11-01T06:30:00Z");
+  const movedToTwo=proposeScheduleMove(firstFold,30,fallDay,15);
+  assert.equal(movedToTwo.start.toISOString(),"2026-11-01T07:00:00.000Z");
+  const secondFold=event("fall-est","2026-11-01T06:30:00Z","2026-11-01T07:30:00Z");
+  const movedWithinFold=proposeScheduleMove(secondFold,-15,fallDay,15);
+  assert.equal(movedWithinFold.start.toISOString(),"2026-11-01T06:15:00.000Z");
+
+  const springDay={...day,dayStart:new Date("2026-03-08T05:00:00Z"),startHour:0,endHour:6};
+  const springEvent=event("spring","2026-03-08T06:30:00Z","2026-03-08T07:30:00Z");
+  const movedAcrossGap=proposeScheduleMove(springEvent,60,springDay,15);
+  assert.equal(movedAcrossGap.start.toISOString(),"2026-03-08T07:30:00.000Z");
+  assert.equal(resolveZonedInstant("2026-03-08",150,zone).toISOString(),"2026-03-08T07:30:00.000Z");
 });
 
 test("day columns are resources; week columns are seven civil dates",()=>{

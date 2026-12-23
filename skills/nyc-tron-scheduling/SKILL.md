@@ -43,7 +43,7 @@ Moyo's current scheduler is the ground-truth workload. Preserve its resource-maj
 
 - Keep civil dates separate from instants. Do not parse date-only values with `new Date("YYYY-MM-DD")`.
 - A date/time control does not create a timezone-aware instant. Require an explicit zone or a caller-supplied conversion policy.
-- Preserve elapsed event duration across DST transitions. Any conversion from user-entered wall time to an instant must define gap/repeated-time disambiguation; never silently shift an appointment.
+- Preserve elapsed event duration across DST transitions. The scheduler resolver preserves the reference offset during repeated fall-back times and moves nonexistent spring-forward times to the next valid local time. Host booking forms must still define their own wall-time disambiguation policy.
 - Use half-open intervals for collision and adjacency rules.
 - Validate stable IDs, positive duration, resource references, minute ranges and snap intervals.
 - Recurrence expansion, booking and conflicts remain host-owned; Tron may display supplied occurrences and proposed conflicts.

@@ -121,6 +121,48 @@ export function schedulerAddCivilDays(date: Date, days: number): Date {
   return next;
 }
 
+/** Resolve a wall-clock minute to an instant. Ambiguous fall-back times preserve
+ * the reference instant's offset when possible; nonexistent spring-forward
+ * times move to the first representable local time after the requested time.
+ */
+export function resolveZonedInstant(
+  dateKey:string, minute:number, timeZone:string, reference?:Date,
+):Date {
+  if(!Number.isFinite(minute))throw new RangeError("Invalid wall-clock minute");
+  const [year,month,day]=dateKey.split("-").map(Number);
+  if(!year||!month||!day)throw new RangeError("Invalid civil date key");
+  const targetMs=Date.UTC(year,month-1,day,0,minute);
+  const target=new Date(targetMs);
+  const targetParts={year:target.getUTCFullYear(),month:target.getUTCMonth()+1,day:target.getUTCDate(),hour:target.getUTCHours(),minute:target.getUTCMinutes()};
+  const pseudoUtc=(parts:ReturnType<typeof zonedParts>)=>Date.UTC(parts.year,parts.month-1,parts.day,parts.hour,parts.minute);
+  const offsetAt=(instant:Date)=>{
+    const rounded=Math.floor(instant.getTime()/MS_PER_MINUTE)*MS_PER_MINUTE;
+    return (pseudoUtc(zonedParts(new Date(rounded),timeZone))-rounded)/MS_PER_MINUTE;
+  };
+  const offsets=new Set([-36,-12,0,12,36].map(hours=>offsetAt(new Date(targetMs+hours*60*60_000))));
+  const candidates=[...offsets].map(offset=>new Date(targetMs-offset*MS_PER_MINUTE));
+  const exact=candidates.filter(candidate=>{
+    const p=zonedParts(candidate,timeZone);
+    return p.year===targetParts.year&&p.month===targetParts.month&&p.day===targetParts.day&&p.hour===targetParts.hour&&p.minute===targetParts.minute;
+  }).sort((a,b)=>a.getTime()-b.getTime());
+  if(exact.length){
+    if(reference&&Number.isFinite(reference.getTime())){
+      const referenceOffset=offsetAt(reference);
+      const preserved=exact.find(candidate=>offsetAt(candidate)===referenceOffset);
+      if(preserved)return preserved;
+    }
+    return exact[0];
+  }
+  const shifted=candidates.map(candidate=>{
+    const parts=zonedParts(candidate,timeZone);
+    return {candidate,diff:pseudoUtc(parts)-targetMs};
+  });
+  const forward=shifted.filter(item=>item.diff>0).sort((a,b)=>a.diff-b.diff||a.candidate.getTime()-b.candidate.getTime());
+  if(forward.length)return forward[0].candidate;
+  shifted.sort((a,b)=>b.diff-a.diff||a.candidate.getTime()-b.candidate.getTime());
+  return shifted[0].candidate;
+}
+
 export function eventsOverlap(a: SchedulerEvent, b: SchedulerEvent): boolean {
   return a.start.getTime() < b.end.getTime() && b.start.getTime() < a.end.getTime();
 }
@@ -251,7 +293,12 @@ export function proposeScheduleMove(
   const current=zonedMinutesOfDay(event.start,day.timeZone);
   const min=day.startHour*60,max=Math.max(min,day.endHour*60-duration/MS_PER_MINUTE);
   const target=deltaMinutes===0?current:Math.min(max,Math.max(min,snapScheduleMinutes(current,increment)+snapScheduleMinutes(deltaMinutes,increment)));
-  const shifted=new Date(event.start.getTime()+(target-current)*MS_PER_MINUTE);
+  const dateKey=schedulerDayKey(event.start,day.timeZone);
+  const minInstant=resolveZonedInstant(dateKey,min,day.timeZone,event.start);
+  const dayEnd=resolveZonedInstant(dateKey,day.endHour*60,day.timeZone,event.start);
+  const maxInstant=new Date(Math.max(minInstant.getTime(),dayEnd.getTime()-duration));
+  const proposed=deltaMinutes===0?event.start:resolveZonedInstant(dateKey,target,day.timeZone,event.start);
+  const shifted=deltaMinutes===0?event.start:new Date(Math.min(maxInstant.getTime(),Math.max(minInstant.getTime(),proposed.getTime())));
   return {...event,resourceId,start:shifted,end:new Date(shifted.getTime()+duration)};
 }
 
@@ -262,16 +309,19 @@ export function proposeScheduleResize(
   if(!Number.isFinite(deltaMinutes)||!Number.isInteger(minimumDuration)||minimumDuration<1||!Number.isFinite(event.start.getTime())||!Number.isFinite(event.end.getTime())||event.end<=event.start)throw new RangeError("Invalid resize request");
   const current=edge==="start"?event.start:event.end;
   const wall=snapScheduleMinutes(zonedMinutesOfDay(current,day.timeZone)+deltaMinutes,increment);
-  const proposed=new Date(current.getTime()+(wall-zonedMinutesOfDay(current,day.timeZone))*MS_PER_MINUTE);
-  const minInstant=event.start.getTime()+minimumDuration*MS_PER_MINUTE;
-  const maxStart=event.end.getTime()-minimumDuration*MS_PER_MINUTE;
+  const proposed=resolveZonedInstant(schedulerDayKey(current,day.timeZone),wall,day.timeZone,current);
+  const eventDay=schedulerDayKey(event.start,day.timeZone);
+  const dayStart=resolveZonedInstant(eventDay,day.startHour*60,day.timeZone,event.start);
+  const dayEnd=resolveZonedInstant(eventDay,day.endHour*60,day.timeZone,event.start);
   if(edge==="start"){
-    const lower=event.start.getTime()-(zonedMinutesOfDay(event.start,day.timeZone)-day.startHour*60)*MS_PER_MINUTE;
-    const next=new Date(Math.min(maxStart,Math.max(lower,proposed.getTime())));
+    const lower=dayStart.getTime();
+    const upper=event.end.getTime()-minimumDuration*MS_PER_MINUTE;
+    const next=new Date(Math.min(upper,Math.max(lower,proposed.getTime())));
     return {...event,start:next};
   }
-  const upper=event.end.getTime()+(day.endHour*60-zonedMinutesOfDay(event.end,day.timeZone))*MS_PER_MINUTE;
-  const next=new Date(Math.max(minInstant,Math.min(upper,proposed.getTime())));
+  const lower=event.start.getTime()+minimumDuration*MS_PER_MINUTE;
+  const upper=dayEnd.getTime();
+  const next=new Date(Math.max(lower,Math.min(upper,proposed.getTime())));
   return {...event,end:next};
 }
 
