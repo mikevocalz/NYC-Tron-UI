@@ -173,6 +173,7 @@ export function columnsForSchedulerView(
 ): SchedulerColumn[] {
   if (view === "day") return day.resources.map(resource => ({id:resource.id,label:resource.label,resource}));
   const focused = day.resources.find(resource => resource.id === focusedResourceId) ?? day.resources[0];
+  if (!focused) return [];
   const start = schedulerWeekStart(day.dayStart, day.timeZone);
   return Array.from({length:7},(_,index)=>{
     const date = schedulerAddCivilDays(start,index);
@@ -246,7 +247,7 @@ export function proposeScheduleMove(
   const duration=event.end.getTime()-event.start.getTime();
   if(!Number.isFinite(deltaMinutes)||duration<=0||!resourceId)throw new RangeError("Invalid scheduler move");
   const current=zonedMinutesOfDay(event.start,day.timeZone);
-  const min=day.startHour*60,max=day.endHour*60-duration/MS_PER_MINUTE;
+  const min=day.startHour*60,max=Math.max(min,day.endHour*60-duration/MS_PER_MINUTE);
   const target=Math.min(max,Math.max(min,snapScheduleMinutes(current,increment)+snapScheduleMinutes(deltaMinutes,increment)));
   const shifted=new Date(event.start.getTime()+(target-current)*MS_PER_MINUTE);
   return {...event,resourceId,start:shifted,end:new Date(shifted.getTime()+duration)};

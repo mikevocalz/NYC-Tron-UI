@@ -1,4 +1,4 @@
-import { useLayoutEffect, type ReactNode } from "react";
+import { type ReactNode } from "react";
 import { Pressable, ScrollView, Text, View, type LayoutChangeEvent } from "react-native";
 import { joinClasses } from "../styles.ts";
 import { useLocalStore } from "../useLocalStore.ts";
@@ -79,7 +79,6 @@ export interface SchedulerProps {
 
 interface SchedulerLocalState { width: number }
 const TIME_LABEL_TAIL = 24;
-const MIN_EVENT_HEIGHT = 24;
 const DEFAULT_HOUR_HEIGHT = 64;
 const DEFAULT_COLUMN_WIDTH = 184;
 const DEFAULT_GUTTER_WIDTH = 64;
@@ -133,7 +132,6 @@ export function Scheduler({
     const width=event.nativeEvent.layout.width;
     if(width!==store.get().width)store.set({width});
   };
-  useLayoutEffect(()=>()=>{},[]);
 
   const focused=focusedResourceId??day.resources[0]?.id;
   const resources=view==="day"
@@ -147,7 +145,6 @@ export function Scheduler({
   const currentOffset=showCurrentTime&&view==="day"?currentTimeOffset(now,day,hourHeight):null;
   const todayKey=schedulerDayKey(now,day.timeZone);
   const dayKey=schedulerDayKey(day.dayStart,day.timeZone);
-  const dayBounds:SchedulerBounds={startHour:day.startHour,endHour:day.endHour};
   const snapPx=(slotMinutes/60)*hourHeight;
 
   const byColumn=new Map(columns.map(column=>[
@@ -182,6 +179,12 @@ export function Scheduler({
     if(!editable||event.disabled||event.movable===false||!onEventMove)return;
     onEventMove(event,proposeScheduleMove(event,deltaMinutes,day,slotMinutes,event.resourceId));
   };
+  const nudgeResource=(event:SchedulerEvent,delta:number)=>{
+    if(!editable||event.disabled||event.movable===false||!allowResourceMove||view!=="day"||!onEventMove)return;
+    const source=resources.findIndex(resource=>resource.id===event.resourceId);
+    const target=resources[clamp(source+delta,0,resources.length-1)];
+    if(target&&!target.disabled)onEventMove(event,proposeScheduleMove(event,0,day,slotMinutes,target.id));
+  };
   const nudgeResize=(event:SchedulerEvent,edge:SchedulerResizeEdge,deltaMinutes:number)=>{
     if(!editable||event.disabled||event.resizable===false||!allowResize||!onEventResize)return;
     onEventResize(event,proposeScheduleResize(event,edge,deltaMinutes,day,slotMinutes,slotMinutes),edge);
@@ -198,7 +201,7 @@ export function Scheduler({
         </Pressable>)}
       </View>
       <Text accessibilityLiveRegion="polite" role="status" {...{className:"text-xs text-text-muted"}}>
-        {view==="day"?dayKey:`${schedulerDayKey(columns.length?new Date(day.dayStart.getTime()-0):day.dayStart,day.timeZone)} · Week`}
+        {view==="day"?dayKey:"Week view"}
       </Text>
     </View>
 
@@ -259,7 +262,7 @@ export function Scheduler({
                     const handleHeight=32;
                     return <View key={event.id} pointerEvents="box-none">
                       <SchedulerEventDrag top={top} height={height} left={left} width={width}
-                        snapX={view==="day"&&allowResourceMove?snapPx:0} snapY={snapPx} enabled={canMove}
+                        snapX={view==="day"&&allowResourceMove?geometry.columnWidth:0} snapY={snapPx} enabled={canMove}
                         onCommit={(dx,dy)=>moveEvent(event,dx,dy)}>
                         <Pressable accessibilityRole="button"
                           accessibilityLabel={`${event.title}, ${formatTime(event.start,day.timeZone)} to ${formatTime(event.end,day.timeZone)}`}
@@ -270,8 +273,8 @@ export function Scheduler({
                             const key=keyFromEvent(keyEvent as unknown as {key?:string;nativeEvent?:{key?:string}});
                             if(key==="ArrowUp")nudgeEvent(event,-slotMinutes);
                             if(key==="ArrowDown")nudgeEvent(event,slotMinutes);
-                            if(key==="ArrowLeft"&&view==="day"&&allowResourceMove)nudgeEvent(event,-slotMinutes);
-                            if(key==="ArrowRight"&&view==="day"&&allowResourceMove)nudgeEvent(event,slotMinutes);
+                            if(key==="ArrowLeft"&&view==="day"&&allowResourceMove)nudgeResource(event,-1);
+                            if(key==="ArrowRight"&&view==="day"&&allowResourceMove)nudgeResource(event,1);
                           }}
                           onPress={()=>onEventSelect?.(event)}
                           style={{flex:1,minWidth:0}}

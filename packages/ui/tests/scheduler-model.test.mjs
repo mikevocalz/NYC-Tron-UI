@@ -1,46 +1,108 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 import {
-  proposeScheduleMove, proposeScheduleResize, resolveSchedulerPresentation,
-  resourceIndexForDrag, snapScheduleMinute,
+  assignSchedulerLanes, columnsForSchedulerView, currentTimeOffset, eventRect,
+  eventsOverlap, proposeScheduleMove, proposeScheduleResize, resolveSchedulerColumns,
+  schedulerDayKey, schedulerWeekStart, schedulerGridHeight, zonedMinutesOfDay,
 } from "../src/components/data/scheduler-model.ts";
 
-const event = { id:"session-1", resourceId:"tutor-a", resourceLabel:"Tutor A", title:"Math", startMinute:600, endMinute:660 };
-
-test("snap uses nearest configured interval",()=>{
-  assert.equal(snapScheduleMinute(607,15),600);
-  assert.equal(snapScheduleMinute(608,15),615);
-  assert.equal(snapScheduleMinute(607,5),605);
+const zone="America/New_York";
+const day={
+  dayStart:new Date("2026-06-15T04:00:00.000Z"),
+  timeZone:zone,startHour:8,endHour:20,
+  resources:[{id:"tutor-a",label:"Tutor A"},{id:"tutor-b",label:"Tutor B"}],
+  events:[],
+};
+const event=(id,start,end,resourceId="tutor-a")=>({
+  id,resourceId,title:id,start:new Date(start),end:new Date(end),kind:"lesson",
 });
 
-test("move preserves duration, snaps and clamps within the day",()=>{
-  assert.deepEqual(proposeScheduleMove(event,17,"tutor-b",15),{...event,resourceId:"tutor-b",startMinute:615,endMinute:675});
-  assert.deepEqual(proposeScheduleMove(event,-900,"tutor-a",15),{...event,startMinute:0,endMinute:60});
-  assert.deepEqual(proposeScheduleMove(event,900,"tutor-a",15),{...event,startMinute:1380,endMinute:1440});
+test("zoned minutes use the IANA zone and follow DST",()=>{
+  assert.equal(zonedMinutesOfDay(new Date("2026-01-15T13:00:00Z"),zone),480);
+  assert.equal(zonedMinutesOfDay(new Date("2026-06-15T13:00:00Z"),zone),540);
+  assert.equal(zonedMinutesOfDay(new Date("2026-06-15T04:00:00Z"),zone),0);
 });
 
-test("resize start and end preserve the opposite edge and minimum duration",()=>{
-  assert.deepEqual(proposeScheduleResize(event,"start",25,15),{...event,startMinute:630});
-  assert.deepEqual(proposeScheduleResize(event,"end",-90,15,15),{...event,endMinute:615});
-  assert.deepEqual(proposeScheduleResize(event,"end",900,15),{...event,endMinute:1440});
+test("day keys and week starts use the schedule zone, not host timezone",()=>{
+  assert.equal(schedulerDayKey(new Date("2026-06-15T03:30:00Z"),zone),"2026-06-14");
+  assert.equal(schedulerDayKey(new Date("2026-06-15T13:00:00Z"),zone),"2026-06-15");
+  assert.equal(schedulerDayKey(schedulerWeekStart(day.dayStart,zone),zone),"2026-06-14");
 });
 
-test("invalid intervals, durations and geometry fail closed",()=>{
-  assert.throws(()=>snapScheduleMinute(4,0),RangeError);
-  assert.throws(()=>proposeScheduleMove({...event,endMinute:600},5,"tutor-a"),RangeError);
-  assert.throws(()=>proposeScheduleResize(event,"start",0,15,90),RangeError);
-  assert.throws(()=>resourceIndexForDrag(0,2,0,3),RangeError);
+test("half-open event intervals allow adjacent appointments",()=>{
+  const a=event("a","2026-06-15T13:00:00Z","2026-06-15T14:00:00Z");
+  const b=event("b","2026-06-15T14:00:00Z","2026-06-15T15:00:00Z");
+  assert.equal(eventsOverlap(a,b),false);
+  assert.equal(eventsOverlap(a,event("c","2026-06-15T13:30:00Z","2026-06-15T14:30:00Z")),true);
 });
 
-test("resource drag stays within available columns",()=>{
-  assert.equal(resourceIndexForDrag(1,240,240,4),2);
-  assert.equal(resourceIndexForDrag(0,-900,240,4),0);
-  assert.equal(resourceIndexForDrag(3,900,240,4),3);
+test("lane assignment sizes an overlap cluster consistently",()=>{
+  const laid=assignSchedulerLanes([
+    event("long","2026-06-15T13:00:00Z","2026-06-15T17:00:00Z"),
+    event("early","2026-06-15T13:30:00Z","2026-06-15T14:30:00Z"),
+    event("late","2026-06-15T15:30:00Z","2026-06-15T16:30:00Z"),
+  ]);
+  assert.deepEqual(laid.map(item=>[item.event.id,item.lane,item.laneCount]),[
+    ["long",0,2],["early",1,2],["late",1,2],
+  ]);
 });
 
-test("responsive mode follows the measured pane width",()=>{
-  assert.equal(resolveSchedulerPresentation(375),"agenda");
-  assert.equal(resolveSchedulerPresentation(619),"agenda");
-  assert.equal(resolveSchedulerPresentation(620),"timeline");
-  assert.equal(resolveSchedulerPresentation(900),"timeline");
+test("event geometry uses elapsed duration across a DST jump",()=>{
+  const springDay={...day,dayStart:new Date("2026-03-08T05:00:00Z"),startHour:0,endHour:8};
+  const springEvent=event("dst","2026-03-08T06:30:00Z","2026-03-08T07:30:00Z");
+  assert.equal(zonedMinutesOfDay(springEvent.start,zone),90);
+  assert.equal(zonedMinutesOfDay(springEvent.end,zone),210);
+  const rect=eventRect({event:springEvent,lane:0,laneCount:1},springDay,60);
+  assert.equal(rect.top,90);
+  assert.equal(rect.height,60);
+});
+
+test("move snaps, preserves elapsed duration, clamps to the visible day and can change resource",()=>{
+  const source=event("move","2026-06-15T13:00:00Z","2026-06-15T14:00:00Z");
+  const moved=proposeScheduleMove(source,17,day,15,"tutor-b");
+  assert.equal(moved.resourceId,"tutor-b");
+  assert.equal(moved.start.toISOString(),"2026-06-15T13:15:00.000Z");
+  assert.equal(moved.end.getTime()-moved.start.getTime(),60*60_000);
+  const early=proposeScheduleMove(source,-900,day,15);
+  assert.equal(zonedMinutesOfDay(early.start,zone),480);
+  const late=proposeScheduleMove(source,900,day,15);
+  assert.equal(zonedMinutesOfDay(late.start,zone),1140);
+});
+
+test("resize changes one edge and preserves the other",()=>{
+  const source=event("resize","2026-06-15T13:00:00Z","2026-06-15T14:00:00Z");
+  const start=proposeScheduleResize(source,"start",15,day,15,15);
+  assert.equal(start.start.toISOString(),"2026-06-15T13:15:00.000Z");
+  assert.equal(start.end.toISOString(),source.end.toISOString());
+  const end=proposeScheduleResize(source,"end",15,day,15,15);
+  assert.equal(end.end.toISOString(),"2026-06-15T14:15:00.000Z");
+  assert.equal(end.start.toISOString(),source.start.toISOString());
+});
+
+test("day columns are resources; week columns are seven civil dates",()=>{
+  assert.deepEqual(columnsForSchedulerView(day,"day").map(c=>c.id),["tutor-a","tutor-b"]);
+  const week=columnsForSchedulerView(day,"week","tutor-a");
+  assert.equal(week.length,7);
+  assert.equal(week[0].id,"2026-06-14");
+  assert.equal(week[1].id,"2026-06-15");
+});
+
+test("responsive column sizing stretches wide panes and scrolls narrow panes",()=>{
+  const narrow=resolveSchedulerColumns(375,3,184,64);
+  assert.equal(narrow.columnWidth,184);
+  assert.equal(narrow.overflows,true);
+  const wide=resolveSchedulerColumns(1200,3,184,64);
+  assert.equal(wide.overflows,false);
+  assert.ok(wide.columnWidth>184);
+});
+
+test("grid height and current-time marker respect configured hours",()=>{
+  assert.equal(schedulerGridHeight(day,64),768);
+  assert.equal(currentTimeOffset(new Date("2026-06-15T15:00:00Z"),day,60),180);
+  assert.equal(currentTimeOffset(new Date("2026-06-15T02:00:00Z"),day,60),null);
+});
+
+test("invalid event duration and geometry fail closed",()=>{
+  assert.throws(()=>assignSchedulerLanes([event("bad","2026-06-15T14:00:00Z","2026-06-15T13:00:00Z")]),RangeError);
+  assert.throws(()=>resolveSchedulerColumns(400,0),RangeError);
 });
