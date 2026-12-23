@@ -10,13 +10,13 @@ export function SchedulerEventDrag(props:SchedulerEventDragProps){
   const responder=useMemo(()=>PanResponder.create({
     onStartShouldSetPanResponder:()=>false,
     onMoveShouldSetPanResponder:(_,gesture)=>Boolean(latest.current.enabled)&&
-      (Math.abs(gesture.dx)>5||Math.abs(gesture.dy)>5),
+      (Math.abs(gesture.dy)>5||(latest.current.horizontalEnabled&&Math.abs(gesture.dx)>5)),
     onPanResponderTerminationRequest:()=>true,
     onPanResponderGrant:()=>offset.setValue({x:0,y:0}),
     onPanResponderMove:Animated.event([null,{dx:offset.x,dy:offset.y}],{useNativeDriver:false}),
     onPanResponderRelease:(_,gesture)=>{
       const current=latest.current;
-      const dx=current.snapX>0?Math.round(gesture.dx/current.snapX)*current.snapX:gesture.dx;
+      const dx=current.horizontalEnabled?(current.snapX>0?Math.round(gesture.dx/current.snapX)*current.snapX:gesture.dx):0;
       const dy=current.snapY>0?Math.round(gesture.dy/current.snapY)*current.snapY:gesture.dy;
       if(current.enabled)current.onCommit(dx,dy);
       offset.setValue({x:0,y:0});

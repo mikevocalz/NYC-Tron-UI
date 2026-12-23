@@ -262,7 +262,7 @@ export function Scheduler({
                     const handleHeight=32;
                     return <View key={event.id} pointerEvents="box-none">
                       <SchedulerEventDrag top={top} height={height} left={left} width={width}
-                        snapX={view==="day"&&allowResourceMove?geometry.columnWidth:0} snapY={snapPx} enabled={canMove}
+                        snapX={view==="day"&&allowResourceMove?geometry.columnWidth:0} snapY={snapPx} enabled={canMove} horizontalEnabled={view==="day"&&allowResourceMove}
                         onCommit={(dx,dy)=>moveEvent(event,dx,dy)}>
                         <Pressable accessibilityRole="button"
                           accessibilityLabel={`${event.title}, ${formatTime(event.start,day.timeZone)} to ${formatTime(event.end,day.timeZone)}`}
@@ -289,7 +289,7 @@ export function Scheduler({
 
                       {canResize?<>
                         <SchedulerEventDrag top={Math.max(0,top-handleHeight/2)} height={handleHeight} left={left} width={width}
-                          snapX={0} snapY={snapPx} enabled={canResize}
+                          snapX={0} snapY={snapPx} enabled={canResize} horizontalEnabled={false}
                           onCommit={(_dx,dy)=>resizeEvent(event,"start",dy)}>
                           <Pressable accessibilityRole="button" accessibilityLabel={labels?.resizeStart?.(event.title)??`Resize start of ${event.title}`}
                             accessibilityActions={[{name:"increment",label:"Move start later"},{name:"decrement",label:"Move start earlier"}]}

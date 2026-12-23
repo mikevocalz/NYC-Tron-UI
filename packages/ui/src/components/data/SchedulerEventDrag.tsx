@@ -9,6 +9,7 @@ export interface SchedulerEventDragProps {
   snapX:number;
   snapY:number;
   enabled?:boolean;
+  horizontalEnabled?:boolean;
   onCommit:(deltaX:number,deltaY:number)=>void;
 }
 
