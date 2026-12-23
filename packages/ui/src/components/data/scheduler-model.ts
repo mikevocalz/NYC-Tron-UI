@@ -1,114 +1,287 @@
-import type { DayScheduleEntry } from "./day-schedule-model.ts";
-
-export type SchedulerPresentation = "agenda" | "timeline";
+export type SchedulerView = "day" | "week";
 export type SchedulerResizeEdge = "start" | "end";
-
-/** A proposed event update. The host owns persistence and authorization. */
-export type ScheduleChange = DayScheduleEntry;
 
 export interface SchedulerResource {
   id: string;
   label: string;
-  timeZone?: string;
+  avatarUrl?: string;
+  /** Optional semantic accent token supplied by the host theme. */
+  accent?: string;
   disabled?: boolean;
 }
 
+export interface SchedulerEvent {
+  id: string;
+  resourceId: string;
+  title: string;
+  /** Absolute instants. Never replace these with naive local date strings. */
+  start: Date;
+  end: Date;
+  kind?: string;
+  disabled?: boolean;
+  movable?: boolean;
+  resizable?: boolean;
+}
+
+export interface SchedulerDay {
+  /** An instant on the displayed civil date. */
+  dayStart: Date;
+  /** IANA zone used to lay out and label this schedule. */
+  timeZone: string;
+  startHour: number;
+  endHour: number;
+  resources: readonly SchedulerResource[];
+  events: readonly SchedulerEvent[];
+}
+
+export interface SchedulerColumn {
+  id: string;
+  label: string;
+  resource?: SchedulerResource;
+}
+
+export interface SchedulerEventPlacement {
+  event: SchedulerEvent;
+  lane: number;
+  laneCount: number;
+}
+
+export interface SchedulerEventRect {
+  top: number;
+  height: number;
+  leftFraction: number;
+  widthFraction: number;
+}
+
+export interface SchedulerColumnGeometry {
+  columnWidth: number;
+  contentWidth: number;
+  visibleColumns: number;
+  overflows: boolean;
+}
+
 export interface SchedulerBounds {
-  startMinute: number;
-  endMinute: number;
+  startHour: number;
+  endHour: number;
 }
 
-function assertInterval(bounds: SchedulerBounds): void {
-  if (!Number.isInteger(bounds.startMinute) || !Number.isInteger(bounds.endMinute) ||
-      bounds.startMinute < 0 || bounds.endMinute > 1440 || bounds.endMinute <= bounds.startMinute) {
-    throw new RangeError("Scheduler bounds must be an increasing interval within one civil day");
+const MINUTES_PER_HOUR = 60;
+const MINUTES_PER_DAY = 1440;
+const MS_PER_MINUTE = 60_000;
+const MIN_EVENT_HEIGHT = 24;
+const LANE_GAP_FRACTION = 0.02;
+const WEEKDAYS = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"] as const;
+
+function zonedParts(instant: Date, timeZone: string) {
+  if (!Number.isFinite(instant.getTime())) throw new RangeError("Invalid event instant");
+  const parts = new Intl.DateTimeFormat("en-US", {
+    timeZone, year: "numeric", month: "2-digit", day: "2-digit",
+    weekday: "short", hour: "2-digit", minute: "2-digit", hourCycle: "h23",
+  }).formatToParts(instant);
+  const read = (type: Intl.DateTimeFormatPartTypes) => parts.find(part => part.type === type)?.value ?? "";
+  const weekday = WEEKDAYS.indexOf(read("weekday") as typeof WEEKDAYS[number]);
+  return {
+    year: Number(read("year")), month: Number(read("month")), day: Number(read("day")),
+    hour: Number(read("hour")), minute: Number(read("minute")), weekday,
+  };
+}
+
+/** Wall-clock minutes since midnight in an IANA zone; uses Intl's DST database. */
+export function zonedMinutesOfDay(instant: Date, timeZone: string): number {
+  const parts = zonedParts(instant, timeZone);
+  return parts.hour * MINUTES_PER_HOUR + parts.minute;
+}
+
+/** Stable YYYY-MM-DD key for an instant in the schedule's IANA zone. */
+export function schedulerDayKey(instant: Date, timeZone: string): string {
+  const p = zonedParts(instant, timeZone);
+  return `${String(p.year).padStart(4,"0")}-${String(p.month).padStart(2,"0")}-${String(p.day).padStart(2,"0")}`;
+}
+
+function civilDateFromKey(key: string): Date {
+  const [year, month, day] = key.split("-").map(Number);
+  return new Date(Date.UTC(year, month - 1, day, 12));
+}
+
+function civilKeyFromDate(date: Date): string {
+  return `${String(date.getUTCFullYear()).padStart(4,"0")}-${String(date.getUTCMonth()+1).padStart(2,"0")}-${String(date.getUTCDate()).padStart(2,"0")}`;
+}
+
+/** Sunday-first civil week start, independent of the host machine's timezone. */
+export function schedulerWeekStart(dayStart: Date, timeZone: string): Date {
+  const parts = zonedParts(dayStart, timeZone);
+  const date = new Date(Date.UTC(parts.year, parts.month - 1, parts.day, 12));
+  date.setUTCDate(date.getUTCDate() - parts.weekday);
+  return date;
+}
+
+export function schedulerAddCivilDays(date: Date, days: number): Date {
+  const next = new Date(date.getTime());
+  next.setUTCDate(next.getUTCDate() + days);
+  return next;
+}
+
+export function eventsOverlap(a: SchedulerEvent, b: SchedulerEvent): boolean {
+  return a.start.getTime() < b.end.getTime() && b.start.getTime() < a.end.getTime();
+}
+
+/** Greedy interval-graph lane assignment, with cluster-wide width consistency. */
+export function assignSchedulerLanes(events: readonly SchedulerEvent[]): SchedulerEventPlacement[] {
+  if (!events.length) return [];
+  const ordered = [...events].sort((a,b) => a.start.getTime()-b.start.getTime() || b.end.getTime()-a.end.getTime());
+  const laneEnds: number[] = [];
+  const lanes = new Map<string, number>();
+  for (const event of ordered) {
+    if (!event.id || !Number.isFinite(event.start.getTime()) || !Number.isFinite(event.end.getTime()) || event.end <= event.start) {
+      throw new RangeError("Scheduler events need stable IDs and positive finite durations");
+    }
+    const lane = laneEnds.findIndex(end => end <= event.start.getTime());
+    const target = lane < 0 ? laneEnds.length : lane;
+    laneEnds[target] = event.end.getTime();
+    lanes.set(event.id, target);
   }
-}
-
-export function snapScheduleMinute(minute: number, interval = 15): number {
-  if (!Number.isFinite(minute) || !Number.isInteger(interval) || interval < 1 || interval > 1440) {
-    throw new RangeError("A finite minute and a positive integer snap interval are required");
+  const clusterOf = new Map<string, number>();
+  let clusterCount = 0;
+  for (const event of ordered) {
+    if (clusterOf.has(event.id)) continue;
+    const cluster = clusterCount++;
+    const queue = [event];
+    clusterOf.set(event.id, cluster);
+    while (queue.length) {
+      const current = queue.pop()!;
+      for (const other of ordered) {
+        if (!clusterOf.has(other.id) && eventsOverlap(current, other)) {
+          clusterOf.set(other.id, cluster);
+          queue.push(other);
+        }
+      }
+    }
   }
-  return Math.round(minute / interval) * interval;
-}
-
-/** Selects a presentation from the measured container, never the device name. */
-export function resolveSchedulerPresentation(
-  availableWidth: number,
-  minimumTimelineWidth = 620,
-): SchedulerPresentation {
-  if (!Number.isFinite(availableWidth) || availableWidth < 0 ||
-      !Number.isFinite(minimumTimelineWidth) || minimumTimelineWidth < 1) {
-    throw new RangeError("Scheduler widths must be finite and non-negative");
+  const clusterLaneCount = Array.from({length:clusterCount},()=>0);
+  for (const event of ordered) {
+    const cluster = clusterOf.get(event.id)!;
+    clusterLaneCount[cluster] = Math.max(clusterLaneCount[cluster], (lanes.get(event.id) ?? 0) + 1);
   }
-  return availableWidth >= minimumTimelineWidth ? "timeline" : "agenda";
+  return ordered.map(event => ({
+    event, lane: lanes.get(event.id) ?? 0,
+    laneCount: clusterLaneCount[clusterOf.get(event.id)!] ?? 1,
+  }));
 }
 
-/** Moves an event while preserving its duration and snapping its start time. */
+export function columnsForSchedulerView(
+  day: SchedulerDay, view: SchedulerView, focusedResourceId?: string,
+): SchedulerColumn[] {
+  if (view === "day") return day.resources.map(resource => ({id:resource.id,label:resource.label,resource}));
+  const focused = day.resources.find(resource => resource.id === focusedResourceId) ?? day.resources[0];
+  const start = schedulerWeekStart(day.dayStart, day.timeZone);
+  return Array.from({length:7},(_,index)=>{
+    const date = schedulerAddCivilDays(start,index);
+    const key = civilKeyFromDate(date);
+    return {id:key,label:`${WEEKDAYS[index]} ${date.getUTCDate()}`,resource:undefined};
+  }).map(column => ({...column,resource:focused}));
+}
+
+export function columnIdForSchedulerEvent(
+  event: SchedulerEvent, view: SchedulerView, timeZone: string, focusedResourceId?: string,
+): string | null {
+  if (view === "day") return event.resourceId;
+  if (focusedResourceId && event.resourceId !== focusedResourceId) return null;
+  return schedulerDayKey(event.start,timeZone);
+}
+
+export function eventsForSchedulerView(
+  day: SchedulerDay, events: readonly SchedulerEvent[], view: SchedulerView, focusedResourceId?: string,
+): SchedulerEvent[] {
+  if (view === "day") {
+    const key = schedulerDayKey(day.dayStart,day.timeZone);
+    return events.filter(event => schedulerDayKey(event.start,day.timeZone) === key);
+  }
+  const start = schedulerWeekStart(day.dayStart,day.timeZone);
+  const keys = new Set(Array.from({length:7},(_,i)=>civilKeyFromDate(schedulerAddCivilDays(start,i))));
+  return events.filter(event => keys.has(schedulerDayKey(event.start,day.timeZone)) &&
+    (!focusedResourceId || event.resourceId === focusedResourceId));
+}
+
+export function eventRect(
+  placement: SchedulerEventPlacement, day: Pick<SchedulerDay,"startHour"|"timeZone">, hourHeight: number,
+): SchedulerEventRect {
+  if (!Number.isFinite(hourHeight) || hourHeight <= 0) throw new RangeError("hourHeight must be positive");
+  const {event,lane,laneCount}=placement;
+  const top=((zonedMinutesOfDay(event.start,day.timeZone)-day.startHour*60)/60)*hourHeight;
+  // Elapsed instant duration correctly spans DST transitions and midnight.
+  const durationMinutes=(event.end.getTime()-event.start.getTime())/MS_PER_MINUTE;
+  const laneWidth=1/laneCount;
+  return {
+    top, height:Math.max(durationMinutes/60*hourHeight,MIN_EVENT_HEIGHT),
+    leftFraction:lane*laneWidth,
+    widthFraction:laneWidth-(laneCount>1?LANE_GAP_FRACTION:0),
+  };
+}
+
+export function schedulerGridHeight(day: Pick<SchedulerDay,"startHour"|"endHour">,hourHeight:number):number {
+  if (!Number.isFinite(hourHeight)||hourHeight<=0||day.endHour<=day.startHour) throw new RangeError("Invalid scheduler grid bounds");
+  return (day.endHour-day.startHour)*hourHeight;
+}
+
+export function schedulerHourRules(day: Pick<SchedulerDay,"startHour"|"endHour">):number[] {
+  return Array.from({length:day.endHour-day.startHour+1},(_,i)=>day.startHour+i);
+}
+
+export function currentTimeOffset(now:Date,day:Pick<SchedulerDay,"startHour"|"endHour"|"timeZone">,hourHeight:number):number|null {
+  const minute=zonedMinutesOfDay(now,day.timeZone);
+  if(minute<day.startHour*60||minute>day.endHour*60)return null;
+  return ((minute-day.startHour*60)/60)*hourHeight;
+}
+
+export function snapScheduleMinutes(minutes:number,increment=15):number {
+  if(!Number.isFinite(minutes)||!Number.isInteger(increment)||increment<1||increment>MINUTES_PER_DAY) throw new RangeError("Invalid snap interval");
+  return Math.round(minutes/increment)*increment;
+}
+
+/** Move by elapsed minutes while snapping/clamping against local wall-clock bounds. */
 export function proposeScheduleMove(
-  event: DayScheduleEntry,
-  deltaMinutes: number,
-  targetResourceId: string,
-  interval = 15,
-  bounds: SchedulerBounds = { startMinute: 0, endMinute: 1440 },
-): ScheduleChange {
-  assertInterval(bounds);
-  if (!Number.isFinite(deltaMinutes) || !targetResourceId.trim()) {
-    throw new RangeError("A finite movement and resource ID are required");
-  }
-  const duration = event.endMinute - event.startMinute;
-  if (!Number.isInteger(duration) || duration <= 0 || duration > bounds.endMinute - bounds.startMinute) {
-    throw new RangeError("The event duration is outside the scheduler bounds");
-  }
-  const start = Math.min(
-    bounds.endMinute - duration,
-    Math.max(bounds.startMinute, snapScheduleMinute(event.startMinute + deltaMinutes, interval)),
-  );
-  return { ...event, resourceId: targetResourceId, startMinute: start, endMinute: start + duration };
+  event:SchedulerEvent,deltaMinutes:number,day:Pick<SchedulerDay,"timeZone"|"startHour"|"endHour">,
+  increment=15,resourceId=event.resourceId,
+):SchedulerEvent {
+  const duration=event.end.getTime()-event.start.getTime();
+  if(!Number.isFinite(deltaMinutes)||duration<=0||!resourceId)throw new RangeError("Invalid scheduler move");
+  const current=zonedMinutesOfDay(event.start,day.timeZone);
+  const min=day.startHour*60,max=day.endHour*60-duration/MS_PER_MINUTE;
+  const target=Math.min(max,Math.max(min,snapScheduleMinutes(current,increment)+snapScheduleMinutes(deltaMinutes,increment)));
+  const shifted=new Date(event.start.getTime()+(target-current)*MS_PER_MINUTE);
+  return {...event,resourceId,start:shifted,end:new Date(shifted.getTime()+duration)};
 }
 
-/** Resizes one edge while preserving a configurable minimum duration. */
 export function proposeScheduleResize(
-  event: DayScheduleEntry,
-  edge: SchedulerResizeEdge,
-  deltaMinutes: number,
-  interval = 15,
-  minimumDuration = 15,
-  bounds: SchedulerBounds = { startMinute: 0, endMinute: 1440 },
-): ScheduleChange {
-  assertInterval(bounds);
-  if (!Number.isFinite(deltaMinutes) || !Number.isInteger(minimumDuration) || minimumDuration < 1) {
-    throw new RangeError("A finite resize and positive minimum duration are required");
+  event:SchedulerEvent,edge:SchedulerResizeEdge,deltaMinutes:number,
+  day:Pick<SchedulerDay,"timeZone"|"startHour"|"endHour">,increment=15,minimumDuration=15,
+):SchedulerEvent {
+  if(!Number.isFinite(deltaMinutes)||!Number.isInteger(minimumDuration)||minimumDuration<1)throw new RangeError("Invalid resize request");
+  const current=edge==="start"?event.start:event.end;
+  const wall=snapScheduleMinutes(zonedMinutesOfDay(current,day.timeZone)+deltaMinutes,increment);
+  const proposed=new Date(current.getTime()+(wall-zonedMinutesOfDay(current,day.timeZone))*MS_PER_MINUTE);
+  const minInstant=event.start.getTime()+minimumDuration*MS_PER_MINUTE;
+  const maxStart=event.end.getTime()-minimumDuration*MS_PER_MINUTE;
+  if(edge==="start"){
+    const lower=event.start.getTime()-(zonedMinutesOfDay(event.start,day.timeZone)-day.startHour*60)*MS_PER_MINUTE;
+    const next=new Date(Math.min(maxStart,Math.max(lower,proposed.getTime())));
+    return {...event,start:next};
   }
-  if (event.startMinute < bounds.startMinute || event.endMinute > bounds.endMinute ||
-      event.endMinute <= event.startMinute || event.endMinute - event.startMinute < minimumDuration) {
-    throw new RangeError("The event is outside the scheduler bounds");
-  }
-  if (edge === "start") {
-    const start = Math.max(bounds.startMinute, Math.min(
-      event.endMinute - minimumDuration,
-      snapScheduleMinute(event.startMinute + deltaMinutes, interval),
-    ));
-    return { ...event, startMinute: start };
-  }
-  const end = Math.min(bounds.endMinute, Math.max(
-    event.startMinute + minimumDuration,
-    snapScheduleMinute(event.endMinute + deltaMinutes, interval),
-  ));
-  return { ...event, endMinute: end };
+  const upper=event.end.getTime()+(day.endHour*60-zonedMinutesOfDay(event.end,day.timeZone))*MS_PER_MINUTE;
+  const next=new Date(Math.max(minInstant,Math.min(upper,proposed.getTime())));
+  return {...event,end:next};
 }
 
-/** Returns the resource index for a horizontal drag delta. */
-export function resourceIndexForDrag(
-  initialIndex: number,
-  deltaX: number,
-  columnWidth: number,
-  resourceCount: number,
-): number {
-  if (!Number.isInteger(initialIndex) || !Number.isFinite(deltaX) ||
-      !Number.isFinite(columnWidth) || columnWidth <= 0 ||
-      !Number.isInteger(resourceCount) || resourceCount < 1) {
-    throw new RangeError("Invalid resource drag geometry");
+/** Container-first column sizing. Narrow panes scroll instead of squeezing resources. */
+export function resolveSchedulerColumns(
+  availableWidth:number,columnCount:number,minimumColumnWidth=184,timeGutterWidth=64,
+):SchedulerColumnGeometry {
+  if(!Number.isFinite(availableWidth)||availableWidth<0||!Number.isInteger(columnCount)||columnCount<1||
+    !Number.isFinite(minimumColumnWidth)||minimumColumnWidth<1||!Number.isFinite(timeGutterWidth)||timeGutterWidth<0) {
+    throw new RangeError("Invalid scheduler column geometry");
   }
-  return Math.max(0, Math.min(resourceCount - 1, initialIndex + Math.round(deltaX / columnWidth)));
+  const usable=availableWidth-timeGutterWidth;
+  const columnWidth=Math.max(minimumColumnWidth,usable>0?usable/columnCount:minimumColumnWidth);
+  const contentWidth=timeGutterWidth+columnCount*columnWidth;
+  return {columnWidth,contentWidth,visibleColumns:Math.max(0,Math.floor(Math.max(0,usable)/columnWidth)),overflows:contentWidth>availableWidth};
 }

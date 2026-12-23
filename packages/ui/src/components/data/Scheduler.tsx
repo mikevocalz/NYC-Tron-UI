@@ -1,356 +1,325 @@
-import { useLayoutEffect, useRef, type ReactNode } from "react";
+import { useLayoutEffect, type ReactNode } from "react";
 import { Pressable, ScrollView, Text, View, type LayoutChangeEvent } from "react-native";
-import { createDragController, type DragController } from "../gestures/drag-controller.ts";
-import { PanResponderDrag } from "../gestures/PanResponderDrag.tsx";
-import type { DragPoint, DragTransport } from "../gestures/drag-transport.ts";
 import { joinClasses } from "../styles.ts";
 import { useLocalStore } from "../useLocalStore.ts";
-import { DaySchedule } from "./DaySchedule.tsx";
-import { DaySchedule } from "./DaySchedule.tsx";
-import { dayScheduleModel } from "./day-schedule-model.ts";
-import type { DayScheduleEntry } from "./day-schedule-model.ts";
+import { SchedulerEventDrag } from "./SchedulerEventDrag";
 import {
-  proposeScheduleMove, proposeScheduleResize, resolveSchedulerPresentation,
-  resourceIndexForDrag, type SchedulerPresentation, type SchedulerResource,
+  assignSchedulerLanes, columnsForSchedulerView, columnIdForSchedulerEvent,
+  currentTimeOffset, eventRect, eventsForSchedulerView, proposeScheduleMove,
+  proposeScheduleResize, resolveSchedulerColumns, schedulerDayKey, schedulerGridHeight,
+  schedulerHourRules, type SchedulerBounds, type SchedulerDay, type SchedulerEvent,
+  type SchedulerResizeEdge, type SchedulerResource, type SchedulerView,
 } from "./scheduler-model.ts";
 
-export type { SchedulerPresentation, SchedulerResource } from "./scheduler-model.ts";
+export type {
+  SchedulerBounds, SchedulerColumn, SchedulerColumnGeometry, SchedulerDay,
+  SchedulerEvent, SchedulerEventPlacement, SchedulerEventRect, SchedulerResizeEdge,
+  SchedulerResource, SchedulerView,
+} from "./scheduler-model.ts";
 
-export interface SchedulerEvent extends DayScheduleEntry {
-  /** Disable all interactions for this event (for example, a locked session). */
-  disabled?: boolean;
-  /** Per-event permission override. */
-  movable?: boolean;
-  /** Per-event permission override. */
-  resizable?: boolean;
+export interface SchedulerSlotSelection {
+  /** Resource ID in day view, or the focused resource ID in week view. */
+  resourceId: string;
+  /** Civil date key in the schedule's IANA zone. */
+  dateKey: string;
+  /** Wall-clock minutes in the selected date and schedule time zone. */
+  startMinute: number;
+  endMinute: number;
+  timeZone: string;
+}
+
+export interface SchedulerAvailability {
+  resourceId: string;
+  dateKey: string;
+  startMinute: number;
+  endMinute: number;
+  status: "available" | "blocked" | "unavailable" | "busy";
+  label?: string;
 }
 
 export interface SchedulerLabels {
+  day?: string;
+  week?: string;
+  now?: string;
   moveEvent?: (title: string) => string;
   resizeStart?: (title: string) => string;
   resizeEnd?: (title: string) => string;
+  emptySlot?: (resource: string, hour: string) => string;
 }
 
 export interface SchedulerProps {
-  title: string;
-  description?: string;
-  /** Host-owned events for the selected civil day, expressed as resource-local minutes. */
-  events: readonly SchedulerEvent[];
-  resources: readonly SchedulerResource[];
-  /** Explicit presentation wins; auto uses the measured scheduler container width. */
-  presentation?: "auto" | SchedulerPresentation;
-  /** Resource-local schedule window. @default 7–21 */
-  startHour?: number;
-  endHour?: number;
-  /** Drag and resize snap interval in minutes. @default 15 */
+  day: SchedulerDay;
+  now: Date;
+  view?: SchedulerView;
+  focusedResourceId?: string;
+  resourceFilter?: readonly string[];
+  hourHeight?: number;
   slotMinutes?: number;
-  /** Minimum measured width before a timeline is selected. @default 620 */
-  minimumTimelineWidth?: number;
-  /** Width of each horizontally scrollable resource column. @default 240 */
-  resourceColumnWidth?: number;
-  /** Vertical pixels per minute. @default 1.25 */
-  pixelsPerMinute?: number;
-  /** Whether the host permits editing. Per-event movable/resizable flags still apply. */
+  minimumColumnWidth?: number;
+  timeGutterWidth?: number;
+  selectedEventId?: string | null;
   editable?: boolean;
-  disabled?: boolean;
-  /** Called once after an accepted drag/resize proposal. Host owns persistence and authorization. */
-  onEventChange?: (event: SchedulerEvent) => void;
-  onEventPress?: (event: SchedulerEvent) => void;
-  /** Custom event content; the scheduler still owns geometry and interaction handles. */
-  renderEvent?: (event: SchedulerEvent, preview: boolean) => ReactNode;
-  /** Override the pointer transport for a platform-specific recognizer. */
-  transport?: DragTransport;
+  allowResourceMove?: boolean;
+  allowResize?: boolean;
+  showCurrentTime?: boolean;
+  availability?: readonly SchedulerAvailability[];
   labels?: SchedulerLabels;
+  onViewChange?: (view: SchedulerView) => void;
+  onEventSelect?: (event: SchedulerEvent) => void;
+  /** Host owns persistence, permission checks and conflict policy. */
+  onEventMove?: (event: SchedulerEvent, proposal: SchedulerEvent) => void;
+  onEventResize?: (event: SchedulerEvent, proposal: SchedulerEvent, edge: SchedulerResizeEdge) => void;
+  /** The host resolves the wall-clock slot into its own booking/instant model. */
+  onEmptySlotPress?: (slot: SchedulerSlotSelection) => void;
+  renderEvent?: (event: SchedulerEvent, selected: boolean) => ReactNode;
+  renderResourceHeader?: (resource: SchedulerResource) => ReactNode;
   className?: string;
   testID?: string;
 }
 
-type DragMode = "move" | "resize-start" | "resize-end";
-interface ActiveDrag {
-  event: SchedulerEvent;
-  origin: DragPoint;
-  resourceIndex: number;
-  mode: DragMode;
+interface SchedulerLocalState { width: number }
+const TIME_LABEL_TAIL = 24;
+const MIN_EVENT_HEIGHT = 24;
+const DEFAULT_HOUR_HEIGHT = 64;
+const DEFAULT_COLUMN_WIDTH = 184;
+const DEFAULT_GUTTER_WIDTH = 64;
+
+function formatHourLabel(hour:number):string {
+  const suffix=hour<12?"AM":"PM";
+  const normalized=hour%12===0?12:hour%12;
+  return `${normalized}${suffix}`;
 }
-
-interface SchedulerLocalState {
-  width: number;
-  activeId: string | null;
-  preview: SchedulerEvent | null;
+function formatTime(instant:Date,timeZone:string):string {
+  return new Intl.DateTimeFormat("en-US",{timeZone,hour:"numeric",minute:"2-digit"}).format(instant);
 }
-
-const DEFAULT_START_HOUR = 7;
-const DEFAULT_END_HOUR = 21;
-const DEFAULT_RESOURCE_WIDTH = 240;
-const DEFAULT_PIXELS_PER_MINUTE = 1.25;
-const formatMinute = (minute: number) => String(Math.floor(minute / 60)).padStart(2, "0") + ":" + String(minute % 60).padStart(2, "0");
-
-function EventDragHandle({
-  label, disabled, transport: Transport, onBegin, onMove, onRelease, onCancel, onActivate,
-}: {
-  label: string;
-  disabled: boolean;
-  transport: DragTransport;
-  onBegin: (point: DragPoint) => void;
-  onMove: (point: DragPoint, touches: number) => void;
-  onRelease: (point: DragPoint) => void;
-  onCancel: () => void;
-  onActivate: () => void;
-}) {
-  return <Transport disabled={disabled} onBegin={onBegin} onMove={onMove} onRelease={onRelease} onCancel={onCancel}>
-    <Pressable
-      accessibilityRole="button"
-      accessibilityLabel={label}
-      accessibilityHint="Drag to change the schedule, or activate to make the keyboard-accessible adjustment."
-      accessibilityState={{ disabled }}
-      disabled={disabled}
-      onPress={onActivate}
-      style={{ minWidth: 44, minHeight: 44, alignItems: "center", justifyContent: "center" }}
-      {...{ className: "rounded-control border border-border bg-surface-raised" }}>
-      <View pointerEvents="none" style={{ width: 16, gap: 3 }}>
-        {[0, 1, 2].map(i => <View key={i} style={{ height: 2 }} {...{ className: "bg-text-muted" }}/>)}
-      </View>
-    </Pressable>
-  </Transport>;
+function keyFromEvent(event:{key?:string;nativeEvent?:{key?:string}}):string|undefined {
+  return event.key??event.nativeEvent?.key;
+}
+function clamp(value:number,min:number,max:number):number {
+  return Math.max(min,Math.min(max,value));
 }
 
 /**
- * Responsive, controlled scheduler for resource-local day schedules.
+ * First-class resource/day/week scheduler.
  *
- * The host owns event state, booking, authorization and persistence. Dragging
- * previews locally and calls onEventChange once on release; cancellation never
- * commits. Narrow containers use the existing DaySchedule agenda, while wider
- * containers expose a horizontally scrollable resource timeline.
+ * Geometry and event dates are derived from absolute Date instants and an
+ * explicit IANA time zone. The host owns state, booking, authorization,
+ * conflict policy and persistence. Native dragging animates on the UI thread
+ * and commits once on release; web supports pointer and keyboard input.
+ *
+ * Responsive sizing is container-first: columns stretch to fill a wide pane,
+ * but never shrink below minimumColumnWidth. Narrow panes scroll horizontally
+ * instead of crushing resource columns or losing scheduling controls.
  */
 export function Scheduler({
-  title, description, events, resources, presentation = "auto",
-  startHour = DEFAULT_START_HOUR, endHour = DEFAULT_END_HOUR,
-  slotMinutes = 15, minimumTimelineWidth = 620,
-  resourceColumnWidth = DEFAULT_RESOURCE_WIDTH,
-  pixelsPerMinute = DEFAULT_PIXELS_PER_MINUTE,
-  editable = false, disabled = false, onEventChange, onEventPress,
-  renderEvent, transport: Transport = PanResponderDrag, labels, className, testID,
-}: SchedulerProps) {
-  if (!Number.isInteger(startHour) || !Number.isInteger(endHour) || startHour < 0 || endHour > 24 || endHour <= startHour) {
-    throw new RangeError("Scheduler needs an increasing hour range within one day");
-  }
-  if (!Number.isInteger(slotMinutes) || slotMinutes < 1 || slotMinutes > 1440 ||
-      !Number.isFinite(resourceColumnWidth) || resourceColumnWidth < 120 ||
-      !Number.isFinite(pixelsPerMinute) || pixelsPerMinute <= 0 ||
-      !Number.isFinite(minimumTimelineWidth) || minimumTimelineWidth < 1) {
-    throw new RangeError("Scheduler geometry and snap interval are invalid");
+  day, now, view="day", focusedResourceId, resourceFilter=[],
+  hourHeight=DEFAULT_HOUR_HEIGHT, slotMinutes=15,
+  minimumColumnWidth=DEFAULT_COLUMN_WIDTH, timeGutterWidth=DEFAULT_GUTTER_WIDTH,
+  selectedEventId=null, editable=false, allowResourceMove=false, allowResize=true,
+  showCurrentTime=true, availability=[], labels, onViewChange, onEventSelect,
+  onEventMove, onEventResize, onEmptySlotPress, renderEvent, renderResourceHeader,
+  className, testID,
+}:SchedulerProps) {
+  if(!Number.isFinite(hourHeight)||hourHeight<32||hourHeight>240||
+    !Number.isInteger(slotMinutes)||slotMinutes<1||slotMinutes>1440||
+    !Number.isInteger(day.startHour)||!Number.isInteger(day.endHour)||
+    day.startHour<0||day.endHour>24||day.endHour<=day.startHour||
+    !Number.isFinite(day.dayStart.getTime())) {
+    throw new RangeError("Invalid scheduler day, hour scale or snap interval");
   }
 
-  const [state, store] = useLocalStore<SchedulerLocalState>(() => ({ width: 0, activeId: null, preview: null }));
-  const latest = useRef({ events, resources, onEventChange, editable, disabled, slotMinutes, startHour, endHour, resourceColumnWidth, pixelsPerMinute });
-  latest.current = { events, resources, onEventChange, editable, disabled, slotMinutes, startHour, endHour, resourceColumnWidth, pixelsPerMinute };
-  const drag = useRef<ActiveDrag | null>(null);
-  const controller = useRef<DragController | null>(null);
-
-  if (!controller.current) {
-    controller.current = createDragController({
-      disabled: () => !latest.current.editable || latest.current.disabled || !latest.current.onEventChange,
-      start: () => {
-        const active = drag.current;
-        if (active) store.set(previous => ({ ...previous, activeId: active.event.id, preview: active.event }));
-      },
-      move: point => {
-        const active = drag.current;
-        if (!active) return;
-        const config = latest.current;
-        const deltaMinutes = Math.round((point.y - active.origin.y) / config.pixelsPerMinute);
-        const targetIndex = active.mode === "move" && active.event.movable !== false
-          ? resourceIndexForDrag(active.resourceIndex, point.x - active.origin.x, config.resourceColumnWidth, config.resources.length)
-          : active.resourceIndex;
-        const target = config.resources[targetIndex] ?? config.resources[active.resourceIndex];
-        if (!target || target.disabled) return;
-        const bounds = { startMinute: config.startHour * 60, endMinute: config.endHour * 60 };
-        let proposed: SchedulerEvent;
-        if (active.mode === "resize-start") {
-          proposed = { ...active.event, ...proposeScheduleResize(active.event, "start", deltaMinutes, config.slotMinutes, config.slotMinutes, bounds) };
-        } else if (active.mode === "resize-end") {
-          proposed = { ...active.event, ...proposeScheduleResize(active.event, "end", deltaMinutes, config.slotMinutes, config.slotMinutes, bounds) };
-        } else {
-          proposed = {
-            ...active.event,
-            ...proposeScheduleMove(active.event, deltaMinutes, target.id, config.slotMinutes, bounds),
-            resourceLabel: target.label,
-            timeZone: target.timeZone,
-          };
-        }
-        store.set(previous => ({ ...previous, preview: proposed }));
-      },
-      commit: () => {
-        const proposal = store.get().preview;
-        if (proposal) latest.current.onEventChange?.(proposal);
-        drag.current = null;
-        store.set(previous => ({ ...previous, activeId: null, preview: null }));
-      },
-      cancel: () => {
-        drag.current = null;
-        store.set(previous => ({ ...previous, activeId: null, preview: null }));
-      },
-    });
-  }
-
-  const begin = (event: SchedulerEvent, mode: DragMode, point: DragPoint) => {
-    if (!editable || disabled || event.disabled || !onEventChange) return;
-    if (mode === "move" && event.movable === false) return;
-    if (mode !== "move" && event.resizable === false) return;
-    const index = resources.findIndex(resource => resource.id === event.resourceId);
-    if (index < 0 || resources[index]?.disabled) return;
-    drag.current = { event, origin: point, resourceIndex: index, mode };
-    controller.current?.begin();
+  const [measurement,store]=useLocalStore<SchedulerLocalState>(()=>({width:0}));
+  const onLayout=(event:LayoutChangeEvent)=>{
+    const width=event.nativeEvent.layout.width;
+    if(width!==store.get().width)store.set({width});
   };
-  const move = (point: DragPoint, touches: number) => {
-    if (touches === 1) controller.current?.move(point);
-    else controller.current?.cancel();
-  };
-  const release = () => controller.current?.release();
-  const cancel = () => controller.current?.cancel();
-  const onLayout = (event: LayoutChangeEvent) => {
-    const width = event.nativeEvent.layout.width;
-    if (width !== store.get().width) store.set(previous => ({ ...previous, width }));
-  };
+  useLayoutEffect(()=>()=>{},[]);
 
-  useLayoutEffect(() => () => controller.current?.cancel(), []);
-  const resolvedPresentation = presentation === "auto"
-    ? resolveSchedulerPresentation(state.width, minimumTimelineWidth)
-    : presentation;
-  const previewedEvents = events.map(event => state.preview?.id === event.id ? state.preview : event);
-  const model = dayScheduleModel(previewedEvents);
-  const windowStart = startHour * 60;
-  const windowEnd = endHour * 60;
-  const windowHeight = (windowEnd - windowStart) * pixelsPerMinute;
-  const hours = Array.from({ length: endHour - startHour + 1 }, (_, index) => startHour + index);
+  const focused=focusedResourceId??day.resources[0]?.id;
+  const resources=view==="day"
+    ? day.resources.filter(resource=>resourceFilter.length===0||resourceFilter.includes(resource.id))
+    : day.resources.filter(resource=>resource.id===focused);
+  const columns=columnsForSchedulerView({...day,resources},view,focused);
+  const visibleEvents=eventsForSchedulerView(day,day.events,view,focused);
+  const geometry=resolveSchedulerColumns(measurement.width,columns.length||1,minimumColumnWidth,timeGutterWidth);
+  const gridHeight=schedulerGridHeight(day,hourHeight);
+  const hours=schedulerHourRules(day);
+  const currentOffset=showCurrentTime&&view==="day"?currentTimeOffset(now,day,hourHeight):null;
+  const todayKey=schedulerDayKey(now,day.timeZone);
+  const dayKey=schedulerDayKey(day.dayStart,day.timeZone);
+  const dayBounds:SchedulerBounds={startHour:day.startHour,endHour:day.endHour};
+  const snapPx=(slotMinutes/60)*hourHeight;
 
-  const keyboardAdjust = (event: SchedulerEvent, mode: DragMode) => {
-    if (!onEventChange || disabled || !editable || event.disabled || event.startMinute < windowStart || event.endMinute > windowEnd) return;
-    const bounds = { startMinute: windowStart, endMinute: windowEnd };
-    if (mode === "resize-start" && event.resizable !== false) {
-      onEventChange({ ...event, ...proposeScheduleResize(event, "start", -slotMinutes, slotMinutes, slotMinutes, bounds) });
-    } else if (mode === "resize-end" && event.resizable !== false) {
-      onEventChange({ ...event, ...proposeScheduleResize(event, "end", slotMinutes, slotMinutes, slotMinutes, bounds) });
-    } else if (mode === "move" && event.movable !== false) {
-      onEventChange({ ...event, ...proposeScheduleMove(event, slotMinutes, event.resourceId, slotMinutes, bounds) });
+  const byColumn=new Map(columns.map(column=>[
+    column.id,
+    assignSchedulerLanes(visibleEvents.filter(event=>
+      columnIdForSchedulerEvent(event,view,day.timeZone,focused)===column.id
+    )),
+  ]));
+
+  const moveEvent=(event:SchedulerEvent,deltaX:number,deltaY:number)=>{
+    if(!editable||event.disabled||event.movable===false||!onEventMove)return;
+    const deltaMinutes=(deltaY/hourHeight)*60;
+    let resourceId=event.resourceId;
+    if(view==="day"&&allowResourceMove&&resources.length>0){
+      const sourceIndex=resources.findIndex(resource=>resource.id===event.resourceId);
+      const targetIndex=clamp(sourceIndex+Math.round(deltaX/geometry.columnWidth),0,resources.length-1);
+      const target=resources[targetIndex];
+      if(target&&!target.disabled)resourceId=target.id;
     }
+    const proposal=proposeScheduleMove(event,deltaMinutes,day,slotMinutes,resourceId);
+    onEventMove(event,proposal);
   };
 
-  return <View onLayout={onLayout} testID={testID} {...{ className: joinClasses("w-full min-w-0 gap-3", className) }}>
-    <View {...{ className: "flex-row flex-wrap items-start justify-between gap-3" }}>
-      <View style={{ flexGrow: 1, flexShrink: 1, minWidth: 0 }}>
-        <Text role="heading" {...{ className: "text-lg font-semibold text-text" }}>{title}</Text>
-        {description ? <Text {...{ className: "text-sm text-text-muted" }}>{description}</Text> : null}
+  const resizeEvent=(event:SchedulerEvent,edge:SchedulerResizeEdge,deltaY:number)=>{
+    if(!editable||event.disabled||event.resizable===false||!allowResize||!onEventResize)return;
+    const deltaMinutes=(deltaY/hourHeight)*60;
+    const proposal=proposeScheduleResize(event,edge,deltaMinutes,day,slotMinutes,slotMinutes);
+    onEventResize(event,proposal,edge);
+  };
+
+  const nudgeEvent=(event:SchedulerEvent,deltaMinutes:number)=>{
+    if(!editable||event.disabled||event.movable===false||!onEventMove)return;
+    onEventMove(event,proposeScheduleMove(event,deltaMinutes,day,slotMinutes,event.resourceId));
+  };
+  const nudgeResize=(event:SchedulerEvent,edge:SchedulerResizeEdge,deltaMinutes:number)=>{
+    if(!editable||event.disabled||event.resizable===false||!allowResize||!onEventResize)return;
+    onEventResize(event,proposeScheduleResize(event,edge,deltaMinutes,day,slotMinutes,slotMinutes),edge);
+  };
+
+  return <View onLayout={onLayout} testID={testID} {...{className:joinClasses("w-full min-w-0 flex-1 overflow-hidden gap-3",className)}}>
+    <View {...{className:"flex-row flex-wrap items-center justify-between gap-3"}}>
+      <View {...{className:"flex-row items-center gap-1 rounded-control border border-border bg-surface-raised p-1"}}>
+        {(["day","week"] as const).map(value=><Pressable key={value}
+          accessibilityRole="button" accessibilityState={{selected:view===value}}
+          disabled={!onViewChange||view===value} onPress={()=>onViewChange?.(value)}
+          {...{className:joinClasses("rounded-control px-3 py-2",view===value&&"bg-surface-selected")}}>
+          <Text {...{className:"text-sm font-medium text-text"}}>{value==="day"?(labels?.day??"Day"):(labels?.week??"Week")}</Text>
+        </Pressable>)}
       </View>
-      <Text accessibilityLiveRegion="polite" role="status" {...{ className: "text-xs text-text-muted" }}>
-        {resolvedPresentation === "agenda" ? "Agenda view" : "Timeline view"}
+      <Text accessibilityLiveRegion="polite" role="status" {...{className:"text-xs text-text-muted"}}>
+        {view==="day"?dayKey:`${schedulerDayKey(columns.length?new Date(day.dayStart.getTime()-0):day.dayStart,day.timeZone)} · Week`}
       </Text>
     </View>
 
-    {resolvedPresentation === "agenda" ? (editable && onEventChange ? <View {...{ className: "gap-3" }}>
-      {model.resources.map(resource => <View key={resource.id} {...{ className: "gap-2" }}>
-        <Text role="heading" {...{ className: "font-semibold text-text" }}>{resource.label}</Text>
-        {resource.entries.map(placed => {
-          const event = previewedEvents.find(item => item.id === placed.id);
-          if (!event) return null;
-          const canEdit = editable && !disabled && !event.disabled && !!onEventChange &&
-            event.startMinute >= windowStart && event.endMinute <= windowEnd;
-          const active = state.activeId === event.id;
-          return <View key={event.id} {...{ className: joinClasses("gap-2 rounded-card border border-border bg-surface-raised p-2", active && "opacity-80") }}>
-            <View {...{ className: "flex-row items-center gap-2" }}>
-              {canEdit && event.movable !== false ? <EventDragHandle label={labels?.moveEvent?.(event.title) ?? `Move ${event.title}`} disabled={!canEdit} transport={Transport}
-                onBegin={point => begin(event, "move", point)} onMove={move} onRelease={release} onCancel={cancel}
-                onActivate={() => keyboardAdjust(event, "move")}/> : null}
-              <Pressable accessibilityRole="button" accessibilityLabel={event.title}
-                accessibilityState={{ disabled: !onEventPress }} disabled={!onEventPress}
-                onPress={() => onEventPress?.(event)} style={{ flex: 1, minWidth: 0, minHeight: 44, justifyContent: "center" }}>
-                <Text {...{ className: "font-semibold text-text" }}>{event.title}</Text>
-                <Text {...{ className: "text-sm text-text-muted" }}>{formatMinute(event.startMinute)}–{formatMinute(event.endMinute)}</Text>
-                {event.status ? <Text {...{ className: "text-sm text-text-muted" }}>{event.status}</Text> : null}
-              </Pressable>
+    {columns.length===0?<View accessibilityRole="status" {...{className:"flex-1 items-center justify-center rounded-card border border-border p-6"}}>
+      <Text {...{className:"font-medium text-text"}}>No resources to display</Text>
+    </View>:<View {...{className:"min-h-0 flex-1 overflow-hidden rounded-card border border-border bg-surface-raised"}}>
+      <ScrollView horizontal className="flex-1" contentContainerClassName="grow" showsHorizontalScrollIndicator>
+        <View style={{width:geometry.contentWidth,flex:1}}>
+          <ScrollView className="flex-1" stickyHeaderIndices={[0]} showsVerticalScrollIndicator>
+            <View style={{width:geometry.contentWidth}} {...{className:"flex-row border-b border-border bg-surface-raised"}}>
+              <View style={{width:timeGutterWidth}}/>
+              {columns.map(column=><View key={column.id} style={{width:geometry.columnWidth}} {...{className:"flex-row items-center border-s border-border px-3 py-3"}}>
+                {column.resource&&renderResourceHeader?renderResourceHeader(column.resource):<Text numberOfLines={1} {...{className:"flex-1 text-sm font-semibold text-text"}}>{column.label}</Text>}
+              </View>)}
             </View>
-            {canEdit && event.resizable !== false ? <View {...{ className: "flex-row flex-wrap gap-2" }}>
-              <EventDragHandle label={labels?.resizeStart?.(event.title) ?? `Resize start of ${event.title}`} disabled={!canEdit} transport={Transport}
-                onBegin={point => begin(event, "resize-start", point)} onMove={move} onRelease={release} onCancel={cancel}
-                onActivate={() => keyboardAdjust(event, "resize-start")}/>
-              <EventDragHandle label={labels?.resizeEnd?.(event.title) ?? `Resize end of ${event.title}`} disabled={!canEdit} transport={Transport}
-                onBegin={point => begin(event, "resize-end", point)} onMove={move} onRelease={release} onCancel={cancel}
-                onActivate={() => keyboardAdjust(event, "resize-end")}/>
-            </View> : null}
-          </View>;
-        })}
-      </View>)}
-    </View> : <DaySchedule
-      title={title}
-      description={description}
-      entries={previewedEvents}
-      presentation="agenda"
-      className="border-0 p-0"
-    />) : <ScrollView style={{ maxHeight: 680, maxWidth: "100%" }} nestedScrollEnabled>
-      <ScrollView horizontal nestedScrollEnabled keyboardShouldPersistTaps="handled">
-        <View style={{ flexDirection: "row", minHeight: windowHeight + 52 }}>
-          <View style={{ width: 64, height: windowHeight + 52 }}>
-            <View style={{ height: 52 }}/>
-            {hours.map(hour => <View key={hour} style={{ position: "absolute", top: 52 + (hour * 60 - windowStart) * pixelsPerMinute, height: 24, justifyContent: "flex-start" }}>
-              <Text {...{ className: "text-xs text-text-muted" }}>{String(hour).padStart(2, "0")}:00</Text>
-            </View>)}
-          </View>
-          {resources.map(resource => {
-            const group = model.resources.find(item => item.id === resource.id);
-            return <View key={resource.id} style={{ width: resourceColumnWidth, height: windowHeight + 52 }}>
-              <View style={{ height: 52, justifyContent: "center" }} {...{ className: "border-b border-border px-2" }}>
-                <Text numberOfLines={1} role="heading" {...{ className: "font-semibold text-text" }}>{resource.label}</Text>
-                {resource.timeZone ? <Text numberOfLines={1} {...{ className: "text-xs text-text-muted" }}>{resource.timeZone}</Text> : null}
+            <View style={{width:geometry.contentWidth,height:gridHeight+TIME_LABEL_TAIL,flexDirection:"row"}}>
+              <View style={{width:timeGutterWidth}}>
+                {hours.map((hour,index)=><Text key={hour}
+                  style={{position:"absolute",top:Math.max(0,index*hourHeight-6),right:8}}
+                  {...{className:"text-xs text-text-muted"}}>{formatHourLabel(hour)}</Text>)}
               </View>
-              <View style={{ height: windowHeight }} {...{ className: "relative border-s border-border" }}>
-                {hours.slice(0, -1).map(hour => <View key={hour} pointerEvents="none" style={{ position: "absolute", top: (hour * 60 - windowStart) * pixelsPerMinute, width: "100%", borderTopWidth: 1 }} {...{ className: "border-border" }}/>)}
-                {group?.entries.map(placed => {
-                  const event = previewedEvents.find(item => item.id === placed.id);
-                  if (!event || event.endMinute <= windowStart || event.startMinute >= windowEnd) return null;
-                  const visibleStart = Math.max(windowStart, event.startMinute);
-                  const visibleEnd = Math.min(windowEnd, event.endMinute);
-                  const top = (visibleStart - windowStart) * pixelsPerMinute;
-                  const height = Math.max(44, (visibleEnd - visibleStart) * pixelsPerMinute);
-                  const canEdit = editable && !disabled && !event.disabled && !!onEventChange && event.startMinute >= windowStart && event.endMinute <= windowEnd;
-                  const moving = canEdit && event.movable !== false;
-                  const resizing = canEdit && event.resizable !== false;
-                  const active = state.activeId === event.id;
-                  return <View key={event.id} style={{
-                    position: "absolute", top, height, start: `${placed.lane * 100 / placed.laneCount}%`,
-                    width: `${100 / placed.laneCount}%`, minWidth: 0, zIndex: active ? 5 : 1,
-                  }} {...{ className: joinClasses("px-1", active && "opacity-80") }}>
-                    <View style={{ flex: 1, minWidth: 0 }} {...{ className: "overflow-hidden rounded-control border border-border bg-surface-raised p-1" }}>
-                      {resizing ? <EventDragHandle label={labels?.resizeStart?.(event.title) ?? `Resize start of ${event.title}`} disabled={!resizing} transport={Transport}
-                        onBegin={point => begin(event, "resize-start", point)} onMove={move} onRelease={release} onCancel={cancel}
-                        onActivate={() => keyboardAdjust(event, "resize-start")}/> : null}
-                      <View {...{ className: "flex-row items-start gap-1" }}>
-                        {moving ? <EventDragHandle label={labels?.moveEvent?.(event.title) ?? `Move ${event.title}`} disabled={!moving} transport={Transport}
-                          onBegin={point => begin(event, "move", point)} onMove={move} onRelease={release} onCancel={cancel}
-                          onActivate={() => keyboardAdjust(event, "move")}/> : null}
-                        <Pressable accessibilityRole="button" accessibilityLabel={event.title}
-                          accessibilityState={{ disabled: !onEventPress }}
-                          disabled={!onEventPress}
-                          onPress={() => onEventPress?.(event)}
-                          style={{ flex: 1, minWidth: 0, minHeight: 44, justifyContent: "center" }}
-                          {...{ className: "gap-1" }}>
-                          {renderEvent ? renderEvent(event, active) : <>
-                            <Text numberOfLines={2} {...{ className: "text-xs font-semibold text-text" }}>{event.title}</Text>
-                            <Text numberOfLines={1} {...{ className: "text-xs text-text-muted" }}>{formatMinute(event.startMinute)}–{formatMinute(event.endMinute)}</Text>
-                            {event.status ? <Text numberOfLines={1} {...{ className: "text-xs text-text-muted" }}>{event.status}</Text> : null}
+
+              {columns.map(column=>{
+                const placed=byColumn.get(column.id)??[];
+                const columnResourceId=view==="day"?column.id:(focused??"");
+                const columnDateKey=view==="day"?dayKey:column.id;
+                const columnEvents=placed;
+                const columnNowOffset=view==="week"&&column.id===todayKey?currentTimeOffset(now,day,hourHeight):currentOffset;
+                return <View key={column.id} style={{width:geometry.columnWidth,height:gridHeight,position:"relative"}} {...{className:"border-s border-border"}}>
+                  {hours.map((hour,index)=><View key={hour} style={{position:"absolute",top:index*hourHeight,left:0,right:0,height:1}} {...{className:"bg-border/50"}}/>)}
+                  {onEmptySlotPress?hours.slice(0,-1).map(hour=><Pressable key={hour}
+                    accessibilityRole="button"
+                    accessibilityLabel={labels?.emptySlot?.(column.label,formatHourLabel(hour))??`Create event for ${column.label} at ${formatHourLabel(hour)}`}
+                    onPress={()=>onEmptySlotPress({resourceId:columnResourceId,dateKey:columnDateKey,startMinute:hour*60,endMinute:Math.min(hour*60+slotMinutes,day.endHour*60),timeZone:day.timeZone})}
+                    style={{position:"absolute",top:(hour-day.startHour)*hourHeight,height:hourHeight,left:0,right:0,zIndex:0}}
+                    {...{className:"bg-transparent"}}/>):null}
+
+                  {availability.filter(item=>item.resourceId===columnResourceId&&item.dateKey===columnDateKey).map((item,index)=>{
+                    const top=((item.startMinute-day.startHour*60)/60)*hourHeight;
+                    const height=((item.endMinute-item.startMinute)/60)*hourHeight;
+                    return <View key={`${item.resourceId}-${item.dateKey}-${index}`} pointerEvents="none"
+                      style={{position:"absolute",top,height,left:0,right:0,zIndex:1}}
+                      {...{className:item.status==="available"?"bg-success/10":item.status==="blocked"?"bg-warning/10":item.status==="busy"?"bg-surface-sunken":"bg-danger/10"}}/>;
+                  })}
+
+                  {columnEvents.map(placement=>{
+                    const event=placement.event;
+                    const rect=eventRect(placement,day,hourHeight);
+                    const top=clamp(rect.top,0,gridHeight);
+                    const bottom=clamp(rect.top+rect.height,0,gridHeight);
+                    const height=Math.max(0,bottom-top);
+                    if(height<=0)return null;
+                    const left=rect.leftFraction*geometry.columnWidth;
+                    const width=rect.widthFraction*geometry.columnWidth;
+                    const selected=event.id===selectedEventId;
+                    const canMove=editable&&!event.disabled&&event.movable!==false&&!!onEventMove;
+                    const canResize=editable&&!event.disabled&&event.resizable!==false&&allowResize&&!!onEventResize;
+                    const handleHeight=32;
+                    return <View key={event.id} pointerEvents="box-none">
+                      <SchedulerEventDrag top={top} height={height} left={left} width={width}
+                        snapX={view==="day"&&allowResourceMove?snapPx:0} snapY={snapPx} enabled={canMove}
+                        onCommit={(dx,dy)=>moveEvent(event,dx,dy)}>
+                        <Pressable accessibilityRole="button"
+                          accessibilityLabel={`${event.title}, ${formatTime(event.start,day.timeZone)} to ${formatTime(event.end,day.timeZone)}`}
+                          accessibilityState={{selected,disabled:!onEventSelect}}
+                          accessibilityActions={[{name:"increment",label:"Move later"},{name:"decrement",label:"Move earlier"}]}
+                          onAccessibilityAction={action=>{if(action.nativeEvent.actionName==="increment")nudgeEvent(event,slotMinutes);if(action.nativeEvent.actionName==="decrement")nudgeEvent(event,-slotMinutes);}}
+                          onKeyDown={keyEvent=>{
+                            const key=keyFromEvent(keyEvent as unknown as {key?:string;nativeEvent?:{key?:string}});
+                            if(key==="ArrowUp")nudgeEvent(event,-slotMinutes);
+                            if(key==="ArrowDown")nudgeEvent(event,slotMinutes);
+                            if(key==="ArrowLeft"&&view==="day"&&allowResourceMove)nudgeEvent(event,-slotMinutes);
+                            if(key==="ArrowRight"&&view==="day"&&allowResourceMove)nudgeEvent(event,slotMinutes);
+                          }}
+                          onPress={()=>onEventSelect?.(event)}
+                          style={{flex:1,minWidth:0}}
+                          {...{className:joinClasses("overflow-hidden rounded-control border border-border bg-surface-raised p-2",selected&&"border-accent bg-surface-selected")}}>
+                          {renderEvent?renderEvent(event,selected):<>
+                            <Text numberOfLines={2} {...{className:"text-xs font-semibold text-text"}}>{event.title}</Text>
+                            {height>40?<Text numberOfLines={1} {...{className:"text-xs text-text-muted"}}>{formatTime(event.start,day.timeZone)} – {formatTime(event.end,day.timeZone)}</Text>:null}
+                            {event.kind?<Text numberOfLines={1} {...{className:"text-xs text-text-muted"}}>{event.kind}</Text>:null}
                           </>}
                         </Pressable>
-                      </View>
-                      {resizing ? <EventDragHandle label={labels?.resizeEnd?.(event.title) ?? `Resize end of ${event.title}`} disabled={!resizing} transport={Transport}
-                        onBegin={point => begin(event, "resize-end", point)} onMove={move} onRelease={release} onCancel={cancel}
-                        onActivate={() => keyboardAdjust(event, "resize-end")}/> : null}
-                    </View>
-                  </View>;
-                })}
-              </View>
-            </View>;
-          })}
+                      </SchedulerEventDrag>
+
+                      {canResize?<>
+                        <SchedulerEventDrag top={Math.max(0,top-handleHeight/2)} height={handleHeight} left={left} width={width}
+                          snapX={0} snapY={snapPx} enabled={canResize}
+                          onCommit={(_dx,dy)=>resizeEvent(event,"start",dy)}>
+                          <Pressable accessibilityRole="button" accessibilityLabel={labels?.resizeStart?.(event.title)??`Resize start of ${event.title}`}
+                            accessibilityActions={[{name:"increment",label:"Move start later"},{name:"decrement",label:"Move start earlier"}]}
+                            onAccessibilityAction={action=>nudgeResize(event,"start",action.nativeEvent.actionName==="increment"?slotMinutes:-slotMinutes)}
+                            onKeyDown={keyEvent=>{const key=keyFromEvent(keyEvent as unknown as {key?:string;nativeEvent?:{key?:string}});if(key==="ArrowUp")nudgeResize(event,"start",-slotMinutes);if(key==="ArrowDown")nudgeResize(event,"start",slotMinutes);}}
+                            onPress={()=>nudgeResize(event,"start",-slotMinutes)}
+                            {...{className:"h-full w-full items-center justify-center bg-transparent"}}>
+                            <View {...{className:"h-1 w-8 rounded-full bg-border"}}/>
+                          </Pressable>
+                        </SchedulerEventDrag>
+                        <SchedulerEventDrag top={Math.max(0,top+height-handleHeight/2)} height={handleHeight} left={left} width={width}
+                          snapX={0} snapY={snapPx} enabled={canResize}
+                          onCommit={(_dx,dy)=>resizeEvent(event,"end",dy)}>
+                          <Pressable accessibilityRole="button" accessibilityLabel={labels?.resizeEnd?.(event.title)??`Resize end of ${event.title}`}
+                            accessibilityActions={[{name:"increment",label:"Move end later"},{name:"decrement",label:"Move end earlier"}]}
+                            onAccessibilityAction={action=>nudgeResize(event,"end",action.nativeEvent.actionName==="increment"?slotMinutes:-slotMinutes)}
+                            onKeyDown={keyEvent=>{const key=keyFromEvent(keyEvent as unknown as {key?:string;nativeEvent?:{key?:string}});if(key==="ArrowUp")nudgeResize(event,"end",-slotMinutes);if(key==="ArrowDown")nudgeResize(event,"end",slotMinutes);}}
+                            onPress={()=>nudgeResize(event,"end",slotMinutes)}
+                            {...{className:"h-full w-full items-center justify-center bg-transparent"}}>
+                            <View {...{className:"h-1 w-8 rounded-full bg-border"}}/>
+                          </Pressable>
+                        </SchedulerEventDrag>
+                      </>:null}
+                    </View>;
+                  })}
+
+                  {columnNowOffset===null?null:<View pointerEvents="none" style={{position:"absolute",top:columnNowOffset,left:0,right:0,height:2,zIndex:20}} {...{className:"bg-accent"}}/>}
+                </View>;
+              })}
+            </View>
+          </ScrollView>
         </View>
       </ScrollView>
-    </ScrollView>}
+    </View>}
   </View>;
 }
