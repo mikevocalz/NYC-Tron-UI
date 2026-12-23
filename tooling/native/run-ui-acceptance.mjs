@@ -12,6 +12,7 @@ import { warmNativeBundle } from "./metro-warmup.mjs";
 import { androidActivityProbe, classifyInitialUiTransportFailure, androidSessionLimits, maestroSessionLimits, retainInitialUiTransportFailure, withInitialUiTransportRecovery } from "./ui-transport.mjs";
 import { workspaceObservation, requireWorkspaceModeContinuity, requireWorkspaceDocumentReturn, requireWorkspacePresetSave } from "./workspace-evidence.mjs";
 import { IOS_DRIVER_RUNNER_BUNDLE, releaseIosDriver } from "./ios-driver-session.mjs";
+import { formatMaestroFailure, readMaestroFailure } from "./maestro-failure.mjs";
 
 const [platform, artifactInput, consumerInput] = process.argv.slice(2);
 if (!["ios", "android"].includes(platform) || !artifactInput || !consumerInput) {
@@ -155,15 +156,26 @@ function hierarchy(name) {
 function flow(name, labels, screenshots, recovery) {
   const directory = join(output, name), junit = join(directory, "report.xml");
   mkdirSync(directory);
-  maestroSession(name, ["--device", deviceId, "--platform", platform, "--no-ansi", "test",
-    // Keep the runner app installed between sessions: the default iOS close
-    // uninstalls XCTest, whose next startup can take focus. Each `maestro test`
-    // still starts its own runner on a fresh port; maestroSession stops it.
-    "--no-reinstall-driver", "--format", "junit", "--output", junit,
-    "--test-output-dir", join(directory, "artifacts"), "--debug-output", join(directory, "debug"),
-    ...(name === "settings" ? ["-e", "AFTER_ADB_RECONNECT=" + (platform === "android" &&
-      recovery?.kind === "android-initial-launch-device-offline" && Boolean(recovery.readiness))] : []),
-    join(repo, "tooling/native/ui-flows", name + ".yaml")], { timeout: limits.flowTimeoutMs, log: name + "-maestro.log" });
+  try {
+    maestroSession(name, ["--device", deviceId, "--platform", platform, "--no-ansi", "test",
+      // Keep the runner app installed between sessions: the default iOS close
+      // uninstalls XCTest, whose next startup can take focus. Each `maestro test`
+      // still starts its own runner on a fresh port; maestroSession stops it.
+      "--no-reinstall-driver", "--format", "junit", "--output", junit,
+      "--test-output-dir", join(directory, "artifacts"), "--debug-output", join(directory, "debug"),
+      ...(name === "settings" ? ["-e", "AFTER_ADB_RECONNECT=" + (platform === "android" &&
+        recovery?.kind === "android-initial-launch-device-offline" && Boolean(recovery.readiness))] : []),
+      join(repo, "tooling/native/ui-flows", name + ".yaml")], { timeout: limits.flowTimeoutMs, log: name + "-maestro.log" });
+  } catch (error) {
+    // Maestro's stdout omits the reason when a flow aborts outside a command
+    // (see maestro-failure.mjs). Name it in the job log; the failure stands.
+    const summary = readMaestroFailure(directory, junit);
+    try { // A recovered flow's second attempt keeps the first attempt's record.
+      const record = join(output, name + (existsSync(join(output, name + "-maestro-failure.json")) ? "-retry" : "") + "-maestro-failure.json");
+      writeFileSync(record, JSON.stringify({ flow: name, ...summary }, null, 2) + "\n", { flag: "wx" });
+    } catch { /* The session's own failure is what propagates. */ }
+    throw new Error(error.message + "\n" + formatMaestroFailure(summary), { cause: error });
+  }
   const result = requirePassedFlow(readFileSync(junit, "utf8"));
   const tree = hierarchy(name);
   requireSemanticLabels(tree, labels);

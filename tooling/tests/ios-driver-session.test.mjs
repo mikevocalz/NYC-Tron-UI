@@ -85,3 +85,22 @@ test("the iOS UI harness releases the runner after every Maestro session and kee
   assert.match(source, /"--no-reinstall-driver", "--format"/);
   assert.match(source, /ios-driver-releases\.jsonl/);
 });
+
+test("a release never touches the app under test or the simulator's other processes", () => {
+  // State a flow relies on across sessions (the running app, its route and draft) lives in the
+  // app's own process, which the harness launches with simctl, never through Maestro's runner.
+  const app = "com.nyctron.instruments.example";
+  const ps = [
+    `5201 xcrun simctl launch --terminate-running-process ${udid} ${app}`,
+    `5202 /Users/runner/Library/Developer/CoreSimulator/Devices/${udid}/data/Containers/Bundle/Application/X/TronLab.app/TronLab`,
+    `5203 /Library/Developer/PrivateFrameworks/CoreSimulator.framework/Resources/bin/simctl spawn ${udid} log stream`,
+    `5204 node tooling/native/run-ui-acceptance.mjs ios /tmp/TronLab.app /tmp/consumer`,
+    `5205 /Applications/Xcode.app/Contents/Developer/usr/bin/xcodebuild test-without-building -destination id=${udid} -derivedDataPath /tmp/DerivedData-${app}`,
+  ].join("\n");
+  assert.deepEqual(iosDriverProcesses(ps, udid), []);
+  assert.notEqual(IOS_DRIVER_RUNNER_BUNDLE, app);
+  const source = readFileSync(new URL("../native/run-ui-acceptance.mjs", import.meta.url), "utf8");
+  const release = source.slice(source.indexOf("function releaseDriver("), source.indexOf("function maestroSession("));
+  assert.deepEqual(release.match(/simctl", "[a-z]+"[^\]]*\]/g), ['simctl", "terminate", deviceId, IOS_DRIVER_RUNNER_BUNDLE]']);
+  assert.doesNotMatch(release, /\bbundle\b|stopApp|launch\(/);
+});
