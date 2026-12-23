@@ -7,6 +7,10 @@ version per tag.
 
 ## [Unreleased]
 
+## [2.0.0-alpha.2]
+
+- Fixed Escape in AnchoredPopover and Dialog on web with React Native Web 0.22, which Expo SDK 59 bundles. Both close on the Escape release, so one press still closes only the focused overlay on 0.21 and 0.22.
+
 ## [2.0.0-alpha.1]
 
 - Added Sheet presentation, dismissal and snapping controls, keyboard-aware scrolling, titleless dialogs and a route-local alert host.
