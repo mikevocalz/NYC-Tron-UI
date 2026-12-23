@@ -11,6 +11,7 @@ import { recordNativeArtifact } from "./native-artifact.mjs";
 import { warmNativeBundle } from "./metro-warmup.mjs";
 import { androidActivityProbe, classifyInitialUiTransportFailure, androidSessionLimits, maestroSessionLimits, retainInitialUiTransportFailure, withInitialUiTransportRecovery } from "./ui-transport.mjs";
 import { workspaceObservation, requireWorkspaceModeContinuity, requireWorkspaceDocumentReturn, requireWorkspacePresetSave } from "./workspace-evidence.mjs";
+import { IOS_DRIVER_RUNNER_BUNDLE, releaseIosDriver } from "./ios-driver-session.mjs";
 
 const [platform, artifactInput, consumerInput] = process.argv.slice(2);
 if (!["ios", "android"].includes(platform) || !artifactInput || !consumerInput) {
@@ -111,8 +112,40 @@ function initialTransportFailure(name) {
       ...(failureHierarchy ? { failureHierarchy: treeFile.slice(output.length + 1) } : {}) } } : null;
   } catch { return null; } // Missing/ambiguous native evidence must preserve the original failure.
 }
+// Maestro leaves each iOS session's XCTest runner running (see
+// ios-driver-session.mjs); stop it before the next session starts its own.
+const driverReleases = [];
+function releaseDriver(after) {
+  if (platform !== "ios" || !deviceId) return;
+  const record = releaseIosDriver({ deviceId,
+    list: () => {
+      const listed = spawnSync("ps", ["-axww", "-o", "pid=,command="], { encoding: "utf8", timeout: 15000, maxBuffer: 8 * 1024 * 1024 });
+      if (listed.error || listed.status !== 0) throw new Error("ps failed: " + commandFailureDetail(listed));
+      return listed.stdout;
+    },
+    terminateRunner: () => {
+      try { run("xcrun", ["simctl", "terminate", deviceId, IOS_DRIVER_RUNNER_BUNDLE], { timeout: 30000 }); return true; }
+      catch { return false; } // Not running: nothing to terminate.
+    } });
+  driverReleases.push({ after, ...record });
+  appendFileSync(join(output, "ios-driver-releases.jsonl"), JSON.stringify({ after, ...record }) + "\n");
+}
+function maestroSession(name, args, options) {
+  let failed = true;
+  try {
+    const stdout = run(maestro, args, options);
+    failed = false;
+    return stdout;
+  } finally {
+    try { releaseDriver(name); }
+    catch (error) {
+      if (!failed) throw error; // Keep the session's own failure when both fail.
+      appendFileSync(join(output, "ios-driver-release-errors.txt"), name + ": " + String(error?.stack ?? error) + "\n");
+    }
+  }
+}
 function hierarchy(name) {
-  const raw = run(maestro, ["--device", deviceId, "--platform", platform, "--no-ansi", "hierarchy", "--no-reinstall-driver"], {
+  const raw = maestroSession(name + "-hierarchy", ["--device", deviceId, "--platform", platform, "--no-ansi", "hierarchy", "--no-reinstall-driver"], {
     timeout: limits.hierarchyTimeoutMs, log: name + "-hierarchy-command.log",
   });
   const tree = parseHierarchy(raw);
@@ -122,9 +155,10 @@ function hierarchy(name) {
 function flow(name, labels, screenshots, recovery) {
   const directory = join(output, name), junit = join(directory, "report.xml");
   mkdirSync(directory);
-  run(maestro, ["--device", deviceId, "--platform", platform, "--no-ansi", "test",
-    // Retain the same native driver for each flow and hierarchy capture. The
-    // default iOS close uninstalls XCTest, whose next startup can take focus.
+  maestroSession(name, ["--device", deviceId, "--platform", platform, "--no-ansi", "test",
+    // Keep the runner app installed between sessions: the default iOS close
+    // uninstalls XCTest, whose next startup can take focus. Each `maestro test`
+    // still starts its own runner on a fresh port; maestroSession stops it.
     "--no-reinstall-driver", "--format", "junit", "--output", junit,
     "--test-output-dir", join(directory, "artifacts"), "--debug-output", join(directory, "debug"),
     ...(name === "settings" ? ["-e", "AFTER_ADB_RECONNECT=" + (platform === "android" &&
@@ -235,6 +269,7 @@ try {
   }
   await startMetro("reference"); launch();
   if (platform === "android") await awaitAndroidActivity();
+  releaseDriver("before-first-session"); // Nothing from an earlier step may hold the simulator's runner.
   // At most one evidence-bound recovery per flow, each limited to that flow's
   // first tab tap or single stroke (see ui-transport.mjs). Any other failure is final.
   const recoverable = async (name, labels, screenshots) => {
@@ -294,7 +329,9 @@ try {
   const report = {
     schema: 1, status: "passed", platform, revision, stages,
     provenance: { ...host, nativeArtifact, ...(launcher ? { launcherSha256: hash(launcher) } : {}), sourceCommit: revision, maestro: MAESTRO,
-      installedPackages: json(join(consumer, "installed-packages.json")), bundleWarmups, transportRecoveries },
+      installedPackages: json(join(consumer, "installed-packages.json")), bundleWarmups, transportRecoveries,
+      ...(platform === "ios" ? { iosDriverReleases: { file: "ios-driver-releases.jsonl", sessions: driverReleases.length,
+        leftoverRunners: driverReleases.reduce((count, record) => count + record.found.length, 0) } } : {}) },
     workspacePilot: { scope: "WorkspaceHost and WorkspacePresetSwitcher in the installed library fixture",
       checks: ["mode-identity", "document-return", "save-color-layout"],
       acceptance: "unverified", observations: "workspace-observations.json", observationsSha256: hash(join(output, "workspace-observations.json")),
