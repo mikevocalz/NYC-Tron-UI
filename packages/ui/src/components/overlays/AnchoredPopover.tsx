@@ -52,10 +52,13 @@ function PopoverSurface({scope="popover",open,onOpenChange,anchor,usableRegions,
   const onKeyDown=(event:KeyEvent)=>{
     if(!open||(committed.current?.token!==token||!committed.current?.available))return;
     const data=(event.nativeEvent??event) as unknown as {key:string;shiftKey?:boolean};
-    // React portals bubble through JSX parents. Only the active browser
-    // Modal handles Escape on keyup, so one key cannot close two overlays.
+    // React portals bubble through JSX parents. Only the surface holding
+    // focus handles Escape, so one key cannot close two overlays.
     if(Platform.OS==="web"&&!node()?.contains(event.target as unknown as Node))return;
     if(data.key==="Escape"){
+      // Web closes on the release (onKeyUp), as RN Web 0.21 Modals did. RN Web
+      // 0.22 Modals close on keydown unless it is default-prevented, so the
+      // press is consumed here and both versions close once, on keyup.
       event.preventDefault?.();event.stopPropagation?.();
       if(Platform.OS!=="web")close();
       return;
@@ -69,6 +72,14 @@ function PopoverSurface({scope="popover",open,onOpenChange,anchor,usableRegions,
     const active=(globalThis as {document?:{activeElement:unknown}}).document?.activeElement;
     const next=cycleFocusIndex(list.length,list.findIndex(element=>element===active),!!data.shiftKey);
     list[next]?.focus();
+  };
+  const onKeyUp=(event:KeyEvent)=>{
+    if(Platform.OS!=="web"||!node()?.contains(event.target as unknown as Node))return;
+    if(((event.nativeEvent??event) as unknown as {key:string}).key!=="Escape")return;
+    // Stopping the release here also keeps it from the RN Web 0.21 Modal's
+    // document listener, which would otherwise request the same close.
+    event.stopPropagation?.();
+    close();
   };
   const token=useMemo(()=>({}),[scope,open]);
   const committed=useRef<{token:object;available:boolean;onOpenChange:typeof onOpenChange}|null>(null);
@@ -85,7 +96,7 @@ function PopoverSurface({scope="popover",open,onOpenChange,anchor,usableRegions,
         style={{position:"absolute",left:0,right:0,top:0,bottom:0}}/>
       <View ref={surface} testID={testID} role="dialog" aria-modal aria-label={accessibilityLabel}
         // The surface itself is the fallback focus target when the content has no controls.
-        {...{tabIndex:-1}} focusable onKeyDown={onKeyDown}
+        {...{tabIndex:-1}} focusable onKeyDown={onKeyDown} {...{onKeyUp}}
         {...{className:joinClasses("rounded-control bg-surface-raised border border-border",className)}}
         style={{position:"absolute",left:position.x,top:position.y,width:position.width,
           maxHeight:position.height,overflow:"hidden"}}>
