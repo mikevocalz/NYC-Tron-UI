@@ -8409,6 +8409,63 @@
             ]
           }
         }
+      ],
+      "./components/data/Scheduler": [
+        {
+          "target": "./dist/components/data/Scheduler.d.ts",
+          "conditions": {
+            "types": "./dist/components/data/Scheduler.d.ts",
+            "react-native": "./dist/components/data/Scheduler.js",
+            "default": "./dist/components/data/Scheduler.js"
+          },
+          "symbols": {
+            "Scheduler": [
+              "@nyc-tron/ui/dist/components/data/Scheduler.d.ts#Scheduler"
+            ],
+            "SchedulerAvailability": [
+              "@nyc-tron/ui/dist/components/data/Scheduler.d.ts#SchedulerAvailability"
+            ],
+            "SchedulerLabels": [
+              "@nyc-tron/ui/dist/components/data/Scheduler.d.ts#SchedulerLabels"
+            ],
+            "SchedulerProps": [
+              "@nyc-tron/ui/dist/components/data/Scheduler.d.ts#SchedulerProps"
+            ],
+            "SchedulerSlotSelection": [
+              "@nyc-tron/ui/dist/components/data/Scheduler.d.ts#SchedulerSlotSelection"
+            ],
+            "SchedulerBounds": [
+              "@nyc-tron/ui/dist/components/data/scheduler-model.d.ts#SchedulerBounds"
+            ],
+            "SchedulerColumn": [
+              "@nyc-tron/ui/dist/components/data/scheduler-model.d.ts#SchedulerColumn"
+            ],
+            "SchedulerColumnGeometry": [
+              "@nyc-tron/ui/dist/components/data/scheduler-model.d.ts#SchedulerColumnGeometry"
+            ],
+            "SchedulerDay": [
+              "@nyc-tron/ui/dist/components/data/scheduler-model.d.ts#SchedulerDay"
+            ],
+            "SchedulerEvent": [
+              "@nyc-tron/ui/dist/components/data/scheduler-model.d.ts#SchedulerEvent"
+            ],
+            "SchedulerEventPlacement": [
+              "@nyc-tron/ui/dist/components/data/scheduler-model.d.ts#SchedulerEventPlacement"
+            ],
+            "SchedulerEventRect": [
+              "@nyc-tron/ui/dist/components/data/scheduler-model.d.ts#SchedulerEventRect"
+            ],
+            "SchedulerResizeEdge": [
+              "@nyc-tron/ui/dist/components/data/scheduler-model.d.ts#SchedulerResizeEdge"
+            ],
+            "SchedulerResource": [
+              "@nyc-tron/ui/dist/components/data/scheduler-model.d.ts#SchedulerResource"
+            ],
+            "SchedulerView": [
+              "@nyc-tron/ui/dist/components/data/scheduler-model.d.ts#SchedulerView"
+            ]
+          }
+        }
       ]
     },
     "@nyc-tron/windows-fluent": {

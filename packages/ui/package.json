@@ -900,6 +900,11 @@
       "browser": "./dist/components/forms/app-form.web.js",
       "react-native": "./dist/components/forms/app-form.native.js",
       "default": "./dist/components/forms/app-form.web.js"
+    },
+    "./components/data/Scheduler": {
+      "types": "./dist/components/data/Scheduler.d.ts",
+      "react-native": "./dist/components/data/Scheduler.js",
+      "default": "./dist/components/data/Scheduler.js"
     }
   },
   "scripts": {
@@ -918,10 +923,14 @@
     "react-native-gesture-handler": ">=3.3.0 <4",
     "uniwind": ">=1.12.2 <2",
     "zustand": "^5.0.0",
-    "@tanstack/react-form": "^1.33.6"
+    "@tanstack/react-form": "^1.33.6",
+    "react-native-reanimated": ">=4.0.0 <5",
+    "react-native-worklets": ">=0.5.0 <1"
   },
   "peerDependenciesMeta": {
-    "@nyc-tron/native-navigation": { "optional": true },
+    "@nyc-tron/native-navigation": {
+      "optional": true
+    },
     "@nyc-tron/core": {
       "optional": true
     },
@@ -944,6 +953,12 @@
       "optional": true
     },
     "@tanstack/react-form": {
+      "optional": true
+    },
+    "react-native-reanimated": {
+      "optional": true
+    },
+    "react-native-worklets": {
       "optional": true
     }
   },
