@@ -235,7 +235,7 @@ const tronDay = {
   selectedEventId={selectedEventId}
   editable={canManageSchedule}
   allowResourceMove={false}
-  onViewChange={setScheduleView}
+  onViewChange={view => scheduleStore.getState().setView(view)}
   onEventSelect={event => selectEvent(event.id)}
   onEventMove={(current, proposal) =>
     setScheduleOverride(current.id, {
