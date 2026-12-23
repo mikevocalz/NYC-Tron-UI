@@ -208,9 +208,9 @@ export function Scheduler({
     {columns.length===0?<View accessibilityRole="status" {...{className:"flex-1 items-center justify-center rounded-card border border-border p-6"}}>
       <Text {...{className:"font-medium text-text"}}>No resources to display</Text>
     </View>:<View {...{className:"min-h-0 flex-1 overflow-hidden rounded-card border border-border bg-surface-raised"}}>
-      <ScrollView horizontal className="flex-1" contentContainerClassName="grow" showsHorizontalScrollIndicator>
+      <ScrollView horizontal style={{flex:1}} contentContainerStyle={{flexGrow:1}} showsHorizontalScrollIndicator>
         <View style={{width:geometry.contentWidth,flex:1}}>
-          <ScrollView className="flex-1" stickyHeaderIndices={[0]} showsVerticalScrollIndicator>
+          <ScrollView style={{flex:1}} stickyHeaderIndices={[0]} showsVerticalScrollIndicator>
             <View style={{width:geometry.contentWidth}} {...{className:"flex-row border-b border-border bg-surface-raised"}}>
               <View style={{width:timeGutterWidth}}/>
               {columns.map(column=><View key={column.id} style={{width:geometry.columnWidth}} {...{className:"flex-row items-center border-s border-border px-3 py-3"}}>
@@ -304,7 +304,7 @@ export function Scheduler({
                             onKeyDown={keyEvent=>{const key=keyFromEvent(keyEvent as unknown as {key?:string;nativeEvent?:{key?:string}});if(key==="ArrowUp")nudgeResize(event,"start",-slotMinutes);if(key==="ArrowDown")nudgeResize(event,"start",slotMinutes);}}
                             onPress={()=>nudgeResize(event,"start",-slotMinutes)}
                             {...{className:"h-full w-full items-center justify-center bg-transparent"}}>
-                            <View {...{className:"h-1 w-8 rounded-full bg-border"}}/>
+                            <Text {...{className:"text-xs text-text-muted"}}>━━━━</Text>
                           </Pressable>
                         </SchedulerEventDrag>
                         <SchedulerEventDrag top={Math.max(0,top+height-handleHeight/2)} height={handleHeight} left={left} width={width}
