@@ -15,7 +15,10 @@ Read and apply these skills for the corresponding work:
 - `skills/callstack-react-native-best-practices/SKILL.md` for React Native rendering, scrolling, bundle and performance decisions.
 - `skills/callstack-react-native-testing/SKILL.md` for component and interaction tests.
 - `skills/callstack-create-react-native-library/SKILL.md` when changing package structure or public exports.
-- Vercel `react-best-practices` when reviewing TSX render performance and accessibility.
+
+## Native gesture requirements
+
+Native scheduler drag must use Gesture Handler 3 + Reanimated 4 + React Native Worklets, with the finger-following transform on the UI thread and a single host proposal on release. Keep these as optional peers for the scheduler subpath and retain a separate web implementation. Do not write Zustand or React state on every gesture frame.
 
 ## Ownership
 

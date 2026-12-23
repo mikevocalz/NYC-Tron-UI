@@ -229,7 +229,7 @@ export function Scheduler({
                 const columnResourceId=view==="day"?column.id:(focused??"");
                 const columnDateKey=view==="day"?dayKey:column.id;
                 const columnEvents=placed;
-                const columnNowOffset=view==="week"&&column.id===todayKey?currentTimeOffset(now,day,hourHeight):currentOffset;
+                const columnNowOffset=!showCurrentTime?null:(view==="week"&&column.id===todayKey?currentTimeOffset(now,day,hourHeight):currentOffset);
                 return <View key={column.id} style={{width:geometry.columnWidth,height:gridHeight,position:"relative"}} {...{className:"border-s border-border"}}>
                   {hours.map((hour,index)=><View key={hour} style={{position:"absolute",top:index*hourHeight,left:0,right:0,height:1}} {...{className:"bg-border/50"}}/>)}
                   {onEmptySlotPress?hours.slice(0,-1).map(hour=><Pressable key={hour}
@@ -240,8 +240,11 @@ export function Scheduler({
                     {...{className:"bg-transparent"}}/>):null}
 
                   {availability.filter(item=>item.resourceId===columnResourceId&&item.dateKey===columnDateKey).map((item,index)=>{
-                    const top=((item.startMinute-day.startHour*60)/60)*hourHeight;
-                    const height=((item.endMinute-item.startMinute)/60)*hourHeight;
+                    const startMinute=clamp(item.startMinute,day.startHour*60,day.endHour*60);
+                    const endMinute=clamp(item.endMinute,day.startHour*60,day.endHour*60);
+                    if(endMinute<=startMinute)return null;
+                    const top=((startMinute-day.startHour*60)/60)*hourHeight;
+                    const height=((endMinute-startMinute)/60)*hourHeight;
                     return <View key={`${item.resourceId}-${item.dateKey}-${index}`} pointerEvents="none"
                       style={{position:"absolute",top,height,left:0,right:0,zIndex:1}}
                       {...{className:item.status==="available"?"bg-success/10":item.status==="blocked"?"bg-warning/10":item.status==="busy"?"bg-surface-sunken":"bg-danger/10"}}/>;
