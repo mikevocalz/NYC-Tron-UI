@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "sourceCommit": "6c944e66dfe7686324aa7fca9bd95ad0db1db5ff",
+  "sourceCommit": "6db8354f635a25908346529b21b762a64a55adcf",
   "rows": [
     {
       "id": "@nyc-tron/expo-controls#NativeDropdown",
@@ -3689,6 +3689,23 @@
         "docs": {"status": "open", "reason": "Generated type-driven component route, example, and package LLM group exist. Example runtime is still marked pending; the project skill links generated groups rather than listing this export.", "evidence": ["/components/windows-fluent-fabric-windowstooltip-8e679d1545/", "docs/library/documentation.json", "llms/windows-fluent-fabric.txt", "skills/nyc-tron-ui/SKILL.md"]},
         "kitchenSink": {"status": "open", "reason": "Dedicated Windows consumer demonstrates some states; no standalone all-state kitchen-sink screen for this export.", "evidence": ["packages/windows-fluent/rnw-fabric/example/NativeOverlays.tsx"]},
         "evidence": {"status": "open", "reason": "No checksum-bound receipt in evidence.json. Historical Windows UIA exercised pointer tooltip reveal and hide. Re-run against the release candidate and bind the actual exact-commit Windows result, or record the missing platform evidence.", "evidence": ["docs/library/evidence.json", "docs/v2/desktop-embedded.md#host-results-2026-12-03", "https://github.com/mikevocalz/NYC-Tron-UI/actions/runs/47177687337"]}
+      }
+    },
+    {
+      "id": "@nyc-tron/ui/components/data/Scheduler#Scheduler",
+      "checks": {
+        "platforms": {"status": "open", "reason": "Shared React Native implementation has separate native and web event-drag adapters. Verify the Scheduler itself on iOS, Android and web; desktop AppKit and WinUI are not separate public targets.", "evidence": ["packages/ui/src/components/data/Scheduler.tsx", "packages/ui/src/components/data/SchedulerEventDrag.native.tsx", "packages/ui/src/components/data/SchedulerEventDrag.web.tsx", "packages/ui/src/components/data/scheduler-model.ts"]},
+        "api": {"status": "open", "reason": "Controlled scheduling host API uses day data and callback proposals. Verify root sizing, testID, className, default view, editable/resource/resize flags and callback edge behavior in mounted consumers.", "evidence": ["packages/ui/src/components/data/Scheduler.tsx"]},
+        "states": {"status": "open", "reason": "No-resources, day/week, selected, disabled, read-only, movable, resizable and current-time states need exact mounted assertions.", "evidence": ["packages/ui/src/components/data/Scheduler.tsx", "packages/ui/tests/scheduler-model.test.mjs"]},
+        "sizesAndVariants": {"status": "open", "reason": "Validate hour height, slot interval, minimum column width, gutter width, narrow horizontal scrolling and wide responsive columns against the declared bounds.", "evidence": ["packages/ui/src/components/data/Scheduler.tsx", "packages/ui/src/components/data/scheduler-model.ts"]},
+        "theming": {"status": "open", "reason": "Light/dark, high-contrast and text/background contrast are not measured for every Scheduler state. Audit direct classes and event rendering contrast.", "evidence": ["packages/ui/src/components/data/Scheduler.tsx"]},
+        "accessibility": {"status": "open", "reason": "Verify view selection, event names, slot activation, keyboard movement/resize, live status, focus and target size across native and web renderers.", "evidence": ["packages/ui/src/components/data/Scheduler.tsx", "packages/ui/src/components/data/SchedulerEventDrag.web.tsx"]},
+        "composition": {"status": "open", "reason": "Nested vertical/horizontal scrolling, native gesture ownership and modal-route composition need mounted integration proof.", "evidence": ["packages/ui/src/components/data/Scheduler.tsx", "packages/ui/src/components/data/SchedulerEventDrag.native.tsx", "packages/ui/src/components/data/SchedulerEventDrag.web.tsx"]},
+        "spatial": {"status": "open", "reason": "No exact-revision mount under a v2 spatial provider or reviewed flat-only rationale is recorded for this public export."},
+        "tests": {"status": "open", "reason": "scheduler-model.test.mjs covers schedule geometry and proposals. Add exact public-import render and interaction coverage for native drag and web keyboard/pointer paths.", "evidence": ["packages/ui/tests/scheduler-model.test.mjs"]},
+        "docs": {"status": "open", "reason": "The scheduling suite documentation and generated declaration route exist, but the executable example and per-export runtime page need verification.", "evidence": ["docs/v2/scheduling-suite.md", "docs/api-signatures.json", "llms/ui-data.txt", "skills/nyc-tron-scheduling/SKILL.md"]},
+        "kitchenSink": {"status": "open", "reason": "No dedicated Scheduler kitchen-sink fixture demonstrates day/week, empty, selected, disabled and drag/resize states.", "evidence": ["docs/v2/scheduling-suite.md"]},
+        "evidence": {"status": "open", "reason": "The audit needs checksum-bound browser, native and exact-commit receipt records for the Scheduler export.", "evidence": ["docs/library/evidence.json"]}
       }
     }
   ]

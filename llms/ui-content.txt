@@ -63,12 +63,12 @@ Props:
 - `className?: string | undefined`
 - `darkSource?: ContentImageSource | undefined`
 - `fallback?: React.ReactNode`
-- `fit?: ImageResizeMode | undefined`
+- `fit?: any`
 - `placeholder?: ContentImageSource | undefined`
 - `rounded?: boolean | undefined`
 - `scheme?: "light" | "dark" | undefined`
 - `source: ContentImageSource` (required)
-- `style?: StyleProp<ViewStyle> | undefined`
+- `style?: any`
 - `testID?: string | undefined`
 
 Example (platform example; runtime verification pending):
@@ -115,7 +115,7 @@ Props:
 - `twoColumnMinWidth?: number | undefined`
 - `unstyled?: boolean | undefined`
 - `valueClassName?: string | undefined`
-- Inherits 113 React Native props from ViewProps (react-native@0.89.1, react-native@0.89.1/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#GestureResponderHandlers declarations).
+- Inherits 12 React Native props from ViewProps (react-native@0.89.1/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#GestureResponderHandlers declarations).
 
 Example (platform example; runtime verification pending):
 
@@ -204,7 +204,7 @@ Props:
 - `image: PhotoSource` (required)
 - `rounded?: boolean | undefined`
 - `scheme?: "light" | "dark" | undefined`
-- `style?: StyleProp<ViewStyle> | undefined`
+- `style?: any`
 - `testID?: string | undefined`
 
 Example (platform example; runtime verification pending):

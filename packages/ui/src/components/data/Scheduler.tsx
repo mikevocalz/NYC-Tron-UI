@@ -205,7 +205,7 @@ export function Scheduler({
       </Text>
     </View>
 
-    {columns.length===0?<View accessibilityRole="status" {...{className:"flex-1 items-center justify-center rounded-card border border-border p-6"}}>
+    {columns.length===0?<View role="status" {...{className:"flex-1 items-center justify-center rounded-card border border-border p-6"}}>
       <Text {...{className:"font-medium text-text"}}>No resources to display</Text>
     </View>:<View {...{className:"min-h-0 flex-1 overflow-hidden rounded-card border border-border bg-surface-raised"}}>
       <ScrollView horizontal style={{flex:1}} contentContainerStyle={{flexGrow:1}} showsHorizontalScrollIndicator>

@@ -4425,6 +4425,63 @@
           }
         }
       ],
+      "./components/data/Scheduler": [
+        {
+          "target": "./dist/components/data/Scheduler.d.ts",
+          "conditions": {
+            "types": "./dist/components/data/Scheduler.d.ts",
+            "react-native": "./dist/components/data/Scheduler.js",
+            "default": "./dist/components/data/Scheduler.js"
+          },
+          "symbols": {
+            "Scheduler": [
+              "@nyc-tron/ui/dist/components/data/Scheduler.d.ts#Scheduler"
+            ],
+            "SchedulerAvailability": [
+              "@nyc-tron/ui/dist/components/data/Scheduler.d.ts#SchedulerAvailability"
+            ],
+            "SchedulerBounds": [
+              "@nyc-tron/ui/dist/components/data/scheduler-model.d.ts#SchedulerBounds"
+            ],
+            "SchedulerColumn": [
+              "@nyc-tron/ui/dist/components/data/scheduler-model.d.ts#SchedulerColumn"
+            ],
+            "SchedulerColumnGeometry": [
+              "@nyc-tron/ui/dist/components/data/scheduler-model.d.ts#SchedulerColumnGeometry"
+            ],
+            "SchedulerDay": [
+              "@nyc-tron/ui/dist/components/data/scheduler-model.d.ts#SchedulerDay"
+            ],
+            "SchedulerEvent": [
+              "@nyc-tron/ui/dist/components/data/scheduler-model.d.ts#SchedulerEvent"
+            ],
+            "SchedulerEventPlacement": [
+              "@nyc-tron/ui/dist/components/data/scheduler-model.d.ts#SchedulerEventPlacement"
+            ],
+            "SchedulerEventRect": [
+              "@nyc-tron/ui/dist/components/data/scheduler-model.d.ts#SchedulerEventRect"
+            ],
+            "SchedulerLabels": [
+              "@nyc-tron/ui/dist/components/data/Scheduler.d.ts#SchedulerLabels"
+            ],
+            "SchedulerProps": [
+              "@nyc-tron/ui/dist/components/data/Scheduler.d.ts#SchedulerProps"
+            ],
+            "SchedulerResizeEdge": [
+              "@nyc-tron/ui/dist/components/data/scheduler-model.d.ts#SchedulerResizeEdge"
+            ],
+            "SchedulerResource": [
+              "@nyc-tron/ui/dist/components/data/scheduler-model.d.ts#SchedulerResource"
+            ],
+            "SchedulerSlotSelection": [
+              "@nyc-tron/ui/dist/components/data/Scheduler.d.ts#SchedulerSlotSelection"
+            ],
+            "SchedulerView": [
+              "@nyc-tron/ui/dist/components/data/scheduler-model.d.ts#SchedulerView"
+            ]
+          }
+        }
+      ],
       "./components/data/SortableList": [
         {
           "target": "./dist/components/data/SortableList.d.ts",
@@ -8406,63 +8463,6 @@
             ],
             "useWindowChrome": [
               "@nyc-tron/ui/dist/components/window/WindowTitleBar.d.ts#useWindowChrome"
-            ]
-          }
-        }
-      ],
-      "./components/data/Scheduler": [
-        {
-          "target": "./dist/components/data/Scheduler.d.ts",
-          "conditions": {
-            "types": "./dist/components/data/Scheduler.d.ts",
-            "react-native": "./dist/components/data/Scheduler.js",
-            "default": "./dist/components/data/Scheduler.js"
-          },
-          "symbols": {
-            "Scheduler": [
-              "@nyc-tron/ui/dist/components/data/Scheduler.d.ts#Scheduler"
-            ],
-            "SchedulerAvailability": [
-              "@nyc-tron/ui/dist/components/data/Scheduler.d.ts#SchedulerAvailability"
-            ],
-            "SchedulerLabels": [
-              "@nyc-tron/ui/dist/components/data/Scheduler.d.ts#SchedulerLabels"
-            ],
-            "SchedulerProps": [
-              "@nyc-tron/ui/dist/components/data/Scheduler.d.ts#SchedulerProps"
-            ],
-            "SchedulerSlotSelection": [
-              "@nyc-tron/ui/dist/components/data/Scheduler.d.ts#SchedulerSlotSelection"
-            ],
-            "SchedulerBounds": [
-              "@nyc-tron/ui/dist/components/data/scheduler-model.d.ts#SchedulerBounds"
-            ],
-            "SchedulerColumn": [
-              "@nyc-tron/ui/dist/components/data/scheduler-model.d.ts#SchedulerColumn"
-            ],
-            "SchedulerColumnGeometry": [
-              "@nyc-tron/ui/dist/components/data/scheduler-model.d.ts#SchedulerColumnGeometry"
-            ],
-            "SchedulerDay": [
-              "@nyc-tron/ui/dist/components/data/scheduler-model.d.ts#SchedulerDay"
-            ],
-            "SchedulerEvent": [
-              "@nyc-tron/ui/dist/components/data/scheduler-model.d.ts#SchedulerEvent"
-            ],
-            "SchedulerEventPlacement": [
-              "@nyc-tron/ui/dist/components/data/scheduler-model.d.ts#SchedulerEventPlacement"
-            ],
-            "SchedulerEventRect": [
-              "@nyc-tron/ui/dist/components/data/scheduler-model.d.ts#SchedulerEventRect"
-            ],
-            "SchedulerResizeEdge": [
-              "@nyc-tron/ui/dist/components/data/scheduler-model.d.ts#SchedulerResizeEdge"
-            ],
-            "SchedulerResource": [
-              "@nyc-tron/ui/dist/components/data/scheduler-model.d.ts#SchedulerResource"
-            ],
-            "SchedulerView": [
-              "@nyc-tron/ui/dist/components/data/scheduler-model.d.ts#SchedulerView"
             ]
           }
         }
@@ -14207,6 +14207,55 @@
         "@nyc-tron/ui/dist/components/data/RelationshipPicker.d.ts#RelationshipOption"
       ]
     },
+    "@nyc-tron/ui/dist/components/data/Scheduler.d.ts#Scheduler": {
+      "signatures": [
+        "export declare function Scheduler({ day, now, view, focusedResourceId, resourceFilter, hourHeight, slotMinutes, minimumColumnWidth, timeGutterWidth, selectedEventId, editable, allowResourceMove, allowResize, showCurrentTime, availability, labels, onViewChange, onEventSelect, onEventMove, onEventResize, onEmptySlotPress, renderEvent, renderResourceHeader, className, testID, }: SchedulerProps): import(\"react\").JSX.Element;"
+      ],
+      "references": [
+        "@nyc-tron/ui/dist/components/data/Scheduler.d.ts#SchedulerProps",
+        "@types/react@19.3.0/index.d.ts#$module",
+        "@types/react@19.3.0/index.d.ts#React.JSX",
+        "@types/react@19.3.0/index.d.ts#React.JSX.Element"
+      ]
+    },
+    "@nyc-tron/ui/dist/components/data/Scheduler.d.ts#SchedulerAvailability": {
+      "signatures": [
+        "export interface SchedulerAvailability {\n    resourceId: string;\n    dateKey: string;\n    startMinute: number;\n    endMinute: number;\n    status: \"available\" | \"blocked\" | \"unavailable\" | \"busy\";\n    label?: string;\n}"
+      ],
+      "references": []
+    },
+    "@nyc-tron/ui/dist/components/data/Scheduler.d.ts#SchedulerLabels": {
+      "signatures": [
+        "export interface SchedulerLabels {\n    day?: string;\n    week?: string;\n    now?: string;\n    moveEvent?: (title: string) => string;\n    resizeStart?: (title: string) => string;\n    resizeEnd?: (title: string) => string;\n    emptySlot?: (resource: string, hour: string) => string;\n}"
+      ],
+      "references": []
+    },
+    "@nyc-tron/ui/dist/components/data/Scheduler.d.ts#SchedulerProps": {
+      "signatures": [
+        "export interface SchedulerProps {\n    day: SchedulerDay;\n    now: Date;\n    view?: SchedulerView;\n    focusedResourceId?: string;\n    resourceFilter?: readonly string[];\n    hourHeight?: number;\n    slotMinutes?: number;\n    minimumColumnWidth?: number;\n    timeGutterWidth?: number;\n    selectedEventId?: string | null;\n    editable?: boolean;\n    allowResourceMove?: boolean;\n    allowResize?: boolean;\n    showCurrentTime?: boolean;\n    availability?: readonly SchedulerAvailability[];\n    labels?: SchedulerLabels;\n    onViewChange?: (view: SchedulerView) => void;\n    onEventSelect?: (event: SchedulerEvent) => void;\n    onEventMove?: (event: SchedulerEvent, proposal: SchedulerEvent) => void;\n    onEventResize?: (event: SchedulerEvent, proposal: SchedulerEvent, edge: SchedulerResizeEdge) => void;\n    onEmptySlotPress?: (slot: SchedulerSlotSelection) => void;\n    renderEvent?: (event: SchedulerEvent, selected: boolean) => ReactNode;\n    renderResourceHeader?: (resource: SchedulerResource) => ReactNode;\n    className?: string;\n    testID?: string;\n}"
+      ],
+      "references": [
+        "@nyc-tron/ui/dist/components/data/Scheduler.d.ts#SchedulerAvailability",
+        "@nyc-tron/ui/dist/components/data/Scheduler.d.ts#SchedulerLabels",
+        "@nyc-tron/ui/dist/components/data/Scheduler.d.ts#SchedulerSlotSelection",
+        "@nyc-tron/ui/dist/components/data/scheduler-model.d.ts#SchedulerDay",
+        "@nyc-tron/ui/dist/components/data/scheduler-model.d.ts#SchedulerEvent",
+        "@nyc-tron/ui/dist/components/data/scheduler-model.d.ts#SchedulerResizeEdge",
+        "@nyc-tron/ui/dist/components/data/scheduler-model.d.ts#SchedulerResource",
+        "@nyc-tron/ui/dist/components/data/scheduler-model.d.ts#SchedulerView",
+        "@types/react@19.3.0/index.d.ts#React.ReactNode",
+        "typescript@6.0.3/lib/lib.es2015.symbol.wellknown.d.ts#Date",
+        "typescript@6.0.3/lib/lib.es2020.date.d.ts#Date",
+        "typescript@6.0.3/lib/lib.es5.d.ts#Date",
+        "typescript@6.0.3/lib/lib.scripthost.d.ts#Date"
+      ]
+    },
+    "@nyc-tron/ui/dist/components/data/Scheduler.d.ts#SchedulerSlotSelection": {
+      "signatures": [
+        "export interface SchedulerSlotSelection {\n    resourceId: string;\n    dateKey: string;\n    startMinute: number;\n    endMinute: number;\n    timeZone: string;\n}"
+      ],
+      "references": []
+    },
     "@nyc-tron/ui/dist/components/data/SortableList.d.ts#SortableItem": {
       "signatures": [
         "export interface SortableItem {\n    readonly id: string;\n    readonly label: string;\n    readonly content?: ReactNode;\n}"
@@ -14364,6 +14413,82 @@
     "@nyc-tron/ui/dist/components/data/pagination-model.d.ts#PageWindow": {
       "signatures": [
         "export interface PageWindow {\n    page: number;\n    pageCount: number;\n    first: number;\n    last: number;\n    totalCount: number;\n    hasPrevious: boolean;\n    hasNext: boolean;\n}"
+      ],
+      "references": []
+    },
+    "@nyc-tron/ui/dist/components/data/scheduler-model.d.ts#SchedulerBounds": {
+      "signatures": [
+        "export interface SchedulerBounds {\n    startHour: number;\n    endHour: number;\n}"
+      ],
+      "references": []
+    },
+    "@nyc-tron/ui/dist/components/data/scheduler-model.d.ts#SchedulerColumn": {
+      "signatures": [
+        "export interface SchedulerColumn {\n    id: string;\n    label: string;\n    resource?: SchedulerResource;\n}"
+      ],
+      "references": [
+        "@nyc-tron/ui/dist/components/data/scheduler-model.d.ts#SchedulerResource"
+      ]
+    },
+    "@nyc-tron/ui/dist/components/data/scheduler-model.d.ts#SchedulerColumnGeometry": {
+      "signatures": [
+        "export interface SchedulerColumnGeometry {\n    columnWidth: number;\n    contentWidth: number;\n    visibleColumns: number;\n    overflows: boolean;\n}"
+      ],
+      "references": []
+    },
+    "@nyc-tron/ui/dist/components/data/scheduler-model.d.ts#SchedulerDay": {
+      "signatures": [
+        "export interface SchedulerDay {\n    dayStart: Date;\n    timeZone: string;\n    startHour: number;\n    endHour: number;\n    resources: readonly SchedulerResource[];\n    events: readonly SchedulerEvent[];\n}"
+      ],
+      "references": [
+        "@nyc-tron/ui/dist/components/data/scheduler-model.d.ts#SchedulerEvent",
+        "@nyc-tron/ui/dist/components/data/scheduler-model.d.ts#SchedulerResource",
+        "typescript@6.0.3/lib/lib.es2015.symbol.wellknown.d.ts#Date",
+        "typescript@6.0.3/lib/lib.es2020.date.d.ts#Date",
+        "typescript@6.0.3/lib/lib.es5.d.ts#Date",
+        "typescript@6.0.3/lib/lib.scripthost.d.ts#Date"
+      ]
+    },
+    "@nyc-tron/ui/dist/components/data/scheduler-model.d.ts#SchedulerEvent": {
+      "signatures": [
+        "export interface SchedulerEvent {\n    id: string;\n    resourceId: string;\n    title: string;\n    start: Date;\n    end: Date;\n    kind?: string;\n    status?: string;\n    recurrenceLabel?: string;\n    conflict?: boolean;\n    disabled?: boolean;\n    movable?: boolean;\n    resizable?: boolean;\n}"
+      ],
+      "references": [
+        "typescript@6.0.3/lib/lib.es2015.symbol.wellknown.d.ts#Date",
+        "typescript@6.0.3/lib/lib.es2020.date.d.ts#Date",
+        "typescript@6.0.3/lib/lib.es5.d.ts#Date",
+        "typescript@6.0.3/lib/lib.scripthost.d.ts#Date"
+      ]
+    },
+    "@nyc-tron/ui/dist/components/data/scheduler-model.d.ts#SchedulerEventPlacement": {
+      "signatures": [
+        "export interface SchedulerEventPlacement {\n    event: SchedulerEvent;\n    lane: number;\n    laneCount: number;\n}"
+      ],
+      "references": [
+        "@nyc-tron/ui/dist/components/data/scheduler-model.d.ts#SchedulerEvent"
+      ]
+    },
+    "@nyc-tron/ui/dist/components/data/scheduler-model.d.ts#SchedulerEventRect": {
+      "signatures": [
+        "export interface SchedulerEventRect {\n    top: number;\n    height: number;\n    leftFraction: number;\n    widthFraction: number;\n}"
+      ],
+      "references": []
+    },
+    "@nyc-tron/ui/dist/components/data/scheduler-model.d.ts#SchedulerResizeEdge": {
+      "signatures": [
+        "export type SchedulerResizeEdge = \"start\" | \"end\";"
+      ],
+      "references": []
+    },
+    "@nyc-tron/ui/dist/components/data/scheduler-model.d.ts#SchedulerResource": {
+      "signatures": [
+        "export interface SchedulerResource {\n    id: string;\n    label: string;\n    avatarUrl?: string;\n    accent?: string;\n    disabled?: boolean;\n}"
+      ],
+      "references": []
+    },
+    "@nyc-tron/ui/dist/components/data/scheduler-model.d.ts#SchedulerView": {
+      "signatures": [
+        "export type SchedulerView = \"day\" | \"week\";"
       ],
       "references": []
     },

@@ -267,7 +267,7 @@ Props:
 - `overlayClassName?: string | undefined`
 - `reduceMotion?: boolean | undefined`
 - `ref?: React.Ref<any> | undefined`
-- `role?: "alertdialog" | "dialog" | undefined`
+- `role?: "dialog" | "alertdialog" | undefined`
 - `safeAreaInsets?: DialogInsets | undefined`
 - `showCloseButton?: boolean | undefined`
 - `size?: DialogSize | undefined`
@@ -409,7 +409,7 @@ Props:
 - `name?: string | undefined`
 - `ref?: React.Ref<any> | undefined`
 - `unstyled?: boolean | undefined`
-- Inherits 113 React Native props from ViewProps (react-native@0.89.1, react-native@0.89.1/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#GestureResponderHandlers declarations).
+- Inherits 12 React Native props from ViewProps (react-native@0.89.1/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#GestureResponderHandlers declarations).
 
 Example (platform example; runtime verification pending):
 
@@ -497,7 +497,7 @@ Props:
 - `ref?: React.Ref<any> | undefined`
 - `snapLabel?: string | undefined`
 - `snapPoints?: readonly SheetSnapPoint[] | undefined`
-- `style?: StyleProp<ViewStyle> | undefined`
+- `style?: any`
 - `testID?: string | undefined`
 - `title: string` (required)
 - `titleClassName?: string | undefined`

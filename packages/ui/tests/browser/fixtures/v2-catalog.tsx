@@ -10,6 +10,7 @@ import { Card } from "@nyc-tron/ui/components/Card";
 import { FieldGroup, FieldSection } from "@nyc-tron/ui/components/FieldGroup";
 import { NavigationRail, NavigationShell } from "@nyc-tron/ui/components/NavigationRail";
 import { TreeGrid } from "@nyc-tron/ui/components/data/TreeGrid";
+import { Scheduler } from "@nyc-tron/ui/components/data/Scheduler";
 import { ProgressBar } from "@nyc-tron/ui/components/feedback/ProgressBar";
 import { Spinner } from "@nyc-tron/ui/components/feedback/Spinner";
 import { Toast, ToastProvider, ToastViewport, useToast } from "@nyc-tron/ui/components/feedback/Toast";
@@ -84,6 +85,20 @@ const series = [{ id: "a", label: "Visits", points: [{ x: 1, y: 3 }, { x: 2, y: 
 // Charts take resolved colors; derive them from the active app theme.
 const chartColors = chartColorsFromTheme((new URLSearchParams(location.search).get("theme") === "dark" ? tronDarkTheme : tronLightTheme).colors);
 const fold = [{ kind: "division" as const, x: 400, y: 0, width: 0, height: 600, margins: { top: 0, left: 0, bottom: 0, right: 0 }, active: true }];
+const schedulerDay = {
+  dayStart: new Date("2026-12-23T12:00:00Z"),
+  timeZone: "UTC",
+  startHour: 9,
+  endHour: 17,
+  resources: [{ id: "studio", label: "Studio" }],
+  events: [{
+    id: "session",
+    resourceId: "studio",
+    title: "Design review",
+    start: new Date("2026-12-23T14:00:00Z"),
+    end: new Date("2026-12-23T15:00:00Z"),
+  }],
+};
 
 // `?only=<id>` renders a single entry, for isolating a failure.
 const ONLY = new URLSearchParams(location.search).get("only");
@@ -126,6 +141,7 @@ function Catalog() {
     <Entry id="FieldGroup"><FieldGroup title="Account"><FieldSection title="Profile"><Text {...{ className: "text-text" }}>Name and avatar</Text></FieldSection></FieldGroup></Entry>
     <Entry id="TreeGrid"><View style={{ height: 160 }}><TreeGrid label="Files" columns={[{ id: "size", title: "Size" }]}
       nodes={[{ id: "src", label: "src", values: { size: "4 files" }, children: [{ id: "a", label: "app.tsx", values: { size: "2 KB" } }] }]}/></View></Entry>
+    <Entry id="Scheduler"><View style={{ height: 280 }}><Scheduler day={schedulerDay} now={new Date("2026-12-23T14:30:00Z")} view="day"/></View></Entry>
     <Entry id="ProgressBar"><ProgressBar label="Upload" value={40} showValue/><ProgressBar label="Syncing" indeterminate/></Entry>
     <Entry id="Spinner"><Spinner label="Loading orders"/></Entry>
     <Entry id="Toast"><Toast title="Draft saved" description="Saved to this device." onDismiss={() => log("toast dismissed")}/>

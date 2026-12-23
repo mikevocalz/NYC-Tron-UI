@@ -1151,6 +1151,67 @@
       }
     },
     {
+      "name": "data/Scheduler",
+      "type": "registry:ui",
+      "title": "Scheduler",
+      "description": "React Native source for @nyc-tron/ui/components/data/Scheduler.",
+      "categories": [
+        "general components"
+      ],
+      "registryDependencies": [
+        "@nyc-tron/styles",
+        "@nyc-tron/useLocalStore"
+      ],
+      "files": [
+        {
+          "path": "tooling/registry/stage/packages/ui/src/components/data/Scheduler.tsx",
+          "type": "registry:ui",
+          "target": "@components/nyc-tron/ui/components/data/Scheduler.tsx"
+        },
+        {
+          "path": "tooling/registry/stage/packages/ui/src/components/data/SchedulerEventDrag.tsx",
+          "type": "registry:ui",
+          "target": "@components/nyc-tron/ui/components/data/SchedulerEventDrag.tsx"
+        },
+        {
+          "path": "tooling/registry/stage/packages/ui/src/components/data/SchedulerEventDrag.web.tsx",
+          "type": "registry:ui",
+          "target": "@components/nyc-tron/ui/components/data/SchedulerEventDrag.web.tsx"
+        },
+        {
+          "path": "tooling/registry/stage/packages/ui/src/components/data/scheduler-model.ts",
+          "type": "registry:lib",
+          "target": "@components/nyc-tron/ui/components/data/scheduler-model.ts"
+        }
+      ],
+      "meta": {
+        "package": "@nyc-tron/ui",
+        "subpath": "@nyc-tron/ui/components/data/Scheduler",
+        "exports": [
+          "Scheduler",
+          "SchedulerAvailability",
+          "SchedulerBounds",
+          "SchedulerColumn",
+          "SchedulerColumnGeometry",
+          "SchedulerDay",
+          "SchedulerEvent",
+          "SchedulerEventPlacement",
+          "SchedulerEventRect",
+          "SchedulerLabels",
+          "SchedulerProps",
+          "SchedulerResizeEdge",
+          "SchedulerResource",
+          "SchedulerSlotSelection",
+          "SchedulerView"
+        ],
+        "packageDocs": "llms/ui-data.txt",
+        "peers": {
+          "react": ">=19.0.0",
+          "react-native": ">=0.88.0"
+        }
+      }
+    },
+    {
       "name": "data/SortableList",
       "type": "registry:ui",
       "title": "SortableList",
