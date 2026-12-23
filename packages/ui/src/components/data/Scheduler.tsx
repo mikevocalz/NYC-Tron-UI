@@ -316,7 +316,7 @@ export function Scheduler({
                             onKeyDown={keyEvent=>{const key=keyFromEvent(keyEvent as unknown as {key?:string;nativeEvent?:{key?:string}});if(key==="ArrowUp")nudgeResize(event,"end",-slotMinutes);if(key==="ArrowDown")nudgeResize(event,"end",slotMinutes);}}
                             onPress={()=>nudgeResize(event,"end",slotMinutes)}
                             {...{className:"h-full w-full items-center justify-center bg-transparent"}}>
-                            <View {...{className:"h-1 w-8 rounded-full bg-border"}}/>
+                            <Text {...{className:"text-xs text-text-muted"}}>━━━━</Text>
                           </Pressable>
                         </SchedulerEventDrag>
                       </>:null}
