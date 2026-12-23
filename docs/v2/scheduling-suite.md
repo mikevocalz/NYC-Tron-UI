@@ -159,12 +159,51 @@ A scheduling-suite PR is not ready to merge until all applicable gates pass:
 
 This sequence keeps the existing Moyo scheduler working while Tron earns each reusable capability.
 
-## PR #148 implementation status
+## Moyo Learn reference implementation
 
-The branch now includes:
-- `packages/ui/src/components/data/scheduler-model.ts`: deterministic snap, move, resize, resource-column and container-width presentation calculations.
-- `packages/ui/src/components/data/Scheduler.tsx`: controlled interactive timeline/agenda composition, resource columns, drag preview/commit/cancel, drag resize handles, keyboard adjustment actions, and reuse of the existing read-only `DaySchedule` for narrow panes.
-- `packages/ui/tests/scheduler-model.test.mjs`: model tests for snapping, move/resize bounds, resource changes and responsive mode selection.
-- Scheduling-specific skill and three Copilot agent role profiles.
+The current Moyo source is the compatibility reference, not a greenfield guess. Its existing `packages/app/features/schedule` implementation establishes:
 
-This is not yet a merge-ready public package release. The component source still needs to be registered as a public subpath together with the generated declaration snapshot, library inventory, documentation registry and package verification outputs. The current remote GitHub editing session cannot run the repository's pinned build/doc generators or native/browser test matrix, so no passing test or platform claim is made here. Keep Moyo's existing scheduler unchanged until the adapter and parity suite are implemented and verified.
+- Day view is resource-major (one column per tutor/room); week view is date-major (seven civil-date columns for a focused resource).
+- Events are absolute `Date` instants, positioned with an explicit IANA time zone via `Intl`; the model has tests for DST offset changes and midnight.
+- Overlap uses half-open instant intervals and cluster-wide lane sizing.
+- Moving snaps to 15-minute increments, preserves elapsed duration and clamps within the displayed day.
+- Native drag uses Gesture Handler + Reanimated shared values on the UI thread, then commits once through `scheduleOnRN`. The existing web fork is keyboard-driven.
+- The grid measures its own pane width, stretches columns when space is available, and preserves a 184pt minimum column width with horizontal scrolling when resources overflow.
+- Moyo owns the Zustand schedule store, pending overrides, selection, booking sheet, role permissions, and app-specific conflict/persistence behavior.
+
+The current Moyo screen explicitly labels its schedule as fixture/demo data; the UI interactions are present, but this is not evidence that production booking persistence is already connected. Tron must not claim otherwise.
+
+## Current Tron implementation in PR #148
+
+The new public import is:
+
+```tsx
+import { Scheduler } from "@nyc-tron/ui/components/data/Scheduler";
+import type { SchedulerDay, SchedulerEvent } from "@nyc-tron/ui/components/data/Scheduler";
+```
+
+The implementation now includes:
+
+- `scheduler-model.ts`: IANA-zone wall-clock extraction, civil date/week keys, day/week column planning, overlap lanes, elapsed-duration event geometry, current-time position, move/resize proposals, snapping, and measured-container column sizing.
+- `Scheduler.tsx`: controlled day/week resource grid, sticky resource headers, current-time marker, availability overlays, empty-slot callbacks, resource movement (opt-in), event resizing, keyboard/accessibility actions, and container-measured columns that stretch or horizontally scroll.
+- `SchedulerEventDrag.native.tsx`: UI-thread Gesture Handler/Reanimated drag, with one host callback on release.
+- `SchedulerEventDrag.web.tsx`: pointer/touch drag plus keyboard alternatives.
+- `scheduler-model.test.mjs`: model coverage for IANA/DST, overlap lanes, day/week columns, move/resize, grid geometry and responsive sizing.
+
+The host owns Zustand state and passes controlled data/callbacks. Moyo can adapt its current store without giving Tron booking, authorization, persistence, or conflict policy.
+
+## Responsive acceptance contract
+
+| Container | Required behavior |
+| --- | --- |
+| Narrow phone/pane | Keep the time gutter readable; resource columns retain their minimum width and scroll horizontally. Do not squeeze all tutors into unreadable slivers. |
+| Phone landscape / larger phone | Use the same measured-pane grid; expose more columns as they fit. |
+| Tablet / wide pane | Stretch columns to consume available width while preserving readable event content. |
+| Foldable / dual pane | Measure the actual pane. Keep the grid within hinge-safe bounds; each pane resolves independently. |
+| Desktop | Stretch columns where possible; horizontally scroll only when the resource count exceeds the available width. |
+
+The existing `CalendarMonthGrid`, `YearGrid`, and `DaySchedule` remain separate date-selection and agenda primitives. The scheduler is the interactive resource/time-grid component; it does not replace those components or Moyo's business workflow.
+
+## Verification status
+
+The source, tests, public subpath and declaration-surface entry are committed. GitHub Actions must still confirm the package build, API signature/inventory generation, source registry, browser interactions and platform builds. No device or screen-reader acceptance is claimed until those jobs finish and the corresponding reports are reviewed.

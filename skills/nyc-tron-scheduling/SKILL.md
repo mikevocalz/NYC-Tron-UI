@@ -32,11 +32,15 @@ Moyo Learn's current drag-and-drop scheduler is the compatibility benchmark. Do 
 - Keep interactive targets at least 44 logical points, respect text scaling, keyboard, safe areas, RTL and reduced motion.
 - No WebViews. Do not claim a native SwiftUI/Compose/CoreGraphics renderer without a real adapter and device evidence.
 
+## Moyo compatibility reference
+
+Moyo's current scheduler is the ground-truth workload. Preserve its resource-major day view, date-major week view, `Date` instant event model, IANA time zone, DST-aware `Intl` calculations, half-open overlap lanes, duration-preserving 15-minute move policy, sticky resource header, measured-width/minimum-column behavior, and UI-thread native drag commit. The Moyo screen currently uses demo fixture data; do not claim production persistence from the UI implementation. Tron must not import Moyo's app store or business rules.
+
 ## Scheduling correctness
 
 - Keep civil dates separate from instants. Do not parse date-only values with `new Date("YYYY-MM-DD")`.
 - A date/time control does not create a timezone-aware instant. Require an explicit zone or a caller-supplied conversion policy.
-- Handle daylight-saving gaps and repeated local times explicitly; never silently shift appointments.
+- Preserve elapsed event duration across DST transitions. Any conversion from user-entered wall time to an instant must define gap/repeated-time disambiguation; never silently shift an appointment.
 - Use half-open intervals for collision and adjacency rules.
 - Validate stable IDs, positive duration, resource references, minute ranges and snap intervals.
 - Recurrence expansion, booking and conflicts remain host-owned; Tron may display supplied occurrences and proposed conflicts.

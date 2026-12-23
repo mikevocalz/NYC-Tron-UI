@@ -28,7 +28,7 @@ stability labels follow the owner-confirmed manifest
 
 ## Scheduling suite
 
-The proposed first-class calendar and scheduler architecture, responsive layout contract, interaction model, time-zone rules, and Moyo Learn compatibility gates are documented in [Scheduling suite](docs/v2/scheduling-suite.md). This is an architecture/acceptance contract; it does not replace Moyo's existing drag-and-drop scheduler or claim that the new component family has shipped.
+The first-class calendar and scheduler architecture, responsive layout contract, interaction model, Moyo Learn reference analysis, and migration gates are documented in [Scheduling suite](docs/v2/scheduling-suite.md). The controlled interactive scheduler is available at `@nyc-tron/ui/components/data/Scheduler`; Moyo retains its app-owned Zustand store, booking and permission rules.
 
 ## For AI agents
 
