@@ -24,7 +24,7 @@ export function SchedulerEventDrag(props:SchedulerEventDragProps){
     onPanResponderTerminate:()=>offset.setValue({x:0,y:0}),
   }),[]);
   return <Animated.View {...responder.panHandlers}
-    style={[{position:"absolute",top:props.top,height:props.height,left:props.left,width:props.width},...offset.getTranslateTransform()]}>
+    style={[{position:"absolute",top:props.top,height:props.height,left:props.left,width:props.width},{transform:offset.getTranslateTransform()}]}>
     {props.children}
   </Animated.View>;
 }
