@@ -131,10 +131,12 @@ export function assignSchedulerLanes(events: readonly SchedulerEvent[]): Schedul
   const ordered = [...events].sort((a,b) => a.start.getTime()-b.start.getTime() || b.end.getTime()-a.end.getTime());
   const laneEnds: number[] = [];
   const lanes = new Map<string, number>();
+  const seen = new Set<string>();
   for (const event of ordered) {
-    if (!event.id || !Number.isFinite(event.start.getTime()) || !Number.isFinite(event.end.getTime()) || event.end <= event.start) {
-      throw new RangeError("Scheduler events need stable IDs and positive finite durations");
+    if (!event.id || seen.has(event.id) || !Number.isFinite(event.start.getTime()) || !Number.isFinite(event.end.getTime()) || event.end <= event.start) {
+      throw new RangeError("Scheduler events need unique stable IDs and positive finite durations");
     }
+    seen.add(event.id);
     const lane = laneEnds.findIndex(end => end <= event.start.getTime());
     const target = lane < 0 ? laneEnds.length : lane;
     laneEnds[target] = event.end.getTime();
@@ -248,7 +250,7 @@ export function proposeScheduleMove(
   if(!Number.isFinite(deltaMinutes)||duration<=0||!resourceId)throw new RangeError("Invalid scheduler move");
   const current=zonedMinutesOfDay(event.start,day.timeZone);
   const min=day.startHour*60,max=Math.max(min,day.endHour*60-duration/MS_PER_MINUTE);
-  const target=Math.min(max,Math.max(min,snapScheduleMinutes(current,increment)+snapScheduleMinutes(deltaMinutes,increment)));
+  const target=deltaMinutes===0?current:Math.min(max,Math.max(min,snapScheduleMinutes(current,increment)+snapScheduleMinutes(deltaMinutes,increment)));
   const shifted=new Date(event.start.getTime()+(target-current)*MS_PER_MINUTE);
   return {...event,resourceId,start:shifted,end:new Date(shifted.getTime()+duration)};
 }
@@ -257,7 +259,7 @@ export function proposeScheduleResize(
   event:SchedulerEvent,edge:SchedulerResizeEdge,deltaMinutes:number,
   day:Pick<SchedulerDay,"timeZone"|"startHour"|"endHour">,increment=15,minimumDuration=15,
 ):SchedulerEvent {
-  if(!Number.isFinite(deltaMinutes)||!Number.isInteger(minimumDuration)||minimumDuration<1)throw new RangeError("Invalid resize request");
+  if(!Number.isFinite(deltaMinutes)||!Number.isInteger(minimumDuration)||minimumDuration<1||!Number.isFinite(event.start.getTime())||!Number.isFinite(event.end.getTime())||event.end<=event.start)throw new RangeError("Invalid resize request");
   const current=edge==="start"?event.start:event.end;
   const wall=snapScheduleMinutes(zonedMinutesOfDay(current,day.timeZone)+deltaMinutes,increment);
   const proposed=new Date(current.getTime()+(wall-zonedMinutesOfDay(current,day.timeZone))*MS_PER_MINUTE);

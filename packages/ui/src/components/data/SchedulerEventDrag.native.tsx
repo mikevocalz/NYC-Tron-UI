@@ -15,7 +15,7 @@ export function SchedulerEventDrag({children,top,height,left,width,onCommit,snap
       .onEnd(()=>{
         const x=horizontalEnabled?(snapX>0?Math.round(offsetX.value/snapX)*snapX:offsetX.value):0;
         const y=snapY>0?Math.round(offsetY.value/snapY)*snapY:offsetY.value;
-        scheduleOnRN(onCommit,x,y);
+        if(x!==0||y!==0)scheduleOnRN(onCommit,x,y);
         offsetX.value=withSpring(0,{damping:30,stiffness:220});
         offsetY.value=withSpring(0,{damping:30,stiffness:220});
       })

@@ -52,6 +52,10 @@ test("event geometry uses elapsed duration across a DST jump",()=>{
   const springEvent=event("dst","2026-03-08T06:30:00Z","2026-03-08T07:30:00Z");
   assert.equal(zonedMinutesOfDay(springEvent.start,zone),90);
   assert.equal(zonedMinutesOfDay(springEvent.end,zone),210);
+  const fallFirst=event("fall-first","2026-11-01T05:30:00Z","2026-11-01T06:00:00Z");
+  const fallSecond=event("fall-second","2026-11-01T06:30:00Z","2026-11-01T07:00:00Z");
+  assert.equal(zonedMinutesOfDay(fallFirst.start,zone),90);
+  assert.equal(zonedMinutesOfDay(fallSecond.start,zone),90);
   const rect=eventRect({event:springEvent,lane:0,laneCount:1},springDay,60);
   assert.equal(rect.top,90);
   assert.equal(rect.height,60);
@@ -63,6 +67,8 @@ test("move snaps, preserves elapsed duration, clamps to the visible day and can 
   assert.equal(moved.resourceId,"tutor-b");
   assert.equal(moved.start.toISOString(),"2026-06-15T13:15:00.000Z");
   assert.equal(moved.end.getTime()-moved.start.getTime(),60*60_000);
+  const unaligned=event("unaligned","2026-06-15T13:07:00Z","2026-06-15T14:07:00Z");
+  assert.equal(proposeScheduleMove(unaligned,0,day,15,"tutor-b").start.toISOString(),unaligned.start.toISOString());
   const early=proposeScheduleMove(source,-900,day,15);
   assert.equal(zonedMinutesOfDay(early.start,zone),480);
   const late=proposeScheduleMove(source,900,day,15);
@@ -85,6 +91,7 @@ test("day columns are resources; week columns are seven civil dates",()=>{
   assert.equal(week.length,7);
   assert.equal(week[0].id,"2026-06-14");
   assert.equal(week[1].id,"2026-06-15");
+  assert.equal(columnsForSchedulerView({...day,resources:[]},"week").length,0);
 });
 
 test("responsive column sizing stretches wide panes and scrolls narrow panes",()=>{
@@ -104,5 +111,6 @@ test("grid height and current-time marker respect configured hours",()=>{
 
 test("invalid event duration and geometry fail closed",()=>{
   assert.throws(()=>assignSchedulerLanes([event("bad","2026-06-15T14:00:00Z","2026-06-15T13:00:00Z")]),RangeError);
+  assert.throws(()=>assignSchedulerLanes([event("duplicate","2026-06-15T13:00:00Z","2026-06-15T14:00:00Z"),event("duplicate","2026-06-15T14:00:00Z","2026-06-15T15:00:00Z")]),RangeError);
   assert.throws(()=>resolveSchedulerColumns(400,0),RangeError);
 });

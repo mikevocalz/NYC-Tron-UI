@@ -18,7 +18,7 @@ export function SchedulerEventDrag(props:SchedulerEventDragProps){
       const current=latest.current;
       const dx=current.horizontalEnabled?(current.snapX>0?Math.round(gesture.dx/current.snapX)*current.snapX:gesture.dx):0;
       const dy=current.snapY>0?Math.round(gesture.dy/current.snapY)*current.snapY:gesture.dy;
-      if(current.enabled)current.onCommit(dx,dy);
+      if(current.enabled&&(dx!==0||dy!==0))current.onCommit(dx,dy);
       offset.setValue({x:0,y:0});
     },
     onPanResponderTerminate:()=>offset.setValue({x:0,y:0}),

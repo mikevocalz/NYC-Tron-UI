@@ -214,7 +214,7 @@ export function Scheduler({
             <View style={{width:geometry.contentWidth}} {...{className:"flex-row border-b border-border bg-surface-raised"}}>
               <View style={{width:timeGutterWidth}}/>
               {columns.map(column=><View key={column.id} style={{width:geometry.columnWidth}} {...{className:"flex-row items-center border-s border-border px-3 py-3"}}>
-                {column.resource&&renderResourceHeader?renderResourceHeader(column.resource):<Text numberOfLines={1} {...{className:"flex-1 text-sm font-semibold text-text"}}>{column.label}</Text>}
+                {view==="day"&&column.resource&&renderResourceHeader?renderResourceHeader(column.resource):<Text numberOfLines={1} {...{className:"flex-1 text-sm font-semibold text-text"}}>{column.label}</Text>}
               </View>)}
             </View>
             <View style={{width:geometry.contentWidth,height:gridHeight+TIME_LABEL_TAIL,flexDirection:"row"}}>
@@ -267,8 +267,8 @@ export function Scheduler({
                         <Pressable accessibilityRole="button"
                           accessibilityLabel={`${event.title}, ${formatTime(event.start,day.timeZone)} to ${formatTime(event.end,day.timeZone)}`}
                           accessibilityState={{selected,disabled:!onEventSelect}}
-                          accessibilityActions={[{name:"increment",label:"Move later"},{name:"decrement",label:"Move earlier"}]}
-                          onAccessibilityAction={action=>{if(action.nativeEvent.actionName==="increment")nudgeEvent(event,slotMinutes);if(action.nativeEvent.actionName==="decrement")nudgeEvent(event,-slotMinutes);}}
+                          accessibilityActions={[{name:"increment",label:"Move later"},{name:"decrement",label:"Move earlier"},{name:"expand",label:"Extend event"},{name:"collapse",label:"Shorten event"}]}
+                          onAccessibilityAction={action=>{if(action.nativeEvent.actionName==="increment")nudgeEvent(event,slotMinutes);if(action.nativeEvent.actionName==="decrement")nudgeEvent(event,-slotMinutes);if(action.nativeEvent.actionName==="expand")nudgeResize(event,"end",slotMinutes);if(action.nativeEvent.actionName==="collapse")nudgeResize(event,"end",-slotMinutes);}}
                           onKeyDown={keyEvent=>{
                             const key=keyFromEvent(keyEvent as unknown as {key?:string;nativeEvent?:{key?:string}});
                             if(key==="ArrowUp")nudgeEvent(event,-slotMinutes);
@@ -276,6 +276,7 @@ export function Scheduler({
                             if(key==="ArrowLeft"&&view==="day"&&allowResourceMove)nudgeResource(event,-1);
                             if(key==="ArrowRight"&&view==="day"&&allowResourceMove)nudgeResource(event,1);
                           }}
+                          disabled={!onEventSelect}
                           onPress={()=>onEventSelect?.(event)}
                           style={{flex:1,minWidth:0}}
                           {...{className:joinClasses("overflow-hidden rounded-control border border-border bg-surface-raised p-2",selected&&"border-accent bg-surface-selected")}}>
@@ -283,6 +284,9 @@ export function Scheduler({
                             <Text numberOfLines={2} {...{className:"text-xs font-semibold text-text"}}>{event.title}</Text>
                             {height>40?<Text numberOfLines={1} {...{className:"text-xs text-text-muted"}}>{formatTime(event.start,day.timeZone)} – {formatTime(event.end,day.timeZone)}</Text>:null}
                             {event.kind?<Text numberOfLines={1} {...{className:"text-xs text-text-muted"}}>{event.kind}</Text>:null}
+                            {event.status?<Text numberOfLines={1} {...{className:"text-xs text-text-muted"}}>{event.status}</Text>:null}
+                            {event.recurrenceLabel?<Text numberOfLines={1} {...{className:"text-xs text-text-muted"}}>{event.recurrenceLabel}</Text>:null}
+                            {event.conflict?<Text numberOfLines={1} {...{className:"text-xs text-danger"}}>Conflict</Text>:null}
                           </>}
                         </Pressable>
                       </SchedulerEventDrag>
