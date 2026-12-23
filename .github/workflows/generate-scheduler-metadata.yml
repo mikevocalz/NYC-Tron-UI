@@ -1,0 +1,89 @@
+name: Generate scheduler package metadata
+
+on:
+  push:
+    branches:
+      - feat/responsive-scheduling-suite
+
+permissions:
+  contents: write
+
+jobs:
+  generate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24.19.0
+          cache: pnpm
+      - name: Install workspace
+        run: |
+          corepack enable
+          corepack prepare pnpm@12.18.0 --activate
+          pnpm install --no-frozen-lockfile
+      - name: Build package declarations
+        run: pnpm build
+      - name: Generate API declaration snapshot
+        run: node tooling/api-signatures.mjs --write
+      - name: Prepare preview-only component review
+        run: |
+          cp docs/library/stability-review.json "$RUNNER_TEMP/stability-review.json"
+          node --input-type=module <<'NODE'
+          import fs from "node:fs";
+          const path = "docs/library/stability-review.json";
+          const review = JSON.parse(fs.readFileSync(path, "utf8"));
+          review.status = "pending";
+          review.approval = null;
+          fs.writeFileSync(path, JSON.stringify(review, null, 2) + "\n");
+          NODE
+      - name: Generate pending library inventory
+        run: node tooling/library-components.mjs --write
+      - name: Add Scheduler to the owner's preview scope
+        run: |
+          node --input-type=module <<'NODE'
+          import fs from "node:fs";
+          import { stabilityProposalDigest } from "./tooling/library-components.mjs";
+          const manifest = JSON.parse(fs.readFileSync("docs/library/components.json", "utf8"));
+          const review = JSON.parse(fs.readFileSync(process.env.RUNNER_TEMP + "/stability-review.json", "utf8"));
+          const id = "@nyc-tron/ui/components/data/Scheduler#Scheduler";
+          review.v2PreviewScope.exports = [...new Set([...review.v2PreviewScope.exports, id])].sort();
+          review.v2PreviewScope.proposalSha256 = stabilityProposalDigest(manifest);
+          fs.writeFileSync("docs/library/stability-review.json", JSON.stringify(review, null, 2) + "\n");
+          NODE
+      - name: Generate owner-confirmed preview inventory
+        run: node tooling/library-components.mjs --write
+      - name: Install documentation tooling
+        run: npm --prefix website ci --ignore-scripts
+      - name: Generate documentation catalog and LLM registry
+        run: |
+          node tooling/library-docs.mjs
+          node tooling/llms.mjs --write
+          node tooling/registry/build-registry.mjs
+          node tooling/registry/check-imports.mjs
+      - name: Verify generated metadata and package
+        run: |
+          node tooling/api-surface.mjs
+          node tooling/api-signatures.mjs
+          node tooling/library-components.mjs
+          node tooling/library-completeness.mjs
+          node tooling/llms.mjs --check
+          pnpm test
+          pnpm typecheck
+          node tooling/verify-packages.mjs
+      - name: Remove one-time generator and commit generated files
+        env:
+          BRANCH: ${{ github.ref_name }}
+        run: |
+          rm .github/workflows/generate-scheduler-metadata.yml
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A pnpm-lock.yaml docs/api-signatures.json docs/library/components.json docs/library/stability-review.json website/generated/catalog.json llms.txt llms-full.txt llms registry.json registry-excluded.json components.json registry r .github/workflows/generate-scheduler-metadata.yml
+          if git diff --cached --quiet; then
+            echo "No generated changes to commit."
+            exit 0
+          fi
+          git commit -m "chore: generate scheduler package and documentation metadata"
+          git push origin "HEAD:$BRANCH"

@@ -979,7 +979,9 @@
     "typescript": "7.0.2",
     "uniwind": "1.13.2",
     "zustand": "5.1.0",
-    "@tanstack/react-form": "1.33.6"
+    "@tanstack/react-form": "1.33.6",
+    "react-native-reanimated": "4.8.0",
+    "react-native-worklets": "0.14.0"
   },
   "main": "./dist/index.js",
   "types": "./dist/index.d.ts",
