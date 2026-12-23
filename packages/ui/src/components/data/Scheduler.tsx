@@ -6,6 +6,7 @@ import type { DragPoint, DragTransport } from "../gestures/drag-transport.ts";
 import { joinClasses } from "../styles.ts";
 import { useLocalStore } from "../useLocalStore.ts";
 import { DaySchedule } from "./DaySchedule.tsx";
+import { DaySchedule } from "./DaySchedule.tsx";
 import { dayScheduleModel } from "./day-schedule-model.ts";
 import type { DayScheduleEntry } from "./day-schedule-model.ts";
 import {
