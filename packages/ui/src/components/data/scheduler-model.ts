@@ -18,6 +18,10 @@ export interface SchedulerEvent {
   start: Date;
   end: Date;
   kind?: string;
+  /** Optional host-provided presentation metadata; booking policy stays host-owned. */
+  status?: string;
+  recurrenceLabel?: string;
+  conflict?: boolean;
   disabled?: boolean;
   movable?: boolean;
   resizable?: boolean;
