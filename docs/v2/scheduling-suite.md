@@ -207,3 +207,45 @@ The existing `CalendarMonthGrid`, `YearGrid`, and `DaySchedule` remain separate 
 ## Verification status
 
 The source, tests, public subpath and declaration-surface entry are committed. GitHub Actions must still confirm the package build, API signature/inventory generation, source registry, browser interactions and platform builds. No device or screen-reader acceptance is claimed until those jobs finish and the corresponding reports are reviewed.
+
+## Moyo adapter example
+
+Moyo can adopt the shared grid without handing over its Zustand store or booking policy. Its existing resource `name` maps to Tron `label`; its event `Date` instants and IANA zone pass through unchanged.
+
+```tsx
+const tronDay = {
+  dayStart: moyoDay.dayStart,
+  timeZone: moyoDay.timeZone,
+  startHour: moyoDay.startHour,
+  endHour: moyoDay.endHour,
+  resources: moyoDay.resources.map(resource => ({
+    id: resource.id,
+    label: resource.name,
+    avatarUrl: resource.avatarUrl,
+    accent: resource.accent,
+  })),
+  events: moyoDay.events,
+};
+
+<Scheduler
+  day={tronDay}
+  now={now}
+  view={scheduleView}
+  focusedResourceId={focusedTutorId}
+  selectedEventId={selectedEventId}
+  editable={canManageSchedule}
+  allowResourceMove={false}
+  onViewChange={setScheduleView}
+  onEventSelect={event => selectEvent(event.id)}
+  onEventMove={(current, proposal) =>
+    setScheduleOverride(current.id, {
+      start: proposal.start,
+      end: proposal.end,
+      resourceId: proposal.resourceId,
+    })
+  }
+  onEmptySlotPress={slot => openMoyoBookingSheet(slot)}
+/>
+```
+
+This is an adapter shape, not a claim that Moyo has already migrated. Moyo's existing `ScheduleGrid` stays in its current route until a separate integration change proves parity for the existing tutor, student, room, permission and override flows. Keep `allowResourceMove={false}` for parity with today's Moyo drag behavior; enable it only after cross-resource authorization and conflict rules are explicitly tested. Do not pass `onEventResize` until Moyo defines and tests its resize policy.
