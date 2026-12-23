@@ -21,8 +21,16 @@ test('Android runner establishes writable KVM before starting its emulator', () 
 test('Android action requires hardware acceleration and preflights the installed emulator', () => {
   assert.match(android, /disable-linux-hw-accel: 'false'/);
   assert.match(android, /emulator-options: .* -accel on\n/);
-  assert.ok(android.includes('pre-emulator-launch-script: \'"$ANDROID_HOME/emulator/emulator" -accel-check\''));
+  assert.ok(android.includes('pre-emulator-launch-script: |\n            "$ANDROID_HOME/emulator/emulator" -accel-check\n            "$ANDROID_HOME/platform-tools/adb" start-server\n'));
   assert.doesNotMatch(android, /-accel off|ANDROID_I_WANT_MY_TCG|continue-on-error/);
   assert.match(android, /native-proof\.mjs --consumer .* --platform android /);
   assert.match(workflow, /native-proof\.mjs --consumer .* --platform ios /);
+});
+test('both Android emulator jobs start the SDK ADB server before the emulator and never restart it', () => {
+  const adapters = readFileSync(new URL('../../.github/workflows/expo59-adapters.yml', import.meta.url), 'utf8').replace(/\r\n/g, '\n');
+  for (const yaml of [android, adapters]) {
+    const launch = yaml.indexOf('pre-emulator-launch-script: |'), start = yaml.indexOf('"$ANDROID_HOME/platform-tools/adb" start-server', launch);
+    assert.ok(launch >= 0 && start > launch && start < yaml.indexOf('script: |', launch + 30));
+    assert.doesNotMatch(yaml, /kill-server/);
+  }
 });

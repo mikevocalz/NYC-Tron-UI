@@ -5,6 +5,7 @@ import { fileURLToPath } from 'node:url';
 import { isMainModule, sourceFingerprint } from '../library-components.mjs';
 import { MAESTRO, requirePassedFlow } from '../native/ui-evidence.mjs';
 import { isExpoNoteTransportLoss, isInitialKitchenAndroidOffline, isKitchenAndroidFieldTapOffline, isRouteDraftTransportLoss, kitchenAndroidTransport } from './android-transport.mjs';
+import { flowClearsAppFirst } from './android-session.mjs';
 import { isInitialXCTestDisconnect, isXCTestBootstrapCrash } from './ios-transport.mjs';
 import { requireKitchenIosExecutionTarget } from './ios-execution-target.mjs';
 import { APP_ID, COMPONENT_CONTRACTS, MODES, importFor } from './contracts.mjs';
@@ -92,6 +93,25 @@ function writeReadiness(transport, output, recover) {
   finally { writeFileSync(output, JSON.stringify(evidence, null, 2) + '\n'); }
 }
 
+/** The settled-transport gate before each Android session (android-session.mjs), kept beside the stage. */
+function writeSettle(transport, output, { label, attempt, clearApp, write }) {
+  const evidence = {};
+  try {
+    transport.settle(evidence, { clearApp });
+    write(`Android session ${label} attempt ${attempt}: transport ${evidence.stableTransportId ?? '?'} stayed app-ready ${evidence.stableForMs} ms ` +
+      `after ${evidence.elapsedMs} ms (clears ${evidence.clears}, clear disruptions ${evidence.clearDisruptions}, offline ${evidence.offlineSeen}, ` +
+      `reconnects ${evidence.reconnects}, transport changes ${evidence.transportChanges})\n`);
+  } catch (error) {
+    if (evidence.status !== 'failed') { evidence.status = 'failed'; evidence.error = error.message; }
+    throw error;
+  } finally {
+    for (const event of evidence.events ?? []) if (event.event === 'lost' || event.event === 'reconnect' || (event.event === 'clear' && !event.ok)) {
+      write(`Android session ${label} attempt ${attempt} ${event.event} at ${event.atMs} ms: ${JSON.stringify(event)}\n`);
+    }
+    writeFileSync(output, JSON.stringify(evidence, null, 2) + '\n');
+  }
+}
+
 const json = (path, value) => writeFileSync(path, JSON.stringify(value, null, 2) + '\n');
 const evidenceFiles = (directory, path) => files(path).sort().map(file => ({
   path: relative(directory, file), sha256: sha256(readFileSync(file)),
@@ -119,6 +139,9 @@ export function runMaestroFlow({ device, platform, directory, maestro, source, l
     release(number, 'before');
     mkdirSync(directory);
     if (transport) writeReadiness(transport, join(directory, 'android-readiness.json'), false);
+    if (platform === 'android' && transport?.settle) {
+      writeSettle(transport, join(directory, 'android-session.json'), { label, attempt: number, clearApp: flowClearsAppFirst(source), write });
+    }
     const flow = join(directory, 'flow.yaml'), junit = join(directory, 'report.xml');
     writeFileSync(flow, source);
     const command = maestroFlowArguments({ device, platform, junit, directory, flow });
@@ -134,6 +157,14 @@ export function runMaestroFlow({ device, platform, directory, maestro, source, l
     const log = join(directory, 'maestro.log');
     const maestroLog = (result.stdout ?? '') + (result.stderr ?? '') + `\nExit code: ${result.status}\n`;
     writeFileSync(log, maestroLog);
+    if (platform === 'android' && transport?.diagnose && (result.error || result.status !== 0)) {
+      // Context for the job log only; recovery decisions never read it.
+      try {
+        const text = transport.diagnose();
+        writeFileSync(join(directory, 'android-diagnostics.txt'), text);
+        write(`--- ${label} android diagnostics (attempt ${number}) ---\n` + text.split('\n').slice(-120).join('\n') + '\n');
+      } catch (error) { write(`${label} android diagnostics unavailable: ${error?.message ?? error}\n`); }
+    }
     return { flow, junit, log, result, maestroLog, debug };
   };
   const failed = attempt => attempt.result.error || attempt.result.status !== 0;

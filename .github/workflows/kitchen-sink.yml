@@ -143,7 +143,12 @@ jobs:
           disable-animations: true
           disable-linux-hw-accel: 'false'
           emulator-options: -no-window -no-snapshot -noaudio -no-boot-anim -gpu swiftshader_indirect -camera-back none -accel on
-          pre-emulator-launch-script: '"$ANDROID_HOME/emulator/emulator" -accel-check'
+          # Start the SDK ADB server before the emulator, so the emulator registers
+          # with it at launch ("Unable to connect to adb daemon on port: 5037"
+          # otherwise) and no later command has to start a server mid-boot.
+          pre-emulator-launch-script: |
+            "$ANDROID_HOME/emulator/emulator" -accel-check
+            "$ANDROID_HOME/platform-tools/adb" start-server
           script: |
             "$ANDROID_HOME/platform-tools/adb" -s emulator-5554 install -r "$RUNNER_TEMP/consumer/android/app/build/outputs/apk/release/app-release.apk"
             node tooling/kitchen-sink/native-proof.mjs --consumer "$RUNNER_TEMP/consumer" --platform android --device emulator-5554 --android-adb "$ANDROID_HOME/platform-tools/adb" --maestro "$RUNNER_TEMP/maestro/maestro/bin/maestro" --output "$RUNNER_TEMP/proof"
