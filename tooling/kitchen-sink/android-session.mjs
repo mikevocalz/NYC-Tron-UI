@@ -11,8 +11,8 @@
 // not show this loss. Maestro issue #3451 reports the same split: the CLI
 // keeps working while dadb's `host:transport` request is refused.
 //
-// So before each Android session the harness now proves the path Maestro
-// actually uses and the operation that lost it:
+// So before each Android session the harness proves the path Maestro
+// actually uses and the clear that first looked like the cause:
 // - the ADB server's own wire protocol (`host:transport:<serial>` and then
 //   `shell:`), exactly what dadb's AdbServerDadb.open sends, from a separate
 //   process so the harness stays synchronous;
@@ -29,6 +29,28 @@
 // dadb's request format (AdbServer.send, named in both failure stacks):
 // https://github.com/mobile-dev-inc/dadb/blob/master/dadb/src/main/kotlin/dadb/adbserver/AdbServer.kt
 // Maestro issue: https://github.com/mobile-dev-inc/Maestro/issues/3451
+//
+// What actually drops the transport (14 launch-time losses, 8 jobs, Dec 21-23):
+// every one fell between Maestro's "Clearing app state" and "Launching app"
+// log lines of the first `launchApp clearState`, in any session (first
+// kitchen stage, root stage, Expo 59 stages, adapters). In the pinned Maestro
+// 2.12.1 that gap is Orchestra.launchAppCommand -> setPermissions with its
+// default `all: allow` -> AndroidDriver.setAllPermissions ->
+// AndroidAppFiles.getApkFile: `pm path <app>` and an adb sync pull of the
+// whole installed base.apk to the host, only to read its <uses-permission>
+// names, inside runCatching so a failed pull is swallowed. The emulator's
+// adbd logged "host-N: connection terminated: write failed" / "read failed"
+// (the host end of its pipe closed) during that pull, 0.2-0.5 s after the
+// clear, and the next dadb request (`am force-stop`) got "device offline".
+// The same `pm clear` issued by this gate, with no APK pull, survived 42 of
+// 42 times on the same emulators, including the two jobs whose Maestro
+// pulls dropped (158632267345, 158691639107). So the bulk guest-to-host APK
+// transfer is what loses the transport, not the clear.
+// launchPermissions() therefore reads the platform's requested permissions
+// (`dumpsys package <app>`, a few KB of text) and withLaunchPermissions()
+// hands them to that launchApp as an explicit `permissions:` map: Maestro
+// then makes the same per-permission grant calls (setPermissionInternal) it
+// makes for `all: allow`, and skips the APK pull. clearState stays Maestro's.
 import { spawnSync } from 'node:child_process';
 import { connect as netConnect } from 'node:net';
 import { fileURLToPath } from 'node:url';
@@ -116,6 +138,56 @@ export function deviceRow(listing, serial) {
   const [, found, state] = /^(\S+)\s+(\S+)/.exec(rows[0]) ?? [];
   if (found !== serial) throw new Error('Unexpected local Android device');
   return { state, transportId: /(?:^|\s)transport_id:(\d+)(?:\s|$)/.exec(rows[0])?.[1] };
+}
+
+/**
+ * The permissions `appId` requests, from `dumpsys package <appId>`: the one
+ * "requested permissions:" block inside that package's own section. These are
+ * the names the platform kept from the manifest's <uses-permission> entries
+ * (an entry whose maxSdkVersion is below the device API is dropped there;
+ * Maestro would still try it and ignore the failed grant). Throws rather
+ * than guess when the section or the block is missing or ambiguous.
+ */
+export function requestedPermissions(dumpsys, appId) {
+  const lines = String(dumpsys ?? '').split(/\r?\n/);
+  const indent = line => line.length - line.trimStart().length;
+  const starts = lines.flatMap((line, i) => line.trimStart().startsWith(`Package [${appId}] (`) ? [i] : []);
+  if (starts.length !== 1) throw new Error(`dumpsys package lists ${starts.length} sections for ${appId}`);
+  const base = indent(lines[starts[0]]);
+  let end = starts[0] + 1;
+  while (end < lines.length && (!lines[end].trim() || indent(lines[end]) > base)) end++;
+  const section = lines.slice(starts[0] + 1, end);
+  const blocks = section.flatMap((line, i) => line.trim() === 'requested permissions:' ? [i] : []);
+  if (blocks.length !== 1) throw new Error(`dumpsys package shows ${blocks.length} requested-permission blocks for ${appId}`);
+  const depth = indent(section[blocks[0]]), names = [];
+  for (const line of section.slice(blocks[0] + 1)) {
+    if (!line.trim()) continue;
+    if (indent(line) <= depth) break;
+    const name = line.trim().split(':', 1)[0];
+    if (!/^[A-Za-z0-9._]+$/.test(name)) throw new Error('Unreadable requested permission ' + JSON.stringify(line.trim()));
+    if (!names.includes(name)) names.push(name);
+  }
+  if (!names.length) throw new Error(`dumpsys package shows no requested permissions for ${appId}`);
+  return names;
+}
+
+/**
+ * The flow with an explicit `permissions:` map (each requested permission
+ * allowed) on its first top-level `launchApp`, which must clear state and
+ * must not already name permissions. Maestro grants each one exactly as for
+ * its default `all: allow`, without pulling the APK to read them.
+ */
+export function withLaunchPermissions(source, permissions) {
+  if (!flowClearsAppFirst(source)) throw new Error('Only a flow whose first launchApp clears state takes launch permissions');
+  if (!Array.isArray(permissions) || !permissions.length || permissions.some(name => !/^[A-Za-z0-9._]+$/.test(name))) {
+    throw new Error('Launch permissions must be platform permission names');
+  }
+  const lines = String(source).split(/\r?\n/);
+  const at = lines.indexOf('- launchApp:');
+  let end = at + 1;
+  while (end < lines.length && lines[end].startsWith('    ')) end++;
+  if (lines.slice(at + 1, end).some(line => /^ {4}permissions:/.test(line))) throw new Error('The launchApp already names permissions');
+  return [...lines.slice(0, at + 2), '    permissions:', ...permissions.map(name => `      "${name}": allow`), ...lines.slice(at + 2)].join('\n');
 }
 
 /** True when the flow's first top-level launchApp clears app state. */
@@ -206,16 +278,23 @@ export function settleAndroidSession({ serial, appId, clearApp = false, adb, wir
 
 const DIAGNOSTIC_LINE = /\b(?:adbd|lowmemorykiller|lmkd|Watchdog|installd)\b|ActivityManager: (?:Killing|Force stopping|Process \S+ \(pid \d+\) has died|Start proc)|FATAL EXCEPTION|ANR in |am_kill|PackageManager.*(?:clear|Clear)/;
 
-/** Device-side context after a failed Android session; filtered logcat lines last. */
-export function androidDiagnostics({ adb }) {
+/**
+ * Device-side context after a failed Android session, then the host ADB
+ * server's own log tail last (it names why the server dropped a transport).
+ * `serverLog()` returns that tail or undefined.
+ */
+export function androidDiagnostics({ adb, serverLog = () => undefined }) {
   const section = (title, value) => `## ${title}\n${value === undefined ? '(unavailable)' : value}\n`;
   const logcat = adb(['logcat', '-d', '-v', 'threadtime', '-b', 'main,system,crash'], true, 20_000);
   const relevant = logcat === undefined ? undefined : logcat.split(/\r?\n/).filter(line => DIAGNOSTIC_LINE.test(line)).slice(-200).join('\n');
+  let server;
+  try { server = serverLog(); } catch { server = undefined; }
   return [
     section('adb devices -l', adb(['devices', '-l'], false)),
     section('guest uptime and load', adb(['shell', 'cat', '/proc/uptime', '/proc/loadavg'])),
     section('guest memory', adb(['shell', 'grep', '-E', '^(MemTotal|MemAvailable|SwapFree):', '/proc/meminfo'])),
     section('logcat (adbd, process kills, crashes, package clears)', relevant),
+    section('host ADB server log (last 40 lines)', server === undefined ? undefined : String(server).split(/\r?\n/).filter(Boolean).slice(-40).join('\n')),
   ].join('\n');
 }
 

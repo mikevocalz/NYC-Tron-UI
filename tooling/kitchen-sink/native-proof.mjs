@@ -5,7 +5,7 @@ import { fileURLToPath } from 'node:url';
 import { isMainModule, sourceFingerprint } from '../library-components.mjs';
 import { MAESTRO, requirePassedFlow } from '../native/ui-evidence.mjs';
 import { isExpoNoteTransportLoss, isInitialKitchenAndroidOffline, isKitchenAndroidFieldTapOffline, isRouteDraftTransportLoss, kitchenAndroidTransport } from './android-transport.mjs';
-import { flowClearsAppFirst } from './android-session.mjs';
+import { flowClearsAppFirst, withLaunchPermissions } from './android-session.mjs';
 import { isInitialXCTestDisconnect, isXCTestBootstrapCrash } from './ios-transport.mjs';
 import { requireKitchenIosExecutionTarget } from './ios-execution-target.mjs';
 import { APP_ID, COMPONENT_CONTRACTS, MODES, importFor } from './contracts.mjs';
@@ -98,9 +98,13 @@ function writeSettle(transport, output, { label, attempt, clearApp, write }) {
   const evidence = {};
   try {
     transport.settle(evidence, { clearApp });
+    // Granted explicitly on the clearing launchApp so Maestro does not pull the APK.
+    if (clearApp && transport.launchPermissions) evidence.launchPermissions = transport.launchPermissions();
     write(`Android session ${label} attempt ${attempt}: transport ${evidence.stableTransportId ?? '?'} stayed app-ready ${evidence.stableForMs} ms ` +
       `after ${evidence.elapsedMs} ms (clears ${evidence.clears}, clear disruptions ${evidence.clearDisruptions}, offline ${evidence.offlineSeen}, ` +
-      `reconnects ${evidence.reconnects}, transport changes ${evidence.transportChanges})\n`);
+      `reconnects ${evidence.reconnects}, transport changes ${evidence.transportChanges})` +
+      (evidence.launchPermissions ? `; launchApp grants ${evidence.launchPermissions.length} requested permissions without Maestro's APK pull` : '') + '\n');
+    return evidence;
   } catch (error) {
     if (evidence.status !== 'failed') { evidence.status = 'failed'; evidence.error = error.message; }
     throw error;
@@ -139,11 +143,12 @@ export function runMaestroFlow({ device, platform, directory, maestro, source, l
     release(number, 'before');
     mkdirSync(directory);
     if (transport) writeReadiness(transport, join(directory, 'android-readiness.json'), false);
+    let launchPermissions;
     if (platform === 'android' && transport?.settle) {
-      writeSettle(transport, join(directory, 'android-session.json'), { label, attempt: number, clearApp: flowClearsAppFirst(source), write });
+      ({ launchPermissions } = writeSettle(transport, join(directory, 'android-session.json'), { label, attempt: number, clearApp: flowClearsAppFirst(source), write }));
     }
     const flow = join(directory, 'flow.yaml'), junit = join(directory, 'report.xml');
-    writeFileSync(flow, source);
+    writeFileSync(flow, launchPermissions ? withLaunchPermissions(source, launchPermissions) : source);
     const command = maestroFlowArguments({ device, platform, junit, directory, flow });
     const debug = join(directory, 'debug');
     const result = spawn(maestro, command, { cwd: directory, encoding: 'utf8', timeout: KITCHEN_FLOW_TIMEOUT_MS, maxBuffer: 32 * 1024 * 1024, env: maestroEnvironment() });
@@ -162,7 +167,7 @@ export function runMaestroFlow({ device, platform, directory, maestro, source, l
       try {
         const text = transport.diagnose();
         writeFileSync(join(directory, 'android-diagnostics.txt'), text);
-        write(`--- ${label} android diagnostics (attempt ${number}) ---\n` + text.split('\n').slice(-120).join('\n') + '\n');
+        write(`--- ${label} android diagnostics (attempt ${number}) ---\n` + text.split('\n').slice(-170).join('\n') + '\n');
       } catch (error) { write(`${label} android diagnostics unavailable: ${error?.message ?? error}\n`); }
     }
     return { flow, junit, log, result, maestroLog, debug };

@@ -3,8 +3,9 @@ import { spawn } from 'node:child_process';
 import { createServer } from 'node:net';
 import { fileURLToPath } from 'node:url';
 import { test } from 'node:test';
+import { readFileSync } from 'node:fs';
 import { ANDROID_SESSION_LIMITS, WIRE_READY, adbRequest, adbWireShell, androidDiagnostics, deviceRow, flowClearsAppFirst,
-  settleAndroidSession, wireShell } from './android-session.mjs';
+  requestedPermissions, settleAndroidSession, wireShell, withLaunchPermissions } from './android-session.mjs';
 import { nativeFlow } from './native-flow.mjs';
 import { routeAlertNativeFlow } from './native-flow-route-alert.mjs';
 import { sheetDialogNativeFlow } from './native-flow-sheet-dialog.mjs';
@@ -274,4 +275,65 @@ test('diagnostics keep only adbd, process-kill, crash and clear lines from logca
   assert.doesNotMatch(text, /Unrelated/);
   assert.match(text, /## guest uptime and load\n\(unavailable\)/);
   assert.deepEqual(calls[0], ['logcat -d -v threadtime -b main,system,crash', true, 20_000]);
+});
+
+test('diagnostics end with the host ADB server log tail and survive an unreadable log', () => {
+  const adb = args => args[0] === 'devices' ? 'List of devices attached\nemulator-5554 device transport_id:3' : undefined;
+  const lines = Array.from({ length: 60 }, (_, i) => `adb I 12-23 15:23:${String(i).padStart(2, '0')} line ${i}`);
+  lines.push('adb I 12-23 15:23:19 emulator-5554: connection terminated: read failed');
+  const text = androidDiagnostics({ adb, serverLog: () => lines.join('\n') + '\n' });
+  const tail = text.slice(text.indexOf('## host ADB server log (last 40 lines)\n'));
+  assert.ok(text.indexOf('## logcat') < text.indexOf('## host ADB server log'));
+  assert.match(tail, /emulator-5554: connection terminated: read failed\n$/);
+  assert.doesNotMatch(tail, /line 20\n/);
+  assert.equal(tail.trim().split('\n').length, 41);
+  for (const serverLog of [() => undefined, () => { throw new Error('ENOENT'); }, undefined]) {
+    assert.match(androidDiagnostics({ adb, serverLog }), /## host ADB server log \(last 40 lines\)\n\(unavailable\)\n$/);
+  }
+});
+
+// Layout of AOSP's per-package `dumpsys package <name>` section (dumpPackageLPr):
+// "Package [<name>] (<hash>):", then "requested permissions:" with one name per
+// line, restricted ones suffixed ": restricted=true".
+const dumpsys = readFileSync(new URL('./fixtures/android-dumpsys-package.txt', import.meta.url), 'utf8').replaceAll('\r\n', '\n');
+
+test('requested permissions come from the app\'s own dumpsys block only', () => {
+  assert.deepEqual(requestedPermissions(dumpsys, appId), [
+    'android.permission.INTERNET', 'android.permission.READ_EXTERNAL_STORAGE', 'android.permission.SYSTEM_ALERT_WINDOW',
+    'android.permission.VIBRATE', 'android.permission.WRITE_EXTERNAL_STORAGE', 'com.nyctron.kitchensink.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION',
+  ]);
+  const block = '    requested permissions:\n';
+  for (const [text, message] of [
+    ['', /0 sections/], [dumpsys.replace('Package [com.nyctron.kitchensink]', 'Package [com.example.other]'), /0 sections/],
+    [dumpsys + '\n  Package [com.nyctron.kitchensink] (9f9f9f):\n', /2 sections/],
+    [dumpsys.replace(block, ''), /0 requested-permission blocks/],
+    [dumpsys.replace(block, block.replace('requested', 'declared')), /0 requested-permission blocks/],
+    [dumpsys.replace('    install permissions:\n', block), /2 requested-permission blocks/],
+    [dumpsys.replace(/( {4}requested permissions:\n)(?: {6}.*\n)+/, '$1'), /no requested permissions/],
+    [dumpsys.replace('      android.permission.VIBRATE\n', '      android.permission.VIBRATE; reboot\n'), /Unreadable requested permission/],
+  ]) assert.throws(() => requestedPermissions(text, appId), message);
+  // A requested-permissions block outside the app's section never counts.
+  assert.throws(() => requestedPermissions(dumpsys.replace(block, '').replace('Key Set Manager:\n', 'Key Set Manager:\n' + block + '      android.permission.CAMERA\n'), appId),
+    /0 requested-permission blocks/);
+});
+
+test('every hosted Android flow that clears at launch takes the explicit grants on that launchApp alone', () => {
+  const permissions = requestedPermissions(dumpsys, appId);
+  const flows = [nativeFlow('direct', { platform: 'android', hostedAndroid: true }), nativeFlow('root', { platform: 'android', hostedAndroid: true }),
+    routeAlertNativeFlow('android'), sheetDialogNativeFlow('android'), expo59NativeFlow('direct'), expo59NativeFlow('root'),
+    adapterFlow({ hostedAndroid: true })];
+  for (const source of flows) {
+    assert.equal(flowClearsAppFirst(source), true);
+    const flow = withLaunchPermissions(source, permissions);
+    const lines = flow.split('\n'), at = lines.indexOf('- launchApp:');
+    assert.deepEqual(lines.slice(at, at + 3 + permissions.length), ['- launchApp:', '    clearState: true', '    permissions:',
+      ...permissions.map(name => `      "${name}": allow`)]);
+    assert.equal(lines.filter(line => line === '    permissions:').length, 1);
+    // Everything else is the generated flow, unchanged and in order.
+    assert.equal(lines.filter((line, i) => i <= at + 1 || i > at + 2 + permissions.length).join('\n'), source);
+  }
+  assert.throws(() => withLaunchPermissions('- launchApp:\n    clearState: false\n', permissions), /clears state/);
+  assert.throws(() => withLaunchPermissions(flows[0], []), /permission names/);
+  assert.throws(() => withLaunchPermissions(flows[0], ['android.permission.CAMERA: deny']), /permission names/);
+  assert.throws(() => withLaunchPermissions(flows[0].replace('    clearState: true', '    clearState: true\n    permissions:\n      all: deny'), permissions), /already names permissions/);
 });
