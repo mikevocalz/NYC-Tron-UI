@@ -26,6 +26,10 @@ records. Run it locally with `npm --prefix website ci --ignore-scripts`,
 stability labels follow the owner-confirmed manifest
 ([docs/library/README.md](docs/library/README.md#owner-confirmed-labels)).
 
+## Scheduling suite
+
+The first-class calendar and scheduler architecture, responsive layout contract, interaction model, Moyo Learn reference analysis, and migration gates are documented in [Scheduling suite](docs/v2/scheduling-suite.md). The controlled interactive scheduler is available at `@nyc-tron/ui/components/data/Scheduler`; Moyo retains its app-owned Zustand store, booking and permission rules.
+
 ## For AI agents
 
 Coding agents should start at [llms.txt](llms.txt), a short index in the

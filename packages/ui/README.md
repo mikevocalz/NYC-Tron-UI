@@ -39,3 +39,18 @@ and only needed by the subpaths that import them:
 
 `tooling/verify-packages.mjs` prints this mapping from the compiled
 import graph and fails if the package root reaches an optional peer.
+
+## Scheduling suite
+
+The resource scheduler is available from its dedicated subpath:
+
+```tsx
+import { Scheduler } from "@nyc-tron/ui/components/data/Scheduler";
+import type { SchedulerDay, SchedulerEvent } from "@nyc-tron/ui/components/data/Scheduler";
+```
+
+Pass absolute `Date` instants and an explicit IANA `timeZone` in `SchedulerDay`. The scheduler handles day/week columns, resource layout, overlap lanes, event geometry, snapping, drag movement, resize proposals, keyboard actions and container-responsive column sizing. The consuming app owns Zustand state, authorization, booking, availability policy, conflict decisions, persistence and notifications.
+
+Native drag animation uses React Native Gesture Handler 3, Reanimated 4 and React Native Worklets. These are optional package peers for applications that import the Scheduler on native; install compatible versions and rebuild the native app. Web uses the package's pointer/responder implementation and keyboard alternatives. The component does not use a WebView.
+
+The existing `DaySchedule` remains the read-only agenda/list component. It is not replaced by `Scheduler`.

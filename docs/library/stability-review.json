@@ -174,11 +174,14 @@
   },
   "note": "Stable: Button, Card and TextField in @nyc-tron/ui (root and direct import of each, six exports). Every other component export is preview, including NavigationRail and NavigationShell, which the proposal had listed as stable. This label decision is separate from archive distribution approval.",
   "v2PreviewScope": {
-    "proposalSha256": "7b8caa9dff9ff9f471681cc4d26316a9014aa59c5cdcce1833c94128c553c4ec",
+    "proposalSha256": "6c5b63c54c2a4ad39d0d1b0e633c279da1455f93ba48097b1e631698416c276b",
     "exports": [
       "@nyc-tron/expo-controls/CalendarDatePicker#CalendarDatePicker",
       "@nyc-tron/expo-controls/CalendarDatePicker#CalendarTimePicker",
       "@nyc-tron/expo-controls/CalendarDateRangePicker#CalendarDateRangePicker",
+      "@nyc-tron/panes#AdaptiveSplitView",
+      "@nyc-tron/panes/AdaptiveSplitView#AdaptiveSplitView",
+      "@nyc-tron/panes/SplitView#SplitView",
       "@nyc-tron/spatial/SpatialEntry#SpatialEntry",
       "@nyc-tron/ui/components/LinkButton#LinkButton",
       "@nyc-tron/ui/components/content/Avatar#Avatar",
@@ -193,6 +196,7 @@
       "@nyc-tron/ui/components/data/FilterBar#FilterChip",
       "@nyc-tron/ui/components/data/Pagination#Pagination",
       "@nyc-tron/ui/components/data/RelationshipPicker#RelationshipPicker",
+      "@nyc-tron/ui/components/data/Scheduler#Scheduler",
       "@nyc-tron/ui/components/data/SortableList#SortableList",
       "@nyc-tron/ui/components/data/StatCard#StatCard",
       "@nyc-tron/ui/components/data/Timeline#Timeline",
@@ -225,10 +229,7 @@
       "@nyc-tron/ui/components/layout/Collapsible#Collapsible",
       "@nyc-tron/ui/components/layout/Divider#Divider",
       "@nyc-tron/ui/components/layout/SceneFrame#SceneFrame",
-      "@nyc-tron/ui/components/overlays/Lightbox#Lightbox",
-      "@nyc-tron/panes#AdaptiveSplitView",
-      "@nyc-tron/panes/AdaptiveSplitView#AdaptiveSplitView",
-      "@nyc-tron/panes/SplitView#SplitView"
+      "@nyc-tron/ui/components/overlays/Lightbox#Lightbox"
     ]
   }
 }

@@ -27,7 +27,7 @@ Props:
 - `labels?: Partial<WindowControlLabels> | undefined`
 - `onCommandResult?: ((result: WindowCommandResult) => void) | undefined`
 - `onError?: ((error: unknown) => void) | undefined`
-- `style?: StyleProp<ViewStyle> | undefined`
+- `style?: any`
 - `testID?: string | undefined`
 - `title: string` (required)
 - `titleClassName?: string | undefined`
