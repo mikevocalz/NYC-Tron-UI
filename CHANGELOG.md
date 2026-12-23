@@ -10,6 +10,7 @@ version per tag.
 ## [2.0.0-alpha.2]
 
 - Fixed Escape in AnchoredPopover and Dialog on web with React Native Web 0.22, which Expo SDK 59 bundles. Both close on the Escape release, so one press still closes only the focused overlay on 0.21 and 0.22.
+- Moved the Expo 59 qualification apps to React Native 0.89.1. Current SDK 59 patches of expo-modules-core no longer compile against 0.89.0.
 
 ## [2.0.0-alpha.1]
 

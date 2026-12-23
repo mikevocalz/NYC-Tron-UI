@@ -42,7 +42,7 @@ source coverage alone does not establish stable readiness.
 | Lane | React Native | Packages |
 |---|---|---|
 | Expo SDK 58 | 0.88 | `ui`, `expo-controls`, `native-controls`, `native-navigation`, `native-charts`, `hardware-keys`, `platform-services`, `reserved-regions` |
-| Expo SDK 59.0.0, v2 qualification | 0.89.0 | [UI](v2/expo59-ui-supplement.md) and [Expo Controls, Native Controls, Native Navigation and Native Charts](v2/expo59-adapter-qualification.md) with Expo UI 59.0.0 and Nitro 1.0.0-nightly.141.gd8c0fd3b1c0d |
+| Expo SDK 59.0.0, v2 qualification | 0.89.1 | [UI](v2/expo59-ui-supplement.md) and [Expo Controls, Native Controls, Native Navigation and Native Charts](v2/expo59-adapter-qualification.md) with Expo UI 59.0.0 and Nitro 1.0.0-nightly.141.gd8c0fd3b1c0d |
 | React Native Windows 0.85 | 0.85.3 | `windows-fluent-fabric` (peers pin `react-native` `0.85.3` and `react-native-windows` `0.85.0`) |
 | Spark 0.0.3 / Expo SDK 55 | 0.83.10, React Native macOS 0.83.0 | `macos-appkit` (React 19.2.0, Expo 55.0.32, Nitro Modules 0.37.0) |
 
