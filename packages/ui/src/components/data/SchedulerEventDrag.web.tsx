@@ -10,7 +10,7 @@ export function SchedulerEventDrag(props:SchedulerEventDragProps){
   const responder=useMemo(()=>PanResponder.create({
     onStartShouldSetPanResponder:()=>false,
     onMoveShouldSetPanResponder:(_,gesture)=>Boolean(latest.current.enabled)&&
-      (Math.abs(gesture.dy)>5||(latest.current.horizontalEnabled&&Math.abs(gesture.dx)>5)),
+      (Math.abs(gesture.dy)>5||(Boolean(latest.current.horizontalEnabled)&&Math.abs(gesture.dx)>5)),
     onPanResponderTerminationRequest:()=>true,
     onPanResponderGrant:()=>offset.setValue({x:0,y:0}),
     onPanResponderMove:(_,gesture)=>offset.setValue({x:latest.current.horizontalEnabled?gesture.dx:0,y:gesture.dy}),
@@ -24,7 +24,7 @@ export function SchedulerEventDrag(props:SchedulerEventDragProps){
     onPanResponderTerminate:()=>offset.setValue({x:0,y:0}),
   }),[]);
   return <Animated.View {...responder.panHandlers}
-    style={[{position:"absolute",top:props.top,height:props.height,left:props.left,width:props.width},offset.getTranslateTransform()]}>
+    style={[{position:"absolute",top:props.top,height:props.height,left:props.left,width:props.width},...offset.getTranslateTransform()]}>
     {props.children}
   </Animated.View>;
 }
