@@ -8,7 +8,8 @@
 // TestSuiteInteractor then shows `debugOutput.exception?.message` of an empty
 // FlowDebugOutput. The reason still reaches the JUnit report, commands.json
 // and the debug maestro.log, which CI only keeps as an artifact. This reads
-// them back so the job log itself names the cause. Pinned source:
+// them back so the job log itself names the cause, with the runner's own
+// xcodebuild output and simulator termination record when it went away. Pinned source:
 // https://github.com/mobile-dev-inc/Maestro/blob/67d8a677029261fa424a45a10d08eacd6aa0deed/maestro-cli/src/main/java/maestro/cli/runner/TestSuiteInteractor.kt
 // https://github.com/mobile-dev-inc/Maestro/blob/67d8a677029261fa424a45a10d08eacd6aa0deed/maestro-orchestra/src/main/java/maestro/orchestra/Orchestra.kt
 import { existsSync, readFileSync, readdirSync } from "node:fs";
@@ -72,11 +73,30 @@ export function logReasons(log) {
   return [...new Set(picked)].slice(-LOG_LINES);
 }
 
+// How the XCTest runner itself ended. xcodebuild's own output for the runner
+// (Maestro writes it to xctest_runner_<date>.log in the debug directory) says
+// whether the test runner exited, crashed or was restarted; the simulator log
+// records runningboardd's "termination reported by launchd (<domain>, <code>,
+// <signal>)" for the runner app's process.
+const RUNNER_BUNDLE = "dev.mobile.maestro-driver-iosUITests.xctrunner";
+const RUNNER_LINE = /error|fail|crash|exit|terminat|signal|restart|interrupt|lost connection|cancel|killed/i;
+/** xcodebuild's lines about the runner ending, latest last. */
+export function runnerLogReasons(log) {
+  return String(log ?? "").split(/\r?\n/).filter(line => line.trim() && RUNNER_LINE.test(line))
+    .map(line => clip(line, 400)).slice(-LOG_LINES);
+}
+/** The simulator's records of the runner app's process ending, latest last. */
+export function runnerTerminations(simulatorLog) {
+  return String(simulatorLog ?? "").split(/\r?\n/).filter(line => line.includes(RUNNER_BUNDLE) &&
+    /termination|exited|jetsam|killed|crash|signal/i.test(line)).map(line => clip(line, 400)).slice(-LOG_LINES);
+}
+
 /** Classify the failure from what Maestro wrote; "unknown" when nothing says. */
-export function summarizeMaestroFailure({ junit, commands, log } = {}) {
+export function summarizeMaestroFailure({ junit, commands, log, runnerLog, simulatorLog } = {}) {
   const failure = junit === undefined ? undefined : junitFailure(junit);
   const outcome = commandOutcome(commands);
   const reasons = logReasons(log);
+  const runner = runnerLogReasons(runnerLog), terminations = runnerTerminations(simulatorLog);
   const text = [failure ?? "", ...reasons].join("\n");
   const kind = /DeviceUnreachableException|became unreachable/.test(text) ? "xctest-runner-unreachable"
     : /App crashed|AppCrash/.test(text) ? "app-crash"
@@ -84,7 +104,8 @@ export function summarizeMaestroFailure({ junit, commands, log } = {}) {
     : outcome?.failed.length ? "command-failed"
     : "unknown";
   return { kind, ...(failure ? { junitFailure: clip(failure) } : {}), ...(outcome ? { commands: outcome } : {}),
-    ...(reasons.length ? { maestroLog: reasons } : {}) };
+    ...(reasons.length ? { maestroLog: reasons } : {}), ...(runner.length ? { xctestRunnerLog: runner } : {}),
+    ...(terminations.length ? { runnerTerminations: terminations } : {}) };
 }
 
 /** Human-readable lines for an error message. */
@@ -95,6 +116,8 @@ export function formatMaestroFailure(summary) {
   for (const entry of summary.commands?.interrupted ?? []) lines.push("Unfinished command #" + entry.sequence + ": " + entry.command);
   if (summary.commands?.lastCompleted) lines.push("Last completed command #" + summary.commands.lastCompleted.sequence + ": " + summary.commands.lastCompleted.command);
   for (const line of summary.maestroLog ?? []) lines.push("maestro.log: " + line);
+  for (const line of summary.xctestRunnerLog ?? []) lines.push("xctest runner: " + line);
+  for (const line of summary.runnerTerminations ?? []) lines.push("simulator: " + line);
   return lines.join("\n");
 }
 
@@ -109,10 +132,10 @@ export function readMaestroFailure(directory, junitPath) {
   const read = (file, parse) => { try { return parse(readFileSync(file, "utf8")); } catch { return undefined; } };
   const all = files(directory);
   const commandFiles = all.filter(file => /^commands(?:-.*)?\.json$/.test(basename(file)));
-  const logs = all.filter(file => basename(file) === "maestro.log");
+  const text = name => all.filter(file => name.test(basename(file))).sort().map(file => read(file, value => value) ?? "").join("\n");
   return summarizeMaestroFailure({
-    junit: existsSync(junitPath) ? read(junitPath, text => text) : undefined,
+    junit: existsSync(junitPath) ? read(junitPath, value => value) : undefined,
     commands: commandFiles.length === 1 ? read(commandFiles[0], JSON.parse) : undefined,
-    log: logs.map(file => read(file, text => text) ?? "").join("\n"),
+    log: text(/^maestro\.log$/), runnerLog: text(/^xctest_runner_.*\.log$/), simulatorLog: text(/^device-simulator\.log$/),
   });
 }

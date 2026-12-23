@@ -104,3 +104,38 @@ test("a failed UI flow keeps its failure and adds Maestro's recorded reason to t
   assert.match(flow, /-maestro-failure\.json/);
   assert.doesNotMatch(flow, /return|optional: true/);
 });
+
+test("the runner's own xcodebuild output and simulator termination say how it went away", () => {
+  const runnerLog = [
+    "Test Suite 'All tests' started at 2026-12-23 14:26:40.000.",
+    "    t =     0.00s Start Test at 2026-12-23 14:26:40.100",
+    "Restarting after unexpected exit, crash, or test timeout in maestro_driver_iosUITests.testHttpServer(); summary will include totals from previous launches.",
+    "maestro-driver-iosUITests-Runner (12345) encountered an error (Test crashed with signal segv.)",
+  ].join("\n");
+  const simulatorLog = [
+    "2026-12-23 14:27:50.800 Df runningboardd[90:1] [app<com.nyctron.instruments.example(...)>:4242] termination reported by launchd (2, 9, 9)",
+    "2026-12-23 14:27:50.801 Df runningboardd[90:1] [app<dev.mobile.maestro-driver-iosUITests.xctrunner(...)>:5151] termination reported by launchd (2, 11, 11)",
+    "2026-12-23 14:27:50.802 Df SpringBoard[60:1] dev.mobile.maestro-driver-iosUITests.xctrunner opened a window",
+  ].join("\n");
+  const summary = summarizeMaestroFailure({ junit: report("Device became unreachable during deviceInfo"), runnerLog, simulatorLog });
+  assert.deepEqual(summary.xctestRunnerLog, runnerLog.split("\n").slice(2));
+  assert.deepEqual(summary.runnerTerminations, [simulatorLog.split("\n")[1]]);
+  const text = formatMaestroFailure(summary);
+  assert.match(text, /\nxctest runner: Restarting after unexpected exit/);
+  assert.match(text, /\nsimulator: .*xctrunner.*termination reported by launchd \(2, 11, 11\)$/);
+  assert.equal(summarizeMaestroFailure({ runnerLog: "", simulatorLog: undefined }).runnerTerminations, undefined);
+});
+
+test("the runner logs are read from the session's debug and artifact folders", () => {
+  const directory = mkdtempSync(join(tmpdir(), "maestro-runner-"));
+  try {
+    mkdirSync(join(directory, "debug", "2026-12-23_142640"), { recursive: true });
+    mkdirSync(join(directory, "artifacts", "Editor", "logs"), { recursive: true });
+    writeFileSync(join(directory, "debug", "2026-12-23_142640", "xctest_runner_2026-12-23_142640.log"), "Test runner exited before starting test execution.\n");
+    writeFileSync(join(directory, "artifacts", "Editor", "logs", "device-simulator.log"),
+      "2026-12-23 14:27:50.801 runningboardd [app<dev.mobile.maestro-driver-iosUITests.xctrunner(...)>:5151] termination reported by launchd (2, 9, 9)\n");
+    const summary = readMaestroFailure(directory, join(directory, "report.xml"));
+    assert.deepEqual(summary.xctestRunnerLog, ["Test runner exited before starting test execution."]);
+    assert.equal(summary.runnerTerminations.length, 1);
+  } finally { rmSync(directory, { recursive: true, force: true }); }
+});

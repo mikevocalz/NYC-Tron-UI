@@ -130,6 +130,9 @@ function releaseDriver(after) {
     } });
   driverReleases.push({ after, ...record });
   appendFileSync(join(output, "ios-driver-releases.jsonl"), JSON.stringify({ after, ...record }) + "\n");
+  // One timestamped job-log line per release: the artifact is not always reachable.
+  console.log("iOS driver release after " + after + ": found " + JSON.stringify(record.found) + ", forced " +
+    JSON.stringify(record.forced) + ", runner terminated " + record.runnerTerminated + ", " + record.elapsedMs + " ms");
 }
 function maestroSession(name, args, options) {
   let failed = true;

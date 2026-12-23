@@ -104,3 +104,10 @@ test("a release never touches the app under test or the simulator's other proces
   assert.deepEqual(release.match(/simctl", "[a-z]+"[^\]]*\]/g), ['simctl", "terminate", deviceId, IOS_DRIVER_RUNNER_BUNDLE]']);
   assert.doesNotMatch(release, /\bbundle\b|stopApp|launch\(/);
 });
+
+test("every iOS driver release is also written to the job log", () => {
+  const source = readFileSync(new URL("../native/run-ui-acceptance.mjs", import.meta.url), "utf8");
+  const release = source.slice(source.indexOf("function releaseDriver("), source.indexOf("function maestroSession("));
+  assert.match(release, /console\.log\("iOS driver release after " \+ after \+ ": found "/);
+  assert.match(release, /record\.forced[\s\S]*record\.runnerTerminated[\s\S]*record\.elapsedMs/);
+});
