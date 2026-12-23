@@ -13,3 +13,16 @@ test('an open trigger popover remeasures on viewport resize and retains usable c
 test('native menu web presentation closes on scope replacement and dispatches only its current owner',async({page})=>{const trigger=page.getByRole('button',{name:'Native actions',exact:true});await trigger.click();await expect(page.getByRole('menuitem',{name:'Native rename',exact:true})).toBeVisible();await replace(page);await expect(page.getByRole('menuitem',{name:'Native rename',exact:true})).toHaveCount(0);await trigger.click();await page.getByRole('menuitem',{name:'Native rename',exact:true}).click();expect((await state(page)).log).toEqual(['b:native:rename']);});
 test('temporarily empty usable regions hide overlays without crashing and recover their controls',async({page})=>{const errors=[];page.on('pageerror',error=>errors.push(error.message));await page.getByRole('button',{name:'Open native popover',exact:true}).click();await expect(page.getByRole('dialog',{name:'Popover inspector',exact:true})).toBeVisible();const toggle=page.getByRole('button',{name:'Toggle usable regions',exact:true});await toggle.evaluate(el=>el.click());await expect(page.getByRole('dialog',{name:'Popover inspector',exact:true})).toHaveCount(0);await toggle.click();await expect(page.getByRole('button',{name:'Popover action',exact:true})).toBeVisible();await page.keyboard.press('Escape');await page.getByRole('button',{name:'Open palette',exact:true}).click();await toggle.evaluate(el=>el.click());await expect(page.getByRole('combobox',{name:'Command palette',exact:true})).toHaveCount(0);await toggle.click();await expect(page.getByRole('combobox',{name:'Command palette',exact:true})).toBeVisible();expect(errors).toEqual([]);});
 test('file metadata toggles and format choices support keyboard operation and exact settings',async({page})=>{await page.getByRole('button',{name:'Open transfer',exact:true}).click();const copyright=page.getByRole('checkbox',{name:'Include copyright',exact:true});await copyright.focus();await copyright.press('Space');await expect(copyright).toBeChecked();expect((await state(page)).settings.metadata.copyright).toBe(true);const png=page.getByRole('radio',{name:'PNG',exact:true}),webp=page.getByRole('radio',{name:'WebP',exact:true});await png.focus();await png.press('ArrowRight');await expect(webp).toBeFocused();await expect(webp).toBeChecked();expect((await state(page)).settings.filename).toBe('Harbor.webp');await expect(copyright).toHaveCount(0);});
+test('a trigger popover closes once on the Escape release and returns focus',async({page})=>{
+  // React Native Web 0.22 Modals ignore a default-prevented Escape and no longer
+  // close on keyup, so the popover closes itself on the release.
+  const trigger=page.getByRole('button',{name:'Open native popover',exact:true});
+  await trigger.click();
+  const popover=page.getByRole('dialog',{name:'Popover inspector',exact:true});
+  await expect(popover).toBeVisible();
+  await page.keyboard.down('Escape');
+  await expect(popover).toBeVisible();
+  await page.keyboard.up('Escape');
+  await expect(popover).toHaveCount(0);
+  await expect(trigger).toBeFocused();
+});

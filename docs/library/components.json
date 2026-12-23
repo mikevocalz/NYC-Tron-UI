@@ -54,11 +54,11 @@
     },
     {
       "path": "docs/api-signatures-windows.json",
-      "sha256": "634d011044917691972847c8273bf27e8ec1bd2b97f0352a4fa785635940edf0"
+      "sha256": "85bd8603a2b074f834ef06f3b89af59bd52ade444c0ea54d0873c09b89c513fd"
     },
     {
       "path": "docs/api-signatures-macos.json",
-      "sha256": "568e60b08344393c09ff9846338efc94f0fce4d2fa796be575c67b48e703aedc"
+      "sha256": "0a9f19159938b55437c0ceb8136139ae4e3b2369b8a6705b1ac20caea974882c"
     },
     {
       "path": "docs/api-surface.json",
@@ -15472,7 +15472,7 @@
       ]
     },
     {
-      "declarationIdentity": "@nyc-tron/core@2.0.0-alpha.1/dist/overlays.d.ts#CommandMenuItem",
+      "declarationIdentity": "@nyc-tron/core@2.0.0-alpha.2/dist/overlays.d.ts#CommandMenuItem",
       "reason": "external type-only declaration; not a React component value",
       "exports": [
         "@nyc-tron/windows-fluent-fabric/overlays#CommandMenuItem"

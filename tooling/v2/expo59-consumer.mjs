@@ -14,7 +14,9 @@ const pins = Object.freeze({
   '@expo/metro-config': '59.0.0',
   'expo-system-ui': '59.0.0',
   'expo-modules-autolinking': '59.0.0',
-  'react-native': '0.89.0',
+  // expo@59.0.0's ~59.0.x dependencies resolve to current patches, which call
+  // React Native 0.89.1 APIs (expo-modules-core 59.0.6 and later).
+  'react-native': '0.89.1',
   'react-native-web': '0.22.0-rc.0',
   'react-native-worklets': '0.14.0',
   'nitro-core': nitro,
