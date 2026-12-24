@@ -28,11 +28,17 @@ name: Editor native draft route retention and save
       - assertVisible: "A personal workspace"
 - tapOn: "Editor"
 - assertVisible: "Quiet forms"
+# Maestro counts an element as visible against the screen, and XCTest reports
+# frames unclipped by the page's ScrollView. A field that stops behind the
+# bottom tab bar is "fully visible" yet the tap lands on the tab bar. Center
+# every tap target in the scroll viewport first, as a person would.
 - scrollUntilVisible:
     element:
       id: "reference-headline"
     direction: DOWN
     timeout: 30000
+    visibilityPercentage: 100
+    centerElement: true
 - assertVisible: "Cover headline"
 - tapOn:
     id: "reference-headline"
@@ -62,6 +68,8 @@ name: Editor native draft route retention and save
       text: "Save cover"
     direction: UP
     timeout: 20000
+    visibilityPercentage: 100
+    centerElement: true
 - tapOn: "Save cover"
 - scrollUntilVisible:
     element:
