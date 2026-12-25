@@ -125,7 +125,7 @@ Props:
 - `sortable?: boolean | undefined`
 - `unstyled?: boolean | undefined`
 - `width?: number | undefined`
-- Inherits 113 React Native props from ViewProps (react-native@0.89.1, react-native@0.89.1/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#GestureResponderHandlers declarations).
+- Inherits 12 React Native props from ViewProps (react-native@0.89.1/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#GestureResponderHandlers declarations).
 
 Example (platform example; runtime verification pending):
 
@@ -176,7 +176,7 @@ Props:
 - `renderEntryAction?: ((entry: DayScheduleEntry) => ReactNode) | undefined`
 - `title: string` (required)
 - `truncated?: boolean | undefined`
-- Inherits 112 React Native props from ViewProps (react-native@0.89.1, react-native@0.89.1/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#GestureResponderHandlers declarations).
+- Inherits 12 React Native props from ViewProps (react-native@0.89.1/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#GestureResponderHandlers declarations).
 
 Example (platform example; runtime verification pending):
 
@@ -453,18 +453,18 @@ import { StatCard } from "@nyc-tron/ui/components/data/StatCard";
 Props:
 - `change?: string | undefined`
 - `changeLabel?: string | undefined`
-- `className?: string | undefined`
+- `className?: string`
 - `icon?: React.ReactNode`
 - `label: string` (required)
-- `padded?: boolean | undefined`
+- `padded?: boolean`
 - `sparkline?: React.ReactNode`
-- `surface?: CardSurface | undefined`
+- `surface?: CardSurface`
 - `trend?: StatTrend | undefined`
 - `trendLabel?: string | undefined`
 - `unit?: string | undefined`
-- `unstyled?: boolean | undefined`
+- `unstyled?: boolean`
 - `value: string | number` (required)
-- Inherits 113 React Native props from ViewProps (react-native@0.89.1, react-native@0.89.1/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#GestureResponderHandlers declarations).
+- Inherits 12 React Native props from ViewProps (react-native@0.89.1/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#GestureResponderHandlers declarations).
 
 Example (platform example; runtime verification pending):
 
@@ -505,7 +505,7 @@ Props:
 - `entries: readonly TimelineEntry[]` (required)
 - `label: string` (required)
 - `testID?: string | undefined`
-- `timestamp?: Pick<TimestampProps, "now" | "format" | "locale" | "timeZone" | "dateStyle"> | undefined`
+- `timestamp?: Pick<TimestampProps, "format" | "now" | "locale" | "timeZone" | "dateStyle"> | undefined`
 
 Example (platform example; runtime verification pending):
 
@@ -559,7 +559,7 @@ Props:
 - `rowHeight?: number | undefined`
 - `selectedIds?: readonly string[] | undefined`
 - `unstyled?: boolean | undefined`
-- Inherits 113 React Native props from ViewProps (react-native@0.89.1, react-native@0.89.1/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#GestureResponderHandlers declarations).
+- Inherits 12 React Native props from ViewProps (react-native@0.89.1/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#GestureResponderHandlers declarations).
 
 Example (platform example; runtime verification pending):
 
@@ -605,7 +605,7 @@ Props:
 - `label: string` (required)
 - `ref?: React.Ref<VirtualListHandle> | undefined`
 - `renderItem: (item: Item, index: number) => ReactNode` (required)
-- `style?: StyleProp<ViewStyle> | undefined`
+- `style?: any`
 - `testID?: string | undefined`
 
 Example (platform example; runtime verification pending):
