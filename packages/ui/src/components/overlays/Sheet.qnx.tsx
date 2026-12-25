@@ -2,6 +2,7 @@ import {useLayoutEffect,useRef} from "react";
 import {Modal,Pressable,View,useWindowDimensions} from "react-native";
 import {joinClasses} from "../styles.ts";
 import {useLocalStore} from "../useLocalStore.ts";
+import {useReturnFocus} from "./return-focus.ts";
 import {SheetSurface,useSheet} from "./Sheet.shared.tsx";
 import {
   adjacentSheetSnap,nearestSheetSnap,requireSheetTitle,SHEET_HEADER_MIN,
@@ -15,6 +16,7 @@ export type {SheetController,SheetProps,SheetSnapPoint} from "./Sheet.types.ts";
 export function Sheet(props:SheetProps){
   const {visible,index,revision,snaps,commands,dismissSystem}=useSheet(props);
   const name=requireSheetTitle(props.title);
+  useReturnFocus(visible,props.returnFocusRef);
   const {height,width}=useWindowDimensions();
   const [header,headerStore]=useLocalStore(()=>SHEET_HEADER_MIN);
   const [preview,previewStore]=useLocalStore<number|null>(()=>null);
