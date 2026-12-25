@@ -9,6 +9,7 @@ version per tag.
 
 ### 2.0.0 under review
 
+- Timed action toasts show the seconds left beside the action, the store gains `timeLeft(id)`, and spoken toasts name their action ("Deleted 3 photos. Undo available.").
 - Add `ToggleChip` to `data/FilterBar`: an on/off filter chip with a check mark, the toggle button role and a 44pt target.
 - Keep keyboard focus on the Select trigger while scrolling the active option into view.
 - Clip overlapping separating folds and keep the Inspector clear of nested hinges.
