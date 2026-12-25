@@ -1855,6 +1855,7 @@
           "target": "./dist/index.native.d.ts",
           "conditions": {
             "types": "./dist/index.native.d.ts",
+            "marathon": "./dist/index.qnx.js",
             "qnx": "./dist/index.qnx.js",
             "browser": "./dist/index.web.js",
             "react-native": "./dist/index.native.js",
@@ -1902,6 +1903,7 @@
           "target": "./dist/NativeChart.native.d.ts",
           "conditions": {
             "types": "./dist/NativeChart.native.d.ts",
+            "marathon": "./dist/NativeChart.qnx.js",
             "qnx": "./dist/NativeChart.qnx.js",
             "browser": "./dist/NativeChart.web.js",
             "react-native": "./dist/NativeChart.native.js",
@@ -1972,6 +1974,7 @@
           "target": "./dist/index.d.ts",
           "conditions": {
             "types": "./dist/index.d.ts",
+            "marathon": "./dist/index.qnx.js",
             "qnx": "./dist/index.qnx.js",
             "browser": "./dist/index.web.js",
             "react-native": "./dist/index.js",
@@ -2007,6 +2010,7 @@
           "target": "./dist/ArcKnob.d.ts",
           "conditions": {
             "types": "./dist/ArcKnob.d.ts",
+            "marathon": "./dist/ArcKnob.web.js",
             "qnx": "./dist/ArcKnob.web.js",
             "browser": "./dist/ArcKnob.web.js",
             "react-native": "./dist/ArcKnob.js",
@@ -2027,6 +2031,7 @@
           "target": "./dist/DisplayP3DiscLayer.d.ts",
           "conditions": {
             "types": "./dist/DisplayP3DiscLayer.d.ts",
+            "marathon": "./dist/DisplayP3DiscLayer.qnx.js",
             "qnx": "./dist/DisplayP3DiscLayer.qnx.js",
             "browser": "./dist/DisplayP3DiscLayer.web.js",
             "react-native": "./dist/DisplayP3DiscLayer.js",
@@ -2047,6 +2052,7 @@
           "target": "./dist/NativePointerInput.d.ts",
           "conditions": {
             "types": "./dist/NativePointerInput.d.ts",
+            "marathon": "./dist/NativePointerInput.qnx.js",
             "qnx": "./dist/NativePointerInput.qnx.js",
             "browser": "./dist/NativePointerInput.web.js",
             "react-native": "./dist/NativePointerInput.js",
@@ -2067,6 +2073,7 @@
           "target": "./dist/NativeVideoPlayer.d.ts",
           "conditions": {
             "types": "./dist/NativeVideoPlayer.d.ts",
+            "marathon": "./dist/NativeVideoPlayer.qnx.js",
             "qnx": "./dist/NativeVideoPlayer.qnx.js",
             "browser": "./dist/NativeVideoPlayer.web.js",
             "react-native": "./dist/NativeVideoPlayer.js",
@@ -2090,6 +2097,7 @@
           "target": "./dist/XYPad.d.ts",
           "conditions": {
             "types": "./dist/XYPad.d.ts",
+            "marathon": "./dist/XYPad.web.js",
             "qnx": "./dist/XYPad.web.js",
             "browser": "./dist/XYPad.web.js",
             "react-native": "./dist/XYPad.js",
@@ -2181,6 +2189,7 @@
           "target": "./dist/NativeNavigationRail.native.d.ts",
           "conditions": {
             "types": "./dist/NativeNavigationRail.native.d.ts",
+            "marathon": "./dist/NativeNavigationRail.qnx.js",
             "qnx": "./dist/NativeNavigationRail.qnx.js",
             "react-native": "./dist/NativeNavigationRail.native.js",
             "browser": "./dist/NativeNavigationRail.web.js",
@@ -2995,6 +3004,7 @@
           "target": "./dist/index.d.ts",
           "conditions": {
             "types": "./dist/index.d.ts",
+            "marathon": "./dist/index.qnx.js",
             "qnx": "./dist/index.qnx.js",
             "browser": "./dist/index.js",
             "react-native": "./dist/index.native.js",
@@ -4841,6 +4851,7 @@
           "target": "./dist/components/feedback/ProgressBar.web.d.ts",
           "conditions": {
             "types": "./dist/components/feedback/ProgressBar.web.d.ts",
+            "marathon": "./dist/components/feedback/ProgressBar.kit.js",
             "qnx": "./dist/components/feedback/ProgressBar.kit.js",
             "browser": "./dist/components/feedback/ProgressBar.web.js",
             "react-native": "./dist/components/feedback/ProgressBar.native.js",
@@ -4870,6 +4881,7 @@
           "target": "./dist/components/feedback/Spinner.web.d.ts",
           "conditions": {
             "types": "./dist/components/feedback/Spinner.web.d.ts",
+            "marathon": "./dist/components/feedback/Spinner.kit.js",
             "qnx": "./dist/components/feedback/Spinner.kit.js",
             "browser": "./dist/components/feedback/Spinner.web.js",
             "react-native": "./dist/components/feedback/Spinner.native.js",
@@ -4917,6 +4929,7 @@
           "target": "./dist/components/feedback/Toast.web.d.ts",
           "conditions": {
             "types": "./dist/components/feedback/Toast.web.d.ts",
+            "marathon": "./dist/components/feedback/Toast.kit.js",
             "qnx": "./dist/components/feedback/Toast.kit.js",
             "browser": "./dist/components/feedback/Toast.web.js",
             "react-native": "./dist/components/feedback/Toast.native.js",
@@ -5006,6 +5019,7 @@
           "target": "./dist/components/files/DropZone.web.d.ts",
           "conditions": {
             "types": "./dist/components/files/DropZone.web.d.ts",
+            "marathon": "./dist/components/files/DropZone.qnx.js",
             "qnx": "./dist/components/files/DropZone.qnx.js",
             "browser": "./dist/components/files/DropZone.web.js",
             "react-native": "./dist/components/files/DropZone.native.js",
@@ -5355,6 +5369,7 @@
           "target": "./dist/components/forms/OptionPicker.web.d.ts",
           "conditions": {
             "types": "./dist/components/forms/OptionPicker.web.d.ts",
+            "marathon": "./dist/components/forms/OptionPicker.kit.js",
             "qnx": "./dist/components/forms/OptionPicker.kit.js",
             "browser": "./dist/components/forms/OptionPicker.web.js",
             "react-native": "./dist/components/forms/OptionPicker.native.js",
@@ -5378,6 +5393,7 @@
           "target": "./dist/components/forms/Radio.web.d.ts",
           "conditions": {
             "types": "./dist/components/forms/Radio.web.d.ts",
+            "marathon": "./dist/components/forms/Radio.kit.js",
             "qnx": "./dist/components/forms/Radio.kit.js",
             "browser": "./dist/components/forms/Radio.web.js",
             "react-native": "./dist/components/forms/Radio.native.js",
@@ -5662,6 +5678,7 @@
           "target": "./dist/components/gestures/GestureHandlerDrag.d.ts",
           "conditions": {
             "types": "./dist/components/gestures/GestureHandlerDrag.d.ts",
+            "marathon": "./dist/components/gestures/GestureHandlerDrag.kit.js",
             "qnx": "./dist/components/gestures/GestureHandlerDrag.kit.js",
             "react-native": "./dist/components/gestures/GestureHandlerDrag.js",
             "default": "./dist/components/gestures/GestureHandlerDrag.js"
@@ -6210,6 +6227,7 @@
           "target": "./dist/components/overlays/AlertDialog.web.d.ts",
           "conditions": {
             "types": "./dist/components/overlays/AlertDialog.web.d.ts",
+            "marathon": "./dist/components/overlays/AlertDialog.web.js",
             "qnx": "./dist/components/overlays/AlertDialog.web.js",
             "browser": "./dist/components/overlays/AlertDialog.web.js",
             "react-native": "./dist/components/overlays/AlertDialog.native.js",
@@ -6302,6 +6320,7 @@
           "target": "./dist/components/overlays/Dialog.web.d.ts",
           "conditions": {
             "types": "./dist/components/overlays/Dialog.web.d.ts",
+            "marathon": "./dist/components/overlays/Dialog.web.js",
             "qnx": "./dist/components/overlays/Dialog.web.js",
             "browser": "./dist/components/overlays/Dialog.web.js",
             "react-native": "./dist/components/overlays/Dialog.native.js",
@@ -6331,6 +6350,7 @@
           "target": "./dist/components/overlays/Lightbox.web.d.ts",
           "conditions": {
             "types": "./dist/components/overlays/Lightbox.web.d.ts",
+            "marathon": "./dist/components/overlays/Lightbox.web.js",
             "qnx": "./dist/components/overlays/Lightbox.web.js",
             "browser": "./dist/components/overlays/Lightbox.web.js",
             "react-native": "./dist/components/overlays/Lightbox.native.js",
@@ -6396,6 +6416,7 @@
           "target": "./dist/components/overlays/Sheet.d.ts",
           "conditions": {
             "types": "./dist/components/overlays/Sheet.d.ts",
+            "marathon": "./dist/components/overlays/Sheet.qnx.js",
             "qnx": "./dist/components/overlays/Sheet.qnx.js",
             "browser": "./dist/components/overlays/Sheet.js",
             "react-native": "./dist/components/overlays/Sheet.native.js",
