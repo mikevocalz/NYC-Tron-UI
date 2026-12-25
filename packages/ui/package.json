@@ -487,6 +487,11 @@
       "react-native": "./dist/components/shell/ContextMenu.js",
       "default": "./dist/components/shell/ContextMenu.js"
     },
+    "./components/shell/FocusScope": {
+      "types": "./dist/components/shell/FocusScope.d.ts",
+      "react-native": "./dist/components/shell/FocusScope.js",
+      "default": "./dist/components/shell/FocusScope.js"
+    },
     "./components/shell/PresetGallery": {
       "types": "./dist/components/shell/PresetGallery.d.ts",
       "react-native": "./dist/components/shell/PresetGallery.js",
