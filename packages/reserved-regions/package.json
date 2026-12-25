@@ -20,6 +20,7 @@
   "exports": {
     ".": {
       "types": "./dist/index.d.ts",
+      "marathon": "./dist/index.qnx.js",
       "qnx": "./dist/index.qnx.js",
       "browser": "./dist/index.js",
       "react-native": "./dist/index.native.js",
