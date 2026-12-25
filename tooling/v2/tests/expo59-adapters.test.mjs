@@ -85,7 +85,7 @@ test('the dedicated workflow runs both native hosts using producer-bound archive
   for (const name of ['core', 'ui', 'expo-controls', 'native-navigation', 'native-controls', 'native-charts']) {
     assert.ok(yaml.includes("      - 'packages/" + name + "/**'"));
   }
-  const emulator = yaml.match(/android-emulator-runner@v2[\s\S]*?script: \|\r?\n((?: {12}[^\r\n]+\r?\n)+)/)?.[1];
+  const emulator = yaml.match(/android-emulator-runner@v2[\s\S]*?\n {10}script: \|\r?\n((?: {12}[^\r\n]+\r?\n)+)/)?.[1];
   assert.ok(emulator);
   assert.ok(emulator.includes('--device emulator-5554 --android-adb "$ANDROID_HOME/platform-tools/adb"'));
   assert.equal(yaml.split('--android-adb').length - 1, 1);

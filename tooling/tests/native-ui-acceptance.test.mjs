@@ -197,3 +197,27 @@ test("only iOS Settings can tap Done again, before the keyboard and save asserti
   assert.match(flow("settings"), /inputText: "Native UI workspace"[\s\S]+dismiss-text-keyboard\.yaml[\s\S]+tapOn: "Save settings"[\s\S]+assertVisible: "Preferences saved for this session\."[\s\S]+id: "reference-workspace-title"\s+text: "Native UI workspace"/);
   assert.doesNotMatch(flow("editor"), /reference-workspace-name/);
 });
+
+test("every scrolled-to tap target is centered in the scroll viewport before the tap", () => {
+  // Maestro's visibility is measured against the screen and XCTest frames are
+  // not clipped by the page's ScrollView, so an uncentered target can sit
+  // behind the bottom tab bar or the header and still count as visible.
+  const selector = step => {
+    const target = step.match(/^- tapOn:\s*(?:"([^"]+)"|\n\s+id: "([^"]+)")/) ??
+      step.match(/^- scrollUntilVisible:\n\s+element:\n\s+(?:text: "([^"]+)"|id: "([^"]+)")/);
+    return target ? (target[1] ? "text:" + target[1] : "id:" + target[2]) : undefined;
+  };
+  let centered = 0;
+  for (const name of ["settings", "editor", "pointer", "pointer-cancel", "workspace-baseline", "workspace-color", "workspace-return", "workspace-preset"]) {
+    const flow = readFileSync(new URL("../native/ui-flows/" + name + ".yaml", import.meta.url), "utf8").replace(/\r\n/g, "\n");
+    const steps = flow.split(/\n(?=- )/).slice(1);
+    steps.forEach((step, index) => {
+      if (!step.startsWith("- scrollUntilVisible:")) return;
+      const next = steps.slice(index + 1).find(candidate => !candidate.startsWith("- assertVisible:"));
+      if (!next?.startsWith("- tapOn:") || selector(next) !== selector(step)) return;
+      assert.match(step, /\n    visibilityPercentage: 100\n    centerElement: true$/, name + ": " + selector(step));
+      centered++;
+    });
+  }
+  assert.equal(centered, 3); // Editor headline and Save cover, Settings Save settings.
+});

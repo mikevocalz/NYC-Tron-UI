@@ -71,6 +71,14 @@ Both keys must disappear. The original scroll, Save settings tap and saved
 status and header assertions still run. The Editor and Android keyboard
 actions are unchanged.
 
+Every control a flow scrolls to and then taps (Cover headline, Save cover,
+Save settings) is scrolled with `centerElement: true` first. Maestro measures
+visibility against the screen, and XCTest reports frames that the page's
+ScrollView does not clip, so a field that stops behind the iPhone bottom tab
+bar counts as fully visible while the tap lands on the tab bar. Run
+51391942375 showed it: after the Cover headline tap, the keyboard's delete
+key never appeared.
+
 The Settings, Editor and (on iOS) Pointer flows each permit **one**
 evidence-bound transport recovery. On Android, Settings and Editor qualify: eligibility requires the initial
 launch command to fail with the target emulator's exact `device offline` error,

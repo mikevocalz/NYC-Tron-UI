@@ -4,6 +4,8 @@ import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
 import { test } from 'node:test';
 import { isInitialKitchenAndroidOffline, isKitchenAndroidFieldTapOffline, isRouteDraftTransportLoss, kitchenAndroidTransport } from './android-transport.mjs';
+import { requestedPermissions, withLaunchPermissions } from './android-session.mjs';
+import { nativeFlow } from './native-flow.mjs';
 import { routeAlertNativeFlow } from './native-flow-route-alert.mjs';
 import { runMaestroFlow } from './native-proof.mjs';
 
@@ -89,7 +91,11 @@ test('mid-flow recovery requires matching terminal root causes and an unfailed M
   ]) assert.equal(isKitchenAndroidFieldTapOffline({ ...fieldFailure, ...patch }), false, JSON.stringify(patch));
 });
 
-function harness(t, { appId, permanent = false, initialState = 'device', avd = 'test', devices, transportId = () => '1', missingApp = false, boot = '1' } = {}) {
+const dumpsys = readFileSync(new URL('./fixtures/android-dumpsys-package.txt', import.meta.url), 'utf8').replaceAll('\r\n', '\n');
+const permissions = requestedPermissions(dumpsys, 'com.nyctron.kitchensink');
+
+function harness(t, { appId, permanent = false, initialState = 'device', avd = 'test', devices, transportId = () => '1', missingApp = false, boot = '1', wireDown = false,
+  dumpsysFailures = 0, serverLog, uid = 1001, tmp } = {}) {
   const dir = mkdtempSync(join(tmpdir(), 'kitchen-android-'));
   t.after(() => rmSync(dir, { force: true, recursive: true }));
   let clock = 0, state = initialState;
@@ -97,7 +103,7 @@ function harness(t, { appId, permanent = false, initialState = 'device', avd = '
   const run = (path, args, options) => {
     assert.equal(path, adb);
     assert.deepEqual(args.slice(0, 4), ['-H', '127.0.0.1', '-P', '5037']);
-    assert.ok(options.timeout > 0 && options.timeout <= 4_000);
+    assert.ok(options.timeout > 0 && options.timeout <= (args.includes('logcat') ? 20_000 : args.includes('dumpsys') ? 15_000 : 4_000));
     if (args[4] !== 'devices') assert.deepEqual(args.slice(4, 6), ['-s', device]);
     const suffix = args.slice(args[4] === 'devices' ? 4 : 6).join(' ');
     calls.push(suffix);
@@ -110,12 +116,33 @@ function harness(t, { appId, permanent = false, initialState = 'device', avd = '
       case 'shell pm path com.nyctron.expo59adapters':
       case 'shell pm path com.nyctron.kitchensink': stdout = missingApp ? '' : 'package:/data/app/install/base.apk'; break;
       case 'reconnect': if (!permanent) state = 'device'; stdout = 'reconnecting emulator-5554 [offline]'; break;
+      case 'shell pm path android': stdout = 'package:/system/framework/framework-res.apk'; break;
+      case 'logcat -d -v threadtime -b main,system,crash': stdout = '12-23 04:26:02.300  442  442 I adbd    : host-18: already offline'; break;
+      case 'shell cat /proc/uptime /proc/loadavg': stdout = '90.1 100.2\n1.50 0.90 0.40 2/900 1234'; break;
+      case 'shell grep -E ^(MemTotal|MemAvailable|SwapFree): /proc/meminfo': stdout = 'MemTotal: 2000000 kB'; break;
+      case 'shell dumpsys package com.nyctron.expo59adapters':
+      case 'shell dumpsys package com.nyctron.kitchensink':
+        if (dumpsysFailures-- > 0) return { status: 1, stdout: '' };
+        stdout = dumpsys.replaceAll('com.nyctron.kitchensink', appId ?? 'com.nyctron.kitchensink'); break;
       default: assert.fail(suffix);
     }
     return { status: 0, stdout };
   };
-  return { calls, dir, elapsed: () => clock, setOffline: () => { state = 'offline'; },
-    transport: kitchenAndroidTransport({ adb, platform, device, appId, host: 'linux', env, run, now: () => clock, sleep: ms => { clock += ms; }, timeout: 30_000 }) };
+  const wired = [];
+  const wire = command => {
+    wired.push(command);
+    if (state !== 'device' || wireDown) return { ok: false, stage: 'transport', message: 'device offline' };
+    if (command === 'echo nyc-tron-adb-ready') return { ok: true, stage: 'output', output: 'nyc-tron-adb-ready\n' };
+    if (command === 'pm clear ' + (appId ?? 'com.nyctron.kitchensink')) return { ok: true, stage: 'output', output: 'Success\n' };
+    return assert.fail(command);
+  };
+  return { calls, wired, dir, elapsed: () => clock, setOffline: () => { state = 'offline'; },
+    transport: kitchenAndroidTransport({ adb, platform, device, appId, host: 'linux', env: tmp ? { ...env, TMPDIR: tmp } : env, run, wire, now: () => clock,
+      sleep: ms => { clock += ms; }, timeout: 30_000, uid, readText: path => {
+        harness.lastRead = path;
+        if (serverLog === undefined) throw new Error('ENOENT');
+        return serverLog;
+      } }) };
 }
 
 test('readiness checks the SDK adb, named AVD, boot and installed app', t => {
@@ -189,7 +216,7 @@ function runFakeFlow(h, { classify = true, retryFails = false, retryBadXml = fal
     label: `android/${mode}`, source, transport: h.transport, spawn: (_program, args, { cwd }) => {
       const report = args[args.indexOf('--output') + 1];
       assert.equal(cwd, join(h.dir, mode));
-      assert.equal(readFileSync(args.at(-1), 'utf8'), source);
+      assert.equal(readFileSync(args.at(-1), 'utf8'), mode === 'route-alert' ? withLaunchPermissions(source, permissions) : source);
       attempts++;
       if (attempts === 1) h.setOffline();
       if (attempts === 1 || retryFails) {
@@ -349,4 +376,87 @@ test('the route restarts once, retains the interrupted attempt and requires a fu
     assert.equal(record.status, retryFails ? 'retry-failed' : 'retry-passed');
     assert.ok(record.initial.some(file => file.path.endsWith('/device-logcat.txt')));
   }
+});
+
+test('every Android session first settles the wire transport, clearing only for a flow that clears at launch', t => {
+  const h = harness(t), order = [], lines = [];
+  const source = nativeFlow('direct', { hostedAndroid: true, platform });
+  const spawn = (_program, args) => {
+    order.push('maestro after ' + h.wired.length + ' wire probes');
+    writeFileSync(args[args.indexOf('--output') + 1], passed);
+    return { status: 0, stdout: 'passed' };
+  };
+  runMaestroFlow({ device, platform, directory: join(h.dir, 'direct'), maestro: 'mock', label: 'android/direct', source, transport: h.transport, spawn, write: line => lines.push(line) });
+  const session = JSON.parse(readFileSync(join(h.dir, 'direct', 'android-session.json'), 'utf8'));
+  assert.equal(session.status, 'ready');
+  assert.equal(session.clearApp, true);
+  assert.equal(session.clears, 1);
+  assert.equal(h.wired[1], 'pm clear com.nyctron.kitchensink');
+  assert.deepEqual(order, ['maestro after ' + h.wired.length + ' wire probes']);
+  assert.ok(h.calls.indexOf('shell pm path android') > h.calls.indexOf('emu avd name'));
+  assert.ok(lines.some(line => /^Android session android\/direct attempt 1: transport 1 stayed app-ready \d+ ms .*clears 1, clear disruptions 0.*\); launchApp grants 6 requested permissions without Maestro's APK pull\n$/.test(line)));
+  assert.throws(() => readFileSync(join(h.dir, 'direct', 'android-diagnostics.txt')), /ENOENT/);
+  // Maestro runs the generated flow with the platform's requested permissions
+  // named on its clearing launchApp, so it never pulls the APK to list them.
+  assert.deepEqual(session.launchPermissions, permissions);
+  assert.equal(readFileSync(join(h.dir, 'direct', 'flow.yaml'), 'utf8'), withLaunchPermissions(source, permissions));
+  assert.ok(h.calls.indexOf('shell dumpsys package com.nyctron.kitchensink') > h.calls.lastIndexOf('devices -l'));
+
+  const plain = harness(t);
+  runMaestroFlow({ device, platform, directory: join(plain.dir, 'root'), maestro: 'mock', label: 'android/root', source: 'source for root', transport: plain.transport, spawn, write: () => {} });
+  assert.equal(plain.wired.some(command => command.startsWith('pm clear')), false);
+  assert.equal(plain.calls.some(command => command.includes('dumpsys')), false);
+  assert.equal(readFileSync(join(plain.dir, 'root', 'flow.yaml'), 'utf8'), 'source for root');
+  assert.equal(JSON.parse(readFileSync(join(plain.dir, 'root', 'android-session.json'), 'utf8')).launchPermissions, undefined);
+});
+
+test('Maestro never starts on a transport the wire gate could not settle', t => {
+  const h = harness(t, { wireDown: true });
+  let spawned = false;
+  assert.throws(() => runMaestroFlow({ device, platform, directory: join(h.dir, 'direct'), maestro: 'mock', label: 'android/direct',
+    source: nativeFlow('direct', { hostedAndroid: true, platform }), transport: h.transport, write: () => {}, spawn: () => { spawned = true; } }),
+  /did not keep an app-ready ADB transport .*last: wire transport: device offline/);
+  assert.equal(spawned, false);
+  const session = JSON.parse(readFileSync(join(h.dir, 'direct', 'android-session.json'), 'utf8'));
+  assert.equal(session.status, 'failed');
+  assert.equal(session.clears, 0);
+});
+
+test('a failed Android session keeps device diagnostics without changing the verdict', t => {
+  const h = harness(t), flow = runFakeFlow(h, { classify: false });
+  assert.throws(flow.run, /flow failed/);
+  const text = readFileSync(join(h.dir, 'direct', 'android-diagnostics.txt'), 'utf8');
+  assert.match(text, /host-18: already offline/);
+  assert.match(text, /## guest uptime and load\n90\.1 100\.2/);
+  assert.equal(flow.attempts(), 1);
+});
+
+test('requested permissions are read up to three times, then the session fails before Maestro', t => {
+  const late = harness(t, { dumpsysFailures: 2 });
+  assert.deepEqual(late.transport.launchPermissions(), permissions);
+  assert.equal(late.calls.filter(command => command.includes('dumpsys')).length, 3);
+  assert.equal(late.elapsed(), 2_000);
+  const adapter = harness(t, { appId: 'com.nyctron.expo59adapters' });
+  assert.deepEqual(adapter.transport.launchPermissions(), permissions.map(name => name.replace('com.nyctron.kitchensink', 'com.nyctron.expo59adapters')));
+
+  const down = harness(t, { dumpsysFailures: 3 });
+  let spawned = false;
+  assert.throws(() => runMaestroFlow({ device, platform, directory: join(down.dir, 'direct'), maestro: 'mock', label: 'android/direct',
+    source: nativeFlow('direct', { hostedAndroid: true, platform }), transport: down.transport, write: () => {}, spawn: () => { spawned = true; } }),
+  /Could not read the requested permissions of com\.nyctron\.kitchensink from emulator-5554/);
+  assert.equal(spawned, false);
+  const session = JSON.parse(readFileSync(join(down.dir, 'direct', 'android-session.json'), 'utf8'));
+  assert.equal(session.status, 'failed');
+  assert.match(session.error, /Could not read the requested permissions/);
+});
+
+test('diagnostics read the SDK ADB server log from TMPDIR, else /tmp, for this uid', t => {
+  const log = 'adb I 12-23 15:23:19 emulator-5554: connection terminated: read failed';
+  const h = harness(t, { serverLog: log, tmp: '/runner/tmp' });
+  assert.match(h.transport.diagnose(), /## host ADB server log \(last 40 lines\)\nadb I 12-23 15:23:19 emulator-5554: connection terminated: read failed\n$/);
+  assert.equal(harness.lastRead, join('/runner/tmp', 'adb.1001.log'));
+  const plain = harness(t, { serverLog: log, uid: 0 });
+  plain.transport.diagnose();
+  assert.equal(harness.lastRead, join('/tmp', 'adb.0.log'));
+  assert.match(harness(t).transport.diagnose(), /## host ADB server log \(last 40 lines\)\n\(unavailable\)\n$/);
 });

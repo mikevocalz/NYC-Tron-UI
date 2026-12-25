@@ -1,6 +1,8 @@
 import { spawnSync } from 'node:child_process';
-import { resolve } from 'node:path';
+import { readFileSync } from 'node:fs';
+import { join, resolve } from 'node:path';
 import { APP_ID } from './contracts.mjs';
+import { androidDiagnostics, requestedPermissions, settleAndroidSession, wireShell } from './android-session.mjs';
 
 const SERIAL = 'emulator-5554';
 const ADAPTER_ID = 'com.nyctron.expo59adapters';
@@ -143,7 +145,9 @@ export function isExpoNoteTransportLoss({ result, junit = '', debug = '', comman
 
 /** A deliberately opt-in recovery for this job's local, disposable AVD only. */
 export function kitchenAndroidTransport({ adb, platform, device, appId = APP_ID, env = process.env, host = process.platform, run = spawnSync,
-  now = () => performance.now(), sleep = ms => Atomics.wait(new Int32Array(new SharedArrayBuffer(4)), 0, 0, ms), timeout = 30_000 }) {
+  now = () => performance.now(), sleep = ms => Atomics.wait(new Int32Array(new SharedArrayBuffer(4)), 0, 0, ms), timeout = 30_000,
+  wire = command => wireShell({ serial: SERIAL, command }), sessionLimits,
+  readText = path => readFileSync(path, 'utf8'), uid = process.getuid?.() }) {
   const sdk = env.ANDROID_HOME || env.ANDROID_SDK_ROOT;
   if (![APP_ID, ADAPTER_ID].includes(appId) ||
       platform !== 'android' || device !== SERIAL || host !== 'linux' || env.GITHUB_ACTIONS !== 'true' ||
@@ -152,8 +156,37 @@ export function kitchenAndroidTransport({ adb, platform, device, appId = APP_ID,
     throw new Error('Android transport recovery requires the hosted local kitchen emulator and its SDK adb');
   }
   let recoveryUsed = false;
+  // Same SDK adb and local server as ready(); records nothing itself.
+  const local = (args, targeted = true, limit = 4_000) => {
+    const { error, status, stdout } = run(adb, [...LOCAL_ADB, ...(targeted ? ['-s', SERIAL] : []), ...args],
+      { env, encoding: 'utf8', timeout: limit, maxBuffer: 16 * 1024 * 1024, killSignal: 'SIGKILL' });
+    if (!error && status === 0) return stdout?.trim() ?? '';
+  };
   return {
     appId,
+    /** Before every Maestro session: see android-session.mjs. */
+    settle(evidence, { clearApp = false } = {}) {
+      return settleAndroidSession({ serial: SERIAL, appId, clearApp, adb: local, wire, now, sleep, limits: sessionLimits, evidence });
+    },
+    /**
+     * The requested permissions the first launchApp grants explicitly, so
+     * Maestro skips its APK pull (see android-session.mjs). A few KB of text;
+     * up to three reads a second apart, then the session fails before Maestro.
+     */
+    launchPermissions() {
+      for (let read = 1; ; read++) {
+        const text = local(['shell', 'dumpsys', 'package', appId], true, 15_000);
+        if (text !== undefined) return requestedPermissions(text, appId);
+        if (read === 3) throw new Error(`Could not read the requested permissions of ${appId} from ${SERIAL}`);
+        sleep(1_000);
+      }
+    },
+    /** After a failed Maestro session: device-side context, never a verdict. */
+    diagnose() {
+      // The SDK adb server logs to $TMPDIR/adb.<uid>.log (/tmp without TMPDIR).
+      const serverLog = uid === undefined ? () => undefined : () => readText(join(env.TMPDIR || '/tmp', `adb.${uid}.log`));
+      return androidDiagnostics({ adb: local, serverLog });
+    },
     ready(evidence, recover = false) {
       if (recover && recoveryUsed) throw new Error('Already attempted Android transport recovery in this proof');
       if (recover) recoveryUsed = true;
