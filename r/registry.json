@@ -1041,6 +1041,8 @@
       ],
       "registryDependencies": [
         "@nyc-tron/Button",
+        "@nyc-tron/forms/choice-keys",
+        "@nyc-tron/forms/toggle-a11y",
         "@nyc-tron/styles"
       ],
       "files": [
@@ -1053,6 +1055,11 @@
           "path": "tooling/registry/stage/packages/ui/src/components/feedback/glyphs.tsx",
           "type": "registry:ui",
           "target": "@components/nyc-tron/ui/components/feedback/glyphs.tsx"
+        },
+        {
+          "path": "tooling/registry/stage/packages/ui/src/components/forms/toggle-model.ts",
+          "type": "registry:lib",
+          "target": "@components/nyc-tron/ui/components/forms/toggle-model.ts"
         }
       ],
       "meta": {
@@ -1063,7 +1070,9 @@
           "FilterBarLabels",
           "FilterBarProps",
           "FilterChip",
-          "FilterChipProps"
+          "FilterChipProps",
+          "ToggleChip",
+          "ToggleChipProps"
         ],
         "packageDocs": "llms/ui-data.txt",
         "peers": {
