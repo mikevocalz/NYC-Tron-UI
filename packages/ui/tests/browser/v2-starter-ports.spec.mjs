@@ -68,6 +68,19 @@ test("Pagination reports the range, guards the ends and changes page size", asyn
   await expect(page.getByRole("combobox", { name: "Rows per page" })).toHaveCount(0);
 });
 
+test("ToggleChip is a pressed-state button that Space and Enter toggle", async ({ page }) => {
+  await page.goto("/v2-starter-ports");
+  const chip = page.getByRole("button", { name: "Videos" });
+  await expect(chip).toHaveAttribute("aria-pressed", "false");
+  await chip.click();
+  await expect(chip).toHaveAttribute("aria-pressed", "true");
+  await chip.focus();
+  await page.keyboard.press("Space");
+  await expect(chip).toHaveAttribute("aria-pressed", "false");
+  await page.keyboard.press("Enter");
+  await expect(chip).toHaveAttribute("aria-pressed", "true");
+});
+
 test("FilterBar removes chips by name, adds and clears", async ({ page }) => {
   await page.goto("/v2-starter-ports");
   const group = page.getByRole("group", { name: "Filters" });

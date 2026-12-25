@@ -50,7 +50,7 @@
   "inputs": [
     {
       "path": "docs/api-signatures.json",
-      "sha256": "da5364965da8809a9da764cee3c0f62199f8abde02429bd6b44b1fa06394c0a1"
+      "sha256": "ff89be1095eb1f33e6af4da83ba9a08065ab5678e033477f02cf9bd05ebc7e9f"
     },
     {
       "path": "docs/api-signatures-windows.json",
@@ -71,11 +71,11 @@
   ],
   "summary": {
     "packageCount": 21,
-    "publicSymbolExportCount": 1899,
-    "componentCount": 217,
-    "declarationIdentityCount": 195,
+    "publicSymbolExportCount": 1901,
+    "componentCount": 218,
+    "declarationIdentityCount": 196,
     "proposedStable": 10,
-    "proposedPreview": 207,
+    "proposedPreview": 208,
     "proposedStableIdentityCount": 5
   },
   "packages": [
@@ -190,7 +190,7 @@
     {
       "package": "@nyc-tron/ui",
       "exportCount": 169,
-      "componentExposureCount": 156,
+      "componentExposureCount": 157,
       "snapshot": "docs/api-signatures.json"
     },
     {
@@ -5465,6 +5465,62 @@
         {
           "path": "docs/api-signatures.json",
           "declaration": "@nyc-tron/ui/dist/components/data/FilterBar.d.ts#FilterChip",
+          "kind": "public declaration snapshot; not runtime acceptance"
+        }
+      ]
+    },
+    {
+      "id": "@nyc-tron/ui/components/data/FilterBar#ToggleChip",
+      "package": "@nyc-tron/ui",
+      "importPath": "@nyc-tron/ui/components/data/FilterBar",
+      "subpath": "./components/data/FilterBar",
+      "symbol": "ToggleChip",
+      "category": "general components",
+      "stability": "preview",
+      "proposedStability": "preview",
+      "ownerConfirmation": "confirmed",
+      "stabilityReason": "v2-only export starts in preview under the v2 completion brief.",
+      "declarationIdentities": [
+        "@nyc-tron/ui/dist/components/data/FilterBar.d.ts#ToggleChip"
+      ],
+      "variants": [
+        {
+          "target": "./dist/components/data/FilterBar.d.ts",
+          "snapshot": "docs/api-signatures.json",
+          "declarationIdentity": "@nyc-tron/ui/dist/components/data/FilterBar.d.ts#ToggleChip"
+        }
+      ],
+      "aliases": [],
+      "platforms": {
+        "ios": {
+          "status": "not verified"
+        },
+        "android": {
+          "status": "not verified"
+        },
+        "web": {
+          "status": "not verified"
+        },
+        "macos": {
+          "status": "not verified"
+        },
+        "windows": {
+          "status": "not verified"
+        },
+        "visionos": {
+          "status": "not verified"
+        },
+        "quest": {
+          "status": "not verified"
+        },
+        "pico": {
+          "status": "not verified"
+        }
+      },
+      "evidence": [
+        {
+          "path": "docs/api-signatures.json",
+          "declaration": "@nyc-tron/ui/dist/components/data/FilterBar.d.ts#ToggleChip",
           "kind": "public declaration snapshot; not runtime acceptance"
         }
       ]
@@ -18877,6 +18933,13 @@
       ]
     },
     {
+      "declarationIdentity": "@nyc-tron/ui/dist/components/data/FilterBar.d.ts#ToggleChipProps",
+      "reason": "type-only declaration",
+      "exports": [
+        "@nyc-tron/ui/components/data/FilterBar#ToggleChipProps"
+      ]
+    },
+    {
       "declarationIdentity": "@nyc-tron/ui/dist/components/data/Pagination.d.ts#PaginationLabels",
       "reason": "type-only declaration",
       "exports": [
@@ -23173,7 +23236,7 @@
   "stabilityReview": {
     "reviewer": "mikevocalz",
     "decision": "Owner delegated the readiness judgement in a Claude session on 2026-12-09 ('Look at it and if you feel its reqdy than yea'); independent review at f3cf985 found Button, Card and TextField ready and NavigationRail and NavigationShell not ready; recorded in the pull request that adds this file's confirmation",
-    "proposalSha256": "7b8caa9dff9ff9f471681cc4d26316a9014aa59c5cdcce1833c94128c553c4ec",
+    "proposalSha256": "85ca5118b905165ce47deba200032c9270b33018446d1371de7c9ca6bb3436d3",
     "inheritedProposalSha256": "15985e10df57473baba5460c56285cd473a90674c145dcbfa119446fd753a7a9"
   }
 }

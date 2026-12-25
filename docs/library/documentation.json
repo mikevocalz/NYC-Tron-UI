@@ -3,10 +3,10 @@
   "verification": {
     "path": "website/generated/verification.json"
   },
-  "manifestSha256": "f24d48d07d338317958ef041e8439b6f34f7c965f5b18930d9ccf129aedda473",
+  "manifestSha256": "3804d7b7477779c7f137446c68b0774e24267aa34e9de34932c9078e7aee6532",
   "ownerConfirmation": "confirmed",
   "source": "website/src/App.tsx",
-  "componentCount": 217,
+  "componentCount": 218,
   "components": [
     {
       "id": "@nyc-tron/expo-controls#NativeDropdown",
@@ -2422,13 +2422,13 @@
       "accessibilityNotes": [
         "Provide a meaningful accessible name for interactive content. Preserve focus order, text scaling and reduced-motion preferences.",
         "The platform table records measured support, not screen-reader speech or physical input acceptance.",
-        "Source-declared roles: button, group, list, listitem. Verify the active role, name and value in the mounted host; source inspection is not assistive-technology output."
+        "Source-declared roles: button, group, list, listitem, togglebutton. Verify the active role, name and value in the mounted host; source inspection is not assistive-technology output."
       ],
       "stability": "preview",
       "proposedStability": "preview",
       "example": "website/generated/examples/ui-filterbar-022110d4d4.tsx",
       "pageSha256": "55b75a3b4c1cdccec2d824edcb6d14e44caefdb03e30889216cd41589a63bf5d",
-      "dataSha256": "d91f57c2ef86339d7e0a99e2ddbf2197102d6c3b614301dd0ffd579588ffc717",
+      "dataSha256": "ce3e2a468e8b480b9f06a4caea16527ed42fd611eb4ed3b95e15c4cbc4030f0e",
       "pageSourceSha256": "79839a3811dc064487aba34841b3b57772bfd04f28af27f655ceae168dc8d7cd",
       "exampleSha256": "22126fb6e42e7dc6dd08ff6627d2b61e6a20032ac6390474d13d26b6dab10001",
       "exampleStatus": "platform example; runtime verification pending",
@@ -2451,15 +2451,44 @@
       "accessibilityNotes": [
         "Provide a meaningful accessible name for interactive content. Preserve focus order, text scaling and reduced-motion preferences.",
         "The platform table records measured support, not screen-reader speech or physical input acceptance.",
-        "Source-declared roles: button, group, list, listitem. Verify the active role, name and value in the mounted host; source inspection is not assistive-technology output."
+        "Source-declared roles: button, group, list, listitem, togglebutton. Verify the active role, name and value in the mounted host; source inspection is not assistive-technology output."
       ],
       "stability": "preview",
       "proposedStability": "preview",
       "example": "website/generated/examples/ui-filterchip-0334edd677.tsx",
       "pageSha256": "6b1c9d8649a4337d8b8f387f6ad9fad7328f3d69691c9c8a88f84c409ca0349e",
-      "dataSha256": "c36cef5c4311fe5707965c287170be8a41bea51ad75106879e2a7349d92b2dda",
+      "dataSha256": "69b47dfb420b4be2faae6ac98ffa0de89e97e390dd91e094c2b1e9c1eeee347a",
       "pageSourceSha256": "79839a3811dc064487aba34841b3b57772bfd04f28af27f655ceae168dc8d7cd",
       "exampleSha256": "746770a107479c4bc84bc257f852572503ac83f12bb7f93b959482c06f994749",
+      "exampleStatus": "platform example; runtime verification pending",
+      "unresolvedExampleProps": []
+    },
+    {
+      "id": "@nyc-tron/ui/components/data/FilterBar#ToggleChip",
+      "importPath": "@nyc-tron/ui/components/data/FilterBar",
+      "symbol": "ToggleChip",
+      "route": "/components/ui-togglechip-8a5b06c1d3/",
+      "page": "website/dist/components/ui-togglechip-8a5b06c1d3/index.html",
+      "pageSource": "website/src/App.tsx",
+      "data": "website/dist/data/components/ui-togglechip-8a5b06c1d3.json",
+      "propsSources": [
+        {
+          "snapshot": "docs/api-signatures.json",
+          "declaration": "@nyc-tron/ui/dist/components/data/FilterBar.d.ts#ToggleChip"
+        }
+      ],
+      "accessibilityNotes": [
+        "Provide a meaningful accessible name for interactive content. Preserve focus order, text scaling and reduced-motion preferences.",
+        "The platform table records measured support, not screen-reader speech or physical input acceptance.",
+        "Source-declared roles: button, group, list, listitem, togglebutton. Verify the active role, name and value in the mounted host; source inspection is not assistive-technology output."
+      ],
+      "stability": "preview",
+      "proposedStability": "preview",
+      "example": "website/generated/examples/ui-togglechip-8a5b06c1d3.tsx",
+      "pageSha256": "f228aafad43326dbd0a715807a4aa944df58f5f178c7ba2142c0c887c22cf59d",
+      "dataSha256": "b7f7f05cf2610f14d271b419cc0ab3f720f9583ff6fa32c616c897b829aa6462",
+      "pageSourceSha256": "79839a3811dc064487aba34841b3b57772bfd04f28af27f655ceae168dc8d7cd",
+      "exampleSha256": "a4a5f604a31ae1b2ada4460fcb83dfc31469bf4a635d4cf7fba0bbfcdecba993",
       "exampleStatus": "platform example; runtime verification pending",
       "unresolvedExampleProps": []
     },

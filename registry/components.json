@@ -14,7 +14,7 @@
   "inputs": [
     {
       "path": "docs/library/components.json",
-      "sha256": "f24d48d07d338317958ef041e8439b6f34f7c965f5b18930d9ccf129aedda473"
+      "sha256": "3804d7b7477779c7f137446c68b0774e24267aa34e9de34932c9078e7aee6532"
     }
   ],
   "ownerConfirmation": "confirmed",
@@ -63,11 +63,11 @@
     }
   },
   "summary": {
-    "componentCount": 217,
-    "preferredImportCount": 204,
+    "componentCount": 218,
+    "preferredImportCount": 205,
     "groupCount": 23,
     "proposedStable": 10,
-    "proposedPreview": 207
+    "proposedPreview": 208
   },
   "guides": [
     {
@@ -459,8 +459,8 @@
         "general components"
       ],
       "docs": "llms/ui-data.txt",
-      "count": 13,
-      "preferredCount": 13,
+      "count": 14,
+      "preferredCount": 14,
       "symbols": [
         "CheckRow",
         "Checklist",
@@ -473,6 +473,7 @@
         "SortableList",
         "StatCard",
         "Timeline",
+        "ToggleChip",
         "TreeGrid",
         "VirtualList"
       ]
@@ -10482,7 +10483,7 @@
       "accessibility": [
         "Provide a meaningful accessible name for interactive content. Preserve focus order, text scaling and reduced-motion preferences.",
         "The platform table records measured support, not screen-reader speech or physical input acceptance.",
-        "Source-declared roles: button, group, list, listitem. Verify the active role, name and value in the mounted host; source inspection is not assistive-technology output."
+        "Source-declared roles: button, group, list, listitem, togglebutton. Verify the active role, name and value in the mounted host; source inspection is not assistive-technology output."
       ],
       "declarationIdentities": [
         "@nyc-tron/ui/dist/components/data/FilterBar.d.ts#FilterBar"
@@ -10575,10 +10576,98 @@
       "accessibility": [
         "Provide a meaningful accessible name for interactive content. Preserve focus order, text scaling and reduced-motion preferences.",
         "The platform table records measured support, not screen-reader speech or physical input acceptance.",
-        "Source-declared roles: button, group, list, listitem. Verify the active role, name and value in the mounted host; source inspection is not assistive-technology output."
+        "Source-declared roles: button, group, list, listitem, togglebutton. Verify the active role, name and value in the mounted host; source inspection is not assistive-technology output."
       ],
       "declarationIdentities": [
         "@nyc-tron/ui/dist/components/data/FilterBar.d.ts#FilterChip"
+      ]
+    },
+    {
+      "name": "ui-togglechip-8a5b06c1d3",
+      "id": "@nyc-tron/ui/components/data/FilterBar#ToggleChip",
+      "title": "ToggleChip",
+      "symbol": "ToggleChip",
+      "description": "ToggleChip is a general component exported by @nyc-tron/ui. Its public contract is shown below; the consuming app owns its appearance and state.",
+      "package": "@nyc-tron/ui",
+      "importPath": "@nyc-tron/ui/components/data/FilterBar",
+      "import": "import { ToggleChip } from \"@nyc-tron/ui/components/data/FilterBar\";",
+      "preferred": true,
+      "preferredId": null,
+      "aliases": [],
+      "category": "general components",
+      "group": "ui-data",
+      "docs": "llms/ui-data.txt",
+      "stability": {
+        "label": "preview",
+        "proposed": "preview",
+        "ownerConfirmation": "confirmed",
+        "reason": "v2-only export starts in preview under the v2 completion brief."
+      },
+      "platforms": {
+        "ios": "not verified",
+        "android": "not verified",
+        "web": "not verified",
+        "macos": "not verified",
+        "windows": "not verified",
+        "visionos": "not verified",
+        "quest": "not verified",
+        "pico": "not verified"
+      },
+      "platformEvidence": [],
+      "props": [
+        {
+          "name": "className",
+          "type": "string | undefined",
+          "required": false
+        },
+        {
+          "name": "disabled",
+          "type": "boolean | undefined",
+          "required": false
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "onSelectedChange",
+          "type": "(selected: boolean) => void",
+          "required": true
+        },
+        {
+          "name": "selected",
+          "type": "boolean",
+          "required": true
+        },
+        {
+          "name": "testID",
+          "type": "string | undefined",
+          "required": false
+        }
+      ],
+      "propsFrom": "./dist/components/data/FilterBar.d.ts",
+      "inheritedProps": {
+        "count": 0,
+        "from": [],
+        "sources": []
+      },
+      "otherContracts": [],
+      "signatures": [
+        "export declare function ToggleChip({ label, selected, onSelectedChange, disabled, className, testID }: ToggleChipProps): import(\"react\").JSX.Element;"
+      ],
+      "example": {
+        "status": "platform example; runtime verification pending",
+        "code": "import * as React from \"react\";\nimport { Text } from \"react-native\";\nimport { ToggleChip as Component } from \"@nyc-tron/ui/components/data/FilterBar\";\n\n// Minimal controlled data. Connect callbacks to your app's Zustand store.\nconst props = {\n    \"label\": \"Example\",\n    \"onSelectedChange\": () => {},\n    \"selected\": false,\n} satisfies React.ComponentProps<typeof Component>;\n\nexport default function Example() {\n  return <Component {...props} />;\n}\n",
+        "limitations": []
+      },
+      "accessibility": [
+        "Provide a meaningful accessible name for interactive content. Preserve focus order, text scaling and reduced-motion preferences.",
+        "The platform table records measured support, not screen-reader speech or physical input acceptance.",
+        "Source-declared roles: button, group, list, listitem, togglebutton. Verify the active role, name and value in the mounted host; source inspection is not assistive-technology output."
+      ],
+      "declarationIdentities": [
+        "@nyc-tron/ui/dist/components/data/FilterBar.d.ts#ToggleChip"
       ]
     },
     {
