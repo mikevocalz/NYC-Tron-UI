@@ -9,6 +9,7 @@ version per tag.
 
 ### 2.0.0 under review
 
+- Add optional easing, connected-transition, canvas and scrim theme tokens and `minTargetSize` for physical touch targets; the kit Switch and kit toasts follow the theme's motion.
 - Keep keyboard focus on the Select trigger while scrolling the active option into view.
 - Clip overlapping separating folds and keep the Inspector clear of nested hinges.
 - Check installed spatial exports in four resolution modes and run Expo 59 qualification alongside the default Expo 58 host.

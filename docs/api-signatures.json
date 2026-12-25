@@ -197,6 +197,12 @@
             "SpatialUnavailableReason": [
               "@nyc-tron/core/dist/spatial-provider.d.ts#SpatialUnavailableReason"
             ],
+            "TRON_CONNECTED_MS": [
+              "@nyc-tron/core/dist/theme.d.ts#TRON_CONNECTED_MS"
+            ],
+            "TRON_EASING": [
+              "@nyc-tron/core/dist/theme.d.ts#TRON_EASING"
+            ],
             "TRON_NATIVE_METRICS": [
               "@nyc-tron/core/dist/theme.d.ts#TRON_NATIVE_METRICS"
             ],
@@ -212,6 +218,21 @@
             "TrailingInspectorLayoutInput": [
               "@nyc-tron/core/dist/folds.d.ts#TrailingInspectorLayoutInput"
             ],
+            "TronDeviceProfile": [
+              "@nyc-tron/core/dist/theme.d.ts#TronDeviceProfile"
+            ],
+            "TronEasing": [
+              "@nyc-tron/core/dist/theme.d.ts#TronEasing"
+            ],
+            "TronEasingCurve": [
+              "@nyc-tron/core/dist/theme.d.ts#TronEasingCurve"
+            ],
+            "TronResolvedMotion": [
+              "@nyc-tron/core/dist/theme.d.ts#TronResolvedMotion"
+            ],
+            "TronTargetSizeOptions": [
+              "@nyc-tron/core/dist/theme.d.ts#TronTargetSizeOptions"
+            ],
             "TronTheme": [
               "@nyc-tron/core/dist/theme.d.ts#TronTheme"
             ],
@@ -223,6 +244,9 @@
             ],
             "TronThemeInput": [
               "@nyc-tron/core/dist/theme.d.ts#TronThemeInput"
+            ],
+            "TronThemeMotion": [
+              "@nyc-tron/core/dist/theme.d.ts#TronThemeMotion"
             ],
             "TronThemeOverrides": [
               "@nyc-tron/core/dist/theme.d.ts#TronThemeOverrides"
@@ -263,6 +287,9 @@
             "createTronTheme": [
               "@nyc-tron/core/dist/theme.d.ts#createTronTheme"
             ],
+            "cssEasing": [
+              "@nyc-tron/core/dist/theme.d.ts#cssEasing"
+            ],
             "expoUiCssVariables": [
               "@nyc-tron/core/dist/theme.d.ts#expoUiCssVariables"
             ],
@@ -280,6 +307,9 @@
             ],
             "foldPostureFromRegions": [
               "@nyc-tron/core/dist/folds.d.ts#foldPostureFromRegions"
+            ],
+            "minTargetSize": [
+              "@nyc-tron/core/dist/theme.d.ts#minTargetSize"
             ],
             "missingSpatialPermissions": [
               "@nyc-tron/core/dist/spatial-provider.d.ts#missingSpatialPermissions"
@@ -319,6 +349,9 @@
             ],
             "themeCssVariables": [
               "@nyc-tron/core/dist/theme.d.ts#themeCssVariables"
+            ],
+            "themeMotion": [
+              "@nyc-tron/core/dist/theme.d.ts#themeMotion"
             ],
             "toModelHandoffParams": [
               "@nyc-tron/core/dist/spatial-interactions.d.ts#toModelHandoffParams"
@@ -764,11 +797,32 @@
             "EXPO_UI_TOKEN_MAP": [
               "@nyc-tron/core/dist/theme.d.ts#EXPO_UI_TOKEN_MAP"
             ],
+            "TRON_CONNECTED_MS": [
+              "@nyc-tron/core/dist/theme.d.ts#TRON_CONNECTED_MS"
+            ],
+            "TRON_EASING": [
+              "@nyc-tron/core/dist/theme.d.ts#TRON_EASING"
+            ],
             "TRON_NATIVE_METRICS": [
               "@nyc-tron/core/dist/theme.d.ts#TRON_NATIVE_METRICS"
             ],
             "TRON_THEME_TOKENS": [
               "@nyc-tron/core/dist/theme.d.ts#TRON_THEME_TOKENS"
+            ],
+            "TronDeviceProfile": [
+              "@nyc-tron/core/dist/theme.d.ts#TronDeviceProfile"
+            ],
+            "TronEasing": [
+              "@nyc-tron/core/dist/theme.d.ts#TronEasing"
+            ],
+            "TronEasingCurve": [
+              "@nyc-tron/core/dist/theme.d.ts#TronEasingCurve"
+            ],
+            "TronResolvedMotion": [
+              "@nyc-tron/core/dist/theme.d.ts#TronResolvedMotion"
+            ],
+            "TronTargetSizeOptions": [
+              "@nyc-tron/core/dist/theme.d.ts#TronTargetSizeOptions"
             ],
             "TronTheme": [
               "@nyc-tron/core/dist/theme.d.ts#TronTheme"
@@ -782,6 +836,9 @@
             "TronThemeInput": [
               "@nyc-tron/core/dist/theme.d.ts#TronThemeInput"
             ],
+            "TronThemeMotion": [
+              "@nyc-tron/core/dist/theme.d.ts#TronThemeMotion"
+            ],
             "TronThemeOverrides": [
               "@nyc-tron/core/dist/theme.d.ts#TronThemeOverrides"
             ],
@@ -791,11 +848,20 @@
             "createTronTheme": [
               "@nyc-tron/core/dist/theme.d.ts#createTronTheme"
             ],
+            "cssEasing": [
+              "@nyc-tron/core/dist/theme.d.ts#cssEasing"
+            ],
             "expoUiCssVariables": [
               "@nyc-tron/core/dist/theme.d.ts#expoUiCssVariables"
             ],
+            "minTargetSize": [
+              "@nyc-tron/core/dist/theme.d.ts#minTargetSize"
+            ],
             "themeCssVariables": [
               "@nyc-tron/core/dist/theme.d.ts#themeCssVariables"
+            ],
+            "themeMotion": [
+              "@nyc-tron/core/dist/theme.d.ts#themeMotion"
             ],
             "validateTheme": [
               "@nyc-tron/core/dist/theme.d.ts#validateTheme"
@@ -8360,7 +8426,7 @@
               "@nyc-tron/ui/dist/components/theme/TronThemeProvider.types.d.ts#TronThemeProviderProps"
             ],
             "useTronTheme": [
-              "@nyc-tron/ui/dist/components/theme/TronThemeProvider.shared.d.ts#useTronTheme"
+              "@nyc-tron/ui/dist/components/theme/theme-context.d.ts#useTronTheme"
             ]
           }
         }
@@ -9415,25 +9481,74 @@
         "typescript@6.0.3/lib/lib.es5.d.ts#Readonly"
       ]
     },
+    "@nyc-tron/core/dist/theme.d.ts#TRON_CONNECTED_MS": {
+      "signatures": [
+        "export declare const TRON_CONNECTED_MS = 280;"
+      ],
+      "references": []
+    },
+    "@nyc-tron/core/dist/theme.d.ts#TRON_EASING": {
+      "signatures": [
+        "export declare const TRON_EASING: TronEasing;"
+      ],
+      "references": [
+        "@nyc-tron/core/dist/theme.d.ts#TronEasing"
+      ]
+    },
     "@nyc-tron/core/dist/theme.d.ts#TRON_NATIVE_METRICS": {
       "signatures": [
-        "export declare const TRON_NATIVE_METRICS: readonly [\n    \"shape.borderWidth\",\n    \"density\",\n    \"motion.fastMs\",\n    \"motion.standardMs\"\n];"
+        "export declare const TRON_NATIVE_METRICS: readonly [\n    \"shape.borderWidth\",\n    \"density\",\n    \"motion.fastMs\",\n    \"motion.standardMs\",\n    \"motion.connectedMs\",\n    \"motion.easing\"\n];"
       ],
       "references": []
     },
     "@nyc-tron/core/dist/theme.d.ts#TRON_THEME_TOKENS": {
       "signatures": [
-        "export declare const TRON_THEME_TOKENS: {\n    readonly colors: {\n        readonly primary: \"--color-primary\";\n        readonly onPrimary: \"--color-on-primary\";\n        readonly surfaceRaised: \"--color-surface-raised\";\n        readonly surfaceSunken: \"--color-surface-sunken\";\n        readonly border: \"--color-border\";\n        readonly text: \"--color-text\";\n        readonly textMuted: \"--color-text-muted\";\n        readonly danger: \"--color-danger\";\n        readonly onDanger: \"--color-on-danger\";\n        readonly accent: \"--color-accent\";\n        readonly info: \"--color-info\";\n        readonly success: \"--color-success\";\n        readonly focus: \"--color-focus\";\n    };\n    readonly shape: {\n        readonly controlRadius: \"--radius-control\";\n        readonly cardRadius: \"--radius-card\";\n    };\n};"
+        "export declare const TRON_THEME_TOKENS: {\n    readonly colors: {\n        readonly primary: \"--color-primary\";\n        readonly onPrimary: \"--color-on-primary\";\n        readonly surfaceRaised: \"--color-surface-raised\";\n        readonly surfaceSunken: \"--color-surface-sunken\";\n        readonly border: \"--color-border\";\n        readonly text: \"--color-text\";\n        readonly textMuted: \"--color-text-muted\";\n        readonly danger: \"--color-danger\";\n        readonly onDanger: \"--color-on-danger\";\n        readonly accent: \"--color-accent\";\n        readonly info: \"--color-info\";\n        readonly success: \"--color-success\";\n        readonly canvas: \"--color-canvas\";\n        readonly scrim: \"--color-scrim\";\n        readonly focus: \"--color-focus\";\n    };\n    readonly shape: {\n        readonly controlRadius: \"--radius-control\";\n        readonly cardRadius: \"--radius-card\";\n    };\n};"
+      ],
+      "references": []
+    },
+    "@nyc-tron/core/dist/theme.d.ts#TronDeviceProfile": {
+      "signatures": [
+        "export interface TronDeviceProfile {\n    readonly ppi: number;\n    readonly pixelRatio: number;\n}"
+      ],
+      "references": []
+    },
+    "@nyc-tron/core/dist/theme.d.ts#TronEasing": {
+      "signatures": [
+        "export interface TronEasing {\n    readonly standard: TronEasingCurve;\n    readonly emphasized: TronEasingCurve;\n    readonly exit: TronEasingCurve;\n}"
+      ],
+      "references": [
+        "@nyc-tron/core/dist/theme.d.ts#TronEasingCurve"
+      ]
+    },
+    "@nyc-tron/core/dist/theme.d.ts#TronEasingCurve": {
+      "signatures": [
+        "export type TronEasingCurve = readonly [\n    number,\n    number,\n    number,\n    number\n];"
+      ],
+      "references": []
+    },
+    "@nyc-tron/core/dist/theme.d.ts#TronResolvedMotion": {
+      "signatures": [
+        "export interface TronResolvedMotion {\n    readonly fastMs: number;\n    readonly standardMs: number;\n    readonly connectedMs: number;\n    readonly easing: TronEasing;\n}"
+      ],
+      "references": [
+        "@nyc-tron/core/dist/theme.d.ts#TronEasing"
+      ]
+    },
+    "@nyc-tron/core/dist/theme.d.ts#TronTargetSizeOptions": {
+      "signatures": [
+        "export interface TronTargetSizeOptions {\n    readonly minUnits?: number;\n    readonly minMillimetres?: number;\n    readonly grid?: number;\n}"
       ],
       "references": []
     },
     "@nyc-tron/core/dist/theme.d.ts#TronTheme": {
       "signatures": [
-        "export interface TronTheme {\n    readonly colors: TronThemeColors & TronThemeColorAliases;\n    readonly shape: TronThemeShape;\n    readonly density: \"comfortable\" | \"compact\" | \"touch\";\n    readonly motion: {\n        readonly fastMs: number;\n        readonly standardMs: number;\n    };\n}"
+        "export interface TronTheme {\n    readonly colors: TronThemeColors & TronThemeColorAliases;\n    readonly shape: TronThemeShape;\n    readonly density: \"comfortable\" | \"compact\" | \"touch\";\n    readonly motion: TronThemeMotion;\n}"
       ],
       "references": [
         "@nyc-tron/core/dist/theme.d.ts#TronThemeColorAliases",
         "@nyc-tron/core/dist/theme.d.ts#TronThemeColors",
+        "@nyc-tron/core/dist/theme.d.ts#TronThemeMotion",
         "@nyc-tron/core/dist/theme.d.ts#TronThemeShape"
       ]
     },
@@ -9445,7 +9560,7 @@
     },
     "@nyc-tron/core/dist/theme.d.ts#TronThemeColors": {
       "signatures": [
-        "export interface TronThemeColors {\n    readonly primary: string;\n    readonly onPrimary: string;\n    readonly surfaceRaised: string;\n    readonly surfaceSunken: string;\n    readonly border: string;\n    readonly text: string;\n    readonly textMuted: string;\n    readonly focus: string;\n    readonly danger?: string;\n    readonly onDanger?: string;\n    readonly accent?: string;\n    readonly info?: string;\n    readonly success?: string;\n}"
+        "export interface TronThemeColors {\n    readonly primary: string;\n    readonly onPrimary: string;\n    readonly surfaceRaised: string;\n    readonly surfaceSunken: string;\n    readonly border: string;\n    readonly text: string;\n    readonly textMuted: string;\n    readonly focus: string;\n    readonly danger?: string;\n    readonly onDanger?: string;\n    readonly accent?: string;\n    readonly info?: string;\n    readonly success?: string;\n    readonly canvas?: string;\n    readonly scrim?: string;\n}"
       ],
       "references": []
     },
@@ -9461,14 +9576,23 @@
         "typescript@6.0.3/lib/lib.es5.d.ts#Partial"
       ]
     },
+    "@nyc-tron/core/dist/theme.d.ts#TronThemeMotion": {
+      "signatures": [
+        "export interface TronThemeMotion {\n    readonly fastMs: number;\n    readonly standardMs: number;\n    readonly connectedMs?: number;\n    readonly easing?: TronEasing;\n}"
+      ],
+      "references": [
+        "@nyc-tron/core/dist/theme.d.ts#TronEasing"
+      ]
+    },
     "@nyc-tron/core/dist/theme.d.ts#TronThemeOverrides": {
       "signatures": [
-        "export interface TronThemeOverrides {\n    readonly colors?: Partial<TronThemeColors> & Partial<TronThemeColorAliases>;\n    readonly shape?: Partial<TronThemeShape>;\n    readonly density?: TronTheme[\"density\"];\n    readonly motion?: Partial<TronTheme[\"motion\"]>;\n}"
+        "export interface TronThemeOverrides {\n    readonly colors?: Partial<TronThemeColors> & Partial<TronThemeColorAliases>;\n    readonly shape?: Partial<TronThemeShape>;\n    readonly density?: TronTheme[\"density\"];\n    readonly motion?: Partial<TronThemeMotion>;\n}"
       ],
       "references": [
         "@nyc-tron/core/dist/theme.d.ts#TronTheme",
         "@nyc-tron/core/dist/theme.d.ts#TronThemeColorAliases",
         "@nyc-tron/core/dist/theme.d.ts#TronThemeColors",
+        "@nyc-tron/core/dist/theme.d.ts#TronThemeMotion",
         "@nyc-tron/core/dist/theme.d.ts#TronThemeShape",
         "typescript@6.0.3/lib/lib.es5.d.ts#Partial"
       ]
@@ -9489,6 +9613,14 @@
         "@nyc-tron/core/dist/theme.d.ts#TronThemeOverrides"
       ]
     },
+    "@nyc-tron/core/dist/theme.d.ts#cssEasing": {
+      "signatures": [
+        "export declare function cssEasing(curve: TronEasingCurve): string;"
+      ],
+      "references": [
+        "@nyc-tron/core/dist/theme.d.ts#TronEasingCurve"
+      ]
+    },
     "@nyc-tron/core/dist/theme.d.ts#expoUiCssVariables": {
       "signatures": [
         "export declare function expoUiCssVariables(theme: TronTheme): Readonly<Record<string, string>>;"
@@ -9499,6 +9631,15 @@
         "typescript@6.0.3/lib/lib.es5.d.ts#Record"
       ]
     },
+    "@nyc-tron/core/dist/theme.d.ts#minTargetSize": {
+      "signatures": [
+        "export declare function minTargetSize(profile: TronDeviceProfile, options?: TronTargetSizeOptions): number;"
+      ],
+      "references": [
+        "@nyc-tron/core/dist/theme.d.ts#TronDeviceProfile",
+        "@nyc-tron/core/dist/theme.d.ts#TronTargetSizeOptions"
+      ]
+    },
     "@nyc-tron/core/dist/theme.d.ts#themeCssVariables": {
       "signatures": [
         "export declare function themeCssVariables(theme: TronTheme): Readonly<Record<string, string>>;"
@@ -9507,6 +9648,16 @@
         "@nyc-tron/core/dist/theme.d.ts#TronTheme",
         "typescript@6.0.3/lib/lib.es5.d.ts#Readonly",
         "typescript@6.0.3/lib/lib.es5.d.ts#Record"
+      ]
+    },
+    "@nyc-tron/core/dist/theme.d.ts#themeMotion": {
+      "signatures": [
+        "export declare function themeMotion(theme?: Pick<TronTheme, \"motion\"> | null): TronResolvedMotion;"
+      ],
+      "references": [
+        "@nyc-tron/core/dist/theme.d.ts#TronResolvedMotion",
+        "@nyc-tron/core/dist/theme.d.ts#TronTheme",
+        "typescript@6.0.3/lib/lib.es5.d.ts#Pick"
       ]
     },
     "@nyc-tron/core/dist/theme.d.ts#validateTheme": {
@@ -20152,14 +20303,6 @@
         "@types/react@19.3.0/index.d.ts#React.ReactNode"
       ]
     },
-    "@nyc-tron/ui/dist/components/theme/TronThemeProvider.shared.d.ts#useTronTheme": {
-      "signatures": [
-        "export declare function useTronTheme(): TronThemeContextValue | null;"
-      ],
-      "references": [
-        "@nyc-tron/ui/dist/components/theme/TronThemeProvider.types.d.ts#TronThemeContextValue"
-      ]
-    },
     "@nyc-tron/ui/dist/components/theme/TronThemeProvider.types.d.ts#TronThemeContextValue": {
       "signatures": [
         "export interface TronThemeContextValue {\n    readonly theme: TronTheme;\n    readonly colorScheme: TronResolvedColorScheme;\n    readonly variables: Readonly<Record<string, string>>;\n}"
@@ -20190,6 +20333,14 @@
         "@types/react@19.3.0/index.d.ts#$module",
         "@types/react@19.3.0/index.d.ts#React.JSX",
         "@types/react@19.3.0/index.d.ts#React.JSX.Element"
+      ]
+    },
+    "@nyc-tron/ui/dist/components/theme/theme-context.d.ts#useTronTheme": {
+      "signatures": [
+        "export declare function useTronTheme(): TronThemeContextValue | null;"
+      ],
+      "references": [
+        "@nyc-tron/ui/dist/components/theme/TronThemeProvider.types.d.ts#TronThemeContextValue"
       ]
     },
     "@nyc-tron/ui/dist/components/theme/theme-provider-model.d.ts#TronColorSchemePreference": {
