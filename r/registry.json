@@ -1874,6 +1874,42 @@
       }
     },
     {
+      "name": "feedback/StorageStatus",
+      "type": "registry:ui",
+      "title": "StorageStatus",
+      "description": "React Native source for @nyc-tron/ui/components/feedback/StorageStatus.",
+      "categories": [
+        "general components"
+      ],
+      "registryDependencies": [
+        "@nyc-tron/Button",
+        "@nyc-tron/feedback/Banner",
+        "@nyc-tron/styles"
+      ],
+      "files": [
+        {
+          "path": "tooling/registry/stage/packages/ui/src/components/feedback/StorageStatus.tsx",
+          "type": "registry:ui",
+          "target": "@components/nyc-tron/ui/components/feedback/StorageStatus.tsx"
+        }
+      ],
+      "meta": {
+        "package": "@nyc-tron/ui",
+        "subpath": "@nyc-tron/ui/components/feedback/StorageStatus",
+        "exports": [
+          "StorageNoun",
+          "StorageStatus",
+          "StorageStatusProps",
+          "deletePromptCopy",
+          "remainingLabel"
+        ],
+        "packageDocs": "llms/ui-feedback.txt",
+        "peers": {
+          "react-native": ">=0.88.0"
+        }
+      }
+    },
+    {
       "name": "feedback/Toast",
       "type": "registry:ui",
       "title": "Toast",

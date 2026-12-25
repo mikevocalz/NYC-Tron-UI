@@ -3,10 +3,10 @@
   "verification": {
     "path": "website/generated/verification.json"
   },
-  "manifestSha256": "3e058f552bc16e878560796e90159dfa0be33f40574e7364c06d7c3c45a2d8a1",
+  "manifestSha256": "5fb8269cc179f205b5908b9d15b5ccf72b2f99eef43b83278cdf4440868a643c",
   "ownerConfirmation": "confirmed",
   "source": "website/src/App.tsx",
-  "componentCount": 217,
+  "componentCount": 218,
   "components": [
     {
       "id": "@nyc-tron/expo-controls#NativeDropdown",
@@ -2979,6 +2979,34 @@
       "dataSha256": "e92013f9a662fcd0d45a6a1882e576f7da47a14224739f9b9060e9c20bd37682",
       "pageSourceSha256": "79839a3811dc064487aba34841b3b57772bfd04f28af27f655ceae168dc8d7cd",
       "exampleSha256": "e61cd76dfc7594e8091dff2037f14d4b225aec426cf4e64e45314fce266aeb4d",
+      "exampleStatus": "platform example; runtime verification pending",
+      "unresolvedExampleProps": []
+    },
+    {
+      "id": "@nyc-tron/ui/components/feedback/StorageStatus#StorageStatus",
+      "importPath": "@nyc-tron/ui/components/feedback/StorageStatus",
+      "symbol": "StorageStatus",
+      "route": "/components/ui-storagestatus-7bf7113bc2/",
+      "page": "website/dist/components/ui-storagestatus-7bf7113bc2/index.html",
+      "pageSource": "website/src/App.tsx",
+      "data": "website/dist/data/components/ui-storagestatus-7bf7113bc2.json",
+      "propsSources": [
+        {
+          "snapshot": "docs/api-signatures.json",
+          "declaration": "@nyc-tron/ui/dist/components/feedback/StorageStatus.d.ts#StorageStatus"
+        }
+      ],
+      "accessibilityNotes": [
+        "Provide a meaningful accessible name for interactive content. Preserve focus order, text scaling and reduced-motion preferences.",
+        "The platform table records measured support, not screen-reader speech or physical input acceptance."
+      ],
+      "stability": "preview",
+      "proposedStability": "preview",
+      "example": "website/generated/examples/ui-storagestatus-7bf7113bc2.tsx",
+      "pageSha256": "fa855b4724f994fb740916cfbb825d24d55163810de7aa9d86d85485b1ed1f36",
+      "dataSha256": "287d29f74b2fd587433371743f7d3aa7eaf4c3968290d6971cb347a6207a909f",
+      "pageSourceSha256": "79839a3811dc064487aba34841b3b57772bfd04f28af27f655ceae168dc8d7cd",
+      "exampleSha256": "ac9e2e6f1740ccc63d16a481be9d705d15cb06e7c96e87e5863e17e684dd2316",
       "exampleStatus": "platform example; runtime verification pending",
       "unresolvedExampleProps": []
     },

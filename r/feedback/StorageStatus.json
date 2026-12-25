@@ -1,0 +1,38 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "feedback/StorageStatus",
+  "title": "StorageStatus",
+  "description": "React Native source for @nyc-tron/ui/components/feedback/StorageStatus.",
+  "registryDependencies": [
+    "@nyc-tron/Button",
+    "@nyc-tron/feedback/Banner",
+    "@nyc-tron/styles"
+  ],
+  "files": [
+    {
+      "path": "packages/ui/src/components/feedback/StorageStatus.tsx",
+      "content": "import { Text, View } from \"react-native\";\nimport { Button } from \"@/components/nyc-tron/ui/components/Button\";\nimport { joinClasses } from \"@/components/nyc-tron/ui/components/styles\";\nimport { Banner } from \"@/components/nyc-tron/ui/components/feedback/Banner\";\n\n/** Singular and plural names for what the store holds. */\nexport interface StorageNoun { one:string; other:string }\n\nconst PHOTOS:StorageNoun={one:\"photo\",other:\"photos\"};\n\nfunction count(n:number){\n  if(!Number.isInteger(n)||n<0)throw new RangeError(\"StorageStatus remaining must be a whole number of items, 0 or more\");\n  return n;\n}\n\n/**\n * Remaining capacity in plain words. Ten or more rounds down to a multiple\n * of ten after \"About\", so the estimate never promises space that isn't\n * there; under ten is exact. 0 reads \"Storage full\".\n */\nexport function remainingLabel(remaining:number,noun:StorageNoun=PHOTOS):string{\n  const n=count(remaining);\n  if(n===0)return \"Storage full\";\n  if(n<10)return `${n} ${n===1?noun.one:noun.other} left`;\n  return `About ${Math.floor(n/10)*10} ${noun.other} left`;\n}\n\n/**\n * Copy for the delete confirmation in Camera and Photos. Both apps write to\n * one store, so the body says the space is shared and where deleted items go.\n */\nexport function deletePromptCopy(selected:number,noun:StorageNoun=PHOTOS){\n  const n=count(selected);\n  if(n===0)throw new RangeError(\"deletePromptCopy needs at least one item\");\n  const what=n===1?`this ${noun.one}`:`${n} ${noun.other}`;\n  return {\n    title:`Delete ${what}?`,\n    body:`Camera and Photos share the same storage. Deleted ${noun.other} go to Recently Deleted and are cleared first when space runs out.`,\n    confirm:n===1?`Delete ${noun.one}`:`Delete ${noun.other}`,\n    cancel:n===1?`Keep ${noun.one}`:`Keep ${noun.other}`,\n  };\n}\n\n/** Props for {@linkcode StorageStatus}. */\nexport interface StorageStatusProps {\n  /** Items that still fit, from the store. 0 shows the full state. */\n  remaining:number;\n  /** Opens the screen where the person deletes items. Shown in the full state. */\n  onDeleteItems:()=>void;\n  /**\n   * Opens Recently Deleted. Pass it only while that folder holds something;\n   * a store that clears trashed items before refusing has nothing to show there.\n   */\n  onOpenRecentlyDeleted?:()=>void;\n  noun?:StorageNoun;\n  className?:string;\n  testID?:string;\n}\n\n/**\n * Remaining capacity under a shutter, and the full state when the store\n * refuses a capture. The count uses muted text and tabular figures; it\n * never turns red while there is room. Only the full state uses the danger\n * tone, with the recovery actions in the notice itself.\n */\nexport function StorageStatus({remaining,onDeleteItems,onOpenRecentlyDeleted,noun=PHOTOS,className,testID}:StorageStatusProps){\n  if(count(remaining)>0){\n    return <Text testID={testID} accessibilityLiveRegion=\"polite\"\n      {...{className:joinClasses(\"text-sm leading-5 text-text-muted tabular-nums\",className)}}>\n      {remainingLabel(remaining,noun)}\n    </Text>;\n  }\n  return <Banner testID={testID} tone=\"danger\" live=\"alert\" className={className}\n    title=\"Storage full\"\n    description={`Camera and Photos share this space. Delete ${noun.other} to take more.`}\n    action={<View {...{className:\"flex-row flex-wrap gap-2\"}}>\n      <Button title={`Delete ${noun.other}`} variant=\"primary\" size=\"sm\" onPress={onDeleteItems}/>\n      {onOpenRecentlyDeleted&&<Button title=\"Recently Deleted\" variant=\"secondary\" size=\"sm\" onPress={onOpenRecentlyDeleted}/>}\n    </View>}/>;\n}\n\n\n/*\nMIT License\n\nCopyright (c) 2026 NYC-Tron UI contributors\n\nPermission is hereby granted, free of charge, to any person obtaining a copy\nof this software and associated documentation files (the \"Software\"), to deal\nin the Software without restriction, including without limitation the rights\nto use, copy, modify, merge, publish, distribute, sublicense, and/or sell\ncopies of the Software, and to permit persons to whom the Software is\nfurnished to do so, subject to the following conditions:\n\nThe above copyright notice and this permission notice shall be included in all\ncopies or substantial portions of the Software.\n\nTHE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\nIMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,\nFITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE\nAUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER\nLIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,\nOUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE\nSOFTWARE.\n*/\n",
+      "type": "registry:ui",
+      "target": "@components/nyc-tron/ui/components/feedback/StorageStatus.tsx"
+    }
+  ],
+  "meta": {
+    "package": "@nyc-tron/ui",
+    "subpath": "@nyc-tron/ui/components/feedback/StorageStatus",
+    "exports": [
+      "StorageNoun",
+      "StorageStatus",
+      "StorageStatusProps",
+      "deletePromptCopy",
+      "remainingLabel"
+    ],
+    "packageDocs": "llms/ui-feedback.txt",
+    "peers": {
+      "react-native": ">=0.88.0"
+    }
+  },
+  "categories": [
+    "general components"
+  ],
+  "type": "registry:ui"
+}

@@ -573,6 +573,11 @@
       "react-native": "./dist/components/feedback/Banner.js",
       "default": "./dist/components/feedback/Banner.js"
     },
+    "./components/feedback/StorageStatus": {
+      "types": "./dist/components/feedback/StorageStatus.d.ts",
+      "react-native": "./dist/components/feedback/StorageStatus.js",
+      "default": "./dist/components/feedback/StorageStatus.js"
+    },
     "./components/feedback/Badge": {
       "types": "./dist/components/feedback/Badge.d.ts",
       "react-native": "./dist/components/feedback/Badge.js",

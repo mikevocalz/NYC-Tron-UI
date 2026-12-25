@@ -1,12 +1,12 @@
 {
   "schemaVersion": 1,
   "sourceCommit": "6c944e66dfe7686324aa7fca9bd95ad0db1db5ff",
-  "exportProposalSha256": "7b8caa9dff9ff9f471681cc4d26316a9014aa59c5cdcce1833c94128c553c4ec",
+  "exportProposalSha256": "67ee106867fba5c0838abda5a0cd5c81656f50c5cfa936c8a6497c8b18b1b29f",
   "summary": {
-    "exports": 217,
+    "exports": 218,
     "complete": 0,
-    "open": 217,
-    "openChecks": 2491
+    "open": 218,
+    "openChecks": 2503
   },
   "components": [
     {
@@ -9397,6 +9397,66 @@
           "evidence": [
             "docs/library/evidence.json"
           ]
+        }
+      }
+    },
+    {
+      "id": "@nyc-tron/ui/components/feedback/StorageStatus#StorageStatus",
+      "status": "open",
+      "checks": {
+        "platforms": {
+          "status": "open",
+          "reason": "One shared source; run it under the R1 Camera shutter on QNX and on iOS, Android and web before claiming support."
+        },
+        "api": {
+          "status": "open",
+          "reason": "Review remaining, onDeleteItems and onOpenRecentlyDeleted with the Camera app once MediaLibrary reports capacity."
+        },
+        "states": {
+          "status": "open",
+          "reason": "Assert the near-full and full states in a mounted host; the render test checks props only.",
+          "evidence": [
+            "packages/ui/tests/render/storage-status.render.test.mjs"
+          ]
+        },
+        "sizesAndVariants": {
+          "status": "open",
+          "reason": "Measure the full notice and its 44pt actions on the R1 panel with large text."
+        },
+        "theming": {
+          "status": "open",
+          "reason": "Measure muted text and danger notice contrast in light, dark and high contrast."
+        },
+        "accessibility": {
+          "status": "open",
+          "reason": "Verify the polite count updates and the assertive full notice with a screen reader."
+        },
+        "composition": {
+          "status": "open",
+          "reason": "Check the notice over the viewfinder canvas next to the shutter."
+        },
+        "spatial": {
+          "status": "open",
+          "reason": "No run under a v2 spatial provider."
+        },
+        "tests": {
+          "status": "open",
+          "reason": "Mocked-render test covers the count wording, near-full and full states and the delete prompt copy; no mounted host run.",
+          "evidence": [
+            "packages/ui/tests/render/storage-status.render.test.mjs"
+          ]
+        },
+        "docs": {
+          "status": "open",
+          "reason": "Collect the published documentation verification receipt for this export."
+        },
+        "kitchenSink": {
+          "status": "open",
+          "reason": "Add near-full and full fixtures and capture their interaction results."
+        },
+        "evidence": {
+          "status": "open",
+          "reason": "Collect platform-specific evidence for this preview export."
         }
       }
     },

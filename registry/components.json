@@ -14,7 +14,7 @@
   "inputs": [
     {
       "path": "docs/library/components.json",
-      "sha256": "3e058f552bc16e878560796e90159dfa0be33f40574e7364c06d7c3c45a2d8a1"
+      "sha256": "5fb8269cc179f205b5908b9d15b5ccf72b2f99eef43b83278cdf4440868a643c"
     }
   ],
   "ownerConfirmation": "confirmed",
@@ -63,11 +63,11 @@
     }
   },
   "summary": {
-    "componentCount": 217,
-    "preferredImportCount": 204,
+    "componentCount": 218,
+    "preferredImportCount": 205,
     "groupCount": 23,
     "proposedStable": 10,
-    "proposedPreview": 207
+    "proposedPreview": 208
   },
   "guides": [
     {
@@ -485,8 +485,8 @@
         "general components"
       ],
       "docs": "llms/ui-feedback.txt",
-      "count": 14,
-      "preferredCount": 14,
+      "count": 15,
+      "preferredCount": 15,
       "symbols": [
         "Badge",
         "Banner",
@@ -499,6 +499,7 @@
         "ProgressBar",
         "Spinner",
         "StatusDot",
+        "StorageStatus",
         "Toast",
         "ToastProvider",
         "ToastViewport"
@@ -12548,6 +12549,93 @@
       ],
       "declarationIdentities": [
         "@nyc-tron/ui/dist/components/feedback/StatusDot.d.ts#StatusDot"
+      ]
+    },
+    {
+      "name": "ui-storagestatus-7bf7113bc2",
+      "id": "@nyc-tron/ui/components/feedback/StorageStatus#StorageStatus",
+      "title": "StorageStatus",
+      "symbol": "StorageStatus",
+      "description": "StorageStatus is a general component exported by @nyc-tron/ui. Its public contract is shown below; the consuming app owns its appearance and state.",
+      "package": "@nyc-tron/ui",
+      "importPath": "@nyc-tron/ui/components/feedback/StorageStatus",
+      "import": "import { StorageStatus } from \"@nyc-tron/ui/components/feedback/StorageStatus\";",
+      "preferred": true,
+      "preferredId": null,
+      "aliases": [],
+      "category": "general components",
+      "group": "ui-feedback",
+      "docs": "llms/ui-feedback.txt",
+      "stability": {
+        "label": "preview",
+        "proposed": "preview",
+        "ownerConfirmation": "confirmed",
+        "reason": "v2-only export starts in preview under the v2 completion brief."
+      },
+      "platforms": {
+        "ios": "not verified",
+        "android": "not verified",
+        "web": "not verified",
+        "macos": "not verified",
+        "windows": "not verified",
+        "visionos": "not verified",
+        "quest": "not verified",
+        "pico": "not verified"
+      },
+      "platformEvidence": [],
+      "props": [
+        {
+          "name": "className",
+          "type": "string | undefined",
+          "required": false
+        },
+        {
+          "name": "noun",
+          "type": "StorageNoun | undefined",
+          "required": false
+        },
+        {
+          "name": "onDeleteItems",
+          "type": "() => void",
+          "required": true
+        },
+        {
+          "name": "onOpenRecentlyDeleted",
+          "type": "(() => void) | undefined",
+          "required": false
+        },
+        {
+          "name": "remaining",
+          "type": "number",
+          "required": true
+        },
+        {
+          "name": "testID",
+          "type": "string | undefined",
+          "required": false
+        }
+      ],
+      "propsFrom": "./dist/components/feedback/StorageStatus.d.ts",
+      "inheritedProps": {
+        "count": 0,
+        "from": [],
+        "sources": []
+      },
+      "otherContracts": [],
+      "signatures": [
+        "export declare function StorageStatus({ remaining, onDeleteItems, onOpenRecentlyDeleted, noun, className, testID }: StorageStatusProps): import(\"react\").JSX.Element;"
+      ],
+      "example": {
+        "status": "platform example; runtime verification pending",
+        "code": "import * as React from \"react\";\nimport { Text } from \"react-native\";\nimport { StorageStatus as Component } from \"@nyc-tron/ui/components/feedback/StorageStatus\";\n\n// Minimal controlled data. Connect callbacks to your app's Zustand store.\nconst props = {\n    \"onDeleteItems\": () => {},\n    \"remaining\": 1,\n} satisfies React.ComponentProps<typeof Component>;\n\nexport default function Example() {\n  return <Component {...props} />;\n}\n",
+        "limitations": []
+      },
+      "accessibility": [
+        "Provide a meaningful accessible name for interactive content. Preserve focus order, text scaling and reduced-motion preferences.",
+        "The platform table records measured support, not screen-reader speech or physical input acceptance."
+      ],
+      "declarationIdentities": [
+        "@nyc-tron/ui/dist/components/feedback/StorageStatus.d.ts#StorageStatus"
       ]
     },
     {

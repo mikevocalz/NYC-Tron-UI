@@ -4840,6 +4840,33 @@
           }
         }
       ],
+      "./components/feedback/StorageStatus": [
+        {
+          "target": "./dist/components/feedback/StorageStatus.d.ts",
+          "conditions": {
+            "types": "./dist/components/feedback/StorageStatus.d.ts",
+            "react-native": "./dist/components/feedback/StorageStatus.js",
+            "default": "./dist/components/feedback/StorageStatus.js"
+          },
+          "symbols": {
+            "StorageNoun": [
+              "@nyc-tron/ui/dist/components/feedback/StorageStatus.d.ts#StorageNoun"
+            ],
+            "StorageStatus": [
+              "@nyc-tron/ui/dist/components/feedback/StorageStatus.d.ts#StorageStatus"
+            ],
+            "StorageStatusProps": [
+              "@nyc-tron/ui/dist/components/feedback/StorageStatus.d.ts#StorageStatusProps"
+            ],
+            "deletePromptCopy": [
+              "@nyc-tron/ui/dist/components/feedback/StorageStatus.d.ts#deletePromptCopy"
+            ],
+            "remainingLabel": [
+              "@nyc-tron/ui/dist/components/feedback/StorageStatus.d.ts#remainingLabel"
+            ]
+          }
+        }
+      ],
       "./components/feedback/Toast": [
         {
           "target": "./dist/components/feedback/Toast.web.d.ts",
@@ -14746,6 +14773,47 @@
         "export type StatusDotTone = \"neutral\" | \"info\" | \"success\" | \"danger\" | \"accent\" | \"ink\";"
       ],
       "references": []
+    },
+    "@nyc-tron/ui/dist/components/feedback/StorageStatus.d.ts#StorageNoun": {
+      "signatures": [
+        "export interface StorageNoun {\n    one: string;\n    other: string;\n}"
+      ],
+      "references": []
+    },
+    "@nyc-tron/ui/dist/components/feedback/StorageStatus.d.ts#StorageStatus": {
+      "signatures": [
+        "export declare function StorageStatus({ remaining, onDeleteItems, onOpenRecentlyDeleted, noun, className, testID }: StorageStatusProps): import(\"react\").JSX.Element;"
+      ],
+      "references": [
+        "@nyc-tron/ui/dist/components/feedback/StorageStatus.d.ts#StorageStatusProps",
+        "@types/react@19.3.0/index.d.ts#$module",
+        "@types/react@19.3.0/index.d.ts#React.JSX",
+        "@types/react@19.3.0/index.d.ts#React.JSX.Element"
+      ]
+    },
+    "@nyc-tron/ui/dist/components/feedback/StorageStatus.d.ts#StorageStatusProps": {
+      "signatures": [
+        "export interface StorageStatusProps {\n    remaining: number;\n    onDeleteItems: () => void;\n    onOpenRecentlyDeleted?: () => void;\n    noun?: StorageNoun;\n    className?: string;\n    testID?: string;\n}"
+      ],
+      "references": [
+        "@nyc-tron/ui/dist/components/feedback/StorageStatus.d.ts#StorageNoun"
+      ]
+    },
+    "@nyc-tron/ui/dist/components/feedback/StorageStatus.d.ts#deletePromptCopy": {
+      "signatures": [
+        "export declare function deletePromptCopy(selected: number, noun?: StorageNoun): {\n    title: string;\n    body: string;\n    confirm: string;\n    cancel: string;\n};"
+      ],
+      "references": [
+        "@nyc-tron/ui/dist/components/feedback/StorageStatus.d.ts#StorageNoun"
+      ]
+    },
+    "@nyc-tron/ui/dist/components/feedback/StorageStatus.d.ts#remainingLabel": {
+      "signatures": [
+        "export declare function remainingLabel(remaining: number, noun?: StorageNoun): string;"
+      ],
+      "references": [
+        "@nyc-tron/ui/dist/components/feedback/StorageStatus.d.ts#StorageNoun"
+      ]
     },
     "@nyc-tron/ui/dist/components/feedback/Toast.shared.d.ts#Toast": {
       "signatures": [

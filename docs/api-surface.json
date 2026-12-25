@@ -163,6 +163,7 @@
     "./components/feedback/ProgressBar",
     "./components/feedback/Spinner",
     "./components/feedback/StatusDot",
+    "./components/feedback/StorageStatus",
     "./components/feedback/Toast",
     "./components/feedback/announce",
     "./components/files/DropZone",

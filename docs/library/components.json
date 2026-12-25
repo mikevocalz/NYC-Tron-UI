@@ -50,7 +50,7 @@
   "inputs": [
     {
       "path": "docs/api-signatures.json",
-      "sha256": "b1a1468db53303c4339303d2483a4a24c860ac259f064e49c6ac2b3904734e8d"
+      "sha256": "be8e41bf5b025f54a92848e17e2bb9fa7d386ec719b263ba0822e965fb1e4740"
     },
     {
       "path": "docs/api-signatures-windows.json",
@@ -62,7 +62,7 @@
     },
     {
       "path": "docs/api-surface.json",
-      "sha256": "78d0a63912d20403711ece331fc82f307f7227aeaf04c0c771b9a2afdd9cf45e"
+      "sha256": "25ce0464f9de26da36d3e8383da3651fbf2c7ba03a452006352151374db45ff9"
     },
     {
       "path": "docs/desktop-support.json",
@@ -71,11 +71,11 @@
   ],
   "summary": {
     "packageCount": 21,
-    "publicSymbolExportCount": 1899,
-    "componentCount": 217,
-    "declarationIdentityCount": 195,
+    "publicSymbolExportCount": 1904,
+    "componentCount": 218,
+    "declarationIdentityCount": 196,
     "proposedStable": 10,
-    "proposedPreview": 207,
+    "proposedPreview": 208,
     "proposedStableIdentityCount": 5
   },
   "packages": [
@@ -189,8 +189,8 @@
     },
     {
       "package": "@nyc-tron/ui",
-      "exportCount": 169,
-      "componentExposureCount": 156,
+      "exportCount": 170,
+      "componentExposureCount": 157,
       "snapshot": "docs/api-signatures.json"
     },
     {
@@ -6563,6 +6563,62 @@
         {
           "path": "docs/api-signatures.json",
           "declaration": "@nyc-tron/ui/dist/components/feedback/StatusDot.d.ts#StatusDot",
+          "kind": "public declaration snapshot; not runtime acceptance"
+        }
+      ]
+    },
+    {
+      "id": "@nyc-tron/ui/components/feedback/StorageStatus#StorageStatus",
+      "package": "@nyc-tron/ui",
+      "importPath": "@nyc-tron/ui/components/feedback/StorageStatus",
+      "subpath": "./components/feedback/StorageStatus",
+      "symbol": "StorageStatus",
+      "category": "general components",
+      "stability": "preview",
+      "proposedStability": "preview",
+      "ownerConfirmation": "confirmed",
+      "stabilityReason": "v2-only export starts in preview under the v2 completion brief.",
+      "declarationIdentities": [
+        "@nyc-tron/ui/dist/components/feedback/StorageStatus.d.ts#StorageStatus"
+      ],
+      "variants": [
+        {
+          "target": "./dist/components/feedback/StorageStatus.d.ts",
+          "snapshot": "docs/api-signatures.json",
+          "declarationIdentity": "@nyc-tron/ui/dist/components/feedback/StorageStatus.d.ts#StorageStatus"
+        }
+      ],
+      "aliases": [],
+      "platforms": {
+        "ios": {
+          "status": "not verified"
+        },
+        "android": {
+          "status": "not verified"
+        },
+        "web": {
+          "status": "not verified"
+        },
+        "macos": {
+          "status": "not verified"
+        },
+        "windows": {
+          "status": "not verified"
+        },
+        "visionos": {
+          "status": "not verified"
+        },
+        "quest": {
+          "status": "not verified"
+        },
+        "pico": {
+          "status": "not verified"
+        }
+      },
+      "evidence": [
+        {
+          "path": "docs/api-signatures.json",
+          "declaration": "@nyc-tron/ui/dist/components/feedback/StorageStatus.d.ts#StorageStatus",
           "kind": "public declaration snapshot; not runtime acceptance"
         }
       ]
@@ -19248,6 +19304,34 @@
       ]
     },
     {
+      "declarationIdentity": "@nyc-tron/ui/dist/components/feedback/StorageStatus.d.ts#StorageNoun",
+      "reason": "type-only declaration",
+      "exports": [
+        "@nyc-tron/ui/components/feedback/StorageStatus#StorageNoun"
+      ]
+    },
+    {
+      "declarationIdentity": "@nyc-tron/ui/dist/components/feedback/StorageStatus.d.ts#StorageStatusProps",
+      "reason": "type-only declaration",
+      "exports": [
+        "@nyc-tron/ui/components/feedback/StorageStatus#StorageStatusProps"
+      ]
+    },
+    {
+      "declarationIdentity": "@nyc-tron/ui/dist/components/feedback/StorageStatus.d.ts#deletePromptCopy",
+      "reason": "callable model/helper with a non-React return type",
+      "exports": [
+        "@nyc-tron/ui/components/feedback/StorageStatus#deletePromptCopy"
+      ]
+    },
+    {
+      "declarationIdentity": "@nyc-tron/ui/dist/components/feedback/StorageStatus.d.ts#remainingLabel",
+      "reason": "callable model/helper with a non-React return type",
+      "exports": [
+        "@nyc-tron/ui/components/feedback/StorageStatus#remainingLabel"
+      ]
+    },
+    {
       "declarationIdentity": "@nyc-tron/ui/dist/components/feedback/Toast.shared.d.ts#useToast",
       "reason": "callable model/helper with a non-React return type",
       "exports": [
@@ -23173,7 +23257,7 @@
   "stabilityReview": {
     "reviewer": "mikevocalz",
     "decision": "Owner delegated the readiness judgement in a Claude session on 2026-12-09 ('Look at it and if you feel its reqdy than yea'); independent review at f3cf985 found Button, Card and TextField ready and NavigationRail and NavigationShell not ready; recorded in the pull request that adds this file's confirmation",
-    "proposalSha256": "7b8caa9dff9ff9f471681cc4d26316a9014aa59c5cdcce1833c94128c553c4ec",
+    "proposalSha256": "67ee106867fba5c0838abda5a0cd5c81656f50c5cfa936c8a6497c8b18b1b29f",
     "inheritedProposalSha256": "15985e10df57473baba5460c56285cd473a90674c145dcbfa119446fd753a7a9"
   }
 }
