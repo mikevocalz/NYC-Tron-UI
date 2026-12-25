@@ -5,7 +5,7 @@ import { spawnSync } from 'node:child_process';
 import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { declarationClassifier, generateLibraryManifest, isMainModule, loadCompiler, matchesGeneratedJson, packageDirectories, sourceFingerprint } from '../library-components.mjs';
+import { declarationClassifier, generateLibraryManifest, qtHostEntry, isMainModule, loadCompiler, matchesGeneratedJson, packageDirectories, sourceFingerprint } from '../library-components.mjs';
 import { workspacePackageNames } from '../workspace-pack-artifact.mjs';
 import { generateCrossReference, movedImports } from '../library-cross-reference.mjs';
 const root = resolve(fileURLToPath(new URL('../..', import.meta.url)));
@@ -255,4 +255,31 @@ test('both CLIs run and reject drift when invoked through a symlink or Windows j
     assert.notEqual(lookupDrift.status, 0);
     assert.match(lookupDrift.stderr, /Cross-reference differs/);
   } finally { rmSync(temp, { recursive: true, force: true }); }
+});
+
+test('QNX and Marathon status names the file each host loads, and a missing file fails the inventory', () => {
+  const m = manifest();
+  for (const c of m.components) for (const host of ['qnx', 'marathon']) {
+    const p = c.platforms[host];
+    assert.equal(p.status, 'not verified', 'no Qt host measurement is recorded: ' + c.id);
+    assert.ok(p.entries.length, c.id);
+    for (const e of p.entries) assert.ok(readFileSync(join(root, e.file)), e.file);
+  }
+  const sheet = m.components.find(c => c.id === '@nyc-tron/ui/components/overlays/Sheet#Sheet');
+  assert.deepEqual(sheet.platforms.qnx.entries, [{ exposure: sheet.id, condition: 'qnx', file: 'packages/ui/src/components/overlays/Sheet.qnx.tsx', build: 'qnx' }]);
+
+  const fixture = mkdtempSync(join(tmpdir(), 'qt-entry-'));
+  try {
+    const owner = { directory: join(fixture, 'packages/x'), manifest: { exports: {
+      './a': { types: './dist/a.d.ts', marathon: './dist/a.kit.js', qnx: './dist/a.qnx.js', 'react-native': './dist/a.native.js', default: './dist/a.js' },
+      './b': { 'react-native': './dist/b.js', default: './dist/b.js' },
+    } } };
+    mkdirSync(join(owner.directory, 'src'), { recursive: true });
+    writeFileSync(join(owner.directory, 'src/a.kit.tsx'), '');
+    writeFileSync(join(owner.directory, 'src/b.ts'), '');
+    const exposure = subpath => ({ importPath: 'x' + subpath.slice(1), subpath });
+    assert.deepEqual(qtHostEntry('marathon', exposure('./a'), owner, fixture), { condition: 'marathon', file: 'packages/x/src/a.kit.tsx', build: 'kit' });
+    assert.deepEqual(qtHostEntry('qnx', exposure('./b'), owner, fixture), { condition: 'react-native', file: 'packages/x/src/b.ts', build: 'shared' });
+    assert.throws(() => qtHostEntry('qnx', exposure('./a'), owner, fixture), /no source file packages\/x\/src\/a\.qnx/);
+  } finally { rmSync(fixture, { recursive: true, force: true }); }
 });
