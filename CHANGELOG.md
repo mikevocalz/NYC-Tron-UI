@@ -9,6 +9,7 @@ version per tag.
 
 ### 2.0.0 under review
 
+- Add `ToggleChip` to `data/FilterBar`: an on/off filter chip with a check mark, the toggle button role and a 44pt target.
 - Keep keyboard focus on the Select trigger while scrolling the active option into view.
 - Clip overlapping separating folds and keep the Inspector clear of nested hinges.
 - Check installed spatial exports in four resolution modes and run Expo 59 qualification alongside the default Expo 58 host.

@@ -4379,6 +4379,12 @@
             ],
             "FilterChipProps": [
               "@nyc-tron/ui/dist/components/data/FilterBar.d.ts#FilterChipProps"
+            ],
+            "ToggleChip": [
+              "@nyc-tron/ui/dist/components/data/FilterBar.d.ts#ToggleChip"
+            ],
+            "ToggleChipProps": [
+              "@nyc-tron/ui/dist/components/data/FilterBar.d.ts#ToggleChipProps"
             ]
           }
         }
@@ -14095,6 +14101,23 @@
     "@nyc-tron/ui/dist/components/data/FilterBar.d.ts#FilterChipProps": {
       "signatures": [
         "export interface FilterChipProps {\n    label: string;\n    value: string;\n    onRemove: () => void;\n    removeLabel?: string;\n    disabled?: boolean;\n    className?: string;\n    testID?: string;\n}"
+      ],
+      "references": []
+    },
+    "@nyc-tron/ui/dist/components/data/FilterBar.d.ts#ToggleChip": {
+      "signatures": [
+        "export declare function ToggleChip({ label, selected, onSelectedChange, disabled, className, testID }: ToggleChipProps): import(\"react\").JSX.Element;"
+      ],
+      "references": [
+        "@nyc-tron/ui/dist/components/data/FilterBar.d.ts#ToggleChipProps",
+        "@types/react@19.3.0/index.d.ts#$module",
+        "@types/react@19.3.0/index.d.ts#React.JSX",
+        "@types/react@19.3.0/index.d.ts#React.JSX.Element"
+      ]
+    },
+    "@nyc-tron/ui/dist/components/data/FilterBar.d.ts#ToggleChipProps": {
+      "signatures": [
+        "export interface ToggleChipProps {\n    label: string;\n    selected: boolean;\n    onSelectedChange: (selected: boolean) => void;\n    disabled?: boolean;\n    className?: string;\n    testID?: string;\n}"
       ],
       "references": []
     },
