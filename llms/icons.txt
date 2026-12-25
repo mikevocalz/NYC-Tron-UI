@@ -13,7 +13,7 @@ import { ForgeIcon } from "@nyc-tron/icons/native";
 - Id: `@nyc-tron/icons/native#ForgeIcon`
 - Package: `@nyc-tron/icons`; category: general components
 - Stability: preview (owner-confirmed)
-- Platforms: not verified: ios, android, web, macos, windows, visionos, quest, pico
+- Platforms: not verified: ios, android, web, macos, windows, visionos, quest, pico, qnx, marathon
 - Also exported as: `@nyc-tron/icons/native#TronIcon`, `@nyc-tron/icons/web#ForgeIcon`, `@nyc-tron/icons/web#TronIcon`
 
 Props:
@@ -67,7 +67,7 @@ import { ForgeIconButton } from "@nyc-tron/icons/native";
 - Id: `@nyc-tron/icons/native#ForgeIconButton`
 - Package: `@nyc-tron/icons`; category: general components
 - Stability: preview (owner-confirmed)
-- Platforms: not verified: ios, android, web, macos, windows, visionos, quest, pico
+- Platforms: not verified: ios, android, web, macos, windows, visionos, quest, pico, qnx, marathon
 - Also exported as: `@nyc-tron/icons/native#TronIconButton`, `@nyc-tron/icons/web#ForgeIconButton`, `@nyc-tron/icons/web#TronIconButton`
 
 Props:
@@ -126,7 +126,7 @@ import { TronIcon } from "@nyc-tron/icons/native";
 - Id: `@nyc-tron/icons/native#TronIcon`
 - Package: `@nyc-tron/icons`; category: general components
 - Stability: preview (owner-confirmed)
-- Platforms: not verified: ios, android, web, macos, windows, visionos, quest, pico
+- Platforms: not verified: ios, android, web, macos, windows, visionos, quest, pico, qnx, marathon
 - Also exported as: `@nyc-tron/icons/native#ForgeIcon`, `@nyc-tron/icons/web#ForgeIcon`, `@nyc-tron/icons/web#TronIcon`
 
 Props:
@@ -180,7 +180,7 @@ import { TronIconButton } from "@nyc-tron/icons/native";
 - Id: `@nyc-tron/icons/native#TronIconButton`
 - Package: `@nyc-tron/icons`; category: general components
 - Stability: preview (owner-confirmed)
-- Platforms: not verified: ios, android, web, macos, windows, visionos, quest, pico
+- Platforms: not verified: ios, android, web, macos, windows, visionos, quest, pico, qnx, marathon
 - Also exported as: `@nyc-tron/icons/native#ForgeIconButton`, `@nyc-tron/icons/web#ForgeIconButton`, `@nyc-tron/icons/web#TronIconButton`
 
 Props:
@@ -239,7 +239,7 @@ import { ForgeIcon } from "@nyc-tron/icons/web";
 - Id: `@nyc-tron/icons/web#ForgeIcon`
 - Package: `@nyc-tron/icons`; category: general components
 - Stability: preview (owner-confirmed)
-- Platforms: not verified: ios, android, web, macos, windows, visionos, quest, pico
+- Platforms: not verified: ios, android, web, macos, windows, visionos, quest, pico, qnx, marathon
 - Also exported as: `@nyc-tron/icons/native#ForgeIcon`, `@nyc-tron/icons/native#TronIcon`, `@nyc-tron/icons/web#TronIcon`
 
 Props:
@@ -293,7 +293,7 @@ import { ForgeIconButton } from "@nyc-tron/icons/web";
 - Id: `@nyc-tron/icons/web#ForgeIconButton`
 - Package: `@nyc-tron/icons`; category: general components
 - Stability: preview (owner-confirmed)
-- Platforms: not verified: ios, android, web, macos, windows, visionos, quest, pico
+- Platforms: not verified: ios, android, web, macos, windows, visionos, quest, pico, qnx, marathon
 - Also exported as: `@nyc-tron/icons/native#ForgeIconButton`, `@nyc-tron/icons/native#TronIconButton`, `@nyc-tron/icons/web#TronIconButton`
 
 Props:
@@ -352,7 +352,7 @@ import { TronIcon } from "@nyc-tron/icons/web";
 - Id: `@nyc-tron/icons/web#TronIcon`
 - Package: `@nyc-tron/icons`; category: general components
 - Stability: preview (owner-confirmed)
-- Platforms: not verified: ios, android, web, macos, windows, visionos, quest, pico
+- Platforms: not verified: ios, android, web, macos, windows, visionos, quest, pico, qnx, marathon
 - Also exported as: `@nyc-tron/icons/native#ForgeIcon`, `@nyc-tron/icons/native#TronIcon`, `@nyc-tron/icons/web#ForgeIcon`
 
 Props:
@@ -406,7 +406,7 @@ import { TronIconButton } from "@nyc-tron/icons/web";
 - Id: `@nyc-tron/icons/web#TronIconButton`
 - Package: `@nyc-tron/icons`; category: general components
 - Stability: preview (owner-confirmed)
-- Platforms: not verified: ios, android, web, macos, windows, visionos, quest, pico
+- Platforms: not verified: ios, android, web, macos, windows, visionos, quest, pico, qnx, marathon
 - Also exported as: `@nyc-tron/icons/native#ForgeIconButton`, `@nyc-tron/icons/native#TronIconButton`, `@nyc-tron/icons/web#ForgeIconButton`
 
 Props:

@@ -3,7 +3,7 @@
 import { createHash } from 'node:crypto';
 import { existsSync, readFileSync, readdirSync, mkdirSync, realpathSync, writeFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
-import { dirname, join, resolve } from 'node:path';
+import { dirname, join, relative, resolve, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
@@ -135,7 +135,34 @@ export function packageDirectories(rootDir) {
     .concat([join(base, 'windows-fluent/rnw-fabric'), join(base, 'macos-appkit/spark')]).sort(compare);
 }
 
-function platforms(exposures, desktop) {
+const QT_HOSTS = ['qnx', 'marathon'];
+const BUILD_KINDS = [['.qnx.', 'qnx'], ['.kit.', 'kit'], ['.web.', 'web'], ['.native.', 'native'], ['.ios.', 'ios'], ['.android.', 'android']];
+
+/**
+ * The file a Qt host loads for one export: the first condition in the
+ * export's own key order that the host matches (its name, then
+ * `react-native`, then `default`), mapped from dist back to the source file,
+ * which must exist. `build` names the fork (qnx, kit, web, native) or
+ * `shared` for a single-file component.
+ */
+export function qtHostEntry(host, exposure, owner, rootDir = root) {
+  let conditions = owner.manifest.exports[exposure.subpath], condition = null;
+  while (conditions && typeof conditions === 'object') {
+    const key = Object.keys(conditions).find(k => k === host || k === 'react-native' || k === 'default');
+    if (!key) fail(exposure.importPath + ' has no condition a ' + host + ' host resolves');
+    condition = condition ?? key;
+    conditions = conditions[key];
+  }
+  if (typeof conditions !== 'string' || !/^\.\/(?:dist|src)\/.+\.(?:js|ts|tsx)$/u.test(conditions)) fail('unexpected ' + host + ' export target for ' + exposure.importPath + ': ' + conditions);
+  // Built packages point at dist/*.js; a few source-only packages point at src directly.
+  const base = relative(rootDir, join(owner.directory, 'src', conditions.replace(/^\.\/(?:dist|src)\//u, '').replace(/\.(?:js|ts|tsx)$/u, ''))).split(sep).join('/');
+  const file = ['.tsx', '.ts', '.jsx', '.js'].map(ext => base + ext).find(candidate => existsSync(join(rootDir, candidate)));
+  if (!file) fail(exposure.importPath + ' resolves to ' + conditions + ' on ' + host + ', and no source file ' + base + '.tsx, .ts, .jsx or .js exists');
+  const name = file.slice(file.lastIndexOf('/') + 1);
+  return { condition: condition ?? 'default', file, build: BUILD_KINDS.find(([part]) => name.includes(part))?.[1] ?? 'shared' };
+}
+
+function platforms(exposures, desktop, owners, rootDir) {
   const result = {};
   for (const platform of ['ios', 'android', 'web', 'macos', 'windows', 'visionos', 'quest', 'pico']) {
     const tier = ['ios', 'android', 'web'].includes(platform) ? 1 : ['macos', 'windows'].includes(platform) ? 2 : 3;
@@ -153,6 +180,12 @@ function platforms(exposures, desktop) {
     }
     const statuses = [...new Set(measurements.map(m => m.status))];
     result[platform] = { status: statuses.length === 1 ? statuses[0] : 'not verified', ...(measurements.length ? { measurements } : {}) };
+  }
+  // No QNX or Marathon measurement is recorded for any export, so both stay
+  // not verified; the entry records which file each host actually loads.
+  for (const host of QT_HOSTS) {
+    const entries = exposures.map(e => ({ exposure: e.importPath + '#' + e.symbol, ...qtHostEntry(host, e, owners.get(e.package), rootDir) }));
+    result[host] = { status: 'not verified', entries: [...new Map(entries.map(e => [JSON.stringify(e), e])).values()] };
   }
   return result;
 }
@@ -209,7 +242,7 @@ export function generateLibraryManifest({ rootDir = root, ts = loadCompiler(), s
       category: COMPONENT_CATEGORY,
       stability: null, proposedStability: stable ? 'stable' : 'preview', ownerConfirmation: 'pending',
       stabilityReason: stable ? 'Existing root UI contract proposed as the initial stable target; all individual T3 evidence and owner confirmation are still required.' : 'Shipped public component proposed as preview until its individual library evidence packet and owner-confirmed semver promise are complete.',
-      classification: entry.classification, exposures: entry.exposures, platforms: platforms(entry.exposures, desktop),
+      classification: entry.classification, exposures: entry.exposures, platforms: platforms(entry.exposures, desktop, owners, rootDir),
       evidence: [{ path: canonical.snapshot, declaration: entry.id, kind: 'public declaration snapshot; not runtime acceptance' }] };
   }).sort((a, b) => compare(a.id, b.id));
   if (!entries.length || !entries.some(e => e.proposedStability === 'stable')) fail('empty component or stable-target inventory; classification must not pass vacuously');
@@ -220,7 +253,7 @@ export function generateLibraryManifest({ rootDir = root, ts = loadCompiler(), s
       id, package: exposure.package, importPath: exposure.importPath, subpath: exposure.subpath, symbol: exposure.symbol,
       category: COMPONENT_CATEGORY,
       stability: null, proposedStability: entry.proposedStability, ownerConfirmation: 'pending', stabilityReason: entry.stabilityReason,
-      declarationIdentities: [], variants: [], aliases: [], platforms: platforms([exposure], desktop), evidence: [],
+      declarationIdentities: [], variants: [], aliases: [], platforms: platforms([exposure], desktop, owners, rootDir), evidence: [],
     });
     const component = publicEntries.get(id);
     if (component.proposedStability !== entry.proposedStability) fail('inconsistent stability proposal across declaration variants: ' + id);
@@ -252,6 +285,7 @@ export function generateLibraryManifest({ rootDir = root, ts = loadCompiler(), s
       tier1: { platforms: ['ios', 'android', 'web'], note: 'No complete T3 evidence packet is recorded by this inventory; historical receipts are not promoted to candidate acceptance.' },
       tier2: { platforms: ['macos', 'windows'], note: 'D5 measurements retain their original archive, graph and date; absent or conflicting measurements are not verified.' },
       tier3: { platforms: ['visionos', 'quest', 'pico'], note: 'Not verified for 1.0.0. Physical hardware scenarios, including pen/palm, fold postures, screen-reader speech and multi-display, remain not verified.' },
+      qtHosts: { platforms: ['qnx', 'marathon'], note: 'Not verified: no QNX or Marathon measurement is recorded. Each export lists the condition, source file and fork the host resolves, and the inventory fails if that file is missing.' },
     },
     evidenceRecords: { desktopD5: { path: 'docs/desktop-support.json', provenance: desktop.evidence, archive: desktop.ui } },
     sourceFingerprintEncoding: 'SHA-256 of UTF-8 source text with CRLF normalized to LF; not archive bytes or Git blob ids',

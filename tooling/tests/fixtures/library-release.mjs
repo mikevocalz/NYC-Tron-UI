@@ -24,6 +24,8 @@ export function libraryFixture(t,{confirmed=true,label='stable',previewOne=false
   const target='./dist/Control.d.ts',conditions={types:target,default:'./dist/Control.js'};
   const packageManifest={name,private:true,version,exports:{[subpath]:conditions}};
   write('packages/'+relative+'/package.json',packageManifest);
+  // The inventory resolves each export's Qt host file back to its source.
+  write('packages/'+relative+'/src/Control.tsx','export function '+symbol+'(){return null;}\n');
   const snapshot=records[i<workspace.length?0:i===workspace.length?1:2],identity=name+'/dist/Control.d.ts#'+symbol;
   snapshot.packages[name]={[subpath]:[{target,conditions,symbols:{[symbol]:[identity]}}]};
   snapshot.declarations[identity]={signatures:['export declare function '+symbol+'(props: {}): React.JSX.Element;'],references:[]};

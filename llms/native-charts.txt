@@ -13,7 +13,7 @@ import { NativeChart } from "@nyc-tron/native-charts/NativeChart";
 - Id: `@nyc-tron/native-charts/NativeChart#NativeChart`
 - Package: `@nyc-tron/native-charts`; category: general components
 - Stability: preview (owner-confirmed)
-- Platforms: not verified: ios, android, web, macos, windows, visionos, quest, pico
+- Platforms: not verified: ios, android, web, macos, windows, visionos, quest, pico, qnx, marathon
 - Also exported as: `@nyc-tron/native-charts#NativeChart` (package root barrel; use the subpath import above)
 
 Props:
