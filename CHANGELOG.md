@@ -9,6 +9,7 @@ version per tag.
 
 ### 2.0.0 under review
 
+- Timed action toasts show the seconds left beside the action, the store gains `timeLeft(id)`, and spoken toasts name their action ("Deleted 3 photos. Undo available.").
 - Add optional easing, connected-transition, canvas and scrim theme tokens and `minTargetSize` for physical touch targets; the kit Switch and kit toasts follow the theme's motion.
 - Keep keyboard focus on the Select trigger while scrolling the active option into view.
 - Clip overlapping separating folds and keep the Inspector clear of nested hinges.

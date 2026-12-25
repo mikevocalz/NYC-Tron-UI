@@ -53,9 +53,46 @@ export function useToastSnapshot(store:ToastStore){
   return useSyncExternalStore(store.subscribe,store.getSnapshot,store.getSnapshot);
 }
 
-/** Spoken form of a toast, for platform announcements. */
-export const toastAnnouncement=(toast:Pick<ToastItem,"title"|"description">)=>
-  toast.description?`${toast.title}. ${toast.description}`:toast.title;
+/**
+ * Spoken form of a toast, for platform announcements: the title, the
+ * description, then the action ("Deleted 3 photos. Undo available.") so a
+ * screen reader user knows there is something to reach.
+ */
+export const toastAnnouncement=(toast:Pick<ToastItem,"title"|"description"|"action">)=>{
+  const text=toast.description?`${toast.title}. ${toast.description}`:toast.title;
+  return toast.action?`${text.replace(/[.!?]?$/,".")} ${toast.action.label} available.`:text;
+};
+
+// One shared one-second clock for countdowns; it runs only while one is shown.
+const secondListeners=new Set<()=>void>();
+let secondTimer:ReturnType<typeof setInterval>|undefined;
+let second=0;
+const secondClock={
+  subscribe(listener:()=>void){
+    secondListeners.add(listener);
+    secondTimer??=setInterval(()=>{second++;for(const l of [...secondListeners])l();},1000);
+    return ()=>{
+      secondListeners.delete(listener);
+      if(!secondListeners.size&&secondTimer!==undefined){clearInterval(secondTimer);secondTimer=undefined;}
+    };
+  },
+  get:()=>second,
+};
+
+/**
+ * Whole seconds left on an action toast, in tabular figures beside the
+ * action. Plain text that changes once a second, with no animation, so it is
+ * the same with reduce motion on. Hidden from screen readers: the toast was
+ * announced once, and a spoken tick every second would bury it.
+ */
+export function ToastCountdown({store,id}:{store:ToastStore;id:string}) {
+  useSyncExternalStore(secondClock.subscribe,secondClock.get,secondClock.get);
+  useToastSnapshot(store);
+  const left=store.timeLeft(id);
+  if(!Number.isFinite(left))return null;
+  return <Text accessibilityElementsHidden importantForAccessibility="no-hide-descendants" aria-hidden
+    {...{className:"text-sm leading-5 text-text-muted tabular-nums"}}>{`${Math.ceil(left/1000)}s`}</Text>;
+}
 
 const tones:Record<ToastTone,string>={
   info:"border-info bg-surface-raised",
@@ -72,7 +109,7 @@ const tones:Record<ToastTone,string>={
  * viewport's regions announce it instead.
  */
 export function Toast({
-  ref,tone="info",title,description,action,onDismiss,dismissLabel,live="status",icon,
+  ref,tone="info",title,description,action,countdown,onDismiss,dismissLabel,live="status",icon,
   className,titleClassName,descriptionClassName,actionClassName,unstyled=false,...rest
 }:ToastProps) {
   if(!title.trim())throw new TypeError("A toast needs a title in words");
@@ -88,9 +125,10 @@ export function Toast({
         <Text {...{className:joinClasses(styled&&"text-sm font-semibold leading-5 text-text",titleClassName)}}>{title}</Text>
         {description ? <Text {...{className:joinClasses(styled&&"text-sm leading-5 text-text-muted",descriptionClassName)}}>{description}</Text> : null}
         {action ? (
-          <View {...{className:joinClasses("self-start",styled&&"mt-2")}}>
+          <View {...{className:joinClasses("self-start flex-row items-center",styled&&"mt-2 gap-3")}}>
             <Button title={action.label} variant="secondary" size="sm" onPress={action.onPress}
               unstyled={unstyled} {...(actionClassName===undefined?{}:{className:actionClassName})}/>
+            {countdown}
           </View>
         ) : null}
       </View>
@@ -175,6 +213,7 @@ export function KitToastViewport({
       <Toast live="off" tone={toast.tone} title={toast.title}
         {...(toast.description===undefined?{}:{description:toast.description})}
         {...(toast.action===undefined?{}:{action:{label:toast.action.label,onPress:()=>{toast.action!.onPress();store.dismiss(toast.id);}}})}
+        {...(toast.action&&Number.isFinite(toast.duration)?{countdown:<ToastCountdown store={store} id={toast.id}/>}:{})}
         onDismiss={()=>store.dismiss(toast.id)} unstyled={unstyled}
         {...(toastClassName===undefined?{}:{className:toastClassName})}/>
     </ToastEnter>
