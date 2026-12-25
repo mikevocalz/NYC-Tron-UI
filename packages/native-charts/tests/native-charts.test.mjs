@@ -162,13 +162,15 @@ test("Android switches the model producer and Vico host together across incompat
   assert.match(keyed[1], /CartesianChartHost\([\s\S]*modelProducer = modelProducer/);
 });
 
-test("QNX resolves the Qt Quick RNSVG chart before the Expo and web entries", () => {
+test("QNX and Marathon resolve the Qt Quick RNSVG chart before the Expo and web entries", () => {
   const manifest = JSON.parse(read("package.json"));
   for (const key of [".", "./NativeChart"]) {
     const entry = manifest.exports[key];
     const conditions = Object.keys(entry).filter(key => key !== "types");
-    assert.equal(conditions[0], "qnx");
-    assert.equal(entry.qnx, key === "." ? "./dist/index.qnx.js" : "./dist/NativeChart.qnx.js");
+    assert.deepEqual(conditions.slice(0, 2), ["marathon", "qnx"]);
+    const qt = key === "." ? "./dist/index.qnx.js" : "./dist/NativeChart.qnx.js";
+    assert.equal(entry.qnx, qt);
+    assert.equal(entry.marathon, qt);
   }
   for (const peer of ["react-native-svg", "expo", "@expo/ui"]) {
     assert.equal(manifest.peerDependenciesMeta[peer].optional, true);

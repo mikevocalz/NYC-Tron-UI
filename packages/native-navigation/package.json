@@ -25,6 +25,7 @@
     },
     "./NativeNavigationRail": {
       "types": "./dist/NativeNavigationRail.native.d.ts",
+      "marathon": "./dist/NativeNavigationRail.qnx.js",
       "qnx": "./dist/NativeNavigationRail.qnx.js",
       "react-native": "./dist/NativeNavigationRail.native.js",
       "browser": "./dist/NativeNavigationRail.web.js",

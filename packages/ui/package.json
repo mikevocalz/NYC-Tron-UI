@@ -352,6 +352,7 @@
     },
     "./components/feedback/Spinner": {
       "types": "./dist/components/feedback/Spinner.web.d.ts",
+      "marathon": "./dist/components/feedback/Spinner.kit.js",
       "qnx": "./dist/components/feedback/Spinner.kit.js",
       "browser": "./dist/components/feedback/Spinner.web.js",
       "react-native": "./dist/components/feedback/Spinner.native.js",
@@ -359,6 +360,7 @@
     },
     "./components/feedback/ProgressBar": {
       "types": "./dist/components/feedback/ProgressBar.web.d.ts",
+      "marathon": "./dist/components/feedback/ProgressBar.kit.js",
       "qnx": "./dist/components/feedback/ProgressBar.kit.js",
       "browser": "./dist/components/feedback/ProgressBar.web.js",
       "react-native": "./dist/components/feedback/ProgressBar.native.js",
@@ -366,6 +368,7 @@
     },
     "./components/feedback/Toast": {
       "types": "./dist/components/feedback/Toast.web.d.ts",
+      "marathon": "./dist/components/feedback/Toast.kit.js",
       "qnx": "./dist/components/feedback/Toast.kit.js",
       "browser": "./dist/components/feedback/Toast.web.js",
       "react-native": "./dist/components/feedback/Toast.native.js",
@@ -389,6 +392,7 @@
     },
     "./components/forms/OptionPicker": {
       "types": "./dist/components/forms/OptionPicker.web.d.ts",
+      "marathon": "./dist/components/forms/OptionPicker.kit.js",
       "qnx": "./dist/components/forms/OptionPicker.kit.js",
       "browser": "./dist/components/forms/OptionPicker.web.js",
       "react-native": "./dist/components/forms/OptionPicker.native.js",
@@ -416,6 +420,7 @@
     },
     "./components/forms/Radio": {
       "types": "./dist/components/forms/Radio.web.d.ts",
+      "marathon": "./dist/components/forms/Radio.kit.js",
       "qnx": "./dist/components/forms/Radio.kit.js",
       "browser": "./dist/components/forms/Radio.web.js",
       "react-native": "./dist/components/forms/Radio.native.js",
@@ -431,6 +436,7 @@
     },
     "./components/overlays/Lightbox": {
       "types": "./dist/components/overlays/Lightbox.web.d.ts",
+      "marathon": "./dist/components/overlays/Lightbox.web.js",
       "qnx": "./dist/components/overlays/Lightbox.web.js",
       "browser": "./dist/components/overlays/Lightbox.web.js",
       "react-native": "./dist/components/overlays/Lightbox.native.js",
@@ -438,6 +444,7 @@
     },
     "./components/overlays/Dialog": {
       "types": "./dist/components/overlays/Dialog.web.d.ts",
+      "marathon": "./dist/components/overlays/Dialog.web.js",
       "qnx": "./dist/components/overlays/Dialog.web.js",
       "browser": "./dist/components/overlays/Dialog.web.js",
       "react-native": "./dist/components/overlays/Dialog.native.js",
@@ -445,6 +452,7 @@
     },
     "./components/overlays/Sheet": {
       "types": "./dist/components/overlays/Sheet.d.ts",
+      "marathon": "./dist/components/overlays/Sheet.qnx.js",
       "qnx": "./dist/components/overlays/Sheet.qnx.js",
       "browser": "./dist/components/overlays/Sheet.js",
       "react-native": "./dist/components/overlays/Sheet.native.js",
@@ -452,6 +460,7 @@
     },
     "./components/overlays/AlertDialog": {
       "types": "./dist/components/overlays/AlertDialog.web.d.ts",
+      "marathon": "./dist/components/overlays/AlertDialog.web.js",
       "qnx": "./dist/components/overlays/AlertDialog.web.js",
       "browser": "./dist/components/overlays/AlertDialog.web.js",
       "react-native": "./dist/components/overlays/AlertDialog.native.js",
@@ -564,6 +573,7 @@
     },
     "./components/gestures/GestureHandlerDrag": {
       "types": "./dist/components/gestures/GestureHandlerDrag.d.ts",
+      "marathon": "./dist/components/gestures/GestureHandlerDrag.kit.js",
       "qnx": "./dist/components/gestures/GestureHandlerDrag.kit.js",
       "react-native": "./dist/components/gestures/GestureHandlerDrag.js",
       "default": "./dist/components/gestures/GestureHandlerDrag.js"
@@ -606,6 +616,7 @@
     },
     "./components/files/DropZone": {
       "types": "./dist/components/files/DropZone.web.d.ts",
+      "marathon": "./dist/components/files/DropZone.qnx.js",
       "qnx": "./dist/components/files/DropZone.qnx.js",
       "browser": "./dist/components/files/DropZone.web.js",
       "react-native": "./dist/components/files/DropZone.native.js",
