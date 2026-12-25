@@ -14794,7 +14794,7 @@
     },
     "@nyc-tron/ui/dist/components/feedback/Toast.shared.d.ts#Toast": {
       "signatures": [
-        "export declare function Toast({ ref, tone, title, description, action, onDismiss, dismissLabel, live, icon, className, titleClassName, descriptionClassName, actionClassName, unstyled, ...rest }: ToastProps): import(\"react\").JSX.Element;"
+        "export declare function Toast({ ref, tone, title, description, action, countdown, onDismiss, dismissLabel, live, icon, className, titleClassName, descriptionClassName, actionClassName, unstyled, ...rest }: ToastProps): import(\"react\").JSX.Element;"
       ],
       "references": [
         "@nyc-tron/ui/dist/components/feedback/Toast.types.d.ts#ToastProps",
@@ -14833,7 +14833,7 @@
     },
     "@nyc-tron/ui/dist/components/feedback/Toast.types.d.ts#ToastProps": {
       "signatures": [
-        "export interface ToastProps extends Omit<ViewProps, \"children\" | \"role\"> {\n    ref?: Ref<ComponentRef<typeof View>>;\n    tone?: ToastTone;\n    title: string;\n    description?: string;\n    action?: ToastAction;\n    onDismiss?: () => void;\n    dismissLabel?: string;\n    live?: ToastLive | \"off\";\n    icon?: ReactNode;\n    className?: string;\n    titleClassName?: string;\n    descriptionClassName?: string;\n    actionClassName?: string;\n    unstyled?: boolean;\n}"
+        "export interface ToastProps extends Omit<ViewProps, \"children\" | \"role\"> {\n    ref?: Ref<ComponentRef<typeof View>>;\n    tone?: ToastTone;\n    title: string;\n    description?: string;\n    action?: ToastAction;\n    countdown?: ReactNode;\n    onDismiss?: () => void;\n    dismissLabel?: string;\n    live?: ToastLive | \"off\";\n    icon?: ReactNode;\n    className?: string;\n    titleClassName?: string;\n    descriptionClassName?: string;\n    actionClassName?: string;\n    unstyled?: boolean;\n}"
       ],
       "references": [
         "@nyc-tron/ui/dist/components/feedback/toast-model.d.ts#ToastAction",
@@ -14965,7 +14965,7 @@
     },
     "@nyc-tron/ui/dist/components/feedback/toast-model.d.ts#ToastStore": {
       "signatures": [
-        "export interface ToastStore {\n    show(options: ToastOptions): string;\n    dismiss(id?: string): boolean;\n    pause(reason: string): void;\n    resume(reason: string): void;\n    getSnapshot(): ToastSnapshot;\n    subscribe(listener: () => void): () => void;\n}"
+        "export interface ToastStore {\n    show(options: ToastOptions): string;\n    dismiss(id?: string): boolean;\n    pause(reason: string): void;\n    resume(reason: string): void;\n    timeLeft(id: string): number;\n    getSnapshot(): ToastSnapshot;\n    subscribe(listener: () => void): () => void;\n}"
       ],
       "references": [
         "@nyc-tron/ui/dist/components/feedback/toast-model.d.ts#ToastOptions",

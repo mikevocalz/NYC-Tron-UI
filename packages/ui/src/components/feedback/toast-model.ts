@@ -101,6 +101,12 @@ export interface ToastStore {
   pause(reason:string):void;
   /** Releases `reason`; timers run again once no reason is held. */
   resume(reason:string):void;
+  /**
+   * Milliseconds until toast `id` hides by itself: frozen while paused or
+   * waiting in the queue, `Infinity` for a toast that stays until dismissed,
+   * 0 for an id that is not present. Read it to draw a countdown.
+   */
+  timeLeft(id:string):number;
   getSnapshot():ToastSnapshot;
   subscribe(listener:()=>void):()=>void;
 }
@@ -240,6 +246,11 @@ export function createToastStore({
     resume(reason){
       if(!reasons.delete(reason))return;
       sync();emit();
+    },
+    timeLeft(id){
+      const entry=entries.find(e=>e.item.id===id);
+      if(!entry)return 0;
+      return entry.timing&&entry.deadline!==null?Math.max(0,entry.deadline-scheduler.now()):entry.remaining;
     },
     getSnapshot:()=>snapshot,
     subscribe(listener){
