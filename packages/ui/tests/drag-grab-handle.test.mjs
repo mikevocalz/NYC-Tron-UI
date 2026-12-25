@@ -2,7 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import {readFileSync} from "node:fs";
 import {createDragController} from "../src/components/gestures/drag-controller.ts";
-import {keyboardKey} from "../src/components/gestures/drag-transport.ts";
+import {keyboardKey,dragPointFromTouch} from "../src/components/gestures/drag-transport.ts";
 import {panResponderDragConfig} from "../src/components/gestures/pan-responder-config.ts";
 import {buildDragGesture} from "../src/components/gestures/gesture-handler-config.ts";
 
@@ -24,6 +24,11 @@ test("cancellation, termination, and becoming disabled never commit",()=>{
  c.begin(); disabled=true; c.move({x:3,y:4}); c.release();
  assert.equal(commits,0); assert.equal(cancellations,2);
  c.begin(); c.release(); assert.equal(commits,0); assert.equal(cancellations,2);
+});
+test("native drag activation uses the original touch-down coordinates",()=>{
+ const down={absoluteX:12,absoluteY:18},activation={x:31,y:44};
+ assert.deepEqual(dragPointFromTouch(down,activation),{x:12,y:18});
+ assert.deepEqual(dragPointFromTouch(undefined,activation),activation);
 });
 test("keyboard key reads web and native event shapes",()=>{
  assert.equal(keyboardKey({key:"Escape"}),"Escape");
