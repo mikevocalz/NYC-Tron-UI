@@ -26,6 +26,13 @@
         "pico"
       ],
       "note": "Not verified for 1.0.0. Physical hardware scenarios, including pen/palm, fold postures, screen-reader speech and multi-display, remain not verified."
+    },
+    "qtHosts": {
+      "platforms": [
+        "qnx",
+        "marathon"
+      ],
+      "note": "Not verified: no QNX or Marathon measurement is recorded. Each export lists the condition, source file and fork the host resolves, and the inventory fails if that file is missing."
     }
   },
   "evidenceRecords": {
@@ -255,6 +262,28 @@
         },
         "pico": {
           "status": "not verified"
+        },
+        "qnx": {
+          "status": "not verified",
+          "entries": [
+            {
+              "exposure": "@nyc-tron/expo-controls#NativeDropdown",
+              "condition": "qnx",
+              "file": "packages/expo-controls/src/index.shared.ts",
+              "build": "shared"
+            }
+          ]
+        },
+        "marathon": {
+          "status": "not verified",
+          "entries": [
+            {
+              "exposure": "@nyc-tron/expo-controls#NativeDropdown",
+              "condition": "marathon",
+              "file": "packages/expo-controls/src/index.shared.ts",
+              "build": "shared"
+            }
+          ]
         }
       },
       "evidence": [
@@ -311,6 +340,28 @@
         },
         "pico": {
           "status": "not verified"
+        },
+        "qnx": {
+          "status": "not verified",
+          "entries": [
+            {
+              "exposure": "@nyc-tron/expo-controls/CalendarDatePicker#CalendarDatePicker",
+              "condition": "qnx",
+              "file": "packages/expo-controls/src/components/CalendarDatePicker.qnx.tsx",
+              "build": "qnx"
+            }
+          ]
+        },
+        "marathon": {
+          "status": "not verified",
+          "entries": [
+            {
+              "exposure": "@nyc-tron/expo-controls/CalendarDatePicker#CalendarDatePicker",
+              "condition": "marathon",
+              "file": "packages/expo-controls/src/components/CalendarDatePicker.fallback.tsx",
+              "build": "shared"
+            }
+          ]
         }
       },
       "evidence": [
@@ -367,6 +418,28 @@
         },
         "pico": {
           "status": "not verified"
+        },
+        "qnx": {
+          "status": "not verified",
+          "entries": [
+            {
+              "exposure": "@nyc-tron/expo-controls/CalendarDatePicker#CalendarTimePicker",
+              "condition": "qnx",
+              "file": "packages/expo-controls/src/components/CalendarDatePicker.qnx.tsx",
+              "build": "qnx"
+            }
+          ]
+        },
+        "marathon": {
+          "status": "not verified",
+          "entries": [
+            {
+              "exposure": "@nyc-tron/expo-controls/CalendarDatePicker#CalendarTimePicker",
+              "condition": "marathon",
+              "file": "packages/expo-controls/src/components/CalendarDatePicker.fallback.tsx",
+              "build": "shared"
+            }
+          ]
         }
       },
       "evidence": [
@@ -423,6 +496,28 @@
         },
         "pico": {
           "status": "not verified"
+        },
+        "qnx": {
+          "status": "not verified",
+          "entries": [
+            {
+              "exposure": "@nyc-tron/expo-controls/CalendarDateRangePicker#CalendarDateRangePicker",
+              "condition": "qnx",
+              "file": "packages/expo-controls/src/components/CalendarDateRangePicker.qnx.tsx",
+              "build": "qnx"
+            }
+          ]
+        },
+        "marathon": {
+          "status": "not verified",
+          "entries": [
+            {
+              "exposure": "@nyc-tron/expo-controls/CalendarDateRangePicker#CalendarDateRangePicker",
+              "condition": "marathon",
+              "file": "packages/expo-controls/src/components/CalendarDateRangePicker.fallback.tsx",
+              "build": "shared"
+            }
+          ]
         }
       },
       "evidence": [
@@ -479,6 +574,28 @@
         },
         "pico": {
           "status": "not verified"
+        },
+        "qnx": {
+          "status": "not verified",
+          "entries": [
+            {
+              "exposure": "@nyc-tron/expo-controls/ContextMenu#ContextMenu",
+              "condition": "qnx",
+              "file": "packages/expo-controls/src/components/ContextMenu.web.tsx",
+              "build": "web"
+            }
+          ]
+        },
+        "marathon": {
+          "status": "not verified",
+          "entries": [
+            {
+              "exposure": "@nyc-tron/expo-controls/ContextMenu#ContextMenu",
+              "condition": "marathon",
+              "file": "packages/expo-controls/src/components/ContextMenu.web.tsx",
+              "build": "web"
+            }
+          ]
         }
       },
       "evidence": [
@@ -537,6 +654,28 @@
         },
         "pico": {
           "status": "not verified"
+        },
+        "qnx": {
+          "status": "not verified",
+          "entries": [
+            {
+              "exposure": "@nyc-tron/expo-controls/FindReplacePopover#FindReplacePopover",
+              "condition": "qnx",
+              "file": "packages/expo-controls/src/components/FindReplacePopover.web.tsx",
+              "build": "web"
+            }
+          ]
+        },
+        "marathon": {
+          "status": "not verified",
+          "entries": [
+            {
+              "exposure": "@nyc-tron/expo-controls/FindReplacePopover#FindReplacePopover",
+              "condition": "marathon",
+              "file": "packages/expo-controls/src/components/FindReplacePopover.web.tsx",
+              "build": "web"
+            }
+          ]
         }
       },
       "evidence": [
@@ -593,6 +732,28 @@
         },
         "pico": {
           "status": "not verified"
+        },
+        "qnx": {
+          "status": "not verified",
+          "entries": [
+            {
+              "exposure": "@nyc-tron/expo-controls/NativeActionMenu#NativeActionMenu",
+              "condition": "qnx",
+              "file": "packages/expo-controls/src/components/NativeActionMenu.web.tsx",
+              "build": "web"
+            }
+          ]
+        },
+        "marathon": {
+          "status": "not verified",
+          "entries": [
+            {
+              "exposure": "@nyc-tron/expo-controls/NativeActionMenu#NativeActionMenu",
+              "condition": "marathon",
+              "file": "packages/expo-controls/src/components/NativeActionMenu.web.tsx",
+              "build": "web"
+            }
+          ]
         }
       },
       "evidence": [
@@ -651,6 +812,28 @@
         },
         "pico": {
           "status": "not verified"
+        },
+        "qnx": {
+          "status": "not verified",
+          "entries": [
+            {
+              "exposure": "@nyc-tron/expo-controls/NativeDropdown#NativeDropdown",
+              "condition": "qnx",
+              "file": "packages/expo-controls/src/components/NativeDropdown.shared.tsx",
+              "build": "shared"
+            }
+          ]
+        },
+        "marathon": {
+          "status": "not verified",
+          "entries": [
+            {
+              "exposure": "@nyc-tron/expo-controls/NativeDropdown#NativeDropdown",
+              "condition": "marathon",
+              "file": "packages/expo-controls/src/components/NativeDropdown.shared.tsx",
+              "build": "shared"
+            }
+          ]
         }
       },
       "evidence": [
@@ -707,6 +890,28 @@
         },
         "pico": {
           "status": "not verified"
+        },
+        "qnx": {
+          "status": "not verified",
+          "entries": [
+            {
+              "exposure": "@nyc-tron/expo-controls/NativePopover#NativePopover",
+              "condition": "qnx",
+              "file": "packages/expo-controls/src/components/NativePopover.web.tsx",
+              "build": "web"
+            }
+          ]
+        },
+        "marathon": {
+          "status": "not verified",
+          "entries": [
+            {
+              "exposure": "@nyc-tron/expo-controls/NativePopover#NativePopover",
+              "condition": "marathon",
+              "file": "packages/expo-controls/src/components/NativePopover.web.tsx",
+              "build": "web"
+            }
+          ]
         }
       },
       "evidence": [
@@ -763,6 +968,28 @@
         },
         "pico": {
           "status": "not verified"
+        },
+        "qnx": {
+          "status": "not verified",
+          "entries": [
+            {
+              "exposure": "@nyc-tron/expo-controls/NativeSliderField#NativeSliderField",
+              "condition": "qnx",
+              "file": "packages/expo-controls/src/components/NativeSliderField.web.tsx",
+              "build": "web"
+            }
+          ]
+        },
+        "marathon": {
+          "status": "not verified",
+          "entries": [
+            {
+              "exposure": "@nyc-tron/expo-controls/NativeSliderField#NativeSliderField",
+              "condition": "marathon",
+              "file": "packages/expo-controls/src/components/NativeSliderField.web.tsx",
+              "build": "web"
+            }
+          ]
         }
       },
       "evidence": [
@@ -819,6 +1046,28 @@
         },
         "pico": {
           "status": "not verified"
+        },
+        "qnx": {
+          "status": "not verified",
+          "entries": [
+            {
+              "exposure": "@nyc-tron/expo-controls/NativeSplitButton#NativeSplitButton",
+              "condition": "qnx",
+              "file": "packages/expo-controls/src/components/NativeSplitButton.web.tsx",
+              "build": "web"
+            }
+          ]
+        },
+        "marathon": {
+          "status": "not verified",
+          "entries": [
+            {
+              "exposure": "@nyc-tron/expo-controls/NativeSplitButton#NativeSplitButton",
+              "condition": "marathon",
+              "file": "packages/expo-controls/src/components/NativeSplitButton.web.tsx",
+              "build": "web"
+            }
+          ]
         }
       },
       "evidence": [
@@ -877,6 +1126,28 @@
         },
         "pico": {
           "status": "not verified"
+        },
+        "qnx": {
+          "status": "not verified",
+          "entries": [
+            {
+              "exposure": "@nyc-tron/expo-controls/Select#Select",
+              "condition": "qnx",
+              "file": "packages/expo-controls/src/components/Select.web.tsx",
+              "build": "web"
+            }
+          ]
+        },
+        "marathon": {
+          "status": "not verified",
+          "entries": [
+            {
+              "exposure": "@nyc-tron/expo-controls/Select#Select",
+              "condition": "marathon",
+              "file": "packages/expo-controls/src/components/Select.web.tsx",
+              "build": "web"
+            }
+          ]
         }
       },
       "evidence": [
@@ -933,6 +1204,28 @@
         },
         "pico": {
           "status": "not verified"
+        },
+        "qnx": {
+          "status": "not verified",
+          "entries": [
+            {
+              "exposure": "@nyc-tron/expo-controls/Tooltip#Tooltip",
+              "condition": "qnx",
+              "file": "packages/expo-controls/src/components/Tooltip.qt.tsx",
+              "build": "shared"
+            }
+          ]
+        },
+        "marathon": {
+          "status": "not verified",
+          "entries": [
+            {
+              "exposure": "@nyc-tron/expo-controls/Tooltip#Tooltip",
+              "condition": "marathon",
+              "file": "packages/expo-controls/src/components/Tooltip.qt.tsx",
+              "build": "shared"
+            }
+          ]
         }
       },
       "evidence": [
@@ -993,6 +1286,28 @@
         },
         "pico": {
           "status": "not verified"
+        },
+        "qnx": {
+          "status": "not verified",
+          "entries": [
+            {
+              "exposure": "@nyc-tron/icons/native#ForgeIcon",
+              "condition": "react-native",
+              "file": "packages/icons/src/TronIcon.js",
+              "build": "shared"
+            }
+          ]
+        },
+        "marathon": {
+          "status": "not verified",
+          "entries": [
+            {
+              "exposure": "@nyc-tron/icons/native#ForgeIcon",
+              "condition": "react-native",
+              "file": "packages/icons/src/TronIcon.js",
+              "build": "shared"
+            }
+          ]
         }
       },
       "evidence": [
@@ -1053,6 +1368,28 @@
         },
         "pico": {
           "status": "not verified"
+        },
+        "qnx": {
+          "status": "not verified",
+          "entries": [
+            {
+              "exposure": "@nyc-tron/icons/native#ForgeIconButton",
+              "condition": "react-native",
+              "file": "packages/icons/src/TronIcon.js",
+              "build": "shared"
+            }
+          ]
+        },
+        "marathon": {
+          "status": "not verified",
+          "entries": [
+            {
+              "exposure": "@nyc-tron/icons/native#ForgeIconButton",
+              "condition": "react-native",
+              "file": "packages/icons/src/TronIcon.js",
+              "build": "shared"
+            }
+          ]
         }
       },
       "evidence": [
@@ -1113,6 +1450,28 @@
         },
         "pico": {
           "status": "not verified"
+        },
+        "qnx": {
+          "status": "not verified",
+          "entries": [
+            {
+              "exposure": "@nyc-tron/icons/native#TronIcon",
+              "condition": "react-native",
+              "file": "packages/icons/src/TronIcon.js",
+              "build": "shared"
+            }
+          ]
+        },
+        "marathon": {
+          "status": "not verified",
+          "entries": [
+            {
+              "exposure": "@nyc-tron/icons/native#TronIcon",
+              "condition": "react-native",
+              "file": "packages/icons/src/TronIcon.js",
+              "build": "shared"
+            }
+          ]
         }
       },
       "evidence": [
@@ -1173,6 +1532,28 @@
         },
         "pico": {
           "status": "not verified"
+        },
+        "qnx": {
+          "status": "not verified",
+          "entries": [
+            {
+              "exposure": "@nyc-tron/icons/native#TronIconButton",
+              "condition": "react-native",
+              "file": "packages/icons/src/TronIcon.js",
+              "build": "shared"
+            }
+          ]
+        },
+        "marathon": {
+          "status": "not verified",
+          "entries": [
+            {
+              "exposure": "@nyc-tron/icons/native#TronIconButton",
+              "condition": "react-native",
+              "file": "packages/icons/src/TronIcon.js",
+              "build": "shared"
+            }
+          ]
         }
       },
       "evidence": [
@@ -1233,6 +1614,28 @@
         },
         "pico": {
           "status": "not verified"
+        },
+        "qnx": {
+          "status": "not verified",
+          "entries": [
+            {
+              "exposure": "@nyc-tron/icons/web#ForgeIcon",
+              "condition": "react-native",
+              "file": "packages/icons/src/TronIcon.js",
+              "build": "shared"
+            }
+          ]
+        },
+        "marathon": {
+          "status": "not verified",
+          "entries": [
+            {
+              "exposure": "@nyc-tron/icons/web#ForgeIcon",
+              "condition": "react-native",
+              "file": "packages/icons/src/TronIcon.js",
+              "build": "shared"
+            }
+          ]
         }
       },
       "evidence": [
@@ -1293,6 +1696,28 @@
         },
         "pico": {
           "status": "not verified"
+        },
+        "qnx": {
+          "status": "not verified",
+          "entries": [
+            {
+              "exposure": "@nyc-tron/icons/web#ForgeIconButton",
+              "condition": "react-native",
+              "file": "packages/icons/src/TronIcon.js",
+              "build": "shared"
+            }
+          ]
+        },
+        "marathon": {
+          "status": "not verified",
+          "entries": [
+            {
+              "exposure": "@nyc-tron/icons/web#ForgeIconButton",
+              "condition": "react-native",
+              "file": "packages/icons/src/TronIcon.js",
+              "build": "shared"
+            }
+          ]
         }
       },
       "evidence": [
@@ -1353,6 +1778,28 @@
         },
         "pico": {
           "status": "not verified"
+        },
+        "qnx": {
+          "status": "not verified",
+          "entries": [
+            {
+              "exposure": "@nyc-tron/icons/web#TronIcon",
+              "condition": "react-native",
+              "file": "packages/icons/src/TronIcon.js",
+              "build": "shared"
+            }
+          ]
+        },
+        "marathon": {
+          "status": "not verified",
+          "entries": [
+            {
+              "exposure": "@nyc-tron/icons/web#TronIcon",
+              "condition": "react-native",
+              "file": "packages/icons/src/TronIcon.js",
+              "build": "shared"
+            }
+          ]
         }
       },
       "evidence": [
@@ -1413,6 +1860,28 @@
         },
         "pico": {
           "status": "not verified"
+        },
+        "qnx": {
+          "status": "not verified",
+          "entries": [
+            {
+              "exposure": "@nyc-tron/icons/web#TronIconButton",
+              "condition": "react-native",
+              "file": "packages/icons/src/TronIcon.js",
+              "build": "shared"
+            }
+          ]
+        },
+        "marathon": {
+          "status": "not verified",
+          "entries": [
+            {
+              "exposure": "@nyc-tron/icons/web#TronIconButton",
+              "condition": "react-native",
+              "file": "packages/icons/src/TronIcon.js",
+              "build": "shared"
+            }
+          ]
         }
       },
       "evidence": [
@@ -1469,6 +1938,28 @@
         },
         "pico": {
           "status": "not verified"
+        },
+        "qnx": {
+          "status": "not verified",
+          "entries": [
+            {
+              "exposure": "@nyc-tron/macos-appkit/anchored-inspector#AnchoredInspector",
+              "condition": "react-native",
+              "file": "packages/macos-appkit/spark/src/anchored-inspector.tsx",
+              "build": "shared"
+            }
+          ]
+        },
+        "marathon": {
+          "status": "not verified",
+          "entries": [
+            {
+              "exposure": "@nyc-tron/macos-appkit/anchored-inspector#AnchoredInspector",
+              "condition": "react-native",
+              "file": "packages/macos-appkit/spark/src/anchored-inspector.tsx",
+              "build": "shared"
+            }
+          ]
         }
       },
       "evidence": [
@@ -1525,6 +2016,28 @@
         },
         "pico": {
           "status": "not verified"
+        },
+        "qnx": {
+          "status": "not verified",
+          "entries": [
+            {
+              "exposure": "@nyc-tron/macos-appkit/button#Button",
+              "condition": "react-native",
+              "file": "packages/macos-appkit/spark/src/button.tsx",
+              "build": "shared"
+            }
+          ]
+        },
+        "marathon": {
+          "status": "not verified",
+          "entries": [
+            {
+              "exposure": "@nyc-tron/macos-appkit/button#Button",
+              "condition": "react-native",
+              "file": "packages/macos-appkit/spark/src/button.tsx",
+              "build": "shared"
+            }
+          ]
         }
       },
       "evidence": [
@@ -1581,6 +2094,28 @@
         },
         "pico": {
           "status": "not verified"
+        },
+        "qnx": {
+          "status": "not verified",
+          "entries": [
+            {
+              "exposure": "@nyc-tron/macos-appkit/drag-drop#DragDropView",
+              "condition": "react-native",
+              "file": "packages/macos-appkit/spark/src/drag-drop.tsx",
+              "build": "shared"
+            }
+          ]
+        },
+        "marathon": {
+          "status": "not verified",
+          "entries": [
+            {
+              "exposure": "@nyc-tron/macos-appkit/drag-drop#DragDropView",
+              "condition": "react-native",
+              "file": "packages/macos-appkit/spark/src/drag-drop.tsx",
+              "build": "shared"
+            }
+          ]
         }
       },
       "evidence": [
@@ -1637,6 +2172,28 @@
         },
         "pico": {
           "status": "not verified"
+        },
+        "qnx": {
+          "status": "not verified",
+          "entries": [
+            {
+              "exposure": "@nyc-tron/macos-appkit/popover#Popover",
+              "condition": "react-native",
+              "file": "packages/macos-appkit/spark/src/popover.tsx",
+              "build": "shared"
+            }
+          ]
+        },
+        "marathon": {
+          "status": "not verified",
+          "entries": [
+            {
+              "exposure": "@nyc-tron/macos-appkit/popover#Popover",
+              "condition": "react-native",
+              "file": "packages/macos-appkit/spark/src/popover.tsx",
+              "build": "shared"
+            }
+          ]
         }
       },
       "evidence": [
@@ -1693,6 +2250,28 @@
         },
         "pico": {
           "status": "not verified"
+        },
+        "qnx": {
+          "status": "not verified",
+          "entries": [
+            {
+              "exposure": "@nyc-tron/macos-appkit/segmented-control#SegmentedControl",
+              "condition": "react-native",
+              "file": "packages/macos-appkit/spark/src/segmented-control.tsx",
+              "build": "shared"
+            }
+          ]
+        },
+        "marathon": {
+          "status": "not verified",
+          "entries": [
+            {
+              "exposure": "@nyc-tron/macos-appkit/segmented-control#SegmentedControl",
+              "condition": "react-native",
+              "file": "packages/macos-appkit/spark/src/segmented-control.tsx",
+              "build": "shared"
+            }
+          ]
         }
       },
       "evidence": [
@@ -1749,6 +2328,28 @@
         },
         "pico": {
           "status": "not verified"
+        },
+        "qnx": {
+          "status": "not verified",
+          "entries": [
+            {
+              "exposure": "@nyc-tron/macos-appkit/select#Select",
+              "condition": "react-native",
+              "file": "packages/macos-appkit/spark/src/select.tsx",
+              "build": "shared"
+            }
+          ]
+        },
+        "marathon": {
+          "status": "not verified",
+          "entries": [
+            {
+              "exposure": "@nyc-tron/macos-appkit/select#Select",
+              "condition": "react-native",
+              "file": "packages/macos-appkit/spark/src/select.tsx",
+              "build": "shared"
+            }
+          ]
         }
       },
       "evidence": [
@@ -1805,6 +2406,28 @@
         },
         "pico": {
           "status": "not verified"
+        },
+        "qnx": {
+          "status": "not verified",
+          "entries": [
+            {
+              "exposure": "@nyc-tron/macos-appkit/sidebar#Sidebar",
+              "condition": "react-native",
+              "file": "packages/macos-appkit/spark/src/sidebar.tsx",
+              "build": "shared"
+            }
+          ]
+        },
+        "marathon": {
+          "status": "not verified",
+          "entries": [
+            {
+              "exposure": "@nyc-tron/macos-appkit/sidebar#Sidebar",
+              "condition": "react-native",
+              "file": "packages/macos-appkit/spark/src/sidebar.tsx",
+              "build": "shared"
+            }
+          ]
         }
       },
       "evidence": [
@@ -1861,6 +2484,28 @@
         },
         "pico": {
           "status": "not verified"
+        },
+        "qnx": {
+          "status": "not verified",
+          "entries": [
+            {
+              "exposure": "@nyc-tron/macos-appkit/sidebar#SidebarItem",
+              "condition": "react-native",
+              "file": "packages/macos-appkit/spark/src/sidebar.tsx",
+              "build": "shared"
+            }
+          ]
+        },
+        "marathon": {
+          "status": "not verified",
+          "entries": [
+            {
+              "exposure": "@nyc-tron/macos-appkit/sidebar#SidebarItem",
+              "condition": "react-native",
+              "file": "packages/macos-appkit/spark/src/sidebar.tsx",
+              "build": "shared"
+            }
+          ]
         }
       },
       "evidence": [
@@ -1917,6 +2562,28 @@
         },
         "pico": {
           "status": "not verified"
+        },
+        "qnx": {
+          "status": "not verified",
+          "entries": [
+            {
+              "exposure": "@nyc-tron/macos-appkit/split-view#SplitView",
+              "condition": "react-native",
+              "file": "packages/macos-appkit/spark/src/split-view.tsx",
+              "build": "shared"
+            }
+          ]
+        },
+        "marathon": {
+          "status": "not verified",
+          "entries": [
+            {
+              "exposure": "@nyc-tron/macos-appkit/split-view#SplitView",
+              "condition": "react-native",
+              "file": "packages/macos-appkit/spark/src/split-view.tsx",
+              "build": "shared"
+            }
+          ]
         }
       },
       "evidence": [
@@ -1973,6 +2640,28 @@
         },
         "pico": {
           "status": "not verified"
+        },
+        "qnx": {
+          "status": "not verified",
+          "entries": [
+            {
+              "exposure": "@nyc-tron/macos-appkit/text-field#TextField",
+              "condition": "react-native",
+              "file": "packages/macos-appkit/spark/src/text-field.tsx",
+              "build": "shared"
+            }
+          ]
+        },
+        "marathon": {
+          "status": "not verified",
+          "entries": [
+            {
+              "exposure": "@nyc-tron/macos-appkit/text-field#TextField",
+              "condition": "react-native",
+              "file": "packages/macos-appkit/spark/src/text-field.tsx",
+              "build": "shared"
+            }
+          ]
         }
       },
       "evidence": [
@@ -2029,6 +2718,28 @@
         },
         "pico": {
           "status": "not verified"
+        },
+        "qnx": {
+          "status": "not verified",
+          "entries": [
+            {
+              "exposure": "@nyc-tron/macos-appkit/tooltip#Tooltip",
+              "condition": "react-native",
+              "file": "packages/macos-appkit/spark/src/tooltip.tsx",
+              "build": "shared"
+            }
+          ]
+        },
+        "marathon": {
+          "status": "not verified",
+          "entries": [
+            {
+              "exposure": "@nyc-tron/macos-appkit/tooltip#Tooltip",
+              "condition": "react-native",
+              "file": "packages/macos-appkit/spark/src/tooltip.tsx",
+              "build": "shared"
+            }
+          ]
         }
       },
       "evidence": [
@@ -2087,6 +2798,28 @@
         },
         "pico": {
           "status": "not verified"
+        },
+        "qnx": {
+          "status": "not verified",
+          "entries": [
+            {
+              "exposure": "@nyc-tron/native-charts#NativeChart",
+              "condition": "qnx",
+              "file": "packages/native-charts/src/index.qnx.ts",
+              "build": "qnx"
+            }
+          ]
+        },
+        "marathon": {
+          "status": "not verified",
+          "entries": [
+            {
+              "exposure": "@nyc-tron/native-charts#NativeChart",
+              "condition": "react-native",
+              "file": "packages/native-charts/src/index.native.ts",
+              "build": "native"
+            }
+          ]
         }
       },
       "evidence": [
@@ -2145,6 +2878,28 @@
         },
         "pico": {
           "status": "not verified"
+        },
+        "qnx": {
+          "status": "not verified",
+          "entries": [
+            {
+              "exposure": "@nyc-tron/native-charts/NativeChart#NativeChart",
+              "condition": "qnx",
+              "file": "packages/native-charts/src/NativeChart.qnx.tsx",
+              "build": "qnx"
+            }
+          ]
+        },
+        "marathon": {
+          "status": "not verified",
+          "entries": [
+            {
+              "exposure": "@nyc-tron/native-charts/NativeChart#NativeChart",
+              "condition": "react-native",
+              "file": "packages/native-charts/src/NativeChart.native.tsx",
+              "build": "native"
+            }
+          ]
         }
       },
       "evidence": [
@@ -2203,6 +2958,28 @@
         },
         "pico": {
           "status": "not verified"
+        },
+        "qnx": {
+          "status": "not verified",
+          "entries": [
+            {
+              "exposure": "@nyc-tron/native-controls#ArcKnob",
+              "condition": "qnx",
+              "file": "packages/native-controls/src/index.qnx.ts",
+              "build": "qnx"
+            }
+          ]
+        },
+        "marathon": {
+          "status": "not verified",
+          "entries": [
+            {
+              "exposure": "@nyc-tron/native-controls#ArcKnob",
+              "condition": "react-native",
+              "file": "packages/native-controls/src/index.ts",
+              "build": "shared"
+            }
+          ]
         }
       },
       "evidence": [
@@ -2261,6 +3038,28 @@
         },
         "pico": {
           "status": "not verified"
+        },
+        "qnx": {
+          "status": "not verified",
+          "entries": [
+            {
+              "exposure": "@nyc-tron/native-controls#DisplayP3DiscLayer",
+              "condition": "qnx",
+              "file": "packages/native-controls/src/index.qnx.ts",
+              "build": "qnx"
+            }
+          ]
+        },
+        "marathon": {
+          "status": "not verified",
+          "entries": [
+            {
+              "exposure": "@nyc-tron/native-controls#DisplayP3DiscLayer",
+              "condition": "react-native",
+              "file": "packages/native-controls/src/index.ts",
+              "build": "shared"
+            }
+          ]
         }
       },
       "evidence": [
@@ -2319,6 +3118,28 @@
         },
         "pico": {
           "status": "not verified"
+        },
+        "qnx": {
+          "status": "not verified",
+          "entries": [
+            {
+              "exposure": "@nyc-tron/native-controls#XYPad",
+              "condition": "qnx",
+              "file": "packages/native-controls/src/index.qnx.ts",
+              "build": "qnx"
+            }
+          ]
+        },
+        "marathon": {
+          "status": "not verified",
+          "entries": [
+            {
+              "exposure": "@nyc-tron/native-controls#XYPad",
+              "condition": "react-native",
+              "file": "packages/native-controls/src/index.ts",
+              "build": "shared"
+            }
+          ]
         }
       },
       "evidence": [
@@ -2377,6 +3198,28 @@
         },
         "pico": {
           "status": "not verified"
+        },
+        "qnx": {
+          "status": "not verified",
+          "entries": [
+            {
+              "exposure": "@nyc-tron/native-controls/ArcKnob#ArcKnob",
+              "condition": "qnx",
+              "file": "packages/native-controls/src/ArcKnob.web.tsx",
+              "build": "web"
+            }
+          ]
+        },
+        "marathon": {
+          "status": "not verified",
+          "entries": [
+            {
+              "exposure": "@nyc-tron/native-controls/ArcKnob#ArcKnob",
+              "condition": "react-native",
+              "file": "packages/native-controls/src/ArcKnob.tsx",
+              "build": "shared"
+            }
+          ]
         }
       },
       "evidence": [
@@ -2435,6 +3278,28 @@
         },
         "pico": {
           "status": "not verified"
+        },
+        "qnx": {
+          "status": "not verified",
+          "entries": [
+            {
+              "exposure": "@nyc-tron/native-controls/DisplayP3DiscLayer#DisplayP3DiscLayer",
+              "condition": "qnx",
+              "file": "packages/native-controls/src/DisplayP3DiscLayer.qnx.tsx",
+              "build": "qnx"
+            }
+          ]
+        },
+        "marathon": {
+          "status": "not verified",
+          "entries": [
+            {
+              "exposure": "@nyc-tron/native-controls/DisplayP3DiscLayer#DisplayP3DiscLayer",
+              "condition": "react-native",
+              "file": "packages/native-controls/src/DisplayP3DiscLayer.tsx",
+              "build": "shared"
+            }
+          ]
         }
       },
       "evidence": [
@@ -2491,6 +3356,28 @@
         },
         "pico": {
           "status": "not verified"
+        },
+        "qnx": {
+          "status": "not verified",
+          "entries": [
+            {
+              "exposure": "@nyc-tron/native-controls/NativePointerInput#NativePointerInput",
+              "condition": "qnx",
+              "file": "packages/native-controls/src/NativePointerInput.qnx.tsx",
+              "build": "qnx"
+            }
+          ]
+        },
+        "marathon": {
+          "status": "not verified",
+          "entries": [
+            {
+              "exposure": "@nyc-tron/native-controls/NativePointerInput#NativePointerInput",
+              "condition": "react-native",
+              "file": "packages/native-controls/src/NativePointerInput.tsx",
+              "build": "shared"
+            }
+          ]
         }
       },
       "evidence": [
@@ -2547,6 +3434,28 @@
         },
         "pico": {
           "status": "not verified"
+        },
+        "qnx": {
+          "status": "not verified",
+          "entries": [
+            {
+              "exposure": "@nyc-tron/native-controls/NativeVideoPlayer#NativeVideoPlayer",
+              "condition": "qnx",
+              "file": "packages/native-controls/src/NativeVideoPlayer.qnx.tsx",
+              "build": "qnx"
+            }
+          ]
+        },
+        "marathon": {
+          "status": "not verified",
+          "entries": [
+            {
+              "exposure": "@nyc-tron/native-controls/NativeVideoPlayer#NativeVideoPlayer",
+              "condition": "react-native",
+              "file": "packages/native-controls/src/NativeVideoPlayer.tsx",
+              "build": "shared"
+            }
+          ]
         }
       },
       "evidence": [
@@ -2605,6 +3514,28 @@
         },
         "pico": {
           "status": "not verified"
+        },
+        "qnx": {
+          "status": "not verified",
+          "entries": [
+            {
+              "exposure": "@nyc-tron/native-controls/XYPad#XYPad",
+              "condition": "qnx",
+              "file": "packages/native-controls/src/XYPad.web.tsx",
+              "build": "web"
+            }
+          ]
+        },
+        "marathon": {
+          "status": "not verified",
+          "entries": [
+            {
+              "exposure": "@nyc-tron/native-controls/XYPad#XYPad",
+              "condition": "react-native",
+              "file": "packages/native-controls/src/XYPad.tsx",
+              "build": "shared"
+            }
+          ]
         }
       },
       "evidence": [
@@ -2661,6 +3592,28 @@
         },
         "pico": {
           "status": "not verified"
+        },
+        "qnx": {
+          "status": "not verified",
+          "entries": [
+            {
+              "exposure": "@nyc-tron/native-navigation/NativeNavigationRail#NativeNavigationRail",
+              "condition": "qnx",
+              "file": "packages/native-navigation/src/NativeNavigationRail.qnx.tsx",
+              "build": "qnx"
+            }
+          ]
+        },
+        "marathon": {
+          "status": "not verified",
+          "entries": [
+            {
+              "exposure": "@nyc-tron/native-navigation/NativeNavigationRail#NativeNavigationRail",
+              "condition": "react-native",
+              "file": "packages/native-navigation/src/NativeNavigationRail.native.tsx",
+              "build": "native"
+            }
+          ]
         }
       },
       "evidence": [
@@ -2719,6 +3672,28 @@
         },
         "pico": {
           "status": "not verified"
+        },
+        "qnx": {
+          "status": "not verified",
+          "entries": [
+            {
+              "exposure": "@nyc-tron/panes#AdaptivePaneHost",
+              "condition": "react-native",
+              "file": "packages/panes/src/index.ts",
+              "build": "shared"
+            }
+          ]
+        },
+        "marathon": {
+          "status": "not verified",
+          "entries": [
+            {
+              "exposure": "@nyc-tron/panes#AdaptivePaneHost",
+              "condition": "react-native",
+              "file": "packages/panes/src/index.ts",
+              "build": "shared"
+            }
+          ]
         }
       },
       "evidence": [
@@ -2777,6 +3752,28 @@
         },
         "pico": {
           "status": "not verified"
+        },
+        "qnx": {
+          "status": "not verified",
+          "entries": [
+            {
+              "exposure": "@nyc-tron/panes#AdaptiveSplitView",
+              "condition": "react-native",
+              "file": "packages/panes/src/index.ts",
+              "build": "shared"
+            }
+          ]
+        },
+        "marathon": {
+          "status": "not verified",
+          "entries": [
+            {
+              "exposure": "@nyc-tron/panes#AdaptiveSplitView",
+              "condition": "react-native",
+              "file": "packages/panes/src/index.ts",
+              "build": "shared"
+            }
+          ]
         }
       },
       "evidence": [
@@ -2835,6 +3832,28 @@
         },
         "pico": {
           "status": "not verified"
+        },
+        "qnx": {
+          "status": "not verified",
+          "entries": [
+            {
+              "exposure": "@nyc-tron/panes/AdaptivePaneHost#AdaptivePaneHost",
+              "condition": "react-native",
+              "file": "packages/panes/src/components/AdaptivePaneHost.tsx",
+              "build": "shared"
+            }
+          ]
+        },
+        "marathon": {
+          "status": "not verified",
+          "entries": [
+            {
+              "exposure": "@nyc-tron/panes/AdaptivePaneHost#AdaptivePaneHost",
+              "condition": "react-native",
+              "file": "packages/panes/src/components/AdaptivePaneHost.tsx",
+              "build": "shared"
+            }
+          ]
         }
       },
       "evidence": [
@@ -2893,6 +3912,28 @@
         },
         "pico": {
           "status": "not verified"
+        },
+        "qnx": {
+          "status": "not verified",
+          "entries": [
+            {
+              "exposure": "@nyc-tron/panes/AdaptiveSplitView#AdaptiveSplitView",
+              "condition": "react-native",
+              "file": "packages/panes/src/components/AdaptiveSplitView.tsx",
+              "build": "shared"
+            }
+          ]
+        },
+        "marathon": {
+          "status": "not verified",
+          "entries": [
+            {
+              "exposure": "@nyc-tron/panes/AdaptiveSplitView#AdaptiveSplitView",
+              "condition": "react-native",
+              "file": "packages/panes/src/components/AdaptiveSplitView.tsx",
+              "build": "shared"
+            }
+          ]
         }
       },
       "evidence": [
@@ -2949,6 +3990,28 @@
         },
         "pico": {
           "status": "not verified"
+        },
+        "qnx": {
+          "status": "not verified",
+          "entries": [
+            {
+              "exposure": "@nyc-tron/panes/SafeAreaFoldableLayout#SafeAreaFoldableLayout",
+              "condition": "react-native",
+              "file": "packages/panes/src/components/SafeAreaFoldableLayout.tsx",
+              "build": "shared"
+            }
+          ]
+        },
+        "marathon": {
+          "status": "not verified",
+          "entries": [
+            {
+              "exposure": "@nyc-tron/panes/SafeAreaFoldableLayout#SafeAreaFoldableLayout",
+              "condition": "react-native",
+              "file": "packages/panes/src/components/SafeAreaFoldableLayout.tsx",
+              "build": "shared"
+            }
+          ]
         }
       },
       "evidence": [
@@ -3005,6 +4068,28 @@
         },
         "pico": {
           "status": "not verified"
+        },
+        "qnx": {
+          "status": "not verified",
+          "entries": [
+            {
+              "exposure": "@nyc-tron/panes/SplitView#SplitView",
+              "condition": "qnx",
+              "file": "packages/panes/src/components/SplitView.qnx.ts",
+              "build": "qnx"
+            }
+          ]
+        },
+        "marathon": {
+          "status": "not verified",
+          "entries": [
+            {
+              "exposure": "@nyc-tron/panes/SplitView#SplitView",
+              "condition": "marathon",
+              "file": "packages/panes/src/components/SplitView.qnx.ts",
+              "build": "qnx"
+            }
+          ]
         }
       },
       "evidence": [
@@ -3063,6 +4148,28 @@
         },
         "pico": {
           "status": "not verified"
+        },
+        "qnx": {
+          "status": "not verified",
+          "entries": [
+            {
+              "exposure": "@nyc-tron/reserved-regions#ReservedRegionsOverride",
+              "condition": "qnx",
+              "file": "packages/reserved-regions/src/index.qnx.ts",
+              "build": "qnx"
+            }
+          ]
+        },
+        "marathon": {
+          "status": "not verified",
+          "entries": [
+            {
+              "exposure": "@nyc-tron/reserved-regions#ReservedRegionsOverride",
+              "condition": "react-native",
+              "file": "packages/reserved-regions/src/index.native.ts",
+              "build": "native"
+            }
+          ]
         }
       },
       "evidence": [
@@ -3121,6 +4228,28 @@
         },
         "pico": {
           "status": "not verified"
+        },
+        "qnx": {
+          "status": "not verified",
+          "entries": [
+            {
+              "exposure": "@nyc-tron/reserved-regions/ReservedRegionsOverride#ReservedRegionsOverride",
+              "condition": "react-native",
+              "file": "packages/reserved-regions/src/ReservedRegionsOverride.tsx",
+              "build": "shared"
+            }
+          ]
+        },
+        "marathon": {
+          "status": "not verified",
+          "entries": [
+            {
+              "exposure": "@nyc-tron/reserved-regions/ReservedRegionsOverride#ReservedRegionsOverride",
+              "condition": "react-native",
+              "file": "packages/reserved-regions/src/ReservedRegionsOverride.tsx",
+              "build": "shared"
+            }
+          ]
         }
       },
       "evidence": [
@@ -3177,6 +4306,28 @@
         },
         "pico": {
           "status": "not verified"
+        },
+        "qnx": {
+          "status": "not verified",
+          "entries": [
+            {
+              "exposure": "@nyc-tron/spatial/SpatialEntry#SpatialEntry",
+              "condition": "react-native",
+              "file": "packages/spatial/src/SpatialEntry.tsx",
+              "build": "shared"
+            }
+          ]
+        },
+        "marathon": {
+          "status": "not verified",
+          "entries": [
+            {
+              "exposure": "@nyc-tron/spatial/SpatialEntry#SpatialEntry",
+              "condition": "react-native",
+              "file": "packages/spatial/src/SpatialEntry.tsx",
+              "build": "shared"
+            }
+          ]
         }
       },
       "evidence": [
@@ -3253,6 +4404,28 @@
         },
         "pico": {
           "status": "not verified"
+        },
+        "qnx": {
+          "status": "not verified",
+          "entries": [
+            {
+              "exposure": "@nyc-tron/ui#Button",
+              "condition": "react-native",
+              "file": "packages/ui/src/index.ts",
+              "build": "shared"
+            }
+          ]
+        },
+        "marathon": {
+          "status": "not verified",
+          "entries": [
+            {
+              "exposure": "@nyc-tron/ui#Button",
+              "condition": "react-native",
+              "file": "packages/ui/src/index.ts",
+              "build": "shared"
+            }
+          ]
         }
       },
       "evidence": [
@@ -3329,6 +4502,28 @@
         },
         "pico": {
           "status": "not verified"
+        },
+        "qnx": {
+          "status": "not verified",
+          "entries": [
+            {
+              "exposure": "@nyc-tron/ui#Card",
+              "condition": "react-native",
+              "file": "packages/ui/src/index.ts",
+              "build": "shared"
+            }
+          ]
+        },
+        "marathon": {
+          "status": "not verified",
+          "entries": [
+            {
+              "exposure": "@nyc-tron/ui#Card",
+              "condition": "react-native",
+              "file": "packages/ui/src/index.ts",
+              "build": "shared"
+            }
+          ]
         }
       },
       "evidence": [
@@ -3405,6 +4600,28 @@
         },
         "pico": {
           "status": "not verified"
+        },
+        "qnx": {
+          "status": "not verified",
+          "entries": [
+            {
+              "exposure": "@nyc-tron/ui#NavigationRail",
+              "condition": "react-native",
+              "file": "packages/ui/src/index.ts",
+              "build": "shared"
+            }
+          ]
+        },
+        "marathon": {
+          "status": "not verified",
+          "entries": [
+            {
+              "exposure": "@nyc-tron/ui#NavigationRail",
+              "condition": "react-native",
+              "file": "packages/ui/src/index.ts",
+              "build": "shared"
+            }
+          ]
         }
       },
       "evidence": [
@@ -3481,6 +4698,28 @@
         },
         "pico": {
           "status": "not verified"
+        },
+        "qnx": {
+          "status": "not verified",
+          "entries": [
+            {
+              "exposure": "@nyc-tron/ui#NavigationShell",
+              "condition": "react-native",
+              "file": "packages/ui/src/index.ts",
+              "build": "shared"
+            }
+          ]
+        },
+        "marathon": {
+          "status": "not verified",
+          "entries": [
+            {
+              "exposure": "@nyc-tron/ui#NavigationShell",
+              "condition": "react-native",
+              "file": "packages/ui/src/index.ts",
+              "build": "shared"
+            }
+          ]
         }
       },
       "evidence": [
@@ -3557,6 +4796,28 @@
         },
         "pico": {
           "status": "not verified"
+        },
+        "qnx": {
+          "status": "not verified",
+          "entries": [
+            {
+              "exposure": "@nyc-tron/ui#TextField",
+              "condition": "react-native",
+              "file": "packages/ui/src/index.ts",
+              "build": "shared"
+            }
+          ]
+        },
+        "marathon": {
+          "status": "not verified",
+          "entries": [
+            {
+              "exposure": "@nyc-tron/ui#TextField",
+              "condition": "react-native",
+              "file": "packages/ui/src/index.ts",
+              "build": "shared"
+            }
+          ]
         }
       },
       "evidence": [
@@ -3633,6 +4894,28 @@
         },
         "pico": {
           "status": "not verified"
+        },
+        "qnx": {
+          "status": "not verified",
+          "entries": [
+            {
+              "exposure": "@nyc-tron/ui/components/Button#Button",
+              "condition": "react-native",
+              "file": "packages/ui/src/components/Button.tsx",
+              "build": "shared"
+            }
+          ]
+        },
+        "marathon": {
+          "status": "not verified",
+          "entries": [
+            {
+              "exposure": "@nyc-tron/ui/components/Button#Button",
+              "condition": "react-native",
+              "file": "packages/ui/src/components/Button.tsx",
+              "build": "shared"
+            }
+          ]
         }
       },
       "evidence": [
@@ -3709,6 +4992,28 @@
         },
         "pico": {
           "status": "not verified"
+        },
+        "qnx": {
+          "status": "not verified",
+          "entries": [
+            {
+              "exposure": "@nyc-tron/ui/components/Card#Card",
+              "condition": "react-native",
+              "file": "packages/ui/src/components/Card.tsx",
+              "build": "shared"
+            }
+          ]
+        },
+        "marathon": {
+          "status": "not verified",
+          "entries": [
+            {
+              "exposure": "@nyc-tron/ui/components/Card#Card",
+              "condition": "react-native",
+              "file": "packages/ui/src/components/Card.tsx",
+              "build": "shared"
+            }
+          ]
         }
       },
       "evidence": [
@@ -3783,6 +5088,28 @@
         },
         "pico": {
           "status": "not verified"
+        },
+        "qnx": {
+          "status": "not verified",
+          "entries": [
+            {
+              "exposure": "@nyc-tron/ui/components/DragGrabHandle#DragGrabHandle",
+              "condition": "react-native",
+              "file": "packages/ui/src/components/DragGrabHandle.tsx",
+              "build": "shared"
+            }
+          ]
+        },
+        "marathon": {
+          "status": "not verified",
+          "entries": [
+            {
+              "exposure": "@nyc-tron/ui/components/DragGrabHandle#DragGrabHandle",
+              "condition": "react-native",
+              "file": "packages/ui/src/components/DragGrabHandle.tsx",
+              "build": "shared"
+            }
+          ]
         }
       },
       "evidence": [
@@ -3857,6 +5184,28 @@
         },
         "pico": {
           "status": "not verified"
+        },
+        "qnx": {
+          "status": "not verified",
+          "entries": [
+            {
+              "exposure": "@nyc-tron/ui/components/FieldGroup#FieldGroup",
+              "condition": "react-native",
+              "file": "packages/ui/src/components/FieldGroup.tsx",
+              "build": "shared"
+            }
+          ]
+        },
+        "marathon": {
+          "status": "not verified",
+          "entries": [
+            {
+              "exposure": "@nyc-tron/ui/components/FieldGroup#FieldGroup",
+              "condition": "react-native",
+              "file": "packages/ui/src/components/FieldGroup.tsx",
+              "build": "shared"
+            }
+          ]
         }
       },
       "evidence": [
@@ -3931,6 +5280,28 @@
         },
         "pico": {
           "status": "not verified"
+        },
+        "qnx": {
+          "status": "not verified",
+          "entries": [
+            {
+              "exposure": "@nyc-tron/ui/components/FieldGroup#FieldSection",
+              "condition": "react-native",
+              "file": "packages/ui/src/components/FieldGroup.tsx",
+              "build": "shared"
+            }
+          ]
+        },
+        "marathon": {
+          "status": "not verified",
+          "entries": [
+            {
+              "exposure": "@nyc-tron/ui/components/FieldGroup#FieldSection",
+              "condition": "react-native",
+              "file": "packages/ui/src/components/FieldGroup.tsx",
+              "build": "shared"
+            }
+          ]
         }
       },
       "evidence": [
@@ -4005,6 +5376,28 @@
         },
         "pico": {
           "status": "not verified"
+        },
+        "qnx": {
+          "status": "not verified",
+          "entries": [
+            {
+              "exposure": "@nyc-tron/ui/components/IconButton#IconButton",
+              "condition": "react-native",
+              "file": "packages/ui/src/components/IconButton.tsx",
+              "build": "shared"
+            }
+          ]
+        },
+        "marathon": {
+          "status": "not verified",
+          "entries": [
+            {
+              "exposure": "@nyc-tron/ui/components/IconButton#IconButton",
+              "condition": "react-native",
+              "file": "packages/ui/src/components/IconButton.tsx",
+              "build": "shared"
+            }
+          ]
         }
       },
       "evidence": [
@@ -4061,6 +5454,28 @@
         },
         "pico": {
           "status": "not verified"
+        },
+        "qnx": {
+          "status": "not verified",
+          "entries": [
+            {
+              "exposure": "@nyc-tron/ui/components/LinkButton#LinkButton",
+              "condition": "react-native",
+              "file": "packages/ui/src/components/LinkButton.native.tsx",
+              "build": "native"
+            }
+          ]
+        },
+        "marathon": {
+          "status": "not verified",
+          "entries": [
+            {
+              "exposure": "@nyc-tron/ui/components/LinkButton#LinkButton",
+              "condition": "react-native",
+              "file": "packages/ui/src/components/LinkButton.native.tsx",
+              "build": "native"
+            }
+          ]
         }
       },
       "evidence": [
@@ -4135,6 +5550,28 @@
         },
         "pico": {
           "status": "not verified"
+        },
+        "qnx": {
+          "status": "not verified",
+          "entries": [
+            {
+              "exposure": "@nyc-tron/ui/components/List#List",
+              "condition": "react-native",
+              "file": "packages/ui/src/components/List.tsx",
+              "build": "shared"
+            }
+          ]
+        },
+        "marathon": {
+          "status": "not verified",
+          "entries": [
+            {
+              "exposure": "@nyc-tron/ui/components/List#List",
+              "condition": "react-native",
+              "file": "packages/ui/src/components/List.tsx",
+              "build": "shared"
+            }
+          ]
         }
       },
       "evidence": [
@@ -4209,6 +5646,28 @@
         },
         "pico": {
           "status": "not verified"
+        },
+        "qnx": {
+          "status": "not verified",
+          "entries": [
+            {
+              "exposure": "@nyc-tron/ui/components/List#ListItem",
+              "condition": "react-native",
+              "file": "packages/ui/src/components/List.tsx",
+              "build": "shared"
+            }
+          ]
+        },
+        "marathon": {
+          "status": "not verified",
+          "entries": [
+            {
+              "exposure": "@nyc-tron/ui/components/List#ListItem",
+              "condition": "react-native",
+              "file": "packages/ui/src/components/List.tsx",
+              "build": "shared"
+            }
+          ]
         }
       },
       "evidence": [
@@ -4285,6 +5744,28 @@
         },
         "pico": {
           "status": "not verified"
+        },
+        "qnx": {
+          "status": "not verified",
+          "entries": [
+            {
+              "exposure": "@nyc-tron/ui/components/NavigationRail#NavigationRail",
+              "condition": "react-native",
+              "file": "packages/ui/src/components/NavigationRail.tsx",
+              "build": "shared"
+            }
+          ]
+        },
+        "marathon": {
+          "status": "not verified",
+          "entries": [
+            {
+              "exposure": "@nyc-tron/ui/components/NavigationRail#NavigationRail",
+              "condition": "react-native",
+              "file": "packages/ui/src/components/NavigationRail.tsx",
+              "build": "shared"
+            }
+          ]
         }
       },
       "evidence": [
@@ -4361,6 +5842,28 @@
         },
         "pico": {
           "status": "not verified"
+        },
+        "qnx": {
+          "status": "not verified",
+          "entries": [
+            {
+              "exposure": "@nyc-tron/ui/components/NavigationRail#NavigationShell",
+              "condition": "react-native",
+              "file": "packages/ui/src/components/NavigationRail.tsx",
+              "build": "shared"
+            }
+          ]
+        },
+        "marathon": {
+          "status": "not verified",
+          "entries": [
+            {
+              "exposure": "@nyc-tron/ui/components/NavigationRail#NavigationShell",
+              "condition": "react-native",
+              "file": "packages/ui/src/components/NavigationRail.tsx",
+              "build": "shared"
+            }
+          ]
         }
       },
       "evidence": [
@@ -4435,6 +5938,28 @@
         },
         "pico": {
           "status": "not verified"
+        },
+        "qnx": {
+          "status": "not verified",
+          "entries": [
+            {
+              "exposure": "@nyc-tron/ui/components/SegmentedControl#SegmentedControl",
+              "condition": "react-native",
+              "file": "packages/ui/src/components/SegmentedControl.tsx",
+              "build": "shared"
+            }
+          ]
+        },
+        "marathon": {
+          "status": "not verified",
+          "entries": [
+            {
+              "exposure": "@nyc-tron/ui/components/SegmentedControl#SegmentedControl",
+              "condition": "react-native",
+              "file": "packages/ui/src/components/SegmentedControl.tsx",
+              "build": "shared"
+            }
+          ]
         }
       },
       "evidence": [
@@ -4511,6 +6036,28 @@
         },
         "pico": {
           "status": "not verified"
+        },
+        "qnx": {
+          "status": "not verified",
+          "entries": [
+            {
+              "exposure": "@nyc-tron/ui/components/Select#Select",
+              "condition": "react-native",
+              "file": "packages/ui/src/components/Select.tsx",
+              "build": "shared"
+            }
+          ]
+        },
+        "marathon": {
+          "status": "not verified",
+          "entries": [
+            {
+              "exposure": "@nyc-tron/ui/components/Select#Select",
+              "condition": "react-native",
+              "file": "packages/ui/src/components/Select.tsx",
+              "build": "shared"
+            }
+          ]
         }
       },
       "evidence": [
@@ -4585,6 +6132,28 @@
         },
         "pico": {
           "status": "not verified"
+        },
+        "qnx": {
+          "status": "not verified",
+          "entries": [
+            {
+              "exposure": "@nyc-tron/ui/components/TabBar#TabBar",
+              "condition": "react-native",
+              "file": "packages/ui/src/components/TabBar.tsx",
+              "build": "shared"
+            }
+          ]
+        },
+        "marathon": {
+          "status": "not verified",
+          "entries": [
+            {
+              "exposure": "@nyc-tron/ui/components/TabBar#TabBar",
+              "condition": "react-native",
+              "file": "packages/ui/src/components/TabBar.tsx",
+              "build": "shared"
+            }
+          ]
         }
       },
       "evidence": [
@@ -4661,6 +6230,28 @@
         },
         "pico": {
           "status": "not verified"
+        },
+        "qnx": {
+          "status": "not verified",
+          "entries": [
+            {
+              "exposure": "@nyc-tron/ui/components/TextField#TextField",
+              "condition": "react-native",
+              "file": "packages/ui/src/components/TextField.tsx",
+              "build": "shared"
+            }
+          ]
+        },
+        "marathon": {
+          "status": "not verified",
+          "entries": [
+            {
+              "exposure": "@nyc-tron/ui/components/TextField#TextField",
+              "condition": "react-native",
+              "file": "packages/ui/src/components/TextField.tsx",
+              "build": "shared"
+            }
+          ]
         }
       },
       "evidence": [
@@ -4735,6 +6326,28 @@
         },
         "pico": {
           "status": "not verified"
+        },
+        "qnx": {
+          "status": "not verified",
+          "entries": [
+            {
+              "exposure": "@nyc-tron/ui/components/Toolbar#Toolbar",
+              "condition": "react-native",
+              "file": "packages/ui/src/components/Toolbar.tsx",
+              "build": "shared"
+            }
+          ]
+        },
+        "marathon": {
+          "status": "not verified",
+          "entries": [
+            {
+              "exposure": "@nyc-tron/ui/components/Toolbar#Toolbar",
+              "condition": "react-native",
+              "file": "packages/ui/src/components/Toolbar.tsx",
+              "build": "shared"
+            }
+          ]
         }
       },
       "evidence": [
@@ -4791,6 +6404,28 @@
         },
         "pico": {
           "status": "not verified"
+        },
+        "qnx": {
+          "status": "not verified",
+          "entries": [
+            {
+              "exposure": "@nyc-tron/ui/components/content/Avatar#Avatar",
+              "condition": "react-native",
+              "file": "packages/ui/src/components/content/Avatar.tsx",
+              "build": "shared"
+            }
+          ]
+        },
+        "marathon": {
+          "status": "not verified",
+          "entries": [
+            {
+              "exposure": "@nyc-tron/ui/components/content/Avatar#Avatar",
+              "condition": "react-native",
+              "file": "packages/ui/src/components/content/Avatar.tsx",
+              "build": "shared"
+            }
+          ]
         }
       },
       "evidence": [
@@ -4847,6 +6482,28 @@
         },
         "pico": {
           "status": "not verified"
+        },
+        "qnx": {
+          "status": "not verified",
+          "entries": [
+            {
+              "exposure": "@nyc-tron/ui/components/content/Image#Image",
+              "condition": "react-native",
+              "file": "packages/ui/src/components/content/Image.tsx",
+              "build": "shared"
+            }
+          ]
+        },
+        "marathon": {
+          "status": "not verified",
+          "entries": [
+            {
+              "exposure": "@nyc-tron/ui/components/content/Image#Image",
+              "condition": "react-native",
+              "file": "packages/ui/src/components/content/Image.tsx",
+              "build": "shared"
+            }
+          ]
         }
       },
       "evidence": [
@@ -4921,6 +6578,28 @@
         },
         "pico": {
           "status": "not verified"
+        },
+        "qnx": {
+          "status": "not verified",
+          "entries": [
+            {
+              "exposure": "@nyc-tron/ui/components/content/KeyValueList#KeyValueList",
+              "condition": "react-native",
+              "file": "packages/ui/src/components/content/KeyValueList.tsx",
+              "build": "shared"
+            }
+          ]
+        },
+        "marathon": {
+          "status": "not verified",
+          "entries": [
+            {
+              "exposure": "@nyc-tron/ui/components/content/KeyValueList#KeyValueList",
+              "condition": "react-native",
+              "file": "packages/ui/src/components/content/KeyValueList.tsx",
+              "build": "shared"
+            }
+          ]
         }
       },
       "evidence": [
@@ -4977,6 +6656,28 @@
         },
         "pico": {
           "status": "not verified"
+        },
+        "qnx": {
+          "status": "not verified",
+          "entries": [
+            {
+              "exposure": "@nyc-tron/ui/components/content/MaskedValue#MaskedValue",
+              "condition": "react-native",
+              "file": "packages/ui/src/components/content/MaskedValue.tsx",
+              "build": "shared"
+            }
+          ]
+        },
+        "marathon": {
+          "status": "not verified",
+          "entries": [
+            {
+              "exposure": "@nyc-tron/ui/components/content/MaskedValue#MaskedValue",
+              "condition": "react-native",
+              "file": "packages/ui/src/components/content/MaskedValue.tsx",
+              "build": "shared"
+            }
+          ]
         }
       },
       "evidence": [
@@ -5033,6 +6734,28 @@
         },
         "pico": {
           "status": "not verified"
+        },
+        "qnx": {
+          "status": "not verified",
+          "entries": [
+            {
+              "exposure": "@nyc-tron/ui/components/content/Photo#Photo",
+              "condition": "react-native",
+              "file": "packages/ui/src/components/content/Photo.tsx",
+              "build": "shared"
+            }
+          ]
+        },
+        "marathon": {
+          "status": "not verified",
+          "entries": [
+            {
+              "exposure": "@nyc-tron/ui/components/content/Photo#Photo",
+              "condition": "react-native",
+              "file": "packages/ui/src/components/content/Photo.tsx",
+              "build": "shared"
+            }
+          ]
         }
       },
       "evidence": [
@@ -5089,6 +6812,28 @@
         },
         "pico": {
           "status": "not verified"
+        },
+        "qnx": {
+          "status": "not verified",
+          "entries": [
+            {
+              "exposure": "@nyc-tron/ui/components/content/Timestamp#Timestamp",
+              "condition": "react-native",
+              "file": "packages/ui/src/components/content/Timestamp.tsx",
+              "build": "shared"
+            }
+          ]
+        },
+        "marathon": {
+          "status": "not verified",
+          "entries": [
+            {
+              "exposure": "@nyc-tron/ui/components/content/Timestamp#Timestamp",
+              "condition": "react-native",
+              "file": "packages/ui/src/components/content/Timestamp.tsx",
+              "build": "shared"
+            }
+          ]
         }
       },
       "evidence": [
@@ -5145,6 +6890,28 @@
         },
         "pico": {
           "status": "not verified"
+        },
+        "qnx": {
+          "status": "not verified",
+          "entries": [
+            {
+              "exposure": "@nyc-tron/ui/components/data/Checklist#CheckRow",
+              "condition": "react-native",
+              "file": "packages/ui/src/components/data/Checklist.tsx",
+              "build": "shared"
+            }
+          ]
+        },
+        "marathon": {
+          "status": "not verified",
+          "entries": [
+            {
+              "exposure": "@nyc-tron/ui/components/data/Checklist#CheckRow",
+              "condition": "react-native",
+              "file": "packages/ui/src/components/data/Checklist.tsx",
+              "build": "shared"
+            }
+          ]
         }
       },
       "evidence": [
@@ -5201,6 +6968,28 @@
         },
         "pico": {
           "status": "not verified"
+        },
+        "qnx": {
+          "status": "not verified",
+          "entries": [
+            {
+              "exposure": "@nyc-tron/ui/components/data/Checklist#Checklist",
+              "condition": "react-native",
+              "file": "packages/ui/src/components/data/Checklist.tsx",
+              "build": "shared"
+            }
+          ]
+        },
+        "marathon": {
+          "status": "not verified",
+          "entries": [
+            {
+              "exposure": "@nyc-tron/ui/components/data/Checklist#Checklist",
+              "condition": "react-native",
+              "file": "packages/ui/src/components/data/Checklist.tsx",
+              "build": "shared"
+            }
+          ]
         }
       },
       "evidence": [
@@ -5291,6 +7080,28 @@
         },
         "pico": {
           "status": "not verified"
+        },
+        "qnx": {
+          "status": "not verified",
+          "entries": [
+            {
+              "exposure": "@nyc-tron/ui/components/data/DataTable#DataTable",
+              "condition": "react-native",
+              "file": "packages/ui/src/components/data/DataTable.tsx",
+              "build": "shared"
+            }
+          ]
+        },
+        "marathon": {
+          "status": "not verified",
+          "entries": [
+            {
+              "exposure": "@nyc-tron/ui/components/data/DataTable#DataTable",
+              "condition": "react-native",
+              "file": "packages/ui/src/components/data/DataTable.tsx",
+              "build": "shared"
+            }
+          ]
         }
       },
       "evidence": [
@@ -5347,6 +7158,28 @@
         },
         "pico": {
           "status": "not verified"
+        },
+        "qnx": {
+          "status": "not verified",
+          "entries": [
+            {
+              "exposure": "@nyc-tron/ui/components/data/DaySchedule#DaySchedule",
+              "condition": "react-native",
+              "file": "packages/ui/src/components/data/DaySchedule.tsx",
+              "build": "shared"
+            }
+          ]
+        },
+        "marathon": {
+          "status": "not verified",
+          "entries": [
+            {
+              "exposure": "@nyc-tron/ui/components/data/DaySchedule#DaySchedule",
+              "condition": "react-native",
+              "file": "packages/ui/src/components/data/DaySchedule.tsx",
+              "build": "shared"
+            }
+          ]
         }
       },
       "evidence": [
@@ -5403,6 +7236,28 @@
         },
         "pico": {
           "status": "not verified"
+        },
+        "qnx": {
+          "status": "not verified",
+          "entries": [
+            {
+              "exposure": "@nyc-tron/ui/components/data/FilterBar#FilterBar",
+              "condition": "react-native",
+              "file": "packages/ui/src/components/data/FilterBar.tsx",
+              "build": "shared"
+            }
+          ]
+        },
+        "marathon": {
+          "status": "not verified",
+          "entries": [
+            {
+              "exposure": "@nyc-tron/ui/components/data/FilterBar#FilterBar",
+              "condition": "react-native",
+              "file": "packages/ui/src/components/data/FilterBar.tsx",
+              "build": "shared"
+            }
+          ]
         }
       },
       "evidence": [
@@ -5459,6 +7314,28 @@
         },
         "pico": {
           "status": "not verified"
+        },
+        "qnx": {
+          "status": "not verified",
+          "entries": [
+            {
+              "exposure": "@nyc-tron/ui/components/data/FilterBar#FilterChip",
+              "condition": "react-native",
+              "file": "packages/ui/src/components/data/FilterBar.tsx",
+              "build": "shared"
+            }
+          ]
+        },
+        "marathon": {
+          "status": "not verified",
+          "entries": [
+            {
+              "exposure": "@nyc-tron/ui/components/data/FilterBar#FilterChip",
+              "condition": "react-native",
+              "file": "packages/ui/src/components/data/FilterBar.tsx",
+              "build": "shared"
+            }
+          ]
         }
       },
       "evidence": [
@@ -5515,6 +7392,28 @@
         },
         "pico": {
           "status": "not verified"
+        },
+        "qnx": {
+          "status": "not verified",
+          "entries": [
+            {
+              "exposure": "@nyc-tron/ui/components/data/Pagination#Pagination",
+              "condition": "react-native",
+              "file": "packages/ui/src/components/data/Pagination.tsx",
+              "build": "shared"
+            }
+          ]
+        },
+        "marathon": {
+          "status": "not verified",
+          "entries": [
+            {
+              "exposure": "@nyc-tron/ui/components/data/Pagination#Pagination",
+              "condition": "react-native",
+              "file": "packages/ui/src/components/data/Pagination.tsx",
+              "build": "shared"
+            }
+          ]
         }
       },
       "evidence": [
@@ -5571,6 +7470,28 @@
         },
         "pico": {
           "status": "not verified"
+        },
+        "qnx": {
+          "status": "not verified",
+          "entries": [
+            {
+              "exposure": "@nyc-tron/ui/components/data/RelationshipPicker#RelationshipPicker",
+              "condition": "react-native",
+              "file": "packages/ui/src/components/data/RelationshipPicker.tsx",
+              "build": "shared"
+            }
+          ]
+        },
+        "marathon": {
+          "status": "not verified",
+          "entries": [
+            {
+              "exposure": "@nyc-tron/ui/components/data/RelationshipPicker#RelationshipPicker",
+              "condition": "react-native",
+              "file": "packages/ui/src/components/data/RelationshipPicker.tsx",
+              "build": "shared"
+            }
+          ]
         }
       },
       "evidence": [
@@ -5627,6 +7548,28 @@
         },
         "pico": {
           "status": "not verified"
+        },
+        "qnx": {
+          "status": "not verified",
+          "entries": [
+            {
+              "exposure": "@nyc-tron/ui/components/data/SortableList#SortableList",
+              "condition": "react-native",
+              "file": "packages/ui/src/components/data/SortableList.tsx",
+              "build": "shared"
+            }
+          ]
+        },
+        "marathon": {
+          "status": "not verified",
+          "entries": [
+            {
+              "exposure": "@nyc-tron/ui/components/data/SortableList#SortableList",
+              "condition": "react-native",
+              "file": "packages/ui/src/components/data/SortableList.tsx",
+              "build": "shared"
+            }
+          ]
         }
       },
       "evidence": [
@@ -5683,6 +7626,28 @@
         },
         "pico": {
           "status": "not verified"
+        },
+        "qnx": {
+          "status": "not verified",
+          "entries": [
+            {
+              "exposure": "@nyc-tron/ui/components/data/StatCard#StatCard",
+              "condition": "react-native",
+              "file": "packages/ui/src/components/data/StatCard.tsx",
+              "build": "shared"
+            }
+          ]
+        },
+        "marathon": {
+          "status": "not verified",
+          "entries": [
+            {
+              "exposure": "@nyc-tron/ui/components/data/StatCard#StatCard",
+              "condition": "react-native",
+              "file": "packages/ui/src/components/data/StatCard.tsx",
+              "build": "shared"
+            }
+          ]
         }
       },
       "evidence": [
@@ -5739,6 +7704,28 @@
         },
         "pico": {
           "status": "not verified"
+        },
+        "qnx": {
+          "status": "not verified",
+          "entries": [
+            {
+              "exposure": "@nyc-tron/ui/components/data/Timeline#Timeline",
+              "condition": "react-native",
+              "file": "packages/ui/src/components/data/Timeline.tsx",
+              "build": "shared"
+            }
+          ]
+        },
+        "marathon": {
+          "status": "not verified",
+          "entries": [
+            {
+              "exposure": "@nyc-tron/ui/components/data/Timeline#Timeline",
+              "condition": "react-native",
+              "file": "packages/ui/src/components/data/Timeline.tsx",
+              "build": "shared"
+            }
+          ]
         }
       },
       "evidence": [
@@ -5813,6 +7800,28 @@
         },
         "pico": {
           "status": "not verified"
+        },
+        "qnx": {
+          "status": "not verified",
+          "entries": [
+            {
+              "exposure": "@nyc-tron/ui/components/data/TreeGrid#TreeGrid",
+              "condition": "react-native",
+              "file": "packages/ui/src/components/data/TreeGrid.tsx",
+              "build": "shared"
+            }
+          ]
+        },
+        "marathon": {
+          "status": "not verified",
+          "entries": [
+            {
+              "exposure": "@nyc-tron/ui/components/data/TreeGrid#TreeGrid",
+              "condition": "react-native",
+              "file": "packages/ui/src/components/data/TreeGrid.tsx",
+              "build": "shared"
+            }
+          ]
         }
       },
       "evidence": [
@@ -5869,6 +7878,28 @@
         },
         "pico": {
           "status": "not verified"
+        },
+        "qnx": {
+          "status": "not verified",
+          "entries": [
+            {
+              "exposure": "@nyc-tron/ui/components/data/VirtualList#VirtualList",
+              "condition": "react-native",
+              "file": "packages/ui/src/components/data/VirtualList.tsx",
+              "build": "shared"
+            }
+          ]
+        },
+        "marathon": {
+          "status": "not verified",
+          "entries": [
+            {
+              "exposure": "@nyc-tron/ui/components/data/VirtualList#VirtualList",
+              "condition": "react-native",
+              "file": "packages/ui/src/components/data/VirtualList.tsx",
+              "build": "shared"
+            }
+          ]
         }
       },
       "evidence": [
@@ -5943,6 +7974,28 @@
         },
         "pico": {
           "status": "not verified"
+        },
+        "qnx": {
+          "status": "not verified",
+          "entries": [
+            {
+              "exposure": "@nyc-tron/ui/components/feedback/Badge#Badge",
+              "condition": "react-native",
+              "file": "packages/ui/src/components/feedback/Badge.tsx",
+              "build": "shared"
+            }
+          ]
+        },
+        "marathon": {
+          "status": "not verified",
+          "entries": [
+            {
+              "exposure": "@nyc-tron/ui/components/feedback/Badge#Badge",
+              "condition": "react-native",
+              "file": "packages/ui/src/components/feedback/Badge.tsx",
+              "build": "shared"
+            }
+          ]
         }
       },
       "evidence": [
@@ -6017,6 +8070,28 @@
         },
         "pico": {
           "status": "not verified"
+        },
+        "qnx": {
+          "status": "not verified",
+          "entries": [
+            {
+              "exposure": "@nyc-tron/ui/components/feedback/Banner#Banner",
+              "condition": "react-native",
+              "file": "packages/ui/src/components/feedback/Banner.tsx",
+              "build": "shared"
+            }
+          ]
+        },
+        "marathon": {
+          "status": "not verified",
+          "entries": [
+            {
+              "exposure": "@nyc-tron/ui/components/feedback/Banner#Banner",
+              "condition": "react-native",
+              "file": "packages/ui/src/components/feedback/Banner.tsx",
+              "build": "shared"
+            }
+          ]
         }
       },
       "evidence": [
@@ -6073,6 +8148,28 @@
         },
         "pico": {
           "status": "not verified"
+        },
+        "qnx": {
+          "status": "not verified",
+          "entries": [
+            {
+              "exposure": "@nyc-tron/ui/components/feedback/CircularProgress#CircularProgress",
+              "condition": "qnx",
+              "file": "packages/ui/src/components/feedback/CircularProgress.kit.tsx",
+              "build": "kit"
+            }
+          ]
+        },
+        "marathon": {
+          "status": "not verified",
+          "entries": [
+            {
+              "exposure": "@nyc-tron/ui/components/feedback/CircularProgress#CircularProgress",
+              "condition": "marathon",
+              "file": "packages/ui/src/components/feedback/CircularProgress.kit.tsx",
+              "build": "kit"
+            }
+          ]
         }
       },
       "evidence": [
@@ -6129,6 +8226,28 @@
         },
         "pico": {
           "status": "not verified"
+        },
+        "qnx": {
+          "status": "not verified",
+          "entries": [
+            {
+              "exposure": "@nyc-tron/ui/components/feedback/CopyButton#CopyButton",
+              "condition": "react-native",
+              "file": "packages/ui/src/components/feedback/CopyButton.tsx",
+              "build": "shared"
+            }
+          ]
+        },
+        "marathon": {
+          "status": "not verified",
+          "entries": [
+            {
+              "exposure": "@nyc-tron/ui/components/feedback/CopyButton#CopyButton",
+              "condition": "react-native",
+              "file": "packages/ui/src/components/feedback/CopyButton.tsx",
+              "build": "shared"
+            }
+          ]
         }
       },
       "evidence": [
@@ -6203,6 +8322,28 @@
         },
         "pico": {
           "status": "not verified"
+        },
+        "qnx": {
+          "status": "not verified",
+          "entries": [
+            {
+              "exposure": "@nyc-tron/ui/components/feedback/EmptyState#EmptyState",
+              "condition": "react-native",
+              "file": "packages/ui/src/components/feedback/EmptyState.tsx",
+              "build": "shared"
+            }
+          ]
+        },
+        "marathon": {
+          "status": "not verified",
+          "entries": [
+            {
+              "exposure": "@nyc-tron/ui/components/feedback/EmptyState#EmptyState",
+              "condition": "react-native",
+              "file": "packages/ui/src/components/feedback/EmptyState.tsx",
+              "build": "shared"
+            }
+          ]
         }
       },
       "evidence": [
@@ -6277,6 +8418,28 @@
         },
         "pico": {
           "status": "not verified"
+        },
+        "qnx": {
+          "status": "not verified",
+          "entries": [
+            {
+              "exposure": "@nyc-tron/ui/components/feedback/ErrorMessage#ErrorMessage",
+              "condition": "react-native",
+              "file": "packages/ui/src/components/feedback/ErrorMessage.tsx",
+              "build": "shared"
+            }
+          ]
+        },
+        "marathon": {
+          "status": "not verified",
+          "entries": [
+            {
+              "exposure": "@nyc-tron/ui/components/feedback/ErrorMessage#ErrorMessage",
+              "condition": "react-native",
+              "file": "packages/ui/src/components/feedback/ErrorMessage.tsx",
+              "build": "shared"
+            }
+          ]
         }
       },
       "evidence": [
@@ -6333,6 +8496,28 @@
         },
         "pico": {
           "status": "not verified"
+        },
+        "qnx": {
+          "status": "not verified",
+          "entries": [
+            {
+              "exposure": "@nyc-tron/ui/components/feedback/LoadingSkeleton#LoadingSkeleton",
+              "condition": "react-native",
+              "file": "packages/ui/src/components/feedback/LoadingSkeleton.tsx",
+              "build": "shared"
+            }
+          ]
+        },
+        "marathon": {
+          "status": "not verified",
+          "entries": [
+            {
+              "exposure": "@nyc-tron/ui/components/feedback/LoadingSkeleton#LoadingSkeleton",
+              "condition": "react-native",
+              "file": "packages/ui/src/components/feedback/LoadingSkeleton.tsx",
+              "build": "shared"
+            }
+          ]
         }
       },
       "evidence": [
@@ -6389,6 +8574,28 @@
         },
         "pico": {
           "status": "not verified"
+        },
+        "qnx": {
+          "status": "not verified",
+          "entries": [
+            {
+              "exposure": "@nyc-tron/ui/components/feedback/NotificationPreview#NotificationPreview",
+              "condition": "react-native",
+              "file": "packages/ui/src/components/feedback/NotificationPreview.tsx",
+              "build": "shared"
+            }
+          ]
+        },
+        "marathon": {
+          "status": "not verified",
+          "entries": [
+            {
+              "exposure": "@nyc-tron/ui/components/feedback/NotificationPreview#NotificationPreview",
+              "condition": "react-native",
+              "file": "packages/ui/src/components/feedback/NotificationPreview.tsx",
+              "build": "shared"
+            }
+          ]
         }
       },
       "evidence": [
@@ -6445,6 +8652,28 @@
         },
         "pico": {
           "status": "not verified"
+        },
+        "qnx": {
+          "status": "not verified",
+          "entries": [
+            {
+              "exposure": "@nyc-tron/ui/components/feedback/ProgressBar#ProgressBar",
+              "condition": "qnx",
+              "file": "packages/ui/src/components/feedback/ProgressBar.kit.tsx",
+              "build": "kit"
+            }
+          ]
+        },
+        "marathon": {
+          "status": "not verified",
+          "entries": [
+            {
+              "exposure": "@nyc-tron/ui/components/feedback/ProgressBar#ProgressBar",
+              "condition": "react-native",
+              "file": "packages/ui/src/components/feedback/ProgressBar.native.tsx",
+              "build": "native"
+            }
+          ]
         }
       },
       "evidence": [
@@ -6501,6 +8730,28 @@
         },
         "pico": {
           "status": "not verified"
+        },
+        "qnx": {
+          "status": "not verified",
+          "entries": [
+            {
+              "exposure": "@nyc-tron/ui/components/feedback/Spinner#Spinner",
+              "condition": "qnx",
+              "file": "packages/ui/src/components/feedback/Spinner.kit.tsx",
+              "build": "kit"
+            }
+          ]
+        },
+        "marathon": {
+          "status": "not verified",
+          "entries": [
+            {
+              "exposure": "@nyc-tron/ui/components/feedback/Spinner#Spinner",
+              "condition": "react-native",
+              "file": "packages/ui/src/components/feedback/Spinner.native.tsx",
+              "build": "native"
+            }
+          ]
         }
       },
       "evidence": [
@@ -6557,6 +8808,28 @@
         },
         "pico": {
           "status": "not verified"
+        },
+        "qnx": {
+          "status": "not verified",
+          "entries": [
+            {
+              "exposure": "@nyc-tron/ui/components/feedback/StatusDot#StatusDot",
+              "condition": "react-native",
+              "file": "packages/ui/src/components/feedback/StatusDot.tsx",
+              "build": "shared"
+            }
+          ]
+        },
+        "marathon": {
+          "status": "not verified",
+          "entries": [
+            {
+              "exposure": "@nyc-tron/ui/components/feedback/StatusDot#StatusDot",
+              "condition": "react-native",
+              "file": "packages/ui/src/components/feedback/StatusDot.tsx",
+              "build": "shared"
+            }
+          ]
         }
       },
       "evidence": [
@@ -6613,6 +8886,28 @@
         },
         "pico": {
           "status": "not verified"
+        },
+        "qnx": {
+          "status": "not verified",
+          "entries": [
+            {
+              "exposure": "@nyc-tron/ui/components/feedback/Toast#Toast",
+              "condition": "qnx",
+              "file": "packages/ui/src/components/feedback/Toast.kit.tsx",
+              "build": "kit"
+            }
+          ]
+        },
+        "marathon": {
+          "status": "not verified",
+          "entries": [
+            {
+              "exposure": "@nyc-tron/ui/components/feedback/Toast#Toast",
+              "condition": "react-native",
+              "file": "packages/ui/src/components/feedback/Toast.native.tsx",
+              "build": "native"
+            }
+          ]
         }
       },
       "evidence": [
@@ -6669,6 +8964,28 @@
         },
         "pico": {
           "status": "not verified"
+        },
+        "qnx": {
+          "status": "not verified",
+          "entries": [
+            {
+              "exposure": "@nyc-tron/ui/components/feedback/Toast#ToastProvider",
+              "condition": "qnx",
+              "file": "packages/ui/src/components/feedback/Toast.kit.tsx",
+              "build": "kit"
+            }
+          ]
+        },
+        "marathon": {
+          "status": "not verified",
+          "entries": [
+            {
+              "exposure": "@nyc-tron/ui/components/feedback/Toast#ToastProvider",
+              "condition": "react-native",
+              "file": "packages/ui/src/components/feedback/Toast.native.tsx",
+              "build": "native"
+            }
+          ]
         }
       },
       "evidence": [
@@ -6725,6 +9042,28 @@
         },
         "pico": {
           "status": "not verified"
+        },
+        "qnx": {
+          "status": "not verified",
+          "entries": [
+            {
+              "exposure": "@nyc-tron/ui/components/feedback/Toast#ToastViewport",
+              "condition": "qnx",
+              "file": "packages/ui/src/components/feedback/Toast.kit.tsx",
+              "build": "kit"
+            }
+          ]
+        },
+        "marathon": {
+          "status": "not verified",
+          "entries": [
+            {
+              "exposure": "@nyc-tron/ui/components/feedback/Toast#ToastViewport",
+              "condition": "react-native",
+              "file": "packages/ui/src/components/feedback/Toast.native.tsx",
+              "build": "native"
+            }
+          ]
         }
       },
       "evidence": [
@@ -6815,6 +9154,28 @@
         },
         "pico": {
           "status": "not verified"
+        },
+        "qnx": {
+          "status": "not verified",
+          "entries": [
+            {
+              "exposure": "@nyc-tron/ui/components/files/DropZone#DropZone",
+              "condition": "qnx",
+              "file": "packages/ui/src/components/files/DropZone.qnx.tsx",
+              "build": "qnx"
+            }
+          ]
+        },
+        "marathon": {
+          "status": "not verified",
+          "entries": [
+            {
+              "exposure": "@nyc-tron/ui/components/files/DropZone#DropZone",
+              "condition": "react-native",
+              "file": "packages/ui/src/components/files/DropZone.native.tsx",
+              "build": "native"
+            }
+          ]
         }
       },
       "evidence": [
@@ -6889,6 +9250,28 @@
         },
         "pico": {
           "status": "not verified"
+        },
+        "qnx": {
+          "status": "not verified",
+          "entries": [
+            {
+              "exposure": "@nyc-tron/ui/components/files/FileImportExportSheet#FileImportExportSheet",
+              "condition": "react-native",
+              "file": "packages/ui/src/components/files/FileImportExportSheet.native.tsx",
+              "build": "native"
+            }
+          ]
+        },
+        "marathon": {
+          "status": "not verified",
+          "entries": [
+            {
+              "exposure": "@nyc-tron/ui/components/files/FileImportExportSheet#FileImportExportSheet",
+              "condition": "react-native",
+              "file": "packages/ui/src/components/files/FileImportExportSheet.native.tsx",
+              "build": "native"
+            }
+          ]
         }
       },
       "evidence": [
@@ -6963,6 +9346,28 @@
         },
         "pico": {
           "status": "not verified"
+        },
+        "qnx": {
+          "status": "not verified",
+          "entries": [
+            {
+              "exposure": "@nyc-tron/ui/components/files/FilePicker#FilePicker",
+              "condition": "react-native",
+              "file": "packages/ui/src/components/files/FilePicker.native.tsx",
+              "build": "native"
+            }
+          ]
+        },
+        "marathon": {
+          "status": "not verified",
+          "entries": [
+            {
+              "exposure": "@nyc-tron/ui/components/files/FilePicker#FilePicker",
+              "condition": "react-native",
+              "file": "packages/ui/src/components/files/FilePicker.native.tsx",
+              "build": "native"
+            }
+          ]
         }
       },
       "evidence": [
@@ -7019,6 +9424,28 @@
         },
         "pico": {
           "status": "not verified"
+        },
+        "qnx": {
+          "status": "not verified",
+          "entries": [
+            {
+              "exposure": "@nyc-tron/ui/components/files/UploadManager#UploadManager",
+              "condition": "react-native",
+              "file": "packages/ui/src/components/files/UploadManager.tsx",
+              "build": "shared"
+            }
+          ]
+        },
+        "marathon": {
+          "status": "not verified",
+          "entries": [
+            {
+              "exposure": "@nyc-tron/ui/components/files/UploadManager#UploadManager",
+              "condition": "react-native",
+              "file": "packages/ui/src/components/files/UploadManager.tsx",
+              "build": "shared"
+            }
+          ]
         }
       },
       "evidence": [
@@ -7075,6 +9502,28 @@
         },
         "pico": {
           "status": "not verified"
+        },
+        "qnx": {
+          "status": "not verified",
+          "entries": [
+            {
+              "exposure": "@nyc-tron/ui/components/forms/CalendarMonthGrid#CalendarMonthGrid",
+              "condition": "react-native",
+              "file": "packages/ui/src/components/forms/CalendarMonthGrid.tsx",
+              "build": "shared"
+            }
+          ]
+        },
+        "marathon": {
+          "status": "not verified",
+          "entries": [
+            {
+              "exposure": "@nyc-tron/ui/components/forms/CalendarMonthGrid#CalendarMonthGrid",
+              "condition": "react-native",
+              "file": "packages/ui/src/components/forms/CalendarMonthGrid.tsx",
+              "build": "shared"
+            }
+          ]
         }
       },
       "evidence": [
@@ -7131,6 +9580,28 @@
         },
         "pico": {
           "status": "not verified"
+        },
+        "qnx": {
+          "status": "not verified",
+          "entries": [
+            {
+              "exposure": "@nyc-tron/ui/components/forms/Checkbox#Checkbox",
+              "condition": "qnx",
+              "file": "packages/ui/src/components/forms/Checkbox.kit.tsx",
+              "build": "kit"
+            }
+          ]
+        },
+        "marathon": {
+          "status": "not verified",
+          "entries": [
+            {
+              "exposure": "@nyc-tron/ui/components/forms/Checkbox#Checkbox",
+              "condition": "marathon",
+              "file": "packages/ui/src/components/forms/Checkbox.kit.tsx",
+              "build": "kit"
+            }
+          ]
         }
       },
       "evidence": [
@@ -7187,6 +9658,28 @@
         },
         "pico": {
           "status": "not verified"
+        },
+        "qnx": {
+          "status": "not verified",
+          "entries": [
+            {
+              "exposure": "@nyc-tron/ui/components/forms/CurrencyInput#CurrencyInput",
+              "condition": "react-native",
+              "file": "packages/ui/src/components/forms/CurrencyInput.tsx",
+              "build": "shared"
+            }
+          ]
+        },
+        "marathon": {
+          "status": "not verified",
+          "entries": [
+            {
+              "exposure": "@nyc-tron/ui/components/forms/CurrencyInput#CurrencyInput",
+              "condition": "react-native",
+              "file": "packages/ui/src/components/forms/CurrencyInput.tsx",
+              "build": "shared"
+            }
+          ]
         }
       },
       "evidence": [
@@ -7243,6 +9736,28 @@
         },
         "pico": {
           "status": "not verified"
+        },
+        "qnx": {
+          "status": "not verified",
+          "entries": [
+            {
+              "exposure": "@nyc-tron/ui/components/forms/Field#Field",
+              "condition": "react-native",
+              "file": "packages/ui/src/components/forms/Field.tsx",
+              "build": "shared"
+            }
+          ]
+        },
+        "marathon": {
+          "status": "not verified",
+          "entries": [
+            {
+              "exposure": "@nyc-tron/ui/components/forms/Field#Field",
+              "condition": "react-native",
+              "file": "packages/ui/src/components/forms/Field.tsx",
+              "build": "shared"
+            }
+          ]
         }
       },
       "evidence": [
@@ -7299,6 +9814,28 @@
         },
         "pico": {
           "status": "not verified"
+        },
+        "qnx": {
+          "status": "not verified",
+          "entries": [
+            {
+              "exposure": "@nyc-tron/ui/components/forms/Field#HelperText",
+              "condition": "react-native",
+              "file": "packages/ui/src/components/forms/Field.tsx",
+              "build": "shared"
+            }
+          ]
+        },
+        "marathon": {
+          "status": "not verified",
+          "entries": [
+            {
+              "exposure": "@nyc-tron/ui/components/forms/Field#HelperText",
+              "condition": "react-native",
+              "file": "packages/ui/src/components/forms/Field.tsx",
+              "build": "shared"
+            }
+          ]
         }
       },
       "evidence": [
@@ -7355,6 +9892,28 @@
         },
         "pico": {
           "status": "not verified"
+        },
+        "qnx": {
+          "status": "not verified",
+          "entries": [
+            {
+              "exposure": "@nyc-tron/ui/components/forms/Field#Label",
+              "condition": "react-native",
+              "file": "packages/ui/src/components/forms/Field.tsx",
+              "build": "shared"
+            }
+          ]
+        },
+        "marathon": {
+          "status": "not verified",
+          "entries": [
+            {
+              "exposure": "@nyc-tron/ui/components/forms/Field#Label",
+              "condition": "react-native",
+              "file": "packages/ui/src/components/forms/Field.tsx",
+              "build": "shared"
+            }
+          ]
         }
       },
       "evidence": [
@@ -7411,6 +9970,28 @@
         },
         "pico": {
           "status": "not verified"
+        },
+        "qnx": {
+          "status": "not verified",
+          "entries": [
+            {
+              "exposure": "@nyc-tron/ui/components/forms/OTPInput#OTPInput",
+              "condition": "react-native",
+              "file": "packages/ui/src/components/forms/OTPInput.tsx",
+              "build": "shared"
+            }
+          ]
+        },
+        "marathon": {
+          "status": "not verified",
+          "entries": [
+            {
+              "exposure": "@nyc-tron/ui/components/forms/OTPInput#OTPInput",
+              "condition": "react-native",
+              "file": "packages/ui/src/components/forms/OTPInput.tsx",
+              "build": "shared"
+            }
+          ]
         }
       },
       "evidence": [
@@ -7467,6 +10048,28 @@
         },
         "pico": {
           "status": "not verified"
+        },
+        "qnx": {
+          "status": "not verified",
+          "entries": [
+            {
+              "exposure": "@nyc-tron/ui/components/forms/OptionPicker#OptionPicker",
+              "condition": "qnx",
+              "file": "packages/ui/src/components/forms/OptionPicker.kit.ts",
+              "build": "kit"
+            }
+          ]
+        },
+        "marathon": {
+          "status": "not verified",
+          "entries": [
+            {
+              "exposure": "@nyc-tron/ui/components/forms/OptionPicker#OptionPicker",
+              "condition": "react-native",
+              "file": "packages/ui/src/components/forms/OptionPicker.native.ts",
+              "build": "native"
+            }
+          ]
         }
       },
       "evidence": [
@@ -7523,6 +10126,28 @@
         },
         "pico": {
           "status": "not verified"
+        },
+        "qnx": {
+          "status": "not verified",
+          "entries": [
+            {
+              "exposure": "@nyc-tron/ui/components/forms/Radio#Radio",
+              "condition": "qnx",
+              "file": "packages/ui/src/components/forms/Radio.kit.tsx",
+              "build": "kit"
+            }
+          ]
+        },
+        "marathon": {
+          "status": "not verified",
+          "entries": [
+            {
+              "exposure": "@nyc-tron/ui/components/forms/Radio#Radio",
+              "condition": "react-native",
+              "file": "packages/ui/src/components/forms/Radio.native.tsx",
+              "build": "native"
+            }
+          ]
         }
       },
       "evidence": [
@@ -7579,6 +10204,28 @@
         },
         "pico": {
           "status": "not verified"
+        },
+        "qnx": {
+          "status": "not verified",
+          "entries": [
+            {
+              "exposure": "@nyc-tron/ui/components/forms/Radio#RadioGroup",
+              "condition": "qnx",
+              "file": "packages/ui/src/components/forms/Radio.kit.tsx",
+              "build": "kit"
+            }
+          ]
+        },
+        "marathon": {
+          "status": "not verified",
+          "entries": [
+            {
+              "exposure": "@nyc-tron/ui/components/forms/Radio#RadioGroup",
+              "condition": "react-native",
+              "file": "packages/ui/src/components/forms/Radio.native.tsx",
+              "build": "native"
+            }
+          ]
         }
       },
       "evidence": [
@@ -7635,6 +10282,28 @@
         },
         "pico": {
           "status": "not verified"
+        },
+        "qnx": {
+          "status": "not verified",
+          "entries": [
+            {
+              "exposure": "@nyc-tron/ui/components/forms/Radio#RadioGroupItem",
+              "condition": "qnx",
+              "file": "packages/ui/src/components/forms/Radio.kit.tsx",
+              "build": "kit"
+            }
+          ]
+        },
+        "marathon": {
+          "status": "not verified",
+          "entries": [
+            {
+              "exposure": "@nyc-tron/ui/components/forms/Radio#RadioGroupItem",
+              "condition": "react-native",
+              "file": "packages/ui/src/components/forms/Radio.native.tsx",
+              "build": "native"
+            }
+          ]
         }
       },
       "evidence": [
@@ -7691,6 +10360,28 @@
         },
         "pico": {
           "status": "not verified"
+        },
+        "qnx": {
+          "status": "not verified",
+          "entries": [
+            {
+              "exposure": "@nyc-tron/ui/components/forms/SearchBar#SearchBar",
+              "condition": "react-native",
+              "file": "packages/ui/src/components/forms/SearchBar.tsx",
+              "build": "shared"
+            }
+          ]
+        },
+        "marathon": {
+          "status": "not verified",
+          "entries": [
+            {
+              "exposure": "@nyc-tron/ui/components/forms/SearchBar#SearchBar",
+              "condition": "react-native",
+              "file": "packages/ui/src/components/forms/SearchBar.tsx",
+              "build": "shared"
+            }
+          ]
         }
       },
       "evidence": [
@@ -7747,6 +10438,28 @@
         },
         "pico": {
           "status": "not verified"
+        },
+        "qnx": {
+          "status": "not verified",
+          "entries": [
+            {
+              "exposure": "@nyc-tron/ui/components/forms/SettingSwitch#SettingSwitch",
+              "condition": "react-native",
+              "file": "packages/ui/src/components/forms/SettingSwitch.tsx",
+              "build": "shared"
+            }
+          ]
+        },
+        "marathon": {
+          "status": "not verified",
+          "entries": [
+            {
+              "exposure": "@nyc-tron/ui/components/forms/SettingSwitch#SettingSwitch",
+              "condition": "react-native",
+              "file": "packages/ui/src/components/forms/SettingSwitch.tsx",
+              "build": "shared"
+            }
+          ]
         }
       },
       "evidence": [
@@ -7803,6 +10516,28 @@
         },
         "pico": {
           "status": "not verified"
+        },
+        "qnx": {
+          "status": "not verified",
+          "entries": [
+            {
+              "exposure": "@nyc-tron/ui/components/forms/Switch#Switch",
+              "condition": "qnx",
+              "file": "packages/ui/src/components/forms/Switch.kit.tsx",
+              "build": "kit"
+            }
+          ]
+        },
+        "marathon": {
+          "status": "not verified",
+          "entries": [
+            {
+              "exposure": "@nyc-tron/ui/components/forms/Switch#Switch",
+              "condition": "marathon",
+              "file": "packages/ui/src/components/forms/Switch.kit.tsx",
+              "build": "kit"
+            }
+          ]
         }
       },
       "evidence": [
@@ -7859,6 +10594,28 @@
         },
         "pico": {
           "status": "not verified"
+        },
+        "qnx": {
+          "status": "not verified",
+          "entries": [
+            {
+              "exposure": "@nyc-tron/ui/components/forms/Textarea#Textarea",
+              "condition": "qnx",
+              "file": "packages/ui/src/components/forms/Textarea.kit.tsx",
+              "build": "kit"
+            }
+          ]
+        },
+        "marathon": {
+          "status": "not verified",
+          "entries": [
+            {
+              "exposure": "@nyc-tron/ui/components/forms/Textarea#Textarea",
+              "condition": "marathon",
+              "file": "packages/ui/src/components/forms/Textarea.kit.tsx",
+              "build": "kit"
+            }
+          ]
         }
       },
       "evidence": [
@@ -7915,6 +10672,28 @@
         },
         "pico": {
           "status": "not verified"
+        },
+        "qnx": {
+          "status": "not verified",
+          "entries": [
+            {
+              "exposure": "@nyc-tron/ui/components/forms/TimezonePicker#TimezonePicker",
+              "condition": "react-native",
+              "file": "packages/ui/src/components/forms/TimezonePicker.tsx",
+              "build": "shared"
+            }
+          ]
+        },
+        "marathon": {
+          "status": "not verified",
+          "entries": [
+            {
+              "exposure": "@nyc-tron/ui/components/forms/TimezonePicker#TimezonePicker",
+              "condition": "react-native",
+              "file": "packages/ui/src/components/forms/TimezonePicker.tsx",
+              "build": "shared"
+            }
+          ]
         }
       },
       "evidence": [
@@ -7971,6 +10750,28 @@
         },
         "pico": {
           "status": "not verified"
+        },
+        "qnx": {
+          "status": "not verified",
+          "entries": [
+            {
+              "exposure": "@nyc-tron/ui/components/forms/YearGrid#YearGrid",
+              "condition": "react-native",
+              "file": "packages/ui/src/components/forms/YearGrid.tsx",
+              "build": "shared"
+            }
+          ]
+        },
+        "marathon": {
+          "status": "not verified",
+          "entries": [
+            {
+              "exposure": "@nyc-tron/ui/components/forms/YearGrid#YearGrid",
+              "condition": "react-native",
+              "file": "packages/ui/src/components/forms/YearGrid.tsx",
+              "build": "shared"
+            }
+          ]
         }
       },
       "evidence": [
@@ -8061,6 +10862,28 @@
         },
         "pico": {
           "status": "not verified"
+        },
+        "qnx": {
+          "status": "not verified",
+          "entries": [
+            {
+              "exposure": "@nyc-tron/ui/components/gestures/GestureHandlerDrag#GestureHandlerDrag",
+              "condition": "qnx",
+              "file": "packages/ui/src/components/gestures/GestureHandlerDrag.kit.tsx",
+              "build": "kit"
+            }
+          ]
+        },
+        "marathon": {
+          "status": "not verified",
+          "entries": [
+            {
+              "exposure": "@nyc-tron/ui/components/gestures/GestureHandlerDrag#GestureHandlerDrag",
+              "condition": "react-native",
+              "file": "packages/ui/src/components/gestures/GestureHandlerDrag.tsx",
+              "build": "shared"
+            }
+          ]
         }
       },
       "evidence": [
@@ -8145,6 +10968,28 @@
         },
         "pico": {
           "status": "not verified"
+        },
+        "qnx": {
+          "status": "not verified",
+          "entries": [
+            {
+              "exposure": "@nyc-tron/ui/components/gestures/PanResponderDrag#PanResponderDrag",
+              "condition": "react-native",
+              "file": "packages/ui/src/components/gestures/PanResponderDrag.tsx",
+              "build": "shared"
+            }
+          ]
+        },
+        "marathon": {
+          "status": "not verified",
+          "entries": [
+            {
+              "exposure": "@nyc-tron/ui/components/gestures/PanResponderDrag#PanResponderDrag",
+              "condition": "react-native",
+              "file": "packages/ui/src/components/gestures/PanResponderDrag.tsx",
+              "build": "shared"
+            }
+          ]
         }
       },
       "evidence": [
@@ -8201,6 +11046,28 @@
         },
         "pico": {
           "status": "not verified"
+        },
+        "qnx": {
+          "status": "not verified",
+          "entries": [
+            {
+              "exposure": "@nyc-tron/ui/components/gestures/canvas-gesture-relations#CanvasGestureRelations",
+              "condition": "react-native",
+              "file": "packages/ui/src/components/gestures/canvas-gesture-relations.ts",
+              "build": "shared"
+            }
+          ]
+        },
+        "marathon": {
+          "status": "not verified",
+          "entries": [
+            {
+              "exposure": "@nyc-tron/ui/components/gestures/canvas-gesture-relations#CanvasGestureRelations",
+              "condition": "react-native",
+              "file": "packages/ui/src/components/gestures/canvas-gesture-relations.ts",
+              "build": "shared"
+            }
+          ]
         }
       },
       "evidence": [
@@ -8257,6 +11124,28 @@
         },
         "pico": {
           "status": "not verified"
+        },
+        "qnx": {
+          "status": "not verified",
+          "entries": [
+            {
+              "exposure": "@nyc-tron/ui/components/gestures/editor-interaction-scope#EditorInteractionScope",
+              "condition": "react-native",
+              "file": "packages/ui/src/components/gestures/editor-interaction-scope.ts",
+              "build": "shared"
+            }
+          ]
+        },
+        "marathon": {
+          "status": "not verified",
+          "entries": [
+            {
+              "exposure": "@nyc-tron/ui/components/gestures/editor-interaction-scope#EditorInteractionScope",
+              "condition": "react-native",
+              "file": "packages/ui/src/components/gestures/editor-interaction-scope.ts",
+              "build": "shared"
+            }
+          ]
         }
       },
       "evidence": [
@@ -8331,6 +11220,28 @@
         },
         "pico": {
           "status": "not verified"
+        },
+        "qnx": {
+          "status": "not verified",
+          "entries": [
+            {
+              "exposure": "@nyc-tron/ui/components/html#Article",
+              "condition": "react-native",
+              "file": "packages/ui/src/components/html/semantic.native.tsx",
+              "build": "native"
+            }
+          ]
+        },
+        "marathon": {
+          "status": "not verified",
+          "entries": [
+            {
+              "exposure": "@nyc-tron/ui/components/html#Article",
+              "condition": "react-native",
+              "file": "packages/ui/src/components/html/semantic.native.tsx",
+              "build": "native"
+            }
+          ]
         }
       },
       "evidence": [
@@ -8405,6 +11316,28 @@
         },
         "pico": {
           "status": "not verified"
+        },
+        "qnx": {
+          "status": "not verified",
+          "entries": [
+            {
+              "exposure": "@nyc-tron/ui/components/html#Aside",
+              "condition": "react-native",
+              "file": "packages/ui/src/components/html/semantic.native.tsx",
+              "build": "native"
+            }
+          ]
+        },
+        "marathon": {
+          "status": "not verified",
+          "entries": [
+            {
+              "exposure": "@nyc-tron/ui/components/html#Aside",
+              "condition": "react-native",
+              "file": "packages/ui/src/components/html/semantic.native.tsx",
+              "build": "native"
+            }
+          ]
         }
       },
       "evidence": [
@@ -8461,6 +11394,28 @@
         },
         "pico": {
           "status": "not verified"
+        },
+        "qnx": {
+          "status": "not verified",
+          "entries": [
+            {
+              "exposure": "@nyc-tron/ui/components/html#Fieldset",
+              "condition": "react-native",
+              "file": "packages/ui/src/components/html/semantic.native.tsx",
+              "build": "native"
+            }
+          ]
+        },
+        "marathon": {
+          "status": "not verified",
+          "entries": [
+            {
+              "exposure": "@nyc-tron/ui/components/html#Fieldset",
+              "condition": "react-native",
+              "file": "packages/ui/src/components/html/semantic.native.tsx",
+              "build": "native"
+            }
+          ]
         }
       },
       "evidence": [
@@ -8535,6 +11490,28 @@
         },
         "pico": {
           "status": "not verified"
+        },
+        "qnx": {
+          "status": "not verified",
+          "entries": [
+            {
+              "exposure": "@nyc-tron/ui/components/html#Footer",
+              "condition": "react-native",
+              "file": "packages/ui/src/components/html/semantic.native.tsx",
+              "build": "native"
+            }
+          ]
+        },
+        "marathon": {
+          "status": "not verified",
+          "entries": [
+            {
+              "exposure": "@nyc-tron/ui/components/html#Footer",
+              "condition": "react-native",
+              "file": "packages/ui/src/components/html/semantic.native.tsx",
+              "build": "native"
+            }
+          ]
         }
       },
       "evidence": [
@@ -8591,6 +11568,28 @@
         },
         "pico": {
           "status": "not verified"
+        },
+        "qnx": {
+          "status": "not verified",
+          "entries": [
+            {
+              "exposure": "@nyc-tron/ui/components/html#Form",
+              "condition": "react-native",
+              "file": "packages/ui/src/components/html/semantic.native.tsx",
+              "build": "native"
+            }
+          ]
+        },
+        "marathon": {
+          "status": "not verified",
+          "entries": [
+            {
+              "exposure": "@nyc-tron/ui/components/html#Form",
+              "condition": "react-native",
+              "file": "packages/ui/src/components/html/semantic.native.tsx",
+              "build": "native"
+            }
+          ]
         }
       },
       "evidence": [
@@ -8647,6 +11646,28 @@
         },
         "pico": {
           "status": "not verified"
+        },
+        "qnx": {
+          "status": "not verified",
+          "entries": [
+            {
+              "exposure": "@nyc-tron/ui/components/html#FormSubmitButton",
+              "condition": "react-native",
+              "file": "packages/ui/src/components/html/semantic.native.tsx",
+              "build": "native"
+            }
+          ]
+        },
+        "marathon": {
+          "status": "not verified",
+          "entries": [
+            {
+              "exposure": "@nyc-tron/ui/components/html#FormSubmitButton",
+              "condition": "react-native",
+              "file": "packages/ui/src/components/html/semantic.native.tsx",
+              "build": "native"
+            }
+          ]
         }
       },
       "evidence": [
@@ -8721,6 +11742,28 @@
         },
         "pico": {
           "status": "not verified"
+        },
+        "qnx": {
+          "status": "not verified",
+          "entries": [
+            {
+              "exposure": "@nyc-tron/ui/components/html#Header",
+              "condition": "react-native",
+              "file": "packages/ui/src/components/html/semantic.native.tsx",
+              "build": "native"
+            }
+          ]
+        },
+        "marathon": {
+          "status": "not verified",
+          "entries": [
+            {
+              "exposure": "@nyc-tron/ui/components/html#Header",
+              "condition": "react-native",
+              "file": "packages/ui/src/components/html/semantic.native.tsx",
+              "build": "native"
+            }
+          ]
         }
       },
       "evidence": [
@@ -8795,6 +11838,28 @@
         },
         "pico": {
           "status": "not verified"
+        },
+        "qnx": {
+          "status": "not verified",
+          "entries": [
+            {
+              "exposure": "@nyc-tron/ui/components/html#Heading",
+              "condition": "react-native",
+              "file": "packages/ui/src/components/html/semantic.native.tsx",
+              "build": "native"
+            }
+          ]
+        },
+        "marathon": {
+          "status": "not verified",
+          "entries": [
+            {
+              "exposure": "@nyc-tron/ui/components/html#Heading",
+              "condition": "react-native",
+              "file": "packages/ui/src/components/html/semantic.native.tsx",
+              "build": "native"
+            }
+          ]
         }
       },
       "evidence": [
@@ -8869,6 +11934,28 @@
         },
         "pico": {
           "status": "not verified"
+        },
+        "qnx": {
+          "status": "not verified",
+          "entries": [
+            {
+              "exposure": "@nyc-tron/ui/components/html#Input",
+              "condition": "react-native",
+              "file": "packages/ui/src/components/html/semantic.native.tsx",
+              "build": "native"
+            }
+          ]
+        },
+        "marathon": {
+          "status": "not verified",
+          "entries": [
+            {
+              "exposure": "@nyc-tron/ui/components/html#Input",
+              "condition": "react-native",
+              "file": "packages/ui/src/components/html/semantic.native.tsx",
+              "build": "native"
+            }
+          ]
         }
       },
       "evidence": [
@@ -8925,6 +12012,28 @@
         },
         "pico": {
           "status": "not verified"
+        },
+        "qnx": {
+          "status": "not verified",
+          "entries": [
+            {
+              "exposure": "@nyc-tron/ui/components/html#Label",
+              "condition": "react-native",
+              "file": "packages/ui/src/components/html/semantic.native.tsx",
+              "build": "native"
+            }
+          ]
+        },
+        "marathon": {
+          "status": "not verified",
+          "entries": [
+            {
+              "exposure": "@nyc-tron/ui/components/html#Label",
+              "condition": "react-native",
+              "file": "packages/ui/src/components/html/semantic.native.tsx",
+              "build": "native"
+            }
+          ]
         }
       },
       "evidence": [
@@ -8981,6 +12090,28 @@
         },
         "pico": {
           "status": "not verified"
+        },
+        "qnx": {
+          "status": "not verified",
+          "entries": [
+            {
+              "exposure": "@nyc-tron/ui/components/html#Legend",
+              "condition": "react-native",
+              "file": "packages/ui/src/components/html/semantic.native.tsx",
+              "build": "native"
+            }
+          ]
+        },
+        "marathon": {
+          "status": "not verified",
+          "entries": [
+            {
+              "exposure": "@nyc-tron/ui/components/html#Legend",
+              "condition": "react-native",
+              "file": "packages/ui/src/components/html/semantic.native.tsx",
+              "build": "native"
+            }
+          ]
         }
       },
       "evidence": [
@@ -9055,6 +12186,28 @@
         },
         "pico": {
           "status": "not verified"
+        },
+        "qnx": {
+          "status": "not verified",
+          "entries": [
+            {
+              "exposure": "@nyc-tron/ui/components/html#Link",
+              "condition": "react-native",
+              "file": "packages/ui/src/components/html/semantic.native.tsx",
+              "build": "native"
+            }
+          ]
+        },
+        "marathon": {
+          "status": "not verified",
+          "entries": [
+            {
+              "exposure": "@nyc-tron/ui/components/html#Link",
+              "condition": "react-native",
+              "file": "packages/ui/src/components/html/semantic.native.tsx",
+              "build": "native"
+            }
+          ]
         }
       },
       "evidence": [
@@ -9129,6 +12282,28 @@
         },
         "pico": {
           "status": "not verified"
+        },
+        "qnx": {
+          "status": "not verified",
+          "entries": [
+            {
+              "exposure": "@nyc-tron/ui/components/html#Main",
+              "condition": "react-native",
+              "file": "packages/ui/src/components/html/semantic.native.tsx",
+              "build": "native"
+            }
+          ]
+        },
+        "marathon": {
+          "status": "not verified",
+          "entries": [
+            {
+              "exposure": "@nyc-tron/ui/components/html#Main",
+              "condition": "react-native",
+              "file": "packages/ui/src/components/html/semantic.native.tsx",
+              "build": "native"
+            }
+          ]
         }
       },
       "evidence": [
@@ -9203,6 +12378,28 @@
         },
         "pico": {
           "status": "not verified"
+        },
+        "qnx": {
+          "status": "not verified",
+          "entries": [
+            {
+              "exposure": "@nyc-tron/ui/components/html#Nav",
+              "condition": "react-native",
+              "file": "packages/ui/src/components/html/semantic.native.tsx",
+              "build": "native"
+            }
+          ]
+        },
+        "marathon": {
+          "status": "not verified",
+          "entries": [
+            {
+              "exposure": "@nyc-tron/ui/components/html#Nav",
+              "condition": "react-native",
+              "file": "packages/ui/src/components/html/semantic.native.tsx",
+              "build": "native"
+            }
+          ]
         }
       },
       "evidence": [
@@ -9277,6 +12474,28 @@
         },
         "pico": {
           "status": "not verified"
+        },
+        "qnx": {
+          "status": "not verified",
+          "entries": [
+            {
+              "exposure": "@nyc-tron/ui/components/html#Page",
+              "condition": "react-native",
+              "file": "packages/ui/src/components/html/semantic.native.tsx",
+              "build": "native"
+            }
+          ]
+        },
+        "marathon": {
+          "status": "not verified",
+          "entries": [
+            {
+              "exposure": "@nyc-tron/ui/components/html#Page",
+              "condition": "react-native",
+              "file": "packages/ui/src/components/html/semantic.native.tsx",
+              "build": "native"
+            }
+          ]
         }
       },
       "evidence": [
@@ -9351,6 +12570,28 @@
         },
         "pico": {
           "status": "not verified"
+        },
+        "qnx": {
+          "status": "not verified",
+          "entries": [
+            {
+              "exposure": "@nyc-tron/ui/components/html#Paragraph",
+              "condition": "react-native",
+              "file": "packages/ui/src/components/html/semantic.native.tsx",
+              "build": "native"
+            }
+          ]
+        },
+        "marathon": {
+          "status": "not verified",
+          "entries": [
+            {
+              "exposure": "@nyc-tron/ui/components/html#Paragraph",
+              "condition": "react-native",
+              "file": "packages/ui/src/components/html/semantic.native.tsx",
+              "build": "native"
+            }
+          ]
         }
       },
       "evidence": [
@@ -9425,6 +12666,28 @@
         },
         "pico": {
           "status": "not verified"
+        },
+        "qnx": {
+          "status": "not verified",
+          "entries": [
+            {
+              "exposure": "@nyc-tron/ui/components/html#Section",
+              "condition": "react-native",
+              "file": "packages/ui/src/components/html/semantic.native.tsx",
+              "build": "native"
+            }
+          ]
+        },
+        "marathon": {
+          "status": "not verified",
+          "entries": [
+            {
+              "exposure": "@nyc-tron/ui/components/html#Section",
+              "condition": "react-native",
+              "file": "packages/ui/src/components/html/semantic.native.tsx",
+              "build": "native"
+            }
+          ]
         }
       },
       "evidence": [
@@ -9481,6 +12744,28 @@
         },
         "pico": {
           "status": "not verified"
+        },
+        "qnx": {
+          "status": "not verified",
+          "entries": [
+            {
+              "exposure": "@nyc-tron/ui/components/html#Table",
+              "condition": "react-native",
+              "file": "packages/ui/src/components/html/semantic.native.tsx",
+              "build": "native"
+            }
+          ]
+        },
+        "marathon": {
+          "status": "not verified",
+          "entries": [
+            {
+              "exposure": "@nyc-tron/ui/components/html#Table",
+              "condition": "react-native",
+              "file": "packages/ui/src/components/html/semantic.native.tsx",
+              "build": "native"
+            }
+          ]
         }
       },
       "evidence": [
@@ -9537,6 +12822,28 @@
         },
         "pico": {
           "status": "not verified"
+        },
+        "qnx": {
+          "status": "not verified",
+          "entries": [
+            {
+              "exposure": "@nyc-tron/ui/components/html#TableBody",
+              "condition": "react-native",
+              "file": "packages/ui/src/components/html/semantic.native.tsx",
+              "build": "native"
+            }
+          ]
+        },
+        "marathon": {
+          "status": "not verified",
+          "entries": [
+            {
+              "exposure": "@nyc-tron/ui/components/html#TableBody",
+              "condition": "react-native",
+              "file": "packages/ui/src/components/html/semantic.native.tsx",
+              "build": "native"
+            }
+          ]
         }
       },
       "evidence": [
@@ -9593,6 +12900,28 @@
         },
         "pico": {
           "status": "not verified"
+        },
+        "qnx": {
+          "status": "not verified",
+          "entries": [
+            {
+              "exposure": "@nyc-tron/ui/components/html#TableCaption",
+              "condition": "react-native",
+              "file": "packages/ui/src/components/html/semantic.native.tsx",
+              "build": "native"
+            }
+          ]
+        },
+        "marathon": {
+          "status": "not verified",
+          "entries": [
+            {
+              "exposure": "@nyc-tron/ui/components/html#TableCaption",
+              "condition": "react-native",
+              "file": "packages/ui/src/components/html/semantic.native.tsx",
+              "build": "native"
+            }
+          ]
         }
       },
       "evidence": [
@@ -9649,6 +12978,28 @@
         },
         "pico": {
           "status": "not verified"
+        },
+        "qnx": {
+          "status": "not verified",
+          "entries": [
+            {
+              "exposure": "@nyc-tron/ui/components/html#TableCell",
+              "condition": "react-native",
+              "file": "packages/ui/src/components/html/semantic.native.tsx",
+              "build": "native"
+            }
+          ]
+        },
+        "marathon": {
+          "status": "not verified",
+          "entries": [
+            {
+              "exposure": "@nyc-tron/ui/components/html#TableCell",
+              "condition": "react-native",
+              "file": "packages/ui/src/components/html/semantic.native.tsx",
+              "build": "native"
+            }
+          ]
         }
       },
       "evidence": [
@@ -9705,6 +13056,28 @@
         },
         "pico": {
           "status": "not verified"
+        },
+        "qnx": {
+          "status": "not verified",
+          "entries": [
+            {
+              "exposure": "@nyc-tron/ui/components/html#TableHead",
+              "condition": "react-native",
+              "file": "packages/ui/src/components/html/semantic.native.tsx",
+              "build": "native"
+            }
+          ]
+        },
+        "marathon": {
+          "status": "not verified",
+          "entries": [
+            {
+              "exposure": "@nyc-tron/ui/components/html#TableHead",
+              "condition": "react-native",
+              "file": "packages/ui/src/components/html/semantic.native.tsx",
+              "build": "native"
+            }
+          ]
         }
       },
       "evidence": [
@@ -9761,6 +13134,28 @@
         },
         "pico": {
           "status": "not verified"
+        },
+        "qnx": {
+          "status": "not verified",
+          "entries": [
+            {
+              "exposure": "@nyc-tron/ui/components/html#TableHeaderCell",
+              "condition": "react-native",
+              "file": "packages/ui/src/components/html/semantic.native.tsx",
+              "build": "native"
+            }
+          ]
+        },
+        "marathon": {
+          "status": "not verified",
+          "entries": [
+            {
+              "exposure": "@nyc-tron/ui/components/html#TableHeaderCell",
+              "condition": "react-native",
+              "file": "packages/ui/src/components/html/semantic.native.tsx",
+              "build": "native"
+            }
+          ]
         }
       },
       "evidence": [
@@ -9817,6 +13212,28 @@
         },
         "pico": {
           "status": "not verified"
+        },
+        "qnx": {
+          "status": "not verified",
+          "entries": [
+            {
+              "exposure": "@nyc-tron/ui/components/html#TableRow",
+              "condition": "react-native",
+              "file": "packages/ui/src/components/html/semantic.native.tsx",
+              "build": "native"
+            }
+          ]
+        },
+        "marathon": {
+          "status": "not verified",
+          "entries": [
+            {
+              "exposure": "@nyc-tron/ui/components/html#TableRow",
+              "condition": "react-native",
+              "file": "packages/ui/src/components/html/semantic.native.tsx",
+              "build": "native"
+            }
+          ]
         }
       },
       "evidence": [
@@ -9891,6 +13308,28 @@
         },
         "pico": {
           "status": "not verified"
+        },
+        "qnx": {
+          "status": "not verified",
+          "entries": [
+            {
+              "exposure": "@nyc-tron/ui/components/html#Text",
+              "condition": "react-native",
+              "file": "packages/ui/src/components/html/semantic.native.tsx",
+              "build": "native"
+            }
+          ]
+        },
+        "marathon": {
+          "status": "not verified",
+          "entries": [
+            {
+              "exposure": "@nyc-tron/ui/components/html#Text",
+              "condition": "react-native",
+              "file": "packages/ui/src/components/html/semantic.native.tsx",
+              "build": "native"
+            }
+          ]
         }
       },
       "evidence": [
@@ -9965,6 +13404,28 @@
         },
         "pico": {
           "status": "not verified"
+        },
+        "qnx": {
+          "status": "not verified",
+          "entries": [
+            {
+              "exposure": "@nyc-tron/ui/components/layout/AdaptiveColumns#AdaptiveColumn",
+              "condition": "react-native",
+              "file": "packages/ui/src/components/layout/AdaptiveColumns.tsx",
+              "build": "shared"
+            }
+          ]
+        },
+        "marathon": {
+          "status": "not verified",
+          "entries": [
+            {
+              "exposure": "@nyc-tron/ui/components/layout/AdaptiveColumns#AdaptiveColumn",
+              "condition": "react-native",
+              "file": "packages/ui/src/components/layout/AdaptiveColumns.tsx",
+              "build": "shared"
+            }
+          ]
         }
       },
       "evidence": [
@@ -10039,6 +13500,28 @@
         },
         "pico": {
           "status": "not verified"
+        },
+        "qnx": {
+          "status": "not verified",
+          "entries": [
+            {
+              "exposure": "@nyc-tron/ui/components/layout/AdaptiveColumns#AdaptiveColumns",
+              "condition": "react-native",
+              "file": "packages/ui/src/components/layout/AdaptiveColumns.tsx",
+              "build": "shared"
+            }
+          ]
+        },
+        "marathon": {
+          "status": "not verified",
+          "entries": [
+            {
+              "exposure": "@nyc-tron/ui/components/layout/AdaptiveColumns#AdaptiveColumns",
+              "condition": "react-native",
+              "file": "packages/ui/src/components/layout/AdaptiveColumns.tsx",
+              "build": "shared"
+            }
+          ]
         }
       },
       "evidence": [
@@ -10095,6 +13578,28 @@
         },
         "pico": {
           "status": "not verified"
+        },
+        "qnx": {
+          "status": "not verified",
+          "entries": [
+            {
+              "exposure": "@nyc-tron/ui/components/layout/Collapsible#Collapsible",
+              "condition": "react-native",
+              "file": "packages/ui/src/components/layout/Collapsible.tsx",
+              "build": "shared"
+            }
+          ]
+        },
+        "marathon": {
+          "status": "not verified",
+          "entries": [
+            {
+              "exposure": "@nyc-tron/ui/components/layout/Collapsible#Collapsible",
+              "condition": "react-native",
+              "file": "packages/ui/src/components/layout/Collapsible.tsx",
+              "build": "shared"
+            }
+          ]
         }
       },
       "evidence": [
@@ -10169,6 +13674,28 @@
         },
         "pico": {
           "status": "not verified"
+        },
+        "qnx": {
+          "status": "not verified",
+          "entries": [
+            {
+              "exposure": "@nyc-tron/ui/components/layout/ContentFrame#ContentFrame",
+              "condition": "react-native",
+              "file": "packages/ui/src/components/layout/ContentFrame.tsx",
+              "build": "shared"
+            }
+          ]
+        },
+        "marathon": {
+          "status": "not verified",
+          "entries": [
+            {
+              "exposure": "@nyc-tron/ui/components/layout/ContentFrame#ContentFrame",
+              "condition": "react-native",
+              "file": "packages/ui/src/components/layout/ContentFrame.tsx",
+              "build": "shared"
+            }
+          ]
         }
       },
       "evidence": [
@@ -10225,6 +13752,28 @@
         },
         "pico": {
           "status": "not verified"
+        },
+        "qnx": {
+          "status": "not verified",
+          "entries": [
+            {
+              "exposure": "@nyc-tron/ui/components/layout/Divider#Divider",
+              "condition": "react-native",
+              "file": "packages/ui/src/components/layout/Divider.tsx",
+              "build": "shared"
+            }
+          ]
+        },
+        "marathon": {
+          "status": "not verified",
+          "entries": [
+            {
+              "exposure": "@nyc-tron/ui/components/layout/Divider#Divider",
+              "condition": "react-native",
+              "file": "packages/ui/src/components/layout/Divider.tsx",
+              "build": "shared"
+            }
+          ]
         }
       },
       "evidence": [
@@ -10281,6 +13830,28 @@
         },
         "pico": {
           "status": "not verified"
+        },
+        "qnx": {
+          "status": "not verified",
+          "entries": [
+            {
+              "exposure": "@nyc-tron/ui/components/layout/SceneFrame#SceneFrame",
+              "condition": "react-native",
+              "file": "packages/ui/src/components/layout/SceneFrame.tsx",
+              "build": "shared"
+            }
+          ]
+        },
+        "marathon": {
+          "status": "not verified",
+          "entries": [
+            {
+              "exposure": "@nyc-tron/ui/components/layout/SceneFrame#SceneFrame",
+              "condition": "react-native",
+              "file": "packages/ui/src/components/layout/SceneFrame.tsx",
+              "build": "shared"
+            }
+          ]
         }
       },
       "evidence": [
@@ -10355,6 +13926,28 @@
         },
         "pico": {
           "status": "not verified"
+        },
+        "qnx": {
+          "status": "not verified",
+          "entries": [
+            {
+              "exposure": "@nyc-tron/ui/components/navigation/CollapsibleDrawer#CollapsibleDrawer",
+              "condition": "react-native",
+              "file": "packages/ui/src/components/navigation/CollapsibleDrawer.tsx",
+              "build": "shared"
+            }
+          ]
+        },
+        "marathon": {
+          "status": "not verified",
+          "entries": [
+            {
+              "exposure": "@nyc-tron/ui/components/navigation/CollapsibleDrawer#CollapsibleDrawer",
+              "condition": "react-native",
+              "file": "packages/ui/src/components/navigation/CollapsibleDrawer.tsx",
+              "build": "shared"
+            }
+          ]
         }
       },
       "evidence": [
@@ -10411,6 +14004,28 @@
         },
         "pico": {
           "status": "not verified"
+        },
+        "qnx": {
+          "status": "not verified",
+          "entries": [
+            {
+              "exposure": "@nyc-tron/ui/components/overlays/AlertDialog#AlertDialog",
+              "condition": "qnx",
+              "file": "packages/ui/src/components/overlays/AlertDialog.web.tsx",
+              "build": "web"
+            }
+          ]
+        },
+        "marathon": {
+          "status": "not verified",
+          "entries": [
+            {
+              "exposure": "@nyc-tron/ui/components/overlays/AlertDialog#AlertDialog",
+              "condition": "react-native",
+              "file": "packages/ui/src/components/overlays/AlertDialog.native.tsx",
+              "build": "native"
+            }
+          ]
         }
       },
       "evidence": [
@@ -10485,6 +14100,28 @@
         },
         "pico": {
           "status": "not verified"
+        },
+        "qnx": {
+          "status": "not verified",
+          "entries": [
+            {
+              "exposure": "@nyc-tron/ui/components/overlays/AnchoredPopover#AnchoredPopover",
+              "condition": "react-native",
+              "file": "packages/ui/src/components/overlays/AnchoredPopover.tsx",
+              "build": "shared"
+            }
+          ]
+        },
+        "marathon": {
+          "status": "not verified",
+          "entries": [
+            {
+              "exposure": "@nyc-tron/ui/components/overlays/AnchoredPopover#AnchoredPopover",
+              "condition": "react-native",
+              "file": "packages/ui/src/components/overlays/AnchoredPopover.tsx",
+              "build": "shared"
+            }
+          ]
         }
       },
       "evidence": [
@@ -10559,6 +14196,28 @@
         },
         "pico": {
           "status": "not verified"
+        },
+        "qnx": {
+          "status": "not verified",
+          "entries": [
+            {
+              "exposure": "@nyc-tron/ui/components/overlays/CommandPalette#CommandPalette",
+              "condition": "react-native",
+              "file": "packages/ui/src/components/overlays/CommandPalette.tsx",
+              "build": "shared"
+            }
+          ]
+        },
+        "marathon": {
+          "status": "not verified",
+          "entries": [
+            {
+              "exposure": "@nyc-tron/ui/components/overlays/CommandPalette#CommandPalette",
+              "condition": "react-native",
+              "file": "packages/ui/src/components/overlays/CommandPalette.tsx",
+              "build": "shared"
+            }
+          ]
         }
       },
       "evidence": [
@@ -10633,6 +14292,28 @@
         },
         "pico": {
           "status": "not verified"
+        },
+        "qnx": {
+          "status": "not verified",
+          "entries": [
+            {
+              "exposure": "@nyc-tron/ui/components/overlays/CommandPopover#CommandPopover",
+              "condition": "react-native",
+              "file": "packages/ui/src/components/overlays/CommandPopover.tsx",
+              "build": "shared"
+            }
+          ]
+        },
+        "marathon": {
+          "status": "not verified",
+          "entries": [
+            {
+              "exposure": "@nyc-tron/ui/components/overlays/CommandPopover#CommandPopover",
+              "condition": "react-native",
+              "file": "packages/ui/src/components/overlays/CommandPopover.tsx",
+              "build": "shared"
+            }
+          ]
         }
       },
       "evidence": [
@@ -10689,6 +14370,28 @@
         },
         "pico": {
           "status": "not verified"
+        },
+        "qnx": {
+          "status": "not verified",
+          "entries": [
+            {
+              "exposure": "@nyc-tron/ui/components/overlays/Dialog#Dialog",
+              "condition": "qnx",
+              "file": "packages/ui/src/components/overlays/Dialog.web.tsx",
+              "build": "web"
+            }
+          ]
+        },
+        "marathon": {
+          "status": "not verified",
+          "entries": [
+            {
+              "exposure": "@nyc-tron/ui/components/overlays/Dialog#Dialog",
+              "condition": "react-native",
+              "file": "packages/ui/src/components/overlays/Dialog.native.tsx",
+              "build": "native"
+            }
+          ]
         }
       },
       "evidence": [
@@ -10745,6 +14448,28 @@
         },
         "pico": {
           "status": "not verified"
+        },
+        "qnx": {
+          "status": "not verified",
+          "entries": [
+            {
+              "exposure": "@nyc-tron/ui/components/overlays/Lightbox#Lightbox",
+              "condition": "qnx",
+              "file": "packages/ui/src/components/overlays/Lightbox.web.tsx",
+              "build": "web"
+            }
+          ]
+        },
+        "marathon": {
+          "status": "not verified",
+          "entries": [
+            {
+              "exposure": "@nyc-tron/ui/components/overlays/Lightbox#Lightbox",
+              "condition": "react-native",
+              "file": "packages/ui/src/components/overlays/Lightbox.native.tsx",
+              "build": "native"
+            }
+          ]
         }
       },
       "evidence": [
@@ -10801,6 +14526,28 @@
         },
         "pico": {
           "status": "not verified"
+        },
+        "qnx": {
+          "status": "not verified",
+          "entries": [
+            {
+              "exposure": "@nyc-tron/ui/components/overlays/Portal#Portal",
+              "condition": "react-native",
+              "file": "packages/ui/src/components/overlays/Portal.tsx",
+              "build": "shared"
+            }
+          ]
+        },
+        "marathon": {
+          "status": "not verified",
+          "entries": [
+            {
+              "exposure": "@nyc-tron/ui/components/overlays/Portal#Portal",
+              "condition": "react-native",
+              "file": "packages/ui/src/components/overlays/Portal.tsx",
+              "build": "shared"
+            }
+          ]
         }
       },
       "evidence": [
@@ -10857,6 +14604,28 @@
         },
         "pico": {
           "status": "not verified"
+        },
+        "qnx": {
+          "status": "not verified",
+          "entries": [
+            {
+              "exposure": "@nyc-tron/ui/components/overlays/Portal#PortalHost",
+              "condition": "react-native",
+              "file": "packages/ui/src/components/overlays/Portal.tsx",
+              "build": "shared"
+            }
+          ]
+        },
+        "marathon": {
+          "status": "not verified",
+          "entries": [
+            {
+              "exposure": "@nyc-tron/ui/components/overlays/Portal#PortalHost",
+              "condition": "react-native",
+              "file": "packages/ui/src/components/overlays/Portal.tsx",
+              "build": "shared"
+            }
+          ]
         }
       },
       "evidence": [
@@ -10913,6 +14682,28 @@
         },
         "pico": {
           "status": "not verified"
+        },
+        "qnx": {
+          "status": "not verified",
+          "entries": [
+            {
+              "exposure": "@nyc-tron/ui/components/overlays/Portal#PortalProvider",
+              "condition": "react-native",
+              "file": "packages/ui/src/components/overlays/Portal.tsx",
+              "build": "shared"
+            }
+          ]
+        },
+        "marathon": {
+          "status": "not verified",
+          "entries": [
+            {
+              "exposure": "@nyc-tron/ui/components/overlays/Portal#PortalProvider",
+              "condition": "react-native",
+              "file": "packages/ui/src/components/overlays/Portal.tsx",
+              "build": "shared"
+            }
+          ]
         }
       },
       "evidence": [
@@ -10969,6 +14760,28 @@
         },
         "pico": {
           "status": "not verified"
+        },
+        "qnx": {
+          "status": "not verified",
+          "entries": [
+            {
+              "exposure": "@nyc-tron/ui/components/overlays/Sheet#Sheet",
+              "condition": "qnx",
+              "file": "packages/ui/src/components/overlays/Sheet.qnx.tsx",
+              "build": "qnx"
+            }
+          ]
+        },
+        "marathon": {
+          "status": "not verified",
+          "entries": [
+            {
+              "exposure": "@nyc-tron/ui/components/overlays/Sheet#Sheet",
+              "condition": "react-native",
+              "file": "packages/ui/src/components/overlays/Sheet.native.tsx",
+              "build": "native"
+            }
+          ]
         }
       },
       "evidence": [
@@ -11043,6 +14856,28 @@
         },
         "pico": {
           "status": "not verified"
+        },
+        "qnx": {
+          "status": "not verified",
+          "entries": [
+            {
+              "exposure": "@nyc-tron/ui/components/shell/AdaptiveDock#AdaptiveDock",
+              "condition": "react-native",
+              "file": "packages/ui/src/components/shell/AdaptiveDock.tsx",
+              "build": "shared"
+            }
+          ]
+        },
+        "marathon": {
+          "status": "not verified",
+          "entries": [
+            {
+              "exposure": "@nyc-tron/ui/components/shell/AdaptiveDock#AdaptiveDock",
+              "condition": "react-native",
+              "file": "packages/ui/src/components/shell/AdaptiveDock.tsx",
+              "build": "shared"
+            }
+          ]
         }
       },
       "evidence": [
@@ -11117,6 +14952,28 @@
         },
         "pico": {
           "status": "not verified"
+        },
+        "qnx": {
+          "status": "not verified",
+          "entries": [
+            {
+              "exposure": "@nyc-tron/ui/components/shell/AssetBrowser#AssetBrowser",
+              "condition": "react-native",
+              "file": "packages/ui/src/components/shell/AssetBrowser.tsx",
+              "build": "shared"
+            }
+          ]
+        },
+        "marathon": {
+          "status": "not verified",
+          "entries": [
+            {
+              "exposure": "@nyc-tron/ui/components/shell/AssetBrowser#AssetBrowser",
+              "condition": "react-native",
+              "file": "packages/ui/src/components/shell/AssetBrowser.tsx",
+              "build": "shared"
+            }
+          ]
         }
       },
       "evidence": [
@@ -11191,6 +15048,28 @@
         },
         "pico": {
           "status": "not verified"
+        },
+        "qnx": {
+          "status": "not verified",
+          "entries": [
+            {
+              "exposure": "@nyc-tron/ui/components/shell/ContextMenu#ContextMenu",
+              "condition": "react-native",
+              "file": "packages/ui/src/components/shell/ContextMenu.tsx",
+              "build": "shared"
+            }
+          ]
+        },
+        "marathon": {
+          "status": "not verified",
+          "entries": [
+            {
+              "exposure": "@nyc-tron/ui/components/shell/ContextMenu#ContextMenu",
+              "condition": "react-native",
+              "file": "packages/ui/src/components/shell/ContextMenu.tsx",
+              "build": "shared"
+            }
+          ]
         }
       },
       "evidence": [
@@ -11265,6 +15144,28 @@
         },
         "pico": {
           "status": "not verified"
+        },
+        "qnx": {
+          "status": "not verified",
+          "entries": [
+            {
+              "exposure": "@nyc-tron/ui/components/shell/ContextualToolbar#ContextualToolbar",
+              "condition": "react-native",
+              "file": "packages/ui/src/components/shell/ContextualToolbar.tsx",
+              "build": "shared"
+            }
+          ]
+        },
+        "marathon": {
+          "status": "not verified",
+          "entries": [
+            {
+              "exposure": "@nyc-tron/ui/components/shell/ContextualToolbar#ContextualToolbar",
+              "condition": "react-native",
+              "file": "packages/ui/src/components/shell/ContextualToolbar.tsx",
+              "build": "shared"
+            }
+          ]
         }
       },
       "evidence": [
@@ -11339,6 +15240,28 @@
         },
         "pico": {
           "status": "not verified"
+        },
+        "qnx": {
+          "status": "not verified",
+          "entries": [
+            {
+              "exposure": "@nyc-tron/ui/components/shell/DocumentTabBar#DocumentTabBar",
+              "condition": "react-native",
+              "file": "packages/ui/src/components/shell/DocumentTabBar.tsx",
+              "build": "shared"
+            }
+          ]
+        },
+        "marathon": {
+          "status": "not verified",
+          "entries": [
+            {
+              "exposure": "@nyc-tron/ui/components/shell/DocumentTabBar#DocumentTabBar",
+              "condition": "react-native",
+              "file": "packages/ui/src/components/shell/DocumentTabBar.tsx",
+              "build": "shared"
+            }
+          ]
         }
       },
       "evidence": [
@@ -11413,6 +15336,28 @@
         },
         "pico": {
           "status": "not verified"
+        },
+        "qnx": {
+          "status": "not verified",
+          "entries": [
+            {
+              "exposure": "@nyc-tron/ui/components/shell/FindReplaceContent#FindReplaceContent",
+              "condition": "react-native",
+              "file": "packages/ui/src/components/shell/FindReplaceContent.tsx",
+              "build": "shared"
+            }
+          ]
+        },
+        "marathon": {
+          "status": "not verified",
+          "entries": [
+            {
+              "exposure": "@nyc-tron/ui/components/shell/FindReplaceContent#FindReplaceContent",
+              "condition": "react-native",
+              "file": "packages/ui/src/components/shell/FindReplaceContent.tsx",
+              "build": "shared"
+            }
+          ]
         }
       },
       "evidence": [
@@ -11489,6 +15434,28 @@
         },
         "pico": {
           "status": "not verified"
+        },
+        "qnx": {
+          "status": "not verified",
+          "entries": [
+            {
+              "exposure": "@nyc-tron/ui/components/shell/FindReplacePopover#FindReplacePopover",
+              "condition": "react-native",
+              "file": "packages/ui/src/components/shell/FindReplacePopover.tsx",
+              "build": "shared"
+            }
+          ]
+        },
+        "marathon": {
+          "status": "not verified",
+          "entries": [
+            {
+              "exposure": "@nyc-tron/ui/components/shell/FindReplacePopover#FindReplacePopover",
+              "condition": "react-native",
+              "file": "packages/ui/src/components/shell/FindReplacePopover.tsx",
+              "build": "shared"
+            }
+          ]
         }
       },
       "evidence": [
@@ -11563,6 +15530,28 @@
         },
         "pico": {
           "status": "not verified"
+        },
+        "qnx": {
+          "status": "not verified",
+          "entries": [
+            {
+              "exposure": "@nyc-tron/ui/components/shell/FocusAndA11yLayer#FocusAndA11yLayer",
+              "condition": "react-native",
+              "file": "packages/ui/src/components/shell/FocusAndA11yLayer.tsx",
+              "build": "shared"
+            }
+          ]
+        },
+        "marathon": {
+          "status": "not verified",
+          "entries": [
+            {
+              "exposure": "@nyc-tron/ui/components/shell/FocusAndA11yLayer#FocusAndA11yLayer",
+              "condition": "react-native",
+              "file": "packages/ui/src/components/shell/FocusAndA11yLayer.tsx",
+              "build": "shared"
+            }
+          ]
         }
       },
       "evidence": [
@@ -11637,6 +15626,28 @@
         },
         "pico": {
           "status": "not verified"
+        },
+        "qnx": {
+          "status": "not verified",
+          "entries": [
+            {
+              "exposure": "@nyc-tron/ui/components/shell/HistoryPanel#HistoryPanel",
+              "condition": "react-native",
+              "file": "packages/ui/src/components/shell/HistoryPanel.tsx",
+              "build": "shared"
+            }
+          ]
+        },
+        "marathon": {
+          "status": "not verified",
+          "entries": [
+            {
+              "exposure": "@nyc-tron/ui/components/shell/HistoryPanel#HistoryPanel",
+              "condition": "react-native",
+              "file": "packages/ui/src/components/shell/HistoryPanel.tsx",
+              "build": "shared"
+            }
+          ]
         }
       },
       "evidence": [
@@ -11711,6 +15722,28 @@
         },
         "pico": {
           "status": "not verified"
+        },
+        "qnx": {
+          "status": "not verified",
+          "entries": [
+            {
+              "exposure": "@nyc-tron/ui/components/shell/InspectorPanel#InspectorPanel",
+              "condition": "react-native",
+              "file": "packages/ui/src/components/shell/InspectorPanel.tsx",
+              "build": "shared"
+            }
+          ]
+        },
+        "marathon": {
+          "status": "not verified",
+          "entries": [
+            {
+              "exposure": "@nyc-tron/ui/components/shell/InspectorPanel#InspectorPanel",
+              "condition": "react-native",
+              "file": "packages/ui/src/components/shell/InspectorPanel.tsx",
+              "build": "shared"
+            }
+          ]
         }
       },
       "evidence": [
@@ -11785,6 +15818,28 @@
         },
         "pico": {
           "status": "not verified"
+        },
+        "qnx": {
+          "status": "not verified",
+          "entries": [
+            {
+              "exposure": "@nyc-tron/ui/components/shell/InspectorSearch#InspectorSearch",
+              "condition": "react-native",
+              "file": "packages/ui/src/components/shell/InspectorSearch.tsx",
+              "build": "shared"
+            }
+          ]
+        },
+        "marathon": {
+          "status": "not verified",
+          "entries": [
+            {
+              "exposure": "@nyc-tron/ui/components/shell/InspectorSearch#InspectorSearch",
+              "condition": "react-native",
+              "file": "packages/ui/src/components/shell/InspectorSearch.tsx",
+              "build": "shared"
+            }
+          ]
         }
       },
       "evidence": [
@@ -11859,6 +15914,28 @@
         },
         "pico": {
           "status": "not verified"
+        },
+        "qnx": {
+          "status": "not verified",
+          "entries": [
+            {
+              "exposure": "@nyc-tron/ui/components/shell/InspectorSection#InspectorSection",
+              "condition": "react-native",
+              "file": "packages/ui/src/components/shell/InspectorSection.tsx",
+              "build": "shared"
+            }
+          ]
+        },
+        "marathon": {
+          "status": "not verified",
+          "entries": [
+            {
+              "exposure": "@nyc-tron/ui/components/shell/InspectorSection#InspectorSection",
+              "condition": "react-native",
+              "file": "packages/ui/src/components/shell/InspectorSection.tsx",
+              "build": "shared"
+            }
+          ]
         }
       },
       "evidence": [
@@ -11933,6 +16010,28 @@
         },
         "pico": {
           "status": "not verified"
+        },
+        "qnx": {
+          "status": "not verified",
+          "entries": [
+            {
+              "exposure": "@nyc-tron/ui/components/shell/KeyboardShortcutHUD#KeyboardShortcutHUD",
+              "condition": "react-native",
+              "file": "packages/ui/src/components/shell/KeyboardShortcutHUD.tsx",
+              "build": "shared"
+            }
+          ]
+        },
+        "marathon": {
+          "status": "not verified",
+          "entries": [
+            {
+              "exposure": "@nyc-tron/ui/components/shell/KeyboardShortcutHUD#KeyboardShortcutHUD",
+              "condition": "react-native",
+              "file": "packages/ui/src/components/shell/KeyboardShortcutHUD.tsx",
+              "build": "shared"
+            }
+          ]
         }
       },
       "evidence": [
@@ -12007,6 +16106,28 @@
         },
         "pico": {
           "status": "not verified"
+        },
+        "qnx": {
+          "status": "not verified",
+          "entries": [
+            {
+              "exposure": "@nyc-tron/ui/components/shell/MenuButton#MenuButton",
+              "condition": "react-native",
+              "file": "packages/ui/src/components/shell/MenuButton.tsx",
+              "build": "shared"
+            }
+          ]
+        },
+        "marathon": {
+          "status": "not verified",
+          "entries": [
+            {
+              "exposure": "@nyc-tron/ui/components/shell/MenuButton#MenuButton",
+              "condition": "react-native",
+              "file": "packages/ui/src/components/shell/MenuButton.tsx",
+              "build": "shared"
+            }
+          ]
         }
       },
       "evidence": [
@@ -12093,6 +16214,28 @@
         },
         "pico": {
           "status": "not verified"
+        },
+        "qnx": {
+          "status": "not verified",
+          "entries": [
+            {
+              "exposure": "@nyc-tron/ui/components/shell/NumericScrubField#NumericScrubField",
+              "condition": "react-native",
+              "file": "packages/ui/src/components/shell/NumericScrubField.tsx",
+              "build": "shared"
+            }
+          ]
+        },
+        "marathon": {
+          "status": "not verified",
+          "entries": [
+            {
+              "exposure": "@nyc-tron/ui/components/shell/NumericScrubField#NumericScrubField",
+              "condition": "react-native",
+              "file": "packages/ui/src/components/shell/NumericScrubField.tsx",
+              "build": "shared"
+            }
+          ]
         }
       },
       "evidence": [
@@ -12167,6 +16310,28 @@
         },
         "pico": {
           "status": "not verified"
+        },
+        "qnx": {
+          "status": "not verified",
+          "entries": [
+            {
+              "exposure": "@nyc-tron/ui/components/shell/PaneSplitter#PaneSplitter",
+              "condition": "react-native",
+              "file": "packages/ui/src/components/shell/PaneSplitter.tsx",
+              "build": "shared"
+            }
+          ]
+        },
+        "marathon": {
+          "status": "not verified",
+          "entries": [
+            {
+              "exposure": "@nyc-tron/ui/components/shell/PaneSplitter#PaneSplitter",
+              "condition": "react-native",
+              "file": "packages/ui/src/components/shell/PaneSplitter.tsx",
+              "build": "shared"
+            }
+          ]
         }
       },
       "evidence": [
@@ -12225,6 +16390,28 @@
         },
         "pico": {
           "status": "not verified"
+        },
+        "qnx": {
+          "status": "not verified",
+          "entries": [
+            {
+              "exposure": "@nyc-tron/ui/components/shell/PrecisionScrubber#PrecisionScrubber",
+              "condition": "react-native",
+              "file": "packages/ui/src/components/shell/PrecisionScrubber.tsx",
+              "build": "shared"
+            }
+          ]
+        },
+        "marathon": {
+          "status": "not verified",
+          "entries": [
+            {
+              "exposure": "@nyc-tron/ui/components/shell/PrecisionScrubber#PrecisionScrubber",
+              "condition": "react-native",
+              "file": "packages/ui/src/components/shell/PrecisionScrubber.tsx",
+              "build": "shared"
+            }
+          ]
         }
       },
       "evidence": [
@@ -12299,6 +16486,28 @@
         },
         "pico": {
           "status": "not verified"
+        },
+        "qnx": {
+          "status": "not verified",
+          "entries": [
+            {
+              "exposure": "@nyc-tron/ui/components/shell/PresetGallery#PresetGallery",
+              "condition": "react-native",
+              "file": "packages/ui/src/components/shell/PresetGallery.tsx",
+              "build": "shared"
+            }
+          ]
+        },
+        "marathon": {
+          "status": "not verified",
+          "entries": [
+            {
+              "exposure": "@nyc-tron/ui/components/shell/PresetGallery#PresetGallery",
+              "condition": "react-native",
+              "file": "packages/ui/src/components/shell/PresetGallery.tsx",
+              "build": "shared"
+            }
+          ]
         }
       },
       "evidence": [
@@ -12373,6 +16582,28 @@
         },
         "pico": {
           "status": "not verified"
+        },
+        "qnx": {
+          "status": "not verified",
+          "entries": [
+            {
+              "exposure": "@nyc-tron/ui/components/shell/PropertyRow#PropertyRow",
+              "condition": "react-native",
+              "file": "packages/ui/src/components/shell/PropertyRow.tsx",
+              "build": "shared"
+            }
+          ]
+        },
+        "marathon": {
+          "status": "not verified",
+          "entries": [
+            {
+              "exposure": "@nyc-tron/ui/components/shell/PropertyRow#PropertyRow",
+              "condition": "react-native",
+              "file": "packages/ui/src/components/shell/PropertyRow.tsx",
+              "build": "shared"
+            }
+          ]
         }
       },
       "evidence": [
@@ -12457,6 +16688,28 @@
         },
         "pico": {
           "status": "not verified"
+        },
+        "qnx": {
+          "status": "not verified",
+          "entries": [
+            {
+              "exposure": "@nyc-tron/ui/components/shell/RangeSlider#RangeSlider",
+              "condition": "react-native",
+              "file": "packages/ui/src/components/shell/RangeSlider.tsx",
+              "build": "shared"
+            }
+          ]
+        },
+        "marathon": {
+          "status": "not verified",
+          "entries": [
+            {
+              "exposure": "@nyc-tron/ui/components/shell/RangeSlider#RangeSlider",
+              "condition": "react-native",
+              "file": "packages/ui/src/components/shell/RangeSlider.tsx",
+              "build": "shared"
+            }
+          ]
         }
       },
       "evidence": [
@@ -12541,6 +16794,28 @@
         },
         "pico": {
           "status": "not verified"
+        },
+        "qnx": {
+          "status": "not verified",
+          "entries": [
+            {
+              "exposure": "@nyc-tron/ui/components/shell/RibbonTabs#RibbonTabs",
+              "condition": "react-native",
+              "file": "packages/ui/src/components/shell/RibbonTabs.tsx",
+              "build": "shared"
+            }
+          ]
+        },
+        "marathon": {
+          "status": "not verified",
+          "entries": [
+            {
+              "exposure": "@nyc-tron/ui/components/shell/RibbonTabs#RibbonTabs",
+              "condition": "react-native",
+              "file": "packages/ui/src/components/shell/RibbonTabs.tsx",
+              "build": "shared"
+            }
+          ]
         }
       },
       "evidence": [
@@ -12625,6 +16900,28 @@
         },
         "pico": {
           "status": "not verified"
+        },
+        "qnx": {
+          "status": "not verified",
+          "entries": [
+            {
+              "exposure": "@nyc-tron/ui/components/shell/RotaryKnob#RotaryKnob",
+              "condition": "react-native",
+              "file": "packages/ui/src/components/shell/RotaryKnob.tsx",
+              "build": "shared"
+            }
+          ]
+        },
+        "marathon": {
+          "status": "not verified",
+          "entries": [
+            {
+              "exposure": "@nyc-tron/ui/components/shell/RotaryKnob#RotaryKnob",
+              "condition": "react-native",
+              "file": "packages/ui/src/components/shell/RotaryKnob.tsx",
+              "build": "shared"
+            }
+          ]
         }
       },
       "evidence": [
@@ -12709,6 +17006,28 @@
         },
         "pico": {
           "status": "not verified"
+        },
+        "qnx": {
+          "status": "not verified",
+          "entries": [
+            {
+              "exposure": "@nyc-tron/ui/components/shell/SliderField#SliderField",
+              "condition": "react-native",
+              "file": "packages/ui/src/components/shell/SliderField.tsx",
+              "build": "shared"
+            }
+          ]
+        },
+        "marathon": {
+          "status": "not verified",
+          "entries": [
+            {
+              "exposure": "@nyc-tron/ui/components/shell/SliderField#SliderField",
+              "condition": "react-native",
+              "file": "packages/ui/src/components/shell/SliderField.tsx",
+              "build": "shared"
+            }
+          ]
         }
       },
       "evidence": [
@@ -12783,6 +17102,28 @@
         },
         "pico": {
           "status": "not verified"
+        },
+        "qnx": {
+          "status": "not verified",
+          "entries": [
+            {
+              "exposure": "@nyc-tron/ui/components/shell/SplitButton#SplitButton",
+              "condition": "react-native",
+              "file": "packages/ui/src/components/shell/SplitButton.tsx",
+              "build": "shared"
+            }
+          ]
+        },
+        "marathon": {
+          "status": "not verified",
+          "entries": [
+            {
+              "exposure": "@nyc-tron/ui/components/shell/SplitButton#SplitButton",
+              "condition": "react-native",
+              "file": "packages/ui/src/components/shell/SplitButton.tsx",
+              "build": "shared"
+            }
+          ]
         }
       },
       "evidence": [
@@ -12857,6 +17198,28 @@
         },
         "pico": {
           "status": "not verified"
+        },
+        "qnx": {
+          "status": "not verified",
+          "entries": [
+            {
+              "exposure": "@nyc-tron/ui/components/shell/StatusBar#StatusBar",
+              "condition": "react-native",
+              "file": "packages/ui/src/components/shell/StatusBar.tsx",
+              "build": "shared"
+            }
+          ]
+        },
+        "marathon": {
+          "status": "not verified",
+          "entries": [
+            {
+              "exposure": "@nyc-tron/ui/components/shell/StatusBar#StatusBar",
+              "condition": "react-native",
+              "file": "packages/ui/src/components/shell/StatusBar.tsx",
+              "build": "shared"
+            }
+          ]
         }
       },
       "evidence": [
@@ -12941,6 +17304,28 @@
         },
         "pico": {
           "status": "not verified"
+        },
+        "qnx": {
+          "status": "not verified",
+          "entries": [
+            {
+              "exposure": "@nyc-tron/ui/components/shell/ToastAndProgress#ToastAndProgress",
+              "condition": "react-native",
+              "file": "packages/ui/src/components/shell/ToastAndProgress.tsx",
+              "build": "shared"
+            }
+          ]
+        },
+        "marathon": {
+          "status": "not verified",
+          "entries": [
+            {
+              "exposure": "@nyc-tron/ui/components/shell/ToastAndProgress#ToastAndProgress",
+              "condition": "react-native",
+              "file": "packages/ui/src/components/shell/ToastAndProgress.tsx",
+              "build": "shared"
+            }
+          ]
         }
       },
       "evidence": [
@@ -13015,6 +17400,28 @@
         },
         "pico": {
           "status": "not verified"
+        },
+        "qnx": {
+          "status": "not verified",
+          "entries": [
+            {
+              "exposure": "@nyc-tron/ui/components/shell/ToolRail#ToolRail",
+              "condition": "react-native",
+              "file": "packages/ui/src/components/shell/ToolRail.tsx",
+              "build": "shared"
+            }
+          ]
+        },
+        "marathon": {
+          "status": "not verified",
+          "entries": [
+            {
+              "exposure": "@nyc-tron/ui/components/shell/ToolRail#ToolRail",
+              "condition": "react-native",
+              "file": "packages/ui/src/components/shell/ToolRail.tsx",
+              "build": "shared"
+            }
+          ]
         }
       },
       "evidence": [
@@ -13089,6 +17496,28 @@
         },
         "pico": {
           "status": "not verified"
+        },
+        "qnx": {
+          "status": "not verified",
+          "entries": [
+            {
+              "exposure": "@nyc-tron/ui/components/shell/UnitInput#UnitInput",
+              "condition": "react-native",
+              "file": "packages/ui/src/components/shell/UnitInput.tsx",
+              "build": "shared"
+            }
+          ]
+        },
+        "marathon": {
+          "status": "not verified",
+          "entries": [
+            {
+              "exposure": "@nyc-tron/ui/components/shell/UnitInput#UnitInput",
+              "condition": "react-native",
+              "file": "packages/ui/src/components/shell/UnitInput.tsx",
+              "build": "shared"
+            }
+          ]
         }
       },
       "evidence": [
@@ -13173,6 +17602,28 @@
         },
         "pico": {
           "status": "not verified"
+        },
+        "qnx": {
+          "status": "not verified",
+          "entries": [
+            {
+              "exposure": "@nyc-tron/ui/components/shell/WorkspaceHost#WorkspaceHost",
+              "condition": "react-native",
+              "file": "packages/ui/src/components/shell/WorkspaceHost.tsx",
+              "build": "shared"
+            }
+          ]
+        },
+        "marathon": {
+          "status": "not verified",
+          "entries": [
+            {
+              "exposure": "@nyc-tron/ui/components/shell/WorkspaceHost#WorkspaceHost",
+              "condition": "react-native",
+              "file": "packages/ui/src/components/shell/WorkspaceHost.tsx",
+              "build": "shared"
+            }
+          ]
         }
       },
       "evidence": [
@@ -13247,6 +17698,28 @@
         },
         "pico": {
           "status": "not verified"
+        },
+        "qnx": {
+          "status": "not verified",
+          "entries": [
+            {
+              "exposure": "@nyc-tron/ui/components/shell/WorkspacePresetSwitcher#WorkspacePresetSwitcher",
+              "condition": "react-native",
+              "file": "packages/ui/src/components/shell/WorkspacePresetSwitcher.tsx",
+              "build": "shared"
+            }
+          ]
+        },
+        "marathon": {
+          "status": "not verified",
+          "entries": [
+            {
+              "exposure": "@nyc-tron/ui/components/shell/WorkspacePresetSwitcher#WorkspacePresetSwitcher",
+              "condition": "react-native",
+              "file": "packages/ui/src/components/shell/WorkspacePresetSwitcher.tsx",
+              "build": "shared"
+            }
+          ]
         }
       },
       "evidence": [
@@ -13303,6 +17776,28 @@
         },
         "pico": {
           "status": "not verified"
+        },
+        "qnx": {
+          "status": "not verified",
+          "entries": [
+            {
+              "exposure": "@nyc-tron/ui/components/shell/inspector-context#InspectorPanelContext",
+              "condition": "react-native",
+              "file": "packages/ui/src/components/shell/inspector-context.ts",
+              "build": "shared"
+            }
+          ]
+        },
+        "marathon": {
+          "status": "not verified",
+          "entries": [
+            {
+              "exposure": "@nyc-tron/ui/components/shell/inspector-context#InspectorPanelContext",
+              "condition": "react-native",
+              "file": "packages/ui/src/components/shell/inspector-context.ts",
+              "build": "shared"
+            }
+          ]
         }
       },
       "evidence": [
@@ -13359,6 +17854,28 @@
         },
         "pico": {
           "status": "not verified"
+        },
+        "qnx": {
+          "status": "not verified",
+          "entries": [
+            {
+              "exposure": "@nyc-tron/ui/components/shell/inspector-context#InspectorSectionContext",
+              "condition": "react-native",
+              "file": "packages/ui/src/components/shell/inspector-context.ts",
+              "build": "shared"
+            }
+          ]
+        },
+        "marathon": {
+          "status": "not verified",
+          "entries": [
+            {
+              "exposure": "@nyc-tron/ui/components/shell/inspector-context#InspectorSectionContext",
+              "condition": "react-native",
+              "file": "packages/ui/src/components/shell/inspector-context.ts",
+              "build": "shared"
+            }
+          ]
         }
       },
       "evidence": [
@@ -13449,6 +17966,28 @@
         },
         "pico": {
           "status": "not verified"
+        },
+        "qnx": {
+          "status": "not verified",
+          "entries": [
+            {
+              "exposure": "@nyc-tron/ui/components/theme/NightScope#NightScope",
+              "condition": "react-native",
+              "file": "packages/ui/src/components/theme/NightScope.tsx",
+              "build": "shared"
+            }
+          ]
+        },
+        "marathon": {
+          "status": "not verified",
+          "entries": [
+            {
+              "exposure": "@nyc-tron/ui/components/theme/NightScope#NightScope",
+              "condition": "react-native",
+              "file": "packages/ui/src/components/theme/NightScope.tsx",
+              "build": "shared"
+            }
+          ]
         }
       },
       "evidence": [
@@ -13505,6 +18044,28 @@
         },
         "pico": {
           "status": "not verified"
+        },
+        "qnx": {
+          "status": "not verified",
+          "entries": [
+            {
+              "exposure": "@nyc-tron/ui/components/theme/TronThemeProvider#TronThemeProvider",
+              "condition": "react-native",
+              "file": "packages/ui/src/components/theme/TronThemeProvider.native.tsx",
+              "build": "native"
+            }
+          ]
+        },
+        "marathon": {
+          "status": "not verified",
+          "entries": [
+            {
+              "exposure": "@nyc-tron/ui/components/theme/TronThemeProvider#TronThemeProvider",
+              "condition": "react-native",
+              "file": "packages/ui/src/components/theme/TronThemeProvider.native.tsx",
+              "build": "native"
+            }
+          ]
         }
       },
       "evidence": [
@@ -13561,6 +18122,28 @@
         },
         "pico": {
           "status": "not verified"
+        },
+        "qnx": {
+          "status": "not verified",
+          "entries": [
+            {
+              "exposure": "@nyc-tron/ui/components/window/WindowTitleBar#WindowTitleBar",
+              "condition": "react-native",
+              "file": "packages/ui/src/components/window/WindowTitleBar.tsx",
+              "build": "shared"
+            }
+          ]
+        },
+        "marathon": {
+          "status": "not verified",
+          "entries": [
+            {
+              "exposure": "@nyc-tron/ui/components/window/WindowTitleBar#WindowTitleBar",
+              "condition": "react-native",
+              "file": "packages/ui/src/components/window/WindowTitleBar.tsx",
+              "build": "shared"
+            }
+          ]
         }
       },
       "evidence": [
@@ -13617,6 +18200,28 @@
         },
         "pico": {
           "status": "not verified"
+        },
+        "qnx": {
+          "status": "not verified",
+          "entries": [
+            {
+              "exposure": "@nyc-tron/windows-fluent-fabric#TronNavigationView",
+              "condition": "react-native",
+              "file": "packages/windows-fluent/rnw-fabric/src/index.ts",
+              "build": "shared"
+            }
+          ]
+        },
+        "marathon": {
+          "status": "not verified",
+          "entries": [
+            {
+              "exposure": "@nyc-tron/windows-fluent-fabric#TronNavigationView",
+              "condition": "react-native",
+              "file": "packages/windows-fluent/rnw-fabric/src/index.ts",
+              "build": "shared"
+            }
+          ]
         }
       },
       "evidence": [
@@ -13673,6 +18278,28 @@
         },
         "pico": {
           "status": "not verified"
+        },
+        "qnx": {
+          "status": "not verified",
+          "entries": [
+            {
+              "exposure": "@nyc-tron/windows-fluent-fabric/drag-drop#WindowsDragSource",
+              "condition": "react-native",
+              "file": "packages/windows-fluent/rnw-fabric/src/drag-drop.windows.tsx",
+              "build": "shared"
+            }
+          ]
+        },
+        "marathon": {
+          "status": "not verified",
+          "entries": [
+            {
+              "exposure": "@nyc-tron/windows-fluent-fabric/drag-drop#WindowsDragSource",
+              "condition": "react-native",
+              "file": "packages/windows-fluent/rnw-fabric/src/drag-drop.windows.tsx",
+              "build": "shared"
+            }
+          ]
         }
       },
       "evidence": [
@@ -13729,6 +18356,28 @@
         },
         "pico": {
           "status": "not verified"
+        },
+        "qnx": {
+          "status": "not verified",
+          "entries": [
+            {
+              "exposure": "@nyc-tron/windows-fluent-fabric/drag-drop#WindowsDropTarget",
+              "condition": "react-native",
+              "file": "packages/windows-fluent/rnw-fabric/src/drag-drop.windows.tsx",
+              "build": "shared"
+            }
+          ]
+        },
+        "marathon": {
+          "status": "not verified",
+          "entries": [
+            {
+              "exposure": "@nyc-tron/windows-fluent-fabric/drag-drop#WindowsDropTarget",
+              "condition": "react-native",
+              "file": "packages/windows-fluent/rnw-fabric/src/drag-drop.windows.tsx",
+              "build": "shared"
+            }
+          ]
         }
       },
       "evidence": [
@@ -13785,6 +18434,28 @@
         },
         "pico": {
           "status": "not verified"
+        },
+        "qnx": {
+          "status": "not verified",
+          "entries": [
+            {
+              "exposure": "@nyc-tron/windows-fluent-fabric/navigation-host#WindowsNavigationHost",
+              "condition": "react-native",
+              "file": "packages/windows-fluent/rnw-fabric/src/navigation-host.windows.tsx",
+              "build": "shared"
+            }
+          ]
+        },
+        "marathon": {
+          "status": "not verified",
+          "entries": [
+            {
+              "exposure": "@nyc-tron/windows-fluent-fabric/navigation-host#WindowsNavigationHost",
+              "condition": "react-native",
+              "file": "packages/windows-fluent/rnw-fabric/src/navigation-host.windows.tsx",
+              "build": "shared"
+            }
+          ]
         }
       },
       "evidence": [
@@ -13841,6 +18512,28 @@
         },
         "pico": {
           "status": "not verified"
+        },
+        "qnx": {
+          "status": "not verified",
+          "entries": [
+            {
+              "exposure": "@nyc-tron/windows-fluent-fabric/overlays#WindowsContextMenu",
+              "condition": "react-native",
+              "file": "packages/windows-fluent/rnw-fabric/src/overlays.windows.tsx",
+              "build": "shared"
+            }
+          ]
+        },
+        "marathon": {
+          "status": "not verified",
+          "entries": [
+            {
+              "exposure": "@nyc-tron/windows-fluent-fabric/overlays#WindowsContextMenu",
+              "condition": "react-native",
+              "file": "packages/windows-fluent/rnw-fabric/src/overlays.windows.tsx",
+              "build": "shared"
+            }
+          ]
         }
       },
       "evidence": [
@@ -13897,6 +18590,28 @@
         },
         "pico": {
           "status": "not verified"
+        },
+        "qnx": {
+          "status": "not verified",
+          "entries": [
+            {
+              "exposure": "@nyc-tron/windows-fluent-fabric/overlays#WindowsInspector",
+              "condition": "react-native",
+              "file": "packages/windows-fluent/rnw-fabric/src/overlays.windows.tsx",
+              "build": "shared"
+            }
+          ]
+        },
+        "marathon": {
+          "status": "not verified",
+          "entries": [
+            {
+              "exposure": "@nyc-tron/windows-fluent-fabric/overlays#WindowsInspector",
+              "condition": "react-native",
+              "file": "packages/windows-fluent/rnw-fabric/src/overlays.windows.tsx",
+              "build": "shared"
+            }
+          ]
         }
       },
       "evidence": [
@@ -13953,6 +18668,28 @@
         },
         "pico": {
           "status": "not verified"
+        },
+        "qnx": {
+          "status": "not verified",
+          "entries": [
+            {
+              "exposure": "@nyc-tron/windows-fluent-fabric/overlays#WindowsMenuButton",
+              "condition": "react-native",
+              "file": "packages/windows-fluent/rnw-fabric/src/overlays.windows.tsx",
+              "build": "shared"
+            }
+          ]
+        },
+        "marathon": {
+          "status": "not verified",
+          "entries": [
+            {
+              "exposure": "@nyc-tron/windows-fluent-fabric/overlays#WindowsMenuButton",
+              "condition": "react-native",
+              "file": "packages/windows-fluent/rnw-fabric/src/overlays.windows.tsx",
+              "build": "shared"
+            }
+          ]
         }
       },
       "evidence": [
@@ -14009,6 +18746,28 @@
         },
         "pico": {
           "status": "not verified"
+        },
+        "qnx": {
+          "status": "not verified",
+          "entries": [
+            {
+              "exposure": "@nyc-tron/windows-fluent-fabric/overlays#WindowsPopover",
+              "condition": "react-native",
+              "file": "packages/windows-fluent/rnw-fabric/src/overlays.windows.tsx",
+              "build": "shared"
+            }
+          ]
+        },
+        "marathon": {
+          "status": "not verified",
+          "entries": [
+            {
+              "exposure": "@nyc-tron/windows-fluent-fabric/overlays#WindowsPopover",
+              "condition": "react-native",
+              "file": "packages/windows-fluent/rnw-fabric/src/overlays.windows.tsx",
+              "build": "shared"
+            }
+          ]
         }
       },
       "evidence": [
@@ -14065,6 +18824,28 @@
         },
         "pico": {
           "status": "not verified"
+        },
+        "qnx": {
+          "status": "not verified",
+          "entries": [
+            {
+              "exposure": "@nyc-tron/windows-fluent-fabric/overlays#WindowsTooltip",
+              "condition": "react-native",
+              "file": "packages/windows-fluent/rnw-fabric/src/overlays.windows.tsx",
+              "build": "shared"
+            }
+          ]
+        },
+        "marathon": {
+          "status": "not verified",
+          "entries": [
+            {
+              "exposure": "@nyc-tron/windows-fluent-fabric/overlays#WindowsTooltip",
+              "condition": "react-native",
+              "file": "packages/windows-fluent/rnw-fabric/src/overlays.windows.tsx",
+              "build": "shared"
+            }
+          ]
         }
       },
       "evidence": [

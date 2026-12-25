@@ -13,7 +13,7 @@ import { AdaptivePaneHost } from "@nyc-tron/panes/AdaptivePaneHost";
 - Id: `@nyc-tron/panes/AdaptivePaneHost#AdaptivePaneHost`
 - Package: `@nyc-tron/panes`; category: general components
 - Stability: preview (owner-confirmed)
-- Platforms: not verified: ios, android, web, macos, windows, visionos, quest, pico
+- Platforms: not verified: ios, android, web, macos, windows, visionos, quest, pico, qnx, marathon
 - Also exported as: `@nyc-tron/panes#AdaptivePaneHost` (package root barrel; use the subpath import above)
 
 Props:
@@ -76,7 +76,7 @@ import { AdaptiveSplitView } from "@nyc-tron/panes/AdaptiveSplitView";
 - Id: `@nyc-tron/panes/AdaptiveSplitView#AdaptiveSplitView`
 - Package: `@nyc-tron/panes`; category: general components
 - Stability: preview (owner-confirmed)
-- Platforms: not verified: ios, android, web, macos, windows, visionos, quest, pico
+- Platforms: not verified: ios, android, web, macos, windows, visionos, quest, pico, qnx, marathon
 - Also exported as: `@nyc-tron/panes#AdaptiveSplitView` (package root barrel; use the subpath import above)
 
 Props:
@@ -134,7 +134,7 @@ import { SafeAreaFoldableLayout } from "@nyc-tron/panes/SafeAreaFoldableLayout";
 - Id: `@nyc-tron/panes/SafeAreaFoldableLayout#SafeAreaFoldableLayout`
 - Package: `@nyc-tron/panes`; category: general components
 - Stability: preview (owner-confirmed)
-- Platforms: not verified: ios, android, web, macos, windows, visionos, quest, pico
+- Platforms: not verified: ios, android, web, macos, windows, visionos, quest, pico, qnx, marathon
 
 Props:
 - `className?: string | undefined`
@@ -200,7 +200,7 @@ import { SplitView } from "@nyc-tron/panes/SplitView";
 - Id: `@nyc-tron/panes/SplitView#SplitView`
 - Package: `@nyc-tron/panes`; category: general components
 - Stability: preview (owner-confirmed)
-- Platforms: not verified: ios, android, web, macos, windows, visionos, quest, pico
+- Platforms: not verified: ios, android, web, macos, windows, visionos, quest, pico, qnx, marathon
 
 Props:
 - Also accepts `See declaration` (component has a construct or generic signature).

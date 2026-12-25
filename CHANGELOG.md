@@ -9,6 +9,7 @@ version per tag.
 
 ### 2.0.0 under review
 
+- The component inventory and agent registry list `qnx` and `marathon` platform status (not verified) and the source file each Qt host resolves; the inventory fails when that file is missing.
 - Keep keyboard focus on the Select trigger while scrolling the active option into view.
 - Clip overlapping separating folds and keep the Inspector clear of nested hinges.
 - Check installed spatial exports in four resolution modes and run Expo 59 qualification alongside the default Expo 58 host.

@@ -23,7 +23,7 @@ export const INVENTORY_PATH = 'docs/library/components.json';
 export const REGISTRY_PATH = 'registry/components.json';
 export const SCHEMA_PATH = 'registry/schema.json';
 export const GROUP_DIR = 'llms';
-const PLATFORM_ORDER = ['ios', 'android', 'web', 'macos', 'windows', 'visionos', 'quest', 'pico'];
+const PLATFORM_ORDER = ['ios', 'android', 'web', 'macos', 'windows', 'visionos', 'quest', 'pico', 'qnx', 'marathon'];
 const compare = (a, b) => a < b ? -1 : a > b ? 1 : 0;
 const fail = message => { throw new Error('llms: ' + message); };
 const lf = value => normalizedSourceText(String(value));

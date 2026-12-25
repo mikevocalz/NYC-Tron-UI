@@ -13,7 +13,7 @@ import { ReservedRegionsOverride } from "@nyc-tron/reserved-regions/ReservedRegi
 - Id: `@nyc-tron/reserved-regions/ReservedRegionsOverride#ReservedRegionsOverride`
 - Package: `@nyc-tron/reserved-regions`; category: general components
 - Stability: preview (owner-confirmed)
-- Platforms: not verified: ios, android, web, macos, windows, visionos, quest, pico
+- Platforms: not verified: ios, android, web, macos, windows, visionos, quest, pico, qnx, marathon
 - Also exported as: `@nyc-tron/reserved-regions#ReservedRegionsOverride` (package root barrel; use the subpath import above)
 
 Props:

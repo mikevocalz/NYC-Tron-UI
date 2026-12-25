@@ -13,7 +13,7 @@ import { AlertDialog } from "@nyc-tron/ui/components/overlays/AlertDialog";
 - Id: `@nyc-tron/ui/components/overlays/AlertDialog#AlertDialog`
 - Package: `@nyc-tron/ui`; category: general components
 - Stability: preview (owner-confirmed)
-- Platforms: not verified: ios, android, web, macos, windows, visionos, quest, pico
+- Platforms: not verified: ios, android, web, macos, windows, visionos, quest, pico, qnx, marathon
 
 Props:
 - `busy?: boolean | undefined`
@@ -77,7 +77,7 @@ import { AnchoredPopover } from "@nyc-tron/ui/components/overlays/AnchoredPopove
 - Id: `@nyc-tron/ui/components/overlays/AnchoredPopover#AnchoredPopover`
 - Package: `@nyc-tron/ui`; category: general components
 - Stability: preview (owner-confirmed)
-- Platforms: supported (recorded measurement): macos, windows; not verified: ios, android, web, visionos, quest, pico (desktop measurements: docs/desktop-support.json)
+- Platforms: supported (recorded measurement): macos, windows; not verified: ios, android, web, visionos, quest, pico, qnx, marathon (desktop measurements: docs/desktop-support.json)
 
 Props:
 - `accessibilityLabel: string` (required)
@@ -128,7 +128,7 @@ import { CommandPalette } from "@nyc-tron/ui/components/overlays/CommandPalette"
 - Id: `@nyc-tron/ui/components/overlays/CommandPalette#CommandPalette`
 - Package: `@nyc-tron/ui`; category: general components
 - Stability: preview (owner-confirmed)
-- Platforms: supported (recorded measurement): macos, windows; not verified: ios, android, web, visionos, quest, pico (desktop measurements: docs/desktop-support.json)
+- Platforms: supported (recorded measurement): macos, windows; not verified: ios, android, web, visionos, quest, pico, qnx, marathon (desktop measurements: docs/desktop-support.json)
 
 Props:
 - `anchor: Readonly<{ x: number; y: number; width: number; height: number; }>` (required)
@@ -184,7 +184,7 @@ import { CommandPopover } from "@nyc-tron/ui/components/overlays/CommandPopover"
 - Id: `@nyc-tron/ui/components/overlays/CommandPopover#CommandPopover`
 - Package: `@nyc-tron/ui`; category: general components
 - Stability: preview (owner-confirmed)
-- Platforms: supported (recorded measurement): macos, windows; not verified: ios, android, web, visionos, quest, pico (desktop measurements: docs/desktop-support.json)
+- Platforms: supported (recorded measurement): macos, windows; not verified: ios, android, web, visionos, quest, pico, qnx, marathon (desktop measurements: docs/desktop-support.json)
 
 Props:
 - `accessibilityLabel?: string | undefined`
@@ -242,7 +242,7 @@ import { Dialog } from "@nyc-tron/ui/components/overlays/Dialog";
 - Id: `@nyc-tron/ui/components/overlays/Dialog#Dialog`
 - Package: `@nyc-tron/ui`; category: general components
 - Stability: preview (owner-confirmed)
-- Platforms: not verified: ios, android, web, macos, windows, visionos, quest, pico
+- Platforms: not verified: ios, android, web, macos, windows, visionos, quest, pico, qnx, marathon
 
 Props:
 - `accessibilityLabel?: string | undefined`
@@ -316,7 +316,7 @@ import { Lightbox } from "@nyc-tron/ui/components/overlays/Lightbox";
 - Id: `@nyc-tron/ui/components/overlays/Lightbox#Lightbox`
 - Package: `@nyc-tron/ui`; category: general components
 - Stability: preview (owner-confirmed)
-- Platforms: not verified: ios, android, web, macos, windows, visionos, quest, pico
+- Platforms: not verified: ios, android, web, macos, windows, visionos, quest, pico, qnx, marathon
 
 Props:
 - `colorScheme?: "light" | "dark" | undefined`
@@ -365,7 +365,7 @@ import { Portal } from "@nyc-tron/ui/components/overlays/Portal";
 - Id: `@nyc-tron/ui/components/overlays/Portal#Portal`
 - Package: `@nyc-tron/ui`; category: general components
 - Stability: preview (owner-confirmed)
-- Platforms: not verified: ios, android, web, macos, windows, visionos, quest, pico
+- Platforms: not verified: ios, android, web, macos, windows, visionos, quest, pico, qnx, marathon
 
 Props:
 - `children?: React.ReactNode`
@@ -401,7 +401,7 @@ import { PortalHost } from "@nyc-tron/ui/components/overlays/Portal";
 - Id: `@nyc-tron/ui/components/overlays/Portal#PortalHost`
 - Package: `@nyc-tron/ui`; category: general components
 - Stability: preview (owner-confirmed)
-- Platforms: not verified: ios, android, web, macos, windows, visionos, quest, pico
+- Platforms: not verified: ios, android, web, macos, windows, visionos, quest, pico, qnx, marathon
 
 Props:
 - `className?: string | undefined`
@@ -441,7 +441,7 @@ import { PortalProvider } from "@nyc-tron/ui/components/overlays/Portal";
 - Id: `@nyc-tron/ui/components/overlays/Portal#PortalProvider`
 - Package: `@nyc-tron/ui`; category: general components
 - Stability: preview (owner-confirmed)
-- Platforms: not verified: ios, android, web, macos, windows, visionos, quest, pico
+- Platforms: not verified: ios, android, web, macos, windows, visionos, quest, pico, qnx, marathon
 
 Props:
 - `children?: React.ReactNode`
@@ -477,7 +477,7 @@ import { Sheet } from "@nyc-tron/ui/components/overlays/Sheet";
 - Id: `@nyc-tron/ui/components/overlays/Sheet#Sheet`
 - Package: `@nyc-tron/ui`; category: general components
 - Stability: preview (owner-confirmed)
-- Platforms: not verified: ios, android, web, macos, windows, visionos, quest, pico
+- Platforms: not verified: ios, android, web, macos, windows, visionos, quest, pico, qnx, marathon
 
 Props:
 - `bodyClassName?: string | undefined`

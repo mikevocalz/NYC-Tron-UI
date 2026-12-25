@@ -13,7 +13,7 @@ import { SpatialEntry } from "@nyc-tron/spatial/SpatialEntry";
 - Id: `@nyc-tron/spatial/SpatialEntry#SpatialEntry`
 - Package: `@nyc-tron/spatial`; category: general components
 - Stability: preview (owner-confirmed)
-- Platforms: not verified: ios, android, web, macos, windows, visionos, quest, pico
+- Platforms: not verified: ios, android, web, macos, windows, visionos, quest, pico, qnx, marathon
 
 Props:
 - `children: React.ReactNode` (required)

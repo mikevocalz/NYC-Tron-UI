@@ -13,7 +13,7 @@ import { NightScope } from "@nyc-tron/ui/components/theme/NightScope";
 - Id: `@nyc-tron/ui/components/theme/NightScope#NightScope`
 - Package: `@nyc-tron/ui`; category: general components
 - Stability: preview (owner-confirmed)
-- Platforms: struck (the lane measurement failed it): macos, windows; not verified: ios, android, web, visionos, quest, pico (desktop measurements: docs/desktop-support.json)
+- Platforms: struck (the lane measurement failed it): macos, windows; not verified: ios, android, web, visionos, quest, pico, qnx, marathon (desktop measurements: docs/desktop-support.json)
 
 Props:
 - `children: React.ReactNode` (required)
@@ -49,7 +49,7 @@ import { TronThemeProvider } from "@nyc-tron/ui/components/theme/TronThemeProvid
 - Id: `@nyc-tron/ui/components/theme/TronThemeProvider#TronThemeProvider`
 - Package: `@nyc-tron/ui`; category: general components
 - Stability: preview (owner-confirmed)
-- Platforms: not verified: ios, android, web, macos, windows, visionos, quest, pico
+- Platforms: not verified: ios, android, web, macos, windows, visionos, quest, pico, qnx, marathon
 
 Props:
 - `children?: React.ReactNode`

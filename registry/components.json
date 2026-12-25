@@ -14,7 +14,7 @@
   "inputs": [
     {
       "path": "docs/library/components.json",
-      "sha256": "3e058f552bc16e878560796e90159dfa0be33f40574e7364c06d7c3c45a2d8a1"
+      "sha256": "4f055dc21ae0ebb55bbb580fa6fffcd5763b030ac31d03a5eea4adb2deb7a0eb"
     }
   ],
   "ownerConfirmation": "confirmed",
@@ -42,6 +42,13 @@
         "pico"
       ],
       "note": "Not verified for 1.0.0. Physical hardware scenarios, including pen/palm, fold postures, screen-reader speech and multi-display, remain not verified."
+    },
+    "qtHosts": {
+      "platforms": [
+        "qnx",
+        "marathon"
+      ],
+      "note": "Not verified: no QNX or Marathon measurement is recorded. Each export lists the condition, source file and fork the host resolves, and the inventory fails if that file is missing."
     }
   },
   "evidenceRecords": {
@@ -910,7 +917,9 @@
         "windows": "not verified",
         "visionos": "not verified",
         "quest": "not verified",
-        "pico": "not verified"
+        "pico": "not verified",
+        "qnx": "not verified",
+        "marathon": "not verified"
       },
       "platformEvidence": [],
       "props": [
@@ -1029,7 +1038,9 @@
         "windows": "not verified",
         "visionos": "not verified",
         "quest": "not verified",
-        "pico": "not verified"
+        "pico": "not verified",
+        "qnx": "not verified",
+        "marathon": "not verified"
       },
       "platformEvidence": [],
       "props": [
@@ -1152,7 +1163,9 @@
         "windows": "not verified",
         "visionos": "not verified",
         "quest": "not verified",
-        "pico": "not verified"
+        "pico": "not verified",
+        "qnx": "not verified",
+        "marathon": "not verified"
       },
       "platformEvidence": [],
       "props": [
@@ -1255,7 +1268,9 @@
         "windows": "not verified",
         "visionos": "not verified",
         "quest": "not verified",
-        "pico": "not verified"
+        "pico": "not verified",
+        "qnx": "not verified",
+        "marathon": "not verified"
       },
       "platformEvidence": [],
       "props": [],
@@ -1317,7 +1332,9 @@
         "windows": "not verified",
         "visionos": "not verified",
         "quest": "not verified",
-        "pico": "not verified"
+        "pico": "not verified",
+        "qnx": "not verified",
+        "marathon": "not verified"
       },
       "platformEvidence": [],
       "props": [
@@ -1412,7 +1429,9 @@
         "windows": "not verified",
         "visionos": "not verified",
         "quest": "not verified",
-        "pico": "not verified"
+        "pico": "not verified",
+        "qnx": "not verified",
+        "marathon": "not verified"
       },
       "platformEvidence": [],
       "props": [
@@ -1549,7 +1568,9 @@
         "windows": "not verified",
         "visionos": "not verified",
         "quest": "not verified",
-        "pico": "not verified"
+        "pico": "not verified",
+        "qnx": "not verified",
+        "marathon": "not verified"
       },
       "platformEvidence": [],
       "props": [
@@ -1650,7 +1671,9 @@
         "windows": "not verified",
         "visionos": "not verified",
         "quest": "not verified",
-        "pico": "not verified"
+        "pico": "not verified",
+        "qnx": "not verified",
+        "marathon": "not verified"
       },
       "platformEvidence": [],
       "props": [
@@ -1769,7 +1792,9 @@
         "windows": "not verified",
         "visionos": "not verified",
         "quest": "not verified",
-        "pico": "not verified"
+        "pico": "not verified",
+        "qnx": "not verified",
+        "marathon": "not verified"
       },
       "platformEvidence": [],
       "props": [
@@ -1891,7 +1916,9 @@
         "windows": "not verified",
         "visionos": "not verified",
         "quest": "not verified",
-        "pico": "not verified"
+        "pico": "not verified",
+        "qnx": "not verified",
+        "marathon": "not verified"
       },
       "platformEvidence": [],
       "props": [
@@ -2009,7 +2036,9 @@
         "windows": "not verified",
         "visionos": "not verified",
         "quest": "not verified",
-        "pico": "not verified"
+        "pico": "not verified",
+        "qnx": "not verified",
+        "marathon": "not verified"
       },
       "platformEvidence": [],
       "props": [
@@ -2109,7 +2138,9 @@
         "windows": "not verified",
         "visionos": "not verified",
         "quest": "not verified",
-        "pico": "not verified"
+        "pico": "not verified",
+        "qnx": "not verified",
+        "marathon": "not verified"
       },
       "platformEvidence": [],
       "props": [
@@ -2237,7 +2268,9 @@
         "windows": "not verified",
         "visionos": "not verified",
         "quest": "not verified",
-        "pico": "not verified"
+        "pico": "not verified",
+        "qnx": "not verified",
+        "marathon": "not verified"
       },
       "platformEvidence": [],
       "props": [
@@ -2329,7 +2362,9 @@
         "windows": "not verified",
         "visionos": "not verified",
         "quest": "not verified",
-        "pico": "not verified"
+        "pico": "not verified",
+        "qnx": "not verified",
+        "marathon": "not verified"
       },
       "platformEvidence": [],
       "props": [
@@ -2481,7 +2516,9 @@
         "windows": "not verified",
         "visionos": "not verified",
         "quest": "not verified",
-        "pico": "not verified"
+        "pico": "not verified",
+        "qnx": "not verified",
+        "marathon": "not verified"
       },
       "platformEvidence": [],
       "props": [
@@ -2644,7 +2681,9 @@
         "windows": "not verified",
         "visionos": "not verified",
         "quest": "not verified",
-        "pico": "not verified"
+        "pico": "not verified",
+        "qnx": "not verified",
+        "marathon": "not verified"
       },
       "platformEvidence": [],
       "props": [
@@ -2796,7 +2835,9 @@
         "windows": "not verified",
         "visionos": "not verified",
         "quest": "not verified",
-        "pico": "not verified"
+        "pico": "not verified",
+        "qnx": "not verified",
+        "marathon": "not verified"
       },
       "platformEvidence": [],
       "props": [
@@ -2959,7 +3000,9 @@
         "windows": "not verified",
         "visionos": "not verified",
         "quest": "not verified",
-        "pico": "not verified"
+        "pico": "not verified",
+        "qnx": "not verified",
+        "marathon": "not verified"
       },
       "platformEvidence": [],
       "props": [
@@ -3111,7 +3154,9 @@
         "windows": "not verified",
         "visionos": "not verified",
         "quest": "not verified",
-        "pico": "not verified"
+        "pico": "not verified",
+        "qnx": "not verified",
+        "marathon": "not verified"
       },
       "platformEvidence": [],
       "props": [
@@ -3274,7 +3319,9 @@
         "windows": "not verified",
         "visionos": "not verified",
         "quest": "not verified",
-        "pico": "not verified"
+        "pico": "not verified",
+        "qnx": "not verified",
+        "marathon": "not verified"
       },
       "platformEvidence": [],
       "props": [
@@ -3426,7 +3473,9 @@
         "windows": "not verified",
         "visionos": "not verified",
         "quest": "not verified",
-        "pico": "not verified"
+        "pico": "not verified",
+        "qnx": "not verified",
+        "marathon": "not verified"
       },
       "platformEvidence": [],
       "props": [
@@ -3585,7 +3634,9 @@
         "windows": "not verified",
         "visionos": "not verified",
         "quest": "not verified",
-        "pico": "not verified"
+        "pico": "not verified",
+        "qnx": "not verified",
+        "marathon": "not verified"
       },
       "platformEvidence": [],
       "props": [
@@ -3702,7 +3753,9 @@
         "windows": "not verified",
         "visionos": "not verified",
         "quest": "not verified",
-        "pico": "not verified"
+        "pico": "not verified",
+        "qnx": "not verified",
+        "marathon": "not verified"
       },
       "platformEvidence": [],
       "props": [],
@@ -3764,7 +3817,9 @@
         "windows": "not verified",
         "visionos": "not verified",
         "quest": "not verified",
-        "pico": "not verified"
+        "pico": "not verified",
+        "qnx": "not verified",
+        "marathon": "not verified"
       },
       "platformEvidence": [],
       "props": [
@@ -3875,7 +3930,9 @@
         "windows": "not verified",
         "visionos": "not verified",
         "quest": "not verified",
-        "pico": "not verified"
+        "pico": "not verified",
+        "qnx": "not verified",
+        "marathon": "not verified"
       },
       "platformEvidence": [],
       "props": [
@@ -3992,7 +4049,9 @@
         "windows": "not verified",
         "visionos": "not verified",
         "quest": "not verified",
-        "pico": "not verified"
+        "pico": "not verified",
+        "qnx": "not verified",
+        "marathon": "not verified"
       },
       "platformEvidence": [],
       "props": [],
@@ -4053,7 +4112,9 @@
         "windows": "not verified",
         "visionos": "not verified",
         "quest": "not verified",
-        "pico": "not verified"
+        "pico": "not verified",
+        "qnx": "not verified",
+        "marathon": "not verified"
       },
       "platformEvidence": [],
       "props": [],
@@ -4115,7 +4176,9 @@
         "windows": "not verified",
         "visionos": "not verified",
         "quest": "not verified",
-        "pico": "not verified"
+        "pico": "not verified",
+        "qnx": "not verified",
+        "marathon": "not verified"
       },
       "platformEvidence": [],
       "props": [
@@ -4193,7 +4256,9 @@
         "windows": "not verified",
         "visionos": "not verified",
         "quest": "not verified",
-        "pico": "not verified"
+        "pico": "not verified",
+        "qnx": "not verified",
+        "marathon": "not verified"
       },
       "platformEvidence": [],
       "props": [
@@ -4290,7 +4355,9 @@
         "windows": "not verified",
         "visionos": "not verified",
         "quest": "not verified",
-        "pico": "not verified"
+        "pico": "not verified",
+        "qnx": "not verified",
+        "marathon": "not verified"
       },
       "platformEvidence": [],
       "props": [
@@ -4452,7 +4519,9 @@
         "windows": "not verified",
         "visionos": "not verified",
         "quest": "not verified",
-        "pico": "not verified"
+        "pico": "not verified",
+        "qnx": "not verified",
+        "marathon": "not verified"
       },
       "platformEvidence": [],
       "props": [],
@@ -4518,7 +4587,9 @@
         "windows": "not verified",
         "visionos": "not verified",
         "quest": "not verified",
-        "pico": "not verified"
+        "pico": "not verified",
+        "qnx": "not verified",
+        "marathon": "not verified"
       },
       "platformEvidence": [],
       "props": [
@@ -4591,7 +4662,9 @@
         "windows": "not verified",
         "visionos": "not verified",
         "quest": "not verified",
-        "pico": "not verified"
+        "pico": "not verified",
+        "qnx": "not verified",
+        "marathon": "not verified"
       },
       "platformEvidence": [],
       "props": [
@@ -4685,7 +4758,9 @@
         "windows": "not verified",
         "visionos": "not verified",
         "quest": "not verified",
-        "pico": "not verified"
+        "pico": "not verified",
+        "qnx": "not verified",
+        "marathon": "not verified"
       },
       "platformEvidence": [],
       "props": [
@@ -4779,7 +4854,9 @@
         "windows": "not verified",
         "visionos": "not verified",
         "quest": "not verified",
-        "pico": "not verified"
+        "pico": "not verified",
+        "qnx": "not verified",
+        "marathon": "not verified"
       },
       "platformEvidence": [],
       "props": [
@@ -4899,7 +4976,9 @@
         "windows": "not verified",
         "visionos": "not verified",
         "quest": "not verified",
-        "pico": "not verified"
+        "pico": "not verified",
+        "qnx": "not verified",
+        "marathon": "not verified"
       },
       "platformEvidence": [],
       "props": [
@@ -4968,7 +5047,9 @@
         "windows": "not verified",
         "visionos": "not verified",
         "quest": "not verified",
-        "pico": "not verified"
+        "pico": "not verified",
+        "qnx": "not verified",
+        "marathon": "not verified"
       },
       "platformEvidence": [],
       "props": [
@@ -5078,7 +5159,9 @@
         "windows": "not verified",
         "visionos": "not verified",
         "quest": "not verified",
-        "pico": "not verified"
+        "pico": "not verified",
+        "qnx": "not verified",
+        "marathon": "not verified"
       },
       "platformEvidence": [],
       "props": [
@@ -5198,7 +5281,9 @@
         "windows": "not verified",
         "visionos": "not verified",
         "quest": "not verified",
-        "pico": "not verified"
+        "pico": "not verified",
+        "qnx": "not verified",
+        "marathon": "not verified"
       },
       "platformEvidence": [],
       "props": [
@@ -5265,7 +5350,9 @@
         "windows": "not verified",
         "visionos": "not verified",
         "quest": "not verified",
-        "pico": "not verified"
+        "pico": "not verified",
+        "qnx": "not verified",
+        "marathon": "not verified"
       },
       "platformEvidence": [],
       "props": [
@@ -5349,7 +5436,9 @@
         "windows": "not verified",
         "visionos": "not verified",
         "quest": "not verified",
-        "pico": "not verified"
+        "pico": "not verified",
+        "qnx": "not verified",
+        "marathon": "not verified"
       },
       "platformEvidence": [],
       "props": [
@@ -5468,7 +5557,9 @@
         "windows": "not verified",
         "visionos": "not verified",
         "quest": "not verified",
-        "pico": "not verified"
+        "pico": "not verified",
+        "qnx": "not verified",
+        "marathon": "not verified"
       },
       "platformEvidence": [],
       "props": [
@@ -5576,7 +5667,9 @@
         "windows": "not verified",
         "visionos": "not verified",
         "quest": "not verified",
-        "pico": "not verified"
+        "pico": "not verified",
+        "qnx": "not verified",
+        "marathon": "not verified"
       },
       "platformEvidence": [],
       "props": [
@@ -5696,7 +5789,9 @@
         "windows": "not verified",
         "visionos": "not verified",
         "quest": "not verified",
-        "pico": "not verified"
+        "pico": "not verified",
+        "qnx": "not verified",
+        "marathon": "not verified"
       },
       "platformEvidence": [],
       "props": [
@@ -5876,7 +5971,9 @@
         "windows": "not verified",
         "visionos": "not verified",
         "quest": "not verified",
-        "pico": "not verified"
+        "pico": "not verified",
+        "qnx": "not verified",
+        "marathon": "not verified"
       },
       "platformEvidence": [],
       "props": [
@@ -6035,7 +6132,9 @@
         "windows": "not verified",
         "visionos": "not verified",
         "quest": "not verified",
-        "pico": "not verified"
+        "pico": "not verified",
+        "qnx": "not verified",
+        "marathon": "not verified"
       },
       "platformEvidence": [],
       "props": [
@@ -6215,7 +6314,9 @@
         "windows": "not verified",
         "visionos": "not verified",
         "quest": "not verified",
-        "pico": "not verified"
+        "pico": "not verified",
+        "qnx": "not verified",
+        "marathon": "not verified"
       },
       "platformEvidence": [],
       "props": [
@@ -6372,7 +6473,9 @@
         "windows": "not verified",
         "visionos": "not verified",
         "quest": "not verified",
-        "pico": "not verified"
+        "pico": "not verified",
+        "qnx": "not verified",
+        "marathon": "not verified"
       },
       "platformEvidence": [],
       "props": [
@@ -6564,7 +6667,9 @@
         "windows": "not verified",
         "visionos": "not verified",
         "quest": "not verified",
-        "pico": "not verified"
+        "pico": "not verified",
+        "qnx": "not verified",
+        "marathon": "not verified"
       },
       "platformEvidence": [],
       "props": [],
@@ -6628,7 +6733,9 @@
         "windows": "not verified",
         "visionos": "not verified",
         "quest": "not verified",
-        "pico": "not verified"
+        "pico": "not verified",
+        "qnx": "not verified",
+        "marathon": "not verified"
       },
       "platformEvidence": [],
       "props": [
@@ -6697,7 +6804,9 @@
         "windows": "not verified",
         "visionos": "not verified",
         "quest": "not verified",
-        "pico": "not verified"
+        "pico": "not verified",
+        "qnx": "not verified",
+        "marathon": "not verified"
       },
       "platformEvidence": [],
       "props": [
@@ -6764,7 +6873,9 @@
         "windows": "not verified",
         "visionos": "not verified",
         "quest": "not verified",
-        "pico": "not verified"
+        "pico": "not verified",
+        "qnx": "not verified",
+        "marathon": "not verified"
       },
       "platformEvidence": [],
       "props": [
@@ -6859,7 +6970,9 @@
         "windows": "supported",
         "visionos": "not verified",
         "quest": "not verified",
-        "pico": "not verified"
+        "pico": "not verified",
+        "qnx": "not verified",
+        "marathon": "not verified"
       },
       "platformEvidence": [
         "docs/desktop-support.json"
@@ -6993,7 +7106,9 @@
         "windows": "supported",
         "visionos": "not verified",
         "quest": "not verified",
-        "pico": "not verified"
+        "pico": "not verified",
+        "qnx": "not verified",
+        "marathon": "not verified"
       },
       "platformEvidence": [
         "docs/desktop-support.json"
@@ -7084,7 +7199,9 @@
         "windows": "supported",
         "visionos": "not verified",
         "quest": "not verified",
-        "pico": "not verified"
+        "pico": "not verified",
+        "qnx": "not verified",
+        "marathon": "not verified"
       },
       "platformEvidence": [
         "docs/desktop-support.json"
@@ -7237,7 +7354,9 @@
         "windows": "supported",
         "visionos": "not verified",
         "quest": "not verified",
-        "pico": "not verified"
+        "pico": "not verified",
+        "qnx": "not verified",
+        "marathon": "not verified"
       },
       "platformEvidence": [
         "docs/desktop-support.json"
@@ -7339,7 +7458,9 @@
         "windows": "supported",
         "visionos": "not verified",
         "quest": "not verified",
-        "pico": "not verified"
+        "pico": "not verified",
+        "qnx": "not verified",
+        "marathon": "not verified"
       },
       "platformEvidence": [
         "docs/desktop-support.json"
@@ -7459,7 +7580,9 @@
         "windows": "supported",
         "visionos": "not verified",
         "quest": "not verified",
-        "pico": "not verified"
+        "pico": "not verified",
+        "qnx": "not verified",
+        "marathon": "not verified"
       },
       "platformEvidence": [
         "docs/desktop-support.json"
@@ -7593,7 +7716,9 @@
         "windows": "supported",
         "visionos": "not verified",
         "quest": "not verified",
-        "pico": "not verified"
+        "pico": "not verified",
+        "qnx": "not verified",
+        "marathon": "not verified"
       },
       "platformEvidence": [
         "docs/desktop-support.json"
@@ -7682,7 +7807,9 @@
         "windows": "supported",
         "visionos": "not verified",
         "quest": "not verified",
-        "pico": "not verified"
+        "pico": "not verified",
+        "qnx": "not verified",
+        "marathon": "not verified"
       },
       "platformEvidence": [
         "docs/desktop-support.json"
@@ -7801,7 +7928,9 @@
         "windows": "supported",
         "visionos": "not verified",
         "quest": "not verified",
-        "pico": "not verified"
+        "pico": "not verified",
+        "qnx": "not verified",
+        "marathon": "not verified"
       },
       "platformEvidence": [
         "docs/desktop-support.json"
@@ -7877,7 +8006,9 @@
         "windows": "supported",
         "visionos": "not verified",
         "quest": "not verified",
-        "pico": "not verified"
+        "pico": "not verified",
+        "qnx": "not verified",
+        "marathon": "not verified"
       },
       "platformEvidence": [
         "docs/desktop-support.json"
@@ -7983,7 +8114,9 @@
         "windows": "supported",
         "visionos": "not verified",
         "quest": "not verified",
-        "pico": "not verified"
+        "pico": "not verified",
+        "qnx": "not verified",
+        "marathon": "not verified"
       },
       "platformEvidence": [
         "docs/desktop-support.json"
@@ -8113,7 +8246,9 @@
         "windows": "not verified",
         "visionos": "not verified",
         "quest": "not verified",
-        "pico": "not verified"
+        "pico": "not verified",
+        "qnx": "not verified",
+        "marathon": "not verified"
       },
       "platformEvidence": [],
       "props": [
@@ -8226,7 +8361,9 @@
         "windows": "supported",
         "visionos": "not verified",
         "quest": "not verified",
-        "pico": "not verified"
+        "pico": "not verified",
+        "qnx": "not verified",
+        "marathon": "not verified"
       },
       "platformEvidence": [
         "docs/desktop-support.json"
@@ -8312,7 +8449,9 @@
         "windows": "supported",
         "visionos": "not verified",
         "quest": "not verified",
-        "pico": "not verified"
+        "pico": "not verified",
+        "qnx": "not verified",
+        "marathon": "not verified"
       },
       "platformEvidence": [
         "docs/desktop-support.json"
@@ -8440,7 +8579,9 @@
         "windows": "supported",
         "visionos": "not verified",
         "quest": "not verified",
-        "pico": "not verified"
+        "pico": "not verified",
+        "qnx": "not verified",
+        "marathon": "not verified"
       },
       "platformEvidence": [
         "docs/desktop-support.json"
@@ -8593,7 +8734,9 @@
         "windows": "supported",
         "visionos": "not verified",
         "quest": "not verified",
-        "pico": "not verified"
+        "pico": "not verified",
+        "qnx": "not verified",
+        "marathon": "not verified"
       },
       "platformEvidence": [
         "docs/desktop-support.json"
@@ -8693,7 +8836,9 @@
         "windows": "supported",
         "visionos": "not verified",
         "quest": "not verified",
-        "pico": "not verified"
+        "pico": "not verified",
+        "qnx": "not verified",
+        "marathon": "not verified"
       },
       "platformEvidence": [
         "docs/desktop-support.json"
@@ -8822,7 +8967,9 @@
         "windows": "supported",
         "visionos": "not verified",
         "quest": "not verified",
-        "pico": "not verified"
+        "pico": "not verified",
+        "qnx": "not verified",
+        "marathon": "not verified"
       },
       "platformEvidence": [
         "docs/desktop-support.json"
@@ -8953,7 +9100,9 @@
         "windows": "supported",
         "visionos": "not verified",
         "quest": "not verified",
-        "pico": "not verified"
+        "pico": "not verified",
+        "qnx": "not verified",
+        "marathon": "not verified"
       },
       "platformEvidence": [
         "docs/desktop-support.json"
@@ -9061,7 +9210,9 @@
         "windows": "supported",
         "visionos": "not verified",
         "quest": "not verified",
-        "pico": "not verified"
+        "pico": "not verified",
+        "qnx": "not verified",
+        "marathon": "not verified"
       },
       "platformEvidence": [
         "docs/desktop-support.json"
@@ -9179,7 +9330,9 @@
         "windows": "supported",
         "visionos": "not verified",
         "quest": "not verified",
-        "pico": "not verified"
+        "pico": "not verified",
+        "qnx": "not verified",
+        "marathon": "not verified"
       },
       "platformEvidence": [
         "docs/desktop-support.json"
@@ -9285,7 +9438,9 @@
         "windows": "not verified",
         "visionos": "not verified",
         "quest": "not verified",
-        "pico": "not verified"
+        "pico": "not verified",
+        "qnx": "not verified",
+        "marathon": "not verified"
       },
       "platformEvidence": [],
       "props": [
@@ -9382,7 +9537,9 @@
         "windows": "not verified",
         "visionos": "not verified",
         "quest": "not verified",
-        "pico": "not verified"
+        "pico": "not verified",
+        "qnx": "not verified",
+        "marathon": "not verified"
       },
       "platformEvidence": [],
       "props": [
@@ -9500,7 +9657,9 @@
         "windows": "supported",
         "visionos": "not verified",
         "quest": "not verified",
-        "pico": "not verified"
+        "pico": "not verified",
+        "qnx": "not verified",
+        "marathon": "not verified"
       },
       "platformEvidence": [
         "docs/desktop-support.json"
@@ -9610,7 +9769,9 @@
         "windows": "not verified",
         "visionos": "not verified",
         "quest": "not verified",
-        "pico": "not verified"
+        "pico": "not verified",
+        "qnx": "not verified",
+        "marathon": "not verified"
       },
       "platformEvidence": [],
       "props": [
@@ -9712,7 +9873,9 @@
         "windows": "not verified",
         "visionos": "not verified",
         "quest": "not verified",
-        "pico": "not verified"
+        "pico": "not verified",
+        "qnx": "not verified",
+        "marathon": "not verified"
       },
       "platformEvidence": [],
       "props": [
@@ -9814,7 +9977,9 @@
         "windows": "not verified",
         "visionos": "not verified",
         "quest": "not verified",
-        "pico": "not verified"
+        "pico": "not verified",
+        "qnx": "not verified",
+        "marathon": "not verified"
       },
       "platformEvidence": [],
       "props": [
@@ -9911,7 +10076,9 @@
         "windows": "not verified",
         "visionos": "not verified",
         "quest": "not verified",
-        "pico": "not verified"
+        "pico": "not verified",
+        "qnx": "not verified",
+        "marathon": "not verified"
       },
       "platformEvidence": [],
       "props": [
@@ -9998,7 +10165,9 @@
         "windows": "not verified",
         "visionos": "not verified",
         "quest": "not verified",
-        "pico": "not verified"
+        "pico": "not verified",
+        "qnx": "not verified",
+        "marathon": "not verified"
       },
       "platformEvidence": [],
       "props": [
@@ -10075,7 +10244,9 @@
         "windows": "struck",
         "visionos": "not verified",
         "quest": "not verified",
-        "pico": "not verified"
+        "pico": "not verified",
+        "qnx": "not verified",
+        "marathon": "not verified"
       },
       "platformEvidence": [
         "docs/desktop-support.json"
@@ -10291,7 +10462,9 @@
         "windows": "not verified",
         "visionos": "not verified",
         "quest": "not verified",
-        "pico": "not verified"
+        "pico": "not verified",
+        "qnx": "not verified",
+        "marathon": "not verified"
       },
       "platformEvidence": [],
       "props": [
@@ -10419,7 +10592,9 @@
         "windows": "not verified",
         "visionos": "not verified",
         "quest": "not verified",
-        "pico": "not verified"
+        "pico": "not verified",
+        "qnx": "not verified",
+        "marathon": "not verified"
       },
       "platformEvidence": [],
       "props": [
@@ -10517,7 +10692,9 @@
         "windows": "not verified",
         "visionos": "not verified",
         "quest": "not verified",
-        "pico": "not verified"
+        "pico": "not verified",
+        "qnx": "not verified",
+        "marathon": "not verified"
       },
       "platformEvidence": [],
       "props": [
@@ -10610,7 +10787,9 @@
         "windows": "not verified",
         "visionos": "not verified",
         "quest": "not verified",
-        "pico": "not verified"
+        "pico": "not verified",
+        "qnx": "not verified",
+        "marathon": "not verified"
       },
       "platformEvidence": [],
       "props": [
@@ -10728,7 +10907,9 @@
         "windows": "not verified",
         "visionos": "not verified",
         "quest": "not verified",
-        "pico": "not verified"
+        "pico": "not verified",
+        "qnx": "not verified",
+        "marathon": "not verified"
       },
       "platformEvidence": [],
       "props": [
@@ -10857,7 +11038,9 @@
         "windows": "not verified",
         "visionos": "not verified",
         "quest": "not verified",
-        "pico": "not verified"
+        "pico": "not verified",
+        "qnx": "not verified",
+        "marathon": "not verified"
       },
       "platformEvidence": [],
       "props": [
@@ -10956,7 +11139,9 @@
         "windows": "not verified",
         "visionos": "not verified",
         "quest": "not verified",
-        "pico": "not verified"
+        "pico": "not verified",
+        "qnx": "not verified",
+        "marathon": "not verified"
       },
       "platformEvidence": [],
       "props": [
@@ -11083,7 +11268,9 @@
         "windows": "not verified",
         "visionos": "not verified",
         "quest": "not verified",
-        "pico": "not verified"
+        "pico": "not verified",
+        "qnx": "not verified",
+        "marathon": "not verified"
       },
       "platformEvidence": [],
       "props": [
@@ -11170,7 +11357,9 @@
         "windows": "supported",
         "visionos": "not verified",
         "quest": "not verified",
-        "pico": "not verified"
+        "pico": "not verified",
+        "qnx": "not verified",
+        "marathon": "not verified"
       },
       "platformEvidence": [
         "docs/desktop-support.json"
@@ -11325,7 +11514,9 @@
         "windows": "not verified",
         "visionos": "not verified",
         "quest": "not verified",
-        "pico": "not verified"
+        "pico": "not verified",
+        "qnx": "not verified",
+        "marathon": "not verified"
       },
       "platformEvidence": [],
       "props": [
@@ -11438,7 +11629,9 @@
         "windows": "supported",
         "visionos": "not verified",
         "quest": "not verified",
-        "pico": "not verified"
+        "pico": "not verified",
+        "qnx": "not verified",
+        "marathon": "not verified"
       },
       "platformEvidence": [
         "docs/desktop-support.json"
@@ -11532,7 +11725,9 @@
         "windows": "supported",
         "visionos": "not verified",
         "quest": "not verified",
-        "pico": "not verified"
+        "pico": "not verified",
+        "qnx": "not verified",
+        "marathon": "not verified"
       },
       "platformEvidence": [
         "docs/desktop-support.json"
@@ -11657,7 +11852,9 @@
         "windows": "not verified",
         "visionos": "not verified",
         "quest": "not verified",
-        "pico": "not verified"
+        "pico": "not verified",
+        "qnx": "not verified",
+        "marathon": "not verified"
       },
       "platformEvidence": [],
       "props": [
@@ -11760,7 +11957,9 @@
         "windows": "not verified",
         "visionos": "not verified",
         "quest": "not verified",
-        "pico": "not verified"
+        "pico": "not verified",
+        "qnx": "not verified",
+        "marathon": "not verified"
       },
       "platformEvidence": [],
       "props": [
@@ -11854,7 +12053,9 @@
         "windows": "supported",
         "visionos": "not verified",
         "quest": "not verified",
-        "pico": "not verified"
+        "pico": "not verified",
+        "qnx": "not verified",
+        "marathon": "not verified"
       },
       "platformEvidence": [
         "docs/desktop-support.json"
@@ -11979,7 +12180,9 @@
         "windows": "supported",
         "visionos": "not verified",
         "quest": "not verified",
-        "pico": "not verified"
+        "pico": "not verified",
+        "qnx": "not verified",
+        "marathon": "not verified"
       },
       "platformEvidence": [
         "docs/desktop-support.json"
@@ -12069,7 +12272,9 @@
         "windows": "not verified",
         "visionos": "not verified",
         "quest": "not verified",
-        "pico": "not verified"
+        "pico": "not verified",
+        "qnx": "not verified",
+        "marathon": "not verified"
       },
       "platformEvidence": [],
       "props": [
@@ -12145,7 +12350,9 @@
         "windows": "not verified",
         "visionos": "not verified",
         "quest": "not verified",
-        "pico": "not verified"
+        "pico": "not verified",
+        "qnx": "not verified",
+        "marathon": "not verified"
       },
       "platformEvidence": [],
       "props": [
@@ -12238,7 +12445,9 @@
         "windows": "not verified",
         "visionos": "not verified",
         "quest": "not verified",
-        "pico": "not verified"
+        "pico": "not verified",
+        "qnx": "not verified",
+        "marathon": "not verified"
       },
       "platformEvidence": [],
       "props": [
@@ -12395,7 +12604,9 @@
         "windows": "not verified",
         "visionos": "not verified",
         "quest": "not verified",
-        "pico": "not verified"
+        "pico": "not verified",
+        "qnx": "not verified",
+        "marathon": "not verified"
       },
       "platformEvidence": [],
       "props": [
@@ -12498,7 +12709,9 @@
         "windows": "not verified",
         "visionos": "not verified",
         "quest": "not verified",
-        "pico": "not verified"
+        "pico": "not verified",
+        "qnx": "not verified",
+        "marathon": "not verified"
       },
       "platformEvidence": [],
       "props": [
@@ -12579,7 +12792,9 @@
         "windows": "not verified",
         "visionos": "not verified",
         "quest": "not verified",
-        "pico": "not verified"
+        "pico": "not verified",
+        "qnx": "not verified",
+        "marathon": "not verified"
       },
       "platformEvidence": [],
       "props": [
@@ -12712,7 +12927,9 @@
         "windows": "not verified",
         "visionos": "not verified",
         "quest": "not verified",
-        "pico": "not verified"
+        "pico": "not verified",
+        "qnx": "not verified",
+        "marathon": "not verified"
       },
       "platformEvidence": [],
       "props": [
@@ -12819,7 +13036,9 @@
         "windows": "not verified",
         "visionos": "not verified",
         "quest": "not verified",
-        "pico": "not verified"
+        "pico": "not verified",
+        "qnx": "not verified",
+        "marathon": "not verified"
       },
       "platformEvidence": [],
       "props": [
@@ -12916,7 +13135,9 @@
         "windows": "struck",
         "visionos": "not verified",
         "quest": "not verified",
-        "pico": "not verified"
+        "pico": "not verified",
+        "qnx": "not verified",
+        "marathon": "not verified"
       },
       "platformEvidence": [
         "docs/desktop-support.json"
@@ -13081,7 +13302,9 @@
         "windows": "supported",
         "visionos": "not verified",
         "quest": "not verified",
-        "pico": "not verified"
+        "pico": "not verified",
+        "qnx": "not verified",
+        "marathon": "not verified"
       },
       "platformEvidence": [
         "docs/desktop-support.json"
@@ -13225,7 +13448,9 @@
         "windows": "supported",
         "visionos": "not verified",
         "quest": "not verified",
-        "pico": "not verified"
+        "pico": "not verified",
+        "qnx": "not verified",
+        "marathon": "not verified"
       },
       "platformEvidence": [
         "docs/desktop-support.json"
@@ -13351,7 +13576,9 @@
         "windows": "not verified",
         "visionos": "not verified",
         "quest": "not verified",
-        "pico": "not verified"
+        "pico": "not verified",
+        "qnx": "not verified",
+        "marathon": "not verified"
       },
       "platformEvidence": [],
       "props": [
@@ -13454,7 +13681,9 @@
         "windows": "not verified",
         "visionos": "not verified",
         "quest": "not verified",
-        "pico": "not verified"
+        "pico": "not verified",
+        "qnx": "not verified",
+        "marathon": "not verified"
       },
       "platformEvidence": [],
       "props": [
@@ -13572,7 +13801,9 @@
         "windows": "not verified",
         "visionos": "not verified",
         "quest": "not verified",
-        "pico": "not verified"
+        "pico": "not verified",
+        "qnx": "not verified",
+        "marathon": "not verified"
       },
       "platformEvidence": [],
       "props": [
@@ -13725,7 +13956,9 @@
         "windows": "not verified",
         "visionos": "not verified",
         "quest": "not verified",
-        "pico": "not verified"
+        "pico": "not verified",
+        "qnx": "not verified",
+        "marathon": "not verified"
       },
       "platformEvidence": [],
       "props": [
@@ -13865,7 +14098,9 @@
         "windows": "not verified",
         "visionos": "not verified",
         "quest": "not verified",
-        "pico": "not verified"
+        "pico": "not verified",
+        "qnx": "not verified",
+        "marathon": "not verified"
       },
       "platformEvidence": [],
       "props": [
@@ -14009,7 +14244,9 @@
         "windows": "not verified",
         "visionos": "not verified",
         "quest": "not verified",
-        "pico": "not verified"
+        "pico": "not verified",
+        "qnx": "not verified",
+        "marathon": "not verified"
       },
       "platformEvidence": [],
       "props": [
@@ -14106,7 +14343,9 @@
         "windows": "not verified",
         "visionos": "not verified",
         "quest": "not verified",
-        "pico": "not verified"
+        "pico": "not verified",
+        "qnx": "not verified",
+        "marathon": "not verified"
       },
       "platformEvidence": [],
       "props": [
@@ -14213,7 +14452,9 @@
         "windows": "not verified",
         "visionos": "not verified",
         "quest": "not verified",
-        "pico": "not verified"
+        "pico": "not verified",
+        "qnx": "not verified",
+        "marathon": "not verified"
       },
       "platformEvidence": [],
       "props": [
@@ -14343,7 +14584,9 @@
         "windows": "not verified",
         "visionos": "not verified",
         "quest": "not verified",
-        "pico": "not verified"
+        "pico": "not verified",
+        "qnx": "not verified",
+        "marathon": "not verified"
       },
       "platformEvidence": [],
       "props": [],
@@ -14405,7 +14648,9 @@
         "windows": "not verified",
         "visionos": "not verified",
         "quest": "not verified",
-        "pico": "not verified"
+        "pico": "not verified",
+        "qnx": "not verified",
+        "marathon": "not verified"
       },
       "platformEvidence": [],
       "props": [
@@ -14529,7 +14774,9 @@
         "windows": "not verified",
         "visionos": "not verified",
         "quest": "not verified",
-        "pico": "not verified"
+        "pico": "not verified",
+        "qnx": "not verified",
+        "marathon": "not verified"
       },
       "platformEvidence": [],
       "props": [
@@ -14652,7 +14899,9 @@
         "windows": "not verified",
         "visionos": "not verified",
         "quest": "not verified",
-        "pico": "not verified"
+        "pico": "not verified",
+        "qnx": "not verified",
+        "marathon": "not verified"
       },
       "platformEvidence": [],
       "props": [
@@ -14776,7 +15025,9 @@
         "windows": "not verified",
         "visionos": "not verified",
         "quest": "not verified",
-        "pico": "not verified"
+        "pico": "not verified",
+        "qnx": "not verified",
+        "marathon": "not verified"
       },
       "platformEvidence": [],
       "props": [
@@ -14899,7 +15150,9 @@
         "windows": "not verified",
         "visionos": "not verified",
         "quest": "not verified",
-        "pico": "not verified"
+        "pico": "not verified",
+        "qnx": "not verified",
+        "marathon": "not verified"
       },
       "platformEvidence": [],
       "props": [
@@ -14987,7 +15240,9 @@
         "windows": "not verified",
         "visionos": "not verified",
         "quest": "not verified",
-        "pico": "not verified"
+        "pico": "not verified",
+        "qnx": "not verified",
+        "marathon": "not verified"
       },
       "platformEvidence": [],
       "props": [
@@ -15126,7 +15381,9 @@
         "windows": "not verified",
         "visionos": "not verified",
         "quest": "not verified",
-        "pico": "not verified"
+        "pico": "not verified",
+        "qnx": "not verified",
+        "marathon": "not verified"
       },
       "platformEvidence": [],
       "props": [
@@ -15286,7 +15543,9 @@
         "windows": "not verified",
         "visionos": "not verified",
         "quest": "not verified",
-        "pico": "not verified"
+        "pico": "not verified",
+        "qnx": "not verified",
+        "marathon": "not verified"
       },
       "platformEvidence": [],
       "props": [
@@ -15405,7 +15664,9 @@
         "windows": "not verified",
         "visionos": "not verified",
         "quest": "not verified",
-        "pico": "not verified"
+        "pico": "not verified",
+        "qnx": "not verified",
+        "marathon": "not verified"
       },
       "platformEvidence": [],
       "props": [
@@ -15507,7 +15768,9 @@
         "windows": "struck",
         "visionos": "not verified",
         "quest": "not verified",
-        "pico": "not verified"
+        "pico": "not verified",
+        "qnx": "not verified",
+        "marathon": "not verified"
       },
       "platformEvidence": [
         "docs/desktop-support.json"
@@ -15596,7 +15859,9 @@
         "windows": "not verified",
         "visionos": "not verified",
         "quest": "not verified",
-        "pico": "not verified"
+        "pico": "not verified",
+        "qnx": "not verified",
+        "marathon": "not verified"
       },
       "platformEvidence": [
         "docs/desktop-support.json"
@@ -15685,7 +15950,9 @@
         "windows": "not verified",
         "visionos": "not verified",
         "quest": "not verified",
-        "pico": "not verified"
+        "pico": "not verified",
+        "qnx": "not verified",
+        "marathon": "not verified"
       },
       "platformEvidence": [],
       "props": [],
@@ -15748,7 +16015,9 @@
         "windows": "not verified",
         "visionos": "not verified",
         "quest": "not verified",
-        "pico": "not verified"
+        "pico": "not verified",
+        "qnx": "not verified",
+        "marathon": "not verified"
       },
       "platformEvidence": [],
       "props": [],
@@ -15811,7 +16080,9 @@
         "windows": "supported",
         "visionos": "not verified",
         "quest": "not verified",
-        "pico": "not verified"
+        "pico": "not verified",
+        "qnx": "not verified",
+        "marathon": "not verified"
       },
       "platformEvidence": [
         "docs/desktop-support.json"
@@ -15941,7 +16212,9 @@
         "windows": "supported",
         "visionos": "not verified",
         "quest": "not verified",
-        "pico": "not verified"
+        "pico": "not verified",
+        "qnx": "not verified",
+        "marathon": "not verified"
       },
       "platformEvidence": [
         "docs/desktop-support.json"
@@ -16071,7 +16344,9 @@
         "windows": "not verified",
         "visionos": "not verified",
         "quest": "not verified",
-        "pico": "not verified"
+        "pico": "not verified",
+        "qnx": "not verified",
+        "marathon": "not verified"
       },
       "platformEvidence": [],
       "props": [
@@ -16200,7 +16475,9 @@
         "windows": "supported",
         "visionos": "not verified",
         "quest": "not verified",
-        "pico": "not verified"
+        "pico": "not verified",
+        "qnx": "not verified",
+        "marathon": "not verified"
       },
       "platformEvidence": [
         "docs/desktop-support.json"
@@ -16330,7 +16607,9 @@
         "windows": "not verified",
         "visionos": "not verified",
         "quest": "not verified",
-        "pico": "not verified"
+        "pico": "not verified",
+        "qnx": "not verified",
+        "marathon": "not verified"
       },
       "platformEvidence": [],
       "props": [
@@ -16463,7 +16742,9 @@
         "windows": "not verified",
         "visionos": "not verified",
         "quest": "not verified",
-        "pico": "not verified"
+        "pico": "not verified",
+        "qnx": "not verified",
+        "marathon": "not verified"
       },
       "platformEvidence": [],
       "props": [
@@ -16592,7 +16873,9 @@
         "windows": "supported",
         "visionos": "not verified",
         "quest": "not verified",
-        "pico": "not verified"
+        "pico": "not verified",
+        "qnx": "not verified",
+        "marathon": "not verified"
       },
       "platformEvidence": [
         "docs/desktop-support.json"
@@ -16722,7 +17005,9 @@
         "windows": "supported",
         "visionos": "not verified",
         "quest": "not verified",
-        "pico": "not verified"
+        "pico": "not verified",
+        "qnx": "not verified",
+        "marathon": "not verified"
       },
       "platformEvidence": [
         "docs/desktop-support.json"
@@ -16867,7 +17152,9 @@
         "windows": "supported",
         "visionos": "not verified",
         "quest": "not verified",
-        "pico": "not verified"
+        "pico": "not verified",
+        "qnx": "not verified",
+        "marathon": "not verified"
       },
       "platformEvidence": [
         "docs/desktop-support.json"
@@ -16964,7 +17251,9 @@
         "windows": "not verified",
         "visionos": "not verified",
         "quest": "not verified",
-        "pico": "not verified"
+        "pico": "not verified",
+        "qnx": "not verified",
+        "marathon": "not verified"
       },
       "platformEvidence": [],
       "props": [
@@ -17107,7 +17396,9 @@
         "windows": "not verified",
         "visionos": "not verified",
         "quest": "not verified",
-        "pico": "not verified"
+        "pico": "not verified",
+        "qnx": "not verified",
+        "marathon": "not verified"
       },
       "platformEvidence": [],
       "props": [
@@ -17245,7 +17536,9 @@
         "windows": "supported",
         "visionos": "not verified",
         "quest": "not verified",
-        "pico": "not verified"
+        "pico": "not verified",
+        "qnx": "not verified",
+        "marathon": "not verified"
       },
       "platformEvidence": [
         "docs/desktop-support.json"
@@ -17405,7 +17698,9 @@
         "windows": "supported",
         "visionos": "not verified",
         "quest": "not verified",
-        "pico": "not verified"
+        "pico": "not verified",
+        "qnx": "not verified",
+        "marathon": "not verified"
       },
       "platformEvidence": [
         "docs/desktop-support.json"
@@ -17535,7 +17830,9 @@
         "windows": "supported",
         "visionos": "not verified",
         "quest": "not verified",
-        "pico": "not verified"
+        "pico": "not verified",
+        "qnx": "not verified",
+        "marathon": "not verified"
       },
       "platformEvidence": [
         "docs/desktop-support.json"
@@ -17665,7 +17962,9 @@
         "windows": "supported",
         "visionos": "not verified",
         "quest": "not verified",
-        "pico": "not verified"
+        "pico": "not verified",
+        "qnx": "not verified",
+        "marathon": "not verified"
       },
       "platformEvidence": [
         "docs/desktop-support.json"
@@ -17795,7 +18094,9 @@
         "windows": "supported",
         "visionos": "not verified",
         "quest": "not verified",
-        "pico": "not verified"
+        "pico": "not verified",
+        "qnx": "not verified",
+        "marathon": "not verified"
       },
       "platformEvidence": [
         "docs/desktop-support.json"
@@ -17935,7 +18236,9 @@
         "windows": "supported",
         "visionos": "not verified",
         "quest": "not verified",
-        "pico": "not verified"
+        "pico": "not verified",
+        "qnx": "not verified",
+        "marathon": "not verified"
       },
       "platformEvidence": [
         "docs/desktop-support.json"
@@ -18065,7 +18368,9 @@
         "windows": "not verified",
         "visionos": "not verified",
         "quest": "not verified",
-        "pico": "not verified"
+        "pico": "not verified",
+        "qnx": "not verified",
+        "marathon": "not verified"
       },
       "platformEvidence": [],
       "props": [
@@ -18194,7 +18499,9 @@
         "windows": "not verified",
         "visionos": "not verified",
         "quest": "not verified",
-        "pico": "not verified"
+        "pico": "not verified",
+        "qnx": "not verified",
+        "marathon": "not verified"
       },
       "platformEvidence": [],
       "props": [
@@ -18323,7 +18630,9 @@
         "windows": "not verified",
         "visionos": "not verified",
         "quest": "not verified",
-        "pico": "not verified"
+        "pico": "not verified",
+        "qnx": "not verified",
+        "marathon": "not verified"
       },
       "platformEvidence": [],
       "props": [
@@ -18452,7 +18761,9 @@
         "windows": "not verified",
         "visionos": "not verified",
         "quest": "not verified",
-        "pico": "not verified"
+        "pico": "not verified",
+        "qnx": "not verified",
+        "marathon": "not verified"
       },
       "platformEvidence": [],
       "props": [
@@ -18591,7 +18902,9 @@
         "windows": "not verified",
         "visionos": "not verified",
         "quest": "not verified",
-        "pico": "not verified"
+        "pico": "not verified",
+        "qnx": "not verified",
+        "marathon": "not verified"
       },
       "platformEvidence": [],
       "props": [
@@ -18720,7 +19033,9 @@
         "windows": "not verified",
         "visionos": "not verified",
         "quest": "not verified",
-        "pico": "not verified"
+        "pico": "not verified",
+        "qnx": "not verified",
+        "marathon": "not verified"
       },
       "platformEvidence": [],
       "props": [
@@ -18864,7 +19179,9 @@
         "windows": "not verified",
         "visionos": "not verified",
         "quest": "not verified",
-        "pico": "not verified"
+        "pico": "not verified",
+        "qnx": "not verified",
+        "marathon": "not verified"
       },
       "platformEvidence": [],
       "props": [
@@ -18993,7 +19310,9 @@
         "windows": "supported",
         "visionos": "not verified",
         "quest": "not verified",
-        "pico": "not verified"
+        "pico": "not verified",
+        "qnx": "not verified",
+        "marathon": "not verified"
       },
       "platformEvidence": [
         "docs/desktop-support.json"
@@ -19133,7 +19452,9 @@
         "windows": "supported",
         "visionos": "not verified",
         "quest": "not verified",
-        "pico": "not verified"
+        "pico": "not verified",
+        "qnx": "not verified",
+        "marathon": "not verified"
       },
       "platformEvidence": [
         "docs/desktop-support.json"
@@ -19212,7 +19533,9 @@
         "windows": "supported",
         "visionos": "not verified",
         "quest": "not verified",
-        "pico": "not verified"
+        "pico": "not verified",
+        "qnx": "not verified",
+        "marathon": "not verified"
       },
       "platformEvidence": [
         "docs/desktop-support.json"
@@ -19286,7 +19609,9 @@
         "windows": "not verified",
         "visionos": "not verified",
         "quest": "not verified",
-        "pico": "not verified"
+        "pico": "not verified",
+        "qnx": "not verified",
+        "marathon": "not verified"
       },
       "platformEvidence": [],
       "props": [
@@ -19389,7 +19714,9 @@
         "windows": "supported",
         "visionos": "not verified",
         "quest": "not verified",
-        "pico": "not verified"
+        "pico": "not verified",
+        "qnx": "not verified",
+        "marathon": "not verified"
       },
       "platformEvidence": [
         "docs/desktop-support.json"
@@ -19468,7 +19795,9 @@
         "windows": "not verified",
         "visionos": "not verified",
         "quest": "not verified",
-        "pico": "not verified"
+        "pico": "not verified",
+        "qnx": "not verified",
+        "marathon": "not verified"
       },
       "platformEvidence": [],
       "props": [
@@ -19545,7 +19874,9 @@
         "windows": "not verified",
         "visionos": "not verified",
         "quest": "not verified",
-        "pico": "not verified"
+        "pico": "not verified",
+        "qnx": "not verified",
+        "marathon": "not verified"
       },
       "platformEvidence": [],
       "props": [
@@ -19622,7 +19953,9 @@
         "windows": "supported",
         "visionos": "not verified",
         "quest": "not verified",
-        "pico": "not verified"
+        "pico": "not verified",
+        "qnx": "not verified",
+        "marathon": "not verified"
       },
       "platformEvidence": [
         "docs/desktop-support.json"
@@ -19772,7 +20105,9 @@
         "windows": "not verified",
         "visionos": "not verified",
         "quest": "not verified",
-        "pico": "not verified"
+        "pico": "not verified",
+        "qnx": "not verified",
+        "marathon": "not verified"
       },
       "platformEvidence": [],
       "props": [
@@ -19955,7 +20290,9 @@
         "windows": "supported",
         "visionos": "not verified",
         "quest": "not verified",
-        "pico": "not verified"
+        "pico": "not verified",
+        "qnx": "not verified",
+        "marathon": "not verified"
       },
       "platformEvidence": [
         "docs/desktop-support.json"
@@ -20075,7 +20412,9 @@
         "windows": "supported",
         "visionos": "not verified",
         "quest": "not verified",
-        "pico": "not verified"
+        "pico": "not verified",
+        "qnx": "not verified",
+        "marathon": "not verified"
       },
       "platformEvidence": [
         "docs/desktop-support.json"
@@ -20215,7 +20554,9 @@
         "windows": "supported",
         "visionos": "not verified",
         "quest": "not verified",
-        "pico": "not verified"
+        "pico": "not verified",
+        "qnx": "not verified",
+        "marathon": "not verified"
       },
       "platformEvidence": [
         "docs/desktop-support.json"
@@ -20365,7 +20706,9 @@
         "windows": "not verified",
         "visionos": "not verified",
         "quest": "not verified",
-        "pico": "not verified"
+        "pico": "not verified",
+        "qnx": "not verified",
+        "marathon": "not verified"
       },
       "platformEvidence": [],
       "props": [
@@ -20573,7 +20916,9 @@
         "windows": "not verified",
         "visionos": "not verified",
         "quest": "not verified",
-        "pico": "not verified"
+        "pico": "not verified",
+        "qnx": "not verified",
+        "marathon": "not verified"
       },
       "platformEvidence": [],
       "props": [
@@ -20690,7 +21035,9 @@
         "windows": "not verified",
         "visionos": "not verified",
         "quest": "not verified",
-        "pico": "not verified"
+        "pico": "not verified",
+        "qnx": "not verified",
+        "marathon": "not verified"
       },
       "platformEvidence": [],
       "props": [
@@ -20757,7 +21104,9 @@
         "windows": "not verified",
         "visionos": "not verified",
         "quest": "not verified",
-        "pico": "not verified"
+        "pico": "not verified",
+        "qnx": "not verified",
+        "marathon": "not verified"
       },
       "platformEvidence": [],
       "props": [
@@ -20844,7 +21193,9 @@
         "windows": "not verified",
         "visionos": "not verified",
         "quest": "not verified",
-        "pico": "not verified"
+        "pico": "not verified",
+        "qnx": "not verified",
+        "marathon": "not verified"
       },
       "platformEvidence": [],
       "props": [
@@ -20911,7 +21262,9 @@
         "windows": "not verified",
         "visionos": "not verified",
         "quest": "not verified",
-        "pico": "not verified"
+        "pico": "not verified",
+        "qnx": "not verified",
+        "marathon": "not verified"
       },
       "platformEvidence": [],
       "props": [
@@ -21078,7 +21431,9 @@
         "windows": "supported",
         "visionos": "not verified",
         "quest": "not verified",
-        "pico": "not verified"
+        "pico": "not verified",
+        "qnx": "not verified",
+        "marathon": "not verified"
       },
       "platformEvidence": [
         "docs/desktop-support.json"
@@ -21218,7 +21573,9 @@
         "windows": "supported",
         "visionos": "not verified",
         "quest": "not verified",
-        "pico": "not verified"
+        "pico": "not verified",
+        "qnx": "not verified",
+        "marathon": "not verified"
       },
       "platformEvidence": [
         "docs/desktop-support.json"
@@ -21373,7 +21730,9 @@
         "windows": "supported",
         "visionos": "not verified",
         "quest": "not verified",
-        "pico": "not verified"
+        "pico": "not verified",
+        "qnx": "not verified",
+        "marathon": "not verified"
       },
       "platformEvidence": [
         "docs/desktop-support.json"
@@ -21485,7 +21844,9 @@
         "windows": "supported",
         "visionos": "not verified",
         "quest": "not verified",
-        "pico": "not verified"
+        "pico": "not verified",
+        "qnx": "not verified",
+        "marathon": "not verified"
       },
       "platformEvidence": [
         "docs/desktop-support.json"
@@ -21601,7 +21962,9 @@
         "windows": "supported",
         "visionos": "not verified",
         "quest": "not verified",
-        "pico": "not verified"
+        "pico": "not verified",
+        "qnx": "not verified",
+        "marathon": "not verified"
       },
       "platformEvidence": [
         "docs/desktop-support.json"
@@ -21727,7 +22090,9 @@
         "windows": "supported",
         "visionos": "not verified",
         "quest": "not verified",
-        "pico": "not verified"
+        "pico": "not verified",
+        "qnx": "not verified",
+        "marathon": "not verified"
       },
       "platformEvidence": [
         "docs/desktop-support.json"
@@ -21829,7 +22194,9 @@
         "windows": "supported",
         "visionos": "not verified",
         "quest": "not verified",
-        "pico": "not verified"
+        "pico": "not verified",
+        "qnx": "not verified",
+        "marathon": "not verified"
       },
       "platformEvidence": [
         "docs/desktop-support.json"
@@ -21968,7 +22335,9 @@
         "windows": "supported",
         "visionos": "not verified",
         "quest": "not verified",
-        "pico": "not verified"
+        "pico": "not verified",
+        "qnx": "not verified",
+        "marathon": "not verified"
       },
       "platformEvidence": [
         "docs/desktop-support.json"
@@ -22037,7 +22406,9 @@
         "windows": "supported",
         "visionos": "not verified",
         "quest": "not verified",
-        "pico": "not verified"
+        "pico": "not verified",
+        "qnx": "not verified",
+        "marathon": "not verified"
       },
       "platformEvidence": [
         "docs/desktop-support.json"
@@ -22147,7 +22518,9 @@
         "windows": "supported",
         "visionos": "not verified",
         "quest": "not verified",
-        "pico": "not verified"
+        "pico": "not verified",
+        "qnx": "not verified",
+        "marathon": "not verified"
       },
       "platformEvidence": [
         "docs/desktop-support.json"
@@ -22257,7 +22630,9 @@
         "windows": "supported",
         "visionos": "not verified",
         "quest": "not verified",
-        "pico": "not verified"
+        "pico": "not verified",
+        "qnx": "not verified",
+        "marathon": "not verified"
       },
       "platformEvidence": [
         "docs/desktop-support.json"
@@ -22367,7 +22742,9 @@
         "windows": "supported",
         "visionos": "not verified",
         "quest": "not verified",
-        "pico": "not verified"
+        "pico": "not verified",
+        "qnx": "not verified",
+        "marathon": "not verified"
       },
       "platformEvidence": [
         "docs/desktop-support.json"
@@ -22482,7 +22859,9 @@
         "windows": "supported",
         "visionos": "not verified",
         "quest": "not verified",
-        "pico": "not verified"
+        "pico": "not verified",
+        "qnx": "not verified",
+        "marathon": "not verified"
       },
       "platformEvidence": [
         "docs/desktop-support.json"
@@ -22602,7 +22981,9 @@
         "windows": "supported",
         "visionos": "not verified",
         "quest": "not verified",
-        "pico": "not verified"
+        "pico": "not verified",
+        "qnx": "not verified",
+        "marathon": "not verified"
       },
       "platformEvidence": [
         "docs/desktop-support.json"
@@ -22727,7 +23108,9 @@
         "windows": "not verified",
         "visionos": "not verified",
         "quest": "not verified",
-        "pico": "not verified"
+        "pico": "not verified",
+        "qnx": "not verified",
+        "marathon": "not verified"
       },
       "platformEvidence": [
         "docs/desktop-support.json"
@@ -22893,7 +23276,9 @@
         "windows": "supported",
         "visionos": "not verified",
         "quest": "not verified",
-        "pico": "not verified"
+        "pico": "not verified",
+        "qnx": "not verified",
+        "marathon": "not verified"
       },
       "platformEvidence": [
         "docs/desktop-support.json"
@@ -23074,7 +23459,9 @@
         "windows": "not verified",
         "visionos": "not verified",
         "quest": "not verified",
-        "pico": "not verified"
+        "pico": "not verified",
+        "qnx": "not verified",
+        "marathon": "not verified"
       },
       "platformEvidence": [],
       "props": [
@@ -23238,7 +23625,9 @@
         "windows": "supported",
         "visionos": "not verified",
         "quest": "not verified",
-        "pico": "not verified"
+        "pico": "not verified",
+        "qnx": "not verified",
+        "marathon": "not verified"
       },
       "platformEvidence": [
         "docs/desktop-support.json"
@@ -23373,7 +23762,9 @@
         "windows": "supported",
         "visionos": "not verified",
         "quest": "not verified",
-        "pico": "not verified"
+        "pico": "not verified",
+        "qnx": "not verified",
+        "marathon": "not verified"
       },
       "platformEvidence": [
         "docs/desktop-support.json"
@@ -23488,7 +23879,9 @@
         "windows": "not verified",
         "visionos": "not verified",
         "quest": "not verified",
-        "pico": "not verified"
+        "pico": "not verified",
+        "qnx": "not verified",
+        "marathon": "not verified"
       },
       "platformEvidence": [
         "docs/desktop-support.json"
@@ -23649,7 +24042,9 @@
         "windows": "not verified",
         "visionos": "not verified",
         "quest": "not verified",
-        "pico": "not verified"
+        "pico": "not verified",
+        "qnx": "not verified",
+        "marathon": "not verified"
       },
       "platformEvidence": [
         "docs/desktop-support.json"
@@ -23780,7 +24175,9 @@
         "windows": "not verified",
         "visionos": "not verified",
         "quest": "not verified",
-        "pico": "not verified"
+        "pico": "not verified",
+        "qnx": "not verified",
+        "marathon": "not verified"
       },
       "platformEvidence": [
         "docs/desktop-support.json"
@@ -23946,7 +24343,9 @@
         "windows": "not verified",
         "visionos": "not verified",
         "quest": "not verified",
-        "pico": "not verified"
+        "pico": "not verified",
+        "qnx": "not verified",
+        "marathon": "not verified"
       },
       "platformEvidence": [
         "docs/desktop-support.json"
@@ -24102,7 +24501,9 @@
         "windows": "supported",
         "visionos": "not verified",
         "quest": "not verified",
-        "pico": "not verified"
+        "pico": "not verified",
+        "qnx": "not verified",
+        "marathon": "not verified"
       },
       "platformEvidence": [
         "docs/desktop-support.json"
@@ -24228,7 +24629,9 @@
         "windows": "supported",
         "visionos": "not verified",
         "quest": "not verified",
-        "pico": "not verified"
+        "pico": "not verified",
+        "qnx": "not verified",
+        "marathon": "not verified"
       },
       "platformEvidence": [
         "docs/desktop-support.json"
@@ -24348,7 +24751,9 @@
         "windows": "not verified",
         "visionos": "not verified",
         "quest": "not verified",
-        "pico": "not verified"
+        "pico": "not verified",
+        "qnx": "not verified",
+        "marathon": "not verified"
       },
       "platformEvidence": [
         "docs/desktop-support.json"
@@ -24458,7 +24863,9 @@
         "windows": "supported",
         "visionos": "not verified",
         "quest": "not verified",
-        "pico": "not verified"
+        "pico": "not verified",
+        "qnx": "not verified",
+        "marathon": "not verified"
       },
       "platformEvidence": [
         "docs/desktop-support.json"
@@ -24589,7 +24996,9 @@
         "windows": "supported",
         "visionos": "not verified",
         "quest": "not verified",
-        "pico": "not verified"
+        "pico": "not verified",
+        "qnx": "not verified",
+        "marathon": "not verified"
       },
       "platformEvidence": [
         "docs/desktop-support.json"
@@ -24729,7 +25138,9 @@
         "windows": "not verified",
         "visionos": "not verified",
         "quest": "not verified",
-        "pico": "not verified"
+        "pico": "not verified",
+        "qnx": "not verified",
+        "marathon": "not verified"
       },
       "platformEvidence": [
         "docs/desktop-support.json"
@@ -24904,7 +25315,9 @@
         "windows": "supported",
         "visionos": "not verified",
         "quest": "not verified",
-        "pico": "not verified"
+        "pico": "not verified",
+        "qnx": "not verified",
+        "marathon": "not verified"
       },
       "platformEvidence": [
         "docs/desktop-support.json"
@@ -25049,7 +25462,9 @@
         "windows": "not verified",
         "visionos": "not verified",
         "quest": "not verified",
-        "pico": "not verified"
+        "pico": "not verified",
+        "qnx": "not verified",
+        "marathon": "not verified"
       },
       "platformEvidence": [],
       "props": [],
@@ -25112,7 +25527,9 @@
         "windows": "not verified",
         "visionos": "not verified",
         "quest": "not verified",
-        "pico": "not verified"
+        "pico": "not verified",
+        "qnx": "not verified",
+        "marathon": "not verified"
       },
       "platformEvidence": [],
       "props": [],
@@ -25175,7 +25592,9 @@
         "windows": "struck",
         "visionos": "not verified",
         "quest": "not verified",
-        "pico": "not verified"
+        "pico": "not verified",
+        "qnx": "not verified",
+        "marathon": "not verified"
       },
       "platformEvidence": [
         "docs/desktop-support.json"
@@ -25244,7 +25663,9 @@
         "windows": "not verified",
         "visionos": "not verified",
         "quest": "not verified",
-        "pico": "not verified"
+        "pico": "not verified",
+        "qnx": "not verified",
+        "marathon": "not verified"
       },
       "platformEvidence": [],
       "props": [
@@ -25316,7 +25737,9 @@
         "windows": "not verified",
         "visionos": "not verified",
         "quest": "not verified",
-        "pico": "not verified"
+        "pico": "not verified",
+        "qnx": "not verified",
+        "marathon": "not verified"
       },
       "platformEvidence": [],
       "props": [
@@ -25454,7 +25877,9 @@
         "windows": "not verified",
         "visionos": "not verified",
         "quest": "not verified",
-        "pico": "not verified"
+        "pico": "not verified",
+        "qnx": "not verified",
+        "marathon": "not verified"
       },
       "platformEvidence": [],
       "props": [
@@ -25576,7 +26001,9 @@
         "windows": "not verified",
         "visionos": "not verified",
         "quest": "not verified",
-        "pico": "not verified"
+        "pico": "not verified",
+        "qnx": "not verified",
+        "marathon": "not verified"
       },
       "platformEvidence": [],
       "props": [
@@ -25678,7 +26105,9 @@
         "windows": "not verified",
         "visionos": "not verified",
         "quest": "not verified",
-        "pico": "not verified"
+        "pico": "not verified",
+        "qnx": "not verified",
+        "marathon": "not verified"
       },
       "platformEvidence": [],
       "props": [
@@ -25775,7 +26204,9 @@
         "windows": "not verified",
         "visionos": "not verified",
         "quest": "not verified",
-        "pico": "not verified"
+        "pico": "not verified",
+        "qnx": "not verified",
+        "marathon": "not verified"
       },
       "platformEvidence": [],
       "props": [
@@ -25847,7 +26278,9 @@
         "windows": "not verified",
         "visionos": "not verified",
         "quest": "not verified",
-        "pico": "not verified"
+        "pico": "not verified",
+        "qnx": "not verified",
+        "marathon": "not verified"
       },
       "platformEvidence": [],
       "props": [
@@ -25955,7 +26388,9 @@
         "windows": "not verified",
         "visionos": "not verified",
         "quest": "not verified",
-        "pico": "not verified"
+        "pico": "not verified",
+        "qnx": "not verified",
+        "marathon": "not verified"
       },
       "platformEvidence": [],
       "props": [
@@ -26087,7 +26522,9 @@
         "windows": "not verified",
         "visionos": "not verified",
         "quest": "not verified",
-        "pico": "not verified"
+        "pico": "not verified",
+        "qnx": "not verified",
+        "marathon": "not verified"
       },
       "platformEvidence": [],
       "props": [
@@ -26195,7 +26632,9 @@
         "windows": "not verified",
         "visionos": "not verified",
         "quest": "not verified",
-        "pico": "not verified"
+        "pico": "not verified",
+        "qnx": "not verified",
+        "marathon": "not verified"
       },
       "platformEvidence": [],
       "props": [
@@ -26327,7 +26766,9 @@
         "windows": "not verified",
         "visionos": "not verified",
         "quest": "not verified",
-        "pico": "not verified"
+        "pico": "not verified",
+        "qnx": "not verified",
+        "marathon": "not verified"
       },
       "platformEvidence": [],
       "props": [
