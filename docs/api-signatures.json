@@ -5362,6 +5362,9 @@
           "symbols": {
             "SettingSwitch": [
               "@nyc-tron/ui/dist/components/forms/SettingSwitch.d.ts#SettingSwitch"
+            ],
+            "SettingSwitchProps": [
+              "@nyc-tron/ui/dist/components/forms/SettingSwitch.d.ts#SettingSwitchProps"
             ]
           }
         }
@@ -15700,13 +15703,20 @@
     },
     "@nyc-tron/ui/dist/components/forms/SettingSwitch.d.ts#SettingSwitch": {
       "signatures": [
-        "export declare function SettingSwitch({ label, on, onChange, disabled, styled, hint }: {\n    label: string;\n    on: boolean;\n    onChange: (on: boolean) => void;\n    disabled: boolean;\n    styled: boolean;\n    hint?: string | undefined;\n}): import(\"react\").JSX.Element;"
+        "export declare function SettingSwitch({ label, on, onChange, disabled, styled, hint, testID }: SettingSwitchProps): import(\"react\").JSX.Element;"
       ],
       "references": [
+        "@nyc-tron/ui/dist/components/forms/SettingSwitch.d.ts#SettingSwitchProps",
         "@types/react@19.3.0/index.d.ts#$module",
         "@types/react@19.3.0/index.d.ts#React.JSX",
         "@types/react@19.3.0/index.d.ts#React.JSX.Element"
       ]
+    },
+    "@nyc-tron/ui/dist/components/forms/SettingSwitch.d.ts#SettingSwitchProps": {
+      "signatures": [
+        "export interface SettingSwitchProps {\n    label: string;\n    on: boolean;\n    onChange: (on: boolean) => void;\n    disabled?: boolean;\n    styled?: boolean;\n    hint?: string | undefined;\n    testID?: string;\n}"
+      ],
+      "references": []
     },
     "@nyc-tron/ui/dist/components/forms/Switch.d.ts#Switch": {
       "signatures": [

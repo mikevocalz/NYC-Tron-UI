@@ -3,7 +3,7 @@
   "verification": {
     "path": "website/generated/verification.json"
   },
-  "manifestSha256": "3e058f552bc16e878560796e90159dfa0be33f40574e7364c06d7c3c45a2d8a1",
+  "manifestSha256": "429d8116614b11a9e39a5c584db171f89e3c196798dbc8976acc4c6b94fe433f",
   "ownerConfirmation": "confirmed",
   "source": "website/src/App.tsx",
   "componentCount": 217,
@@ -3551,9 +3551,9 @@
       "proposedStability": "preview",
       "example": "website/generated/examples/ui-settingswitch-95611e2621.tsx",
       "pageSha256": "dee79f07c6d52fab805c1df091478ea4132457b80cfa897624e29fbd8c1bb6e4",
-      "dataSha256": "badcce4c1eabd059e2af1f3d146be3ceafc66f95786e4e960d89bb496c629319",
+      "dataSha256": "359f8346231ba2cc61b5e8769fb67de06fd5857010e324448872f03b8c8436b9",
       "pageSourceSha256": "79839a3811dc064487aba34841b3b57772bfd04f28af27f655ceae168dc8d7cd",
-      "exampleSha256": "f5b67bf4b11052c818db203d13c72d26348fa34fed960f506a8d74567c7c43ef",
+      "exampleSha256": "e04a67dcbde94479daa2c7fcf06a3b09c8b901cfb0a1ce3d271829b8557e6b5a",
       "exampleStatus": "platform example; runtime verification pending",
       "unresolvedExampleProps": []
     },
