@@ -14,7 +14,7 @@
   "inputs": [
     {
       "path": "docs/library/components.json",
-      "sha256": "f24d48d07d338317958ef041e8439b6f34f7c965f5b18930d9ccf129aedda473"
+      "sha256": "0529bca16614bac0795a159d9b838de070874000a13c290daa3f98ec62084ab4"
     }
   ],
   "ownerConfirmation": "confirmed",
@@ -19877,6 +19877,11 @@
           "required": false
         },
         {
+          "name": "returnFocusRef",
+          "type": "any",
+          "required": false
+        },
+        {
           "name": "size",
           "type": "DialogSize | undefined",
           "required": false
@@ -19915,7 +19920,7 @@
       },
       "otherContracts": [],
       "signatures": [
-        "export declare function AlertDialog({ ref, open, onOpenChange, title, description, children, confirmLabel, cancelLabel, onConfirm, onCancel, tone, busy, closeOnConfirm, dismissible, closeOnBackdrop, size, testID, className, overlayClassName, contentClassName, titleClassName, descriptionClassName, footerClassName, unstyled, colorScheme, }: AlertDialogProps): import(\"react\").JSX.Element;"
+        "export declare function AlertDialog({ ref, open, onOpenChange, returnFocusRef, title, description, children, confirmLabel, cancelLabel, onConfirm, onCancel, tone, busy, closeOnConfirm, dismissible, closeOnBackdrop, size, testID, className, overlayClassName, contentClassName, titleClassName, descriptionClassName, footerClassName, unstyled, colorScheme, }: AlertDialogProps): import(\"react\").JSX.Element;"
       ],
       "example": {
         "status": "platform example; runtime verification pending",
@@ -20485,6 +20490,11 @@
           "required": false
         },
         {
+          "name": "returnFocusRef",
+          "type": "any",
+          "required": false
+        },
+        {
           "name": "role",
           "type": "\"alertdialog\" | \"dialog\" | undefined",
           "required": false
@@ -20533,7 +20543,7 @@
       },
       "otherContracts": [],
       "signatures": [
-        "export declare function Dialog({ ref, open, onOpenChange, title, accessibilityLabel, showCloseButton, closeButtonLabel, description, children, footer, dismissible, closeOnBackdrop, busy, size, initialFocusRef, onDismiss, safeAreaInsets, reduceMotion, backdropLabel, role, testID, className, overlayClassName, contentClassName, titleClassName, descriptionClassName, bodyClassName, footerClassName, unstyled, colorScheme: _colorScheme, }: DialogProps): import(\"react\").JSX.Element;"
+        "export declare function Dialog({ ref, open, onOpenChange, title, accessibilityLabel, showCloseButton, closeButtonLabel, description, children, footer, dismissible, closeOnBackdrop, busy, size, initialFocusRef, returnFocusRef, onDismiss, safeAreaInsets, reduceMotion, backdropLabel, role, testID, className, overlayClassName, contentClassName, titleClassName, descriptionClassName, bodyClassName, footerClassName, unstyled, colorScheme: _colorScheme, }: DialogProps): import(\"react\").JSX.Element;"
       ],
       "example": {
         "status": "platform example; runtime verification pending",
@@ -20993,6 +21003,11 @@
         {
           "name": "ref",
           "type": "React.Ref<any> | undefined",
+          "required": false
+        },
+        {
+          "name": "returnFocusRef",
+          "type": "any",
           "required": false
         },
         {

@@ -5372,6 +5372,7 @@ Props:
 - `open: boolean` (required)
 - `overlayClassName?: string | undefined`
 - `ref?: React.Ref<any> | undefined`
+- `returnFocusRef?: any`
 - `size?: DialogSize | undefined`
 - `testID?: string | undefined`
 - `title: string` (required)
@@ -5604,6 +5605,7 @@ Props:
 - `overlayClassName?: string | undefined`
 - `reduceMotion?: boolean | undefined`
 - `ref?: React.Ref<any> | undefined`
+- `returnFocusRef?: any`
 - `role?: "alertdialog" | "dialog" | undefined`
 - `safeAreaInsets?: DialogInsets | undefined`
 - `showCloseButton?: boolean | undefined`
@@ -5832,6 +5834,7 @@ Props:
 - `onOpenChange?: ((open: boolean) => void) | undefined`
 - `open?: boolean | undefined`
 - `ref?: React.Ref<any> | undefined`
+- `returnFocusRef?: any`
 - `snapLabel?: string | undefined`
 - `snapPoints?: readonly SheetSnapPoint[] | undefined`
 - `style?: StyleProp<ViewStyle> | undefined`
