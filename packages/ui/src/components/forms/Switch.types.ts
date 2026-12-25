@@ -36,7 +36,11 @@ export interface SwitchProps extends Omit<PressableProps,"children"|"disabled"|"
   /** Kit: `md` is a 48 x 28 track, `sm` 36 x 20; both keep a 44pt target. Validated everywhere. @default "md" */
   size?:SwitchSize;
   disabled?:boolean;
-  /** Kit: thumb slide length in ms, 0 to 1000; reduced motion makes it instant. Validated everywhere. @default 150 */
+  /**
+   * Kit: thumb slide length in ms, 0 to 1000; reduced motion makes it instant.
+   * Validated everywhere. The kit slides with the theme's standard curve.
+   * @default the nearest TronThemeProvider's `motion.fastMs` (120 in the default theme), or 120 without a provider
+   */
   animationMs?:number;
   /** Expo UI: appearance for the SwiftUI/Compose subtree. Omit to follow the system. */
   colorScheme?:"light"|"dark";

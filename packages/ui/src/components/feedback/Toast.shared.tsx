@@ -14,6 +14,8 @@ import { joinClasses } from "../styles.ts";
 import { CloseGlyph, StatusGlyph } from "./glyphs.tsx";
 import { createSystemFlag, type SystemFlag } from "./progress-model.ts";
 import { createToastStore, type ToastItem, type ToastStore, type ToastTone } from "./toast-model.ts";
+import { themeMotion } from "@nyc-tron/core/theme";
+import { useTronTheme } from "../theme/theme-context.ts";
 import type { ToastApi, ToastPlacement, ToastProps, ToastProviderProps, ToastViewportProps } from "./Toast.types.ts";
 
 type KeyEvent=Parameters<NonNullable<ViewProps["onKeyDown"]>>[0];
@@ -143,15 +145,18 @@ export function Toast({
   );
 }
 
-/** Fades and slides a card in from its edge; appears at once with reduce motion on. */
+/** Fades and slides a card in from its edge with the theme's motion; appears at once with reduce motion on. */
 function ToastEnter({children,reduced,placement,onEscape}:{children:ReactNode;reduced:boolean;placement:ToastPlacement;onEscape:()=>void}) {
   const shown=useRef(new Animated.Value(reduced?1:0)).current;
+  // Theme motion: standardMs with the standard curve (defaults 240 ms, 0.2/0/0/1).
+  const {standardMs,easing}=themeMotion(useTronTheme()?.theme);
+  const [x1,y1,x2,y2]=easing.standard;
   useEffect(()=>{
     if(reduced){shown.setValue(1);return;}
-    const enter=Animated.timing(shown,{toValue:1,duration:180,easing:Easing.out(Easing.cubic),useNativeDriver:Platform.OS!=="web"});
+    const enter=Animated.timing(shown,{toValue:1,duration:standardMs,easing:Easing.bezier(x1,y1,x2,y2),useNativeDriver:Platform.OS!=="web"});
     enter.start();
     return ()=>enter.stop();
-  },[reduced,shown]);
+  },[reduced,shown,standardMs,x1,y1,x2,y2]);
   const onKeyDown=(event:KeyEvent)=>{
     const data=(event.nativeEvent??event) as unknown as {key?:string};
     if(data.key==="Escape"){event.preventDefault?.();event.stopPropagation?.();onEscape();}

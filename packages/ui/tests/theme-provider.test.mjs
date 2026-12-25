@@ -57,9 +57,13 @@ test("the provider scopes variables through Uniwind and adds no app state or For
   const shared=read("TronThemeProvider.shared.tsx");
   assert.match(shared,/ScopedVariables/);
   assert.match(shared,/useColorScheme\(\)/);
-  assert.match(shared,/createContext<TronThemeContextValue\|null>\(null\)/,"useTronTheme returns null outside a provider");
+  // The context lives apart from the provider so kit components read it without importing Uniwind.
+  const context=read("theme-context.ts");
+  assert.match(context,/createContext<TronThemeContextValue\|null>\(null\)/,"useTronTheme returns null outside a provider");
+  assert.doesNotMatch(context,/from\s+["']uniwind/);
+  assert.match(shared,/from "\.\/theme-context\.ts"/);
   for(const file of ["TronThemeProvider.shared.tsx","TronThemeProvider.web.tsx","TronThemeProvider.native.tsx",
-    "TronThemeProvider.types.ts","theme-provider-model.ts"]){
+    "TronThemeProvider.types.ts","theme-provider-model.ts","theme-context.ts"]){
     const text=read(file);
     assert.ok(!/\buseState\b/.test(text),`${file} keeps no React state`);
     assert.ok(!/from\s+["']@nitro-forge\//.test(text),`${file} imports Forge`);
