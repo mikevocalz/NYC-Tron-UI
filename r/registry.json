@@ -760,7 +760,7 @@
       "name": "core/theme",
       "type": "registry:lib",
       "title": "core theme",
-      "description": "Pure TypeScript module from @nyc-tron/core, no React. Exports EXPO_UI_TOKEN_MAP, TRON_NATIVE_METRICS, TRON_THEME_TOKENS, TronTheme.",
+      "description": "Pure TypeScript module from @nyc-tron/core, no React. Exports EXPO_UI_TOKEN_MAP, TRON_CONNECTED_MS, TRON_EASING, TRON_NATIVE_METRICS.",
       "categories": [
         "core"
       ],
@@ -776,17 +776,28 @@
         "subpath": "@nyc-tron/core/theme",
         "exports": [
           "EXPO_UI_TOKEN_MAP",
+          "TRON_CONNECTED_MS",
+          "TRON_EASING",
           "TRON_NATIVE_METRICS",
           "TRON_THEME_TOKENS",
+          "TronDeviceProfile",
+          "TronEasing",
+          "TronEasingCurve",
+          "TronResolvedMotion",
+          "TronTargetSizeOptions",
           "TronTheme",
           "TronThemeColorAliases",
           "TronThemeColors",
           "TronThemeInput",
+          "TronThemeMotion",
           "TronThemeOverrides",
           "TronThemeShape",
           "createTronTheme",
+          "cssEasing",
           "expoUiCssVariables",
+          "minTargetSize",
           "themeCssVariables",
+          "themeMotion",
           "validateTheme"
         ],
         "support": true
@@ -1886,6 +1897,8 @@
       ],
       "registryDependencies": [
         "@nyc-tron/Button",
+        "@nyc-tron/core/presets/tron",
+        "@nyc-tron/core/theme",
         "@nyc-tron/feedback/announce",
         "@nyc-tron/styles"
       ],
@@ -1929,6 +1942,21 @@
           "path": "tooling/registry/stage/packages/ui/src/components/feedback/toast-model.ts",
           "type": "registry:lib",
           "target": "@components/nyc-tron/ui/components/feedback/toast-model.ts"
+        },
+        {
+          "path": "tooling/registry/stage/packages/ui/src/components/theme/TronThemeProvider.types.ts",
+          "type": "registry:lib",
+          "target": "@components/nyc-tron/ui/components/theme/TronThemeProvider.types.ts"
+        },
+        {
+          "path": "tooling/registry/stage/packages/ui/src/components/theme/theme-context.ts",
+          "type": "registry:lib",
+          "target": "@components/nyc-tron/ui/components/theme/theme-context.ts"
+        },
+        {
+          "path": "tooling/registry/stage/packages/ui/src/components/theme/theme-provider-model.ts",
+          "type": "registry:lib",
+          "target": "@components/nyc-tron/ui/components/theme/theme-provider-model.ts"
         }
       ],
       "meta": {
@@ -2561,6 +2589,104 @@
         "peers": {
           "react-native": ">=0.88.0"
         }
+      }
+    },
+    {
+      "name": "forms/Switch",
+      "type": "registry:ui",
+      "title": "Switch",
+      "description": "React Native source for @nyc-tron/ui/components/forms/Switch.",
+      "categories": [
+        "general components"
+      ],
+      "dependencies": [
+        "@expo/ui@^59.0.0"
+      ],
+      "registryDependencies": [
+        "@nyc-tron/core/presets/tron",
+        "@nyc-tron/core/theme",
+        "@nyc-tron/forms/choice-keys",
+        "@nyc-tron/styles"
+      ],
+      "files": [
+        {
+          "path": "tooling/registry/stage/packages/ui/src/components/expo-ui-web-model.ts",
+          "type": "registry:lib",
+          "target": "@components/nyc-tron/ui/components/expo-ui-web-model.ts"
+        },
+        {
+          "path": "tooling/registry/stage/packages/ui/src/components/feedback/progress-model.ts",
+          "type": "registry:lib",
+          "target": "@components/nyc-tron/ui/components/feedback/progress-model.ts"
+        },
+        {
+          "path": "tooling/registry/stage/packages/ui/src/components/forms/Switch.kit.tsx",
+          "type": "registry:ui",
+          "target": "@components/nyc-tron/ui/components/forms/Switch.kit.tsx"
+        },
+        {
+          "path": "tooling/registry/stage/packages/ui/src/components/forms/Switch.native.tsx",
+          "type": "registry:ui",
+          "target": "@components/nyc-tron/ui/components/forms/Switch.native.tsx"
+        },
+        {
+          "path": "tooling/registry/stage/packages/ui/src/components/forms/Switch.tsx",
+          "type": "registry:ui",
+          "target": "@components/nyc-tron/ui/components/forms/Switch.tsx"
+        },
+        {
+          "path": "tooling/registry/stage/packages/ui/src/components/forms/Switch.types.ts",
+          "type": "registry:lib",
+          "target": "@components/nyc-tron/ui/components/forms/Switch.types.ts"
+        },
+        {
+          "path": "tooling/registry/stage/packages/ui/src/components/forms/WebToggleTarget.tsx",
+          "type": "registry:ui",
+          "target": "@components/nyc-tron/ui/components/forms/WebToggleTarget.tsx"
+        },
+        {
+          "path": "tooling/registry/stage/packages/ui/src/components/forms/toggle-model.ts",
+          "type": "registry:lib",
+          "target": "@components/nyc-tron/ui/components/forms/toggle-model.ts"
+        },
+        {
+          "path": "tooling/registry/stage/packages/ui/src/components/theme/TronThemeProvider.types.ts",
+          "type": "registry:lib",
+          "target": "@components/nyc-tron/ui/components/theme/TronThemeProvider.types.ts"
+        },
+        {
+          "path": "tooling/registry/stage/packages/ui/src/components/theme/theme-context.ts",
+          "type": "registry:lib",
+          "target": "@components/nyc-tron/ui/components/theme/theme-context.ts"
+        },
+        {
+          "path": "tooling/registry/stage/packages/ui/src/components/theme/theme-provider-model.ts",
+          "type": "registry:lib",
+          "target": "@components/nyc-tron/ui/components/theme/theme-provider-model.ts"
+        },
+        {
+          "path": "tooling/registry/stage/packages/ui/src/components/useWebAriaPatch.ts",
+          "type": "registry:lib",
+          "target": "@components/nyc-tron/ui/components/useWebAriaPatch.ts"
+        }
+      ],
+      "meta": {
+        "package": "@nyc-tron/ui",
+        "subpath": "@nyc-tron/ui/components/forms/Switch",
+        "exports": [
+          "Switch",
+          "SwitchProps",
+          "SwitchSize"
+        ],
+        "packageDocs": "llms/ui-forms.txt",
+        "peers": {
+          "react": ">=19.0.0",
+          "react-native": ">=0.88.0"
+        },
+        "optionalPeers": [
+          "@expo/ui"
+        ],
+        "requiresNativeRebuild": true
       }
     },
     {
@@ -6354,6 +6480,11 @@
           "path": "tooling/registry/stage/packages/ui/src/components/theme/TronThemeProvider.web.tsx",
           "type": "registry:ui",
           "target": "@components/nyc-tron/ui/components/theme/TronThemeProvider.web.tsx"
+        },
+        {
+          "path": "tooling/registry/stage/packages/ui/src/components/theme/theme-context.ts",
+          "type": "registry:lib",
+          "target": "@components/nyc-tron/ui/components/theme/theme-context.ts"
         },
         {
           "path": "tooling/registry/stage/packages/ui/src/components/theme/theme-provider-model.ts",
