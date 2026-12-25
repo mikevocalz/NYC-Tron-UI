@@ -6741,6 +6741,51 @@
           }
         }
       ],
+      "./components/shell/FocusScope": [
+        {
+          "target": "./dist/components/shell/FocusScope.d.ts",
+          "conditions": {
+            "types": "./dist/components/shell/FocusScope.d.ts",
+            "react-native": "./dist/components/shell/FocusScope.js",
+            "default": "./dist/components/shell/FocusScope.js"
+          },
+          "symbols": {
+            "FocusScope": [
+              "@nyc-tron/ui/dist/components/shell/FocusScope.d.ts#FocusScope"
+            ],
+            "FocusScopeItem": [
+              "@nyc-tron/ui/dist/components/shell/focus-scope.d.ts#FocusScopeItem"
+            ],
+            "FocusScopeOptions": [
+              "@nyc-tron/ui/dist/components/shell/focus-scope.d.ts#FocusScopeOptions"
+            ],
+            "FocusScopeProps": [
+              "@nyc-tron/ui/dist/components/shell/FocusScope.d.ts#FocusScopeProps"
+            ],
+            "FocusScopeState": [
+              "@nyc-tron/ui/dist/components/shell/focus-scope.d.ts#FocusScopeState"
+            ],
+            "FocusScopeStore": [
+              "@nyc-tron/ui/dist/components/shell/focus-scope.d.ts#FocusScope"
+            ],
+            "UseFocusItemOptions": [
+              "@nyc-tron/ui/dist/components/shell/FocusScope.d.ts#UseFocusItemOptions"
+            ],
+            "createFocusScope": [
+              "@nyc-tron/ui/dist/components/shell/focus-scope.d.ts#createFocusScope"
+            ],
+            "focusScopeKey": [
+              "@nyc-tron/ui/dist/components/shell/focus-scope.d.ts#focusScopeKey"
+            ],
+            "useFocusItem": [
+              "@nyc-tron/ui/dist/components/shell/FocusScope.d.ts#useFocusItem"
+            ],
+            "useFocusScope": [
+              "@nyc-tron/ui/dist/components/shell/FocusScope.d.ts#useFocusScope"
+            ]
+          }
+        }
+      ],
       "./components/shell/HistoryPanel": [
         {
           "target": "./dist/components/shell/HistoryPanel.d.ts",
@@ -17757,6 +17802,52 @@
         "@nyc-tron/ui/dist/components/shell/a11y-model.d.ts#Politeness"
       ]
     },
+    "@nyc-tron/ui/dist/components/shell/FocusScope.d.ts#FocusScope": {
+      "signatures": [
+        "export declare function FocusScope({ scope, children, onKeyDown, ...rest }: FocusScopeProps): import(\"react\").JSX.Element;"
+      ],
+      "references": [
+        "@nyc-tron/ui/dist/components/shell/FocusScope.d.ts#FocusScopeProps",
+        "@types/react@19.3.0/index.d.ts#$module",
+        "@types/react@19.3.0/index.d.ts#React.JSX",
+        "@types/react@19.3.0/index.d.ts#React.JSX.Element"
+      ]
+    },
+    "@nyc-tron/ui/dist/components/shell/FocusScope.d.ts#FocusScopeProps": {
+      "signatures": [
+        "export interface FocusScopeProps extends Omit<ViewProps, \"children\"> {\n    scope: FocusScopeStore;\n    children?: ReactNode;\n}"
+      ],
+      "references": [
+        "@nyc-tron/ui/dist/components/shell/focus-scope.d.ts#FocusScope",
+        "@types/react@19.3.0/index.d.ts#React.ReactNode",
+        "react-native@0.89.1/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#ViewProps",
+        "typescript@6.0.3/lib/lib.es5.d.ts#Omit"
+      ]
+    },
+    "@nyc-tron/ui/dist/components/shell/FocusScope.d.ts#UseFocusItemOptions": {
+      "signatures": [
+        "export interface UseFocusItemOptions {\n    id: string;\n    disabled?: boolean;\n    onActivate?: () => void;\n}"
+      ],
+      "references": []
+    },
+    "@nyc-tron/ui/dist/components/shell/FocusScope.d.ts#useFocusItem": {
+      "signatures": [
+        "export declare function useFocusItem({ id, disabled, onActivate }: UseFocusItemOptions): {\n    focused: boolean;\n    ringClassName: string;\n    ref: import(\"react\").RefObject<unknown>;\n};"
+      ],
+      "references": [
+        "@nyc-tron/ui/dist/components/shell/FocusScope.d.ts#UseFocusItemOptions",
+        "@types/react@19.3.0/index.d.ts#$module",
+        "@types/react@19.3.0/index.d.ts#React.RefObject"
+      ]
+    },
+    "@nyc-tron/ui/dist/components/shell/FocusScope.d.ts#useFocusScope": {
+      "signatures": [
+        "export declare function useFocusScope(): FocusScopeStore | null;"
+      ],
+      "references": [
+        "@nyc-tron/ui/dist/components/shell/focus-scope.d.ts#FocusScope"
+      ]
+    },
     "@nyc-tron/ui/dist/components/shell/HistoryPanel.d.ts#HistoryPanel": {
       "signatures": [
         "export declare function HistoryPanel({ documentId, revision, entries, cursor, onJump, label, height, className, unstyled, style, ...rest }: HistoryPanelProps): import(\"react\").JSX.Element;"
@@ -18778,6 +18869,51 @@
       "references": [
         "@nyc-tron/ui/dist/components/shell/find-replace-model.d.ts#FindResponse"
       ]
+    },
+    "@nyc-tron/ui/dist/components/shell/focus-scope.d.ts#FocusScope": {
+      "signatures": [
+        "export interface FocusScope extends StoreApi<FocusScopeState> {\n    register(item: FocusScopeItem): () => void;\n    focus(id: string): boolean;\n    step(delta: number): string | null;\n    activate(): boolean;\n    back(): boolean;\n}"
+      ],
+      "references": [
+        "@nyc-tron/ui/dist/components/shell/focus-scope.d.ts#FocusScopeItem",
+        "@nyc-tron/ui/dist/components/shell/focus-scope.d.ts#FocusScopeState",
+        "zustand@5.1.0/esm/vanilla.d.mts#StoreApi"
+      ]
+    },
+    "@nyc-tron/ui/dist/components/shell/focus-scope.d.ts#FocusScopeItem": {
+      "signatures": [
+        "export interface FocusScopeItem {\n    readonly id: string;\n    readonly disabled?: boolean;\n    readonly onActivate?: () => void;\n    readonly onFocus?: () => void;\n}"
+      ],
+      "references": []
+    },
+    "@nyc-tron/ui/dist/components/shell/focus-scope.d.ts#FocusScopeOptions": {
+      "signatures": [
+        "export interface FocusScopeOptions {\n    readonly onBack?: () => void;\n    readonly wrap?: boolean;\n}"
+      ],
+      "references": []
+    },
+    "@nyc-tron/ui/dist/components/shell/focus-scope.d.ts#FocusScopeState": {
+      "signatures": [
+        "export interface FocusScopeState {\n    readonly items: readonly FocusScopeItem[];\n    readonly focused: string | null;\n}"
+      ],
+      "references": [
+        "@nyc-tron/ui/dist/components/shell/focus-scope.d.ts#FocusScopeItem"
+      ]
+    },
+    "@nyc-tron/ui/dist/components/shell/focus-scope.d.ts#createFocusScope": {
+      "signatures": [
+        "export declare function createFocusScope({ onBack, wrap }?: FocusScopeOptions): FocusScope;"
+      ],
+      "references": [
+        "@nyc-tron/ui/dist/components/shell/focus-scope.d.ts#FocusScope",
+        "@nyc-tron/ui/dist/components/shell/focus-scope.d.ts#FocusScopeOptions"
+      ]
+    },
+    "@nyc-tron/ui/dist/components/shell/focus-scope.d.ts#focusScopeKey": {
+      "signatures": [
+        "export declare function focusScopeKey(key: string): {\n    step: number;\n} | \"activate\" | \"back\" | null;"
+      ],
+      "references": []
     },
     "@nyc-tron/ui/dist/components/shell/history-model.d.ts#HistoryEntry": {
       "signatures": [

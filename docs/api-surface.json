@@ -234,6 +234,7 @@
     "./components/shell/FindReplaceContent",
     "./components/shell/FindReplacePopover",
     "./components/shell/FocusAndA11yLayer",
+    "./components/shell/FocusScope",
     "./components/shell/HistoryPanel",
     "./components/shell/InspectorPanel",
     "./components/shell/InspectorSearch",
