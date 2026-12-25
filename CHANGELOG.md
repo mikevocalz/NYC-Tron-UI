@@ -9,6 +9,7 @@ version per tag.
 
 ### 2.0.0 under review
 
+- Timed action toasts show the seconds left beside the action, the store gains `timeLeft(id)`, and spoken toasts name their action ("Deleted 3 photos. Undo available.").
 - `Sheet`, `Dialog` and `AlertDialog` take `returnFocusRef`: on QNX, Marathon and the kit fallback on iOS and Android, closing moves keyboard and screen-reader focus back to the control that opened them.
 - Keep keyboard focus on the Select trigger while scrolling the active option into view.
 - Clip overlapping separating folds and keep the Inspector clear of nested hinges.

@@ -3,7 +3,7 @@
   "verification": {
     "path": "website/generated/verification.json"
   },
-  "manifestSha256": "b6c381baeafa64e64475b099a99ec1f84dbe8743e24b1b04d02f4257bfd27d76",
+  "manifestSha256": "0529bca16614bac0795a159d9b838de070874000a13c290daa3f98ec62084ab4",
   "ownerConfirmation": "confirmed",
   "source": "website/src/App.tsx",
   "componentCount": 217,
@@ -3005,7 +3005,7 @@
       "proposedStability": "preview",
       "example": "website/generated/examples/ui-toast-f8c2258767.tsx",
       "pageSha256": "b4212b61fbfaeb1dfe4e2e736d95869d5f80f950fff707abebaad23173083142",
-      "dataSha256": "61e726d77c4b17b2edd79fa72252ca111b6bd79fb390546da9c89ed597548f2b",
+      "dataSha256": "eaa1dd23b5fd07fc64a7bb13d30f817a0e0bf7ed7258a8a98ce1801ea64c7484",
       "pageSourceSha256": "79839a3811dc064487aba34841b3b57772bfd04f28af27f655ceae168dc8d7cd",
       "exampleSha256": "7be3ef286bf600514caf05ae0772f76bdbf2b7edbbd302ffb86f9d62935c03bf",
       "exampleStatus": "platform example; runtime verification pending",
