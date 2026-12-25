@@ -37,6 +37,8 @@ const key = (k, extra = {}) => {
   event.preventDefault = () => { event.prevented++; };
   return event;
 };
+// Objects built inside the vm context have another realm's prototypes.
+const plain = value => JSON.parse(JSON.stringify(value));
 const children = node => [node.props.children].flat().filter(Boolean);
 
 test("native: a togglebutton with checked state, a 44pt target and a check mark when on", () => {
@@ -44,17 +46,17 @@ test("native: a togglebutton with checked state, a 44pt target and a check mark 
   const off = ToggleChip({ label: "Videos", selected: false, onSelectedChange: () => {} });
   assert.equal(off.type, Pressable);
   assert.equal(off.props.accessibilityRole, "togglebutton");
-  assert.deepEqual(off.props.accessibilityState, { checked: false, disabled: false });
+  assert.deepEqual(plain(off.props.accessibilityState), { checked: false, disabled: false });
   assert.equal(off.props.role, undefined, "role would override togglebutton on native");
   assert.equal(off.props.accessibilityLabel, "Videos");
-  assert.deepEqual(off.props.style, { minHeight: 44, minWidth: 44 });
+  assert.deepEqual(plain(off.props.style), { minHeight: 44, minWidth: 44 });
   assert.equal(children(off).filter(c => c.type === CheckGlyph).length, 0);
   assert.match(off.props.className, /border-border bg-surface-raised/);
   assert.equal(off.props.onKeyDown, undefined);
   const on = ToggleChip({ label: "Videos", selected: true, onSelectedChange: () => {} });
   assert.equal(children(on).filter(c => c.type === CheckGlyph).length, 1, "selection is not shown by color alone");
   assert.match(on.props.className, /border-primary bg-primary/);
-  assert.deepEqual(on.props.accessibilityState, { checked: true, disabled: false });
+  assert.deepEqual(plain(on.props.accessibilityState), { checked: true, disabled: false });
 });
 
 test("web: role button with aria-pressed", () => {
