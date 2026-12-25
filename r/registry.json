@@ -3489,7 +3489,8 @@
       ],
       "registryDependencies": [
         "@nyc-tron/Button",
-        "@nyc-tron/overlays/Dialog"
+        "@nyc-tron/overlays/Dialog",
+        "@nyc-tron/shell/screen-reader-focus"
       ],
       "files": [
         {
@@ -3511,6 +3512,11 @@
           "path": "tooling/registry/stage/packages/ui/src/components/overlays/dialog-model.ts",
           "type": "registry:lib",
           "target": "@components/nyc-tron/ui/components/overlays/dialog-model.ts"
+        },
+        {
+          "path": "tooling/registry/stage/packages/ui/src/components/overlays/return-focus.ts",
+          "type": "registry:lib",
+          "target": "@components/nyc-tron/ui/components/overlays/return-focus.ts"
         }
       ],
       "meta": {
@@ -3679,6 +3685,7 @@
         "@nyc-tron/Button",
         "@nyc-tron/overlays/focus-cycle",
         "@nyc-tron/overlays/focus-restore",
+        "@nyc-tron/shell/screen-reader-focus",
         "@nyc-tron/styles"
       ],
       "files": [
@@ -3706,6 +3713,11 @@
           "path": "tooling/registry/stage/packages/ui/src/components/overlays/overlay-stops.ts",
           "type": "registry:lib",
           "target": "@components/nyc-tron/ui/components/overlays/overlay-stops.ts"
+        },
+        {
+          "path": "tooling/registry/stage/packages/ui/src/components/overlays/return-focus.ts",
+          "type": "registry:lib",
+          "target": "@components/nyc-tron/ui/components/overlays/return-focus.ts"
         }
       ],
       "meta": {
@@ -3740,6 +3752,7 @@
       "registryDependencies": [
         "@nyc-tron/Button",
         "@nyc-tron/overlays/Dialog",
+        "@nyc-tron/shell/screen-reader-focus",
         "@nyc-tron/useLocalStore"
       ],
       "files": [
@@ -3772,6 +3785,11 @@
           "path": "tooling/registry/stage/packages/ui/src/components/overlays/lightbox-model.ts",
           "type": "registry:lib",
           "target": "@components/nyc-tron/ui/components/overlays/lightbox-model.ts"
+        },
+        {
+          "path": "tooling/registry/stage/packages/ui/src/components/overlays/return-focus.ts",
+          "type": "registry:lib",
+          "target": "@components/nyc-tron/ui/components/overlays/return-focus.ts"
         }
       ],
       "meta": {

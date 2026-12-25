@@ -24,7 +24,7 @@ export type {AlertDialogProps,AlertDialogTone} from "./AlertDialog.types.ts";
  * Web fork and the fallback used by `AlertDialog.native.tsx`.
  */
 export function AlertDialog({
-  ref,open,onOpenChange,title,description,children,confirmLabel,cancelLabel="Cancel",onConfirm,onCancel,
+  ref,open,onOpenChange,returnFocusRef,title,description,children,confirmLabel,cancelLabel="Cancel",onConfirm,onCancel,
   tone="default",busy=false,closeOnConfirm=true,dismissible=true,closeOnBackdrop=false,size="sm",testID,
   className,overlayClassName,contentClassName,titleClassName,descriptionClassName,footerClassName,unstyled=false,colorScheme,
 }:AlertDialogProps){
@@ -45,7 +45,7 @@ export function AlertDialog({
     <Dialog ref={ref} role="alertdialog" open={open} title={title} description={description} size={size}
       onOpenChange={next=>{if(!next)run("cancel");}}
       dismissible={dismissible} closeOnBackdrop={closeOnBackdrop} busy={busy}
-      initialFocusRef={initial as {current:{focus?:()=>void}|null}} testID={testID} colorScheme={colorScheme}
+      initialFocusRef={initial as {current:{focus?:()=>void}|null}} returnFocusRef={returnFocusRef} testID={testID} colorScheme={colorScheme}
       className={className} overlayClassName={overlayClassName} contentClassName={contentClassName}
       titleClassName={titleClassName} descriptionClassName={descriptionClassName} footerClassName={footerClassName}
       unstyled={unstyled}

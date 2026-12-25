@@ -17038,11 +17038,12 @@
     },
     "@nyc-tron/ui/dist/components/overlays/AlertDialog.types.d.ts#AlertDialogProps": {
       "signatures": [
-        "export interface AlertDialogProps {\n    ref?: Ref<ComponentRef<typeof View>>;\n    open: boolean;\n    onOpenChange: (open: boolean) => void;\n    title: string;\n    description?: string;\n    children?: ReactNode;\n    confirmLabel: string;\n    cancelLabel?: string;\n    onConfirm: () => void;\n    onCancel?: () => void;\n    tone?: AlertDialogTone;\n    busy?: boolean;\n    closeOnConfirm?: boolean;\n    dismissible?: boolean;\n    closeOnBackdrop?: boolean;\n    size?: DialogSize;\n    testID?: string;\n    className?: string;\n    overlayClassName?: string;\n    contentClassName?: string;\n    titleClassName?: string;\n    descriptionClassName?: string;\n    footerClassName?: string;\n    unstyled?: boolean;\n    colorScheme?: \"light\" | \"dark\";\n}"
+        "export interface AlertDialogProps {\n    ref?: Ref<ComponentRef<typeof View>>;\n    open: boolean;\n    onOpenChange: (open: boolean) => void;\n    returnFocusRef?: ReturnFocusTarget;\n    title: string;\n    description?: string;\n    children?: ReactNode;\n    confirmLabel: string;\n    cancelLabel?: string;\n    onConfirm: () => void;\n    onCancel?: () => void;\n    tone?: AlertDialogTone;\n    busy?: boolean;\n    closeOnConfirm?: boolean;\n    dismissible?: boolean;\n    closeOnBackdrop?: boolean;\n    size?: DialogSize;\n    testID?: string;\n    className?: string;\n    overlayClassName?: string;\n    contentClassName?: string;\n    titleClassName?: string;\n    descriptionClassName?: string;\n    footerClassName?: string;\n    unstyled?: boolean;\n    colorScheme?: \"light\" | \"dark\";\n}"
       ],
       "references": [
         "@nyc-tron/ui/dist/components/overlays/dialog-model.d.ts#AlertDialogTone",
         "@nyc-tron/ui/dist/components/overlays/dialog-model.d.ts#DialogSize",
+        "@nyc-tron/ui/dist/components/overlays/return-focus.d.ts#ReturnFocusTarget",
         "@types/react@19.3.0/index.d.ts#React.ComponentRef",
         "@types/react@19.3.0/index.d.ts#React.ReactNode",
         "@types/react@19.3.0/index.d.ts#React.Ref",
@@ -17051,7 +17052,7 @@
     },
     "@nyc-tron/ui/dist/components/overlays/AlertDialog.web.d.ts#AlertDialog": {
       "signatures": [
-        "export declare function AlertDialog({ ref, open, onOpenChange, title, description, children, confirmLabel, cancelLabel, onConfirm, onCancel, tone, busy, closeOnConfirm, dismissible, closeOnBackdrop, size, testID, className, overlayClassName, contentClassName, titleClassName, descriptionClassName, footerClassName, unstyled, colorScheme, }: AlertDialogProps): import(\"react\").JSX.Element;"
+        "export declare function AlertDialog({ ref, open, onOpenChange, returnFocusRef, title, description, children, confirmLabel, cancelLabel, onConfirm, onCancel, tone, busy, closeOnConfirm, dismissible, closeOnBackdrop, size, testID, className, overlayClassName, contentClassName, titleClassName, descriptionClassName, footerClassName, unstyled, colorScheme, }: AlertDialogProps): import(\"react\").JSX.Element;"
       ],
       "references": [
         "@nyc-tron/ui/dist/components/overlays/AlertDialog.types.d.ts#AlertDialogProps",
@@ -17113,12 +17114,13 @@
     },
     "@nyc-tron/ui/dist/components/overlays/Dialog.types.d.ts#DialogOptions": {
       "signatures": [
-        "interface DialogOptions {\n    ref?: Ref<ComponentRef<typeof View>>;\n    open: boolean;\n    onOpenChange: (open: boolean) => void;\n    showCloseButton?: boolean;\n    closeButtonLabel?: string;\n    description?: string;\n    children?: ReactNode;\n    footer?: ReactNode;\n    dismissible?: boolean;\n    closeOnBackdrop?: boolean;\n    busy?: boolean;\n    size?: DialogSize;\n    initialFocusRef?: RefObject<{\n        focus?: () => void;\n    } | null>;\n    onDismiss?: (reason: DialogDismissReason) => void;\n    safeAreaInsets?: DialogInsets;\n    reduceMotion?: boolean;\n    backdropLabel?: string;\n    role?: \"dialog\" | \"alertdialog\";\n    testID?: string;\n    className?: string;\n    overlayClassName?: string;\n    contentClassName?: string;\n    titleClassName?: string;\n    descriptionClassName?: string;\n    bodyClassName?: string;\n    footerClassName?: string;\n    unstyled?: boolean;\n    colorScheme?: \"light\" | \"dark\";\n}"
+        "interface DialogOptions {\n    ref?: Ref<ComponentRef<typeof View>>;\n    open: boolean;\n    onOpenChange: (open: boolean) => void;\n    showCloseButton?: boolean;\n    closeButtonLabel?: string;\n    description?: string;\n    children?: ReactNode;\n    footer?: ReactNode;\n    dismissible?: boolean;\n    closeOnBackdrop?: boolean;\n    busy?: boolean;\n    size?: DialogSize;\n    initialFocusRef?: RefObject<{\n        focus?: () => void;\n    } | null>;\n    returnFocusRef?: ReturnFocusTarget;\n    onDismiss?: (reason: DialogDismissReason) => void;\n    safeAreaInsets?: DialogInsets;\n    reduceMotion?: boolean;\n    backdropLabel?: string;\n    role?: \"dialog\" | \"alertdialog\";\n    testID?: string;\n    className?: string;\n    overlayClassName?: string;\n    contentClassName?: string;\n    titleClassName?: string;\n    descriptionClassName?: string;\n    bodyClassName?: string;\n    footerClassName?: string;\n    unstyled?: boolean;\n    colorScheme?: \"light\" | \"dark\";\n}"
       ],
       "references": [
         "@nyc-tron/ui/dist/components/overlays/dialog-model.d.ts#DialogDismissReason",
         "@nyc-tron/ui/dist/components/overlays/dialog-model.d.ts#DialogInsets",
         "@nyc-tron/ui/dist/components/overlays/dialog-model.d.ts#DialogSize",
+        "@nyc-tron/ui/dist/components/overlays/return-focus.d.ts#ReturnFocusTarget",
         "@types/react@19.3.0/index.d.ts#React.ComponentRef",
         "@types/react@19.3.0/index.d.ts#React.ReactNode",
         "@types/react@19.3.0/index.d.ts#React.Ref",
@@ -17136,7 +17138,7 @@
     },
     "@nyc-tron/ui/dist/components/overlays/Dialog.web.d.ts#Dialog": {
       "signatures": [
-        "export declare function Dialog({ ref, open, onOpenChange, title, accessibilityLabel, showCloseButton, closeButtonLabel, description, children, footer, dismissible, closeOnBackdrop, busy, size, initialFocusRef, onDismiss, safeAreaInsets, reduceMotion, backdropLabel, role, testID, className, overlayClassName, contentClassName, titleClassName, descriptionClassName, bodyClassName, footerClassName, unstyled, colorScheme: _colorScheme, }: DialogProps): import(\"react\").JSX.Element;"
+        "export declare function Dialog({ ref, open, onOpenChange, title, accessibilityLabel, showCloseButton, closeButtonLabel, description, children, footer, dismissible, closeOnBackdrop, busy, size, initialFocusRef, returnFocusRef, onDismiss, safeAreaInsets, reduceMotion, backdropLabel, role, testID, className, overlayClassName, contentClassName, titleClassName, descriptionClassName, bodyClassName, footerClassName, unstyled, colorScheme: _colorScheme, }: DialogProps): import(\"react\").JSX.Element;"
       ],
       "references": [
         "@nyc-tron/ui/dist/components/overlays/Dialog.types.d.ts#DialogOptions",
@@ -17263,10 +17265,11 @@
     },
     "@nyc-tron/ui/dist/components/overlays/Sheet.types.d.ts#SheetProps": {
       "signatures": [
-        "export interface SheetProps {\n    ref?: Ref<ComponentRef<typeof View>>;\n    controllerRef?: Ref<SheetController>;\n    open?: boolean;\n    defaultOpen?: boolean;\n    onOpenChange?: (open: boolean) => void;\n    title: string;\n    children?: ReactNode;\n    snapPoints?: readonly SheetSnapPoint[];\n    dismissible?: boolean;\n    closeLabel: string;\n    closeIcon?: ReactNode;\n    colorScheme?: \"light\" | \"dark\";\n    bodyMode?: \"scroll\" | \"custom\";\n    snapLabel?: string;\n    testID?: string;\n    style?: StyleProp<ViewStyle>;\n    className?: string;\n    headerClassName?: string;\n    titleClassName?: string;\n    closeClassName?: string;\n    bodyClassName?: string;\n    unstyled?: boolean;\n}"
+        "export interface SheetProps {\n    ref?: Ref<ComponentRef<typeof View>>;\n    controllerRef?: Ref<SheetController>;\n    open?: boolean;\n    defaultOpen?: boolean;\n    onOpenChange?: (open: boolean) => void;\n    title: string;\n    children?: ReactNode;\n    snapPoints?: readonly SheetSnapPoint[];\n    dismissible?: boolean;\n    returnFocusRef?: ReturnFocusTarget;\n    closeLabel: string;\n    closeIcon?: ReactNode;\n    colorScheme?: \"light\" | \"dark\";\n    bodyMode?: \"scroll\" | \"custom\";\n    snapLabel?: string;\n    testID?: string;\n    style?: StyleProp<ViewStyle>;\n    className?: string;\n    headerClassName?: string;\n    titleClassName?: string;\n    closeClassName?: string;\n    bodyClassName?: string;\n    unstyled?: boolean;\n}"
       ],
       "references": [
         "@nyc-tron/ui/dist/components/overlays/Sheet.types.d.ts#SheetController",
+        "@nyc-tron/ui/dist/components/overlays/return-focus.d.ts#ReturnFocusTarget",
         "@nyc-tron/ui/dist/components/overlays/sheet-model.d.ts#SheetSnapPoint",
         "@types/react@19.3.0/index.d.ts#React.ComponentRef",
         "@types/react@19.3.0/index.d.ts#React.ReactNode",
@@ -17482,6 +17485,14 @@
       ],
       "references": [
         "@nyc-tron/ui/dist/components/overlays/portal-store.d.ts#PortalStore"
+      ]
+    },
+    "@nyc-tron/ui/dist/components/overlays/return-focus.d.ts#ReturnFocusTarget": {
+      "signatures": [
+        "export type ReturnFocusTarget = RefObject<{\n    focus?: () => void;\n} | null>;"
+      ],
+      "references": [
+        "@types/react@19.3.0/index.d.ts#React.RefObject"
       ]
     },
     "@nyc-tron/ui/dist/components/overlays/sheet-model.d.ts#SheetSnapPoint": {

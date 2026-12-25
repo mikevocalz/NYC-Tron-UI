@@ -9,6 +9,7 @@ version per tag.
 
 ### 2.0.0 under review
 
+- `Sheet`, `Dialog` and `AlertDialog` take `returnFocusRef`: on QNX, Marathon and the kit fallback on iOS and Android, closing moves keyboard and screen-reader focus back to the control that opened them.
 - Keep keyboard focus on the Select trigger while scrolling the active option into view.
 - Clip overlapping separating folds and keep the Inspector clear of nested hinges.
 - Check installed spatial exports in four resolution modes and run Expo 59 qualification alongside the default Expo 58 host.
