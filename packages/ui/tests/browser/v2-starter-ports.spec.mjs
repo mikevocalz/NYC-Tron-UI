@@ -68,6 +68,17 @@ test("Pagination reports the range, guards the ends and changes page size", asyn
   await expect(page.getByRole("combobox", { name: "Rows per page" })).toHaveCount(0);
 });
 
+test("FocusScope moves with arrow keys and opens the focused item with Enter", async ({ page }) => {
+  await page.goto("/v2-starter-ports");
+  await page.getByTestId("wheel").focus();
+  await page.keyboard.press("ArrowDown");
+  await expect(page.getByTestId("wheel-Camera")).toHaveText("Camera (focused)");
+  await page.keyboard.press("ArrowDown");
+  await expect(page.getByTestId("wheel-Photos")).toHaveText("Photos (focused)");
+  await page.keyboard.press("Enter");
+  await expect(page.getByTestId("wheel-result")).toHaveText("Opened Photos");
+});
+
 test("FilterBar removes chips by name, adds and clears", async ({ page }) => {
   await page.goto("/v2-starter-ports");
   const group = page.getByRole("group", { name: "Filters" });

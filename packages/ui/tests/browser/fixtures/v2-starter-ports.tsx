@@ -21,18 +21,25 @@ import {
   Form, Fieldset, Legend, Label, FormSubmitButton,
 } from "@nyc-tron/ui/components/html";
 import { TextField } from "@nyc-tron/ui/components/TextField";
+import { FocusScope, createFocusScope, useFocusItem } from "@nyc-tron/ui/components/shell/FocusScope";
 
 type Filter = { label: string; value: string };
 const useFixture = create<{
   date?: string; min?: string; max?: string; page: number; pageSize: number; filters: Filter[]; added: number; open: boolean;
   revealed: boolean; note: string; linkPresses: number; submitCount: number; year: number|null; yearStep: YearGridStep;
+  wheelPick: string;
 }>(() => ({
-  page: 1, pageSize: 25, added: 0, open: false, revealed: false, note: "", linkPresses: 0, submitCount: 0, year: null, yearStep: "decade",
+  wheelPick: "", page: 1, pageSize: 25, added: 0, open: false, revealed: false, note: "", linkPresses: 0, submitCount: 0, year: null, yearStep: "decade",
   filters: [{ label: "Status", value: "Pending" }, { label: "Region", value: "Brooklyn" }],
 }));
 Object.assign(window, { setCalendarBounds: (min: string, max: string) => useFixture.setState({ min, max }) });
 const IMAGE = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVQIW2P8z8DwHwAFgAI/ScLbtAAAAABJRU5ErkJggg==";
 const NOW = Date.UTC(2026, 11, 3, 15, 0);
+const wheel = createFocusScope();
+function WheelItem({ id }: { id: string }) {
+  const item = useFocusItem({ id, onActivate: () => useFixture.setState({ wheelPick: id }) });
+  return <Text testID={`wheel-${id}`} {...{ className: `p-2 text-text ${item.ringClassName}` }}>{item.focused ? `${id} (focused)` : id}</Text>;
+}
 const records = Array.from({ length: 1000 }, (_, index) => ({ id: String(index + 1), label: `Record ${index + 1}` }));
 
 function Fixture() {
@@ -56,6 +63,10 @@ function Fixture() {
         onRemove={() => useFixture.setState(p => ({ filters: p.filters.filter(x => x !== f) }))}/>)}
     </FilterBar>
     <Text testID="filter-result" {...{className:"text-text"}}>{`${s.filters.length} filters`}</Text>
+    <FocusScope scope={wheel} focusable testID="wheel">
+      <WheelItem id="Camera"/><WheelItem id="Photos"/>
+    </FocusScope>
+    <Text testID="wheel-result" {...{className:"text-text"}}>{s.wheelPick ? `Opened ${s.wheelPick}` : "Nothing opened"}</Text>
 
     <View style={{ flexDirection: "row", flexWrap: "wrap", gap: 12 }}>
       <LinkButton title="Open orders" href="/v2-starter-ports?orders" testID="link-primary"/>
