@@ -9,6 +9,7 @@ version per tag.
 
 ### 2.0.0 under review
 
+- Timed action toasts show the seconds left beside the action, the store gains `timeLeft(id)`, and spoken toasts name their action ("Deleted 3 photos. Undo available.").
 - Keep keyboard focus on the Select trigger while scrolling the active option into view.
 - Clip overlapping separating folds and keep the Inspector clear of nested hinges.
 - Check installed spatial exports in four resolution modes and run Expo 59 qualification alongside the default Expo 58 host.
