@@ -14,7 +14,7 @@
   "inputs": [
     {
       "path": "docs/library/components.json",
-      "sha256": "15d3cb5ab779be03e5528850215522b64aef7dcd00a93116271b64b961ed0477"
+      "sha256": "45c90e870b0d3148268f46affc155edc5cf1d1f349c3c813918959179d653336"
     }
   ],
   "ownerConfirmation": "confirmed",
@@ -12599,6 +12599,11 @@
           "required": false
         },
         {
+          "name": "countdown",
+          "type": "React.ReactNode",
+          "required": false
+        },
+        {
           "name": "description",
           "type": "string | undefined",
           "required": false
@@ -12667,7 +12672,7 @@
       },
       "otherContracts": [],
       "signatures": [
-        "export declare function Toast({ ref, tone, title, description, action, onDismiss, dismissLabel, live, icon, className, titleClassName, descriptionClassName, actionClassName, unstyled, ...rest }: ToastProps): import(\"react\").JSX.Element;"
+        "export declare function Toast({ ref, tone, title, description, action, countdown, onDismiss, dismissLabel, live, icon, className, titleClassName, descriptionClassName, actionClassName, unstyled, ...rest }: ToastProps): import(\"react\").JSX.Element;"
       ],
       "example": {
         "status": "platform example; runtime verification pending",
