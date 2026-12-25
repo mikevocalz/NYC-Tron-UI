@@ -14,7 +14,7 @@
   "inputs": [
     {
       "path": "docs/library/components.json",
-      "sha256": "f24d48d07d338317958ef041e8439b6f34f7c965f5b18930d9ccf129aedda473"
+      "sha256": "f94cb88d9d77c53f2d8dd043c9f64808cf3de542960036a11c8b0a96e9a71598"
     }
   ],
   "ownerConfirmation": "confirmed",
@@ -63,11 +63,11 @@
     }
   },
   "summary": {
-    "componentCount": 217,
-    "preferredImportCount": 204,
+    "componentCount": 218,
+    "preferredImportCount": 205,
     "groupCount": 23,
     "proposedStable": 10,
-    "proposedPreview": 207
+    "proposedPreview": 208
   },
   "guides": [
     {
@@ -632,8 +632,8 @@
         "general components"
       ],
       "docs": "llms/ui-shell.txt",
-      "count": 32,
-      "preferredCount": 32,
+      "count": 33,
+      "preferredCount": 33,
       "symbols": [
         "AdaptiveDock",
         "AssetBrowser",
@@ -643,6 +643,7 @@
         "FindReplaceContent",
         "FindReplacePopover",
         "FocusAndA11yLayer",
+        "FocusScope",
         "HistoryPanel",
         "InspectorPanel",
         "InspectorPanelContext",
@@ -22011,6 +22012,84 @@
       ],
       "declarationIdentities": [
         "@nyc-tron/ui/dist/components/shell/FocusAndA11yLayer.d.ts#FocusAndA11yLayer"
+      ]
+    },
+    {
+      "name": "ui-focusscope-da62bfb5c8",
+      "id": "@nyc-tron/ui/components/shell/FocusScope#FocusScope",
+      "title": "FocusScope",
+      "symbol": "FocusScope",
+      "description": "FocusScope is a general component exported by @nyc-tron/ui. Its public contract is shown below; the consuming app owns its appearance and state.",
+      "package": "@nyc-tron/ui",
+      "importPath": "@nyc-tron/ui/components/shell/FocusScope",
+      "import": "import { FocusScope } from \"@nyc-tron/ui/components/shell/FocusScope\";",
+      "preferred": true,
+      "preferredId": null,
+      "aliases": [],
+      "category": "general components",
+      "group": "ui-shell",
+      "docs": "llms/ui-shell.txt",
+      "stability": {
+        "label": "preview",
+        "proposed": "preview",
+        "ownerConfirmation": "confirmed",
+        "reason": "v2-only export starts in preview under the v2 completion brief."
+      },
+      "platforms": {
+        "ios": "not verified",
+        "android": "not verified",
+        "web": "not verified",
+        "macos": "not verified",
+        "windows": "not verified",
+        "visionos": "not verified",
+        "quest": "not verified",
+        "pico": "not verified"
+      },
+      "platformEvidence": [],
+      "props": [
+        {
+          "name": "children",
+          "type": "React.ReactNode",
+          "required": false
+        },
+        {
+          "name": "scope",
+          "type": "FocusScopeStore",
+          "required": true
+        }
+      ],
+      "propsFrom": "./dist/components/shell/FocusScope.d.ts",
+      "inheritedProps": {
+        "count": 113,
+        "from": [
+          "ViewProps"
+        ],
+        "sources": [
+          "react-native@0.89.1 declarations",
+          "react-native@0.89.1/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#GestureResponderHandlers"
+        ]
+      },
+      "otherContracts": [],
+      "signatures": [
+        "export declare function FocusScope({ scope, children, onKeyDown, ...rest }: FocusScopeProps): import(\"react\").JSX.Element;"
+      ],
+      "example": {
+        "status": "platform example; runtime verification pending",
+        "code": "import * as React from \"react\";\nimport { Text } from \"react-native\";\nimport { FocusScope as Component } from \"@nyc-tron/ui/components/shell/FocusScope\";\n\n// Minimal controlled data. Connect callbacks to your app's Zustand store.\nconst props = {\n    \"scope\": null,\n} satisfies React.ComponentProps<typeof Component>;\n\nexport default function Example() {\n  return <Component {...props} />;\n}\n",
+        "limitations": [
+          {
+            "prop": "scope",
+            "type": "FocusScopeStore",
+            "note": "Supply a FocusScopeStore model from the consuming app; no runtime handle is fabricated."
+          }
+        ]
+      },
+      "accessibility": [
+        "Provide a meaningful accessible name for interactive content. Preserve focus order, text scaling and reduced-motion preferences.",
+        "The platform table records measured support, not screen-reader speech or physical input acceptance."
+      ],
+      "declarationIdentities": [
+        "@nyc-tron/ui/dist/components/shell/FocusScope.d.ts#FocusScope"
       ]
     },
     {

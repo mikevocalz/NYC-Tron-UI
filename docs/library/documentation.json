@@ -3,10 +3,10 @@
   "verification": {
     "path": "website/generated/verification.json"
   },
-  "manifestSha256": "f24d48d07d338317958ef041e8439b6f34f7c965f5b18930d9ccf129aedda473",
+  "manifestSha256": "f94cb88d9d77c53f2d8dd043c9f64808cf3de542960036a11c8b0a96e9a71598",
   "ownerConfirmation": "confirmed",
   "source": "website/src/App.tsx",
-  "componentCount": 217,
+  "componentCount": 218,
   "components": [
     {
       "id": "@nyc-tron/expo-controls#NativeDropdown",
@@ -5232,6 +5232,36 @@
       "exampleSha256": "5c51045f6582eb76380254ddec1e26d8ab0560cf81cc460c41a00bb5ae15f732",
       "exampleStatus": "platform example; runtime verification pending",
       "unresolvedExampleProps": []
+    },
+    {
+      "id": "@nyc-tron/ui/components/shell/FocusScope#FocusScope",
+      "importPath": "@nyc-tron/ui/components/shell/FocusScope",
+      "symbol": "FocusScope",
+      "route": "/components/ui-focusscope-da62bfb5c8/",
+      "page": "website/dist/components/ui-focusscope-da62bfb5c8/index.html",
+      "pageSource": "website/src/App.tsx",
+      "data": "website/dist/data/components/ui-focusscope-da62bfb5c8.json",
+      "propsSources": [
+        {
+          "snapshot": "docs/api-signatures.json",
+          "declaration": "@nyc-tron/ui/dist/components/shell/FocusScope.d.ts#FocusScope"
+        }
+      ],
+      "accessibilityNotes": [
+        "Provide a meaningful accessible name for interactive content. Preserve focus order, text scaling and reduced-motion preferences.",
+        "The platform table records measured support, not screen-reader speech or physical input acceptance."
+      ],
+      "stability": "preview",
+      "proposedStability": "preview",
+      "example": "website/generated/examples/ui-focusscope-da62bfb5c8.tsx",
+      "pageSha256": "5c327bc948d92d8250d80d3f4670c3f149261c16042da71da7402374c3507ca6",
+      "dataSha256": "b75caf5e64a1f90c241052bc02daf9c9716b6071b9e90087db1cb1469e322318",
+      "pageSourceSha256": "79839a3811dc064487aba34841b3b57772bfd04f28af27f655ceae168dc8d7cd",
+      "exampleSha256": "821303ddf6174f3922d31287a78f5556dab223278b9fe75632dd8165287fc272",
+      "exampleStatus": "platform example; runtime verification pending",
+      "unresolvedExampleProps": [
+        "scope"
+      ]
     },
     {
       "id": "@nyc-tron/ui/components/shell/HistoryPanel#HistoryPanel",

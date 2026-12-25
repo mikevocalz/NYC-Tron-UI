@@ -4436,6 +4436,58 @@
       }
     },
     {
+      "name": "shell/FocusScope",
+      "type": "registry:ui",
+      "title": "FocusScope",
+      "description": "React Native source for @nyc-tron/ui/components/shell/FocusScope.",
+      "categories": [
+        "general components"
+      ],
+      "dependencies": [
+        "zustand@^5.0.0"
+      ],
+      "registryDependencies": [
+        "@nyc-tron/shell/screen-reader-focus"
+      ],
+      "files": [
+        {
+          "path": "tooling/registry/stage/packages/ui/src/components/shell/FocusScope.tsx",
+          "type": "registry:ui",
+          "target": "@components/nyc-tron/ui/components/shell/FocusScope.tsx"
+        },
+        {
+          "path": "tooling/registry/stage/packages/ui/src/components/shell/focus-scope.ts",
+          "type": "registry:lib",
+          "target": "@components/nyc-tron/ui/components/shell/focus-scope.ts"
+        }
+      ],
+      "meta": {
+        "package": "@nyc-tron/ui",
+        "subpath": "@nyc-tron/ui/components/shell/FocusScope",
+        "exports": [
+          "FocusScope",
+          "FocusScopeItem",
+          "FocusScopeOptions",
+          "FocusScopeProps",
+          "FocusScopeState",
+          "FocusScopeStore",
+          "UseFocusItemOptions",
+          "createFocusScope",
+          "focusScopeKey",
+          "useFocusItem",
+          "useFocusScope"
+        ],
+        "packageDocs": "llms/ui-shell.txt",
+        "peers": {
+          "react": ">=19.0.0",
+          "react-native": ">=0.88.0"
+        },
+        "optionalPeers": [
+          "zustand"
+        ]
+      }
+    },
+    {
       "name": "shell/HistoryPanel",
       "type": "registry:ui",
       "title": "HistoryPanel",

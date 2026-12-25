@@ -3080,6 +3080,23 @@
       }
     },
     {
+      "id": "@nyc-tron/ui/components/shell/FocusScope#FocusScope",
+      "checks": {
+        "platforms": {"status": "open", "reason": "Drive a scope with the R1 wheel through MediaInput on QNX, and with keys on web, before claiming support."},
+        "api": {"status": "open", "reason": "Review createFocusScope, useFocusItem and the step, activate and back calls with the Camera and Photos screens."},
+        "states": {"status": "open", "reason": "Assert focused, disabled and unregistered items in a mounted host; the tests run the store and the key handler only.", "evidence": ["packages/ui/tests/focus-scope.test.mjs", "packages/ui/tests/render/focus-scope.render.test.mjs"]},
+        "sizesAndVariants": {"status": "open", "reason": "Measure the focus ring on 44pt and 80pt targets on the R1 panel."},
+        "theming": {"status": "open", "reason": "Measure focus ring contrast against surfaces and the camera canvas in light, dark and high contrast."},
+        "accessibility": {"status": "open", "reason": "Verify that the screen reader follows each wheel step on QNX and that Tab still leaves the scope on web."},
+        "composition": {"status": "open", "reason": "Check nested scopes, such as a segmented control inside a camera control bar."},
+        "spatial": {"status": "open", "reason": "No run under a v2 spatial provider."},
+        "tests": {"status": "open", "reason": "Store and key-mapping tests only; no mounted host run.", "evidence": ["packages/ui/tests/focus-scope.test.mjs", "packages/ui/tests/render/focus-scope.render.test.mjs"]},
+        "docs": {"status": "open", "reason": "Collect the published documentation verification receipt for this export."},
+        "kitchenSink": {"status": "open", "reason": "Add a wheel-driven fixture and capture its interaction results."},
+        "evidence": {"status": "open", "reason": "Collect platform-specific evidence for this preview export."}
+      }
+    },
+    {
       "id": "@nyc-tron/ui/components/shell/HistoryPanel#HistoryPanel",
       "checks": {
         "platforms": {"status": "open", "reason": "Shared export target on web and native; source does not expose separate .native/.web targets at this public subpath. Need an applicability decision and Expo UI equivalent check.", "evidence": ["packages/ui/src/components/shell/HistoryPanel.tsx"]},

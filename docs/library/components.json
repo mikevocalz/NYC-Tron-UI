@@ -50,7 +50,7 @@
   "inputs": [
     {
       "path": "docs/api-signatures.json",
-      "sha256": "da5364965da8809a9da764cee3c0f62199f8abde02429bd6b44b1fa06394c0a1"
+      "sha256": "f8f9903ef1b250735794b4c832b05c5b6d5ea5a01b15025f539af787f0a49ca4"
     },
     {
       "path": "docs/api-signatures-windows.json",
@@ -62,7 +62,7 @@
     },
     {
       "path": "docs/api-surface.json",
-      "sha256": "78d0a63912d20403711ece331fc82f307f7227aeaf04c0c771b9a2afdd9cf45e"
+      "sha256": "e90e0aff8535bc8275a7e70f4ae8cae3c7e3c23f9b667822cc4773db5e0911c7"
     },
     {
       "path": "docs/desktop-support.json",
@@ -71,11 +71,11 @@
   ],
   "summary": {
     "packageCount": 21,
-    "publicSymbolExportCount": 1899,
-    "componentCount": 217,
-    "declarationIdentityCount": 195,
+    "publicSymbolExportCount": 1910,
+    "componentCount": 218,
+    "declarationIdentityCount": 196,
     "proposedStable": 10,
-    "proposedPreview": 207,
+    "proposedPreview": 208,
     "proposedStableIdentityCount": 5
   },
   "packages": [
@@ -189,8 +189,8 @@
     },
     {
       "package": "@nyc-tron/ui",
-      "exportCount": 169,
-      "componentExposureCount": 156,
+      "exportCount": 170,
+      "componentExposureCount": 157,
       "snapshot": "docs/api-signatures.json"
     },
     {
@@ -11574,6 +11574,62 @@
       ]
     },
     {
+      "id": "@nyc-tron/ui/components/shell/FocusScope#FocusScope",
+      "package": "@nyc-tron/ui",
+      "importPath": "@nyc-tron/ui/components/shell/FocusScope",
+      "subpath": "./components/shell/FocusScope",
+      "symbol": "FocusScope",
+      "category": "general components",
+      "stability": "preview",
+      "proposedStability": "preview",
+      "ownerConfirmation": "confirmed",
+      "stabilityReason": "v2-only export starts in preview under the v2 completion brief.",
+      "declarationIdentities": [
+        "@nyc-tron/ui/dist/components/shell/FocusScope.d.ts#FocusScope"
+      ],
+      "variants": [
+        {
+          "target": "./dist/components/shell/FocusScope.d.ts",
+          "snapshot": "docs/api-signatures.json",
+          "declarationIdentity": "@nyc-tron/ui/dist/components/shell/FocusScope.d.ts#FocusScope"
+        }
+      ],
+      "aliases": [],
+      "platforms": {
+        "ios": {
+          "status": "not verified"
+        },
+        "android": {
+          "status": "not verified"
+        },
+        "web": {
+          "status": "not verified"
+        },
+        "macos": {
+          "status": "not verified"
+        },
+        "windows": {
+          "status": "not verified"
+        },
+        "visionos": {
+          "status": "not verified"
+        },
+        "quest": {
+          "status": "not verified"
+        },
+        "pico": {
+          "status": "not verified"
+        }
+      },
+      "evidence": [
+        {
+          "path": "docs/api-signatures.json",
+          "declaration": "@nyc-tron/ui/dist/components/shell/FocusScope.d.ts#FocusScope",
+          "kind": "public declaration snapshot; not runtime acceptance"
+        }
+      ]
+    },
+    {
       "id": "@nyc-tron/ui/components/shell/HistoryPanel#HistoryPanel",
       "package": "@nyc-tron/ui",
       "importPath": "@nyc-tron/ui/components/shell/HistoryPanel",
@@ -20853,6 +20909,34 @@
       ]
     },
     {
+      "declarationIdentity": "@nyc-tron/ui/dist/components/shell/FocusScope.d.ts#FocusScopeProps",
+      "reason": "type-only declaration",
+      "exports": [
+        "@nyc-tron/ui/components/shell/FocusScope#FocusScopeProps"
+      ]
+    },
+    {
+      "declarationIdentity": "@nyc-tron/ui/dist/components/shell/FocusScope.d.ts#UseFocusItemOptions",
+      "reason": "type-only declaration",
+      "exports": [
+        "@nyc-tron/ui/components/shell/FocusScope#UseFocusItemOptions"
+      ]
+    },
+    {
+      "declarationIdentity": "@nyc-tron/ui/dist/components/shell/FocusScope.d.ts#useFocusItem",
+      "reason": "callable model/helper with a non-React return type",
+      "exports": [
+        "@nyc-tron/ui/components/shell/FocusScope#useFocusItem"
+      ]
+    },
+    {
+      "declarationIdentity": "@nyc-tron/ui/dist/components/shell/FocusScope.d.ts#useFocusScope",
+      "reason": "callable model/helper with a non-React return type",
+      "exports": [
+        "@nyc-tron/ui/components/shell/FocusScope#useFocusScope"
+      ]
+    },
+    {
       "declarationIdentity": "@nyc-tron/ui/dist/components/shell/HistoryPanel.d.ts#HistoryPanelProps",
       "reason": "type-only declaration",
       "exports": [
@@ -21489,6 +21573,48 @@
       "reason": "callable model/helper with a non-React return type",
       "exports": [
         "@nyc-tron/ui/components/shell/find-replace-model#validateFindResponse"
+      ]
+    },
+    {
+      "declarationIdentity": "@nyc-tron/ui/dist/components/shell/focus-scope.d.ts#FocusScopeItem",
+      "reason": "type-only declaration",
+      "exports": [
+        "@nyc-tron/ui/components/shell/FocusScope#FocusScopeItem"
+      ]
+    },
+    {
+      "declarationIdentity": "@nyc-tron/ui/dist/components/shell/focus-scope.d.ts#FocusScopeOptions",
+      "reason": "type-only declaration",
+      "exports": [
+        "@nyc-tron/ui/components/shell/FocusScope#FocusScopeOptions"
+      ]
+    },
+    {
+      "declarationIdentity": "@nyc-tron/ui/dist/components/shell/focus-scope.d.ts#FocusScopeState",
+      "reason": "type-only declaration",
+      "exports": [
+        "@nyc-tron/ui/components/shell/FocusScope#FocusScopeState"
+      ]
+    },
+    {
+      "declarationIdentity": "@nyc-tron/ui/dist/components/shell/focus-scope.d.ts#FocusScope",
+      "reason": "type-only declaration",
+      "exports": [
+        "@nyc-tron/ui/components/shell/FocusScope#FocusScopeStore"
+      ]
+    },
+    {
+      "declarationIdentity": "@nyc-tron/ui/dist/components/shell/focus-scope.d.ts#createFocusScope",
+      "reason": "callable model/helper with a non-React return type",
+      "exports": [
+        "@nyc-tron/ui/components/shell/FocusScope#createFocusScope"
+      ]
+    },
+    {
+      "declarationIdentity": "@nyc-tron/ui/dist/components/shell/focus-scope.d.ts#focusScopeKey",
+      "reason": "callable model/helper with a non-React return type",
+      "exports": [
+        "@nyc-tron/ui/components/shell/FocusScope#focusScopeKey"
       ]
     },
     {
@@ -23173,7 +23299,7 @@
   "stabilityReview": {
     "reviewer": "mikevocalz",
     "decision": "Owner delegated the readiness judgement in a Claude session on 2026-12-09 ('Look at it and if you feel its reqdy than yea'); independent review at f3cf985 found Button, Card and TextField ready and NavigationRail and NavigationShell not ready; recorded in the pull request that adds this file's confirmation",
-    "proposalSha256": "7b8caa9dff9ff9f471681cc4d26316a9014aa59c5cdcce1833c94128c553c4ec",
+    "proposalSha256": "5d55b5e1586dd910c4e1562c8abaeab0cce79dd291a2d4d604d3ad2e3db0def7",
     "inheritedProposalSha256": "15985e10df57473baba5460c56285cd473a90674c145dcbfa119446fd753a7a9"
   }
 }
