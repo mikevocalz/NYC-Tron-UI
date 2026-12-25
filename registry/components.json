@@ -14,7 +14,7 @@
   "inputs": [
     {
       "path": "docs/library/components.json",
-      "sha256": "f24d48d07d338317958ef041e8439b6f34f7c965f5b18930d9ccf129aedda473"
+      "sha256": "9c313b8e7e2fce8fa48936966f652d92f001abb245137628b8a259e4da2e01e2"
     }
   ],
   "ownerConfirmation": "confirmed",
@@ -14910,8 +14910,8 @@
       "props": [
         {
           "name": "disabled",
-          "type": "boolean",
-          "required": true
+          "type": "boolean | undefined",
+          "required": false
         },
         {
           "name": "hint",
@@ -14935,8 +14935,13 @@
         },
         {
           "name": "styled",
-          "type": "boolean",
-          "required": true
+          "type": "boolean | undefined",
+          "required": false
+        },
+        {
+          "name": "testID",
+          "type": "string | undefined",
+          "required": false
         }
       ],
       "propsFrom": "./dist/components/forms/SettingSwitch.d.ts",
@@ -14947,11 +14952,11 @@
       },
       "otherContracts": [],
       "signatures": [
-        "export declare function SettingSwitch({ label, on, onChange, disabled, styled, hint }: {\n    label: string;\n    on: boolean;\n    onChange: (on: boolean) => void;\n    disabled: boolean;\n    styled: boolean;\n    hint?: string | undefined;\n}): import(\"react\").JSX.Element;"
+        "export declare function SettingSwitch({ label, on, onChange, disabled, styled, hint, testID }: SettingSwitchProps): import(\"react\").JSX.Element;"
       ],
       "example": {
         "status": "platform example; runtime verification pending",
-        "code": "import * as React from \"react\";\nimport { Text } from \"react-native\";\nimport { SettingSwitch as Component } from \"@nyc-tron/ui/components/forms/SettingSwitch\";\n\n// Minimal controlled data. Connect callbacks to your app's Zustand store.\nconst props = {\n    \"disabled\": false,\n    \"label\": \"Example\",\n    \"on\": false,\n    \"onChange\": () => {},\n    \"styled\": false,\n} satisfies React.ComponentProps<typeof Component>;\n\nexport default function Example() {\n  return <Component {...props} />;\n}\n",
+        "code": "import * as React from \"react\";\nimport { Text } from \"react-native\";\nimport { SettingSwitch as Component } from \"@nyc-tron/ui/components/forms/SettingSwitch\";\n\n// Minimal controlled data. Connect callbacks to your app's Zustand store.\nconst props = {\n    \"label\": \"Example\",\n    \"on\": false,\n    \"onChange\": () => {},\n} satisfies React.ComponentProps<typeof Component>;\n\nexport default function Example() {\n  return <Component {...props} />;\n}\n",
         "limitations": []
       },
       "accessibility": [

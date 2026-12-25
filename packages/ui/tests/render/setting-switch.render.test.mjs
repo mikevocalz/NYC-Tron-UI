@@ -1,0 +1,87 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
+import { runInNewContext } from "node:vm";
+import ts from "@typescript/typescript6";
+
+// Loads SettingSwitch with a stub react-native for one Platform.OS, so the
+// key handling can be checked per host without a renderer.
+function loadFor(os) {
+  const Pressable = Symbol("Pressable"), Text = Symbol("Text"), View = Symbol("View");
+  const modules = new Map([
+    ["react-native", { Platform: { OS: os }, Pressable, Text, View }],
+    ["react/jsx-runtime", { jsx: (type, props) => ({ type, props }), jsxs: (type, props) => ({ type, props }) }],
+  ]);
+  const load = url => {
+    if (modules.has(url.href)) return modules.get(url.href);
+    const exports = {};
+    const code = ts.transpileModule(readFileSync(url, "utf8"), {
+      compilerOptions: { module: ts.ModuleKind.CommonJS, jsx: ts.JsxEmit.ReactJSX },
+    }).outputText;
+    runInNewContext(code, { exports, require: id => {
+      if (id.startsWith(".")) return load(new URL(id, url));
+      assert.ok(modules.has(id), "unexpected runtime dependency: " + id);
+      return modules.get(id);
+    } }, { filename: url.pathname });
+    modules.set(url.href, exports);
+    return exports;
+  };
+  return { ...load(new URL("../../src/components/forms/SettingSwitch.tsx", import.meta.url)), Pressable };
+}
+// Objects built inside the vm context have another realm's prototypes.
+const plain = value => JSON.parse(JSON.stringify(value));
+const key = (k, extra = {}) => {
+  const event = { nativeEvent: { key: k, ...extra }, prevented: 0 };
+  event.preventDefault = () => { event.prevented++; };
+  return event;
+};
+
+test("disabled and styled are optional and default to an enabled, styled row", () => {
+  const { SettingSwitch, Pressable } = loadFor("ios");
+  const row = SettingSwitch({ label: "Grid", on: false, onChange: () => {} });
+  assert.equal(row.type, Pressable);
+  assert.equal(row.props.disabled, false);
+  assert.deepEqual(plain(row.props.accessibilityState), { checked: false, disabled: false });
+  assert.match(row.props.className, /rounded-control/);
+  assert.equal(row.props.accessibilityLabel, "Grid");
+  assert.equal(row.props.onKeyDown, undefined, "iOS delivers no key events to a Pressable");
+  const unstyled = SettingSwitch({ label: "Grid", on: true, onChange: () => {}, styled: false });
+  assert.equal(unstyled.props.className, "", "styled false adds no classes");
+});
+
+test("a label is required", () => {
+  const { SettingSwitch } = loadFor("web");
+  assert.throws(() => SettingSwitch({ label: " ", on: false, onChange: () => {} }), /label/);
+});
+
+for (const os of ["web", "qnx", "marathon"]) {
+  test(`${os}: Space and Enter toggle once, a held key repeats nothing, and the keyup press is ignored`, () => {
+    const { SettingSwitch } = loadFor(os);
+    const seen = [];
+    const row = SettingSwitch({ label: "Grid", on: false, onChange: v => seen.push(v) });
+    const space = key(" ");
+    row.props.onKeyDown(space);
+    row.props.onKeyDown(key("Enter"));
+    const held = key(" ", { repeat: true });
+    row.props.onKeyDown(held);
+    row.props.onKeyDown(key("Tab"));
+    row.props.onKeyDown(key(" ", { ctrlKey: true }));
+    assert.deepEqual(seen, [true, true]);
+    assert.equal(space.prevented, 1);
+    assert.equal(held.prevented, 1, "the repeat is swallowed");
+    row.props.onPress({ nativeEvent: { type: "keyup" } });
+    assert.deepEqual(seen, [true, true], "RN Web's keyup press does not toggle a second time");
+    row.props.onPress({ nativeEvent: { type: "press" } });
+    assert.deepEqual(seen, [true, true, true]);
+  });
+}
+
+test("a disabled row ignores keys and presses", () => {
+  const { SettingSwitch } = loadFor("qnx");
+  const seen = [];
+  const row = SettingSwitch({ label: "Grid", on: true, onChange: v => seen.push(v), disabled: true });
+  row.props.onKeyDown(key(" "));
+  row.props.onPress({ nativeEvent: { type: "press" } });
+  assert.deepEqual(seen, []);
+  assert.equal(row.props.style.opacity, 0.5);
+});

@@ -2542,6 +2542,7 @@
         "general components"
       ],
       "registryDependencies": [
+        "@nyc-tron/forms/choice-keys",
         "@nyc-tron/styles"
       ],
       "files": [
@@ -2549,13 +2550,19 @@
           "path": "tooling/registry/stage/packages/ui/src/components/forms/SettingSwitch.tsx",
           "type": "registry:ui",
           "target": "@components/nyc-tron/ui/components/forms/SettingSwitch.tsx"
+        },
+        {
+          "path": "tooling/registry/stage/packages/ui/src/components/forms/toggle-model.ts",
+          "type": "registry:lib",
+          "target": "@components/nyc-tron/ui/components/forms/toggle-model.ts"
         }
       ],
       "meta": {
         "package": "@nyc-tron/ui",
         "subpath": "@nyc-tron/ui/components/forms/SettingSwitch",
         "exports": [
-          "SettingSwitch"
+          "SettingSwitch",
+          "SettingSwitchProps"
         ],
         "packageDocs": "llms/ui-forms.txt",
         "peers": {
