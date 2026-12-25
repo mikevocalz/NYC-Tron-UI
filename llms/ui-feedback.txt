@@ -507,6 +507,7 @@ Props:
 - `action?: ToastAction | undefined`
 - `actionClassName?: string | undefined`
 - `className?: string | undefined`
+- `countdown?: React.ReactNode`
 - `description?: string | undefined`
 - `descriptionClassName?: string | undefined`
 - `dismissLabel?: string | undefined`
