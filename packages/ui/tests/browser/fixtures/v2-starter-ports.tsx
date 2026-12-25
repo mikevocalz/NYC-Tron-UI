@@ -11,7 +11,7 @@ import { YearGrid, type YearGridStep } from "@nyc-tron/ui/components/forms/YearG
 import { CircularProgress } from "@nyc-tron/ui/components/feedback/CircularProgress";
 import { Timeline } from "@nyc-tron/ui/components/data/Timeline";
 import { Checklist, CheckRow } from "@nyc-tron/ui/components/data/Checklist";
-import { FilterBar, FilterChip } from "@nyc-tron/ui/components/data/FilterBar";
+import { FilterBar, FilterChip, ToggleChip } from "@nyc-tron/ui/components/data/FilterBar";
 import { LinkButton } from "@nyc-tron/ui/components/LinkButton";
 import { Collapsible } from "@nyc-tron/ui/components/layout/Collapsible";
 import { Timestamp } from "@nyc-tron/ui/components/content/Timestamp";
@@ -26,8 +26,9 @@ type Filter = { label: string; value: string };
 const useFixture = create<{
   date?: string; min?: string; max?: string; page: number; pageSize: number; filters: Filter[]; added: number; open: boolean;
   revealed: boolean; note: string; linkPresses: number; submitCount: number; year: number|null; yearStep: YearGridStep;
+  videosOnly: boolean;
 }>(() => ({
-  page: 1, pageSize: 25, added: 0, open: false, revealed: false, note: "", linkPresses: 0, submitCount: 0, year: null, yearStep: "decade",
+  videosOnly: false, page: 1, pageSize: 25, added: 0, open: false, revealed: false, note: "", linkPresses: 0, submitCount: 0, year: null, yearStep: "decade",
   filters: [{ label: "Status", value: "Pending" }, { label: "Region", value: "Brooklyn" }],
 }));
 Object.assign(window, { setCalendarBounds: (min: string, max: string) => useFixture.setState({ min, max }) });
@@ -56,6 +57,7 @@ function Fixture() {
         onRemove={() => useFixture.setState(p => ({ filters: p.filters.filter(x => x !== f) }))}/>)}
     </FilterBar>
     <Text testID="filter-result" {...{className:"text-text"}}>{`${s.filters.length} filters`}</Text>
+    <ToggleChip label="Videos" selected={s.videosOnly} onSelectedChange={videosOnly => useFixture.setState({ videosOnly })} testID="videos-chip"/>
 
     <View style={{ flexDirection: "row", flexWrap: "wrap", gap: 12 }}>
       <LinkButton title="Open orders" href="/v2-starter-ports?orders" testID="link-primary"/>
