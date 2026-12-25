@@ -28,6 +28,8 @@ function loadFor(os) {
   };
   return { ...load(new URL("../../src/components/forms/SettingSwitch.tsx", import.meta.url)), Pressable };
 }
+// Objects built inside the vm context have another realm's prototypes.
+const plain = value => JSON.parse(JSON.stringify(value));
 const key = (k, extra = {}) => {
   const event = { nativeEvent: { key: k, ...extra }, prevented: 0 };
   event.preventDefault = () => { event.prevented++; };
@@ -39,12 +41,12 @@ test("disabled and styled are optional and default to an enabled, styled row", (
   const row = SettingSwitch({ label: "Grid", on: false, onChange: () => {} });
   assert.equal(row.type, Pressable);
   assert.equal(row.props.disabled, false);
-  assert.deepEqual(row.props.accessibilityState, { checked: false, disabled: false });
+  assert.deepEqual(plain(row.props.accessibilityState), { checked: false, disabled: false });
   assert.match(row.props.className, /rounded-control/);
   assert.equal(row.props.accessibilityLabel, "Grid");
   assert.equal(row.props.onKeyDown, undefined, "iOS delivers no key events to a Pressable");
-  const plain = SettingSwitch({ label: "Grid", on: true, onChange: () => {}, styled: false });
-  assert.equal(plain.props.className, undefined);
+  const unstyled = SettingSwitch({ label: "Grid", on: true, onChange: () => {}, styled: false });
+  assert.equal(unstyled.props.className, "", "styled false adds no classes");
 });
 
 test("a label is required", () => {

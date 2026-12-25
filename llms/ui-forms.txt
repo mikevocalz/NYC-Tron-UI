@@ -595,12 +595,13 @@ import { SettingSwitch } from "@nyc-tron/ui/components/forms/SettingSwitch";
 - Platforms: not verified: ios, android, web, macos, windows, visionos, quest, pico
 
 Props:
-- `disabled: boolean` (required)
+- `disabled?: boolean | undefined`
 - `hint?: string | undefined`
 - `label: string` (required)
 - `on: boolean` (required)
 - `onChange: (on: boolean) => void` (required)
-- `styled: boolean` (required)
+- `styled?: boolean | undefined`
+- `testID?: string | undefined`
 
 Example (platform example; runtime verification pending):
 
@@ -611,11 +612,9 @@ import { SettingSwitch as Component } from "@nyc-tron/ui/components/forms/Settin
 
 // Minimal controlled data. Connect callbacks to your app's Zustand store.
 const props = {
-    "disabled": false,
     "label": "Example",
     "on": false,
     "onChange": () => {},
-    "styled": false,
 } satisfies React.ComponentProps<typeof Component>;
 
 export default function Example() {
