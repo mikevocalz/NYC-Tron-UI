@@ -3,6 +3,8 @@ import {Pressable,Text,View,type ViewProps} from "react-native";
 import type {Rect2D} from "../overlays/popover-position.ts";
 import {joinClasses} from "../styles.ts";
 import {MenuButton} from "./MenuButton.tsx";
+// The portable ProgressBar build: this shared file also runs on QNX and Marathon.
+import {KitProgressBar} from "../feedback/ProgressBar.shared.tsx";
 import {
   activityAnnouncement,formatElapsed,formatZoom,progressPercent,selectionSummary,stepZoom,
   type SelectionNoun,type StatusActivity,
@@ -100,12 +102,10 @@ export function StatusBar({
           accessibilityLabel={"Elapsed "+formatElapsed(activity.elapsedMs)}>{formatElapsed(activity.elapsedMs)}</Text>
       </>:activity.kind==="rendering"?<>
         <Text accessibilityLiveRegion="polite" {...{className:text}}>{announcement}</Text>
-        <View accessibilityRole="progressbar" accessibilityLabel={announcement}
-          aria-valuemin={0} aria-valuemax={100} aria-valuenow={percent}
-          {...{className:joinClasses(styled&&"rounded-control border border-border")}} style={{width:96,height:6,overflow:"hidden"}}>
-          {/* The fill is a border so forced-colors mode still shows progress. */}
-          <View {...{className:joinClasses(styled&&"border-accent")}} style={{width:percent===undefined?"35%":`${percent}%`,height:0,borderTopWidth:4}}/>
-        </View>
+        {/* Forced-colors mode drops background fills, so the fill takes the system highlight there. */}
+        <KitProgressBar accessibilityLabel={announcement||"Rendering"} value={percent} indeterminate={percent===undefined}
+          size="sm" unstyled={unstyled} style={{width:96}}
+          fillClassName="forced-colors:forced-color-adjust-none forced-colors:bg-[Highlight]"/>
         {percent!==undefined?<Text {...{className:muted}} style={{fontVariant:["tabular-nums"]}}>{percent}%</Text>:null}
       </>:activity.kind==="error"?<Text accessibilityLiveRegion="polite" {...{className:joinClasses(styled&&"text-danger text-xs")}}
         numberOfLines={2} style={{flexShrink:1}}>{announcement}</Text>

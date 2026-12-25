@@ -54,7 +54,7 @@ add({action:"key",target:"qt-dropdown",key:"End",label:"Dropdown moves to final 
 add({action:"key",target:"qt-dropdown",key:"Enter",label:"Dropdown commits final choice",hidden:"qt-dropdown-list"},()=>state.getState().dropdown==="b");
 
 mount("actions","qt-actions-trigger");
-add({action:"click",target:"qt-actions-trigger",label:"Action menu opens",visible:"qt-actions-surface",focused:"qt-actions-action-save",accessibleTarget:"qt-actions-action-save",accessibleRole:"menuitem",accessibleChecked:true});
+add({action:"click",target:"qt-actions-trigger",label:"Action menu opens",visible:"qt-actions-surface",focused:"qt-actions-surface-item-save",accessibleTarget:"qt-actions-surface-item-save",accessibleRole:"menuitem",accessibleChecked:true});
 add({action:"key",key:"Enter",label:"Action menu selects once",hidden:"qt-actions-surface"},()=>state.getState().actions===1);
 
 mount("slider","qt-slider-track");

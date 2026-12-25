@@ -4,7 +4,8 @@ import { createStore, type StoreApi } from "zustand/vanilla";
 import { useStore } from "zustand";
 import { Button } from "../Button.tsx";
 import { ErrorMessage } from "../feedback/ErrorMessage.tsx";
-import { SettingSwitch } from "../forms/SettingSwitch.tsx";
+// The kit build of Switch: this shared file also runs on QNX and Marathon.
+import { Switch } from "../forms/Switch.kit.tsx";
 import { joinClasses } from "../styles.ts";
 import { useOwnedAction } from "./useOwnedAction.ts";
 import { validateFindResponse, type FindDocument, type FindQuery, type FindResponse, type FindMatch, type ReplaceRequest } from "./find-replace-model.ts";
@@ -59,8 +60,8 @@ export function FindReplaceContent({ document, active = true, onFind, onReplace,
       {...{ className: fieldClass }} style={{ minHeight: 44, padding: 8 }}/>
     <TextInput accessibilityLabel="Replacement text" value={state.replacement} maxLength={4096} editable={!pending} autoCapitalize="none" autoCorrect={false}
       onChangeText={replacement => store.setState({ replacement })} {...{ className: fieldClass }} style={{ minHeight: 44, padding: 8 }}/>
-    <SettingSwitch label="Match case" on={state.caseSensitive} onChange={caseSensitive => store.setState({ caseSensitive })} disabled={pending} styled={styled}/>
-    <SettingSwitch label="Whole words" on={state.wholeWord} onChange={wholeWord => store.setState({ wholeWord })} disabled={pending} styled={styled}/>
+    <Switch label="Match case" value={state.caseSensitive} onValueChange={caseSensitive => store.setState({ caseSensitive })} disabled={pending} unstyled={!styled} style={{ paddingHorizontal: 4 }}/>
+    <Switch label="Whole words" value={state.wholeWord} onValueChange={wholeWord => store.setState({ wholeWord })} disabled={pending} unstyled={!styled} style={{ paddingHorizontal: 4 }}/>
     <Text accessibilityLiveRegion="polite" {...{ className: joinClasses(styled && "text-text-muted") }}>{finder.error ? "Search failed" : searching ? "Finding…" : found ? `${found.total} matches${found.total > found.matches.length ? `; showing first ${found.matches.length}` : ""}` : state.query ? "No search results" : "Enter text to find"}</Text>
     <View style={{ flexDirection: "row", flexWrap: "wrap", gap: 8 }}>
       <Button title="Previous match" disabled={!current || pending} onPress={() => navigate((selected - 1 + found!.matches.length) % found!.matches.length)} unstyled={unstyled}/>

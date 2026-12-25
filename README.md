@@ -9,7 +9,7 @@ and documented platform contracts.** No NYC-MON palette is imposed on consumers.
 
 > **Source version 2.0.0** is pending archive verification and owner approval.
 > Check [GitHub Releases](https://github.com/mikevocalz/NYC-Tron-UI/releases) for published downloads.
-> The latest v1 tag is [v1.0.0-rc.3](https://github.com/mikevocalz/NYC-Tron-UI/tree/v1.0.0-rc.3).
+> Upgrading from a v1 prerelease? Read the [migration guide](docs/MIGRATION.md).
 > The [v2 release](docs/v2/release-archives.md) requires 21 verified archives
 > and SHA256SUMS. Packages ship through GitHub Releases and remain private on npm.
 > The workspace and [native adapter tests](docs/v2/expo59-adapter-qualification.md)
@@ -19,11 +19,13 @@ and documented platform contracts.** No NYC-MON palette is imposed on consumers.
 
 ## Documentation and examples
 
-The [documentation app](website/README.md) builds a page for every exported
-component, with generated props, examples, accessibility notes and platform
-records. Run it locally with `npm --prefix website ci --ignore-scripts`,
-`npm --prefix website run build`, then `npm --prefix website start`. Its
-stability labels follow the owner-confirmed manifest
+[Browse the visual catalog](https://mikevocalz.github.io/NYC-Tron-UI/components/),
+[open Storybook](https://mikevocalz.github.io/NYC-Tron-UI/storybook/) or
+[try the Button playground](https://mikevocalz.github.io/NYC-Tron-UI/components/button/).
+Each page includes example code, props, accessibility notes and platform records.
+See the [documentation build guide](website/README.md) and the
+[on-device Storybook example](examples/storybook-native/README.md).
+Component stability labels follow the owner-confirmed manifest
 ([docs/library/README.md](docs/library/README.md#owner-confirmed-labels)).
 
 ## For AI agents
@@ -31,17 +33,18 @@ stability labels follow the owner-confirmed manifest
 Coding agents should start at [llms.txt](llms.txt), a short index in the
 [llms.txt](https://llmstxt.org/) format that links one text file per component
 group under [llms/](llms/). [llms-full.txt](llms-full.txt) holds every component
-and guide in one file. [registry/components.json](registry/components.json) is
-the machine-readable index (schema: [registry/schema.json](registry/schema.json)):
+and guide in one file. [agent-index/components.json](agent-index/components.json) is
+the machine-readable component index (schema: [agent-index/schema.json](agent-index/schema.json)):
 one item per public component export with its import statement, props summary,
 minimal example, accessibility notes, proposed stability and recorded platform
-status. The registry indexes package imports; it is not a copy-in source
-registry. The agent rules are in
+status. The index lists package imports; it is not the shadcn copy-in
+registry under `r/`. The agent rules are in
 [skills/nyc-tron-ui/SKILL.md](skills/nyc-tron-ui/SKILL.md).
 
-All of these files are generated from `docs/library/components.json` and the
-documentation catalog. After an inventory change, install the docs tooling and
-regenerate them:
+All of these files are generated from `docs/library/components.json`, the
+documentation catalog and the Markdown guides listed in
+[website/guides.mjs](website/guides.mjs). After an inventory or guide change,
+install the docs tooling and regenerate them:
 
 ```sh
 npm --prefix website ci --ignore-scripts
@@ -55,7 +58,7 @@ stale.
 
 The [source registry](r/registry.json) lets an app own a copy of a component.
 For updates through versioned packages, use the release archives instead.
-The [package index](registry/components.json) remains the reference for public
+The [package index](agent-index/components.json) remains the reference for public
 imports and platform evidence.
 
 In a React Native app with TypeScript, Uniwind and the semantic theme configured,
@@ -102,10 +105,9 @@ import { PrecisionScrubber } from "@nyc-tron/ui/components/shell/PrecisionScrubb
 Editor controls such as `WaveformLane` and `NativeSeekBar` moved to
 `@nitro-forge/editor-controls` in [Nitro Forge](https://github.com/mikevocalz/nitro-forge).
 Replace `@nyc-tron/ui/components/forge/<path>` with
-`@nitro-forge/editor-controls/<path>`; [MIGRATION.md](docs/MIGRATION.md#editor-controls-moved-to-nitro-forge-d10)
-lists the three paths that stayed in Tron under `components/shell`. Both
-changes shipped in v1.0.0-rc.3. rc.2 still has the old
-`components/forge/*` paths and not the `components/shell/precision*` ones.
+`@nitro-forge/editor-controls/<path>`. The
+[migration guide](docs/MIGRATION.md#editor-controls-moved-to-nitro-forge-d10)
+lists the three paths that stayed in Tron under `components/shell`.
 
 Pure layout policies are independently importable:
 
@@ -168,8 +170,8 @@ native accessibility, focus/hit geometry, and the OS's essential behaviors.
 The default recipes need the semantic variables listed in
 [Theme tokens](docs/THEME_TOKENS.md), defined for light and dark.
 
-See [Architecture](docs/ARCHITECTURE.md), [Component ownership](docs/COMPONENT_OWNERSHIP.md),
-[Source provenance](THIRD_PARTY_NOTICES.md), [Readiness](docs/ROSTER.md).
+See [Architecture](docs/ARCHITECTURE.md), [Component inventory](docs/library/README.md),
+[Source provenance](THIRD_PARTY_NOTICES.md), [v1 readiness record](docs/ROSTER.md).
 
 ## Responsive data and spreadsheet views
 
@@ -216,17 +218,18 @@ https://github.com/mikevocalz/NYC-Tron-UI/releases/download/v<version>/nyc-tron-
 ```
 
 `<name>` is the package name without the `@nyc-tron/` scope, for example
-`nyc-tron-reserved-regions-1.0.0.tgz` and
-`nyc-tron-windows-fluent-fabric-1.0.0.tgz`.
+`nyc-tron-reserved-regions-2.0.0.tgz` and
+`nyc-tron-windows-fluent-fabric-2.0.0.tgz`. The
+[release archive inventory](docs/v2/release-archives.md) lists all 21 archives.
 
-For a published v1.0.0 release (these candidate URLs become usable after release):
+For 2.0.0 (the URLs work once the v2.0.0 release is published):
 
 ```json
 {
   "dependencies": {
-    "@nyc-tron/core": "https://github.com/mikevocalz/NYC-Tron-UI/releases/download/v1.0.0/nyc-tron-core-1.0.0.tgz",
-    "@nyc-tron/ui": "https://github.com/mikevocalz/NYC-Tron-UI/releases/download/v1.0.0/nyc-tron-ui-1.0.0.tgz",
-    "@nyc-tron/panes": "https://github.com/mikevocalz/NYC-Tron-UI/releases/download/v1.0.0/nyc-tron-panes-1.0.0.tgz"
+    "@nyc-tron/core": "https://github.com/mikevocalz/NYC-Tron-UI/releases/download/v2.0.0/nyc-tron-core-2.0.0.tgz",
+    "@nyc-tron/ui": "https://github.com/mikevocalz/NYC-Tron-UI/releases/download/v2.0.0/nyc-tron-ui-2.0.0.tgz",
+    "@nyc-tron/panes": "https://github.com/mikevocalz/NYC-Tron-UI/releases/download/v2.0.0/nyc-tron-panes-2.0.0.tgz"
   }
 }
 ```
@@ -251,7 +254,7 @@ To check the tarballs before pinning them, download them with the release's
 `SHA256SUMS` and verify:
 
 ```sh
-gh release download v1.0.0 --repo mikevocalz/NYC-Tron-UI \
+gh release download v2.0.0 --repo mikevocalz/NYC-Tron-UI \
   -p SHA256SUMS -p 'nyc-tron-core-*.tgz' -p 'nyc-tron-ui-*.tgz'
 shasum -a 256 -c SHA256SUMS --ignore-missing
 ```
@@ -260,7 +263,7 @@ shasum -a 256 -c SHA256SUMS --ignore-missing
 tarball's integrity hash in the lockfile on first install, so later installs
 fail if a release asset changes.
 
-Upgrading from `v0.1.0-alpha.4`: see [Migration](docs/MIGRATION.md).
+Upgrading from v1.0.0-rc.3 or `v0.1.0-alpha.4`: see [Migration](docs/MIGRATION.md).
 
 App icons and launcher names: [App identity](docs/APP_IDENTITY.md) covers the
 icon tool and the launcher label check you can run on your own app config.
@@ -351,7 +354,7 @@ and header; [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) lists them, and
 upstream license texts ship with the affected package under `licenses/` or
 `third-party/`, as listed by its manifest.
 
-`@nyc-tron/platform-services` depends on `mediabunny` 1.65.2, unmodified,
+`@nyc-tron/platform-services` depends on `mediabunny` 1.66.8, unmodified,
 which is MPL-2.0. Its license text ships at
 `packages/platform-services/third-party/mediabunny/LICENSE`, and
 THIRD_PARTY_NOTICES.md gives the source location. An app that distributes
@@ -359,16 +362,16 @@ Mediabunny code must retain its notices and source-availability statement. The o
 this satisfies MPL-2.0 for tarball distribution is a release gate in
 [v1.0.0 decisions](docs/V1_DECISIONS.md) D2.
 
-Maintainers: `pnpm pack:release` builds and packs the fourteen workspace
-packages into `release-packs/`. The release workflow retains the two additional
-Windows Fabric and AppKit archives installed by their native acceptance jobs,
-for sixteen archives total. It waits for the source, browser, installed-tarball
-consumer, iOS/Android native, desktop and reference-flow gates at the same
-candidate, refuses mismatched versions, and never replaces an existing release.
-Complete the recorded conditions in [v1.0.0 decisions](docs/V1_DECISIONS.md)
-before tagging or running the release workflow.
-The [rc.2 checklist](docs/completion/reports/RC2-RELEASE-CHECKLIST.md) records
-the preparation, remaining checks and rollback conditions for that candidate.
+Maintainers: `pnpm pack:release` builds and packs the workspace packages into
+`release-packs/`. The release workflow assembles the 21 archives listed in the
+[release archive inventory](docs/v2/release-archives.md): freshly packed
+workspace archives, the core and UI archives installed by the kitchen-sink job,
+and the Windows Fabric and AppKit archives installed by their native acceptance
+jobs. It waits for the source, browser, installed-tarball consumer, iOS/Android
+native, desktop and reference-flow gates at the same candidate, refuses
+mismatched versions, and never replaces an existing release. Complete the
+recorded conditions in [v1.0.0 decisions](docs/V1_DECISIONS.md) before tagging
+or running the release workflow.
 
 ## Development
 
@@ -387,7 +390,7 @@ reachable public declaration graph, packs the workspace packages, and checks
 the tarball contents. Intentional API changes require an explicit, reviewed
 snapshot update; the normal check never rewrites a baseline. Commands for both
 the workspace and isolated Windows snapshots are in
-[release-gate evidence](docs/completion/reports/V1-RELEASE-GATES.md#public-api-gate).
+[release-gate evidence](internal/completion/reports/V1-RELEASE-GATES.md#public-api-gate).
 
 The installed-consumer workflow also exercises real React Native Web against
 freshly installed archives. Native compile and runtime evidence is tracked

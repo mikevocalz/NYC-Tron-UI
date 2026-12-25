@@ -80,7 +80,7 @@ import { FRAME_RATES } from '@nitro-forge/editor-controls/timebase';
 <WaveformLane peaks={actualPeaks} barClassName="bg-accent" />
 ```
 
-NativeSeekBar requires the *optional* `@expo/ui` Expo SDK 58 adapter; it
+NativeSeekBar requires the *optional* `@expo/ui` Expo SDK 59 adapter; it
 is not available on an unverified Windows / Spark desktop host. `actualPeaks`
 must be produced by an audio analyzer; the component does not synthesize them.
 

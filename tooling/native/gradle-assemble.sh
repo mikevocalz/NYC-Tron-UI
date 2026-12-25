@@ -10,15 +10,80 @@ cleanup() {
 }
 trap cleanup EXIT
 
+# Several Gradle tasks can report the same failed download. Require every
+# failure block to end in the same redirected GET and TLS disconnect.
+only_react_aar_disconnect() {
+  awk '
+    BEGIN {
+      file = "react-android-0.89.1-release.aar"
+      artifact = file " (com.facebook.react:react-android:0.89.1)"
+      path = "/maven2/com/facebook/react/react-android/0.89.1/" file
+    }
+    /^FAILURE:/ {
+      if (expected) exit 1
+      if ($0 == "FAILURE: Build failed with an exception.") expected = 1
+      else if (/^FAILURE: Build completed with [1-9][0-9]* failures\.$/ && $5 > 1) expected = $5
+      else exit 1
+      next
+    }
+    /^[0-9]+: Task failed with an exception\.$/ {
+      if (step || numbered >= expected || numbered != complete || expected <= 1 || $1 != (complete + 1) ":") exit 1
+      numbered++
+      next
+    }
+    /^\* What went wrong:$/ {
+      if (step || complete >= expected || (expected > 1 && numbered != complete + 1)) exit 1
+      step = 1
+      next
+    }
+    /^BUILD / {
+      if (finished || !expected || step || complete != expected || !/^BUILD FAILED in ([0-9]+[hm] )*[0-9]+(ms|s)$/) exit 1
+      finished = 1
+      next
+    }
+    step && NF {
+      sub(/^ +/, "")
+      if (step == 1 && /^Execution failed for task /) step++
+      else if (step == 2 && /^> Error while evaluating property /) next
+      else if (step == 2 && /^> Could not resolve all files for configuration .*:releaseCompileClasspath\047\.$/) step++
+      else if (step == 3 && index($0, "> Failed to transform " artifact " to match attributes ") == 1) step++
+      else if (step == 4 && $0 == "> Could not download " artifact) step++
+      else if (step == 5 && $0 == "> Could not get resource \047https://repo.maven.apache.org" path "\047.") step++
+      else if (step == 6 && $0 == "> Could not GET \047https://repo.reactnative.dev" path "\047.") step++
+      else if (step == 7 && $0 == "> Remote host terminated the handshake") step++
+      else if (step == 8 && $0 == "* Try:") { step = 0; complete++ }
+      else exit 1
+    }
+    END { if (!finished) exit 1 }
+  ' "$tmp/log"
+}
+
+gradle_attempt() {
+  local status
+  if ./gradlew "$@" 2>&1 | tee "$tmp/log"; then
+    return 0
+  else
+    status=$?
+  fi
+  if [[ "$status" == 1 && "$1" == assembleRelease ]] && only_react_aar_disconnect; then
+    echo 'React Native release AAR download disconnected. Retrying the same Gradle build once in 20s.' >&2
+    sleep 20
+    # Keep any active mirror and toolchain settings. Reject further recovery.
+    ./gradlew "$@"
+    exit $?
+  fi
+  return "$status"
+}
+
 # A resolved Kotlin plugin can still fail on a transitive dependency. Preserve
 # the original Gradle arguments and any active recovery script on this retry.
 run_gradle() {
   local status
   if [[ -f "$tmp/central.gradle" ]]; then
-    ./gradlew "$@" --init-script "$tmp/central.gradle" 2>&1 | tee "$tmp/log"
+    gradle_attempt "$@" --init-script "$tmp/central.gradle"
     return $?
   fi
-  if ./gradlew "$@" 2>&1 | tee "$tmp/log"; then
+  if gradle_attempt "$@"; then
     return 0
   else
     status=$?
@@ -111,6 +176,44 @@ gradle.beforeSettings { settings ->
           filter.includeVersion('com.squareup', 'javapoet', '1.13.0')
           filter.includeVersion('org.sonatype.oss', 'oss-parent', '7')
           filter.includeVersion('org.sonatype.oss', 'oss-parent', '9')
+          // The Worklets buildscript inherits this plugin repository list.
+          // Keep the Spotless marker on the Portal. Its dependencies redirect
+          // to Central, including JGit and Commons parent POMs.
+          def worklets = new File(settings.settingsDir.parentFile, 'node_modules/react-native-worklets/android/build.gradle.kts')
+          if (worklets.isFile() && worklets.getText('UTF-8').contains('id("com.diffplug.spotless") version "8.1.0"')) {
+            filter.includeVersion('com.diffplug.durian', 'durian-collect', '1.2.0')
+            filter.includeVersion('com.diffplug.durian', 'durian-core', '1.2.0')
+            filter.includeVersion('com.diffplug.durian', 'durian-io', '1.2.0')
+            filter.includeVersion('com.diffplug.durian', 'durian-swt.os', '4.3.0')
+            filter.includeVersion('com.diffplug.spotless', 'spotless-lib', '4.1.0')
+            filter.includeVersion('com.diffplug.spotless', 'spotless-lib-extra', '4.1.0')
+            filter.includeVersion('com.diffplug.spotless', 'spotless-plugin-gradle', '8.1.0')
+            filter.includeVersion('com.googlecode.concurrent-trees', 'concurrent-trees', '2.6.1')
+            filter.includeVersion('com.googlecode.javaewah', 'JavaEWAH', '1.2.3')
+            filter.includeVersion('com.squareup.okhttp3', 'okhttp', '4.12.0')
+            filter.includeVersion('com.squareup.okio', 'okio', '3.6.0')
+            filter.includeVersion('com.squareup.okio', 'okio-jvm', '3.6.0')
+            filter.includeVersion('commons-codec', 'commons-codec', '1.19.0')
+            filter.includeVersion('dev.equo.ide', 'solstice', '1.8.1')
+            filter.includeVersion('org.apache', 'apache', '35')
+            filter.includeVersion('org.apache.commons', 'commons-parent', '85')
+            filter.includeVersion('org.eclipse.jgit', 'org.eclipse.jgit', '7.4.0.202509020913-r')
+            filter.includeVersion('org.eclipse.jgit', 'org.eclipse.jgit-parent', '7.4.0.202509020913-r')
+            filter.includeVersion('org.eclipse.platform', 'org.eclipse.osgi', '3.23.200')
+            filter.includeVersion('org.jetbrains.kotlin', 'kotlin-stdlib', '1.8.21')
+            filter.includeVersion('org.jetbrains.kotlin', 'kotlin-stdlib', '1.9.10')
+            filter.includeVersion('org.jetbrains.kotlin', 'kotlin-stdlib', '2.3.0')
+            filter.includeVersion('org.jetbrains.kotlin', 'kotlin-stdlib-common', '1.9.10')
+            filter.includeVersion('org.jetbrains.kotlin', 'kotlin-stdlib-jdk7', '1.8.21')
+            filter.includeVersion('org.jetbrains.kotlin', 'kotlin-stdlib-jdk7', '1.9.10')
+            filter.includeVersion('org.jetbrains.kotlin', 'kotlin-stdlib-jdk8', '1.8.21')
+            filter.includeVersion('org.jetbrains.kotlin', 'kotlin-stdlib-jdk8', '1.9.10')
+            filter.includeVersion('org.junit', 'junit-bom', '5.13.1')
+            filter.includeVersion('org.slf4j', 'slf4j-api', '1.7.36')
+            filter.includeVersion('org.slf4j', 'slf4j-parent', '1.7.36')
+            filter.includeVersion('org.sonatype.oss', 'oss-parent', '5')
+            filter.includeVersion('org.tukaani', 'xz', '1.9')
+          }
         }
       }
       settings.pluginManagement.repositories.gradlePluginPortal()
@@ -135,7 +238,7 @@ gradle.beforeProject { project ->
   mirrorCentral(project.repositories)
 }
 EOF
-  ./gradlew "$@" --init-script "$tmp/central.gradle" 2>&1 | tee "$tmp/log"
+  gradle_attempt "$@" --init-script "$tmp/central.gradle"
 }
 
 # Maven Central can temporarily fail to serve the Kotlin plugin marker.
@@ -239,7 +342,7 @@ if ! grep -Fq "could not resolve plugin artifact '$plugin:$plugin.gradle.plugin:
   exit "$status"
 fi
 
-# Limit the fallback to the exact RN 0.88.1 / 0.89.0 settings in disposable
+# Limit the fallback to the exact RN 0.89.1 settings in disposable
 # consumers. Keep the tested archives, repositories and toolchain checks intact.
 settings="$(cd .. && pwd -P)/node_modules/@react-native/gradle-plugin/settings.gradle.kts"
 if [[ -n "${RUNNER_TEMP:-}" && "$settings" == "$RUNNER_TEMP/"* &&

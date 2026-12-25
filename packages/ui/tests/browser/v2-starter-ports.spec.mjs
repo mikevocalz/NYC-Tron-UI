@@ -247,6 +247,7 @@ test("Image and Photo reserve layout and expose meaningful or decorative semanti
   expect(box?.height).toBeCloseTo(90);
   await expect(page.getByRole("img",{name:"Unavailable swatch"}).getByText("Preview unavailable")).toBeVisible();
   await expect(page.getByTestId("decorative-image")).toHaveAttribute("aria-hidden","true");
+  await expect(photo.locator("img")).toHaveAttribute("data-nimg","fill");
   await expect(photo.locator("img")).toHaveJSProperty("naturalWidth",1);
 });
 

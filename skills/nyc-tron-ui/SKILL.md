@@ -14,16 +14,18 @@ tarballs, not npm.
 
 ## Read first
 
-Read only what the task needs. Do not load the whole corpus.
+Search [component imports](references/components.md) for an export ID or symbol.
+Each row gives the preferred import and links to the relevant group reference.
+Read only the group you need.
 
 1. `llms.txt` at the repository root: rules plus one link per component group.
 2. One group file under `llms/` (for example `llms/ui-forms.txt`): import,
    props, minimal example, accessibility notes, stability proposal and
    platform statuses for each component in that group.
-3. `registry/components.json` when you need data rather than prose. Look an
+3. `agent-index/components.json` when you need data rather than prose. Look an
    export up by `symbol`, `importPath` or `id`; the shape is in
-   `registry/schema.json`. For example:
-   `jq '.items[] | select(.symbol == "TextField" and .preferred)' registry/components.json`
+   `agent-index/schema.json`. For example:
+   `jq '.items[] | select(.symbol == "TextField" and .preferred)' agent-index/components.json`
 4. `llms/guides.txt` for installation, theming, platform support, migration
    and versioning.
 
@@ -153,6 +155,6 @@ not imply matching native and web behavior or tested accessibility.
 
 1. Typecheck the app (`tsc --noEmit` or the project script) and run its tests.
 2. Check that every new import is a subpath import that exists in
-   `registry/components.json`.
+   `agent-index/components.json`.
 3. Report the commands you ran with their results, and list anything you could
    not verify, such as a device or screen-reader run.

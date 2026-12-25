@@ -32,7 +32,7 @@ export default function App() {
           <TextField id="workspace-name" testID="qnx-name" label="Workspace name"
             value={draft} onChangeText={value => useWorkspace.setState({ draft: value })}
             style={{ minHeight: 44, color: colors.text, backgroundColor: colors.surfaceSunken }}
-            errorText={next ? undefined : "Enter a workspace name."}
+            error={next ? undefined : "Enter a workspace name."}
             returnKeyType="done" onSubmitEditing={apply} />
           <Switch testID="qnx-show-name" label="Show name in header" animationMs={0}
             value={showName} onValueChange={value => useWorkspace.setState({ showName: value })} />

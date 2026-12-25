@@ -29,7 +29,8 @@ test("Chromium jobs install dependency packages on a supported Ubuntu image", ()
 
   // Keep both the public consumer gate and the release documentation check
   // in the test even if workflow syntax changes or one installer is removed.
-  assert.ok(consumers.includes("ui-browser.yml#packed-candidate"));
+  assert.ok(consumers.includes("browser.yml#chromium"));
+  assert.ok(consumers.includes("browser.yml#packed-candidate"));
   assert.ok(consumers.includes("release-consumer.yml#consumer"));
   assert.ok(consumers.includes("release.yml#release"));
 });

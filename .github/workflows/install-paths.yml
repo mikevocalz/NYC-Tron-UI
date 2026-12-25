@@ -22,6 +22,8 @@ on:
     paths:
       - 'tooling/install-paths/**'
       - '.github/workflows/install-paths.yml'
+      - '.github/actions/android-gradle-home/**'
+      - 'tooling/native/ci-gradle/**'
   workflow_dispatch:
     inputs:
       release:
@@ -103,7 +105,7 @@ jobs:
         run: |
           mkdir -p "$RUNNER_TEMP/web-tools" && cd "$RUNNER_TEMP/web-tools"
           npm init -y >/dev/null
-          npm install --no-audit --no-fund playwright@1.65.0 serve-handler@6.1.6
+          npm install --no-audit --no-fund playwright@1.66.1 serve-handler@6.1.6
           bash "$GITHUB_WORKSPACE/packages/ui/tests/browser/install-chromium.sh"
           cd "$GITHUB_WORKSPACE"
           web="$RUNNER_TEMP/ip/web"; [ -d "$web/client" ] && web="$web/client"
@@ -221,10 +223,15 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '24.19.0'
-      - uses: actions/setup-java@v4
+      - uses: actions/setup-java@v6
         with:
           distribution: temurin
           java-version: '17'
+      - name: Restore the CI Gradle home
+        uses: ./.github/actions/android-gradle-home
+        with:
+          mode: restore
+          cache-key: install-paths-android-${{ matrix.path }}
       - uses: actions/download-artifact@v4
         with:
           name: install-path-packs
@@ -240,7 +247,12 @@ jobs:
         run: npx --no-install expo prebuild --platform android --non-interactive
       - name: Build a release APK (JavaScript embedded, debug-signed by the template)
         working-directory: ${{ runner.temp }}/ip/app/android
-        run: ./gradlew assembleRelease --no-daemon -PreactNativeArchitectures=x86_64
+        run: bash "$GITHUB_WORKSPACE/tooling/native/gradle-assemble.sh" assembleRelease --no-daemon -PreactNativeArchitectures=x86_64
+      - name: Save the Gradle module cache
+        uses: ./.github/actions/android-gradle-home
+        with:
+          mode: save
+          cache-key: install-paths-android-${{ matrix.path }}
       - name: Enable KVM
         run: |
           echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules

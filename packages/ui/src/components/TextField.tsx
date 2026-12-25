@@ -1,11 +1,18 @@
 import type { ComponentRef, ReactNode, Ref } from 'react';
 import { Platform, TextInput, Text, View, type TextInputProps } from 'react-native';
 import { joinClasses } from './styles.ts';
+import { HelperText, Label } from './forms/Field.tsx';
 /** NYC-Tron semantic native text input. App colors/radii are theme-owned. */
 export interface TextFieldProps extends TextInputProps {
   id: string;
   label: string;
+  /** Help text that stays visible under the input: a format, a limit or a consequence. */
+  description?: string;
+  /** What is wrong and how to fix it. Shown instead of the description and announced. */
+  error?: string;
+  /** @deprecated Use `description`, the name Field, Select and OptionPicker share. */
   helperText?: string;
+  /** @deprecated Use `error`, the name Field, Select and OptionPicker share. */
   errorText?: string;
   startAdornment?: ReactNode;
   /** Applied to the TextInput, alongside style and testID. */
@@ -17,10 +24,22 @@ export interface TextFieldProps extends TextInputProps {
   /** Forwarded to the TextInput (React 19 ref-as-prop), for focus management. */
   ref?: Ref<ComponentRef<typeof TextInput>>;
 }
+/**
+ * Labelled text input built on Field's `Label` and `HelperText`. The label is
+ * the input's name through `aria-labelledby`; the description, or the error
+ * while there is one, describes it through `aria-describedby` on web and
+ * `accessibilityHint` on native.
+ *
+ * The error keeps TextField's own announced text (no drawn mark), so the
+ * output of this stable component does not change; `Field` with
+ * `HelperText tone="error"` draws the mark.
+ */
 export function TextField({
- id,label,helperText,errorText,startAdornment,className,inputClassName,
+ id,label,description:descriptionProp,error:errorProp,helperText,errorText,startAdornment,className,inputClassName,
  labelClassName,editable=true,unstyled=false,...props
 }:TextFieldProps) {
+ const description=descriptionProp??helperText;
+ const error=errorProp??errorText;
  const styled=!unstyled;
  const callerLabel=props['aria-label']??props.accessibilityLabel;
  // A generated label reference would take precedence over the caller's name.
@@ -30,18 +49,16 @@ export function TextField({
  const callerDescription=web&&'aria-describedby' in props&&typeof props['aria-describedby']==='string'
    ?props['aria-describedby'].trim().split(/\s+/):[];
  // Preserve caller descriptions and keep a visible validation error associated.
- const descriptionID=errorText||(!hintID&&helperText)?id+'-description':undefined;
+ const descriptionID=error||(!hintID&&description)?id+'-description':undefined;
  const descriptionIDs=web?[...new Set([...callerDescription,hintID,descriptionID].filter(Boolean))].join(' '):undefined;
  return (
   <View {...{className:'gap-2'}}>
-   <Text nativeID={id+'-label'} {...{className:joinClasses(styled&&'text-sm font-semibold text-text',labelClassName)}}>
-    {label}
-   </Text>
+   <Label nativeID={id+'-label'} unstyled={unstyled} className={labelClassName}>{label}</Label>
    {/* One border color at a time: border-border and border-danger together
        resolve by stylesheet order, not by intent. */}
    <View {...{className:joinClasses('min-h-12 flex-row items-center gap-2',
      styled&&'rounded-control border bg-surface-sunken px-3',
-     styled&&(errorText?'border-danger':'border-border'),
+     styled&&(error?'border-danger':'border-border'),
      styled&&!editable&&'opacity-50')}}>
     {startAdornment ?? null}
     <TextInput
@@ -49,18 +66,18 @@ export function TextField({
      editable={editable}
      accessibilityLabel={callerLabel??label}
      accessibilityLabelledBy={labelledBy}
-     accessibilityHint={props.accessibilityHint??errorText??helperText}
+     accessibilityHint={props.accessibilityHint??error??description}
      accessibilityState={{...props.accessibilityState,disabled:!editable}}
      aria-disabled={!editable}
      {...(web ? {
        'aria-describedby': descriptionIDs||undefined,
-       'aria-invalid': !!errorText,
+       'aria-invalid': !!error,
      } : {})}
      {...{className:joinClasses('flex-1 min-h-11',styled&&'text-base text-text',className,inputClassName)}}
     />
    </View>
-   {errorText ? <Text nativeID={id+'-description'} accessibilityRole="alert" accessibilityLiveRegion="polite" {...{className:joinClasses(styled&&'text-sm text-danger')}}>{errorText}</Text>
-   : helperText ? <Text nativeID={id+'-description'} {...{className:joinClasses(styled&&'text-sm text-text-muted')}}>{helperText}</Text> : null}
+   {error ? <Text nativeID={id+'-description'} accessibilityRole="alert" accessibilityLiveRegion="polite" {...{className:joinClasses(styled&&'text-sm text-danger')}}>{error}</Text>
+   : description ? <HelperText nativeID={id+'-description'} unstyled={unstyled}>{description}</HelperText> : null}
    {hintID ? <Text nativeID={hintID} style={{display:'none'}}>{props.accessibilityHint}</Text> : null}
   </View>
  );

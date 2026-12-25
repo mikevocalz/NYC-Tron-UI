@@ -50,19 +50,19 @@
   "inputs": [
     {
       "path": "docs/api-signatures.json",
-      "sha256": "b1a1468db53303c4339303d2483a4a24c860ac259f064e49c6ac2b3904734e8d"
+      "sha256": "25c356710df6a3e4a33aa1d692055876c852a188eb22a3224a6b89c29814965d"
     },
     {
       "path": "docs/api-signatures-windows.json",
-      "sha256": "6bec921c5ff011bfb1198004ee33fd8ae640f9a8601c769d0259908643bb98c0"
+      "sha256": "e84b0c59f79da88d1e9a9c5049f3723a02532d61006566bac338e903bbb64a1e"
     },
     {
       "path": "docs/api-signatures-macos.json",
-      "sha256": "4f63b57f290faed83d49001a1cd6402fbd3163912faaaf5cadc8fa2caecafe2c"
+      "sha256": "6b32e665cc9012719a0f5b9d2c8a2530a9ebb6d0a8543945e3d441dbc2159ad2"
     },
     {
       "path": "docs/api-surface.json",
-      "sha256": "78d0a63912d20403711ece331fc82f307f7227aeaf04c0c771b9a2afdd9cf45e"
+      "sha256": "f467061d6de67b9e8f88486635b7bdaa830f7ecab526b8db4491d0abf2bd03b5"
     },
     {
       "path": "docs/desktop-support.json",
@@ -71,11 +71,11 @@
   ],
   "summary": {
     "packageCount": 21,
-    "publicSymbolExportCount": 1899,
-    "componentCount": 217,
-    "declarationIdentityCount": 195,
+    "publicSymbolExportCount": 1969,
+    "componentCount": 221,
+    "declarationIdentityCount": 197,
     "proposedStable": 10,
-    "proposedPreview": 207,
+    "proposedPreview": 211,
     "proposedStableIdentityCount": 5
   },
   "packages": [
@@ -87,14 +87,14 @@
     },
     {
       "package": "@nyc-tron/core",
-      "exportCount": 15,
+      "exportCount": 16,
       "componentExposureCount": 0,
       "snapshot": "docs/api-signatures.json"
     },
     {
       "package": "@nyc-tron/expo-controls",
-      "exportCount": 13,
-      "componentExposureCount": 13,
+      "exportCount": 14,
+      "componentExposureCount": 15,
       "snapshot": "docs/api-signatures.json"
     },
     {
@@ -189,8 +189,8 @@
     },
     {
       "package": "@nyc-tron/ui",
-      "exportCount": 169,
-      "componentExposureCount": 156,
+      "exportCount": 171,
+      "componentExposureCount": 158,
       "snapshot": "docs/api-signatures.json"
     },
     {
@@ -214,10 +214,10 @@
       "subpath": ".",
       "symbol": "NativeDropdown",
       "category": "general components",
-      "stability": "preview",
+      "stability": "stable",
       "proposedStability": "preview",
       "ownerConfirmation": "confirmed",
-      "stabilityReason": "Shipped public component proposed as preview until its individual library evidence packet and owner-confirmed semver promise are complete.",
+      "stabilityReason": "The declared API follows semantic versioning. Platform support requires separate release evidence.",
       "declarationIdentities": [
         "@nyc-tron/expo-controls/dist/components/NativeDropdown.d.ts#NativeDropdown"
       ],
@@ -272,10 +272,10 @@
       "subpath": "./CalendarDatePicker",
       "symbol": "CalendarDatePicker",
       "category": "general components",
-      "stability": "preview",
+      "stability": "stable",
       "proposedStability": "preview",
       "ownerConfirmation": "confirmed",
-      "stabilityReason": "v2-only export starts in preview under the v2 completion brief.",
+      "stabilityReason": "The declared API follows semantic versioning. Platform support requires separate release evidence.",
       "declarationIdentities": [
         "@nyc-tron/expo-controls/dist/components/CalendarDatePicker.web.d.ts#CalendarDatePicker"
       ],
@@ -328,10 +328,10 @@
       "subpath": "./CalendarDatePicker",
       "symbol": "CalendarTimePicker",
       "category": "general components",
-      "stability": "preview",
+      "stability": "stable",
       "proposedStability": "preview",
       "ownerConfirmation": "confirmed",
-      "stabilityReason": "v2-only export starts in preview under the v2 completion brief.",
+      "stabilityReason": "The declared API follows semantic versioning. Platform support requires separate release evidence.",
       "declarationIdentities": [
         "@nyc-tron/expo-controls/dist/components/CalendarDatePicker.web.d.ts#CalendarTimePicker"
       ],
@@ -384,10 +384,10 @@
       "subpath": "./CalendarDateRangePicker",
       "symbol": "CalendarDateRangePicker",
       "category": "general components",
-      "stability": "preview",
+      "stability": "stable",
       "proposedStability": "preview",
       "ownerConfirmation": "confirmed",
-      "stabilityReason": "v2-only export starts in preview under the v2 completion brief.",
+      "stabilityReason": "The declared API follows semantic versioning. Platform support requires separate release evidence.",
       "declarationIdentities": [
         "@nyc-tron/expo-controls/dist/components/CalendarDateRangePicker.web.d.ts#CalendarDateRangePicker"
       ],
@@ -440,10 +440,10 @@
       "subpath": "./ContextMenu",
       "symbol": "ContextMenu",
       "category": "general components",
-      "stability": "preview",
+      "stability": "stable",
       "proposedStability": "preview",
       "ownerConfirmation": "confirmed",
-      "stabilityReason": "Shipped public component proposed as preview until its individual library evidence packet and owner-confirmed semver promise are complete.",
+      "stabilityReason": "The declared API follows semantic versioning. Platform support requires separate release evidence.",
       "declarationIdentities": [
         "@nyc-tron/expo-controls/dist/components/ContextMenu.web.d.ts#ContextMenu"
       ],
@@ -490,16 +490,74 @@
       ]
     },
     {
+      "id": "@nyc-tron/expo-controls/ContextMenu#NativeContextMenu",
+      "package": "@nyc-tron/expo-controls",
+      "importPath": "@nyc-tron/expo-controls/ContextMenu",
+      "subpath": "./ContextMenu",
+      "symbol": "NativeContextMenu",
+      "category": "general components",
+      "stability": "stable",
+      "proposedStability": "preview",
+      "ownerConfirmation": "confirmed",
+      "stabilityReason": "The declared API follows semantic versioning. Platform support requires separate release evidence.",
+      "declarationIdentities": [
+        "@nyc-tron/expo-controls/dist/components/NativeContextMenu.web.d.ts#NativeContextMenu"
+      ],
+      "variants": [
+        {
+          "target": "./dist/components/ContextMenu.web.d.ts",
+          "snapshot": "docs/api-signatures.json",
+          "declarationIdentity": "@nyc-tron/expo-controls/dist/components/NativeContextMenu.web.d.ts#NativeContextMenu"
+        }
+      ],
+      "aliases": [
+        "@nyc-tron/expo-controls/NativeContextMenu#NativeContextMenu"
+      ],
+      "platforms": {
+        "ios": {
+          "status": "not verified"
+        },
+        "android": {
+          "status": "not verified"
+        },
+        "web": {
+          "status": "not verified"
+        },
+        "macos": {
+          "status": "not verified"
+        },
+        "windows": {
+          "status": "not verified"
+        },
+        "visionos": {
+          "status": "not verified"
+        },
+        "quest": {
+          "status": "not verified"
+        },
+        "pico": {
+          "status": "not verified"
+        }
+      },
+      "evidence": [
+        {
+          "path": "docs/api-signatures.json",
+          "declaration": "@nyc-tron/expo-controls/dist/components/NativeContextMenu.web.d.ts#NativeContextMenu",
+          "kind": "public declaration snapshot; not runtime acceptance"
+        }
+      ]
+    },
+    {
       "id": "@nyc-tron/expo-controls/FindReplacePopover#FindReplacePopover",
       "package": "@nyc-tron/expo-controls",
       "importPath": "@nyc-tron/expo-controls/FindReplacePopover",
       "subpath": "./FindReplacePopover",
       "symbol": "FindReplacePopover",
       "category": "general components",
-      "stability": "preview",
+      "stability": "stable",
       "proposedStability": "preview",
       "ownerConfirmation": "confirmed",
-      "stabilityReason": "Shipped public component proposed as preview until its individual library evidence packet and owner-confirmed semver promise are complete.",
+      "stabilityReason": "The declared API follows semantic versioning. Platform support requires separate release evidence.",
       "declarationIdentities": [
         "@nyc-tron/ui/dist/components/shell/FindReplacePopover.d.ts#FindReplacePopover"
       ],
@@ -554,10 +612,10 @@
       "subpath": "./NativeActionMenu",
       "symbol": "NativeActionMenu",
       "category": "general components",
-      "stability": "preview",
+      "stability": "stable",
       "proposedStability": "preview",
       "ownerConfirmation": "confirmed",
-      "stabilityReason": "Shipped public component proposed as preview until its individual library evidence packet and owner-confirmed semver promise are complete.",
+      "stabilityReason": "The declared API follows semantic versioning. Platform support requires separate release evidence.",
       "declarationIdentities": [
         "@nyc-tron/expo-controls/dist/components/NativeActionMenu.web.d.ts#NativeActionMenu"
       ],
@@ -604,16 +662,74 @@
       ]
     },
     {
+      "id": "@nyc-tron/expo-controls/NativeContextMenu#NativeContextMenu",
+      "package": "@nyc-tron/expo-controls",
+      "importPath": "@nyc-tron/expo-controls/NativeContextMenu",
+      "subpath": "./NativeContextMenu",
+      "symbol": "NativeContextMenu",
+      "category": "general components",
+      "stability": "stable",
+      "proposedStability": "preview",
+      "ownerConfirmation": "confirmed",
+      "stabilityReason": "The declared API follows semantic versioning. Platform support requires separate release evidence.",
+      "declarationIdentities": [
+        "@nyc-tron/expo-controls/dist/components/NativeContextMenu.web.d.ts#NativeContextMenu"
+      ],
+      "variants": [
+        {
+          "target": "./dist/components/NativeContextMenu.web.d.ts",
+          "snapshot": "docs/api-signatures.json",
+          "declarationIdentity": "@nyc-tron/expo-controls/dist/components/NativeContextMenu.web.d.ts#NativeContextMenu"
+        }
+      ],
+      "aliases": [
+        "@nyc-tron/expo-controls/ContextMenu#NativeContextMenu"
+      ],
+      "platforms": {
+        "ios": {
+          "status": "not verified"
+        },
+        "android": {
+          "status": "not verified"
+        },
+        "web": {
+          "status": "not verified"
+        },
+        "macos": {
+          "status": "not verified"
+        },
+        "windows": {
+          "status": "not verified"
+        },
+        "visionos": {
+          "status": "not verified"
+        },
+        "quest": {
+          "status": "not verified"
+        },
+        "pico": {
+          "status": "not verified"
+        }
+      },
+      "evidence": [
+        {
+          "path": "docs/api-signatures.json",
+          "declaration": "@nyc-tron/expo-controls/dist/components/NativeContextMenu.web.d.ts#NativeContextMenu",
+          "kind": "public declaration snapshot; not runtime acceptance"
+        }
+      ]
+    },
+    {
       "id": "@nyc-tron/expo-controls/NativeDropdown#NativeDropdown",
       "package": "@nyc-tron/expo-controls",
       "importPath": "@nyc-tron/expo-controls/NativeDropdown",
       "subpath": "./NativeDropdown",
       "symbol": "NativeDropdown",
       "category": "general components",
-      "stability": "preview",
+      "stability": "stable",
       "proposedStability": "preview",
       "ownerConfirmation": "confirmed",
-      "stabilityReason": "Shipped public component proposed as preview until its individual library evidence packet and owner-confirmed semver promise are complete.",
+      "stabilityReason": "The declared API follows semantic versioning. Platform support requires separate release evidence.",
       "declarationIdentities": [
         "@nyc-tron/expo-controls/dist/components/NativeDropdown.d.ts#NativeDropdown"
       ],
@@ -668,10 +784,10 @@
       "subpath": "./NativePopover",
       "symbol": "NativePopover",
       "category": "general components",
-      "stability": "preview",
+      "stability": "stable",
       "proposedStability": "preview",
       "ownerConfirmation": "confirmed",
-      "stabilityReason": "Shipped public component proposed as preview until its individual library evidence packet and owner-confirmed semver promise are complete.",
+      "stabilityReason": "The declared API follows semantic versioning. Platform support requires separate release evidence.",
       "declarationIdentities": [
         "@nyc-tron/expo-controls/dist/components/NativePopover.web.d.ts#NativePopover"
       ],
@@ -724,10 +840,10 @@
       "subpath": "./NativeSliderField",
       "symbol": "NativeSliderField",
       "category": "general components",
-      "stability": "preview",
+      "stability": "stable",
       "proposedStability": "preview",
       "ownerConfirmation": "confirmed",
-      "stabilityReason": "Shipped public component proposed as preview until its individual library evidence packet and owner-confirmed semver promise are complete.",
+      "stabilityReason": "The declared API follows semantic versioning. Platform support requires separate release evidence.",
       "declarationIdentities": [
         "@nyc-tron/expo-controls/dist/components/NativeSliderField.web.d.ts#NativeSliderField"
       ],
@@ -780,10 +896,10 @@
       "subpath": "./NativeSplitButton",
       "symbol": "NativeSplitButton",
       "category": "general components",
-      "stability": "preview",
+      "stability": "stable",
       "proposedStability": "preview",
       "ownerConfirmation": "confirmed",
-      "stabilityReason": "Shipped public component proposed as preview until its individual library evidence packet and owner-confirmed semver promise are complete.",
+      "stabilityReason": "The declared API follows semantic versioning. Platform support requires separate release evidence.",
       "declarationIdentities": [
         "@nyc-tron/expo-controls/dist/components/NativeSplitButton.web.d.ts#NativeSplitButton"
       ],
@@ -836,10 +952,10 @@
       "subpath": "./Select",
       "symbol": "Select",
       "category": "general components",
-      "stability": "preview",
+      "stability": "stable",
       "proposedStability": "preview",
       "ownerConfirmation": "confirmed",
-      "stabilityReason": "Shipped public component proposed as preview until its individual library evidence packet and owner-confirmed semver promise are complete.",
+      "stabilityReason": "The declared API follows semantic versioning. Platform support requires separate release evidence.",
       "declarationIdentities": [
         "@nyc-tron/ui/dist/components/Select.d.ts#Select"
       ],
@@ -894,10 +1010,10 @@
       "subpath": "./Tooltip",
       "symbol": "Tooltip",
       "category": "general components",
-      "stability": "preview",
+      "stability": "stable",
       "proposedStability": "preview",
       "ownerConfirmation": "confirmed",
-      "stabilityReason": "Shipped public component proposed as preview until its individual library evidence packet and owner-confirmed semver promise are complete.",
+      "stabilityReason": "The declared API follows semantic versioning. Platform support requires separate release evidence.",
       "declarationIdentities": [
         "@nyc-tron/expo-controls/dist/components/Tooltip.web.d.ts#Tooltip"
       ],
@@ -950,10 +1066,10 @@
       "subpath": "./native",
       "symbol": "ForgeIcon",
       "category": "general components",
-      "stability": "preview",
+      "stability": "stable",
       "proposedStability": "preview",
       "ownerConfirmation": "confirmed",
-      "stabilityReason": "Shipped public component proposed as preview until its individual library evidence packet and owner-confirmed semver promise are complete.",
+      "stabilityReason": "The declared API follows semantic versioning. Platform support requires separate release evidence.",
       "declarationIdentities": [
         "@nyc-tron/icons/dist/TronIcon.d.ts#TronIcon"
       ],
@@ -1010,10 +1126,10 @@
       "subpath": "./native",
       "symbol": "ForgeIconButton",
       "category": "general components",
-      "stability": "preview",
+      "stability": "stable",
       "proposedStability": "preview",
       "ownerConfirmation": "confirmed",
-      "stabilityReason": "Shipped public component proposed as preview until its individual library evidence packet and owner-confirmed semver promise are complete.",
+      "stabilityReason": "The declared API follows semantic versioning. Platform support requires separate release evidence.",
       "declarationIdentities": [
         "@nyc-tron/icons/dist/TronIcon.d.ts#TronIconButton"
       ],
@@ -1070,10 +1186,10 @@
       "subpath": "./native",
       "symbol": "TronIcon",
       "category": "general components",
-      "stability": "preview",
+      "stability": "stable",
       "proposedStability": "preview",
       "ownerConfirmation": "confirmed",
-      "stabilityReason": "Shipped public component proposed as preview until its individual library evidence packet and owner-confirmed semver promise are complete.",
+      "stabilityReason": "The declared API follows semantic versioning. Platform support requires separate release evidence.",
       "declarationIdentities": [
         "@nyc-tron/icons/dist/TronIcon.d.ts#TronIcon"
       ],
@@ -1130,10 +1246,10 @@
       "subpath": "./native",
       "symbol": "TronIconButton",
       "category": "general components",
-      "stability": "preview",
+      "stability": "stable",
       "proposedStability": "preview",
       "ownerConfirmation": "confirmed",
-      "stabilityReason": "Shipped public component proposed as preview until its individual library evidence packet and owner-confirmed semver promise are complete.",
+      "stabilityReason": "The declared API follows semantic versioning. Platform support requires separate release evidence.",
       "declarationIdentities": [
         "@nyc-tron/icons/dist/TronIcon.d.ts#TronIconButton"
       ],
@@ -1190,10 +1306,10 @@
       "subpath": "./web",
       "symbol": "ForgeIcon",
       "category": "general components",
-      "stability": "preview",
+      "stability": "stable",
       "proposedStability": "preview",
       "ownerConfirmation": "confirmed",
-      "stabilityReason": "Shipped public component proposed as preview until its individual library evidence packet and owner-confirmed semver promise are complete.",
+      "stabilityReason": "The declared API follows semantic versioning. Platform support requires separate release evidence.",
       "declarationIdentities": [
         "@nyc-tron/icons/dist/TronIcon.d.ts#TronIcon"
       ],
@@ -1250,10 +1366,10 @@
       "subpath": "./web",
       "symbol": "ForgeIconButton",
       "category": "general components",
-      "stability": "preview",
+      "stability": "stable",
       "proposedStability": "preview",
       "ownerConfirmation": "confirmed",
-      "stabilityReason": "Shipped public component proposed as preview until its individual library evidence packet and owner-confirmed semver promise are complete.",
+      "stabilityReason": "The declared API follows semantic versioning. Platform support requires separate release evidence.",
       "declarationIdentities": [
         "@nyc-tron/icons/dist/TronIcon.d.ts#TronIconButton"
       ],
@@ -1310,10 +1426,10 @@
       "subpath": "./web",
       "symbol": "TronIcon",
       "category": "general components",
-      "stability": "preview",
+      "stability": "stable",
       "proposedStability": "preview",
       "ownerConfirmation": "confirmed",
-      "stabilityReason": "Shipped public component proposed as preview until its individual library evidence packet and owner-confirmed semver promise are complete.",
+      "stabilityReason": "The declared API follows semantic versioning. Platform support requires separate release evidence.",
       "declarationIdentities": [
         "@nyc-tron/icons/dist/TronIcon.d.ts#TronIcon"
       ],
@@ -1370,10 +1486,10 @@
       "subpath": "./web",
       "symbol": "TronIconButton",
       "category": "general components",
-      "stability": "preview",
+      "stability": "stable",
       "proposedStability": "preview",
       "ownerConfirmation": "confirmed",
-      "stabilityReason": "Shipped public component proposed as preview until its individual library evidence packet and owner-confirmed semver promise are complete.",
+      "stabilityReason": "The declared API follows semantic versioning. Platform support requires separate release evidence.",
       "declarationIdentities": [
         "@nyc-tron/icons/dist/TronIcon.d.ts#TronIconButton"
       ],
@@ -1430,10 +1546,10 @@
       "subpath": "./anchored-inspector",
       "symbol": "AnchoredInspector",
       "category": "general components",
-      "stability": "preview",
+      "stability": "stable",
       "proposedStability": "preview",
       "ownerConfirmation": "confirmed",
-      "stabilityReason": "Shipped public component proposed as preview until its individual library evidence packet and owner-confirmed semver promise are complete.",
+      "stabilityReason": "The declared API follows semantic versioning. Platform support requires separate release evidence.",
       "declarationIdentities": [
         "@nyc-tron/macos-appkit/dist/anchored-inspector.d.ts#AnchoredInspector"
       ],
@@ -1486,10 +1602,10 @@
       "subpath": "./button",
       "symbol": "Button",
       "category": "general components",
-      "stability": "preview",
+      "stability": "stable",
       "proposedStability": "preview",
       "ownerConfirmation": "confirmed",
-      "stabilityReason": "Shipped public component proposed as preview until its individual library evidence packet and owner-confirmed semver promise are complete.",
+      "stabilityReason": "The declared API follows semantic versioning. Platform support requires separate release evidence.",
       "declarationIdentities": [
         "@nyc-tron/macos-appkit/dist/button.d.ts#Button"
       ],
@@ -1542,10 +1658,10 @@
       "subpath": "./drag-drop",
       "symbol": "DragDropView",
       "category": "general components",
-      "stability": "preview",
+      "stability": "stable",
       "proposedStability": "preview",
       "ownerConfirmation": "confirmed",
-      "stabilityReason": "Shipped public component proposed as preview until its individual library evidence packet and owner-confirmed semver promise are complete.",
+      "stabilityReason": "The declared API follows semantic versioning. Platform support requires separate release evidence.",
       "declarationIdentities": [
         "@nyc-tron/macos-appkit/dist/drag-drop.d.ts#DragDropView"
       ],
@@ -1598,10 +1714,10 @@
       "subpath": "./popover",
       "symbol": "Popover",
       "category": "general components",
-      "stability": "preview",
+      "stability": "stable",
       "proposedStability": "preview",
       "ownerConfirmation": "confirmed",
-      "stabilityReason": "Shipped public component proposed as preview until its individual library evidence packet and owner-confirmed semver promise are complete.",
+      "stabilityReason": "The declared API follows semantic versioning. Platform support requires separate release evidence.",
       "declarationIdentities": [
         "@nyc-tron/macos-appkit/dist/popover.d.ts#Popover"
       ],
@@ -1654,10 +1770,10 @@
       "subpath": "./segmented-control",
       "symbol": "SegmentedControl",
       "category": "general components",
-      "stability": "preview",
+      "stability": "stable",
       "proposedStability": "preview",
       "ownerConfirmation": "confirmed",
-      "stabilityReason": "Shipped public component proposed as preview until its individual library evidence packet and owner-confirmed semver promise are complete.",
+      "stabilityReason": "The declared API follows semantic versioning. Platform support requires separate release evidence.",
       "declarationIdentities": [
         "@nyc-tron/macos-appkit/dist/segmented-control.d.ts#SegmentedControl"
       ],
@@ -1710,10 +1826,10 @@
       "subpath": "./select",
       "symbol": "Select",
       "category": "general components",
-      "stability": "preview",
+      "stability": "stable",
       "proposedStability": "preview",
       "ownerConfirmation": "confirmed",
-      "stabilityReason": "Shipped public component proposed as preview until its individual library evidence packet and owner-confirmed semver promise are complete.",
+      "stabilityReason": "The declared API follows semantic versioning. Platform support requires separate release evidence.",
       "declarationIdentities": [
         "@nyc-tron/macos-appkit/dist/select.d.ts#Select"
       ],
@@ -1766,10 +1882,10 @@
       "subpath": "./sidebar",
       "symbol": "Sidebar",
       "category": "general components",
-      "stability": "preview",
+      "stability": "stable",
       "proposedStability": "preview",
       "ownerConfirmation": "confirmed",
-      "stabilityReason": "Shipped public component proposed as preview until its individual library evidence packet and owner-confirmed semver promise are complete.",
+      "stabilityReason": "The declared API follows semantic versioning. Platform support requires separate release evidence.",
       "declarationIdentities": [
         "@nyc-tron/macos-appkit/dist/sidebar.d.ts#Sidebar"
       ],
@@ -1822,10 +1938,10 @@
       "subpath": "./sidebar",
       "symbol": "SidebarItem",
       "category": "general components",
-      "stability": "preview",
+      "stability": "stable",
       "proposedStability": "preview",
       "ownerConfirmation": "confirmed",
-      "stabilityReason": "Shipped public component proposed as preview until its individual library evidence packet and owner-confirmed semver promise are complete.",
+      "stabilityReason": "The declared API follows semantic versioning. Platform support requires separate release evidence.",
       "declarationIdentities": [
         "@nyc-tron/macos-appkit/dist/sidebar.d.ts#SidebarItem"
       ],
@@ -1878,10 +1994,10 @@
       "subpath": "./split-view",
       "symbol": "SplitView",
       "category": "general components",
-      "stability": "preview",
+      "stability": "stable",
       "proposedStability": "preview",
       "ownerConfirmation": "confirmed",
-      "stabilityReason": "Shipped public component proposed as preview until its individual library evidence packet and owner-confirmed semver promise are complete.",
+      "stabilityReason": "The declared API follows semantic versioning. Platform support requires separate release evidence.",
       "declarationIdentities": [
         "@nyc-tron/macos-appkit/dist/split-view.d.ts#SplitView"
       ],
@@ -1934,10 +2050,10 @@
       "subpath": "./text-field",
       "symbol": "TextField",
       "category": "general components",
-      "stability": "preview",
+      "stability": "stable",
       "proposedStability": "preview",
       "ownerConfirmation": "confirmed",
-      "stabilityReason": "Shipped public component proposed as preview until its individual library evidence packet and owner-confirmed semver promise are complete.",
+      "stabilityReason": "The declared API follows semantic versioning. Platform support requires separate release evidence.",
       "declarationIdentities": [
         "@nyc-tron/macos-appkit/dist/text-field.d.ts#TextField"
       ],
@@ -1990,10 +2106,10 @@
       "subpath": "./tooltip",
       "symbol": "Tooltip",
       "category": "general components",
-      "stability": "preview",
+      "stability": "stable",
       "proposedStability": "preview",
       "ownerConfirmation": "confirmed",
-      "stabilityReason": "Shipped public component proposed as preview until its individual library evidence packet and owner-confirmed semver promise are complete.",
+      "stabilityReason": "The declared API follows semantic versioning. Platform support requires separate release evidence.",
       "declarationIdentities": [
         "@nyc-tron/macos-appkit/dist/tooltip.d.ts#Tooltip"
       ],
@@ -2046,10 +2162,10 @@
       "subpath": ".",
       "symbol": "NativeChart",
       "category": "general components",
-      "stability": "preview",
+      "stability": "stable",
       "proposedStability": "preview",
       "ownerConfirmation": "confirmed",
-      "stabilityReason": "Shipped public component proposed as preview until its individual library evidence packet and owner-confirmed semver promise are complete.",
+      "stabilityReason": "The declared API follows semantic versioning. Platform support requires separate release evidence.",
       "declarationIdentities": [
         "@nyc-tron/native-charts/dist/NativeChart.native.d.ts#NativeChart"
       ],
@@ -2104,10 +2220,10 @@
       "subpath": "./NativeChart",
       "symbol": "NativeChart",
       "category": "general components",
-      "stability": "preview",
+      "stability": "stable",
       "proposedStability": "preview",
       "ownerConfirmation": "confirmed",
-      "stabilityReason": "Shipped public component proposed as preview until its individual library evidence packet and owner-confirmed semver promise are complete.",
+      "stabilityReason": "The declared API follows semantic versioning. Platform support requires separate release evidence.",
       "declarationIdentities": [
         "@nyc-tron/native-charts/dist/NativeChart.native.d.ts#NativeChart"
       ],
@@ -2162,10 +2278,10 @@
       "subpath": ".",
       "symbol": "ArcKnob",
       "category": "general components",
-      "stability": "preview",
+      "stability": "stable",
       "proposedStability": "preview",
       "ownerConfirmation": "confirmed",
-      "stabilityReason": "Shipped public component proposed as preview until its individual library evidence packet and owner-confirmed semver promise are complete.",
+      "stabilityReason": "The declared API follows semantic versioning. Platform support requires separate release evidence.",
       "declarationIdentities": [
         "@nyc-tron/native-controls/dist/ArcKnob.d.ts#ArcKnob"
       ],
@@ -2220,10 +2336,10 @@
       "subpath": ".",
       "symbol": "DisplayP3DiscLayer",
       "category": "general components",
-      "stability": "preview",
+      "stability": "stable",
       "proposedStability": "preview",
       "ownerConfirmation": "confirmed",
-      "stabilityReason": "Shipped public component proposed as preview until its individual library evidence packet and owner-confirmed semver promise are complete.",
+      "stabilityReason": "The declared API follows semantic versioning. Platform support requires separate release evidence.",
       "declarationIdentities": [
         "@nyc-tron/native-controls/dist/DisplayP3DiscLayer.d.ts#DisplayP3DiscLayer"
       ],
@@ -2278,10 +2394,10 @@
       "subpath": ".",
       "symbol": "XYPad",
       "category": "general components",
-      "stability": "preview",
+      "stability": "stable",
       "proposedStability": "preview",
       "ownerConfirmation": "confirmed",
-      "stabilityReason": "Shipped public component proposed as preview until its individual library evidence packet and owner-confirmed semver promise are complete.",
+      "stabilityReason": "The declared API follows semantic versioning. Platform support requires separate release evidence.",
       "declarationIdentities": [
         "@nyc-tron/native-controls/dist/XYPad.d.ts#XYPad"
       ],
@@ -2336,10 +2452,10 @@
       "subpath": "./ArcKnob",
       "symbol": "ArcKnob",
       "category": "general components",
-      "stability": "preview",
+      "stability": "stable",
       "proposedStability": "preview",
       "ownerConfirmation": "confirmed",
-      "stabilityReason": "Shipped public component proposed as preview until its individual library evidence packet and owner-confirmed semver promise are complete.",
+      "stabilityReason": "The declared API follows semantic versioning. Platform support requires separate release evidence.",
       "declarationIdentities": [
         "@nyc-tron/native-controls/dist/ArcKnob.d.ts#ArcKnob"
       ],
@@ -2394,10 +2510,10 @@
       "subpath": "./DisplayP3DiscLayer",
       "symbol": "DisplayP3DiscLayer",
       "category": "general components",
-      "stability": "preview",
+      "stability": "stable",
       "proposedStability": "preview",
       "ownerConfirmation": "confirmed",
-      "stabilityReason": "Shipped public component proposed as preview until its individual library evidence packet and owner-confirmed semver promise are complete.",
+      "stabilityReason": "The declared API follows semantic versioning. Platform support requires separate release evidence.",
       "declarationIdentities": [
         "@nyc-tron/native-controls/dist/DisplayP3DiscLayer.d.ts#DisplayP3DiscLayer"
       ],
@@ -2452,10 +2568,10 @@
       "subpath": "./NativePointerInput",
       "symbol": "NativePointerInput",
       "category": "general components",
-      "stability": "preview",
+      "stability": "stable",
       "proposedStability": "preview",
       "ownerConfirmation": "confirmed",
-      "stabilityReason": "Shipped public component proposed as preview until its individual library evidence packet and owner-confirmed semver promise are complete.",
+      "stabilityReason": "The declared API follows semantic versioning. Platform support requires separate release evidence.",
       "declarationIdentities": [
         "@nyc-tron/native-controls/dist/NativePointerInput.d.ts#NativePointerInput"
       ],
@@ -2508,10 +2624,10 @@
       "subpath": "./NativeVideoPlayer",
       "symbol": "NativeVideoPlayer",
       "category": "general components",
-      "stability": "preview",
+      "stability": "stable",
       "proposedStability": "preview",
       "ownerConfirmation": "confirmed",
-      "stabilityReason": "Shipped public component proposed as preview until its individual library evidence packet and owner-confirmed semver promise are complete.",
+      "stabilityReason": "The declared API follows semantic versioning. Platform support requires separate release evidence.",
       "declarationIdentities": [
         "@nyc-tron/native-controls/dist/NativeVideoPlayer.d.ts#NativeVideoPlayer"
       ],
@@ -2564,10 +2680,10 @@
       "subpath": "./XYPad",
       "symbol": "XYPad",
       "category": "general components",
-      "stability": "preview",
+      "stability": "stable",
       "proposedStability": "preview",
       "ownerConfirmation": "confirmed",
-      "stabilityReason": "Shipped public component proposed as preview until its individual library evidence packet and owner-confirmed semver promise are complete.",
+      "stabilityReason": "The declared API follows semantic versioning. Platform support requires separate release evidence.",
       "declarationIdentities": [
         "@nyc-tron/native-controls/dist/XYPad.d.ts#XYPad"
       ],
@@ -2622,10 +2738,10 @@
       "subpath": "./NativeNavigationRail",
       "symbol": "NativeNavigationRail",
       "category": "general components",
-      "stability": "preview",
+      "stability": "stable",
       "proposedStability": "preview",
       "ownerConfirmation": "confirmed",
-      "stabilityReason": "Shipped public component proposed as preview until its individual library evidence packet and owner-confirmed semver promise are complete.",
+      "stabilityReason": "The declared API follows semantic versioning. Platform support requires separate release evidence.",
       "declarationIdentities": [
         "@nyc-tron/native-navigation/dist/NativeNavigationRail.native.d.ts#NativeNavigationRail"
       ],
@@ -2678,10 +2794,10 @@
       "subpath": ".",
       "symbol": "AdaptivePaneHost",
       "category": "general components",
-      "stability": "preview",
+      "stability": "stable",
       "proposedStability": "preview",
       "ownerConfirmation": "confirmed",
-      "stabilityReason": "Shipped public component proposed as preview until its individual library evidence packet and owner-confirmed semver promise are complete.",
+      "stabilityReason": "The declared API follows semantic versioning. Platform support requires separate release evidence.",
       "declarationIdentities": [
         "@nyc-tron/panes/dist/components/AdaptivePaneHost.d.ts#AdaptivePaneHost"
       ],
@@ -2794,10 +2910,10 @@
       "subpath": "./AdaptivePaneHost",
       "symbol": "AdaptivePaneHost",
       "category": "general components",
-      "stability": "preview",
+      "stability": "stable",
       "proposedStability": "preview",
       "ownerConfirmation": "confirmed",
-      "stabilityReason": "Shipped public component proposed as preview until its individual library evidence packet and owner-confirmed semver promise are complete.",
+      "stabilityReason": "The declared API follows semantic versioning. Platform support requires separate release evidence.",
       "declarationIdentities": [
         "@nyc-tron/panes/dist/components/AdaptivePaneHost.d.ts#AdaptivePaneHost"
       ],
@@ -2910,10 +3026,10 @@
       "subpath": "./SafeAreaFoldableLayout",
       "symbol": "SafeAreaFoldableLayout",
       "category": "general components",
-      "stability": "preview",
+      "stability": "stable",
       "proposedStability": "preview",
       "ownerConfirmation": "confirmed",
-      "stabilityReason": "Shipped public component proposed as preview until its individual library evidence packet and owner-confirmed semver promise are complete.",
+      "stabilityReason": "The declared API follows semantic versioning. Platform support requires separate release evidence.",
       "declarationIdentities": [
         "@nyc-tron/panes/dist/components/SafeAreaFoldableLayout.d.ts#SafeAreaFoldableLayout"
       ],
@@ -3022,10 +3138,10 @@
       "subpath": ".",
       "symbol": "ReservedRegionsOverride",
       "category": "general components",
-      "stability": "preview",
+      "stability": "stable",
       "proposedStability": "preview",
       "ownerConfirmation": "confirmed",
-      "stabilityReason": "Shipped public component proposed as preview until its individual library evidence packet and owner-confirmed semver promise are complete.",
+      "stabilityReason": "The declared API follows semantic versioning. Platform support requires separate release evidence.",
       "declarationIdentities": [
         "@nyc-tron/reserved-regions/dist/ReservedRegionsOverride.d.ts#ReservedRegionsOverride"
       ],
@@ -3080,10 +3196,10 @@
       "subpath": "./ReservedRegionsOverride",
       "symbol": "ReservedRegionsOverride",
       "category": "general components",
-      "stability": "preview",
+      "stability": "stable",
       "proposedStability": "preview",
       "ownerConfirmation": "confirmed",
-      "stabilityReason": "Shipped public component proposed as preview until its individual library evidence packet and owner-confirmed semver promise are complete.",
+      "stabilityReason": "The declared API follows semantic versioning. Platform support requires separate release evidence.",
       "declarationIdentities": [
         "@nyc-tron/reserved-regions/dist/ReservedRegionsOverride.d.ts#ReservedRegionsOverride"
       ],
@@ -3138,10 +3254,10 @@
       "subpath": "./SpatialEntry",
       "symbol": "SpatialEntry",
       "category": "general components",
-      "stability": "preview",
+      "stability": "stable",
       "proposedStability": "preview",
       "ownerConfirmation": "confirmed",
-      "stabilityReason": "v2-only export starts in preview under the v2 completion brief.",
+      "stabilityReason": "The declared API follows semantic versioning. Platform support requires separate release evidence.",
       "declarationIdentities": [
         "@nyc-tron/spatial/dist/SpatialEntry.d.ts#SpatialEntry"
       ],
@@ -3197,7 +3313,7 @@
       "stability": "stable",
       "proposedStability": "stable",
       "ownerConfirmation": "confirmed",
-      "stabilityReason": "Existing root UI contract proposed as the initial stable target; all individual T3 evidence and owner confirmation are still required.",
+      "stabilityReason": "The declared API follows semantic versioning. Platform support requires separate release evidence.",
       "declarationIdentities": [
         "@nyc-tron/ui/dist/components/Button.d.ts#Button"
       ],
@@ -3273,7 +3389,7 @@
       "stability": "stable",
       "proposedStability": "stable",
       "ownerConfirmation": "confirmed",
-      "stabilityReason": "Existing root UI contract proposed as the initial stable target; all individual T3 evidence and owner confirmation are still required.",
+      "stabilityReason": "The declared API follows semantic versioning. Platform support requires separate release evidence.",
       "declarationIdentities": [
         "@nyc-tron/ui/dist/components/Card.d.ts#Card"
       ],
@@ -3346,10 +3462,10 @@
       "subpath": ".",
       "symbol": "NavigationRail",
       "category": "general components",
-      "stability": "preview",
+      "stability": "stable",
       "proposedStability": "stable",
       "ownerConfirmation": "confirmed",
-      "stabilityReason": "Existing root UI contract proposed as the initial stable target; all individual T3 evidence and owner confirmation are still required.",
+      "stabilityReason": "The declared API follows semantic versioning. Platform support requires separate release evidence.",
       "declarationIdentities": [
         "@nyc-tron/ui/dist/components/NavigationRail.d.ts#NavigationRail"
       ],
@@ -3422,10 +3538,10 @@
       "subpath": ".",
       "symbol": "NavigationShell",
       "category": "general components",
-      "stability": "preview",
+      "stability": "stable",
       "proposedStability": "stable",
       "ownerConfirmation": "confirmed",
-      "stabilityReason": "Existing root UI contract proposed as the initial stable target; all individual T3 evidence and owner confirmation are still required.",
+      "stabilityReason": "The declared API follows semantic versioning. Platform support requires separate release evidence.",
       "declarationIdentities": [
         "@nyc-tron/ui/dist/components/NavigationRail.d.ts#NavigationShell"
       ],
@@ -3492,6 +3608,64 @@
       ]
     },
     {
+      "id": "@nyc-tron/ui#RailLayout",
+      "package": "@nyc-tron/ui",
+      "importPath": "@nyc-tron/ui",
+      "subpath": ".",
+      "symbol": "RailLayout",
+      "category": "general components",
+      "stability": "stable",
+      "proposedStability": "preview",
+      "ownerConfirmation": "confirmed",
+      "stabilityReason": "The declared API follows semantic versioning. Platform support requires separate release evidence.",
+      "declarationIdentities": [
+        "@nyc-tron/ui/dist/components/NavigationRail.d.ts#RailLayout"
+      ],
+      "variants": [
+        {
+          "target": "./dist/index.d.ts",
+          "snapshot": "docs/api-signatures.json",
+          "declarationIdentity": "@nyc-tron/ui/dist/components/NavigationRail.d.ts#RailLayout"
+        }
+      ],
+      "aliases": [
+        "@nyc-tron/ui/components/NavigationRail#RailLayout"
+      ],
+      "platforms": {
+        "ios": {
+          "status": "not verified"
+        },
+        "android": {
+          "status": "not verified"
+        },
+        "web": {
+          "status": "not verified"
+        },
+        "macos": {
+          "status": "not verified"
+        },
+        "windows": {
+          "status": "not verified"
+        },
+        "visionos": {
+          "status": "not verified"
+        },
+        "quest": {
+          "status": "not verified"
+        },
+        "pico": {
+          "status": "not verified"
+        }
+      },
+      "evidence": [
+        {
+          "path": "docs/api-signatures.json",
+          "declaration": "@nyc-tron/ui/dist/components/NavigationRail.d.ts#RailLayout",
+          "kind": "public declaration snapshot; not runtime acceptance"
+        }
+      ]
+    },
+    {
       "id": "@nyc-tron/ui#TextField",
       "package": "@nyc-tron/ui",
       "importPath": "@nyc-tron/ui",
@@ -3501,7 +3675,7 @@
       "stability": "stable",
       "proposedStability": "stable",
       "ownerConfirmation": "confirmed",
-      "stabilityReason": "Existing root UI contract proposed as the initial stable target; all individual T3 evidence and owner confirmation are still required.",
+      "stabilityReason": "The declared API follows semantic versioning. Platform support requires separate release evidence.",
       "declarationIdentities": [
         "@nyc-tron/ui/dist/components/TextField.d.ts#TextField"
       ],
@@ -3577,7 +3751,7 @@
       "stability": "stable",
       "proposedStability": "stable",
       "ownerConfirmation": "confirmed",
-      "stabilityReason": "Existing root UI contract proposed as the initial stable target; all individual T3 evidence and owner confirmation are still required.",
+      "stabilityReason": "The declared API follows semantic versioning. Platform support requires separate release evidence.",
       "declarationIdentities": [
         "@nyc-tron/ui/dist/components/Button.d.ts#Button"
       ],
@@ -3653,7 +3827,7 @@
       "stability": "stable",
       "proposedStability": "stable",
       "ownerConfirmation": "confirmed",
-      "stabilityReason": "Existing root UI contract proposed as the initial stable target; all individual T3 evidence and owner confirmation are still required.",
+      "stabilityReason": "The declared API follows semantic versioning. Platform support requires separate release evidence.",
       "declarationIdentities": [
         "@nyc-tron/ui/dist/components/Card.d.ts#Card"
       ],
@@ -3726,10 +3900,10 @@
       "subpath": "./components/DragGrabHandle",
       "symbol": "DragGrabHandle",
       "category": "general components",
-      "stability": "preview",
+      "stability": "stable",
       "proposedStability": "preview",
       "ownerConfirmation": "confirmed",
-      "stabilityReason": "Shipped public component proposed as preview until its individual library evidence packet and owner-confirmed semver promise are complete.",
+      "stabilityReason": "The declared API follows semantic versioning. Platform support requires separate release evidence.",
       "declarationIdentities": [
         "@nyc-tron/ui/dist/components/DragGrabHandle.d.ts#DragGrabHandle"
       ],
@@ -3800,10 +3974,10 @@
       "subpath": "./components/FieldGroup",
       "symbol": "FieldGroup",
       "category": "general components",
-      "stability": "preview",
+      "stability": "stable",
       "proposedStability": "preview",
       "ownerConfirmation": "confirmed",
-      "stabilityReason": "Shipped public component proposed as preview until its individual library evidence packet and owner-confirmed semver promise are complete.",
+      "stabilityReason": "The declared API follows semantic versioning. Platform support requires separate release evidence.",
       "declarationIdentities": [
         "@nyc-tron/ui/dist/components/FieldGroup.d.ts#FieldGroup"
       ],
@@ -3874,10 +4048,10 @@
       "subpath": "./components/FieldGroup",
       "symbol": "FieldSection",
       "category": "general components",
-      "stability": "preview",
+      "stability": "stable",
       "proposedStability": "preview",
       "ownerConfirmation": "confirmed",
-      "stabilityReason": "Shipped public component proposed as preview until its individual library evidence packet and owner-confirmed semver promise are complete.",
+      "stabilityReason": "The declared API follows semantic versioning. Platform support requires separate release evidence.",
       "declarationIdentities": [
         "@nyc-tron/ui/dist/components/FieldGroup.d.ts#FieldSection"
       ],
@@ -3948,10 +4122,10 @@
       "subpath": "./components/IconButton",
       "symbol": "IconButton",
       "category": "general components",
-      "stability": "preview",
+      "stability": "stable",
       "proposedStability": "preview",
       "ownerConfirmation": "confirmed",
-      "stabilityReason": "Shipped public component proposed as preview until its individual library evidence packet and owner-confirmed semver promise are complete.",
+      "stabilityReason": "The declared API follows semantic versioning. Platform support requires separate release evidence.",
       "declarationIdentities": [
         "@nyc-tron/ui/dist/components/IconButton.d.ts#IconButton"
       ],
@@ -4022,10 +4196,10 @@
       "subpath": "./components/LinkButton",
       "symbol": "LinkButton",
       "category": "general components",
-      "stability": "preview",
+      "stability": "stable",
       "proposedStability": "preview",
       "ownerConfirmation": "confirmed",
-      "stabilityReason": "v2-only export starts in preview under the v2 completion brief.",
+      "stabilityReason": "The declared API follows semantic versioning. Platform support requires separate release evidence.",
       "declarationIdentities": [
         "@nyc-tron/ui/dist/components/LinkButton.web.d.ts#LinkButton"
       ],
@@ -4078,10 +4252,10 @@
       "subpath": "./components/List",
       "symbol": "List",
       "category": "general components",
-      "stability": "preview",
+      "stability": "stable",
       "proposedStability": "preview",
       "ownerConfirmation": "confirmed",
-      "stabilityReason": "Shipped public component proposed as preview until its individual library evidence packet and owner-confirmed semver promise are complete.",
+      "stabilityReason": "The declared API follows semantic versioning. Platform support requires separate release evidence.",
       "declarationIdentities": [
         "@nyc-tron/ui/dist/components/List.d.ts#List"
       ],
@@ -4152,10 +4326,10 @@
       "subpath": "./components/List",
       "symbol": "ListItem",
       "category": "general components",
-      "stability": "preview",
+      "stability": "stable",
       "proposedStability": "preview",
       "ownerConfirmation": "confirmed",
-      "stabilityReason": "Shipped public component proposed as preview until its individual library evidence packet and owner-confirmed semver promise are complete.",
+      "stabilityReason": "The declared API follows semantic versioning. Platform support requires separate release evidence.",
       "declarationIdentities": [
         "@nyc-tron/ui/dist/components/List.d.ts#ListItem"
       ],
@@ -4226,10 +4400,10 @@
       "subpath": "./components/NavigationRail",
       "symbol": "NavigationRail",
       "category": "general components",
-      "stability": "preview",
+      "stability": "stable",
       "proposedStability": "stable",
       "ownerConfirmation": "confirmed",
-      "stabilityReason": "Existing root UI contract proposed as the initial stable target; all individual T3 evidence and owner confirmation are still required.",
+      "stabilityReason": "The declared API follows semantic versioning. Platform support requires separate release evidence.",
       "declarationIdentities": [
         "@nyc-tron/ui/dist/components/NavigationRail.d.ts#NavigationRail"
       ],
@@ -4302,10 +4476,10 @@
       "subpath": "./components/NavigationRail",
       "symbol": "NavigationShell",
       "category": "general components",
-      "stability": "preview",
+      "stability": "stable",
       "proposedStability": "stable",
       "ownerConfirmation": "confirmed",
-      "stabilityReason": "Existing root UI contract proposed as the initial stable target; all individual T3 evidence and owner confirmation are still required.",
+      "stabilityReason": "The declared API follows semantic versioning. Platform support requires separate release evidence.",
       "declarationIdentities": [
         "@nyc-tron/ui/dist/components/NavigationRail.d.ts#NavigationShell"
       ],
@@ -4372,16 +4546,74 @@
       ]
     },
     {
+      "id": "@nyc-tron/ui/components/NavigationRail#RailLayout",
+      "package": "@nyc-tron/ui",
+      "importPath": "@nyc-tron/ui/components/NavigationRail",
+      "subpath": "./components/NavigationRail",
+      "symbol": "RailLayout",
+      "category": "general components",
+      "stability": "stable",
+      "proposedStability": "preview",
+      "ownerConfirmation": "confirmed",
+      "stabilityReason": "The declared API follows semantic versioning. Platform support requires separate release evidence.",
+      "declarationIdentities": [
+        "@nyc-tron/ui/dist/components/NavigationRail.d.ts#RailLayout"
+      ],
+      "variants": [
+        {
+          "target": "./dist/components/NavigationRail.d.ts",
+          "snapshot": "docs/api-signatures.json",
+          "declarationIdentity": "@nyc-tron/ui/dist/components/NavigationRail.d.ts#RailLayout"
+        }
+      ],
+      "aliases": [
+        "@nyc-tron/ui#RailLayout"
+      ],
+      "platforms": {
+        "ios": {
+          "status": "not verified"
+        },
+        "android": {
+          "status": "not verified"
+        },
+        "web": {
+          "status": "not verified"
+        },
+        "macos": {
+          "status": "not verified"
+        },
+        "windows": {
+          "status": "not verified"
+        },
+        "visionos": {
+          "status": "not verified"
+        },
+        "quest": {
+          "status": "not verified"
+        },
+        "pico": {
+          "status": "not verified"
+        }
+      },
+      "evidence": [
+        {
+          "path": "docs/api-signatures.json",
+          "declaration": "@nyc-tron/ui/dist/components/NavigationRail.d.ts#RailLayout",
+          "kind": "public declaration snapshot; not runtime acceptance"
+        }
+      ]
+    },
+    {
       "id": "@nyc-tron/ui/components/SegmentedControl#SegmentedControl",
       "package": "@nyc-tron/ui",
       "importPath": "@nyc-tron/ui/components/SegmentedControl",
       "subpath": "./components/SegmentedControl",
       "symbol": "SegmentedControl",
       "category": "general components",
-      "stability": "preview",
+      "stability": "stable",
       "proposedStability": "preview",
       "ownerConfirmation": "confirmed",
-      "stabilityReason": "Shipped public component proposed as preview until its individual library evidence packet and owner-confirmed semver promise are complete.",
+      "stabilityReason": "The declared API follows semantic versioning. Platform support requires separate release evidence.",
       "declarationIdentities": [
         "@nyc-tron/ui/dist/components/SegmentedControl.d.ts#SegmentedControl"
       ],
@@ -4452,10 +4684,10 @@
       "subpath": "./components/Select",
       "symbol": "Select",
       "category": "general components",
-      "stability": "preview",
+      "stability": "stable",
       "proposedStability": "preview",
       "ownerConfirmation": "confirmed",
-      "stabilityReason": "Shipped public component proposed as preview until its individual library evidence packet and owner-confirmed semver promise are complete.",
+      "stabilityReason": "The declared API follows semantic versioning. Platform support requires separate release evidence.",
       "declarationIdentities": [
         "@nyc-tron/ui/dist/components/Select.d.ts#Select"
       ],
@@ -4528,10 +4760,10 @@
       "subpath": "./components/TabBar",
       "symbol": "TabBar",
       "category": "general components",
-      "stability": "preview",
+      "stability": "stable",
       "proposedStability": "preview",
       "ownerConfirmation": "confirmed",
-      "stabilityReason": "Shipped public component proposed as preview until its individual library evidence packet and owner-confirmed semver promise are complete.",
+      "stabilityReason": "The declared API follows semantic versioning. Platform support requires separate release evidence.",
       "declarationIdentities": [
         "@nyc-tron/ui/dist/components/TabBar.d.ts#TabBar"
       ],
@@ -4605,7 +4837,7 @@
       "stability": "stable",
       "proposedStability": "stable",
       "ownerConfirmation": "confirmed",
-      "stabilityReason": "Existing root UI contract proposed as the initial stable target; all individual T3 evidence and owner confirmation are still required.",
+      "stabilityReason": "The declared API follows semantic versioning. Platform support requires separate release evidence.",
       "declarationIdentities": [
         "@nyc-tron/ui/dist/components/TextField.d.ts#TextField"
       ],
@@ -4678,10 +4910,10 @@
       "subpath": "./components/Toolbar",
       "symbol": "Toolbar",
       "category": "general components",
-      "stability": "preview",
+      "stability": "stable",
       "proposedStability": "preview",
       "ownerConfirmation": "confirmed",
-      "stabilityReason": "Shipped public component proposed as preview until its individual library evidence packet and owner-confirmed semver promise are complete.",
+      "stabilityReason": "The declared API follows semantic versioning. Platform support requires separate release evidence.",
       "declarationIdentities": [
         "@nyc-tron/ui/dist/components/Toolbar.d.ts#Toolbar"
       ],
@@ -4752,10 +4984,10 @@
       "subpath": "./components/content/Avatar",
       "symbol": "Avatar",
       "category": "general components",
-      "stability": "preview",
+      "stability": "stable",
       "proposedStability": "preview",
       "ownerConfirmation": "confirmed",
-      "stabilityReason": "v2-only export starts in preview under the v2 completion brief.",
+      "stabilityReason": "The declared API follows semantic versioning. Platform support requires separate release evidence.",
       "declarationIdentities": [
         "@nyc-tron/ui/dist/components/content/Avatar.d.ts#Avatar"
       ],
@@ -4808,10 +5040,10 @@
       "subpath": "./components/content/Image",
       "symbol": "Image",
       "category": "general components",
-      "stability": "preview",
+      "stability": "stable",
       "proposedStability": "preview",
       "ownerConfirmation": "confirmed",
-      "stabilityReason": "v2-only export starts in preview under the v2 completion brief.",
+      "stabilityReason": "The declared API follows semantic versioning. Platform support requires separate release evidence.",
       "declarationIdentities": [
         "@nyc-tron/ui/dist/components/content/Image.d.ts#Image"
       ],
@@ -4864,10 +5096,10 @@
       "subpath": "./components/content/KeyValueList",
       "symbol": "KeyValueList",
       "category": "general components",
-      "stability": "preview",
+      "stability": "stable",
       "proposedStability": "preview",
       "ownerConfirmation": "confirmed",
-      "stabilityReason": "Shipped public component proposed as preview until its individual library evidence packet and owner-confirmed semver promise are complete.",
+      "stabilityReason": "The declared API follows semantic versioning. Platform support requires separate release evidence.",
       "declarationIdentities": [
         "@nyc-tron/ui/dist/components/content/KeyValueList.d.ts#KeyValueList"
       ],
@@ -4938,10 +5170,10 @@
       "subpath": "./components/content/MaskedValue",
       "symbol": "MaskedValue",
       "category": "general components",
-      "stability": "preview",
+      "stability": "stable",
       "proposedStability": "preview",
       "ownerConfirmation": "confirmed",
-      "stabilityReason": "v2-only export starts in preview under the v2 completion brief.",
+      "stabilityReason": "The declared API follows semantic versioning. Platform support requires separate release evidence.",
       "declarationIdentities": [
         "@nyc-tron/ui/dist/components/content/MaskedValue.d.ts#MaskedValue"
       ],
@@ -4994,10 +5226,10 @@
       "subpath": "./components/content/Photo",
       "symbol": "Photo",
       "category": "general components",
-      "stability": "preview",
+      "stability": "stable",
       "proposedStability": "preview",
       "ownerConfirmation": "confirmed",
-      "stabilityReason": "v2-only export starts in preview under the v2 completion brief.",
+      "stabilityReason": "The declared API follows semantic versioning. Platform support requires separate release evidence.",
       "declarationIdentities": [
         "@nyc-tron/ui/dist/components/content/Photo.d.ts#Photo"
       ],
@@ -5050,10 +5282,10 @@
       "subpath": "./components/content/Timestamp",
       "symbol": "Timestamp",
       "category": "general components",
-      "stability": "preview",
+      "stability": "stable",
       "proposedStability": "preview",
       "ownerConfirmation": "confirmed",
-      "stabilityReason": "v2-only export starts in preview under the v2 completion brief.",
+      "stabilityReason": "The declared API follows semantic versioning. Platform support requires separate release evidence.",
       "declarationIdentities": [
         "@nyc-tron/ui/dist/components/content/Timestamp.d.ts#Timestamp"
       ],
@@ -5106,10 +5338,10 @@
       "subpath": "./components/data/Checklist",
       "symbol": "CheckRow",
       "category": "general components",
-      "stability": "preview",
+      "stability": "stable",
       "proposedStability": "preview",
       "ownerConfirmation": "confirmed",
-      "stabilityReason": "v2-only export starts in preview under the v2 completion brief.",
+      "stabilityReason": "The declared API follows semantic versioning. Platform support requires separate release evidence.",
       "declarationIdentities": [
         "@nyc-tron/ui/dist/components/data/Checklist.d.ts#CheckRow"
       ],
@@ -5162,10 +5394,10 @@
       "subpath": "./components/data/Checklist",
       "symbol": "Checklist",
       "category": "general components",
-      "stability": "preview",
+      "stability": "stable",
       "proposedStability": "preview",
       "ownerConfirmation": "confirmed",
-      "stabilityReason": "v2-only export starts in preview under the v2 completion brief.",
+      "stabilityReason": "The declared API follows semantic versioning. Platform support requires separate release evidence.",
       "declarationIdentities": [
         "@nyc-tron/ui/dist/components/data/Checklist.d.ts#Checklist"
       ],
@@ -5218,10 +5450,10 @@
       "subpath": "./components/data/DataTable",
       "symbol": "DataTable",
       "category": "general components",
-      "stability": "preview",
+      "stability": "stable",
       "proposedStability": "preview",
       "ownerConfirmation": "confirmed",
-      "stabilityReason": "Shipped public component proposed as preview until its individual library evidence packet and owner-confirmed semver promise are complete.",
+      "stabilityReason": "The declared API follows semantic versioning. Platform support requires separate release evidence.",
       "declarationIdentities": [
         "@nyc-tron/ui/dist/components/data/DataTable.d.ts#DataTable"
       ],
@@ -5308,10 +5540,10 @@
       "subpath": "./components/data/DaySchedule",
       "symbol": "DaySchedule",
       "category": "general components",
-      "stability": "preview",
+      "stability": "stable",
       "proposedStability": "preview",
       "ownerConfirmation": "confirmed",
-      "stabilityReason": "v2-only export starts in preview under the v2 completion brief.",
+      "stabilityReason": "The declared API follows semantic versioning. Platform support requires separate release evidence.",
       "declarationIdentities": [
         "@nyc-tron/ui/dist/components/data/DaySchedule.d.ts#DaySchedule"
       ],
@@ -5364,10 +5596,10 @@
       "subpath": "./components/data/FilterBar",
       "symbol": "FilterBar",
       "category": "general components",
-      "stability": "preview",
+      "stability": "stable",
       "proposedStability": "preview",
       "ownerConfirmation": "confirmed",
-      "stabilityReason": "v2-only export starts in preview under the v2 completion brief.",
+      "stabilityReason": "The declared API follows semantic versioning. Platform support requires separate release evidence.",
       "declarationIdentities": [
         "@nyc-tron/ui/dist/components/data/FilterBar.d.ts#FilterBar"
       ],
@@ -5420,10 +5652,10 @@
       "subpath": "./components/data/FilterBar",
       "symbol": "FilterChip",
       "category": "general components",
-      "stability": "preview",
+      "stability": "stable",
       "proposedStability": "preview",
       "ownerConfirmation": "confirmed",
-      "stabilityReason": "v2-only export starts in preview under the v2 completion brief.",
+      "stabilityReason": "The declared API follows semantic versioning. Platform support requires separate release evidence.",
       "declarationIdentities": [
         "@nyc-tron/ui/dist/components/data/FilterBar.d.ts#FilterChip"
       ],
@@ -5476,10 +5708,10 @@
       "subpath": "./components/data/Pagination",
       "symbol": "Pagination",
       "category": "general components",
-      "stability": "preview",
+      "stability": "stable",
       "proposedStability": "preview",
       "ownerConfirmation": "confirmed",
-      "stabilityReason": "v2-only export starts in preview under the v2 completion brief.",
+      "stabilityReason": "The declared API follows semantic versioning. Platform support requires separate release evidence.",
       "declarationIdentities": [
         "@nyc-tron/ui/dist/components/data/Pagination.d.ts#Pagination"
       ],
@@ -5532,10 +5764,10 @@
       "subpath": "./components/data/RelationshipPicker",
       "symbol": "RelationshipPicker",
       "category": "general components",
-      "stability": "preview",
+      "stability": "stable",
       "proposedStability": "preview",
       "ownerConfirmation": "confirmed",
-      "stabilityReason": "v2-only export starts in preview under the v2 completion brief.",
+      "stabilityReason": "The declared API follows semantic versioning. Platform support requires separate release evidence.",
       "declarationIdentities": [
         "@nyc-tron/ui/dist/components/data/RelationshipPicker.d.ts#RelationshipPicker"
       ],
@@ -5588,10 +5820,10 @@
       "subpath": "./components/data/SortableList",
       "symbol": "SortableList",
       "category": "general components",
-      "stability": "preview",
+      "stability": "stable",
       "proposedStability": "preview",
       "ownerConfirmation": "confirmed",
-      "stabilityReason": "v2-only export starts in preview under the v2 completion brief.",
+      "stabilityReason": "The declared API follows semantic versioning. Platform support requires separate release evidence.",
       "declarationIdentities": [
         "@nyc-tron/ui/dist/components/data/SortableList.d.ts#SortableList"
       ],
@@ -5644,10 +5876,10 @@
       "subpath": "./components/data/StatCard",
       "symbol": "StatCard",
       "category": "general components",
-      "stability": "preview",
+      "stability": "stable",
       "proposedStability": "preview",
       "ownerConfirmation": "confirmed",
-      "stabilityReason": "v2-only export starts in preview under the v2 completion brief.",
+      "stabilityReason": "The declared API follows semantic versioning. Platform support requires separate release evidence.",
       "declarationIdentities": [
         "@nyc-tron/ui/dist/components/data/StatCard.d.ts#StatCard"
       ],
@@ -5700,10 +5932,10 @@
       "subpath": "./components/data/Timeline",
       "symbol": "Timeline",
       "category": "general components",
-      "stability": "preview",
+      "stability": "stable",
       "proposedStability": "preview",
       "ownerConfirmation": "confirmed",
-      "stabilityReason": "v2-only export starts in preview under the v2 completion brief.",
+      "stabilityReason": "The declared API follows semantic versioning. Platform support requires separate release evidence.",
       "declarationIdentities": [
         "@nyc-tron/ui/dist/components/data/Timeline.d.ts#Timeline"
       ],
@@ -5756,10 +5988,10 @@
       "subpath": "./components/data/TreeGrid",
       "symbol": "TreeGrid",
       "category": "general components",
-      "stability": "preview",
+      "stability": "stable",
       "proposedStability": "preview",
       "ownerConfirmation": "confirmed",
-      "stabilityReason": "Shipped public component proposed as preview until its individual library evidence packet and owner-confirmed semver promise are complete.",
+      "stabilityReason": "The declared API follows semantic versioning. Platform support requires separate release evidence.",
       "declarationIdentities": [
         "@nyc-tron/ui/dist/components/data/TreeGrid.d.ts#TreeGrid"
       ],
@@ -5830,10 +6062,10 @@
       "subpath": "./components/data/VirtualList",
       "symbol": "VirtualList",
       "category": "general components",
-      "stability": "preview",
+      "stability": "stable",
       "proposedStability": "preview",
       "ownerConfirmation": "confirmed",
-      "stabilityReason": "v2-only export starts in preview under the v2 completion brief.",
+      "stabilityReason": "The declared API follows semantic versioning. Platform support requires separate release evidence.",
       "declarationIdentities": [
         "@nyc-tron/ui/dist/components/data/VirtualList.d.ts#VirtualList"
       ],
@@ -5886,10 +6118,10 @@
       "subpath": "./components/feedback/Badge",
       "symbol": "Badge",
       "category": "general components",
-      "stability": "preview",
+      "stability": "stable",
       "proposedStability": "preview",
       "ownerConfirmation": "confirmed",
-      "stabilityReason": "Shipped public component proposed as preview until its individual library evidence packet and owner-confirmed semver promise are complete.",
+      "stabilityReason": "The declared API follows semantic versioning. Platform support requires separate release evidence.",
       "declarationIdentities": [
         "@nyc-tron/ui/dist/components/feedback/Badge.d.ts#Badge"
       ],
@@ -5960,10 +6192,10 @@
       "subpath": "./components/feedback/Banner",
       "symbol": "Banner",
       "category": "general components",
-      "stability": "preview",
+      "stability": "stable",
       "proposedStability": "preview",
       "ownerConfirmation": "confirmed",
-      "stabilityReason": "Shipped public component proposed as preview until its individual library evidence packet and owner-confirmed semver promise are complete.",
+      "stabilityReason": "The declared API follows semantic versioning. Platform support requires separate release evidence.",
       "declarationIdentities": [
         "@nyc-tron/ui/dist/components/feedback/Banner.d.ts#Banner"
       ],
@@ -6034,10 +6266,10 @@
       "subpath": "./components/feedback/CircularProgress",
       "symbol": "CircularProgress",
       "category": "general components",
-      "stability": "preview",
+      "stability": "stable",
       "proposedStability": "preview",
       "ownerConfirmation": "confirmed",
-      "stabilityReason": "v2-only export starts in preview under the v2 completion brief.",
+      "stabilityReason": "The declared API follows semantic versioning. Platform support requires separate release evidence.",
       "declarationIdentities": [
         "@nyc-tron/ui/dist/components/feedback/CircularProgress.web.d.ts#CircularProgress"
       ],
@@ -6090,10 +6322,10 @@
       "subpath": "./components/feedback/CopyButton",
       "symbol": "CopyButton",
       "category": "general components",
-      "stability": "preview",
+      "stability": "stable",
       "proposedStability": "preview",
       "ownerConfirmation": "confirmed",
-      "stabilityReason": "v2-only export starts in preview under the v2 completion brief.",
+      "stabilityReason": "The declared API follows semantic versioning. Platform support requires separate release evidence.",
       "declarationIdentities": [
         "@nyc-tron/ui/dist/components/feedback/CopyButton.d.ts#CopyButton"
       ],
@@ -6146,10 +6378,10 @@
       "subpath": "./components/feedback/EmptyState",
       "symbol": "EmptyState",
       "category": "general components",
-      "stability": "preview",
+      "stability": "stable",
       "proposedStability": "preview",
       "ownerConfirmation": "confirmed",
-      "stabilityReason": "Shipped public component proposed as preview until its individual library evidence packet and owner-confirmed semver promise are complete.",
+      "stabilityReason": "The declared API follows semantic versioning. Platform support requires separate release evidence.",
       "declarationIdentities": [
         "@nyc-tron/ui/dist/components/feedback/EmptyState.d.ts#EmptyState"
       ],
@@ -6220,10 +6452,10 @@
       "subpath": "./components/feedback/ErrorMessage",
       "symbol": "ErrorMessage",
       "category": "general components",
-      "stability": "preview",
+      "stability": "stable",
       "proposedStability": "preview",
       "ownerConfirmation": "confirmed",
-      "stabilityReason": "Shipped public component proposed as preview until its individual library evidence packet and owner-confirmed semver promise are complete.",
+      "stabilityReason": "The declared API follows semantic versioning. Platform support requires separate release evidence.",
       "declarationIdentities": [
         "@nyc-tron/ui/dist/components/feedback/ErrorMessage.d.ts#ErrorMessage"
       ],
@@ -6294,10 +6526,10 @@
       "subpath": "./components/feedback/LoadingSkeleton",
       "symbol": "LoadingSkeleton",
       "category": "general components",
-      "stability": "preview",
+      "stability": "stable",
       "proposedStability": "preview",
       "ownerConfirmation": "confirmed",
-      "stabilityReason": "v2-only export starts in preview under the v2 completion brief.",
+      "stabilityReason": "The declared API follows semantic versioning. Platform support requires separate release evidence.",
       "declarationIdentities": [
         "@nyc-tron/ui/dist/components/feedback/LoadingSkeleton.d.ts#LoadingSkeleton"
       ],
@@ -6350,10 +6582,10 @@
       "subpath": "./components/feedback/NotificationPreview",
       "symbol": "NotificationPreview",
       "category": "general components",
-      "stability": "preview",
+      "stability": "stable",
       "proposedStability": "preview",
       "ownerConfirmation": "confirmed",
-      "stabilityReason": "v2-only export starts in preview under the v2 completion brief.",
+      "stabilityReason": "The declared API follows semantic versioning. Platform support requires separate release evidence.",
       "declarationIdentities": [
         "@nyc-tron/ui/dist/components/feedback/NotificationPreview.d.ts#NotificationPreview"
       ],
@@ -6406,10 +6638,10 @@
       "subpath": "./components/feedback/ProgressBar",
       "symbol": "ProgressBar",
       "category": "general components",
-      "stability": "preview",
+      "stability": "stable",
       "proposedStability": "preview",
       "ownerConfirmation": "confirmed",
-      "stabilityReason": "Shipped public component proposed as preview until its individual library evidence packet and owner-confirmed semver promise are complete.",
+      "stabilityReason": "The declared API follows semantic versioning. Platform support requires separate release evidence.",
       "declarationIdentities": [
         "@nyc-tron/ui/dist/components/feedback/ProgressBar.web.d.ts#ProgressBar"
       ],
@@ -6462,10 +6694,10 @@
       "subpath": "./components/feedback/Spinner",
       "symbol": "Spinner",
       "category": "general components",
-      "stability": "preview",
+      "stability": "stable",
       "proposedStability": "preview",
       "ownerConfirmation": "confirmed",
-      "stabilityReason": "Shipped public component proposed as preview until its individual library evidence packet and owner-confirmed semver promise are complete.",
+      "stabilityReason": "The declared API follows semantic versioning. Platform support requires separate release evidence.",
       "declarationIdentities": [
         "@nyc-tron/ui/dist/components/feedback/Spinner.web.d.ts#Spinner"
       ],
@@ -6518,10 +6750,10 @@
       "subpath": "./components/feedback/StatusDot",
       "symbol": "StatusDot",
       "category": "general components",
-      "stability": "preview",
+      "stability": "stable",
       "proposedStability": "preview",
       "ownerConfirmation": "confirmed",
-      "stabilityReason": "v2-only export starts in preview under the v2 completion brief.",
+      "stabilityReason": "The declared API follows semantic versioning. Platform support requires separate release evidence.",
       "declarationIdentities": [
         "@nyc-tron/ui/dist/components/feedback/StatusDot.d.ts#StatusDot"
       ],
@@ -6574,10 +6806,10 @@
       "subpath": "./components/feedback/Toast",
       "symbol": "Toast",
       "category": "general components",
-      "stability": "preview",
+      "stability": "stable",
       "proposedStability": "preview",
       "ownerConfirmation": "confirmed",
-      "stabilityReason": "Shipped public component proposed as preview until its individual library evidence packet and owner-confirmed semver promise are complete.",
+      "stabilityReason": "The declared API follows semantic versioning. Platform support requires separate release evidence.",
       "declarationIdentities": [
         "@nyc-tron/ui/dist/components/feedback/Toast.shared.d.ts#Toast"
       ],
@@ -6630,10 +6862,10 @@
       "subpath": "./components/feedback/Toast",
       "symbol": "ToastProvider",
       "category": "general components",
-      "stability": "preview",
+      "stability": "stable",
       "proposedStability": "preview",
       "ownerConfirmation": "confirmed",
-      "stabilityReason": "Shipped public component proposed as preview until its individual library evidence packet and owner-confirmed semver promise are complete.",
+      "stabilityReason": "The declared API follows semantic versioning. Platform support requires separate release evidence.",
       "declarationIdentities": [
         "@nyc-tron/ui/dist/components/feedback/Toast.web.d.ts#ToastProvider"
       ],
@@ -6686,10 +6918,10 @@
       "subpath": "./components/feedback/Toast",
       "symbol": "ToastViewport",
       "category": "general components",
-      "stability": "preview",
+      "stability": "stable",
       "proposedStability": "preview",
       "ownerConfirmation": "confirmed",
-      "stabilityReason": "Shipped public component proposed as preview until its individual library evidence packet and owner-confirmed semver promise are complete.",
+      "stabilityReason": "The declared API follows semantic versioning. Platform support requires separate release evidence.",
       "declarationIdentities": [
         "@nyc-tron/ui/dist/components/feedback/Toast.web.d.ts#ToastViewport"
       ],
@@ -6742,10 +6974,10 @@
       "subpath": "./components/files/DropZone",
       "symbol": "DropZone",
       "category": "general components",
-      "stability": "preview",
+      "stability": "stable",
       "proposedStability": "preview",
       "ownerConfirmation": "confirmed",
-      "stabilityReason": "Shipped public component proposed as preview until its individual library evidence packet and owner-confirmed semver promise are complete.",
+      "stabilityReason": "The declared API follows semantic versioning. Platform support requires separate release evidence.",
       "declarationIdentities": [
         "@nyc-tron/ui/dist/components/files/DropZone.web.d.ts#DropZone"
       ],
@@ -6832,10 +7064,10 @@
       "subpath": "./components/files/FileImportExportSheet",
       "symbol": "FileImportExportSheet",
       "category": "general components",
-      "stability": "preview",
+      "stability": "stable",
       "proposedStability": "preview",
       "ownerConfirmation": "confirmed",
-      "stabilityReason": "Shipped public component proposed as preview until its individual library evidence packet and owner-confirmed semver promise are complete.",
+      "stabilityReason": "The declared API follows semantic versioning. Platform support requires separate release evidence.",
       "declarationIdentities": [
         "@nyc-tron/ui/dist/components/files/FileImportExportSheet.web.d.ts#FileImportExportSheet"
       ],
@@ -6906,10 +7138,10 @@
       "subpath": "./components/files/FilePicker",
       "symbol": "FilePicker",
       "category": "general components",
-      "stability": "preview",
+      "stability": "stable",
       "proposedStability": "preview",
       "ownerConfirmation": "confirmed",
-      "stabilityReason": "Shipped public component proposed as preview until its individual library evidence packet and owner-confirmed semver promise are complete.",
+      "stabilityReason": "The declared API follows semantic versioning. Platform support requires separate release evidence.",
       "declarationIdentities": [
         "@nyc-tron/ui/dist/components/files/FilePicker.web.d.ts#FilePicker"
       ],
@@ -6980,10 +7212,10 @@
       "subpath": "./components/files/UploadManager",
       "symbol": "UploadManager",
       "category": "general components",
-      "stability": "preview",
+      "stability": "stable",
       "proposedStability": "preview",
       "ownerConfirmation": "confirmed",
-      "stabilityReason": "v2-only export starts in preview under the v2 completion brief.",
+      "stabilityReason": "The declared API follows semantic versioning. Platform support requires separate release evidence.",
       "declarationIdentities": [
         "@nyc-tron/ui/dist/components/files/UploadManager.d.ts#UploadManager"
       ],
@@ -7036,10 +7268,10 @@
       "subpath": "./components/forms/CalendarMonthGrid",
       "symbol": "CalendarMonthGrid",
       "category": "general components",
-      "stability": "preview",
+      "stability": "stable",
       "proposedStability": "preview",
       "ownerConfirmation": "confirmed",
-      "stabilityReason": "v2-only export starts in preview under the v2 completion brief.",
+      "stabilityReason": "The declared API follows semantic versioning. Platform support requires separate release evidence.",
       "declarationIdentities": [
         "@nyc-tron/ui/dist/components/forms/CalendarMonthGrid.d.ts#CalendarMonthGrid"
       ],
@@ -7092,10 +7324,10 @@
       "subpath": "./components/forms/Checkbox",
       "symbol": "Checkbox",
       "category": "general components",
-      "stability": "preview",
+      "stability": "stable",
       "proposedStability": "preview",
       "ownerConfirmation": "confirmed",
-      "stabilityReason": "Shipped public component proposed as preview until its individual library evidence packet and owner-confirmed semver promise are complete.",
+      "stabilityReason": "The declared API follows semantic versioning. Platform support requires separate release evidence.",
       "declarationIdentities": [
         "@nyc-tron/ui/dist/components/forms/Checkbox.d.ts#Checkbox"
       ],
@@ -7148,10 +7380,10 @@
       "subpath": "./components/forms/CurrencyInput",
       "symbol": "CurrencyInput",
       "category": "general components",
-      "stability": "preview",
+      "stability": "stable",
       "proposedStability": "preview",
       "ownerConfirmation": "confirmed",
-      "stabilityReason": "v2-only export starts in preview under the v2 completion brief.",
+      "stabilityReason": "The declared API follows semantic versioning. Platform support requires separate release evidence.",
       "declarationIdentities": [
         "@nyc-tron/ui/dist/components/forms/CurrencyInput.d.ts#CurrencyInput"
       ],
@@ -7204,10 +7436,10 @@
       "subpath": "./components/forms/Field",
       "symbol": "Field",
       "category": "general components",
-      "stability": "preview",
+      "stability": "stable",
       "proposedStability": "preview",
       "ownerConfirmation": "confirmed",
-      "stabilityReason": "Shipped public component proposed as preview until its individual library evidence packet and owner-confirmed semver promise are complete.",
+      "stabilityReason": "The declared API follows semantic versioning. Platform support requires separate release evidence.",
       "declarationIdentities": [
         "@nyc-tron/ui/dist/components/forms/Field.d.ts#Field"
       ],
@@ -7260,10 +7492,10 @@
       "subpath": "./components/forms/Field",
       "symbol": "HelperText",
       "category": "general components",
-      "stability": "preview",
+      "stability": "stable",
       "proposedStability": "preview",
       "ownerConfirmation": "confirmed",
-      "stabilityReason": "Shipped public component proposed as preview until its individual library evidence packet and owner-confirmed semver promise are complete.",
+      "stabilityReason": "The declared API follows semantic versioning. Platform support requires separate release evidence.",
       "declarationIdentities": [
         "@nyc-tron/ui/dist/components/forms/Field.d.ts#HelperText"
       ],
@@ -7316,10 +7548,10 @@
       "subpath": "./components/forms/Field",
       "symbol": "Label",
       "category": "general components",
-      "stability": "preview",
+      "stability": "stable",
       "proposedStability": "preview",
       "ownerConfirmation": "confirmed",
-      "stabilityReason": "Shipped public component proposed as preview until its individual library evidence packet and owner-confirmed semver promise are complete.",
+      "stabilityReason": "The declared API follows semantic versioning. Platform support requires separate release evidence.",
       "declarationIdentities": [
         "@nyc-tron/ui/dist/components/forms/Field.d.ts#Label"
       ],
@@ -7372,10 +7604,10 @@
       "subpath": "./components/forms/OTPInput",
       "symbol": "OTPInput",
       "category": "general components",
-      "stability": "preview",
+      "stability": "stable",
       "proposedStability": "preview",
       "ownerConfirmation": "confirmed",
-      "stabilityReason": "v2-only export starts in preview under the v2 completion brief.",
+      "stabilityReason": "The declared API follows semantic versioning. Platform support requires separate release evidence.",
       "declarationIdentities": [
         "@nyc-tron/ui/dist/components/forms/OTPInput.d.ts#OTPInput"
       ],
@@ -7428,10 +7660,10 @@
       "subpath": "./components/forms/OptionPicker",
       "symbol": "OptionPicker",
       "category": "general components",
-      "stability": "preview",
+      "stability": "stable",
       "proposedStability": "preview",
       "ownerConfirmation": "confirmed",
-      "stabilityReason": "v2-only export starts in preview under the v2 completion brief.",
+      "stabilityReason": "The declared API follows semantic versioning. Platform support requires separate release evidence.",
       "declarationIdentities": [
         "@nyc-tron/ui/dist/components/forms/OptionPicker.web.d.ts#OptionPicker"
       ],
@@ -7484,10 +7716,10 @@
       "subpath": "./components/forms/Radio",
       "symbol": "Radio",
       "category": "general components",
-      "stability": "preview",
+      "stability": "stable",
       "proposedStability": "preview",
       "ownerConfirmation": "confirmed",
-      "stabilityReason": "Shipped public component proposed as preview until its individual library evidence packet and owner-confirmed semver promise are complete.",
+      "stabilityReason": "The declared API follows semantic versioning. Platform support requires separate release evidence.",
       "declarationIdentities": [
         "@nyc-tron/ui/dist/components/forms/Radio.web.d.ts#Radio"
       ],
@@ -7540,10 +7772,10 @@
       "subpath": "./components/forms/Radio",
       "symbol": "RadioGroup",
       "category": "general components",
-      "stability": "preview",
+      "stability": "stable",
       "proposedStability": "preview",
       "ownerConfirmation": "confirmed",
-      "stabilityReason": "Shipped public component proposed as preview until its individual library evidence packet and owner-confirmed semver promise are complete.",
+      "stabilityReason": "The declared API follows semantic versioning. Platform support requires separate release evidence.",
       "declarationIdentities": [
         "@nyc-tron/ui/dist/components/forms/Radio.web.d.ts#RadioGroup"
       ],
@@ -7596,10 +7828,10 @@
       "subpath": "./components/forms/Radio",
       "symbol": "RadioGroupItem",
       "category": "general components",
-      "stability": "preview",
+      "stability": "stable",
       "proposedStability": "preview",
       "ownerConfirmation": "confirmed",
-      "stabilityReason": "Shipped public component proposed as preview until its individual library evidence packet and owner-confirmed semver promise are complete.",
+      "stabilityReason": "The declared API follows semantic versioning. Platform support requires separate release evidence.",
       "declarationIdentities": [
         "@nyc-tron/ui/dist/components/forms/Radio.web.d.ts#RadioGroupItem"
       ],
@@ -7652,10 +7884,10 @@
       "subpath": "./components/forms/SearchBar",
       "symbol": "SearchBar",
       "category": "general components",
-      "stability": "preview",
+      "stability": "stable",
       "proposedStability": "preview",
       "ownerConfirmation": "confirmed",
-      "stabilityReason": "v2-only export starts in preview under the v2 completion brief.",
+      "stabilityReason": "The declared API follows semantic versioning. Platform support requires separate release evidence.",
       "declarationIdentities": [
         "@nyc-tron/ui/dist/components/forms/SearchBar.d.ts#SearchBar"
       ],
@@ -7708,10 +7940,10 @@
       "subpath": "./components/forms/SettingSwitch",
       "symbol": "SettingSwitch",
       "category": "general components",
-      "stability": "preview",
+      "stability": "stable",
       "proposedStability": "preview",
       "ownerConfirmation": "confirmed",
-      "stabilityReason": "Shipped public component proposed as preview until its individual library evidence packet and owner-confirmed semver promise are complete.",
+      "stabilityReason": "The declared API follows semantic versioning. Platform support requires separate release evidence.",
       "declarationIdentities": [
         "@nyc-tron/ui/dist/components/forms/SettingSwitch.d.ts#SettingSwitch"
       ],
@@ -7764,10 +7996,10 @@
       "subpath": "./components/forms/Switch",
       "symbol": "Switch",
       "category": "general components",
-      "stability": "preview",
+      "stability": "stable",
       "proposedStability": "preview",
       "ownerConfirmation": "confirmed",
-      "stabilityReason": "Shipped public component proposed as preview until its individual library evidence packet and owner-confirmed semver promise are complete.",
+      "stabilityReason": "The declared API follows semantic versioning. Platform support requires separate release evidence.",
       "declarationIdentities": [
         "@nyc-tron/ui/dist/components/forms/Switch.d.ts#Switch"
       ],
@@ -7820,10 +8052,10 @@
       "subpath": "./components/forms/Textarea",
       "symbol": "Textarea",
       "category": "general components",
-      "stability": "preview",
+      "stability": "stable",
       "proposedStability": "preview",
       "ownerConfirmation": "confirmed",
-      "stabilityReason": "Shipped public component proposed as preview until its individual library evidence packet and owner-confirmed semver promise are complete.",
+      "stabilityReason": "The declared API follows semantic versioning. Platform support requires separate release evidence.",
       "declarationIdentities": [
         "@nyc-tron/ui/dist/components/forms/Textarea.d.ts#Textarea"
       ],
@@ -7876,10 +8108,10 @@
       "subpath": "./components/forms/TimezonePicker",
       "symbol": "TimezonePicker",
       "category": "general components",
-      "stability": "preview",
+      "stability": "stable",
       "proposedStability": "preview",
       "ownerConfirmation": "confirmed",
-      "stabilityReason": "v2-only export starts in preview under the v2 completion brief.",
+      "stabilityReason": "The declared API follows semantic versioning. Platform support requires separate release evidence.",
       "declarationIdentities": [
         "@nyc-tron/ui/dist/components/forms/TimezonePicker.d.ts#TimezonePicker"
       ],
@@ -7932,10 +8164,10 @@
       "subpath": "./components/forms/YearGrid",
       "symbol": "YearGrid",
       "category": "general components",
-      "stability": "preview",
+      "stability": "stable",
       "proposedStability": "preview",
       "ownerConfirmation": "confirmed",
-      "stabilityReason": "v2-only export starts in preview under the v2 completion brief.",
+      "stabilityReason": "The declared API follows semantic versioning. Platform support requires separate release evidence.",
       "declarationIdentities": [
         "@nyc-tron/ui/dist/components/forms/YearGrid.d.ts#YearGrid"
       ],
@@ -7988,10 +8220,10 @@
       "subpath": "./components/gestures/GestureHandlerDrag",
       "symbol": "GestureHandlerDrag",
       "category": "general components",
-      "stability": "preview",
+      "stability": "stable",
       "proposedStability": "preview",
       "ownerConfirmation": "confirmed",
-      "stabilityReason": "Shipped public component proposed as preview until its individual library evidence packet and owner-confirmed semver promise are complete.",
+      "stabilityReason": "The declared API follows semantic versioning. Platform support requires separate release evidence.",
       "declarationIdentities": [
         "@nyc-tron/ui/dist/components/gestures/GestureHandlerDrag.d.ts#GestureHandlerDrag"
       ],
@@ -8078,10 +8310,10 @@
       "subpath": "./components/gestures/PanResponderDrag",
       "symbol": "PanResponderDrag",
       "category": "general components",
-      "stability": "preview",
+      "stability": "stable",
       "proposedStability": "preview",
       "ownerConfirmation": "confirmed",
-      "stabilityReason": "Shipped public component proposed as preview until its individual library evidence packet and owner-confirmed semver promise are complete.",
+      "stabilityReason": "The declared API follows semantic versioning. Platform support requires separate release evidence.",
       "declarationIdentities": [
         "@nyc-tron/ui/dist/components/gestures/PanResponderDrag.d.ts#PanResponderDrag"
       ],
@@ -8162,10 +8394,10 @@
       "subpath": "./components/gestures/canvas-gesture-relations",
       "symbol": "CanvasGestureRelations",
       "category": "general components",
-      "stability": "preview",
+      "stability": "stable",
       "proposedStability": "preview",
       "ownerConfirmation": "confirmed",
-      "stabilityReason": "Shipped public component proposed as preview until its individual library evidence packet and owner-confirmed semver promise are complete.",
+      "stabilityReason": "The declared API follows semantic versioning. Platform support requires separate release evidence.",
       "declarationIdentities": [
         "@nyc-tron/ui/dist/components/gestures/canvas-gesture-relations.d.ts#CanvasGestureRelations"
       ],
@@ -8218,10 +8450,10 @@
       "subpath": "./components/gestures/editor-interaction-scope",
       "symbol": "EditorInteractionScope",
       "category": "general components",
-      "stability": "preview",
+      "stability": "stable",
       "proposedStability": "preview",
       "ownerConfirmation": "confirmed",
-      "stabilityReason": "Shipped public component proposed as preview until its individual library evidence packet and owner-confirmed semver promise are complete.",
+      "stabilityReason": "The declared API follows semantic versioning. Platform support requires separate release evidence.",
       "declarationIdentities": [
         "@nyc-tron/ui/dist/components/gestures/editor-interaction-scope.d.ts#EditorInteractionScope"
       ],
@@ -8274,10 +8506,10 @@
       "subpath": "./components/html",
       "symbol": "Article",
       "category": "general components",
-      "stability": "preview",
+      "stability": "stable",
       "proposedStability": "preview",
       "ownerConfirmation": "confirmed",
-      "stabilityReason": "Shipped public component proposed as preview until its individual library evidence packet and owner-confirmed semver promise are complete.",
+      "stabilityReason": "The declared API follows semantic versioning. Platform support requires separate release evidence.",
       "declarationIdentities": [
         "@nyc-tron/ui/dist/components/html/semantic.web.d.ts#Article"
       ],
@@ -8348,10 +8580,10 @@
       "subpath": "./components/html",
       "symbol": "Aside",
       "category": "general components",
-      "stability": "preview",
+      "stability": "stable",
       "proposedStability": "preview",
       "ownerConfirmation": "confirmed",
-      "stabilityReason": "Shipped public component proposed as preview until its individual library evidence packet and owner-confirmed semver promise are complete.",
+      "stabilityReason": "The declared API follows semantic versioning. Platform support requires separate release evidence.",
       "declarationIdentities": [
         "@nyc-tron/ui/dist/components/html/semantic.web.d.ts#Aside"
       ],
@@ -8422,10 +8654,10 @@
       "subpath": "./components/html",
       "symbol": "Fieldset",
       "category": "general components",
-      "stability": "preview",
+      "stability": "stable",
       "proposedStability": "preview",
       "ownerConfirmation": "confirmed",
-      "stabilityReason": "v2-only export starts in preview under the v2 completion brief.",
+      "stabilityReason": "The declared API follows semantic versioning. Platform support requires separate release evidence.",
       "declarationIdentities": [
         "@nyc-tron/ui/dist/components/html/semantic.web.d.ts#Fieldset"
       ],
@@ -8478,10 +8710,10 @@
       "subpath": "./components/html",
       "symbol": "Footer",
       "category": "general components",
-      "stability": "preview",
+      "stability": "stable",
       "proposedStability": "preview",
       "ownerConfirmation": "confirmed",
-      "stabilityReason": "Shipped public component proposed as preview until its individual library evidence packet and owner-confirmed semver promise are complete.",
+      "stabilityReason": "The declared API follows semantic versioning. Platform support requires separate release evidence.",
       "declarationIdentities": [
         "@nyc-tron/ui/dist/components/html/semantic.web.d.ts#Footer"
       ],
@@ -8552,10 +8784,10 @@
       "subpath": "./components/html",
       "symbol": "Form",
       "category": "general components",
-      "stability": "preview",
+      "stability": "stable",
       "proposedStability": "preview",
       "ownerConfirmation": "confirmed",
-      "stabilityReason": "v2-only export starts in preview under the v2 completion brief.",
+      "stabilityReason": "The declared API follows semantic versioning. Platform support requires separate release evidence.",
       "declarationIdentities": [
         "@nyc-tron/ui/dist/components/html/semantic.web.d.ts#Form"
       ],
@@ -8608,10 +8840,10 @@
       "subpath": "./components/html",
       "symbol": "FormSubmitButton",
       "category": "general components",
-      "stability": "preview",
+      "stability": "stable",
       "proposedStability": "preview",
       "ownerConfirmation": "confirmed",
-      "stabilityReason": "v2-only export starts in preview under the v2 completion brief.",
+      "stabilityReason": "The declared API follows semantic versioning. Platform support requires separate release evidence.",
       "declarationIdentities": [
         "@nyc-tron/ui/dist/components/html/semantic.web.d.ts#FormSubmitButton"
       ],
@@ -8664,10 +8896,10 @@
       "subpath": "./components/html",
       "symbol": "Header",
       "category": "general components",
-      "stability": "preview",
+      "stability": "stable",
       "proposedStability": "preview",
       "ownerConfirmation": "confirmed",
-      "stabilityReason": "Shipped public component proposed as preview until its individual library evidence packet and owner-confirmed semver promise are complete.",
+      "stabilityReason": "The declared API follows semantic versioning. Platform support requires separate release evidence.",
       "declarationIdentities": [
         "@nyc-tron/ui/dist/components/html/semantic.web.d.ts#Header"
       ],
@@ -8738,10 +8970,10 @@
       "subpath": "./components/html",
       "symbol": "Heading",
       "category": "general components",
-      "stability": "preview",
+      "stability": "stable",
       "proposedStability": "preview",
       "ownerConfirmation": "confirmed",
-      "stabilityReason": "Shipped public component proposed as preview until its individual library evidence packet and owner-confirmed semver promise are complete.",
+      "stabilityReason": "The declared API follows semantic versioning. Platform support requires separate release evidence.",
       "declarationIdentities": [
         "@nyc-tron/ui/dist/components/html/semantic.web.d.ts#Heading"
       ],
@@ -8812,10 +9044,10 @@
       "subpath": "./components/html",
       "symbol": "Input",
       "category": "general components",
-      "stability": "preview",
+      "stability": "stable",
       "proposedStability": "preview",
       "ownerConfirmation": "confirmed",
-      "stabilityReason": "Shipped public component proposed as preview until its individual library evidence packet and owner-confirmed semver promise are complete.",
+      "stabilityReason": "The declared API follows semantic versioning. Platform support requires separate release evidence.",
       "declarationIdentities": [
         "@nyc-tron/ui/dist/components/html/Input.web.d.ts#Input"
       ],
@@ -8886,10 +9118,10 @@
       "subpath": "./components/html",
       "symbol": "Label",
       "category": "general components",
-      "stability": "preview",
+      "stability": "stable",
       "proposedStability": "preview",
       "ownerConfirmation": "confirmed",
-      "stabilityReason": "v2-only export starts in preview under the v2 completion brief.",
+      "stabilityReason": "The declared API follows semantic versioning. Platform support requires separate release evidence.",
       "declarationIdentities": [
         "@nyc-tron/ui/dist/components/html/semantic.web.d.ts#Label"
       ],
@@ -8942,10 +9174,10 @@
       "subpath": "./components/html",
       "symbol": "Legend",
       "category": "general components",
-      "stability": "preview",
+      "stability": "stable",
       "proposedStability": "preview",
       "ownerConfirmation": "confirmed",
-      "stabilityReason": "v2-only export starts in preview under the v2 completion brief.",
+      "stabilityReason": "The declared API follows semantic versioning. Platform support requires separate release evidence.",
       "declarationIdentities": [
         "@nyc-tron/ui/dist/components/html/semantic.web.d.ts#Legend"
       ],
@@ -8998,10 +9230,10 @@
       "subpath": "./components/html",
       "symbol": "Link",
       "category": "general components",
-      "stability": "preview",
+      "stability": "stable",
       "proposedStability": "preview",
       "ownerConfirmation": "confirmed",
-      "stabilityReason": "Shipped public component proposed as preview until its individual library evidence packet and owner-confirmed semver promise are complete.",
+      "stabilityReason": "The declared API follows semantic versioning. Platform support requires separate release evidence.",
       "declarationIdentities": [
         "@nyc-tron/ui/dist/components/html/semantic.web.d.ts#Link"
       ],
@@ -9072,10 +9304,10 @@
       "subpath": "./components/html",
       "symbol": "Main",
       "category": "general components",
-      "stability": "preview",
+      "stability": "stable",
       "proposedStability": "preview",
       "ownerConfirmation": "confirmed",
-      "stabilityReason": "Shipped public component proposed as preview until its individual library evidence packet and owner-confirmed semver promise are complete.",
+      "stabilityReason": "The declared API follows semantic versioning. Platform support requires separate release evidence.",
       "declarationIdentities": [
         "@nyc-tron/ui/dist/components/html/semantic.web.d.ts#Main"
       ],
@@ -9146,10 +9378,10 @@
       "subpath": "./components/html",
       "symbol": "Nav",
       "category": "general components",
-      "stability": "preview",
+      "stability": "stable",
       "proposedStability": "preview",
       "ownerConfirmation": "confirmed",
-      "stabilityReason": "Shipped public component proposed as preview until its individual library evidence packet and owner-confirmed semver promise are complete.",
+      "stabilityReason": "The declared API follows semantic versioning. Platform support requires separate release evidence.",
       "declarationIdentities": [
         "@nyc-tron/ui/dist/components/html/semantic.web.d.ts#Nav"
       ],
@@ -9220,10 +9452,10 @@
       "subpath": "./components/html",
       "symbol": "Page",
       "category": "general components",
-      "stability": "preview",
+      "stability": "stable",
       "proposedStability": "preview",
       "ownerConfirmation": "confirmed",
-      "stabilityReason": "Shipped public component proposed as preview until its individual library evidence packet and owner-confirmed semver promise are complete.",
+      "stabilityReason": "The declared API follows semantic versioning. Platform support requires separate release evidence.",
       "declarationIdentities": [
         "@nyc-tron/ui/dist/components/html/semantic.web.d.ts#Page"
       ],
@@ -9294,10 +9526,10 @@
       "subpath": "./components/html",
       "symbol": "Paragraph",
       "category": "general components",
-      "stability": "preview",
+      "stability": "stable",
       "proposedStability": "preview",
       "ownerConfirmation": "confirmed",
-      "stabilityReason": "Shipped public component proposed as preview until its individual library evidence packet and owner-confirmed semver promise are complete.",
+      "stabilityReason": "The declared API follows semantic versioning. Platform support requires separate release evidence.",
       "declarationIdentities": [
         "@nyc-tron/ui/dist/components/html/semantic.web.d.ts#Paragraph"
       ],
@@ -9368,10 +9600,10 @@
       "subpath": "./components/html",
       "symbol": "Section",
       "category": "general components",
-      "stability": "preview",
+      "stability": "stable",
       "proposedStability": "preview",
       "ownerConfirmation": "confirmed",
-      "stabilityReason": "Shipped public component proposed as preview until its individual library evidence packet and owner-confirmed semver promise are complete.",
+      "stabilityReason": "The declared API follows semantic versioning. Platform support requires separate release evidence.",
       "declarationIdentities": [
         "@nyc-tron/ui/dist/components/html/semantic.web.d.ts#Section"
       ],
@@ -9442,10 +9674,10 @@
       "subpath": "./components/html",
       "symbol": "Table",
       "category": "general components",
-      "stability": "preview",
+      "stability": "stable",
       "proposedStability": "preview",
       "ownerConfirmation": "confirmed",
-      "stabilityReason": "v2-only export starts in preview under the v2 completion brief.",
+      "stabilityReason": "The declared API follows semantic versioning. Platform support requires separate release evidence.",
       "declarationIdentities": [
         "@nyc-tron/ui/dist/components/html/semantic.web.d.ts#Table"
       ],
@@ -9498,10 +9730,10 @@
       "subpath": "./components/html",
       "symbol": "TableBody",
       "category": "general components",
-      "stability": "preview",
+      "stability": "stable",
       "proposedStability": "preview",
       "ownerConfirmation": "confirmed",
-      "stabilityReason": "v2-only export starts in preview under the v2 completion brief.",
+      "stabilityReason": "The declared API follows semantic versioning. Platform support requires separate release evidence.",
       "declarationIdentities": [
         "@nyc-tron/ui/dist/components/html/semantic.web.d.ts#TableBody"
       ],
@@ -9554,10 +9786,10 @@
       "subpath": "./components/html",
       "symbol": "TableCaption",
       "category": "general components",
-      "stability": "preview",
+      "stability": "stable",
       "proposedStability": "preview",
       "ownerConfirmation": "confirmed",
-      "stabilityReason": "v2-only export starts in preview under the v2 completion brief.",
+      "stabilityReason": "The declared API follows semantic versioning. Platform support requires separate release evidence.",
       "declarationIdentities": [
         "@nyc-tron/ui/dist/components/html/semantic.web.d.ts#TableCaption"
       ],
@@ -9610,10 +9842,10 @@
       "subpath": "./components/html",
       "symbol": "TableCell",
       "category": "general components",
-      "stability": "preview",
+      "stability": "stable",
       "proposedStability": "preview",
       "ownerConfirmation": "confirmed",
-      "stabilityReason": "v2-only export starts in preview under the v2 completion brief.",
+      "stabilityReason": "The declared API follows semantic versioning. Platform support requires separate release evidence.",
       "declarationIdentities": [
         "@nyc-tron/ui/dist/components/html/semantic.web.d.ts#TableCell"
       ],
@@ -9666,10 +9898,10 @@
       "subpath": "./components/html",
       "symbol": "TableHead",
       "category": "general components",
-      "stability": "preview",
+      "stability": "stable",
       "proposedStability": "preview",
       "ownerConfirmation": "confirmed",
-      "stabilityReason": "v2-only export starts in preview under the v2 completion brief.",
+      "stabilityReason": "The declared API follows semantic versioning. Platform support requires separate release evidence.",
       "declarationIdentities": [
         "@nyc-tron/ui/dist/components/html/semantic.web.d.ts#TableHead"
       ],
@@ -9722,10 +9954,10 @@
       "subpath": "./components/html",
       "symbol": "TableHeaderCell",
       "category": "general components",
-      "stability": "preview",
+      "stability": "stable",
       "proposedStability": "preview",
       "ownerConfirmation": "confirmed",
-      "stabilityReason": "v2-only export starts in preview under the v2 completion brief.",
+      "stabilityReason": "The declared API follows semantic versioning. Platform support requires separate release evidence.",
       "declarationIdentities": [
         "@nyc-tron/ui/dist/components/html/semantic.web.d.ts#TableHeaderCell"
       ],
@@ -9778,10 +10010,10 @@
       "subpath": "./components/html",
       "symbol": "TableRow",
       "category": "general components",
-      "stability": "preview",
+      "stability": "stable",
       "proposedStability": "preview",
       "ownerConfirmation": "confirmed",
-      "stabilityReason": "v2-only export starts in preview under the v2 completion brief.",
+      "stabilityReason": "The declared API follows semantic versioning. Platform support requires separate release evidence.",
       "declarationIdentities": [
         "@nyc-tron/ui/dist/components/html/semantic.web.d.ts#TableRow"
       ],
@@ -9834,10 +10066,10 @@
       "subpath": "./components/html",
       "symbol": "Text",
       "category": "general components",
-      "stability": "preview",
+      "stability": "stable",
       "proposedStability": "preview",
       "ownerConfirmation": "confirmed",
-      "stabilityReason": "Shipped public component proposed as preview until its individual library evidence packet and owner-confirmed semver promise are complete.",
+      "stabilityReason": "The declared API follows semantic versioning. Platform support requires separate release evidence.",
       "declarationIdentities": [
         "@nyc-tron/ui/dist/components/html/semantic.web.d.ts#Text"
       ],
@@ -9908,10 +10140,10 @@
       "subpath": "./components/layout/AdaptiveColumns",
       "symbol": "AdaptiveColumn",
       "category": "general components",
-      "stability": "preview",
+      "stability": "stable",
       "proposedStability": "preview",
       "ownerConfirmation": "confirmed",
-      "stabilityReason": "Shipped public component proposed as preview until its individual library evidence packet and owner-confirmed semver promise are complete.",
+      "stabilityReason": "The declared API follows semantic versioning. Platform support requires separate release evidence.",
       "declarationIdentities": [
         "@nyc-tron/ui/dist/components/layout/AdaptiveColumns.d.ts#AdaptiveColumn"
       ],
@@ -9982,10 +10214,10 @@
       "subpath": "./components/layout/AdaptiveColumns",
       "symbol": "AdaptiveColumns",
       "category": "general components",
-      "stability": "preview",
+      "stability": "stable",
       "proposedStability": "preview",
       "ownerConfirmation": "confirmed",
-      "stabilityReason": "Shipped public component proposed as preview until its individual library evidence packet and owner-confirmed semver promise are complete.",
+      "stabilityReason": "The declared API follows semantic versioning. Platform support requires separate release evidence.",
       "declarationIdentities": [
         "@nyc-tron/ui/dist/components/layout/AdaptiveColumns.d.ts#AdaptiveColumns"
       ],
@@ -10056,10 +10288,10 @@
       "subpath": "./components/layout/Collapsible",
       "symbol": "Collapsible",
       "category": "general components",
-      "stability": "preview",
+      "stability": "stable",
       "proposedStability": "preview",
       "ownerConfirmation": "confirmed",
-      "stabilityReason": "v2-only export starts in preview under the v2 completion brief.",
+      "stabilityReason": "The declared API follows semantic versioning. Platform support requires separate release evidence.",
       "declarationIdentities": [
         "@nyc-tron/ui/dist/components/layout/Collapsible.d.ts#Collapsible"
       ],
@@ -10112,10 +10344,10 @@
       "subpath": "./components/layout/ContentFrame",
       "symbol": "ContentFrame",
       "category": "general components",
-      "stability": "preview",
+      "stability": "stable",
       "proposedStability": "preview",
       "ownerConfirmation": "confirmed",
-      "stabilityReason": "Shipped public component proposed as preview until its individual library evidence packet and owner-confirmed semver promise are complete.",
+      "stabilityReason": "The declared API follows semantic versioning. Platform support requires separate release evidence.",
       "declarationIdentities": [
         "@nyc-tron/ui/dist/components/layout/ContentFrame.d.ts#ContentFrame"
       ],
@@ -10186,10 +10418,10 @@
       "subpath": "./components/layout/Divider",
       "symbol": "Divider",
       "category": "general components",
-      "stability": "preview",
+      "stability": "stable",
       "proposedStability": "preview",
       "ownerConfirmation": "confirmed",
-      "stabilityReason": "v2-only export starts in preview under the v2 completion brief.",
+      "stabilityReason": "The declared API follows semantic versioning. Platform support requires separate release evidence.",
       "declarationIdentities": [
         "@nyc-tron/ui/dist/components/layout/Divider.d.ts#Divider"
       ],
@@ -10242,10 +10474,10 @@
       "subpath": "./components/layout/SceneFrame",
       "symbol": "SceneFrame",
       "category": "general components",
-      "stability": "preview",
+      "stability": "stable",
       "proposedStability": "preview",
       "ownerConfirmation": "confirmed",
-      "stabilityReason": "v2-only export starts in preview under the v2 completion brief.",
+      "stabilityReason": "The declared API follows semantic versioning. Platform support requires separate release evidence.",
       "declarationIdentities": [
         "@nyc-tron/ui/dist/components/layout/SceneFrame.d.ts#SceneFrame"
       ],
@@ -10298,10 +10530,10 @@
       "subpath": "./components/navigation/CollapsibleDrawer",
       "symbol": "CollapsibleDrawer",
       "category": "general components",
-      "stability": "preview",
+      "stability": "stable",
       "proposedStability": "preview",
       "ownerConfirmation": "confirmed",
-      "stabilityReason": "Shipped public component proposed as preview until its individual library evidence packet and owner-confirmed semver promise are complete.",
+      "stabilityReason": "The declared API follows semantic versioning. Platform support requires separate release evidence.",
       "declarationIdentities": [
         "@nyc-tron/ui/dist/components/navigation/CollapsibleDrawer.d.ts#CollapsibleDrawer"
       ],
@@ -10372,10 +10604,10 @@
       "subpath": "./components/overlays/AlertDialog",
       "symbol": "AlertDialog",
       "category": "general components",
-      "stability": "preview",
+      "stability": "stable",
       "proposedStability": "preview",
       "ownerConfirmation": "confirmed",
-      "stabilityReason": "Shipped public component proposed as preview until its individual library evidence packet and owner-confirmed semver promise are complete.",
+      "stabilityReason": "The declared API follows semantic versioning. Platform support requires separate release evidence.",
       "declarationIdentities": [
         "@nyc-tron/ui/dist/components/overlays/AlertDialog.web.d.ts#AlertDialog"
       ],
@@ -10428,10 +10660,10 @@
       "subpath": "./components/overlays/AnchoredPopover",
       "symbol": "AnchoredPopover",
       "category": "general components",
-      "stability": "preview",
+      "stability": "stable",
       "proposedStability": "preview",
       "ownerConfirmation": "confirmed",
-      "stabilityReason": "Shipped public component proposed as preview until its individual library evidence packet and owner-confirmed semver promise are complete.",
+      "stabilityReason": "The declared API follows semantic versioning. Platform support requires separate release evidence.",
       "declarationIdentities": [
         "@nyc-tron/ui/dist/components/overlays/AnchoredPopover.d.ts#AnchoredPopover"
       ],
@@ -10502,10 +10734,10 @@
       "subpath": "./components/overlays/CommandPalette",
       "symbol": "CommandPalette",
       "category": "general components",
-      "stability": "preview",
+      "stability": "stable",
       "proposedStability": "preview",
       "ownerConfirmation": "confirmed",
-      "stabilityReason": "Shipped public component proposed as preview until its individual library evidence packet and owner-confirmed semver promise are complete.",
+      "stabilityReason": "The declared API follows semantic versioning. Platform support requires separate release evidence.",
       "declarationIdentities": [
         "@nyc-tron/ui/dist/components/overlays/CommandPalette.d.ts#CommandPalette"
       ],
@@ -10576,10 +10808,10 @@
       "subpath": "./components/overlays/CommandPopover",
       "symbol": "CommandPopover",
       "category": "general components",
-      "stability": "preview",
+      "stability": "stable",
       "proposedStability": "preview",
       "ownerConfirmation": "confirmed",
-      "stabilityReason": "Shipped public component proposed as preview until its individual library evidence packet and owner-confirmed semver promise are complete.",
+      "stabilityReason": "The declared API follows semantic versioning. Platform support requires separate release evidence.",
       "declarationIdentities": [
         "@nyc-tron/ui/dist/components/overlays/CommandPopover.d.ts#CommandPopover"
       ],
@@ -10650,10 +10882,10 @@
       "subpath": "./components/overlays/Dialog",
       "symbol": "Dialog",
       "category": "general components",
-      "stability": "preview",
+      "stability": "stable",
       "proposedStability": "preview",
       "ownerConfirmation": "confirmed",
-      "stabilityReason": "Shipped public component proposed as preview until its individual library evidence packet and owner-confirmed semver promise are complete.",
+      "stabilityReason": "The declared API follows semantic versioning. Platform support requires separate release evidence.",
       "declarationIdentities": [
         "@nyc-tron/ui/dist/components/overlays/Dialog.web.d.ts#Dialog"
       ],
@@ -10706,10 +10938,10 @@
       "subpath": "./components/overlays/Lightbox",
       "symbol": "Lightbox",
       "category": "general components",
-      "stability": "preview",
+      "stability": "stable",
       "proposedStability": "preview",
       "ownerConfirmation": "confirmed",
-      "stabilityReason": "v2-only export starts in preview under the v2 completion brief.",
+      "stabilityReason": "The declared API follows semantic versioning. Platform support requires separate release evidence.",
       "declarationIdentities": [
         "@nyc-tron/ui/dist/components/overlays/Lightbox.web.d.ts#Lightbox"
       ],
@@ -10762,10 +10994,10 @@
       "subpath": "./components/overlays/Portal",
       "symbol": "Portal",
       "category": "general components",
-      "stability": "preview",
+      "stability": "stable",
       "proposedStability": "preview",
       "ownerConfirmation": "confirmed",
-      "stabilityReason": "Shipped public component proposed as preview until its individual library evidence packet and owner-confirmed semver promise are complete.",
+      "stabilityReason": "The declared API follows semantic versioning. Platform support requires separate release evidence.",
       "declarationIdentities": [
         "@nyc-tron/ui/dist/components/overlays/Portal.d.ts#Portal"
       ],
@@ -10818,10 +11050,10 @@
       "subpath": "./components/overlays/Portal",
       "symbol": "PortalHost",
       "category": "general components",
-      "stability": "preview",
+      "stability": "stable",
       "proposedStability": "preview",
       "ownerConfirmation": "confirmed",
-      "stabilityReason": "Shipped public component proposed as preview until its individual library evidence packet and owner-confirmed semver promise are complete.",
+      "stabilityReason": "The declared API follows semantic versioning. Platform support requires separate release evidence.",
       "declarationIdentities": [
         "@nyc-tron/ui/dist/components/overlays/Portal.d.ts#PortalHost"
       ],
@@ -10874,10 +11106,10 @@
       "subpath": "./components/overlays/Portal",
       "symbol": "PortalProvider",
       "category": "general components",
-      "stability": "preview",
+      "stability": "stable",
       "proposedStability": "preview",
       "ownerConfirmation": "confirmed",
-      "stabilityReason": "Shipped public component proposed as preview until its individual library evidence packet and owner-confirmed semver promise are complete.",
+      "stabilityReason": "The declared API follows semantic versioning. Platform support requires separate release evidence.",
       "declarationIdentities": [
         "@nyc-tron/ui/dist/components/overlays/Portal.d.ts#PortalProvider"
       ],
@@ -10930,10 +11162,10 @@
       "subpath": "./components/overlays/Sheet",
       "symbol": "Sheet",
       "category": "general components",
-      "stability": "preview",
+      "stability": "stable",
       "proposedStability": "preview",
       "ownerConfirmation": "confirmed",
-      "stabilityReason": "Shipped public component proposed as preview until its individual library evidence packet and owner-confirmed semver promise are complete.",
+      "stabilityReason": "The declared API follows semantic versioning. Platform support requires separate release evidence.",
       "declarationIdentities": [
         "@nyc-tron/ui/dist/components/overlays/Sheet.d.ts#Sheet"
       ],
@@ -10986,10 +11218,10 @@
       "subpath": "./components/shell/AdaptiveDock",
       "symbol": "AdaptiveDock",
       "category": "general components",
-      "stability": "preview",
+      "stability": "stable",
       "proposedStability": "preview",
       "ownerConfirmation": "confirmed",
-      "stabilityReason": "Shipped public component proposed as preview until its individual library evidence packet and owner-confirmed semver promise are complete.",
+      "stabilityReason": "The declared API follows semantic versioning. Platform support requires separate release evidence.",
       "declarationIdentities": [
         "@nyc-tron/ui/dist/components/shell/AdaptiveDock.d.ts#AdaptiveDock"
       ],
@@ -11060,10 +11292,10 @@
       "subpath": "./components/shell/AssetBrowser",
       "symbol": "AssetBrowser",
       "category": "general components",
-      "stability": "preview",
+      "stability": "stable",
       "proposedStability": "preview",
       "ownerConfirmation": "confirmed",
-      "stabilityReason": "Shipped public component proposed as preview until its individual library evidence packet and owner-confirmed semver promise are complete.",
+      "stabilityReason": "The declared API follows semantic versioning. Platform support requires separate release evidence.",
       "declarationIdentities": [
         "@nyc-tron/ui/dist/components/shell/AssetBrowser.d.ts#AssetBrowser"
       ],
@@ -11134,10 +11366,10 @@
       "subpath": "./components/shell/ContextMenu",
       "symbol": "ContextMenu",
       "category": "general components",
-      "stability": "preview",
+      "stability": "stable",
       "proposedStability": "preview",
       "ownerConfirmation": "confirmed",
-      "stabilityReason": "Shipped public component proposed as preview until its individual library evidence packet and owner-confirmed semver promise are complete.",
+      "stabilityReason": "The declared API follows semantic versioning. Platform support requires separate release evidence.",
       "declarationIdentities": [
         "@nyc-tron/ui/dist/components/shell/ContextMenu.d.ts#ContextMenu"
       ],
@@ -11208,10 +11440,10 @@
       "subpath": "./components/shell/ContextualToolbar",
       "symbol": "ContextualToolbar",
       "category": "general components",
-      "stability": "preview",
+      "stability": "stable",
       "proposedStability": "preview",
       "ownerConfirmation": "confirmed",
-      "stabilityReason": "Shipped public component proposed as preview until its individual library evidence packet and owner-confirmed semver promise are complete.",
+      "stabilityReason": "The declared API follows semantic versioning. Platform support requires separate release evidence.",
       "declarationIdentities": [
         "@nyc-tron/ui/dist/components/shell/ContextualToolbar.d.ts#ContextualToolbar"
       ],
@@ -11282,10 +11514,10 @@
       "subpath": "./components/shell/DocumentTabBar",
       "symbol": "DocumentTabBar",
       "category": "general components",
-      "stability": "preview",
+      "stability": "stable",
       "proposedStability": "preview",
       "ownerConfirmation": "confirmed",
-      "stabilityReason": "Shipped public component proposed as preview until its individual library evidence packet and owner-confirmed semver promise are complete.",
+      "stabilityReason": "The declared API follows semantic versioning. Platform support requires separate release evidence.",
       "declarationIdentities": [
         "@nyc-tron/ui/dist/components/shell/DocumentTabBar.d.ts#DocumentTabBar"
       ],
@@ -11356,10 +11588,10 @@
       "subpath": "./components/shell/FindReplaceContent",
       "symbol": "FindReplaceContent",
       "category": "general components",
-      "stability": "preview",
+      "stability": "stable",
       "proposedStability": "preview",
       "ownerConfirmation": "confirmed",
-      "stabilityReason": "Shipped public component proposed as preview until its individual library evidence packet and owner-confirmed semver promise are complete.",
+      "stabilityReason": "The declared API follows semantic versioning. Platform support requires separate release evidence.",
       "declarationIdentities": [
         "@nyc-tron/ui/dist/components/shell/FindReplaceContent.d.ts#FindReplaceContent"
       ],
@@ -11430,10 +11662,10 @@
       "subpath": "./components/shell/FindReplacePopover",
       "symbol": "FindReplacePopover",
       "category": "general components",
-      "stability": "preview",
+      "stability": "stable",
       "proposedStability": "preview",
       "ownerConfirmation": "confirmed",
-      "stabilityReason": "Shipped public component proposed as preview until its individual library evidence packet and owner-confirmed semver promise are complete.",
+      "stabilityReason": "The declared API follows semantic versioning. Platform support requires separate release evidence.",
       "declarationIdentities": [
         "@nyc-tron/ui/dist/components/shell/FindReplacePopover.d.ts#FindReplacePopover"
       ],
@@ -11506,10 +11738,10 @@
       "subpath": "./components/shell/FocusAndA11yLayer",
       "symbol": "FocusAndA11yLayer",
       "category": "general components",
-      "stability": "preview",
+      "stability": "stable",
       "proposedStability": "preview",
       "ownerConfirmation": "confirmed",
-      "stabilityReason": "Shipped public component proposed as preview until its individual library evidence packet and owner-confirmed semver promise are complete.",
+      "stabilityReason": "The declared API follows semantic versioning. Platform support requires separate release evidence.",
       "declarationIdentities": [
         "@nyc-tron/ui/dist/components/shell/FocusAndA11yLayer.d.ts#FocusAndA11yLayer"
       ],
@@ -11580,10 +11812,10 @@
       "subpath": "./components/shell/HistoryPanel",
       "symbol": "HistoryPanel",
       "category": "general components",
-      "stability": "preview",
+      "stability": "stable",
       "proposedStability": "preview",
       "ownerConfirmation": "confirmed",
-      "stabilityReason": "Shipped public component proposed as preview until its individual library evidence packet and owner-confirmed semver promise are complete.",
+      "stabilityReason": "The declared API follows semantic versioning. Platform support requires separate release evidence.",
       "declarationIdentities": [
         "@nyc-tron/ui/dist/components/shell/HistoryPanel.d.ts#HistoryPanel"
       ],
@@ -11654,10 +11886,10 @@
       "subpath": "./components/shell/InspectorPanel",
       "symbol": "InspectorPanel",
       "category": "general components",
-      "stability": "preview",
+      "stability": "stable",
       "proposedStability": "preview",
       "ownerConfirmation": "confirmed",
-      "stabilityReason": "Shipped public component proposed as preview until its individual library evidence packet and owner-confirmed semver promise are complete.",
+      "stabilityReason": "The declared API follows semantic versioning. Platform support requires separate release evidence.",
       "declarationIdentities": [
         "@nyc-tron/ui/dist/components/shell/InspectorPanel.d.ts#InspectorPanel"
       ],
@@ -11728,10 +11960,10 @@
       "subpath": "./components/shell/InspectorSearch",
       "symbol": "InspectorSearch",
       "category": "general components",
-      "stability": "preview",
+      "stability": "stable",
       "proposedStability": "preview",
       "ownerConfirmation": "confirmed",
-      "stabilityReason": "Shipped public component proposed as preview until its individual library evidence packet and owner-confirmed semver promise are complete.",
+      "stabilityReason": "The declared API follows semantic versioning. Platform support requires separate release evidence.",
       "declarationIdentities": [
         "@nyc-tron/ui/dist/components/shell/InspectorSearch.d.ts#InspectorSearch"
       ],
@@ -11802,10 +12034,10 @@
       "subpath": "./components/shell/InspectorSection",
       "symbol": "InspectorSection",
       "category": "general components",
-      "stability": "preview",
+      "stability": "stable",
       "proposedStability": "preview",
       "ownerConfirmation": "confirmed",
-      "stabilityReason": "Shipped public component proposed as preview until its individual library evidence packet and owner-confirmed semver promise are complete.",
+      "stabilityReason": "The declared API follows semantic versioning. Platform support requires separate release evidence.",
       "declarationIdentities": [
         "@nyc-tron/ui/dist/components/shell/InspectorSection.d.ts#InspectorSection"
       ],
@@ -11876,10 +12108,10 @@
       "subpath": "./components/shell/KeyboardShortcutHUD",
       "symbol": "KeyboardShortcutHUD",
       "category": "general components",
-      "stability": "preview",
+      "stability": "stable",
       "proposedStability": "preview",
       "ownerConfirmation": "confirmed",
-      "stabilityReason": "Shipped public component proposed as preview until its individual library evidence packet and owner-confirmed semver promise are complete.",
+      "stabilityReason": "The declared API follows semantic versioning. Platform support requires separate release evidence.",
       "declarationIdentities": [
         "@nyc-tron/ui/dist/components/shell/KeyboardShortcutHUD.d.ts#KeyboardShortcutHUD"
       ],
@@ -11950,10 +12182,10 @@
       "subpath": "./components/shell/MenuButton",
       "symbol": "MenuButton",
       "category": "general components",
-      "stability": "preview",
+      "stability": "stable",
       "proposedStability": "preview",
       "ownerConfirmation": "confirmed",
-      "stabilityReason": "Shipped public component proposed as preview until its individual library evidence packet and owner-confirmed semver promise are complete.",
+      "stabilityReason": "The declared API follows semantic versioning. Platform support requires separate release evidence.",
       "declarationIdentities": [
         "@nyc-tron/ui/dist/components/shell/MenuButton.d.ts#MenuButton"
       ],
@@ -12024,10 +12256,10 @@
       "subpath": "./components/shell/NumericScrubField",
       "symbol": "NumericScrubField",
       "category": "general components",
-      "stability": "preview",
+      "stability": "stable",
       "proposedStability": "preview",
       "ownerConfirmation": "confirmed",
-      "stabilityReason": "Shipped public component proposed as preview until its individual library evidence packet and owner-confirmed semver promise are complete.",
+      "stabilityReason": "The declared API follows semantic versioning. Platform support requires separate release evidence.",
       "declarationIdentities": [
         "@nyc-tron/ui/dist/components/shell/PrecisionScrubber.d.ts#PrecisionScrubber"
       ],
@@ -12110,10 +12342,10 @@
       "subpath": "./components/shell/PaneSplitter",
       "symbol": "PaneSplitter",
       "category": "general components",
-      "stability": "preview",
+      "stability": "stable",
       "proposedStability": "preview",
       "ownerConfirmation": "confirmed",
-      "stabilityReason": "Shipped public component proposed as preview until its individual library evidence packet and owner-confirmed semver promise are complete.",
+      "stabilityReason": "The declared API follows semantic versioning. Platform support requires separate release evidence.",
       "declarationIdentities": [
         "@nyc-tron/ui/dist/components/shell/PaneSplitter.d.ts#PaneSplitter"
       ],
@@ -12184,10 +12416,10 @@
       "subpath": "./components/shell/PrecisionScrubber",
       "symbol": "PrecisionScrubber",
       "category": "general components",
-      "stability": "preview",
+      "stability": "stable",
       "proposedStability": "preview",
       "ownerConfirmation": "confirmed",
-      "stabilityReason": "Shipped public component proposed as preview until its individual library evidence packet and owner-confirmed semver promise are complete.",
+      "stabilityReason": "The declared API follows semantic versioning. Platform support requires separate release evidence.",
       "declarationIdentities": [
         "@nyc-tron/ui/dist/components/shell/PrecisionScrubber.d.ts#PrecisionScrubber"
       ],
@@ -12242,10 +12474,10 @@
       "subpath": "./components/shell/PresetGallery",
       "symbol": "PresetGallery",
       "category": "general components",
-      "stability": "preview",
+      "stability": "stable",
       "proposedStability": "preview",
       "ownerConfirmation": "confirmed",
-      "stabilityReason": "Shipped public component proposed as preview until its individual library evidence packet and owner-confirmed semver promise are complete.",
+      "stabilityReason": "The declared API follows semantic versioning. Platform support requires separate release evidence.",
       "declarationIdentities": [
         "@nyc-tron/ui/dist/components/shell/PresetGallery.d.ts#PresetGallery"
       ],
@@ -12316,10 +12548,10 @@
       "subpath": "./components/shell/PropertyRow",
       "symbol": "PropertyRow",
       "category": "general components",
-      "stability": "preview",
+      "stability": "stable",
       "proposedStability": "preview",
       "ownerConfirmation": "confirmed",
-      "stabilityReason": "Shipped public component proposed as preview until its individual library evidence packet and owner-confirmed semver promise are complete.",
+      "stabilityReason": "The declared API follows semantic versioning. Platform support requires separate release evidence.",
       "declarationIdentities": [
         "@nyc-tron/ui/dist/components/shell/PropertyRow.d.ts#PropertyRow"
       ],
@@ -12390,10 +12622,10 @@
       "subpath": "./components/shell/RangeSlider",
       "symbol": "RangeSlider",
       "category": "general components",
-      "stability": "preview",
+      "stability": "stable",
       "proposedStability": "preview",
       "ownerConfirmation": "confirmed",
-      "stabilityReason": "Shipped public component proposed as preview until its individual library evidence packet and owner-confirmed semver promise are complete.",
+      "stabilityReason": "The declared API follows semantic versioning. Platform support requires separate release evidence.",
       "declarationIdentities": [
         "@nyc-tron/ui/dist/components/shell/RangeSlider.d.ts#RangeSlider"
       ],
@@ -12474,10 +12706,10 @@
       "subpath": "./components/shell/RibbonTabs",
       "symbol": "RibbonTabs",
       "category": "general components",
-      "stability": "preview",
+      "stability": "stable",
       "proposedStability": "preview",
       "ownerConfirmation": "confirmed",
-      "stabilityReason": "Shipped public component proposed as preview until its individual library evidence packet and owner-confirmed semver promise are complete.",
+      "stabilityReason": "The declared API follows semantic versioning. Platform support requires separate release evidence.",
       "declarationIdentities": [
         "@nyc-tron/ui/dist/components/shell/RibbonTabs.d.ts#RibbonTabs"
       ],
@@ -12558,10 +12790,10 @@
       "subpath": "./components/shell/RotaryKnob",
       "symbol": "RotaryKnob",
       "category": "general components",
-      "stability": "preview",
+      "stability": "stable",
       "proposedStability": "preview",
       "ownerConfirmation": "confirmed",
-      "stabilityReason": "Shipped public component proposed as preview until its individual library evidence packet and owner-confirmed semver promise are complete.",
+      "stabilityReason": "The declared API follows semantic versioning. Platform support requires separate release evidence.",
       "declarationIdentities": [
         "@nyc-tron/ui/dist/components/shell/RotaryKnob.d.ts#RotaryKnob"
       ],
@@ -12642,10 +12874,10 @@
       "subpath": "./components/shell/SliderField",
       "symbol": "SliderField",
       "category": "general components",
-      "stability": "preview",
+      "stability": "stable",
       "proposedStability": "preview",
       "ownerConfirmation": "confirmed",
-      "stabilityReason": "Shipped public component proposed as preview until its individual library evidence packet and owner-confirmed semver promise are complete.",
+      "stabilityReason": "The declared API follows semantic versioning. Platform support requires separate release evidence.",
       "declarationIdentities": [
         "@nyc-tron/ui/dist/components/shell/SliderField.d.ts#SliderField"
       ],
@@ -12726,10 +12958,10 @@
       "subpath": "./components/shell/SplitButton",
       "symbol": "SplitButton",
       "category": "general components",
-      "stability": "preview",
+      "stability": "stable",
       "proposedStability": "preview",
       "ownerConfirmation": "confirmed",
-      "stabilityReason": "Shipped public component proposed as preview until its individual library evidence packet and owner-confirmed semver promise are complete.",
+      "stabilityReason": "The declared API follows semantic versioning. Platform support requires separate release evidence.",
       "declarationIdentities": [
         "@nyc-tron/ui/dist/components/shell/SplitButton.d.ts#SplitButton"
       ],
@@ -12800,10 +13032,10 @@
       "subpath": "./components/shell/StatusBar",
       "symbol": "StatusBar",
       "category": "general components",
-      "stability": "preview",
+      "stability": "stable",
       "proposedStability": "preview",
       "ownerConfirmation": "confirmed",
-      "stabilityReason": "Shipped public component proposed as preview until its individual library evidence packet and owner-confirmed semver promise are complete.",
+      "stabilityReason": "The declared API follows semantic versioning. Platform support requires separate release evidence.",
       "declarationIdentities": [
         "@nyc-tron/ui/dist/components/shell/StatusBar.d.ts#StatusBar"
       ],
@@ -12874,10 +13106,10 @@
       "subpath": "./components/shell/ToastAndProgress",
       "symbol": "ToastAndProgress",
       "category": "general components",
-      "stability": "preview",
+      "stability": "stable",
       "proposedStability": "preview",
       "ownerConfirmation": "confirmed",
-      "stabilityReason": "Shipped public component proposed as preview until its individual library evidence packet and owner-confirmed semver promise are complete.",
+      "stabilityReason": "The declared API follows semantic versioning. Platform support requires separate release evidence.",
       "declarationIdentities": [
         "@nyc-tron/ui/dist/components/shell/ToastAndProgress.d.ts#ToastAndProgress"
       ],
@@ -12958,10 +13190,10 @@
       "subpath": "./components/shell/ToolRail",
       "symbol": "ToolRail",
       "category": "general components",
-      "stability": "preview",
+      "stability": "stable",
       "proposedStability": "preview",
       "ownerConfirmation": "confirmed",
-      "stabilityReason": "Shipped public component proposed as preview until its individual library evidence packet and owner-confirmed semver promise are complete.",
+      "stabilityReason": "The declared API follows semantic versioning. Platform support requires separate release evidence.",
       "declarationIdentities": [
         "@nyc-tron/ui/dist/components/shell/ToolRail.d.ts#ToolRail"
       ],
@@ -13032,10 +13264,10 @@
       "subpath": "./components/shell/UnitInput",
       "symbol": "UnitInput",
       "category": "general components",
-      "stability": "preview",
+      "stability": "stable",
       "proposedStability": "preview",
       "ownerConfirmation": "confirmed",
-      "stabilityReason": "Shipped public component proposed as preview until its individual library evidence packet and owner-confirmed semver promise are complete.",
+      "stabilityReason": "The declared API follows semantic versioning. Platform support requires separate release evidence.",
       "declarationIdentities": [
         "@nyc-tron/ui/dist/components/shell/UnitInput.d.ts#UnitInput"
       ],
@@ -13106,10 +13338,10 @@
       "subpath": "./components/shell/WorkspaceHost",
       "symbol": "WorkspaceHost",
       "category": "general components",
-      "stability": "preview",
+      "stability": "stable",
       "proposedStability": "preview",
       "ownerConfirmation": "confirmed",
-      "stabilityReason": "Shipped public component proposed as preview until its individual library evidence packet and owner-confirmed semver promise are complete.",
+      "stabilityReason": "The declared API follows semantic versioning. Platform support requires separate release evidence.",
       "declarationIdentities": [
         "@nyc-tron/ui/dist/components/shell/WorkspaceHost.d.ts#WorkspaceHost"
       ],
@@ -13190,10 +13422,10 @@
       "subpath": "./components/shell/WorkspacePresetSwitcher",
       "symbol": "WorkspacePresetSwitcher",
       "category": "general components",
-      "stability": "preview",
+      "stability": "stable",
       "proposedStability": "preview",
       "ownerConfirmation": "confirmed",
-      "stabilityReason": "Shipped public component proposed as preview until its individual library evidence packet and owner-confirmed semver promise are complete.",
+      "stabilityReason": "The declared API follows semantic versioning. Platform support requires separate release evidence.",
       "declarationIdentities": [
         "@nyc-tron/ui/dist/components/shell/WorkspacePresetSwitcher.d.ts#WorkspacePresetSwitcher"
       ],
@@ -13264,10 +13496,10 @@
       "subpath": "./components/shell/inspector-context",
       "symbol": "InspectorPanelContext",
       "category": "general components",
-      "stability": "preview",
+      "stability": "stable",
       "proposedStability": "preview",
       "ownerConfirmation": "confirmed",
-      "stabilityReason": "Shipped public component proposed as preview until its individual library evidence packet and owner-confirmed semver promise are complete.",
+      "stabilityReason": "The declared API follows semantic versioning. Platform support requires separate release evidence.",
       "declarationIdentities": [
         "@nyc-tron/ui/dist/components/shell/inspector-context.d.ts#InspectorPanelContext"
       ],
@@ -13320,10 +13552,10 @@
       "subpath": "./components/shell/inspector-context",
       "symbol": "InspectorSectionContext",
       "category": "general components",
-      "stability": "preview",
+      "stability": "stable",
       "proposedStability": "preview",
       "ownerConfirmation": "confirmed",
-      "stabilityReason": "Shipped public component proposed as preview until its individual library evidence packet and owner-confirmed semver promise are complete.",
+      "stabilityReason": "The declared API follows semantic versioning. Platform support requires separate release evidence.",
       "declarationIdentities": [
         "@nyc-tron/ui/dist/components/shell/inspector-context.d.ts#InspectorSectionContext"
       ],
@@ -13376,10 +13608,10 @@
       "subpath": "./components/theme/NightScope",
       "symbol": "NightScope",
       "category": "general components",
-      "stability": "preview",
+      "stability": "stable",
       "proposedStability": "preview",
       "ownerConfirmation": "confirmed",
-      "stabilityReason": "Shipped public component proposed as preview until its individual library evidence packet and owner-confirmed semver promise are complete.",
+      "stabilityReason": "The declared API follows semantic versioning. Platform support requires separate release evidence.",
       "declarationIdentities": [
         "@nyc-tron/ui/dist/components/theme/NightScope.d.ts#NightScope"
       ],
@@ -13466,10 +13698,10 @@
       "subpath": "./components/theme/TronThemeProvider",
       "symbol": "TronThemeProvider",
       "category": "general components",
-      "stability": "preview",
+      "stability": "stable",
       "proposedStability": "preview",
       "ownerConfirmation": "confirmed",
-      "stabilityReason": "Shipped public component proposed as preview until its individual library evidence packet and owner-confirmed semver promise are complete.",
+      "stabilityReason": "The declared API follows semantic versioning. Platform support requires separate release evidence.",
       "declarationIdentities": [
         "@nyc-tron/ui/dist/components/theme/TronThemeProvider.web.d.ts#TronThemeProvider"
       ],
@@ -13522,10 +13754,10 @@
       "subpath": "./components/window/WindowTitleBar",
       "symbol": "WindowTitleBar",
       "category": "general components",
-      "stability": "preview",
+      "stability": "stable",
       "proposedStability": "preview",
       "ownerConfirmation": "confirmed",
-      "stabilityReason": "Shipped public component proposed as preview until its individual library evidence packet and owner-confirmed semver promise are complete.",
+      "stabilityReason": "The declared API follows semantic versioning. Platform support requires separate release evidence.",
       "declarationIdentities": [
         "@nyc-tron/ui/dist/components/window/WindowTitleBar.d.ts#WindowTitleBar"
       ],
@@ -13578,10 +13810,10 @@
       "subpath": ".",
       "symbol": "TronNavigationView",
       "category": "general components",
-      "stability": "preview",
+      "stability": "stable",
       "proposedStability": "preview",
       "ownerConfirmation": "confirmed",
-      "stabilityReason": "Shipped public component proposed as preview until its individual library evidence packet and owner-confirmed semver promise are complete.",
+      "stabilityReason": "The declared API follows semantic versioning. Platform support requires separate release evidence.",
       "declarationIdentities": [
         "@nyc-tron/windows-fluent-fabric/dist/TronNavigationView.windows.d.ts#TronNavigationView"
       ],
@@ -13634,10 +13866,10 @@
       "subpath": "./drag-drop",
       "symbol": "WindowsDragSource",
       "category": "general components",
-      "stability": "preview",
+      "stability": "stable",
       "proposedStability": "preview",
       "ownerConfirmation": "confirmed",
-      "stabilityReason": "Shipped public component proposed as preview until its individual library evidence packet and owner-confirmed semver promise are complete.",
+      "stabilityReason": "The declared API follows semantic versioning. Platform support requires separate release evidence.",
       "declarationIdentities": [
         "@nyc-tron/windows-fluent-fabric/dist/drag-drop.windows.d.ts#WindowsDragSource"
       ],
@@ -13690,10 +13922,10 @@
       "subpath": "./drag-drop",
       "symbol": "WindowsDropTarget",
       "category": "general components",
-      "stability": "preview",
+      "stability": "stable",
       "proposedStability": "preview",
       "ownerConfirmation": "confirmed",
-      "stabilityReason": "Shipped public component proposed as preview until its individual library evidence packet and owner-confirmed semver promise are complete.",
+      "stabilityReason": "The declared API follows semantic versioning. Platform support requires separate release evidence.",
       "declarationIdentities": [
         "@nyc-tron/windows-fluent-fabric/dist/drag-drop.windows.d.ts#WindowsDropTarget"
       ],
@@ -13746,10 +13978,10 @@
       "subpath": "./navigation-host",
       "symbol": "WindowsNavigationHost",
       "category": "general components",
-      "stability": "preview",
+      "stability": "stable",
       "proposedStability": "preview",
       "ownerConfirmation": "confirmed",
-      "stabilityReason": "Shipped public component proposed as preview until its individual library evidence packet and owner-confirmed semver promise are complete.",
+      "stabilityReason": "The declared API follows semantic versioning. Platform support requires separate release evidence.",
       "declarationIdentities": [
         "@nyc-tron/windows-fluent-fabric/dist/navigation-host.windows.d.ts#WindowsNavigationHost"
       ],
@@ -13802,10 +14034,10 @@
       "subpath": "./overlays",
       "symbol": "WindowsContextMenu",
       "category": "general components",
-      "stability": "preview",
+      "stability": "stable",
       "proposedStability": "preview",
       "ownerConfirmation": "confirmed",
-      "stabilityReason": "Shipped public component proposed as preview until its individual library evidence packet and owner-confirmed semver promise are complete.",
+      "stabilityReason": "The declared API follows semantic versioning. Platform support requires separate release evidence.",
       "declarationIdentities": [
         "@nyc-tron/windows-fluent-fabric/dist/overlays.windows.d.ts#WindowsContextMenu"
       ],
@@ -13858,10 +14090,10 @@
       "subpath": "./overlays",
       "symbol": "WindowsInspector",
       "category": "general components",
-      "stability": "preview",
+      "stability": "stable",
       "proposedStability": "preview",
       "ownerConfirmation": "confirmed",
-      "stabilityReason": "Shipped public component proposed as preview until its individual library evidence packet and owner-confirmed semver promise are complete.",
+      "stabilityReason": "The declared API follows semantic versioning. Platform support requires separate release evidence.",
       "declarationIdentities": [
         "@nyc-tron/windows-fluent-fabric/dist/overlays.windows.d.ts#WindowsInspector"
       ],
@@ -13914,10 +14146,10 @@
       "subpath": "./overlays",
       "symbol": "WindowsMenuButton",
       "category": "general components",
-      "stability": "preview",
+      "stability": "stable",
       "proposedStability": "preview",
       "ownerConfirmation": "confirmed",
-      "stabilityReason": "Shipped public component proposed as preview until its individual library evidence packet and owner-confirmed semver promise are complete.",
+      "stabilityReason": "The declared API follows semantic versioning. Platform support requires separate release evidence.",
       "declarationIdentities": [
         "@nyc-tron/windows-fluent-fabric/dist/overlays.windows.d.ts#WindowsMenuButton"
       ],
@@ -13970,10 +14202,10 @@
       "subpath": "./overlays",
       "symbol": "WindowsPopover",
       "category": "general components",
-      "stability": "preview",
+      "stability": "stable",
       "proposedStability": "preview",
       "ownerConfirmation": "confirmed",
-      "stabilityReason": "Shipped public component proposed as preview until its individual library evidence packet and owner-confirmed semver promise are complete.",
+      "stabilityReason": "The declared API follows semantic versioning. Platform support requires separate release evidence.",
       "declarationIdentities": [
         "@nyc-tron/windows-fluent-fabric/dist/overlays.windows.d.ts#WindowsPopover"
       ],
@@ -14026,10 +14258,10 @@
       "subpath": "./overlays",
       "symbol": "WindowsTooltip",
       "category": "general components",
-      "stability": "preview",
+      "stability": "stable",
       "proposedStability": "preview",
       "ownerConfirmation": "confirmed",
-      "stabilityReason": "Shipped public component proposed as preview until its individual library evidence packet and owner-confirmed semver promise are complete.",
+      "stabilityReason": "The declared API follows semantic versioning. Platform support requires separate release evidence.",
       "declarationIdentities": [
         "@nyc-tron/windows-fluent-fabric/dist/overlays.windows.d.ts#WindowsTooltip"
       ],
@@ -14426,6 +14658,34 @@
       ]
     },
     {
+      "declarationIdentity": "@nyc-tron/core/dist/binding-registry.d.ts#BindingRegistration",
+      "reason": "type-only declaration",
+      "exports": [
+        "@nyc-tron/core/binding-registry#BindingRegistration"
+      ]
+    },
+    {
+      "declarationIdentity": "@nyc-tron/core/dist/binding-registry.d.ts#BindingRegistry",
+      "reason": "type-only declaration",
+      "exports": [
+        "@nyc-tron/core/binding-registry#BindingRegistry"
+      ]
+    },
+    {
+      "declarationIdentity": "@nyc-tron/core/dist/binding-registry.d.ts#KeyedBinding",
+      "reason": "type-only declaration",
+      "exports": [
+        "@nyc-tron/core/binding-registry#KeyedBinding"
+      ]
+    },
+    {
+      "declarationIdentity": "@nyc-tron/core/dist/binding-registry.d.ts#createBindingRegistry",
+      "reason": "callable model/helper with a non-React return type",
+      "exports": [
+        "@nyc-tron/core/binding-registry#createBindingRegistry"
+      ]
+    },
+    {
       "declarationIdentity": "@nyc-tron/core/dist/folds.d.ts#FoldFeature",
       "reason": "type-only declaration",
       "exports": [
@@ -14477,6 +14737,14 @@
         "@nyc-tron/core/folds#FoldState",
         "@nyc-tron/reserved-regions#FoldState",
         "@nyc-tron/reserved-regions/payload#FoldState"
+      ]
+    },
+    {
+      "declarationIdentity": "@nyc-tron/core/dist/folds.d.ts#NO_RESERVED_REGIONS",
+      "reason": "non-callable exported value",
+      "exports": [
+        "@nyc-tron/core#NO_RESERVED_REGIONS",
+        "@nyc-tron/core/folds#NO_RESERVED_REGIONS"
       ]
     },
     {
@@ -14599,6 +14867,14 @@
       "exports": [
         "@nyc-tron/core#foldPostureFromRegions",
         "@nyc-tron/core/folds#foldPostureFromRegions"
+      ]
+    },
+    {
+      "declarationIdentity": "@nyc-tron/core/dist/folds.d.ts#reservedRegionsEqual",
+      "reason": "callable model/helper with a non-React return type",
+      "exports": [
+        "@nyc-tron/core#reservedRegionsEqual",
+        "@nyc-tron/core/folds#reservedRegionsEqual"
       ]
     },
     {
@@ -14741,6 +15017,22 @@
       ]
     },
     {
+      "declarationIdentity": "@nyc-tron/core/dist/pane-plan.d.ts#DEFAULT_PANE_HOST_LABELS",
+      "reason": "non-callable exported value",
+      "exports": [
+        "@nyc-tron/core#DEFAULT_PANE_HOST_LABELS",
+        "@nyc-tron/core/pane-plan#DEFAULT_PANE_HOST_LABELS"
+      ]
+    },
+    {
+      "declarationIdentity": "@nyc-tron/core/dist/pane-plan.d.ts#DescribePaneLayoutOptions",
+      "reason": "type-only declaration",
+      "exports": [
+        "@nyc-tron/core#DescribePaneLayoutOptions",
+        "@nyc-tron/core/pane-plan#DescribePaneLayoutOptions"
+      ]
+    },
+    {
       "declarationIdentity": "@nyc-tron/core/dist/pane-plan.d.ts#InspectorPlacement",
       "reason": "type-only declaration",
       "exports": [
@@ -14757,6 +15049,38 @@
       ]
     },
     {
+      "declarationIdentity": "@nyc-tron/core/dist/pane-plan.d.ts#PaneHostLabels",
+      "reason": "type-only declaration",
+      "exports": [
+        "@nyc-tron/core#PaneHostLabels",
+        "@nyc-tron/core/pane-plan#PaneHostLabels"
+      ]
+    },
+    {
+      "declarationIdentity": "@nyc-tron/core/dist/pane-plan.d.ts#PaneId",
+      "reason": "type-only declaration",
+      "exports": [
+        "@nyc-tron/core#PaneId",
+        "@nyc-tron/core/pane-plan#PaneId"
+      ]
+    },
+    {
+      "declarationIdentity": "@nyc-tron/core/dist/pane-plan.d.ts#PaneLayer",
+      "reason": "type-only declaration",
+      "exports": [
+        "@nyc-tron/core#PaneLayer",
+        "@nyc-tron/core/pane-plan#PaneLayer"
+      ]
+    },
+    {
+      "declarationIdentity": "@nyc-tron/core/dist/pane-plan.d.ts#PaneLayout",
+      "reason": "type-only declaration",
+      "exports": [
+        "@nyc-tron/core#PaneLayout",
+        "@nyc-tron/core/pane-plan#PaneLayout"
+      ]
+    },
+    {
       "declarationIdentity": "@nyc-tron/core/dist/pane-plan.d.ts#PanePlanInput",
       "reason": "type-only declaration",
       "exports": [
@@ -14770,6 +15094,14 @@
       "exports": [
         "@nyc-tron/core#PanePlan",
         "@nyc-tron/core/pane-plan#PanePlan"
+      ]
+    },
+    {
+      "declarationIdentity": "@nyc-tron/core/dist/pane-plan.d.ts#describePaneLayout",
+      "reason": "callable model/helper with a non-React return type",
+      "exports": [
+        "@nyc-tron/core#describePaneLayout",
+        "@nyc-tron/core/pane-plan#describePaneLayout"
       ]
     },
     {
@@ -15680,6 +16012,15 @@
       ]
     },
     {
+      "declarationIdentity": "@nyc-tron/expo-controls/dist/components/ContextMenu.types.d.ts#NativeContextMenuProps",
+      "reason": "type-only declaration",
+      "exports": [
+        "@nyc-tron/expo-controls#NativeContextMenuProps",
+        "@nyc-tron/expo-controls/ContextMenu#NativeContextMenuProps",
+        "@nyc-tron/expo-controls/NativeContextMenu#NativeContextMenuProps"
+      ]
+    },
+    {
       "declarationIdentity": "@nyc-tron/expo-controls/dist/components/NativeActionMenu.types.d.ts#NativeActionMenuProps",
       "reason": "type-only declaration",
       "exports": [
@@ -15729,6 +16070,13 @@
       "exports": [
         "@nyc-tron/expo-controls#NativeDropdownProps",
         "@nyc-tron/expo-controls/NativeDropdown#NativeDropdownProps"
+      ]
+    },
+    {
+      "declarationIdentity": "@nyc-tron/expo-controls/dist/components/NativeDropdown.types.d.ts#dropdownOptionLabel",
+      "reason": "callable model/helper with a non-React return type",
+      "exports": [
+        "@nyc-tron/expo-controls/NativeDropdown#dropdownOptionLabel"
       ]
     },
     {
@@ -15849,6 +16197,13 @@
       "reason": "callable model/helper with a non-React return type",
       "exports": [
         "@nyc-tron/expo-controls/menu-model#findEnabledMenuAction"
+      ]
+    },
+    {
+      "declarationIdentity": "@nyc-tron/expo-controls/dist/components/menu-model.d.ts#menuActionsToCommandItems",
+      "reason": "callable model/helper with a non-React return type",
+      "exports": [
+        "@nyc-tron/expo-controls/menu-model#menuActionsToCommandItems"
       ]
     },
     {
@@ -16046,6 +16401,47 @@
       "exports": [
         "@nyc-tron/icons#ForgeIconVariant",
         "@nyc-tron/icons/glyphs#ForgeIconVariant"
+      ]
+    },
+    {
+      "declarationIdentity": "@nyc-tron/icons/dist/index.d.ts#TronIconOptions",
+      "reason": "type-only declaration",
+      "exports": [
+        "@nyc-tron/icons#TronIconOptions",
+        "@nyc-tron/icons/state#TronIconOptions"
+      ]
+    },
+    {
+      "declarationIdentity": "@nyc-tron/icons/dist/index.d.ts#TronIconPresentation",
+      "reason": "type-only declaration",
+      "exports": [
+        "@nyc-tron/icons#TronIconPresentation",
+        "@nyc-tron/icons/state#TronIconPresentation"
+      ]
+    },
+    {
+      "declarationIdentity": "@nyc-tron/icons/dist/index.d.ts#TronIconSize",
+      "reason": "type-only declaration",
+      "exports": [
+        "@nyc-tron/icons#TronIconSize",
+        "@nyc-tron/icons/tokens#TronIconSize"
+      ]
+    },
+    {
+      "declarationIdentity": "@nyc-tron/icons/dist/index.d.ts#TronIconState",
+      "reason": "type-only declaration",
+      "exports": [
+        "@nyc-tron/icons#TronIconState",
+        "@nyc-tron/icons/state#TronIconState",
+        "@nyc-tron/icons/tokens#TronIconState"
+      ]
+    },
+    {
+      "declarationIdentity": "@nyc-tron/icons/dist/index.d.ts#TronIconVariant",
+      "reason": "type-only declaration",
+      "exports": [
+        "@nyc-tron/icons#TronIconVariant",
+        "@nyc-tron/icons/glyphs#TronIconVariant"
       ]
     },
     {
@@ -18621,6 +19017,14 @@
       ]
     },
     {
+      "declarationIdentity": "@nyc-tron/ui/dist/components/NavigationRail.d.ts#RailLayoutProps",
+      "reason": "type-only declaration",
+      "exports": [
+        "@nyc-tron/ui#RailLayoutProps",
+        "@nyc-tron/ui/components/NavigationRail#RailLayoutProps"
+      ]
+    },
+    {
       "declarationIdentity": "@nyc-tron/ui/dist/components/SegmentedControl.d.ts#SegmentedControlProps",
       "reason": "type-only declaration",
       "exports": [
@@ -19780,6 +20184,13 @@
       ]
     },
     {
+      "declarationIdentity": "@nyc-tron/ui/dist/components/forms/SettingSwitch.d.ts#SettingSwitchProps",
+      "reason": "type-only declaration",
+      "exports": [
+        "@nyc-tron/ui/components/forms/SettingSwitch#SettingSwitchProps"
+      ]
+    },
+    {
       "declarationIdentity": "@nyc-tron/ui/dist/components/forms/Switch.types.d.ts#SwitchProps",
       "reason": "type-only declaration",
       "exports": [
@@ -19966,6 +20377,62 @@
       "reason": "callable model/helper with a non-React return type",
       "exports": [
         "@nyc-tron/ui/components/forms/choice-keys#webKey"
+      ]
+    },
+    {
+      "declarationIdentity": "@nyc-tron/ui/dist/components/forms/civil-date.d.ts#CivilBounds",
+      "reason": "type-only declaration",
+      "exports": [
+        "@nyc-tron/ui/components/forms/civil-date#CivilBounds"
+      ]
+    },
+    {
+      "declarationIdentity": "@nyc-tron/ui/dist/components/forms/civil-date.d.ts#CivilParts",
+      "reason": "type-only declaration",
+      "exports": [
+        "@nyc-tron/ui/components/forms/civil-date#CivilParts"
+      ]
+    },
+    {
+      "declarationIdentity": "@nyc-tron/ui/dist/components/forms/civil-date.d.ts#assertCivilBounds",
+      "reason": "callable model/helper with a non-React return type",
+      "exports": [
+        "@nyc-tron/ui/components/forms/civil-date#assertCivilBounds"
+      ]
+    },
+    {
+      "declarationIdentity": "@nyc-tron/ui/dist/components/forms/civil-date.d.ts#daysInMonth",
+      "reason": "callable model/helper with a non-React return type",
+      "exports": [
+        "@nyc-tron/ui/components/forms/civil-date#daysInMonth"
+      ]
+    },
+    {
+      "declarationIdentity": "@nyc-tron/ui/dist/components/forms/civil-date.d.ts#isCivilDay",
+      "reason": "callable model/helper with a non-React return type",
+      "exports": [
+        "@nyc-tron/ui/components/forms/civil-date#isCivilDay"
+      ]
+    },
+    {
+      "declarationIdentity": "@nyc-tron/ui/dist/components/forms/civil-date.d.ts#isLeapYear",
+      "reason": "callable model/helper with a non-React return type",
+      "exports": [
+        "@nyc-tron/ui/components/forms/civil-date#isLeapYear"
+      ]
+    },
+    {
+      "declarationIdentity": "@nyc-tron/ui/dist/components/forms/civil-date.d.ts#parseCivil",
+      "reason": "callable model/helper with a non-React return type",
+      "exports": [
+        "@nyc-tron/ui/components/forms/civil-date#parseCivil"
+      ]
+    },
+    {
+      "declarationIdentity": "@nyc-tron/ui/dist/components/forms/civil-date.d.ts#withinCivilBounds",
+      "reason": "callable model/helper with a non-React return type",
+      "exports": [
+        "@nyc-tron/ui/components/forms/civil-date#withinCivilBounds"
       ]
     },
     {
@@ -20874,6 +21341,27 @@
       ]
     },
     {
+      "declarationIdentity": "@nyc-tron/ui/dist/components/shell/InspectorSection.d.ts#InspectorSectionBaseProps",
+      "reason": "type-only declaration",
+      "exports": [
+        "@nyc-tron/ui/components/shell/InspectorSection#InspectorSectionBaseProps"
+      ]
+    },
+    {
+      "declarationIdentity": "@nyc-tron/ui/dist/components/shell/InspectorSection.d.ts#InspectorSectionNameProps",
+      "reason": "type-only declaration",
+      "exports": [
+        "@nyc-tron/ui/components/shell/InspectorSection#InspectorSectionNameProps"
+      ]
+    },
+    {
+      "declarationIdentity": "@nyc-tron/ui/dist/components/shell/InspectorSection.d.ts#InspectorSectionOpenProps",
+      "reason": "type-only declaration",
+      "exports": [
+        "@nyc-tron/ui/components/shell/InspectorSection#InspectorSectionOpenProps"
+      ]
+    },
+    {
       "declarationIdentity": "@nyc-tron/ui/dist/components/shell/InspectorSection.d.ts#InspectorSectionProps",
       "reason": "type-only declaration",
       "exports": [
@@ -21594,6 +22082,82 @@
       ]
     },
     {
+      "declarationIdentity": "@nyc-tron/ui/dist/components/shell/job-feedback-model.d.ts#JobAction",
+      "reason": "type-only declaration",
+      "exports": [
+        "@nyc-tron/ui/components/shell/ToastAndProgress#JobAction",
+        "@nyc-tron/ui/components/shell/job-feedback-model#JobAction",
+        "@nyc-tron/ui/components/shell/progress-model#JobAction"
+      ]
+    },
+    {
+      "declarationIdentity": "@nyc-tron/ui/dist/components/shell/job-feedback-model.d.ts#ProgressJob",
+      "reason": "type-only declaration",
+      "exports": [
+        "@nyc-tron/ui/components/shell/ToastAndProgress#ProgressJob",
+        "@nyc-tron/ui/components/shell/job-feedback-model#ProgressJob",
+        "@nyc-tron/ui/components/shell/progress-model#ProgressJob"
+      ]
+    },
+    {
+      "declarationIdentity": "@nyc-tron/ui/dist/components/shell/job-feedback-model.d.ts#ToastMessageTone",
+      "reason": "type-only declaration",
+      "exports": [
+        "@nyc-tron/ui/components/shell/ToastAndProgress#ToastMessageTone",
+        "@nyc-tron/ui/components/shell/job-feedback-model#ToastMessageTone",
+        "@nyc-tron/ui/components/shell/progress-model#ToastMessageTone"
+      ]
+    },
+    {
+      "declarationIdentity": "@nyc-tron/ui/dist/components/shell/job-feedback-model.d.ts#ToastMessage",
+      "reason": "type-only declaration",
+      "exports": [
+        "@nyc-tron/ui/components/shell/ToastAndProgress#ToastMessage",
+        "@nyc-tron/ui/components/shell/job-feedback-model#ToastMessage",
+        "@nyc-tron/ui/components/shell/progress-model#ToastMessage"
+      ]
+    },
+    {
+      "declarationIdentity": "@nyc-tron/ui/dist/components/shell/job-feedback-model.d.ts#isDangerTone",
+      "reason": "callable model/helper with a non-React return type",
+      "exports": [
+        "@nyc-tron/ui/components/shell/job-feedback-model#isDangerTone",
+        "@nyc-tron/ui/components/shell/progress-model#isDangerTone"
+      ]
+    },
+    {
+      "declarationIdentity": "@nyc-tron/ui/dist/components/shell/job-feedback-model.d.ts#jobActionLabel",
+      "reason": "non-callable exported value",
+      "exports": [
+        "@nyc-tron/ui/components/shell/job-feedback-model#jobActionLabel",
+        "@nyc-tron/ui/components/shell/progress-model#jobActionLabel"
+      ]
+    },
+    {
+      "declarationIdentity": "@nyc-tron/ui/dist/components/shell/job-feedback-model.d.ts#jobIsActive",
+      "reason": "callable model/helper with a non-React return type",
+      "exports": [
+        "@nyc-tron/ui/components/shell/job-feedback-model#jobIsActive",
+        "@nyc-tron/ui/components/shell/progress-model#jobIsActive"
+      ]
+    },
+    {
+      "declarationIdentity": "@nyc-tron/ui/dist/components/shell/job-feedback-model.d.ts#jobPercent",
+      "reason": "callable model/helper with a non-React return type",
+      "exports": [
+        "@nyc-tron/ui/components/shell/job-feedback-model#jobPercent",
+        "@nyc-tron/ui/components/shell/progress-model#jobPercent"
+      ]
+    },
+    {
+      "declarationIdentity": "@nyc-tron/ui/dist/components/shell/job-feedback-model.d.ts#validateFeedback",
+      "reason": "callable model/helper with a non-React return type",
+      "exports": [
+        "@nyc-tron/ui/components/shell/job-feedback-model#validateFeedback",
+        "@nyc-tron/ui/components/shell/progress-model#validateFeedback"
+      ]
+    },
+    {
       "declarationIdentity": "@nyc-tron/ui/dist/components/shell/keyboard-map.d.ts#KeyDispatchContext",
       "reason": "type-only declaration",
       "exports": [
@@ -21929,44 +22493,6 @@
       "reason": "callable model/helper with a non-React return type",
       "exports": [
         "@nyc-tron/ui/components/shell/preset-model#validatePresets"
-      ]
-    },
-    {
-      "declarationIdentity": "@nyc-tron/ui/dist/components/shell/progress-model.d.ts#JobAction",
-      "reason": "type-only declaration",
-      "exports": [
-        "@nyc-tron/ui/components/shell/ToastAndProgress#JobAction",
-        "@nyc-tron/ui/components/shell/progress-model#JobAction"
-      ]
-    },
-    {
-      "declarationIdentity": "@nyc-tron/ui/dist/components/shell/progress-model.d.ts#ProgressJob",
-      "reason": "type-only declaration",
-      "exports": [
-        "@nyc-tron/ui/components/shell/ToastAndProgress#ProgressJob",
-        "@nyc-tron/ui/components/shell/progress-model#ProgressJob"
-      ]
-    },
-    {
-      "declarationIdentity": "@nyc-tron/ui/dist/components/shell/progress-model.d.ts#ToastMessage",
-      "reason": "type-only declaration",
-      "exports": [
-        "@nyc-tron/ui/components/shell/ToastAndProgress#ToastMessage",
-        "@nyc-tron/ui/components/shell/progress-model#ToastMessage"
-      ]
-    },
-    {
-      "declarationIdentity": "@nyc-tron/ui/dist/components/shell/progress-model.d.ts#jobActionLabel",
-      "reason": "non-callable exported value",
-      "exports": [
-        "@nyc-tron/ui/components/shell/progress-model#jobActionLabel"
-      ]
-    },
-    {
-      "declarationIdentity": "@nyc-tron/ui/dist/components/shell/progress-model.d.ts#validateFeedback",
-      "reason": "callable model/helper with a non-React return type",
-      "exports": [
-        "@nyc-tron/ui/components/shell/progress-model#validateFeedback"
       ]
     },
     {
@@ -23172,8 +23698,8 @@
   ],
   "stabilityReview": {
     "reviewer": "mikevocalz",
-    "decision": "Owner delegated the readiness judgement in a Claude session on 2026-12-09 ('Look at it and if you feel its reqdy than yea'); independent review at f3cf985 found Button, Card and TextField ready and NavigationRail and NavigationShell not ready; recorded in the pull request that adds this file's confirmation",
-    "proposalSha256": "7b8caa9dff9ff9f471681cc4d26316a9014aa59c5cdcce1833c94128c553c4ec",
-    "inheritedProposalSha256": "15985e10df57473baba5460c56285cd473a90674c145dcbfa119446fd753a7a9"
+    "decision": "2026-12-20 owner direction for NYC-Tron UI v2: all public component imports have a stable API contract. Platform verification and distribution approval remain separate. 2026-12-21 (ET): the v2 aliases RailLayout (of NavigationShell) and NativeContextMenu (of ContextMenu) are stable. The owner delegated this choice to Claude (\"U decide all\"); Claude chose stable because each name aliases an export that is already stable.",
+    "proposalSha256": "bb7c27881cdd5a54f6afcc07aea4d75f2c464785e4145e165d8e839eb8bc16cb",
+    "inheritedProposalSha256": "4fb7effb78f9800ea8dd989f0af68844edc64872d8dc9e572ea66c5f87289bcc"
   }
 }

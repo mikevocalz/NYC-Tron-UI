@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useSyncExternalStore, type ReactNode } from "react";
-import { Pressable, Text, View, type StyleProp, type ViewStyle } from "react-native";
+import { Platform, Pressable, Text, View, type StyleProp, type ViewStyle } from "react-native";
 import { createStore } from "zustand/vanilla";
 import { useStore } from "zustand";
 import {
@@ -8,6 +8,7 @@ import {
   type WindowCommandResult, type WindowControlDescriptor, type WindowControlLabels,
 } from "@nyc-tron/core/window-chrome";
 import { joinClasses } from "../styles.ts";
+import { accessibilityStateForRole } from "../web-aria-state.ts";
 
 /** Bar height and minimum hit height, in logical points. */
 export const TITLE_BAR_HEIGHT = 44;
@@ -94,7 +95,8 @@ export function WindowTitleBar({
   const button = (control: WindowControlDescriptor) => (
     <Pressable key={control.command} testID={testID ? `${testID}-${control.command}` : undefined}
       accessibilityRole="button" accessibilityLabel={control.label}
-      accessibilityState={{ disabled: !control.enabled, ...(control.pressed === undefined ? {} : { selected: control.pressed }) }}
+      accessibilityState={accessibilityStateForRole("button", { disabled: !control.enabled, ...(control.pressed === undefined ? {} : { selected: control.pressed }) })}
+      {...(Platform.OS === "web" && control.pressed !== undefined ? { "aria-pressed": control.pressed } : {})}
       disabled={!control.enabled} onPress={() => run(control.command)}
       {...{ title: control.label } as object}
       {...{ className: joinClasses("items-center justify-center",

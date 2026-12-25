@@ -80,7 +80,7 @@ test("the six orphan glyphs draw their catalog IDs",async()=>{
 test("no built-in color palette; theme keys map to icon roles",async()=>{
  const tokens=await import("../src/tokens.js");
  assert.equal("iconColors" in tokens,false);
- for(const file of ["tokens.js","state.js","ForgeIcon.js"]){
+ for(const file of ["tokens.js","state.js","TronIcon.js"]){
    const body=(await import("node:fs")).readFileSync(new URL("../src/"+file,import.meta.url),"utf8");
    assert.doesNotMatch(body,/#[0-9a-f]{3,8}\b/i,file);
  }

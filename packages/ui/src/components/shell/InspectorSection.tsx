@@ -1,17 +1,36 @@
 import {use,useId,useMemo,useRef,useLayoutEffect,type ReactNode} from "react";
-import {Platform,Pressable,Switch,Text,View,type ViewProps} from "react-native";
+import {Pressable,Text,View,type ViewProps} from "react-native";
 import {useStore} from "zustand";
 import {createStore} from "zustand/vanilla";
 import {joinClasses} from "../styles.ts";
+// The portable kit build of Switch: this shared file also runs on QNX and
+// Marathon, so it must not load Expo UI.
+import {Switch} from "../forms/Switch.kit.tsx";
 import {InspectorPanelContext,InspectorSectionContext} from "./inspector-context.ts";
 import {matchingRowCount} from "./inspector-model.ts";
 
-/** Props for {@linkcode InspectorSection}. */
-export interface InspectorSectionProps extends Omit<ViewProps,"children"> {
-  title:string;
-  /** Controlled disclosure state. A search with matches inside shows the section open without changing it. */
-  expanded:boolean;
-  onExpandedChange:(expanded:boolean)=>void;
+/**
+ * The section's name: `label`, as on Collapsible. `title` is the deprecated
+ * older name; when both are given `label` wins.
+ */
+export type InspectorSectionNameProps=
+  | {/** Header text and the section's accessible name. */ label:string;/** @deprecated Use `label`. */ title?:string}
+  | {/** Header text and the section's accessible name. */ label?:string;/** @deprecated Use `label`. */ title:string};
+/**
+ * Controlled disclosure state: `open` and `onOpenChange`, as on Collapsible.
+ * `expanded` and `onExpandedChange` are the deprecated older names; when both
+ * are given the canonical ones win. A search with matches inside shows the
+ * section open without changing it.
+ */
+export type InspectorSectionOpenProps=
+  | {open:boolean;onOpenChange:(open:boolean)=>void;
+     /** @deprecated Use `open`. */ expanded?:boolean;/** @deprecated Use `onOpenChange`. */ onExpandedChange?:(expanded:boolean)=>void}
+  | {open?:boolean;onOpenChange?:(open:boolean)=>void;
+     /** @deprecated Use `open`. */ expanded:boolean;/** @deprecated Use `onOpenChange`. */ onExpandedChange:(expanded:boolean)=>void};
+/** Props for {@linkcode InspectorSection}: base props, a name and the open state. */
+export type InspectorSectionProps=InspectorSectionBaseProps&InspectorSectionNameProps&InspectorSectionOpenProps;
+/** Props of {@linkcode InspectorSection} other than its name and open state. */
+export interface InspectorSectionBaseProps extends Omit<ViewProps,"children"> {
   /** With `onEnabledChange`, a switch in the header turns the whole group on or off. */
   enabled?:boolean;
   onEnabledChange?:(enabled:boolean)=>void;
@@ -24,13 +43,6 @@ export interface InspectorSectionProps extends Omit<ViewProps,"children"> {
   unstyled?:boolean;
 }
 
-// React Native Web passes var() through, so its switch takes the theme tokens.
-// Native switches keep the platform's own colors.
-const WEB_SWITCH_COLORS=Platform.OS==="web"?{
-  trackColor:{true:"var(--color-primary)",false:"var(--color-border)"},
-  thumbColor:"var(--color-surface-raised)",activeThumbColor:"var(--color-surface-raised)",
-} as object:{};
-
 // Fallback for a section rendered outside an InspectorPanel: nothing registers, so nothing filters.
 const EMPTY_REGISTRY=createStore(()=>({rows:{}}));
 
@@ -42,9 +54,15 @@ const EMPTY_REGISTRY=createStore(()=>({rows:{}}));
  * section with no matching row hides.
  */
 export function InspectorSection({
-  title,expanded,onExpandedChange,enabled,onEnabledChange,onReset,modified,children,className,unstyled=false,style,...rest
+  label,title:titleProp,open:openProp,onOpenChange,expanded:expandedProp,onExpandedChange:onExpandedChangeProp,
+  enabled,onEnabledChange,onReset,modified,children,className,unstyled=false,style,...rest
 }:InspectorSectionProps){
-  if(!title.trim()||title.length>512)throw new RangeError("Invalid inspector section title");
+  const title=label??titleProp;
+  const expanded=openProp??expandedProp;
+  const onExpandedChange=onOpenChange??onExpandedChangeProp;
+  if(typeof title!=="string"||!title.trim()||title.length>512)throw new RangeError("Invalid inspector section title");
+  if(typeof expanded!=="boolean"||typeof onExpandedChange!=="function")
+    throw new TypeError("InspectorSection needs open and onOpenChange");
   const styled=!unstyled;
   const id=useId();
   const panel=use(InspectorPanelContext);
@@ -84,16 +102,10 @@ export function InspectorSection({
         {...{className:joinClasses("min-h-11 min-w-11 items-center justify-center",styled&&"rounded-control px-2 focus-visible:ring-2 focus-visible:ring-focus hover:bg-surface-sunken")}}>
         <Text {...{className:joinClasses(styled&&"text-text-muted text-xs")}}>Reset</Text>
       </Pressable>:null}
-      {/* React Native Web draws its switch thumb with physical offsets; under a CSS rtl
-          direction the thumb leaves the track, so the web switch keeps ltr. */}
-      {/* The switch itself is smaller than 44pt; this pointer-only wrapper extends its target. */}
-      {onEnabledChange?<Pressable accessible={false} focusable={false} disabled={parent.disabled}
-        onPress={()=>enable(committed.current?.enabled===false)}
-        style={{minHeight:44,minWidth:44,alignItems:"center",justifyContent:"center",
-        ...(Platform.OS==="web"?{direction:"ltr" as const}:null)}}>
-        <Switch accessibilityLabel={"Enable "+title} value={enabled!==false} disabled={parent.disabled}
-          onValueChange={enable} {...(styled?WEB_SWITCH_COLORS:{})}/>
-      </Pressable>:null}
+      {/* Switch is a 44pt row with the switch role and checked state; its thumb
+          moves by marginStart, so it mirrors in RTL. */}
+      {onEnabledChange?<Switch accessibilityLabel={"Enable "+title} value={enabled!==false} disabled={parent.disabled}
+        onValueChange={enable} unstyled={unstyled}/>:null}
     </View>
     <InspectorSectionContext.Provider value={context}>
       <View aria-disabled={disabled||undefined} style={{display:open?"flex":"none",opacity:disabled?0.55:1,paddingBottom:open?6:0}}>

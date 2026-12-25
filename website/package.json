@@ -7,22 +7,36 @@
     "start": "node server.mjs",
     "test": "node --test tests/catalog.test.mjs",
     "test:browser": "playwright test",
-    "verify": "node verify.mjs"
+    "verify": "node verify.mjs",
+    "storybook": "node stories.mjs --dev",
+    "build:storybook": "node stories.mjs"
   },
   "dependencies": {
     "react": "19.3.0",
     "react-dom": "19.3.0",
-    "react-native-web": "0.21.4",
-    "zustand": "5.0.16"
+    "react-native-web": "0.22.0",
+    "zustand": "5.1.0"
   },
   "devDependencies": {
-    "@tailwindcss/cli": "4.3.4",
-    "@types/react": "19.3.0",
+    "@expo/ui": "59.0.4",
+    "@react-native/assets-registry": "0.88.2",
+    "@storybook/addon-docs": "^11.0.7",
+    "@storybook/react-vite": "^11.0.7",
+    "@tailwindcss/cli": "4.3.5",
+    "@tanstack/react-table": "^9.3.1",
+    "@types/react": "19.3.4",
     "@typescript/typescript6": "6.0.2",
-    "axe-core": "4.11.0",
+    "axe-core": "4.14.1",
     "esbuild": "0.28.2",
-    "playwright": "1.62.1",
+    "expo": "59.0.5",
+    "next": "16.5.3",
+    "playwright": "1.66.1",
     "react-native": "0.89.1",
-    "tailwindcss": "4.3.4"
+    "react-native-gesture-handler": "^3.5.1",
+    "react-native-svg": "^15.16.2",
+    "solito": "5.0.0",
+    "storybook": "^11.0.7",
+    "tailwindcss": "4.3.5",
+    "vite": "^8.4.4"
   }
 }

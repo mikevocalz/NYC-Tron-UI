@@ -68,7 +68,7 @@ specific result. It cannot promote the entire roster to device acceptance.
 
 ## Executed Qt controls on a Linux host
 
-The [packaged control host report](qt-fabric-host-2026-11-10.md) records nine
+The [packaged control host report](../../internal/qt/qt-fabric-host-2026-11-10.md) records nine
 public controls passing 39 ordered input/check steps for QNX and another 39
 for Marathon. The actual production Metro bundles execute in Hermes through
 Qt Quick/Fabric. The driver sends native Qt mouse/key events, checks visible
@@ -119,8 +119,8 @@ test.
 
 ## Packed consumer evidence
 
-[The control continuation](control-behavior-2026-11-10.md) records the current
-tested package hashes and boundaries; the [initial validation](validation-2026-11-10.md)
+[The control continuation](../../internal/qt/control-behavior-2026-11-10.md) records the current
+tested package hashes and boundaries; the [initial validation](../../internal/qt/validation-2026-11-10.md)
 remains historical evidence. To repeat the actual tarball/Metro check with a selected
 RN-QNX checkout and a fresh output directory:
 

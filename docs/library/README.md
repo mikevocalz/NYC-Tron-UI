@@ -18,32 +18,17 @@ rejects any return of a `components/forge/*` export.
 
 ## Owner-confirmed labels
 
-[stability-review.json](stability-review.json) records the owner's label
-decision for 164 rc.3 exports. The v2 completion brief assigns preview to the
-50 additional v2 exports. The file binds those exports to the v2 inventory
-digest separately from the original rc.3 decision.
+The owner extended the stable API commitment to every public component import
+on December 20, 2026. [The decision](stability-review.json) lists every root
+and direct import individually. The inventory test checks them all, including
+aliases. New exports require an explicit update to this list.
 
-The **six stable exports** cover `Button`, `Card` and `TextField` in `@nyc-tron/ui`,
-each by its root import and its direct import
-(`@nyc-tron/ui/components/<Name>`).
+The generator keeps the original proposal for comparison. Read `stability`
+for the current contract. A breaking change to a stable API requires a major
+version. Each import still needs its own release evidence on iOS, Android and
+web before distribution.
 
-The **208 preview exports** include `NavigationRail` and
-`NavigationShell`.
-
-The generator proposed five stable controls (ten exports). The
-`proposedStability` and `stabilityReason` fields preserve that proposal.
-Use `stability` for the confirmed decision. The owner delegated the readiness
-review at `f3cf985`. The following table records the verdicts at that revision.
-
-| Component | Verdict at `f3cf985` | Label |
-| --- | --- | --- |
-| `Button` | Ready with limitations | stable |
-| `Card` | Ready | stable |
-| `TextField` | Ready with limitations | stable |
-| `NavigationRail` | Not ready | preview |
-| `NavigationShell` | Not ready | preview |
-
-### Changes since the review
+### Component behavior
 
 - [Button](../v2/button-target.md) now clamps finite `targetSize` requests
   below 44 to 44 logical points. With `unstyled`, the app supplies visual
@@ -53,8 +38,8 @@ review at `f3cf985`. The following table records the verdicts at that revision.
   hint. The `className`, `inputClassName`, `style`, `testID` and `ref` props
   target the same `TextInput`. Move former wrapper classes to a surrounding
   `View`.
-- [NavigationRail and NavigationShell](../v2/navigation-rail-shell.md) remain
-  preview. The web rail now supports roving keyboard focus, custom widths and
+- [NavigationRail and NavigationShell](../v2/navigation-rail-shell.md) have stable APIs.
+  The web rail now supports roving keyboard focus, custom widths and
   a text fallback for collapsed items without icons. The shell can inherit
   content direction while keeping the rail on its configured physical edge.
 
@@ -113,7 +98,7 @@ covers the control's core task. Its behavior and platform evidence remain in
 the separate completeness audit.
 
 Run `node tooling/expo-ui-coverage.mjs` to check the installed
-`@expo/ui@59.0.0` source against the recorded historical inventory.
+`@expo/ui@59.0.4` source against the recorded historical inventory.
 Pass `--sdk59 <package-directory>` to check an unpacked copy of that version.
 Change the
 [decision table](expo-ui-coverage-decisions.tsv) before regenerating with
@@ -121,7 +106,7 @@ Change the
 
 ## Forge lookup
 
-[forge-imports.json](forge-imports.json) is a separate downstream row-to-import
+[forge-imports.json](../../internal/forge-imports/forge-imports.json) is a separate downstream row-to-import
 lookup, including the baseline and five later window additions. It preserves
 external owners without inventing Tron imports. Rows whose controls moved in
 D10 carry `forgeImportPaths` (`@nitro-forge/editor-controls/...`) instead of
@@ -131,7 +116,7 @@ list of the 453 removed subpaths and their replacements, and fails if a moved
 subpath is still a Tron export. It contains no acceptance
 statuses and does not determine this manifest or release readiness.
 
-`tooling/library-cross-reference.mjs --ledger <full-ledger.json> --write`
+`internal/forge-imports/library-cross-reference.mjs --ledger <full-ledger.json> --write`
 explicitly regenerates that lookup. The source-ledger digest records its input.
 It hashes `JSON.stringify` of the parsed ledger, so LF/CRLF formatting does not
 change it. Raw-file and Git blob checksums use different inputs.
@@ -139,7 +124,7 @@ Tron's tests validate the recorded import paths against local exports without
 reading a downstream ledger. T4/F1 audit the transfer and pin its provenance.
 
 The T2 evidence and limitations are in the
-[dated report](../completion/reports/standalone-v1-2026-11-22-T2.md).
+[dated report](../../internal/completion/reports/standalone-v1-2026-11-22-T2.md).
 
 ## Standalone release gate
 
@@ -164,7 +149,7 @@ each public import. New reviews must account for every ID, keep aliases
 consistent and retain a stable set. Regenerate the manifest and docs after a
 reviewed decision. The generator cannot approve labels or distribution.
 
-The checked-in [evidence index](evidence.json) lists historical runs and no
+The checked-in [evidence index](../../internal/library-evidence/evidence.json) lists historical runs and no
 candidate receipts. The release workflow builds a fresh index for the exact
 archives under test. Its `evidence.json` contains checksum-bound receipt descriptors `{path, sha256}`.
 Paths are relative to the index. Each receipt's artifact paths are relative to
@@ -189,7 +174,7 @@ The workflow packs 17 workspace archives and reuses the tested Core, UI,
 Windows Fabric and AppKit archives. The 16-archive rule applies to v1.
 Stable publication requires the owner's authenticated GitHub comment
 approving the exact version and SHA-256 digest of the raw `SHA256SUMS` file.
-The [distribution review](../completion/distribution-review.json) still
+The [distribution review](../../internal/completion/distribution-review.json) still
 records a pending v1 decision.
 
 The release workflow uses `--require-library` even for prereleases. Missing

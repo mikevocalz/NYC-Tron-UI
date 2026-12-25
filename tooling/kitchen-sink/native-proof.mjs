@@ -1,13 +1,14 @@
 import { spawnSync } from 'node:child_process';
-import { mkdirSync, readFileSync, readdirSync, realpathSync, renameSync, writeFileSync } from 'node:fs';
+import { appendFileSync, mkdirSync, readFileSync, readdirSync, realpathSync, renameSync, writeFileSync } from 'node:fs';
 import { basename, dirname, join, relative, resolve, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { isMainModule, sourceFingerprint } from '../library-components.mjs';
 import { MAESTRO, requirePassedFlow } from '../native/ui-evidence.mjs';
-import { isExpoNoteTransportLoss, isInitialKitchenAndroidOffline, isKitchenAndroidFieldTapOffline, kitchenAndroidTransport } from './android-transport.mjs';
-import { isInitialXCTestDisconnect } from './ios-transport.mjs';
+import { isExpoNoteTransportLoss, isInitialKitchenAndroidOffline, isKitchenAndroidFieldTapOffline, isRouteDraftTransportLoss, kitchenAndroidTransport } from './android-transport.mjs';
+import { flowClearsAppFirst, withLaunchPermissions } from './android-session.mjs';
+import { isInitialXCTestDisconnect, isXCTestBootstrapCrash } from './ios-transport.mjs';
 import { requireKitchenIosExecutionTarget } from './ios-execution-target.mjs';
-import { COMPONENT_CONTRACTS, MODES, importFor } from './contracts.mjs';
+import { APP_ID, COMPONENT_CONTRACTS, MODES, importFor } from './contracts.mjs';
 import { nativeFlow } from './native-flow.mjs';
 import { ROUTE_ALERT_SCREENSHOTS, routeAlertNativeFlow } from './native-flow-route-alert.mjs';
 import { decodePng } from '../app-identity/png.mjs';
@@ -16,6 +17,7 @@ import { sheetFrames, sheetScreenshots, sheetDialogNativeFlow } from './native-f
 import { prepareKitchenIos } from './prepare-ios.mjs';
 import { sha256, verifyInstalledConsumer } from './prepare-consumer.mjs';
 import { KITCHEN_FLOW_TIMEOUT_MS, maestroEnvironment, verifyMaestroVersion } from './maestro-version.mjs';
+import { IOS_DRIVER_RUNNER_BUNDLE, releaseIosDriver } from '../native/ios-driver-session.mjs';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '../..');
 const files = directory => readdirSync(directory, { withFileTypes: true }).flatMap(entry => entry.isDirectory() ? files(join(directory, entry.name)) : [join(directory, entry.name)]);
@@ -49,11 +51,69 @@ export function printFlowFailure({ label, junit, debug }, write = text => proces
   if (!logs.length) section('debug output', found.length ? 'no maestro.log; files: ' + found.map(file => relative(debug, file)).slice(0, 30).join(', ') : 'no debug files');
   for (const path of logs) section(`debug ${relative(debug, path)} (last 80 lines)`, readFileSync(path, 'utf8').split('\n').slice(-80).join('\n'));
 }
+/**
+ * One Maestro XCTest runner at a time on the hosted iOS simulator.
+ *
+ * Every iOS kitchen stage is its own `maestro test` process with Maestro's
+ * default driver reinstall, and each picks a new random driver port. Maestro
+ * 2.12.1 never stops an earlier session's runner when it starts (its
+ * pre-start uninstall only probes the new port), and its exit cleanup stops
+ * the `xcodebuild test-without-building` process only if its own runner still
+ * answers at that moment, and then only with a SIGTERM it does not wait for
+ * (LocalXCTestInstaller.uninstall/close; see tooling/native/ios-driver-session.mjs
+ * for the pinned source). One job runs six such sessions on one simulator
+ * (two import modes, route-alert, sheet-dialog, two Expo 59 UI modes), so a
+ * runner left behind by any of them sits beside the next session's runner.
+ * The harness therefore stops the Maestro runner xcodebuild sessions for the
+ * selected simulator and terminates the runner app before and after every
+ * iOS session, and keeps what it found. Hosted macOS CI only: local simulator
+ * control stays Argent-owned.
+ */
+export function hostedIosDriverRelease(device, { platform = process.platform, env = process.env, spawn = spawnSync } = {}) {
+  if (platform !== 'darwin' || env.GITHUB_ACTIONS !== 'true' || !env.RUNNER_TEMP) return undefined;
+  return releaseIosDriver({ deviceId: device,
+    list: () => {
+      const listed = spawn('ps', ['-axww', '-o', 'pid=,command='], { encoding: 'utf8', timeout: 15000, maxBuffer: 8 * 1024 * 1024 });
+      if (listed.error || listed.status !== 0) throw new Error('ps failed: ' + (listed.error?.code ?? listed.status));
+      return listed.stdout;
+    },
+    // Fails when the runner is not running, which leaves nothing to terminate.
+    terminateRunner: () => {
+      const result = spawn('xcrun', ['simctl', 'terminate', device, IOS_DRIVER_RUNNER_BUNDLE], { encoding: 'utf8', timeout: 60000 });
+      return !result.error && result.status === 0;
+    } });
+}
+const describeRelease = entry => `iOS driver release ${entry.label} attempt ${entry.attempt} ${entry.phase}: ` +
+  `${entry.found.length} leftover runner xcodebuild session(s)${entry.found.length ? ' [' + entry.found.join(', ') + ']' : ''}, ` +
+  `${entry.forced.length} forced, runner app ${entry.runnerTerminated ? 'terminated' : 'not running'}, ${entry.elapsedMs} ms\n`;
 function writeReadiness(transport, output, recover) {
   const evidence = {};
   try { transport.ready(evidence, recover); }
   catch (error) { evidence.status = 'failed'; evidence.error = error.message; throw error; }
   finally { writeFileSync(output, JSON.stringify(evidence, null, 2) + '\n'); }
+}
+
+/** The settled-transport gate before each Android session (android-session.mjs), kept beside the stage. */
+function writeSettle(transport, output, { label, attempt, clearApp, write }) {
+  const evidence = {};
+  try {
+    transport.settle(evidence, { clearApp });
+    // Granted explicitly on the clearing launchApp so Maestro does not pull the APK.
+    if (clearApp && transport.launchPermissions) evidence.launchPermissions = transport.launchPermissions();
+    write(`Android session ${label} attempt ${attempt}: transport ${evidence.stableTransportId ?? '?'} stayed app-ready ${evidence.stableForMs} ms ` +
+      `after ${evidence.elapsedMs} ms (clears ${evidence.clears}, clear disruptions ${evidence.clearDisruptions}, offline ${evidence.offlineSeen}, ` +
+      `reconnects ${evidence.reconnects}, transport changes ${evidence.transportChanges})` +
+      (evidence.launchPermissions ? `; launchApp grants ${evidence.launchPermissions.length} requested permissions without Maestro's APK pull` : '') + '\n');
+    return evidence;
+  } catch (error) {
+    if (evidence.status !== 'failed') { evidence.status = 'failed'; evidence.error = error.message; }
+    throw error;
+  } finally {
+    for (const event of evidence.events ?? []) if (event.event === 'lost' || event.event === 'reconnect' || (event.event === 'clear' && !event.ok)) {
+      write(`Android session ${label} attempt ${attempt} ${event.event} at ${event.atMs} ms: ${JSON.stringify(event)}\n`);
+    }
+    writeFileSync(output, JSON.stringify(evidence, null, 2) + '\n');
+  }
 }
 
 const json = (path, value) => writeFileSync(path, JSON.stringify(value, null, 2) + '\n');
@@ -62,18 +122,54 @@ const evidenceFiles = (directory, path) => files(path).sort().map(file => ({
 }));
 
 /** Keeps the original failed attempt separate; the canonical stage must still pass in full. */
-export function runMaestroFlow({ device, platform, directory, maestro, source, label, transport, spawn = spawnSync }) {
+export function runMaestroFlow({ device, platform, directory, maestro, source, label, transport, appId = APP_ID, spawn = spawnSync,
+  releaseDriver = hostedIosDriverRelease, write = text => process.stderr.write(text) }) {
+  if (transport?.appId && transport.appId !== appId) throw new Error('Unexpected Android transport application');
+  // Beside the stage directory, so a renamed failed attempt keeps its own
+  // files and the iOS recovery evidence checks see only Maestro's output.
+  const releases = directory + '-ios-driver-releases.jsonl';
+  let attempts = 0;
+  const release = (attemptNumber, phase) => {
+    if (platform !== 'ios') return;
+    const record = releaseDriver(device);
+    if (!record) return;
+    const entry = { label, attempt: attemptNumber, phase, ...record };
+    appendFileSync(releases, JSON.stringify(entry) + '\n');
+    write(describeRelease(entry));
+  };
   const attempt = () => {
+    const number = ++attempts;
+    // Before the session too: the stage before this one may be another process.
+    release(number, 'before');
     mkdirSync(directory);
     if (transport) writeReadiness(transport, join(directory, 'android-readiness.json'), false);
+    let launchPermissions;
+    if (platform === 'android' && transport?.settle) {
+      ({ launchPermissions } = writeSettle(transport, join(directory, 'android-session.json'), { label, attempt: number, clearApp: flowClearsAppFirst(source), write }));
+    }
     const flow = join(directory, 'flow.yaml'), junit = join(directory, 'report.xml');
-    writeFileSync(flow, source);
+    writeFileSync(flow, launchPermissions ? withLaunchPermissions(source, launchPermissions) : source);
     const command = maestroFlowArguments({ device, platform, junit, directory, flow });
     const debug = join(directory, 'debug');
     const result = spawn(maestro, command, { cwd: directory, encoding: 'utf8', timeout: KITCHEN_FLOW_TIMEOUT_MS, maxBuffer: 32 * 1024 * 1024, env: maestroEnvironment() });
+    try { release(number, 'after'); }
+    catch (error) {
+      // Keep the session's own failure when both fail; a passing session
+      // cannot hand a simulator in an unknown state to the next stage.
+      if (!result.error && result.status === 0) throw error;
+      write(`iOS driver release ${label} attempt ${number} after failed: ${error?.message ?? error}\n`);
+    }
     const log = join(directory, 'maestro.log');
     const maestroLog = (result.stdout ?? '') + (result.stderr ?? '') + `\nExit code: ${result.status}\n`;
     writeFileSync(log, maestroLog);
+    if (platform === 'android' && transport?.diagnose && (result.error || result.status !== 0)) {
+      // Context for the job log only; recovery decisions never read it.
+      try {
+        const text = transport.diagnose();
+        writeFileSync(join(directory, 'android-diagnostics.txt'), text);
+        write(`--- ${label} android diagnostics (attempt ${number}) ---\n` + text.split('\n').slice(-170).join('\n') + '\n');
+      } catch (error) { write(`${label} android diagnostics unavailable: ${error?.message ?? error}\n`); }
+    }
     return { flow, junit, log, result, maestroLog, debug };
   };
   const failed = attempt => attempt.result.error || attempt.result.status !== 0;
@@ -93,20 +189,35 @@ export function runMaestroFlow({ device, platform, directory, maestro, source, l
   };
   const initial = attempt();
   if (!failed(initial)) return finish(initial);
-  if (platform === 'ios') {
-    let disconnected = false;
+  if (platform === 'ios' && appId === APP_ID) {
+    let reason;
     try {
       const logs = files(initial.debug).filter(path => basename(path) === 'maestro.log');
-      disconnected = logs.length === 1 && isInitialXCTestDisconnect({
-        device, result: initial.result, junit: readFileSync(initial.junit, 'utf8'), debug: readFileSync(logs[0], 'utf8'),
-      });
+      if (logs.length === 1) {
+        const debug = readFileSync(logs[0], 'utf8');
+        const entries = files(directory);
+        if (entries.includes(initial.junit)) {
+          if (isInitialXCTestDisconnect({ device, result: initial.result, junit: readFileSync(initial.junit, 'utf8'), debug })) {
+            reason = 'xctest-disconnected-before-launch';
+          }
+        } else {
+          // Only our flow and CLI log, the debug log and one XCTest log may
+          // exist. A command timeline, screenshot or any other output vetoes recovery.
+          const extra = entries.filter(path => ![initial.flow, initial.log, logs[0]].includes(path));
+          if (extra.length === 1 && extra[0].startsWith(join(directory, 'artifacts') + sep) &&
+              /^xctest_runner_\d{4}-\d{2}-\d{2}_\d{6}\.log$/.test(basename(extra[0])) &&
+              isXCTestBootstrapCrash({ device, ...initial, debug, runner: readFileSync(extra[0], 'utf8') })) {
+            reason = 'xctest-runner-crashed-before-session';
+          }
+        }
+      }
     } catch {} // Incomplete evidence cannot authorize a retry.
-    if (!disconnected) return finish(initial);
+    if (!reason) return finish(initial);
     report(initial);
-    const original = directory + '-initial-xctest-disconnect';
+    const original = directory + (reason === 'xctest-disconnected-before-launch' ? '-initial-xctest-disconnect' : '-initial-xctest-bootstrap-failure');
     renameSync(directory, original);
     const transportRecovery = directory + '-ios-transport.json';
-    json(transportRecovery, { device, reason: 'xctest-disconnected-before-launch', initial: evidenceFiles(dirname(directory), original) });
+    json(transportRecovery, { device, reason, initial: evidenceFiles(dirname(directory), original) });
     // A fresh Maestro process reinstalls its XCTest driver on the same UDID.
     // finish validates the complete, independent second result, with no loop.
     return { ...finish(attempt()), transportRecovery };
@@ -118,13 +229,17 @@ export function runMaestroFlow({ device, platform, directory, maestro, source, l
     const logs = files(initial.debug).filter(path => basename(path) === 'maestro.log');
     if (logs.length === 1) {
       const observed = { result: initial.result, junit: readFileSync(initial.junit, 'utf8'), debug: readFileSync(logs[0], 'utf8') };
-      if (isInitialKitchenAndroidOffline(observed)) reason = 'adb-offline-at-initial-launch';
-      else {
+      if (isInitialKitchenAndroidOffline(observed, appId)) reason = 'adb-offline-at-initial-launch';
+      else if (appId === APP_ID) {
         const timelines = files(join(directory, 'artifacts')).filter(path => basename(path) === 'commands.json');
         if (timelines.length === 1) {
           const evidence = { ...observed, commands: JSON.parse(readFileSync(timelines[0], 'utf8')) };
           if (isKitchenAndroidFieldTapOffline(evidence)) reason = 'adb-offline-during-field-tap';
           else if (label === 'expo59-ui/android/direct' && isExpoNoteTransportLoss(evidence)) reason = 'adb-lost-during-expo-note';
+          else if (label === 'android/route-alert' && source === routeAlertNativeFlow('android')) {
+            const logcat = readFileSync(join(dirname(timelines[0]), 'logs', 'device-logcat.txt'), 'utf8');
+            if (isRouteDraftTransportLoss({ ...evidence, logcat })) reason = 'adb-stream-lost-during-route-draft';
+          }
         }
       }
     }
@@ -260,7 +375,7 @@ export function proveNative({ consumer, platform, device, app, after, maestro, o
   if (sheetDialog) return proveSheetDialog({ device, platform, maestro, output, candidate, transport });
   for (const mode of MODES) {
     const directory = join(output, mode);
-    const run = runMaestroFlow({ device, platform, directory, maestro, transport, source: nativeFlow(mode, { hostedAndroid: Boolean(transport) }), label: `${platform}/${mode}` });
+    const run = runMaestroFlow({ device, platform, directory, maestro, transport, source: nativeFlow(mode, { platform, hostedAndroid: Boolean(transport) }), label: `${platform}/${mode}` });
     const { executionTarget } = run;
     const image = screenshot(directory, `kitchen-${mode}-retained-shell`);
     stages.push({ importMode: mode, ...run.verdict, ...(executionTarget ? { executionTarget } : {}),

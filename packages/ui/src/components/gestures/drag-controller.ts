@@ -1,4 +1,5 @@
 import type {DragPoint} from "./drag-transport.ts";
+import {createGestureLifecycle} from "./gesture-lifecycle.ts";
 
 /** Callbacks for {@linkcode createDragController}. */
 export interface DragControllerCallbacks {
@@ -23,30 +24,11 @@ export interface DragController {
  * exactly once, and cancellation or becoming disabled never commits.
  */
 export function createDragController(callbacks:DragControllerCallbacks):DragController {
-  let active=false;
-  const cancel=()=>{
-    if(!active)return;
-    active=false;
-    callbacks.cancel();
-  };
+  const lifecycle=createGestureLifecycle<DragPoint>(callbacks);
   return {
-    begin(){
-      cancel();
-      if(callbacks.disabled())return;
-      active=true;
-      callbacks.start();
-    },
-    move(point){
-      if(!active)return;
-      if(callbacks.disabled())cancel();
-      else callbacks.move(point);
-    },
-    release(){
-      if(!active)return;
-      active=false;
-      if(callbacks.disabled())callbacks.cancel();
-      else callbacks.commit();
-    },
-    cancel,
+    begin(){lifecycle.begin();},
+    move(point){lifecycle.move(point);},
+    release(){lifecycle.release();},
+    cancel:lifecycle.cancel,
   };
 }

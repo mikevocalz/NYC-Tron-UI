@@ -19,3 +19,13 @@ test('the installation guide selects the SDK 59 blank app template', async () =>
   const install = guides.find(page => page.slug === 'installation');
   assert.match(install.sections[0].code, /--template blank-typescript@59\.0\.5\n/);
 });
+
+test('Image and Photo examples use the published skyline with an explicit aspect ratio',()=>{
+  for(const symbol of ['Image','Photo']){
+    const example=catalog.components.find(c=>c.package==='@nyc-tron/ui' && c.symbol===symbol).example;
+    assert.ok(example.code.includes('https://mikevocalz.github.io/NYC-Tron-UI/skyline.png'));
+    assert.ok(example.code.includes('aspectRatio={2.1}'));
+  }
+  const png=readFileSync(join(here,'dist/skyline.png'));
+  assert.ok(png.readUInt32BE(16)>200 && png.readUInt32BE(20)>100);
+});

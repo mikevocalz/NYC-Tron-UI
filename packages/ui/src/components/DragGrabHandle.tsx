@@ -67,7 +67,7 @@ export function DragGrabHandle({
     onMove={(point,touches)=>{if(touches===1)controller.move(point);else controller.cancel();}}
     onRelease={()=>controller.release()}
     onCancel={()=>controller.cancel()}>
-    <View {...rest} collapsable={false}
+    <View {...(Platform.OS==="web"?{role:"group" as const}:{})} {...rest} collapsable={false}
       {...{onKeyDown,className:joinClasses(!unstyled&&"rounded-control",className)}}
       accessible accessibilityLabel={label}
       accessibilityHint="Drag to move. Press Escape to cancel."

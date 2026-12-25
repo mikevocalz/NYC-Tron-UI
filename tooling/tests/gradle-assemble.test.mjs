@@ -137,6 +137,15 @@ test('the installed native consumer uses the same guarded Gradle path for the AP
   assert.ok(workflow.includes('com.patrykandpatrick.vico:compose-m3:3.2.3'));
 });
 
+test('both Expo install paths build the embedded x86_64 release APK with guarded Gradle recovery', () => {
+  const workflow = readFileSync(new URL('../../.github/workflows/install-paths.yml', import.meta.url), 'utf8');
+  const android = workflow.split('name: Android emulator (')[1].split('      - name: Enable KVM')[0];
+  assert.ok(android.includes('path: [new, existing]'));
+  assert.ok(android.includes("java-version: '17'"));
+  assert.ok(android.includes('working-directory: ${{ runner.temp }}/ip/app/android'));
+  assert.ok(android.includes('run: bash "$GITHUB_WORKSPACE/tooling/native/gradle-assemble.sh" assembleRelease --no-daemon -PreactNativeArchitectures=x86_64'));
+});
+
 test('Vico verification rejects unresolved and redirected dependency rows', { skip: process.platform !== 'linux' }, () => {
   const workflow = readFileSync(new URL('../../.github/workflows/native-controls-port.yml', import.meta.url), 'utf8');
   const step = workflow.split('name: Vico resolved at the pinned version')[1].split('      - name:')[0];
@@ -251,9 +260,104 @@ exit 29
     'com.google.errorprone:error_prone_annotations:2.7.1', 'com.google.errorprone:error_prone_parent:2.7.1',
     'com.google.j2objc:j2objc-annotations:1.3', 'com.squareup:javapoet:1.13.0',
     'org.sonatype.oss:oss-parent:7', 'org.sonatype.oss:oss-parent:9',
+    // Spotless 8.1.0 and its pinned transitive metadata for Worklets.
+    'com.diffplug.durian:durian-collect:1.2.0',
+    'com.diffplug.durian:durian-core:1.2.0',
+    'com.diffplug.durian:durian-io:1.2.0',
+    'com.diffplug.durian:durian-swt.os:4.3.0',
+    'com.diffplug.spotless:spotless-lib:4.1.0',
+    'com.diffplug.spotless:spotless-lib-extra:4.1.0',
+    'com.diffplug.spotless:spotless-plugin-gradle:8.1.0',
+    'com.googlecode.concurrent-trees:concurrent-trees:2.6.1',
+    'com.googlecode.javaewah:JavaEWAH:1.2.3',
+    'com.squareup.okhttp3:okhttp:4.12.0',
+    'com.squareup.okio:okio:3.6.0',
+    'com.squareup.okio:okio-jvm:3.6.0',
+    'commons-codec:commons-codec:1.19.0',
+    'dev.equo.ide:solstice:1.8.1',
+    'org.apache:apache:35',
+    'org.apache.commons:commons-parent:85',
+    'org.eclipse.jgit:org.eclipse.jgit:7.4.0.202509020913-r',
+    'org.eclipse.jgit:org.eclipse.jgit-parent:7.4.0.202509020913-r',
+    'org.eclipse.platform:org.eclipse.osgi:3.23.200',
+    'org.jetbrains.kotlin:kotlin-stdlib:1.8.21',
+    'org.jetbrains.kotlin:kotlin-stdlib:1.9.10',
+    'org.jetbrains.kotlin:kotlin-stdlib:2.3.0',
+    'org.jetbrains.kotlin:kotlin-stdlib-common:1.9.10',
+    'org.jetbrains.kotlin:kotlin-stdlib-jdk7:1.8.21',
+    'org.jetbrains.kotlin:kotlin-stdlib-jdk7:1.9.10',
+    'org.jetbrains.kotlin:kotlin-stdlib-jdk8:1.8.21',
+    'org.jetbrains.kotlin:kotlin-stdlib-jdk8:1.9.10',
+    'org.junit:junit-bom:5.13.1',
+    'org.slf4j:slf4j-api:1.7.36',
+    'org.slf4j:slf4j-parent:1.7.36',
+    'org.sonatype.oss:oss-parent:5',
+    'org.tukaani:xz:1.9',
   ];
+  assert.ok(android.includes("node_modules/react-native-worklets/android/build.gradle.kts"));
+  assert.ok(android.includes('id("com.diffplug.spotless") version "8.1.0"'));
+  assert.doesNotMatch(android, /com[.]diffplug[.]spotless[.]gradle[.]plugin/);
   assert.deepEqual(android.match(/filter[.]include.+/g),
     expected.map(pin => "filter.includeVersion('" + pin.split(':').join("', '") + "')"));
   assert.match(android, /maven-central[.]storage-download[.]googleapis[.]com[\s\S]+repositories[.]gradlePluginPortal\(\)/);
   assert.doesNotMatch(script, /useModule|force\(|\.clear\(|removeAll|allowInsecureProtocol/);
+});
+
+test('only a React Native release AAR handshake failure in every Gradle task permits one full retry', { skip: process.platform === 'win32' }, t => {
+  const cwd = mkdtempSync(join(tmpdir(), 'tron-aar-'));
+  t.after(() => rmSync(cwd, { recursive: true, force: true }));
+  const file = 'react-android-0.89.1-release.aar';
+  const path = '/maven2/com/facebook/react/react-android/0.89.1/' + file;
+  const dependency = file + ' (com.facebook.react:react-android:0.89.1)';
+  const detail = [
+    '* What went wrong:',
+    "Execution failed for task ':react-native-worklets:configureCMakeRelWithDebInfo[x86_64]'.",
+    "> Could not resolve all files for configuration ':react-native-worklets:releaseCompileClasspath'.",
+    '   > Failed to transform ' + dependency + ' to match attributes {artifactType=android-prefab}.',
+    '      > Could not download ' + dependency,
+    "         > Could not get resource 'https://repo.maven.apache.org" + path + "'.",
+    "            > Could not GET 'https://repo.reactnative.dev" + path + "'.",
+    '               > Remote host terminated the handshake',
+    '', '* Try:',
+  ].join('\n');
+  const failure = ['FAILURE: Build failed with an exception.', detail, 'BUILD FAILED in 4s'].join('\n');
+  const multiple = ['FAILURE: Build completed with 3 failures.', ...[1, 2, 3].map(number =>
+    number + ': Task failed with an exception.\n-----------\n' + detail), 'BUILD FAILED in 3m 26s',
+  ].join('\n');
+  writeFileSync(join(cwd, 'sleep'), '#!/bin/bash\n[[ $1 == 20 ]]\n', { mode: 0o755 });
+  writeFileSync(join(cwd, 'gradlew'), `#!/bin/bash
+echo "$*" >> calls
+if [[ $(wc -l < calls) -eq 2 ]]; then exit "$SECOND"; fi
+cat failure
+exit 1
+`, { mode: 0o755 });
+  const args = ['assembleRelease', '--no-daemon', '--max-workers=4', '-PreactNativeArchitectures=x86_64'];
+  for (const [log, second, expected, count] of [
+    [multiple, 0, 0, 2],
+    [multiple.split('2: Task failed')[0], 0, 1, 1],
+    [multiple.split('2: Task failed')[0] + 'BUILD FAILED in 3m 26s', 0, 1, 1],
+    [multiple.replace('3 failures', '2 failures'), 0, 1, 1],
+    [multiple.replace('2: Task failed', '1: Task failed'), 0, 1, 1],
+    [multiple.replace('2: Task failed', 'Task failed'), 0, 1, 1],
+    [failure.split('BUILD FAILED')[0], 0, 1, 1],
+    [failure.replace('BUILD FAILED', 'BUILD SUCCESSFUL'), 0, 1, 1],
+    [failure.replace('FAILURE: Build failed with an exception.', ''), 0, 1, 1],
+    [failure + '\n' + failure, 0, 1, 1],
+    [failure, 31, 31, 2],
+    [failure.replace('repo.reactnative.dev', 'example.org'), 0, 1, 1],
+    [failure.replaceAll('0.89.1', '0.89.0'), 0, 1, 1],
+    [failure.replaceAll('0.89.1', '0.89.2'), 0, 1, 1],
+    [failure.replace('0.89.1', '0.89.0'), 0, 1, 1],
+    [failure.replace('Remote host terminated the handshake', 'PKIX path building failed'), 0, 1, 1],
+    [failure + '\n* What went wrong:\nCompilation failed\n* Try:', 0, 1, 1],
+    [failure.replace('> Could not download', '> Compilation failed\n> Could not download'), 0, 1, 1],
+    [failure.split('\n* Try:')[0], 0, 1, 1],
+  ]) {
+    writeFileSync(join(cwd, 'failure'), log);
+    writeFileSync(join(cwd, 'calls'), '');
+    const result = spawnSync('bash', [wrapper, ...args], { cwd, encoding: 'utf8',
+      env: { ...process.env, PATH: cwd + ':' + process.env.PATH, SECOND: String(second) } });
+    assert.equal(result.status, expected, log);
+    assert.equal(readFileSync(join(cwd, 'calls'), 'utf8'), (args.join(' ') + '\n').repeat(count));
+  }
 });

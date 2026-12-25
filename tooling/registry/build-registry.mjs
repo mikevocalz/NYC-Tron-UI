@@ -1,9 +1,11 @@
 #!/usr/bin/env node
-// Builds registry.json, r/*.json, registry-excluded.json and components.json for the
-// @nyc-tron shadcn registry. Deterministic: same tree in, same bytes out. No timestamps.
+// Builds r/*.json (including the r/registry.json index), registry-excluded.json and
+// components.json for the @nyc-tron shadcn registry. Deterministic: same tree in, same
+// bytes out. No timestamps. The shadcn build input (registry.json) is written to the
+// ignored stage dir, so r/registry.json is the only tracked copy of the index.
 //
 //   node tooling/registry/build-registry.mjs              generate everything, run shadcn build
-//   node tooling/registry/build-registry.mjs --no-build   stop after registry.json and the stage dir
+//   node tooling/registry/build-registry.mjs --no-build   stop after the stage dir (including its registry.json)
 //
 // The package registry and signatures are read-only inputs. Rewrite imports in the
 // staged copies only. The export inventory remains owned by tooling/llms.mjs.
@@ -57,7 +59,7 @@ const text = (file) => fs.readFileSync(path.join(root, file === railLoader ? "to
 
 const sig = readJson("docs/api-signatures.json");
 const catalog = new Map();
-for (const item of readJson("registry/components.json").items) {
+for (const item of readJson("agent-index/components.json").items) {
   if (item.preferred && !catalog.has(item.importPath)) catalog.set(item.importPath, item);
 }
 const license = "/*\n" + text("LICENSE").trim() + "\n*/\n";
@@ -433,7 +435,7 @@ const components = {
 // Stage dir: rewritten sources that `shadcn build` inlines. Recreated on every run.
 fs.rmSync(path.join(root, cfg.stageDir), { recursive: true, force: true });
 for (const [f, t] of [...stageFiles].sort((a, b) => cmp(a[0], b[0]))) writeText(`${cfg.stageDir}/${f}`, t);
-writeJson("registry.json", registry);
+writeJson(`${cfg.stageDir}/registry.json`, registry);
 writeJson("registry-excluded.json", excludedDoc);
 writeJson("components.json", components);
 
@@ -444,7 +446,7 @@ console.log(`stage files: ${stageFiles.size}`);
 
 if (!args.has("--no-build")) {
   fs.rmSync(path.join(root, "r"), { recursive: true, force: true });
-  const r = spawnSync("npx", ["--yes", `shadcn@${cfg.shadcnVersion}`, "build", "registry.json", "-o", "r"], {
+  const r = spawnSync("npx", ["--yes", `shadcn@${cfg.shadcnVersion}`, "build", `${cfg.stageDir}/registry.json`, "-o", "r"], {
     cwd: root,
     stdio: ["ignore", "inherit", "inherit"],
     encoding: "utf8",
@@ -462,7 +464,8 @@ if (!args.has("--no-build")) {
       if (!e.name.endsWith(".json")) continue;
       const j = readJson(p);
       let touched = false;
-      for (const f of j.files || []) {
+      // Item files list their sources under `files`; the r/registry.json index lists them per item.
+      for (const f of [...(j.files || []), ...(j.items || []).flatMap((i) => i.files || [])]) {
         if (typeof f.path === "string" && f.path.startsWith(prefix)) { f.path = f.path.slice(prefix.length); touched = true; }
       }
       if (touched) writeJson(p, j);

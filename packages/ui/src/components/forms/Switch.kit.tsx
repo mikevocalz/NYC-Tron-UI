@@ -5,11 +5,12 @@
  * Modified for NYC-Tron UI (2026-11): plain token-styled switch for hosts
  * without Expo UI (QNX, Marathon); NYC-MON neon styling removed.
  */
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useSyncExternalStore } from "react";
 import {
   AccessibilityInfo, Animated, Easing, Platform, Pressable, Text, View,
 } from "react-native";
 import { joinClasses } from "../styles.ts";
+import { createSystemFlag } from "../feedback/progress-model.ts";
 import { isModified, webKey } from "./choice-keys.ts";
 import {
   isKeyboardPress, keyRepeat, requireName, switchGeometry, toggleKeyAction, validateDuration,
@@ -19,17 +20,15 @@ import type { SwitchProps } from "./Switch.types.ts";
 export type { SwitchProps, SwitchSize } from "./Switch.types.ts";
 
 
-/** Follows the platform's reduce-motion setting (RN Web reads prefers-reduced-motion). */
+// The platform's reduce-motion setting as an external store, read and
+// listened to only while a switch is mounted (RN Web reads prefers-reduced-motion).
+const reducedMotion=createSystemFlag(
+  ()=>AccessibilityInfo.isReduceMotionEnabled?.(),
+  receive=>AccessibilityInfo.addEventListener?.("reduceMotionChanged",receive),
+);
+/** Follows the platform's reduce-motion setting. No React state: a shared external store. */
 function useReduceMotion():boolean{
-  const [reduce,setReduce]=useState(false);
-  useEffect(()=>{
-    let alive=true;
-    let sub:{remove?:()=>void}|undefined;
-    try{AccessibilityInfo.isReduceMotionEnabled?.()?.then(v=>{if(alive)setReduce(!!v);},()=>{});}catch{}
-    try{sub=AccessibilityInfo.addEventListener("reduceMotionChanged",v=>setReduce(!!v));}catch{}
-    return ()=>{alive=false;sub?.remove?.();};
-  },[]);
-  return reduce;
+  return useSyncExternalStore(reducedMotion.subscribe,reducedMotion.get,()=>false);
 }
 
 /**
@@ -51,7 +50,10 @@ export function Switch({
   const g=switchGeometry(size);
   const styled=!unstyled;
   const reduce=useReduceMotion();
-  const [anim]=useState(()=>new Animated.Value(value?1:0));
+  // One animated value per mounted switch, kept in a ref rather than React state.
+  const animRef=useRef<Animated.Value|null>(null);
+  if(!animRef.current)animRef.current=new Animated.Value(value?1:0);
+  const anim=animRef.current;
   useEffect(()=>{
     const to=value?1:0;
     if(reduce||duration===0){anim.stopAnimation();anim.setValue(to);return;}
