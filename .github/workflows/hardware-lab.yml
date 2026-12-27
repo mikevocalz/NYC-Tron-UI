@@ -1,0 +1,41 @@
+name: Tron hardware lab
+run-name: Device ${{ inputs.target }}
+on:
+  workflow_dispatch:
+    inputs:
+      target:
+        description: Provisioned lab host
+        required: true
+        type: choice
+        options: [windows, macos, linux, qnx, marathon, visionos, quest, pico]
+permissions:
+  contents: read
+jobs:
+  hardware:
+    if: github.ref == 'refs/heads/main'
+    environment: hardware-lab
+    runs-on: [self-hosted, "tron-${{ inputs.target }}"]
+    timeout-minutes: 45
+    env:
+      TARGET: ${{ inputs.target }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - name: Run the lab's installed device driver
+        shell: bash
+        run: |
+          export TRON_RESULTS="$RUNNER_TEMP/tron-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
+          echo "TRON_RESULTS=$TRON_RESULTS" >> "$GITHUB_ENV"
+          mkdir "$TRON_RESULTS"
+          tron-device-test "$TARGET" "$GITHUB_SHA" "$TRON_RESULTS/$TARGET.json"
+          node --input-type=module -e '
+            import {coverage} from "./website/coverage.mjs";
+            const report=coverage(process.cwd());
+            if (!report.counts[process.env.TARGET]) throw Error("No results for selected device");
+          '
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: tron-verification-${{ inputs.target }}
+          path: ${{ env.TRON_RESULTS }}/${{ inputs.target }}.json
+          if-no-files-found: error

@@ -5,7 +5,7 @@ const index=JSON.parse(readFileSync(new URL('../../dist/data/index.json',import.
 const axe=readFileSync(new URL('../../node_modules/axe-core/axe.min.js',import.meta.url),'utf8');
 test('all manifest component routes render their exact import, generated props, labels and accessibility notes',async({page})=>{
  const routeProof=[];const errors=[];page.on('pageerror',e=>errors.push(e.message));await page.goto('/');await expect(page.getByRole('heading',{level:1})).toContainText('Build with');
- for(const c of index.components){await page.evaluate(route=>{history.pushState({},'',route);dispatchEvent(new PopStateEvent('popstate'));},`/components/${c.slug}/`);await expect(page.getByRole('heading',{level:1})).toHaveText(c.symbol);await expect(page.locator('main')).toHaveAttribute('data-component-id',c.id);await expect(page.locator('main .code').first()).toHaveText(`import { ${c.symbol} } from ${JSON.stringify(c.importPath)};`);await expect(page.getByRole('heading',{level:2,name:'Accessibility',exact:true})).toBeVisible();await expect(page.locator('main')).toContainText(c.ownerConfirmation==='pending'?'Owner confirmation pending':'Owner-confirmed stability');await expect(page.locator('main .badge').first()).toHaveText(c.stability??`Proposed ${c.proposedStability}`);routeProof.push({id:c.id,route:`/components/${c.slug}/`,importPath:c.importPath,symbol:c.symbol,label:c.stability??`Proposed ${c.proposedStability}`,ownerConfirmation:c.ownerConfirmation,status:'passed'});}
+ for(const c of index.components){await page.evaluate(route=>{history.pushState({},'',route);dispatchEvent(new PopStateEvent('popstate'));},`/components/${c.slug}/`);await expect(page.getByRole('heading',{level:1})).toHaveText(c.symbol);await expect(page.locator('main')).toHaveAttribute('data-component-id',c.id);await expect(page.locator('main .code').first()).toHaveText(`import { ${c.symbol} } from ${JSON.stringify(c.importPath)};`);await expect(page.getByRole('heading',{level:2,name:'Accessibility',exact:true})).toBeVisible();await expect(page.locator('main')).toContainText(c.ownerConfirmation==='pending'?'Owner confirmation pending':'Owner-confirmed stability');await expect(page.locator('main .badge').first()).toHaveText(c.stability??`Proposed ${c.proposedStability}`);await expect(page.locator("main")).toContainText(index.coverage.rows[c.id].label);routeProof.push({id:c.id,route:`/components/${c.slug}/`,importPath:c.importPath,symbol:c.symbol,label:c.stability??`Proposed ${c.proposedStability}`,ownerConfirmation:c.ownerConfirmation,status:'passed'});}
  await test.step('narrow phones can read each export without scrolling sideways', async () => {
    await page.setViewportSize({width:320,height:720});
    const directory = page.locator('.directory');
@@ -32,6 +32,12 @@ test('all manifest component routes render their exact import, generated props, 
      expect(overflow, c.id).toBeLessThanOrEqual(1);
    }
  });
+ await page.goto('/testing/');
+ await expect(page.getByRole('heading',{name:'Test coverage'})).toBeVisible();
+ await expect(page.locator('main .catalog-grid section')).toHaveCount(index.components.length);
+ expect(await page.evaluate(()=>document.documentElement.scrollWidth-innerWidth)).toBeLessThanOrEqual(1);
+ await page.getByRole('textbox',{name:'Search components'}).fill('TextField');
+ await expect(page.locator('main .catalog-grid section')).toHaveCount(index.components.filter(c=>(c.symbol+' '+c.importPath).toLowerCase().includes('textfield')).length);
  expect(errors).toEqual([]);writeFileSync(new URL('../../generated/route-results.json',import.meta.url),JSON.stringify({schemaVersion:1,status:'passed',routes:routeProof},null,2)+'\n');console.log(`PASS: ${index.components.length} component pages rendered in Chromium with exact import bindings.`);
 });
 test('documented example works, search has an empty state, and state survives responsive resizing',async({page})=>{
@@ -58,7 +64,7 @@ test('all nine guides render and the copyable install example is exact',async({p
 
 });
 test('automated WCAG AA checks pass on docs templates at desktop and phone widths',async({page})=>{
- const routes=['/','/components/',`/components/${index.components.find(c=>c.symbol==='Button'&&c.package==='@nyc-tron/ui').slug}/`,'/guides/installation/'];
+ const routes=['/','/testing/','/components/',`/components/${index.components.find(c=>c.symbol==='Button'&&c.package==='@nyc-tron/ui').slug}/`,'/guides/installation/'];
  for(const width of[1440,390])for(const route of routes){await page.setViewportSize({width,height:1000});await page.goto(route);await expect(page.getByRole('heading',{level:1})).toBeVisible();await expect(page.getByRole('textbox',{name:'Search components'})).toHaveCSS('border-top-color','rgb(119, 134, 156)');await page.addScriptTag({content:axe});const violations=await page.evaluate(async()=>{const r=await window.axe.run(document,{runOnly:{type:'tag',values:['wcag2a','wcag2aa','wcag21a','wcag21aa']}});return r.violations.map(v=>({id:v.id,impact:v.impact,nodes:v.nodes.map(n=>n.target)}));});expect(violations,`${route} at ${width}px`).toEqual([]);}
 });
 

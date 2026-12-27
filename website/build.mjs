@@ -1,3 +1,4 @@
+import { coverage } from './coverage.mjs';
 import { readFileSync, writeFileSync, mkdirSync, rmSync, cpSync } from 'node:fs';
 import { resolve, join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -11,10 +12,10 @@ const catalog=JSON.parse(readFileSync(join(here,'generated/catalog.json'),'utf8'
 const resolvedGuides=resolveGuides(catalog.ownerConfirmation);
 const dist=join(here,'dist');rmSync(dist,{recursive:true,force:true});mkdirSync(join(dist,'data/components'),{recursive:true});mkdirSync(join(dist,'data/guides'),{recursive:true});mkdirSync(join(here,'generated/examples'),{recursive:true});
 const shell=(title)=>`<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${title.replace(/[<>&"]/g,'')} | NYC-Tron UI</title><meta name="description" content="Independent React Native UI library documentation: imports, generated props, examples and evidence-based platform support."><link rel="stylesheet" href="/theme.css"></head><body><div id="root"></div><script type="module" src="/app.js"></script></body></html>`;
-const page=(path,title)=>{mkdirSync(join(dist,path),{recursive:true});writeFileSync(join(dist,path,'index.html'),shell(title));};page('','Documentation');page('components','Components');
+const page=(path,title)=>{mkdirSync(join(dist,path),{recursive:true});writeFileSync(join(dist,path,'index.html'),shell(title));};page('','Documentation');page('components','Components');page('testing','Testing');
 for(const c of catalog.components){writeFileSync(join(dist,'data/components',c.slug+'.json'),JSON.stringify(c));writeFileSync(join(here,'generated/examples',c.slug+'.tsx'),c.example.code);page(join('components',c.slug),c.symbol);}
 for(const g of resolvedGuides){writeFileSync(join(dist,'data/guides',g.slug+'.json'),JSON.stringify(g));page(join('guides',g.slug),g.title);}
-writeFileSync(join(dist,'data/index.json'),JSON.stringify({ownerConfirmation:catalog.ownerConfirmation,components:catalog.components.map(({id,slug,symbol,package:p,importPath,category,proposedStability,stability,ownerConfirmation})=>({id,slug,symbol,package:p,importPath,category,proposedStability,stability,ownerConfirmation})),guides:resolvedGuides.map(({slug,title})=>({slug,title}))}));
+writeFileSync(join(dist,'data/index.json'),JSON.stringify({coverage:coverage(root),ownerConfirmation:catalog.ownerConfirmation,components:catalog.components.map(({id,slug,symbol,package:p,importPath,category,proposedStability,stability,ownerConfirmation})=>({id,slug,symbol,package:p,importPath,category,proposedStability,stability,ownerConfirmation})),guides:resolvedGuides.map(({slug,title})=>({slug,title}))}));
 writeFileSync(join(dist,'App.example.tsx'),documentedExample);
 // The docs app and library sources must use the same React dispatcher.
 await esbuild.build({entryPoints:[join(here,'src/App.tsx')],outfile:join(dist,'app.js'),bundle:true,format:'esm',minify:true,jsx:'automatic',platform:'browser',target:['es2022'],alias:{react:join(here,'node_modules/react'),'react-native':join(here,'src/native.web.tsx')},nodePaths:[join(here,'node_modules')],define:{'process.env.NODE_ENV':'"production"'},logLevel:'info'});
