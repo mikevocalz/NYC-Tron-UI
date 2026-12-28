@@ -13,7 +13,7 @@ import { CalendarMonthGrid } from "@nyc-tron/ui/components/forms/CalendarMonthGr
 - Id: `@nyc-tron/ui/components/forms/CalendarMonthGrid#CalendarMonthGrid`
 - Package: `@nyc-tron/ui`; category: general components
 - Stability: stable (owner-confirmed)
-- Platforms: not verified: ios, android, web, macos, windows, visionos, quest, pico
+- Platforms: not verified: ios, android, web, macos, windows, visionos, quest, pico, qnx, marathon
 
 Props:
 - `className?: string | undefined`
@@ -61,13 +61,13 @@ import { Checkbox } from "@nyc-tron/ui/components/forms/Checkbox";
 - Id: `@nyc-tron/ui/components/forms/Checkbox#Checkbox`
 - Package: `@nyc-tron/ui`; category: general components
 - Stability: stable (owner-confirmed)
-- Platforms: not verified: ios, android, web, macos, windows, visionos, quest, pico
+- Platforms: not verified: ios, android, web, macos, windows, visionos, quest, pico, qnx, marathon
 
 Props:
 - `boxClassName?: string | undefined`
 - `checked: CheckedState` (required)
 - `className?: string | undefined`
-- `color?: ____ColorValue_Internal | undefined`
+- `color?: any`
 - `colorScheme?: "light" | "dark" | undefined`
 - `description?: string | undefined`
 - `descriptionClassName?: string | undefined`
@@ -80,9 +80,9 @@ Props:
 - `onCheckedChange: (next: boolean) => void` (required)
 - `ref?: React.Ref<any> | undefined`
 - `rowClassName?: string | undefined`
-- `style?: StyleProp<ViewStyle> | undefined`
+- `style?: any`
 - `unstyled?: boolean | undefined`
-- Inherits 126 React Native props from PressableProps, ViewProps (react-native@0.89.1, react-native@0.89.1/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#GestureResponderHandlers declarations).
+- Inherits 12 React Native props from PressableProps, ViewProps (react-native@0.89.1/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#GestureResponderHandlers declarations).
 
 Example (platform example; runtime verification pending):
 
@@ -115,7 +115,7 @@ import { CurrencyInput } from "@nyc-tron/ui/components/forms/CurrencyInput";
 - Id: `@nyc-tron/ui/components/forms/CurrencyInput#CurrencyInput`
 - Package: `@nyc-tron/ui`; category: general components
 - Stability: stable (owner-confirmed)
-- Platforms: not verified: ios, android, web, macos, windows, visionos, quest, pico
+- Platforms: not verified: ios, android, web, macos, windows, visionos, quest, pico, qnx, marathon
 
 Props:
 - `className?: string | undefined`
@@ -124,7 +124,7 @@ Props:
 - `error?: string | undefined`
 - `errorText?: string | undefined`
 - `helperText?: string | undefined`
-- `id: string` (required): Used to locate this view from native classes. Has precedence over `nativeID` prop. > This disables the 'layout-only view removal' optimization for this view! See https://reactnative.dev/docs/view#id
+- `id: string` (required)
 - `inputClassName?: string | undefined`
 - `invalidAmountText: string` (required)
 - `label: string` (required)
@@ -135,7 +135,7 @@ Props:
 - `startAdornment?: React.ReactNode`
 - `unstyled?: boolean | undefined`
 - `value: string | null` (required)
-- Inherits 174 React Native props from TextInputProps, ViewProps (react-native@0.89.1, react-native@0.89.1/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#GestureResponderHandlers declarations).
+- Inherits 12 React Native props from TextInputProps, ViewProps (react-native@0.89.1/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#GestureResponderHandlers declarations).
 
 Example (interactive fixture available):
 
@@ -172,7 +172,7 @@ import { Field } from "@nyc-tron/ui/components/forms/Field";
 - Id: `@nyc-tron/ui/components/forms/Field#Field`
 - Package: `@nyc-tron/ui`; category: general components
 - Stability: stable (owner-confirmed)
-- Platforms: not verified: ios, android, web, macos, windows, visionos, quest, pico
+- Platforms: not verified: ios, android, web, macos, windows, visionos, quest, pico, qnx, marathon
 
 Props:
 - `children: React.ReactNode | ((field: FieldRenderProps) => ReactNode)` (required)
@@ -183,7 +183,7 @@ Props:
 - `error?: string | undefined`
 - `errorClassName?: string | undefined`
 - `errorPrefix?: string | undefined`
-- `id?: string | undefined`: Used to locate this view from native classes. Has precedence over `nativeID` prop. > This disables the 'layout-only view removal' optimization for this view! See https://reactnative.dev/docs/view#id
+- `id?: string | undefined`
 - `invalid?: boolean | undefined`
 - `label: string` (required)
 - `labelClassName?: string | undefined`
@@ -191,7 +191,7 @@ Props:
 - `required?: boolean | undefined`
 - `requiredText?: string | undefined`
 - `unstyled?: boolean | undefined`
-- Inherits 112 React Native props from ViewProps (react-native@0.89.1, react-native@0.89.1/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#GestureResponderHandlers declarations).
+- Inherits 12 React Native props from ViewProps (react-native@0.89.1/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#GestureResponderHandlers declarations).
 
 Example (platform example; runtime verification pending):
 
@@ -225,7 +225,7 @@ import { HelperText } from "@nyc-tron/ui/components/forms/Field";
 - Id: `@nyc-tron/ui/components/forms/Field#HelperText`
 - Package: `@nyc-tron/ui`; category: general components
 - Stability: stable (owner-confirmed)
-- Platforms: not verified: ios, android, web, macos, windows, visionos, quest, pico
+- Platforms: not verified: ios, android, web, macos, windows, visionos, quest, pico, qnx, marathon
 
 Props:
 - `children?: string | undefined`
@@ -267,19 +267,18 @@ import { Label } from "@nyc-tron/ui/components/forms/Field";
 - Id: `@nyc-tron/ui/components/forms/Field#Label`
 - Package: `@nyc-tron/ui`; category: general components
 - Stability: stable (owner-confirmed)
-- Platforms: not verified: ios, android, web, macos, windows, visionos, quest, pico
+- Platforms: not verified: ios, android, web, macos, windows, visionos, quest, pico, qnx, marathon
 
 Props:
 - `children: React.ReactNode` (required)
 - `className?: string | undefined`
-- `disabled?: boolean | undefined`: Specifies the disabled state of the text view for testing purposes.
+- `disabled?: boolean | undefined`
 - `nativeID?: string | undefined`
 - `ref?: React.Ref<unknown> | undefined`
 - `required?: boolean | undefined`
 - `requiredClassName?: string | undefined`
 - `requiredText?: string | undefined`
 - `unstyled?: boolean | undefined`
-- Inherits 71 React Native props from TextProps (react-native@0.89.1 declarations).
 
 Example (platform example; runtime verification pending):
 
@@ -311,7 +310,7 @@ import { OTPInput } from "@nyc-tron/ui/components/forms/OTPInput";
 - Id: `@nyc-tron/ui/components/forms/OTPInput#OTPInput`
 - Package: `@nyc-tron/ui`; category: general components
 - Stability: stable (owner-confirmed)
-- Platforms: not verified: ios, android, web, macos, windows, visionos, quest, pico
+- Platforms: not verified: ios, android, web, macos, windows, visionos, quest, pico, qnx, marathon
 
 Props:
 - `className?: string | undefined`
@@ -319,7 +318,7 @@ Props:
 - `error?: string | undefined`
 - `errorText?: string | undefined`
 - `helperText?: string | undefined`
-- `id: string` (required): Used to locate this view from native classes. Has precedence over `nativeID` prop. > This disables the 'layout-only view removal' optimization for this view! See https://reactnative.dev/docs/view#id
+- `id: string` (required)
 - `inputClassName?: string | undefined`
 - `label: string` (required)
 - `labelClassName?: string | undefined`
@@ -329,7 +328,7 @@ Props:
 - `startAdornment?: React.ReactNode`
 - `unstyled?: boolean | undefined`
 - `value: string` (required)
-- Inherits 169 React Native props from TextInputProps, ViewProps (react-native@0.89.1, react-native@0.89.1/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#GestureResponderHandlers declarations).
+- Inherits 12 React Native props from TextInputProps, ViewProps (react-native@0.89.1/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#GestureResponderHandlers declarations).
 
 Example (interactive fixture available):
 
@@ -364,7 +363,7 @@ import { OptionPicker } from "@nyc-tron/ui/components/forms/OptionPicker";
 - Id: `@nyc-tron/ui/components/forms/OptionPicker#OptionPicker`
 - Package: `@nyc-tron/ui`; category: general components
 - Stability: stable (owner-confirmed)
-- Platforms: not verified: ios, android, web, macos, windows, visionos, quest, pico
+- Platforms: not verified: ios, android, web, macos, windows, visionos, quest, pico, qnx, marathon
 
 Props:
 - Also accepts `import("./OptionPicker.shared.tsx").OptionPickerProps` (conditional/indexed contract retained verbatim).
@@ -400,7 +399,7 @@ import { Radio } from "@nyc-tron/ui/components/forms/Radio";
 - Id: `@nyc-tron/ui/components/forms/Radio#Radio`
 - Package: `@nyc-tron/ui`; category: general components
 - Stability: stable (owner-confirmed)
-- Platforms: not verified: ios, android, web, macos, windows, visionos, quest, pico
+- Platforms: not verified: ios, android, web, macos, windows, visionos, quest, pico, qnx, marathon
 
 Props:
 - `className?: string | undefined`
@@ -412,10 +411,10 @@ Props:
 - `label?: string | undefined`
 - `labelClassName?: string | undefined`
 - `ref?: React.Ref<any> | undefined`
-- `style?: StyleProp<ViewStyle> | undefined`
+- `style?: any`
 - `unstyled?: boolean | undefined`
 - `value: string` (required)
-- Inherits 126 React Native props from PressableProps, ViewProps (react-native@0.89.1, react-native@0.89.1/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#GestureResponderHandlers declarations).
+- Inherits 12 React Native props from PressableProps, ViewProps (react-native@0.89.1/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#GestureResponderHandlers declarations).
 
 Example (interactive fixture available):
 
@@ -452,7 +451,7 @@ import { RadioGroup } from "@nyc-tron/ui/components/forms/Radio";
 - Id: `@nyc-tron/ui/components/forms/Radio#RadioGroup`
 - Package: `@nyc-tron/ui`; category: general components
 - Stability: stable (owner-confirmed)
-- Platforms: not verified: ios, android, web, macos, windows, visionos, quest, pico
+- Platforms: not verified: ios, android, web, macos, windows, visionos, quest, pico, qnx, marathon
 
 Props:
 - `children?: React.ReactNode`
@@ -467,7 +466,7 @@ Props:
 - `ref?: React.Ref<any> | undefined`
 - `unstyled?: boolean | undefined`
 - `value: string` (required)
-- Inherits 112 React Native props from ViewProps (react-native@0.89.1, react-native@0.89.1/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#GestureResponderHandlers declarations).
+- Inherits 12 React Native props from ViewProps (react-native@0.89.1/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#GestureResponderHandlers declarations).
 
 Example (interactive fixture available):
 
@@ -504,7 +503,7 @@ import { RadioGroupItem } from "@nyc-tron/ui/components/forms/Radio";
 - Id: `@nyc-tron/ui/components/forms/Radio#RadioGroupItem`
 - Package: `@nyc-tron/ui`; category: general components
 - Stability: stable (owner-confirmed)
-- Platforms: not verified: ios, android, web, macos, windows, visionos, quest, pico
+- Platforms: not verified: ios, android, web, macos, windows, visionos, quest, pico, qnx, marathon
 
 Props:
 - `className?: string | undefined`
@@ -516,10 +515,10 @@ Props:
 - `label?: string | undefined`
 - `labelClassName?: string | undefined`
 - `ref?: React.Ref<any> | undefined`
-- `style?: StyleProp<ViewStyle> | undefined`
+- `style?: any`
 - `unstyled?: boolean | undefined`
 - `value: string` (required)
-- Inherits 126 React Native props from PressableProps, ViewProps (react-native@0.89.1, react-native@0.89.1/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#GestureResponderHandlers declarations).
+- Inherits 12 React Native props from PressableProps, ViewProps (react-native@0.89.1/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#GestureResponderHandlers declarations).
 
 Example (interactive fixture available):
 
@@ -556,7 +555,7 @@ import { SearchBar } from "@nyc-tron/ui/components/forms/SearchBar";
 - Id: `@nyc-tron/ui/components/forms/SearchBar#SearchBar`
 - Package: `@nyc-tron/ui`; category: general components
 - Stability: stable (owner-confirmed)
-- Platforms: not verified: ios, android, web, macos, windows, visionos, quest, pico
+- Platforms: not verified: ios, android, web, macos, windows, visionos, quest, pico, qnx, marathon
 
 Props:
 - `className?: string | undefined`
@@ -606,7 +605,7 @@ import { SettingSwitch } from "@nyc-tron/ui/components/forms/SettingSwitch";
 - Id: `@nyc-tron/ui/components/forms/SettingSwitch#SettingSwitch`
 - Package: `@nyc-tron/ui`; category: general components
 - Stability: stable (owner-confirmed)
-- Platforms: not verified: ios, android, web, macos, windows, visionos, quest, pico
+- Platforms: not verified: ios, android, web, macos, windows, visionos, quest, pico, qnx, marathon
 
 Props:
 - `disabled: boolean` (required)
@@ -648,12 +647,12 @@ import { Switch } from "@nyc-tron/ui/components/forms/Switch";
 - Id: `@nyc-tron/ui/components/forms/Switch#Switch`
 - Package: `@nyc-tron/ui`; category: general components
 - Stability: stable (owner-confirmed)
-- Platforms: not verified: ios, android, web, macos, windows, visionos, quest, pico
+- Platforms: not verified: ios, android, web, macos, windows, visionos, quest, pico, qnx, marathon
 
 Props:
 - `animationMs?: number | undefined`
 - `className?: string | undefined`
-- `color?: ____ColorValue_Internal | undefined`
+- `color?: any`
 - `colorScheme?: "light" | "dark" | undefined`
 - `disabled?: boolean | undefined`
 - `label?: string | undefined`
@@ -661,12 +660,12 @@ Props:
 - `onValueChange: (next: boolean) => void` (required)
 - `ref?: React.Ref<any> | undefined`
 - `size?: SwitchSize | undefined`
-- `style?: StyleProp<ViewStyle> | undefined`
+- `style?: any`
 - `thumbClassName?: string | undefined`
 - `trackClassName?: string | undefined`
 - `unstyled?: boolean | undefined`
 - `value: boolean` (required)
-- Inherits 126 React Native props from PressableProps, ViewProps (react-native@0.89.1, react-native@0.89.1/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#GestureResponderHandlers declarations).
+- Inherits 12 React Native props from PressableProps, ViewProps (react-native@0.89.1/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#GestureResponderHandlers declarations).
 
 Example (platform example; runtime verification pending):
 
@@ -700,7 +699,7 @@ import { Textarea } from "@nyc-tron/ui/components/forms/Textarea";
 - Id: `@nyc-tron/ui/components/forms/Textarea#Textarea`
 - Package: `@nyc-tron/ui`; category: general components
 - Stability: stable (owner-confirmed)
-- Platforms: not verified: ios, android, web, macos, windows, visionos, quest, pico
+- Platforms: not verified: ios, android, web, macos, windows, visionos, quest, pico, qnx, marathon
 
 Props:
 - `className?: string | undefined`
@@ -713,16 +712,16 @@ Props:
 - `inset?: number | undefined`
 - `invalid?: boolean | undefined`
 - `lineHeight?: number | undefined`
-- `maxLength?: number | undefined`: Limits the maximum number of characters that can be entered. Use this instead of implementing the logic in JS to avoid flicker.
+- `maxLength?: number | undefined`
 - `maxRows?: number | undefined`
 - `minRows?: number | undefined`
 - `onBlur?: ((event?: Parameters<NonNullable<TextInputProps["onBlur"]>>[0]) => void) | undefined`
 - `onFocus?: ((event?: Parameters<NonNullable<TextInputProps["onFocus"]>>[0]) => void) | undefined`
 - `ref?: React.Ref<any> | undefined`
-- `rows?: number | undefined`: Sets the number of rows for a `TextInput`. Use it with multiline set to `true` to be able to fill the lines.
+- `rows?: number | undefined`
 - `showCount?: boolean | undefined`
 - `unstyled?: boolean | undefined`
-- Inherits 175 React Native props from TextInputProps, ViewProps (react-native@0.89.1, react-native@0.89.1/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#GestureResponderHandlers declarations).
+- Inherits 12 React Native props from TextInputProps, ViewProps (react-native@0.89.1/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#GestureResponderHandlers declarations).
 
 Example (platform example; runtime verification pending):
 
@@ -754,7 +753,7 @@ import { TimezonePicker } from "@nyc-tron/ui/components/forms/TimezonePicker";
 - Id: `@nyc-tron/ui/components/forms/TimezonePicker#TimezonePicker`
 - Package: `@nyc-tron/ui`; category: general components
 - Stability: stable (owner-confirmed)
-- Platforms: not verified: ios, android, web, macos, windows, visionos, quest, pico
+- Platforms: not verified: ios, android, web, macos, windows, visionos, quest, pico, qnx, marathon
 
 Props:
 - `className?: string | undefined`
@@ -803,7 +802,7 @@ import { YearGrid } from "@nyc-tron/ui/components/forms/YearGrid";
 - Id: `@nyc-tron/ui/components/forms/YearGrid#YearGrid`
 - Package: `@nyc-tron/ui`; category: general components
 - Stability: stable (owner-confirmed)
-- Platforms: not verified: ios, android, web, macos, windows, visionos, quest, pico
+- Platforms: not verified: ios, android, web, macos, windows, visionos, quest, pico, qnx, marathon
 
 Props:
 - `className?: string | undefined`

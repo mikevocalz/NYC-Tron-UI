@@ -1072,6 +1072,8 @@
       ],
       "registryDependencies": [
         "@nyc-tron/Button",
+        "@nyc-tron/forms/choice-keys",
+        "@nyc-tron/forms/toggle-a11y",
         "@nyc-tron/styles"
       ],
       "files": [
@@ -1084,6 +1086,11 @@
           "path": "packages/ui/src/components/feedback/glyphs.tsx",
           "type": "registry:ui",
           "target": "@components/nyc-tron/ui/components/feedback/glyphs.tsx"
+        },
+        {
+          "path": "packages/ui/src/components/forms/toggle-model.ts",
+          "type": "registry:lib",
+          "target": "@components/nyc-tron/ui/components/forms/toggle-model.ts"
         }
       ],
       "meta": {
@@ -1094,7 +1101,9 @@
           "FilterBarLabels",
           "FilterBarProps",
           "FilterChip",
-          "FilterChipProps"
+          "FilterChipProps",
+          "ToggleChip",
+          "ToggleChipProps"
         ],
         "packageDocs": "llms/ui-data.txt",
         "peers": {
@@ -1927,6 +1936,8 @@
       ],
       "registryDependencies": [
         "@nyc-tron/Button",
+        "@nyc-tron/core/presets/tron",
+        "@nyc-tron/core/theme",
         "@nyc-tron/feedback/announce",
         "@nyc-tron/styles"
       ],
@@ -1975,6 +1986,21 @@
           "path": "packages/ui/src/components/platform-host.ts",
           "type": "registry:lib",
           "target": "@components/nyc-tron/ui/components/platform-host.ts"
+        },
+        {
+          "path": "packages/ui/src/components/theme/TronThemeProvider.types.ts",
+          "type": "registry:lib",
+          "target": "@components/nyc-tron/ui/components/theme/TronThemeProvider.types.ts"
+        },
+        {
+          "path": "packages/ui/src/components/theme/theme-context.ts",
+          "type": "registry:lib",
+          "target": "@components/nyc-tron/ui/components/theme/theme-context.ts"
+        },
+        {
+          "path": "packages/ui/src/components/theme/theme-provider-model.ts",
+          "type": "registry:lib",
+          "target": "@components/nyc-tron/ui/components/theme/theme-provider-model.ts"
         }
       ],
       "meta": {
@@ -2636,6 +2662,8 @@
         "@expo/ui@^59.0.0"
       ],
       "registryDependencies": [
+        "@nyc-tron/core/presets/tron",
+        "@nyc-tron/core/theme",
         "@nyc-tron/forms/choice-keys",
         "@nyc-tron/styles"
       ],
@@ -2679,6 +2707,21 @@
           "path": "packages/ui/src/components/forms/toggle-model.ts",
           "type": "registry:lib",
           "target": "@components/nyc-tron/ui/components/forms/toggle-model.ts"
+        },
+        {
+          "path": "packages/ui/src/components/theme/TronThemeProvider.types.ts",
+          "type": "registry:lib",
+          "target": "@components/nyc-tron/ui/components/theme/TronThemeProvider.types.ts"
+        },
+        {
+          "path": "packages/ui/src/components/theme/theme-context.ts",
+          "type": "registry:lib",
+          "target": "@components/nyc-tron/ui/components/theme/theme-context.ts"
+        },
+        {
+          "path": "packages/ui/src/components/theme/theme-provider-model.ts",
+          "type": "registry:lib",
+          "target": "@components/nyc-tron/ui/components/theme/theme-provider-model.ts"
         },
         {
           "path": "packages/ui/src/components/useWebAriaPatch.ts",
@@ -3684,7 +3727,8 @@
       ],
       "registryDependencies": [
         "@nyc-tron/Button",
-        "@nyc-tron/overlays/Dialog"
+        "@nyc-tron/overlays/Dialog",
+        "@nyc-tron/shell/screen-reader-focus"
       ],
       "files": [
         {
@@ -3706,6 +3750,11 @@
           "path": "packages/ui/src/components/overlays/dialog-model.ts",
           "type": "registry:lib",
           "target": "@components/nyc-tron/ui/components/overlays/dialog-model.ts"
+        },
+        {
+          "path": "packages/ui/src/components/overlays/return-focus.ts",
+          "type": "registry:lib",
+          "target": "@components/nyc-tron/ui/components/overlays/return-focus.ts"
         }
       ],
       "meta": {
@@ -3884,6 +3933,7 @@
         "@nyc-tron/Button",
         "@nyc-tron/overlays/focus-cycle",
         "@nyc-tron/overlays/focus-restore",
+        "@nyc-tron/shell/screen-reader-focus",
         "@nyc-tron/styles"
       ],
       "files": [
@@ -3916,6 +3966,11 @@
           "path": "packages/ui/src/components/overlays/overlay-stops.ts",
           "type": "registry:lib",
           "target": "@components/nyc-tron/ui/components/overlays/overlay-stops.ts"
+        },
+        {
+          "path": "packages/ui/src/components/overlays/return-focus.ts",
+          "type": "registry:lib",
+          "target": "@components/nyc-tron/ui/components/overlays/return-focus.ts"
         }
       ],
       "meta": {
@@ -3950,6 +4005,7 @@
       "registryDependencies": [
         "@nyc-tron/Button",
         "@nyc-tron/overlays/Dialog",
+        "@nyc-tron/shell/screen-reader-focus",
         "@nyc-tron/useLocalStore"
       ],
       "files": [
@@ -3982,6 +4038,11 @@
           "path": "packages/ui/src/components/overlays/lightbox-model.ts",
           "type": "registry:lib",
           "target": "@components/nyc-tron/ui/components/overlays/lightbox-model.ts"
+        },
+        {
+          "path": "packages/ui/src/components/overlays/return-focus.ts",
+          "type": "registry:lib",
+          "target": "@components/nyc-tron/ui/components/overlays/return-focus.ts"
         }
       ],
       "meta": {
@@ -4662,6 +4723,58 @@
           "motionDuration",
           "useA11yPreferences",
           "useAnnounce"
+        ],
+        "packageDocs": "llms/ui-shell.txt",
+        "peers": {
+          "react": ">=19.0.0",
+          "react-native": ">=0.88.0"
+        },
+        "optionalPeers": [
+          "zustand"
+        ]
+      }
+    },
+    {
+      "name": "shell/FocusScope",
+      "type": "registry:ui",
+      "title": "FocusScope",
+      "description": "React Native source for @nyc-tron/ui/components/shell/FocusScope.",
+      "categories": [
+        "general components"
+      ],
+      "dependencies": [
+        "zustand@^5.0.0"
+      ],
+      "registryDependencies": [
+        "@nyc-tron/shell/screen-reader-focus"
+      ],
+      "files": [
+        {
+          "path": "packages/ui/src/components/shell/FocusScope.tsx",
+          "type": "registry:ui",
+          "target": "@components/nyc-tron/ui/components/shell/FocusScope.tsx"
+        },
+        {
+          "path": "packages/ui/src/components/shell/focus-scope.ts",
+          "type": "registry:lib",
+          "target": "@components/nyc-tron/ui/components/shell/focus-scope.ts"
+        }
+      ],
+      "meta": {
+        "package": "@nyc-tron/ui",
+        "subpath": "@nyc-tron/ui/components/shell/FocusScope",
+        "exports": [
+          "FocusScope",
+          "FocusScopeItem",
+          "FocusScopeOptions",
+          "FocusScopeProps",
+          "FocusScopeState",
+          "FocusScopeStore",
+          "UseFocusItemOptions",
+          "createFocusScope",
+          "focusScopeKey",
+          "useFocusItem",
+          "useFocusScope"
         ],
         "packageDocs": "llms/ui-shell.txt",
         "peers": {
@@ -6733,6 +6846,11 @@
           "path": "packages/ui/src/components/theme/TronThemeProvider.web.tsx",
           "type": "registry:ui",
           "target": "@components/nyc-tron/ui/components/theme/TronThemeProvider.web.tsx"
+        },
+        {
+          "path": "packages/ui/src/components/theme/theme-context.ts",
+          "type": "registry:lib",
+          "target": "@components/nyc-tron/ui/components/theme/theme-context.ts"
         },
         {
           "path": "packages/ui/src/components/theme/theme-provider-model.ts",

@@ -13,7 +13,7 @@ import { Avatar } from "@nyc-tron/ui/components/content/Avatar";
 - Id: `@nyc-tron/ui/components/content/Avatar#Avatar`
 - Package: `@nyc-tron/ui`; category: general components
 - Stability: stable (owner-confirmed)
-- Platforms: not verified: ios, android, web, macos, windows, visionos, quest, pico
+- Platforms: not verified: ios, android, web, macos, windows, visionos, quest, pico, qnx, marathon
 
 Props:
 - `className?: string | undefined`
@@ -55,7 +55,7 @@ import { Image } from "@nyc-tron/ui/components/content/Image";
 - Id: `@nyc-tron/ui/components/content/Image#Image`
 - Package: `@nyc-tron/ui`; category: general components
 - Stability: stable (owner-confirmed)
-- Platforms: not verified: ios, android, web, macos, windows, visionos, quest, pico
+- Platforms: not verified: ios, android, web, macos, windows, visionos, quest, pico, qnx, marathon
 
 Props:
 - `alt: string` (required)
@@ -63,12 +63,12 @@ Props:
 - `className?: string | undefined`
 - `darkSource?: ContentImageSource | undefined`
 - `fallback?: React.ReactNode`
-- `fit?: ImageResizeMode | undefined`
+- `fit?: any`
 - `placeholder?: ContentImageSource | undefined`
 - `rounded?: boolean | undefined`
 - `scheme?: "light" | "dark" | undefined`
 - `source: ContentImageSource` (required)
-- `style?: StyleProp<ViewStyle> | undefined`
+- `style?: any`
 - `testID?: string | undefined`
 
 Example (platform example; runtime verification pending):
@@ -105,7 +105,7 @@ import { KeyValueList } from "@nyc-tron/ui/components/content/KeyValueList";
 - Id: `@nyc-tron/ui/components/content/KeyValueList#KeyValueList`
 - Package: `@nyc-tron/ui`; category: general components
 - Stability: stable (owner-confirmed)
-- Platforms: supported (recorded measurement): macos, windows; not verified: ios, android, web, visionos, quest, pico (desktop measurements: docs/desktop-support.json)
+- Platforms: supported (recorded measurement): macos, windows; not verified: ios, android, web, visionos, quest, pico, qnx, marathon (desktop measurements: docs/desktop-support.json)
 
 Props:
 - `className?: string | undefined`
@@ -117,7 +117,7 @@ Props:
 - `twoColumnMinWidth?: number | undefined`
 - `unstyled?: boolean | undefined`
 - `valueClassName?: string | undefined`
-- Inherits 113 React Native props from ViewProps (react-native@0.89.1, react-native@0.89.1/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#GestureResponderHandlers declarations).
+- Inherits 12 React Native props from ViewProps (react-native@0.89.1/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#GestureResponderHandlers declarations).
 
 Example (platform example; runtime verification pending):
 
@@ -150,7 +150,7 @@ import { MaskedValue } from "@nyc-tron/ui/components/content/MaskedValue";
 - Id: `@nyc-tron/ui/components/content/MaskedValue#MaskedValue`
 - Package: `@nyc-tron/ui`; category: general components
 - Stability: stable (owner-confirmed)
-- Platforms: not verified: ios, android, web, macos, windows, visionos, quest, pico
+- Platforms: not verified: ios, android, web, macos, windows, visionos, quest, pico, qnx, marathon
 
 Props:
 - `className?: string | undefined`
@@ -196,7 +196,7 @@ import { Photo } from "@nyc-tron/ui/components/content/Photo";
 - Id: `@nyc-tron/ui/components/content/Photo#Photo`
 - Package: `@nyc-tron/ui`; category: general components
 - Stability: stable (owner-confirmed)
-- Platforms: not verified: ios, android, web, macos, windows, visionos, quest, pico
+- Platforms: not verified: ios, android, web, macos, windows, visionos, quest, pico, qnx, marathon
 
 Props:
 - `alt: string` (required)
@@ -206,7 +206,7 @@ Props:
 - `image: PhotoSource` (required)
 - `rounded?: boolean | undefined`
 - `scheme?: "light" | "dark" | undefined`
-- `style?: StyleProp<ViewStyle> | undefined`
+- `style?: any`
 - `testID?: string | undefined`
 
 Example (platform example; runtime verification pending):
@@ -242,7 +242,7 @@ import { Timestamp } from "@nyc-tron/ui/components/content/Timestamp";
 - Id: `@nyc-tron/ui/components/content/Timestamp#Timestamp`
 - Package: `@nyc-tron/ui`; category: general components
 - Stability: stable (owner-confirmed)
-- Platforms: not verified: ios, android, web, macos, windows, visionos, quest, pico
+- Platforms: not verified: ios, android, web, macos, windows, visionos, quest, pico, qnx, marathon
 
 Props:
 - `at: number | Date` (required)

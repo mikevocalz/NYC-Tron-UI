@@ -13,7 +13,7 @@ import { WindowTitleBar } from "@nyc-tron/ui/components/window/WindowTitleBar";
 - Id: `@nyc-tron/ui/components/window/WindowTitleBar#WindowTitleBar`
 - Package: `@nyc-tron/ui`; category: general components
 - Stability: stable (owner-confirmed)
-- Platforms: not verified: ios, android, web, macos, windows, visionos, quest, pico
+- Platforms: not verified: ios, android, web, macos, windows, visionos, quest, pico, qnx, marathon
 
 Props:
 - `children?: React.ReactNode`
@@ -27,7 +27,7 @@ Props:
 - `labels?: Partial<WindowControlLabels> | undefined`
 - `onCommandResult?: ((result: WindowCommandResult) => void) | undefined`
 - `onError?: ((error: unknown) => void) | undefined`
-- `style?: StyleProp<ViewStyle> | undefined`
+- `style?: any`
 - `testID?: string | undefined`
 - `title: string` (required)
 - `titleClassName?: string | undefined`

@@ -13,7 +13,7 @@ import { Badge } from "@nyc-tron/ui/components/feedback/Badge";
 - Id: `@nyc-tron/ui/components/feedback/Badge#Badge`
 - Package: `@nyc-tron/ui`; category: general components
 - Stability: stable (owner-confirmed)
-- Platforms: supported (recorded measurement): macos, windows; not verified: ios, android, web, visionos, quest, pico (desktop measurements: docs/desktop-support.json)
+- Platforms: supported (recorded measurement): macos, windows; not verified: ios, android, web, visionos, quest, pico, qnx, marathon (desktop measurements: docs/desktop-support.json)
 
 Props:
 - `className?: string | undefined`
@@ -22,7 +22,7 @@ Props:
 - `size?: BadgeSize | undefined`
 - `tone?: BadgeTone | undefined`
 - `unstyled?: boolean | undefined`
-- Inherits 113 React Native props from ViewProps (react-native@0.89.1, react-native@0.89.1/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#GestureResponderHandlers declarations).
+- Inherits 12 React Native props from ViewProps (react-native@0.89.1/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#GestureResponderHandlers declarations).
 
 Example (interactive fixture available):
 
@@ -49,7 +49,7 @@ import { Banner } from "@nyc-tron/ui/components/feedback/Banner";
 - Id: `@nyc-tron/ui/components/feedback/Banner#Banner`
 - Package: `@nyc-tron/ui`; category: general components
 - Stability: stable (owner-confirmed)
-- Platforms: supported (recorded measurement): macos, windows; not verified: ios, android, web, visionos, quest, pico (desktop measurements: docs/desktop-support.json)
+- Platforms: supported (recorded measurement): macos, windows; not verified: ios, android, web, visionos, quest, pico, qnx, marathon (desktop measurements: docs/desktop-support.json)
 
 Props:
 - `action?: React.ReactNode`
@@ -58,13 +58,13 @@ Props:
 - `descriptionClassName?: string | undefined`
 - `dismissLabel?: string | undefined`
 - `icon?: React.ReactNode`
-- `live?: "alert" | "status" | undefined`
+- `live?: "status" | "alert" | undefined`
 - `onDismiss?: (() => void) | undefined`
 - `title: string` (required)
 - `titleClassName?: string | undefined`
 - `tone: StatusTone` (required)
 - `unstyled?: boolean | undefined`
-- Inherits 112 React Native props from ViewProps (react-native@0.89.1, react-native@0.89.1/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#GestureResponderHandlers declarations).
+- Inherits 12 React Native props from ViewProps (react-native@0.89.1/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#GestureResponderHandlers declarations).
 
 Example (platform example; runtime verification pending):
 
@@ -98,7 +98,7 @@ import { CircularProgress } from "@nyc-tron/ui/components/feedback/CircularProgr
 - Id: `@nyc-tron/ui/components/feedback/CircularProgress#CircularProgress`
 - Package: `@nyc-tron/ui`; category: general components
 - Stability: stable (owner-confirmed)
-- Platforms: not verified: ios, android, web, macos, windows, visionos, quest, pico
+- Platforms: not verified: ios, android, web, macos, windows, visionos, quest, pico, qnx, marathon
 
 Props:
 - `className?: string | undefined`
@@ -106,7 +106,7 @@ Props:
 - `label: string` (required)
 - `max?: number | undefined`
 - `min?: number | undefined`
-- `style?: StyleProp<ViewStyle> | undefined`
+- `style?: any`
 - `testID?: string | undefined`
 - `value: number` (required)
 - `valueText?: ((value: number, context: ProgressValueContext) => string) | undefined`
@@ -143,7 +143,7 @@ import { CopyButton } from "@nyc-tron/ui/components/feedback/CopyButton";
 - Id: `@nyc-tron/ui/components/feedback/CopyButton#CopyButton`
 - Package: `@nyc-tron/ui`; category: general components
 - Stability: stable (owner-confirmed)
-- Platforms: not verified: ios, android, web, macos, windows, visionos, quest, pico
+- Platforms: not verified: ios, android, web, macos, windows, visionos, quest, pico, qnx, marathon
 
 Props:
 - `className?: string | undefined`
@@ -187,7 +187,7 @@ import { EmptyState } from "@nyc-tron/ui/components/feedback/EmptyState";
 - Id: `@nyc-tron/ui/components/feedback/EmptyState#EmptyState`
 - Package: `@nyc-tron/ui`; category: general components
 - Stability: stable (owner-confirmed)
-- Platforms: supported (recorded measurement): macos, windows; not verified: ios, android, web, visionos, quest, pico (desktop measurements: docs/desktop-support.json)
+- Platforms: supported (recorded measurement): macos, windows; not verified: ios, android, web, visionos, quest, pico, qnx, marathon (desktop measurements: docs/desktop-support.json)
 
 Props:
 - `action?: React.ReactNode`
@@ -202,7 +202,7 @@ Props:
 - `titleLevel?: 1 | 2 | 3 | 4 | 5 | 6 | undefined`
 - `tone?: string | undefined`
 - `unstyled?: boolean | undefined`
-- Inherits 113 React Native props from ViewProps (react-native@0.89.1, react-native@0.89.1/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#GestureResponderHandlers declarations).
+- Inherits 12 React Native props from ViewProps (react-native@0.89.1/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#GestureResponderHandlers declarations).
 
 Example (platform example; runtime verification pending):
 
@@ -235,7 +235,7 @@ import { ErrorMessage } from "@nyc-tron/ui/components/feedback/ErrorMessage";
 - Id: `@nyc-tron/ui/components/feedback/ErrorMessage#ErrorMessage`
 - Package: `@nyc-tron/ui`; category: general components
 - Stability: stable (owner-confirmed)
-- Platforms: supported (recorded measurement): macos, windows; not verified: ios, android, web, visionos, quest, pico (desktop measurements: docs/desktop-support.json)
+- Platforms: supported (recorded measurement): macos, windows; not verified: ios, android, web, visionos, quest, pico, qnx, marathon (desktop measurements: docs/desktop-support.json)
 
 Props:
 - `className?: string | undefined`
@@ -243,7 +243,7 @@ Props:
 - `messageClassName?: string | undefined`
 - `surface?: "page" | "night" | undefined`
 - `unstyled?: boolean | undefined`
-- Inherits 113 React Native props from ViewProps (react-native@0.89.1, react-native@0.89.1/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#GestureResponderHandlers declarations).
+- Inherits 12 React Native props from ViewProps (react-native@0.89.1/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#GestureResponderHandlers declarations).
 
 Example (platform example; runtime verification pending):
 
@@ -276,13 +276,14 @@ import { LoadingSkeleton } from "@nyc-tron/ui/components/feedback/LoadingSkeleto
 - Id: `@nyc-tron/ui/components/feedback/LoadingSkeleton#LoadingSkeleton`
 - Package: `@nyc-tron/ui`; category: general components
 - Stability: stable (owner-confirmed)
-- Platforms: not verified: ios, android, web, macos, windows, visionos, quest, pico
+- Platforms: not verified: ios, android, web, macos, windows, visionos, quest, pico, qnx, marathon
 
 Props:
 - `className?: string | undefined`
 - `count?: number | undefined`
+- `style: ViewProps` (required)
+- `testID: ViewProps` (required)
 - `variant?: LoadingSkeletonVariant | undefined`
-- Inherits 2 React Native props from ViewProps (react-native@0.89.1 declarations).
 
 Example (platform example; runtime verification pending):
 
@@ -293,7 +294,8 @@ import { LoadingSkeleton as Component } from "@nyc-tron/ui/components/feedback/L
 
 // Minimal controlled data. Connect callbacks to your app's Zustand store.
 const props = {
-    ...({  }),
+    "style": {  },
+    "testID": {  },
 } satisfies React.ComponentProps<typeof Component>;
 
 export default function Example() {
@@ -314,7 +316,7 @@ import { NotificationPreview } from "@nyc-tron/ui/components/feedback/Notificati
 - Id: `@nyc-tron/ui/components/feedback/NotificationPreview#NotificationPreview`
 - Package: `@nyc-tron/ui`; category: general components
 - Stability: stable (owner-confirmed)
-- Platforms: not verified: ios, android, web, macos, windows, visionos, quest, pico
+- Platforms: not verified: ios, android, web, macos, windows, visionos, quest, pico, qnx, marathon
 
 Props:
 - `accessibilityLabel?: string | undefined`
@@ -359,7 +361,7 @@ import { ProgressBar } from "@nyc-tron/ui/components/feedback/ProgressBar";
 - Id: `@nyc-tron/ui/components/feedback/ProgressBar#ProgressBar`
 - Package: `@nyc-tron/ui`; category: general components
 - Stability: stable (owner-confirmed)
-- Platforms: not verified: ios, android, web, macos, windows, visionos, quest, pico
+- Platforms: not verified: ios, android, web, macos, windows, visionos, quest, pico, qnx, marathon
 
 Props:
 - `busyText?: string | undefined`
@@ -381,7 +383,7 @@ Props:
 - `value?: number | undefined`
 - `valueClassName?: string | undefined`
 - `valueText?: ((value: number, context: ProgressValueContext) => string) | undefined`
-- Inherits 110 React Native props from ViewProps (react-native@0.89.1, react-native@0.89.1/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#GestureResponderHandlers declarations).
+- Inherits 12 React Native props from ViewProps (react-native@0.89.1/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#GestureResponderHandlers declarations).
 
 Example (interactive fixture available):
 
@@ -419,7 +421,7 @@ import { Spinner } from "@nyc-tron/ui/components/feedback/Spinner";
 - Id: `@nyc-tron/ui/components/feedback/Spinner#Spinner`
 - Package: `@nyc-tron/ui`; category: general components
 - Stability: stable (owner-confirmed)
-- Platforms: not verified: ios, android, web, macos, windows, visionos, quest, pico
+- Platforms: not verified: ios, android, web, macos, windows, visionos, quest, pico, qnx, marathon
 
 Props:
 - `className?: string | undefined`
@@ -430,7 +432,7 @@ Props:
 - `ref?: React.Ref<any> | undefined`
 - `size?: SpinnerSize | undefined`
 - `unstyled?: boolean | undefined`
-- Inherits 111 React Native props from ViewProps (react-native@0.89.1, react-native@0.89.1/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#GestureResponderHandlers declarations).
+- Inherits 12 React Native props from ViewProps (react-native@0.89.1/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#GestureResponderHandlers declarations).
 
 Example (interactive fixture available):
 
@@ -458,14 +460,15 @@ import { StatusDot } from "@nyc-tron/ui/components/feedback/StatusDot";
 - Id: `@nyc-tron/ui/components/feedback/StatusDot#StatusDot`
 - Package: `@nyc-tron/ui`; category: general components
 - Stability: stable (owner-confirmed)
-- Platforms: not verified: ios, android, web, macos, windows, visionos, quest, pico
+- Platforms: not verified: ios, android, web, macos, windows, visionos, quest, pico, qnx, marathon
 
 Props:
 - `className?: string | undefined`
 - `label?: string | undefined`
 - `size?: StatusDotSize | undefined`
+- `style: ViewProps` (required)
+- `testID: ViewProps` (required)
 - `tone?: StatusDotTone | undefined`
-- Inherits 2 React Native props from ViewProps (react-native@0.89.1 declarations).
 
 Example (platform example; runtime verification pending):
 
@@ -476,7 +479,8 @@ import { StatusDot as Component } from "@nyc-tron/ui/components/feedback/StatusD
 
 // Minimal controlled data. Connect callbacks to your app's Zustand store.
 const props = {
-    ...({  }),
+    "style": {  },
+    "testID": {  },
 } satisfies React.ComponentProps<typeof Component>;
 
 export default function Example() {
@@ -497,7 +501,7 @@ import { Toast } from "@nyc-tron/ui/components/feedback/Toast";
 - Id: `@nyc-tron/ui/components/feedback/Toast#Toast`
 - Package: `@nyc-tron/ui`; category: general components
 - Stability: stable (owner-confirmed)
-- Platforms: not verified: ios, android, web, macos, windows, visionos, quest, pico
+- Platforms: not verified: ios, android, web, macos, windows, visionos, quest, pico, qnx, marathon
 
 Props:
 - `action?: ToastAction | undefined`
@@ -507,14 +511,14 @@ Props:
 - `descriptionClassName?: string | undefined`
 - `dismissLabel?: string | undefined`
 - `icon?: React.ReactNode`
-- `live?: "off" | ToastLive | undefined`
+- `live?: ToastLive | "off" | undefined`
 - `onDismiss?: (() => void) | undefined`
 - `ref?: React.Ref<any> | undefined`
 - `title: string` (required)
 - `titleClassName?: string | undefined`
 - `tone?: ToastTone | undefined`
 - `unstyled?: boolean | undefined`
-- Inherits 112 React Native props from ViewProps (react-native@0.89.1, react-native@0.89.1/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#GestureResponderHandlers declarations).
+- Inherits 12 React Native props from ViewProps (react-native@0.89.1/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#GestureResponderHandlers declarations).
 
 Example (platform example; runtime verification pending):
 
@@ -547,7 +551,7 @@ import { ToastProvider } from "@nyc-tron/ui/components/feedback/Toast";
 - Id: `@nyc-tron/ui/components/feedback/Toast#ToastProvider`
 - Package: `@nyc-tron/ui`; category: general components
 - Stability: stable (owner-confirmed)
-- Platforms: not verified: ios, android, web, macos, windows, visionos, quest, pico
+- Platforms: not verified: ios, android, web, macos, windows, visionos, quest, pico, qnx, marathon
 
 Props:
 - `children?: React.ReactNode`
@@ -591,7 +595,7 @@ import { ToastViewport } from "@nyc-tron/ui/components/feedback/Toast";
 - Id: `@nyc-tron/ui/components/feedback/Toast#ToastViewport`
 - Package: `@nyc-tron/ui`; category: general components
 - Stability: stable (owner-confirmed)
-- Platforms: not verified: ios, android, web, macos, windows, visionos, quest, pico
+- Platforms: not verified: ios, android, web, macos, windows, visionos, quest, pico, qnx, marathon
 
 Props:
 - `className?: string | undefined`
@@ -601,7 +605,7 @@ Props:
 - `placement?: ToastPlacement | undefined`
 - `toastClassName?: string | undefined`
 - `unstyled?: boolean | undefined`
-- Inherits 113 React Native props from ViewProps (react-native@0.89.1, react-native@0.89.1/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#GestureResponderHandlers declarations).
+- Inherits 12 React Native props from ViewProps (react-native@0.89.1/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#GestureResponderHandlers declarations).
 
 Example (platform example; runtime verification pending):
 

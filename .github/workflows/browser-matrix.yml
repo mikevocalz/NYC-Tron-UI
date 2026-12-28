@@ -1,0 +1,76 @@
+name: Installed browser matrix
+on:
+  pull_request:
+    paths: &inputs
+      - 'examples/kitchen-sink/**'
+      - 'packages/core/**'
+      - 'packages/ui/**'
+      - 'tooling/browser-matrix/**'
+      - 'tooling/kitchen-sink/**'
+      - 'tooling/v2/expo59-*.mjs'
+      - 'docs/library/components.json'
+      - 'pnpm-lock.yaml'
+      - '.github/workflows/browser-matrix.yml'
+  push:
+    branches: [main]
+    paths: *inputs
+  workflow_call:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  browsers:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24.19.0'
+      - run: node --test tooling/browser-matrix/*.test.mjs
+      - name: Pack one candidate for all three engines
+        run: |
+          corepack enable
+          corepack pnpm install --frozen-lockfile
+          corepack pnpm --filter @nyc-tron/core --filter @nyc-tron/ui build
+          node tooling/pack-release.mjs "$RUNNER_TEMP/packs" --packages core,ui
+          node tooling/kitchen-sink/archive-index.mjs "$RUNNER_TEMP/packs"
+          node tooling/v2/expo59-consumer.mjs "$RUNNER_TEMP/packs" "$RUNNER_TEMP/consumer"
+      - name: Export the installed kitchen sink
+        working-directory: ${{ runner.temp }}/consumer
+        run: npx --no-install expo export --platform web --output-dir web-export
+        env:
+          EXPO_NO_TELEMETRY: '1'
+      - name: Install Playwright engines and dependencies
+        run: |
+          mkdir -p "$RUNNER_TEMP/tools"
+          cd "$RUNNER_TEMP/tools"
+          npm install --no-audit --no-fund playwright@1.65.0 axe-core@4.11.0 serve-handler@6.1.6
+          npx --no-install playwright install --with-deps chromium firefox webkit
+      - name: Exercise direct and root imports, overlays and automated accessibility
+        run: node tooling/browser-matrix/run.mjs "$RUNNER_TEMP/consumer" "$RUNNER_TEMP/tools" "$RUNNER_TEMP/proof"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: kitchen-browser-proofs
+          path: ${{ runner.temp }}/proof/
+          if-no-files-found: warn
+      - uses: actions/upload-artifact@v4
+        with:
+          name: tron-verification-chromium
+          path: ${{ runner.temp }}/proof/chromium.json
+          if-no-files-found: error
+      - uses: actions/upload-artifact@v4
+        with:
+          name: tron-verification-firefox
+          path: ${{ runner.temp }}/proof/firefox.json
+          if-no-files-found: error
+      - uses: actions/upload-artifact@v4
+        with:
+          name: tron-verification-webkit
+          path: ${{ runner.temp }}/proof/webkit.json
+          if-no-files-found: error

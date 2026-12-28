@@ -11,6 +11,7 @@ import {overlayStops} from "./overlay-stops.ts";
 import {cycleFocusIndex} from "./focus-cycle.ts";
 import {closeOnEscapeRelease} from "./escape-key.ts";
 import {useRestoreFocus} from "./focus-restore.ts";
+import {useReturnFocus} from "./return-focus.ts";
 import {TABBABLE_SELECTOR,canDismiss,dialogAnimation,dialogFramePadding,dialogMaxWidth,dialogNaming,
   type DialogDismissReason} from "./dialog-model.ts";
 import type {DialogProps} from "./Dialog.types.ts";
@@ -63,7 +64,7 @@ const readReduceMotion=()=>reduceMotionValue;
 export function Dialog({
   ref,open,onOpenChange,title,accessibilityLabel,showCloseButton=false,closeButtonLabel="Close",description,children,footer,
   dismissible=true,closeOnBackdrop,busy=false,
-  size="md",initialFocusRef,onDismiss,safeAreaInsets,reduceMotion,backdropLabel="Close dialog",role="dialog",testID,
+  size="md",initialFocusRef,returnFocusRef,onDismiss,safeAreaInsets,reduceMotion,backdropLabel="Close dialog",role="dialog",testID,
   className,overlayClassName,contentClassName,titleClassName,descriptionClassName,bodyClassName,footerClassName,
   unstyled=false,colorScheme:_colorScheme,
 }:DialogProps){
@@ -83,6 +84,7 @@ export function Dialog({
   const focusWatch=useRef<(()=>void)|null>(null);
   const activateObserver=useRef<MutationObserver|null>(null);
   useRestoreFocus(open);
+  useReturnFocus(open,returnFocusRef);
   useLayoutEffect(()=>()=>{
     activateObserver.current?.disconnect();
     activateObserver.current=null;

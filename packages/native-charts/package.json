@@ -20,6 +20,7 @@
   "exports": {
     ".": {
       "types": "./dist/index.native.d.ts",
+      "marathon": "./dist/index.qnx.js",
       "qnx": "./dist/index.qnx.js",
       "browser": "./dist/index.web.js",
       "react-native": "./dist/index.native.js",
@@ -27,6 +28,7 @@
     },
     "./NativeChart": {
       "types": "./dist/NativeChart.native.d.ts",
+      "marathon": "./dist/NativeChart.qnx.js",
       "qnx": "./dist/NativeChart.qnx.js",
       "browser": "./dist/NativeChart.web.js",
       "react-native": "./dist/NativeChart.native.js",

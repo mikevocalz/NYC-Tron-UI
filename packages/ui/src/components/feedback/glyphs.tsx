@@ -47,3 +47,15 @@ export function CloseGlyph({className}:{className?:string}) {
     </View>
   );
 }
+
+/** A 12pt check mark made of two bars, colored by the caller's border token. */
+export function CheckGlyph({className}:{className?:string}) {
+  // Borders, not fills, so forced colors keeps the mark.
+  return (
+    <View aria-hidden importantForAccessibility="no-hide-descendants"
+      style={{width:12,height:12,alignItems:"center",justifyContent:"center"}}>
+      <View style={{width:10,height:6,marginTop:-3,transform:[{rotate:"-45deg"}]}}
+        {...{className:joinClasses("border-b-2 border-l-2",className??"border-text")}}/>
+    </View>
+  );
+}

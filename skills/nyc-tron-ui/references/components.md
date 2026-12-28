@@ -94,6 +94,7 @@ The import column points to the preferred path, including for root aliases.
 | `@nyc-tron/ui/components/data/DaySchedule#DaySchedule` | `import { DaySchedule } from "@nyc-tron/ui/components/data/DaySchedule";` | [DaySchedule](../../../llms/ui-data.txt) |
 | `@nyc-tron/ui/components/data/FilterBar#FilterBar` | `import { FilterBar } from "@nyc-tron/ui/components/data/FilterBar";` | [FilterBar](../../../llms/ui-data.txt) |
 | `@nyc-tron/ui/components/data/FilterBar#FilterChip` | `import { FilterChip } from "@nyc-tron/ui/components/data/FilterBar";` | [FilterChip](../../../llms/ui-data.txt) |
+| `@nyc-tron/ui/components/data/FilterBar#ToggleChip` | `import { ToggleChip } from "@nyc-tron/ui/components/data/FilterBar";` | [ToggleChip](../../../llms/ui-data.txt) |
 | `@nyc-tron/ui/components/data/Pagination#Pagination` | `import { Pagination } from "@nyc-tron/ui/components/data/Pagination";` | [Pagination](../../../llms/ui-data.txt) |
 | `@nyc-tron/ui/components/data/RelationshipPicker#RelationshipPicker` | `import { RelationshipPicker } from "@nyc-tron/ui/components/data/RelationshipPicker";` | [RelationshipPicker](../../../llms/ui-data.txt) |
 | `@nyc-tron/ui/components/data/SortableList#SortableList` | `import { SortableList } from "@nyc-tron/ui/components/data/SortableList";` | [SortableList](../../../llms/ui-data.txt) |
@@ -190,6 +191,7 @@ The import column points to the preferred path, including for root aliases.
 | `@nyc-tron/ui/components/shell/FindReplaceContent#FindReplaceContent` | `import { FindReplaceContent } from "@nyc-tron/ui/components/shell/FindReplaceContent";` | [FindReplaceContent](../../../llms/ui-shell.txt) |
 | `@nyc-tron/ui/components/shell/FindReplacePopover#FindReplacePopover` | `import { FindReplacePopover } from "@nyc-tron/ui/components/shell/FindReplacePopover";` | [FindReplacePopover](../../../llms/ui-shell.txt) |
 | `@nyc-tron/ui/components/shell/FocusAndA11yLayer#FocusAndA11yLayer` | `import { FocusAndA11yLayer } from "@nyc-tron/ui/components/shell/FocusAndA11yLayer";` | [FocusAndA11yLayer](../../../llms/ui-shell.txt) |
+| `@nyc-tron/ui/components/shell/FocusScope#FocusScope` | `import { FocusScope } from "@nyc-tron/ui/components/shell/FocusScope";` | [FocusScope](../../../llms/ui-shell.txt) |
 | `@nyc-tron/ui/components/shell/HistoryPanel#HistoryPanel` | `import { HistoryPanel } from "@nyc-tron/ui/components/shell/HistoryPanel";` | [HistoryPanel](../../../llms/ui-shell.txt) |
 | `@nyc-tron/ui/components/shell/InspectorPanel#InspectorPanel` | `import { InspectorPanel } from "@nyc-tron/ui/components/shell/InspectorPanel";` | [InspectorPanel](../../../llms/ui-shell.txt) |
 | `@nyc-tron/ui/components/shell/InspectorSearch#InspectorSearch` | `import { InspectorSearch } from "@nyc-tron/ui/components/shell/InspectorSearch";` | [InspectorSearch](../../../llms/ui-shell.txt) |

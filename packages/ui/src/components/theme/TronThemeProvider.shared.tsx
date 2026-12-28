@@ -1,19 +1,11 @@
-import { createContext, useContext, useMemo, type ReactNode } from "react";
+import { useMemo, type ReactNode } from "react";
 import { useColorScheme } from "react-native";
 import * as Uniwind from "uniwind";
 import type { TronThemeContextValue, TronThemeProviderProps } from "./TronThemeProvider.types.ts";
 import { resolveTronColorScheme, resolveTronTheme, tronProviderVariables } from "./theme-provider-model.ts";
+import { TronThemeContext } from "./theme-context.ts";
 
-const TronThemeContext=createContext<TronThemeContextValue|null>(null);
-
-/**
- * The nearest `TronThemeProvider`'s theme, resolved appearance and CSS
- * variables, or `null` when no provider is above. `null` means the app's own
- * CSS variables are in charge, which is the default way to theme NYC-Tron.
- */
-export function useTronTheme():TronThemeContextValue|null {
-  return useContext(TronThemeContext);
-}
+export { useTronTheme } from "./theme-context.ts";
 
 // Uniwind is an optional peer. ScopedVariables is in the 1.13.2 this
 // repository builds with; read it off the namespace so an older Uniwind
