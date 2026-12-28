@@ -2,7 +2,7 @@
 
 The core kitchen sink installs only Core and UI. This separate lane installs six exact packs in a clean Expo app. It adds Expo Controls, Native Navigation, Native Controls and Native Charts without bringing in desktop, spatial, media, or the other native integration packages. The existing native-instruments release pipeline still owns its broader checks.
 
-The dedicated workflow binds the producer's source revision, archive names and SHA-256 values to the consumer jobs. The install checks the vendor bytes, npm's file dependency and integrity, the actual installed package paths, and a single pinned runtime graph. It uses the same Expo 59.0.0, Expo UI 59.0.0, React Native 0.89.0 and Nitro `.141` pins as the core qualification. The Android install applies the source-checked RN 0.89 Folly flags to Nitro. The iOS install applies the existing CocoaPods packaging patch, without the obsolete ReactProp hunk.
+The dedicated workflow binds the producer's source revision, archive names and SHA-256 values to the consumer jobs. The install checks the vendor bytes, npm's file dependency and integrity, the actual installed package paths, and a single pinned runtime graph. It uses the same Expo 59.0.0, Expo UI 59.0.0, React Native 0.89.1 and Nitro `.141` pins as the core qualification. The Android install applies the source-checked RN 0.89 Folly flags to Nitro. The iOS install applies the existing CocoaPods packaging patch, without the obsolete ReactProp hunk.
 
 | Installed adapter | Native probe |
 | --- | --- |

@@ -175,8 +175,9 @@ export function Dialog({
     if(!root?.contains(event.target as unknown as Node))return;
     if(data.key==="Escape"){
       event.preventDefault?.();event.stopPropagation?.();
-      // RN Web dispatches one keyup to the active Modal. Closing on keydown
-      // would route that release to the parent after the child disappears.
+      // The panel closes on the release (onKeyUp). Closing on keydown would
+      // route the release to the parent after the child disappears. Keeping
+      // the default prevented stops an RN Web 0.22 Modal closing on keydown.
       return;
     }
     if(data.key!=="Tab")return;
@@ -186,6 +187,14 @@ export function Dialog({
     const active=(globalThis as {document?:{activeElement:unknown}}).document?.activeElement;
     const next=cycleFocusIndex(list.length,list.findIndex(element=>element===active),!!data.shiftKey);
     list[next]?.focus();
+  };
+  const onKeyUp=(event:KeyEvent)=>{
+    if(Platform.OS!=="web"||!node()?.contains(event.target as unknown as Node))return;
+    if(((event.nativeEvent??event) as unknown as {key:string}).key!=="Escape")return;
+    // RN Web 0.22 Modals no longer close on keyup, so the panel asks itself.
+    // Stopping the release keeps an RN Web 0.21 Modal from asking again.
+    event.stopPropagation?.();
+    request("escape");
   };
   const setPanel=(value:ComponentRef<typeof View>|null)=>{
     panel.current=value;
@@ -208,7 +217,7 @@ export function Dialog({
             {...{"aria-describedby":description?descriptionId:undefined,"aria-busy":busy||undefined,tabIndex:-1}}
             accessibilityViewIsModal accessibilityState={{busy}}
             onAccessibilityEscape={()=>request("escape")}
-            focusable onKeyDown={onKeyDown}
+            focusable onKeyDown={onKeyDown} {...{onKeyUp}}
             style={{width:"100%",maxWidth,maxHeight:"100%",overflow:"hidden"}}
             {...{className:joinClasses(styled&&"rounded-card border border-border bg-surface-raised",contentClassName)}}>
             {Platform.OS!=="web"&&!name.heading&&name.label?<View ref={fallbackAnchor} accessible
