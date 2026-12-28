@@ -1,0 +1,32 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "forms/civil-date",
+  "title": "forms civil date",
+  "description": "React Native source for @nyc-tron/ui/components/forms/civil-date.",
+  "files": [
+    {
+      "path": "packages/ui/src/components/forms/civil-date.ts",
+      "content": "/**\n * Civil dates: `YYYY-MM-DD` strings in the proleptic Gregorian calendar,\n * years 1 to 9999. A civil date names a day on a wall calendar, not an\n * instant, so nothing here builds a `Date` in UTC or the device zone.\n * Shared by the calendar grid model and the @nyc-tron/expo-controls date\n * pickers, so both accept exactly the same days and bounds.\n */\nconst DAY = /^(\\d{4})-(\\d{2})-(\\d{2})$/;\nconst MONTH_DAYS = [31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31] as const;\n\n/** A civil date split into numbers; `month` and `day` start at 1. */\nexport interface CivilParts { year: number; month: number; day: number }\n\n/** Inclusive civil-date limits. Either end may be absent. */\nexport interface CivilBounds { min?: string; max?: string }\n\n/** Gregorian leap-year rule. */\nexport const isLeapYear = (year: number): boolean => year % 4 === 0 && (year % 100 !== 0 || year % 400 === 0);\n\n/** Days in `month` (1 to 12) of `year`. */\nexport const daysInMonth = (year: number, month: number): number =>\n  MONTH_DAYS[month - 1]! + (month === 2 && isLeapYear(year) ? 1 : 0);\n\n/** Parts of a real civil date, or undefined for any other string. */\nexport function parseCivil(value: string): CivilParts | undefined {\n  const match = DAY.exec(value);\n  if (!match) return undefined;\n  const year = Number(match[1]), month = Number(match[2]), day = Number(match[3]);\n  if (year < 1 || month < 1 || month > 12 || day < 1 || day > daysInMonth(year, month)) return undefined;\n  return { year, month, day };\n}\n\n/** True for a `YYYY-MM-DD` string that names a real day. */\nexport const isCivilDay = (value: string): boolean => parseCivil(value) !== undefined;\n\n/**\n * Throws a RangeError with `message` unless every given bound is a civil date\n * and `min` is not after `max`.\n */\nexport function assertCivilBounds(\n  { min, max }: CivilBounds, message = \"Calendar bounds must be civil dates in chronological order\",\n): void {\n  if ((min !== undefined && !isCivilDay(min)) || (max !== undefined && !isCivilDay(max)) ||\n    (min !== undefined && max !== undefined && min > max)) {\n    throw new RangeError(message);\n  }\n}\n\n/** True when `value` is a civil date inside the inclusive bounds. */\nexport const withinCivilBounds = (value: string, { min, max }: CivilBounds): boolean =>\n  isCivilDay(value) && (min === undefined || value >= min) && (max === undefined || value <= max);\n\n/*\n * Moved from forms/calendar-month-model (adapted from Universal Spatial\n * Starter packages/ui/calendar-date.ts, 33ede201399ac3d54e78a3f4e39d8cca9489dc69,\n * MIT; Copyright (c) 2026 Michael Allen; Copyright (c) 2025 Gursel Cakar) and the\n * Expo date picker model (adapted from NYC-Tron #97 and Starter PR #94, MIT).\n */\n/*\nMIT License\n\nCopyright (c) 2026 NYC-Tron UI contributors\n\nPermission is hereby granted, free of charge, to any person obtaining a copy\nof this software and associated documentation files (the \"Software\"), to deal\nin the Software without restriction, including without limitation the rights\nto use, copy, modify, merge, publish, distribute, sublicense, and/or sell\ncopies of the Software, and to permit persons to whom the Software is\nfurnished to do so, subject to the following conditions:\n\nThe above copyright notice and this permission notice shall be included in all\ncopies or substantial portions of the Software.\n\nTHE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\nIMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,\nFITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE\nAUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER\nLIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,\nOUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE\nSOFTWARE.\n*/\n",
+      "type": "registry:lib",
+      "target": "@components/nyc-tron/ui/components/forms/civil-date.ts"
+    }
+  ],
+  "meta": {
+    "package": "@nyc-tron/ui",
+    "subpath": "@nyc-tron/ui/components/forms/civil-date",
+    "exports": [
+      "CivilBounds",
+      "CivilParts",
+      "assertCivilBounds",
+      "daysInMonth",
+      "isCivilDay",
+      "isLeapYear",
+      "parseCivil",
+      "withinCivilBounds"
+    ]
+  },
+  "categories": [
+    "utility"
+  ],
+  "type": "registry:lib"
+}

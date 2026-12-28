@@ -2,7 +2,7 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "core/theme",
   "title": "core theme",
-  "description": "Pure TypeScript module from @nyc-tron/core, no React. Exports EXPO_UI_TOKEN_MAP, TRON_CONNECTED_MS, TRON_EASING, TRON_NATIVE_METRICS.",
+  "description": "Pure TypeScript module from @nyc-tron/core, no React. Exports EXPO_UI_TOKEN_MAP, TRON_NATIVE_METRICS, TRON_THEME_TOKENS, TronTheme.",
   "files": [
     {
       "path": "packages/core/src/theme.ts",
@@ -16,28 +16,17 @@
     "subpath": "@nyc-tron/core/theme",
     "exports": [
       "EXPO_UI_TOKEN_MAP",
-      "TRON_CONNECTED_MS",
-      "TRON_EASING",
       "TRON_NATIVE_METRICS",
       "TRON_THEME_TOKENS",
-      "TronDeviceProfile",
-      "TronEasing",
-      "TronEasingCurve",
-      "TronResolvedMotion",
-      "TronTargetSizeOptions",
       "TronTheme",
       "TronThemeColorAliases",
       "TronThemeColors",
       "TronThemeInput",
-      "TronThemeMotion",
       "TronThemeOverrides",
       "TronThemeShape",
       "createTronTheme",
-      "cssEasing",
       "expoUiCssVariables",
-      "minTargetSize",
       "themeCssVariables",
-      "themeMotion",
       "validateTheme"
     ],
     "support": true

@@ -14,9 +14,9 @@ test("state semantics cannot imply ready when no native proof exists",()=>{
  assert.equal(resolveIconState({reducedMotion:true,selected:true}).animated,false);
 });
 test("native/web module exposes accessible UI and Rive renderer adapter",()=>{
- const body=readFileSync(new URL("../src/ForgeIcon.js",import.meta.url),"utf8");
+ const body=readFileSync(new URL("../src/TronIcon.js",import.meta.url),"utf8");
  for(const marker of [
-  "export function ForgeIcon(", "export function ForgeIconButton(",
+  "export function TronIcon(", "export function TronIconButton(",
   "renderRive","useNativeDriver:true","accessibilityLabel:label",
   "reducedMotion","React.createElement(Pressable","getGlyph(name,\"outline\")",
   "React.createElement(Mask"

@@ -62,8 +62,11 @@ export const recapConfirmationIntervalMs = 5000;
 // launching xcodebuild. The harness pins that budget and gives the hierarchy
 // process room for JVM start, runner install and the dump itself, so Maestro's
 // own "iOS driver not ready" diagnostic fires before the harness kills it.
-// Hosted XCTest sometimes needs longer than three minutes to start after
-// the first flow. Keep the Android budget and all interaction assertions.
+// Hosted XCTest sometimes needed longer than three minutes to start after
+// the first flow; those later starts ran beside every earlier session's
+// runner, which Maestro leaves running under --no-reinstall-driver.
+// run-ui-acceptance.mjs now stops each session's runner before the next one
+// (ios-driver-session.mjs). Keep the Android budget and all interaction assertions.
 export const maestroSessionLimits = Object.freeze({
   driverStartupMs: 360000, hierarchyTimeoutMs: 480000, flowTimeoutMs: 540000,
 });

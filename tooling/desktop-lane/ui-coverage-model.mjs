@@ -69,7 +69,8 @@ function typescript() {
   const bases = [import.meta.url];
   if (process.env.TRON_TYPESCRIPT_FROM) bases.push(join(resolve(process.env.TRON_TYPESCRIPT_FROM), "package.json"));
   // TypeScript 7 has no JavaScript API; the workspace keeps the 6.x compiler
-  // API as @typescript/typescript6. Lane consumers carry a 5.x "typescript".
+  // API as @typescript/typescript6. The RNW consumer carries it beside
+  // TypeScript 7; the Spark consumer's TypeScript 6 still has the API.
   for (const base of bases) {
     for (const name of ["@typescript/typescript6", "typescript"]) {
       try {

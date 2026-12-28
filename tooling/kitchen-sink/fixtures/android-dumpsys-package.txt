@@ -1,0 +1,48 @@
+Activity Resolver Table:
+  Non-Data Actions:
+      android.intent.action.MAIN:
+        a1c2e3 com.nyctron.kitchensink/.MainActivity filter 4b5d6f
+          Action: "android.intent.action.MAIN"
+          Category: "android.intent.category.LAUNCHER"
+
+Permissions:
+  Permission [com.nyctron.kitchensink.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION] (7c8d9e):
+    sourcePackage=com.nyctron.kitchensink
+    uid=10209 gids=[] type=0 prot=signature
+    perm=PermissionInfo{1f2e3d com.nyctron.kitchensink.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION}
+
+Key Set Manager:
+  [com.nyctron.kitchensink]
+      Signing KeySets: 51
+
+Packages:
+  Package [com.nyctron.kitchensink] (2a3b4c):
+    appId=10209
+    pkg=Package{5d6e7f com.nyctron.kitchensink}
+    codePath=/data/app/~~kitchen==/com.nyctron.kitchensink-sink==
+    versionCode=1 minSdk=24 targetSdk=35
+    versionName=1.0.0
+    flags=[ HAS_CODE ALLOW_CLEAR_USER_DATA ]
+
+    declared permissions:
+      com.nyctron.kitchensink.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION: prot=signature, INSTALLED
+    requested permissions:
+      android.permission.INTERNET
+      android.permission.READ_EXTERNAL_STORAGE: restricted=true
+      android.permission.SYSTEM_ALERT_WINDOW
+      android.permission.VIBRATE
+      android.permission.WRITE_EXTERNAL_STORAGE: restricted=true
+      com.nyctron.kitchensink.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION
+    install permissions:
+      android.permission.INTERNET: granted=true
+      android.permission.VIBRATE: granted=true
+      com.nyctron.kitchensink.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION: granted=true
+    User 0: ceDataInode=196610 installed=true hidden=false suspended=false distractionFlags=0 stopped=true notLaunched=true enabled=0 instant=false virtual=false quarantined=false
+      gids=[3003]
+      runtime permissions:
+        android.permission.READ_EXTERNAL_STORAGE: granted=false, flags=[ RESTRICTION_INSTALLER_EXEMPT ]
+        android.permission.WRITE_EXTERNAL_STORAGE: granted=false, flags=[ RESTRICTION_INSTALLER_EXEMPT ]
+
+Queries:
+  system apps queryable: false
+  queries via forceQueryable:

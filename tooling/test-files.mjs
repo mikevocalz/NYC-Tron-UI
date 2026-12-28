@@ -1,6 +1,6 @@
 // Single source of truth for which test files run. Every *.test.mjs / *.test.js
 // under packages/*/tests (any depth) plus the nested rnw-fabric and nitro-ui/layouts packages and the
-// tooling tests. Playwright suites (browser/) and fixtures need their own
+// tooling tests (including tooling/v2/nitro). Playwright suites (browser/) and fixtures need their own
 // runners and are skipped. Dated downstream case-study tests under historical/
 // run explicitly and do not determine the standalone library release. Paths are repo-relative with forward slashes so the
 // same list works on Linux, macOS and Windows.
@@ -33,5 +33,6 @@ export function discoverTests() {
   walk(join(packagesRoot, "nitro-ui", "layouts", "tests"), found);
   walk(join(root, "tooling", "tests"), found);
   walk(join(root, "tooling", "v2", "tests"), found);
+  walk(join(root, "tooling", "v2", "nitro", "tests"), found);
   return found.map((f) => f.slice(root.length + 1).split("\\").join("/")).sort();
 }

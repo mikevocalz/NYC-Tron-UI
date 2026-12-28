@@ -46,7 +46,7 @@ Screenshots, the final tree, and the prepare, build and transport logs are in th
 
 ### What the Wayland run does and does not show
 
-Qt has no fallback when `QT_QPA_PLATFORM=wayland` is set: the host exits if it cannot reach the compositor, so a pass means the Qt window lived on Weston. The screenshots in the artifact are Qt `grabWindow` frames from the app, not compositor captures. Input is synthetic Qt mouse, key and focus events sent through the native event path, as in the [November host proof](../qt/qt-fabric-host-2026-11-10.md). The probe styles controls with the finite fixture theme in `tooling/qt-probe-theme.js`; it does not compile Uniwind. Linux running the `qnx` target identity is not QNX: physical QNX and Marathon acceptance stay unverified.
+Qt has no fallback when `QT_QPA_PLATFORM=wayland` is set: the host exits if it cannot reach the compositor, so a pass means the Qt window lived on Weston. The screenshots in the artifact are Qt `grabWindow` frames from the app, not compositor captures. Input is synthetic Qt mouse, key and focus events sent through the native event path, as in the [November host proof](../../internal/qt/qt-fabric-host-2026-11-10.md). The probe styles controls with the finite fixture theme in `tooling/qt-probe-theme.js`; it does not compile Uniwind. Linux running the `qnx` target identity is not QNX: physical QNX and Marathon acceptance stay unverified.
 
 ### Still needed
 

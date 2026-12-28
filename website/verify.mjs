@@ -15,6 +15,7 @@ const run=(command,args,log)=>{
 try{
   rmSync(join(here,'generated/route-results.json'),{force:true});
   run(process.execPath,['website/build.mjs'],'build.log');
+  run(process.execPath,['website/tests/site-smoke.mjs'],'site-smoke.log');
   run(process.execPath,['tooling/library-docs.mjs','--check-examples'],'examples.log');
   run('npm',['--prefix','website','test'],'unit.log');
   run('npm',['--prefix','website','run','test:browser'],'browser.log');

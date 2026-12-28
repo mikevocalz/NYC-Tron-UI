@@ -23,11 +23,19 @@ test('publication requires the reusable installed-library producer with all nati
   const needs = header.match(/needs: \[([^\]]+)\]/)?.[1].split(',').map(value => value.trim());
   assert.ok(needs?.includes('kitchen-sink'));
   assert.deepEqual(needs?.sort(), [
-    'ci', 'kitchen-sink', 'macos-appkit', 'menu-browser', 'native-controls', 'native-feel',
-    'release-consumers', 'spatial-browser', 'ui-browser', 'windows-native',
+    'browser', 'ci', 'kitchen-sink', 'macos-appkit', 'native-controls', 'native-feel',
+    'release-consumers', 'windows-native',
   ]);
-  assert.match(release, /spatial-browser:\n +name: spatial entry and WebXR\n +uses: \.\/\.github\/workflows\/spatial-browser\.yml/);
-  assert.match(read('.github/workflows/spatial-browser.yml'), /^  workflow_call:/m);
+  // One reusable workflow runs the UI, overlay and spatial Chromium harnesses
+  // and the UI pages against the packed archives.
+  assert.match(release, /\n  browser:\n +name: [^\n]+\n +uses: \.\/\.github\/workflows\/browser\.yml/);
+  const browser = read('.github/workflows/browser.yml');
+  assert.match(browser, /^  workflow_call:/m);
+  for (const directory of ['packages/ui/tests/browser', 'packages/expo-controls/tests/browser', 'packages/spatial/tests/browser']) {
+    assert.ok(browser.includes('directory: ' + directory + '\n'), directory);
+  }
+  assert.match(browser, /^  packed-candidate:$/m);
+  assert.doesNotMatch(browser, /continue-on-error/);
   assert.doesNotMatch(header, /\n\s+(?:if|continue-on-error):/);
   assert.match(kitchen, /^  workflow_call:\s*$/m);
   for (const job of ['candidate', 'web', 'android', 'ios']) assert.match(kitchen, new RegExp('^  ' + job + ':$', 'm'));
@@ -63,9 +71,9 @@ test('exact tested library and desktop archive merges bind this version and sour
   assert.ok(library.start < gate.start && desktop.start < gate.start);
   assert.ok(step('Build and verify exact-source component documentation').start < gate.start);
   assert.match(step('Build and verify exact-source component documentation').text, /npm --prefix website run verify/);
-  const installation = step('Follow the published installation guide and run its copied example');
-  assert.ok(installation.start < gate.start);
-  assert.match(installation.text, /node tooling\/docs-clean-consumer\.mjs --output "\$RUNNER_TEMP\/tron-docs-consumer"/);
+  const installation = step("Follow the installation guide with this candidate's archives and run its copied example");
+  assert.ok(library.start < installation.start && installation.start < gate.start);
+  assert.match(installation.text, /node tooling\/docs-clean-consumer\.mjs --output "\$RUNNER_TEMP\/tron-docs-consumer" --packs "\$RUNNER_TEMP\/release"/);
   assert.match(installation.text, /node website\/tests\/clean-consumer\.mjs "\$RUNNER_TEMP\/tron-docs-consumer"/);
   assert.match(release, /\$\{\{ runner\.temp \}\}\/tron-docs-consumer\/docs-consumer-proof\.json/);
 });

@@ -119,6 +119,26 @@ export interface ReservedRegion {
   separating?: boolean;
 }
 
+/** The shared empty report: no hinge, fold or occluded stripe. Frozen. */
+export const NO_RESERVED_REGIONS: readonly ReservedRegion[] = Object.freeze([]);
+
+/**
+ * Structural equality of two region reports, field by field and in order, so
+ * a host can skip a re-render when a native report did not change.
+ */
+export function reservedRegionsEqual(a: readonly ReservedRegion[], b: readonly ReservedRegion[]): boolean {
+  if (a === b) return true;
+  if (a.length !== b.length) return false;
+  return a.every((r, i) => {
+    const s = b[i]!;
+    return r.kind === s.kind && r.x === s.x && r.y === s.y && r.width === s.width &&
+      r.height === s.height && r.active === s.active && r.orientation === s.orientation &&
+      r.state === s.state && r.occlusionType === s.occlusionType && r.separating === s.separating &&
+      r.margins.top === s.margins.top && r.margins.left === s.margins.left &&
+      r.margins.bottom === s.margins.bottom && r.margins.right === s.margins.right;
+  });
+}
+
 export type FoldPosture = "flat" | "book" | "tabletop";
 
 /** One division region, normalized and in a pane row's local x. */

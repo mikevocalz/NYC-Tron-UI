@@ -1,7 +1,7 @@
 // Pins the @react-native-community/cli major that react-native-windows (RNW)
 // shells out to, and fails when the consumer resolves anything else.
 //
-// RNW 0.85.0 runs `npx --yes --no-workspaces @react-native-community/cli ...`
+// RNW 0.85.0 through 0.85.4 run `npx --yes --no-workspaces @react-native-community/cli ...`
 // from PropertySheets/Codegen.props (CodegenCommand), Bundle.props
 // (BundleCliCommand) and Autolink.props (AutolinkCommand). A bare package name
 // resolves the registry "latest" tag, not the consumer's local copy. cli 21.0.0
@@ -10,9 +10,10 @@
 // through an environment variable (MSBuild exposes environment variables as
 // properties), so this script emits versioned replacements.
 //
-// Source of truth: example/package.json devDependencies. Pinned and reviewed
-// 2026-11-12. Reconsider when RNW publishes a release that declares cli 21 or
-// later, or by 2026-12-12, whichever comes first.
+// Source of truth: example/package.json devDependencies. Pinned 2026-11-12.
+// Reviewed 2026-12-21: RNW 0.85.4, the latest release, still depends on cli
+// 20.0.0; only the RNW canary declares cli 21 (21.0.0-alpha.1). Reconsider when
+// a stable RNW release declares cli 21 or later.
 //
 // Usage: node pin-rnw-cli.mjs <consumer-directory> [github-env-file]
 import { appendFileSync, readFileSync } from "node:fs";

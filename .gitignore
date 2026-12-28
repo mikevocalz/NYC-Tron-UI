@@ -9,3 +9,12 @@ examples/*/ios/
 packages/*/android/build/
 packages/*/android/.gradle/
 .gradle/
+# Local tool and editor output
+.expo/
+.DS_Store
+*.tsbuildinfo
+coverage/
+/playwright-report/
+# Local secrets; example files stay tracked
+.env*
+!.env.example

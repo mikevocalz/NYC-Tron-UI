@@ -1,3 +1,5 @@
+import {arrowStep as rovingArrowStep,nextRovingIndex,nodeIsRTL,rovingStop as sharedRovingStop} from "../roving-focus.ts";
+
 /**
  * Keyboard models shared by SegmentedControl, TabBar, Toolbar and Select.
  * Pure functions, so the rules are unit tested without a renderer.
@@ -9,12 +11,7 @@ export type ChoiceAxis="horizontal"|"vertical"|"both";
 
 /** Step for an arrow key, or null when the key does not move along `axis`. */
 export function arrowStep(key:string,axis:ChoiceAxis,rtl:boolean):1|-1|null{
-  const horizontal=axis!=="vertical",vertical=axis!=="horizontal";
-  if(horizontal&&key==="ArrowRight")return rtl?-1:1;
-  if(horizontal&&key==="ArrowLeft")return rtl?1:-1;
-  if(vertical&&key==="ArrowDown")return 1;
-  if(vertical&&key==="ArrowUp")return -1;
-  return null;
+  return rovingArrowStep(key,axis,rtl);
 }
 
 /**
@@ -27,17 +24,7 @@ export function nextChoiceIndex(
   current:number,key:string,disabled:readonly boolean[],
   {axis="horizontal",rtl=false,wrap=true}:{axis?:ChoiceAxis;rtl?:boolean;wrap?:boolean}={}
 ):number|null{
-  const enabled=disabled.map((off,i)=>off?-1:i).filter(i=>i>=0);
-  if(!enabled.length)return null;
-  if(key==="Home")return enabled[0]!;
-  if(key==="End")return enabled[enabled.length-1]!;
-  const step=arrowStep(key,axis,rtl);
-  if(step===null)return null;
-  const pos=enabled.indexOf(current);
-  if(pos<0)return step===1?enabled[0]!:enabled[enabled.length-1]!;
-  const next=pos+step;
-  if(wrap)return enabled[(next+enabled.length)%enabled.length]!;
-  return enabled[Math.max(0,Math.min(enabled.length-1,next))]!;
+  return nextRovingIndex(current,key,disabled,{axis,rtl,wrap});
 }
 
 /**
@@ -45,8 +32,7 @@ export function nextChoiceIndex(
  * (or a disabled one) the first enabled item takes the stop.
  */
 export function rovingStop(selected:number,disabled:readonly boolean[]):number{
-  if(selected>=0&&selected<disabled.length&&!disabled[selected])return selected;
-  return disabled.findIndex(off=>!off);
+  return sharedRovingStop(selected,disabled);
 }
 
 /** Typeahead: next enabled label after `from` that starts with `char`, wrapping. */
@@ -64,9 +50,7 @@ export function typeaheadIndex(
 
 /** Reading direction of a DOM node on RN web; native callers pass I18nManager.isRTL. */
 export function domIsRTL(node:unknown):boolean{
-  const view=globalThis as {getComputedStyle?:(n:unknown)=>{direction?:string}};
-  if(!node||typeof view.getComputedStyle!=="function")return false;
-  try{return view.getComputedStyle(node).direction==="rtl";}catch{return false;}
+  return nodeIsRTL(node);
 }
 
 /** Key data delivered by RN web or a desktop host's keydown event. */

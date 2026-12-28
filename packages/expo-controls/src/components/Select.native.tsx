@@ -19,7 +19,7 @@ export type { SelectProps, SelectOption, SelectGroup } from "@nyc-tron/ui/compon
  */
 export function Select(props:SelectProps){
   const {
-    label,value,onValueChange,disabled,hint,errorText,testID,className,labelClassName,
+    label,value,onValueChange,disabled,description,error,hint,errorText:errorTextProp,testID,className,labelClassName,
     groups,options:_options,placeholder:_placeholder,unstyled,triggerClassName,
     accessibilityHint,accessibilityLabel,"aria-label":ariaLabel,...layout
   }=props;
@@ -27,7 +27,9 @@ export function Select(props:SelectProps){
   const declared=options.some(o=>o.value===value);
   const lockedRow=options.some(o=>o.disabled&&o.value!==value);
   if(!declared||lockedRow||unstyled||triggerClassName!==undefined)return <TokenSelect {...props}/>;
-  const message=errorText??hint;
+  // The canonical names win over the deprecated hint and errorText.
+  const errorText=error??errorTextProp;
+  const message=errorText??description??hint;
   const pickerLabel=ariaLabel??accessibilityLabel;
   const pickerHint=[accessibilityHint,message].filter((part,index,parts)=>part&&parts.indexOf(part)===index).join(". ")||undefined;
   return <View {...layout} {...{className:["w-full min-w-0 gap-1",className].filter(Boolean).join(" ")}}>

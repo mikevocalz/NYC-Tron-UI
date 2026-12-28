@@ -1,6 +1,7 @@
 // Pure payload handling shared by the native and web hooks. No react-native
 // import, so it runs under plain node tests.
 import type { ReservedRegion } from "@nyc-tron/core/folds";
+import { NO_RESERVED_REGIONS, reservedRegionsEqual } from "@nyc-tron/core/folds";
 export type { TitleBarInsets } from "@nyc-tron/core/window-chrome";
 import type { TitleBarInsets } from "@nyc-tron/core/window-chrome";
 
@@ -11,7 +12,7 @@ export type {
 /** The JS name both native modules register under. */
 export const NATIVE_MODULE_NAME = "NYCTronReservedRegions";
 
-export const NO_REGIONS: readonly ReservedRegion[] = Object.freeze([]);
+export const NO_REGIONS: readonly ReservedRegion[] = NO_RESERVED_REGIONS;
 
 const finite = (n: unknown): n is number => typeof n === "number" && Number.isFinite(n);
 
@@ -56,16 +57,7 @@ export function toRegions(payload: unknown): readonly ReservedRegion[] {
 
 /** Structural equality, so an unchanged report never re-renders a pane host. */
 export function regionsEqual(a: readonly ReservedRegion[], b: readonly ReservedRegion[]): boolean {
-  if (a === b) return true;
-  if (a.length !== b.length) return false;
-  return a.every((r, i) => {
-    const s = b[i]!;
-    return r.kind === s.kind && r.x === s.x && r.y === s.y && r.width === s.width &&
-      r.height === s.height && r.active === s.active && r.orientation === s.orientation &&
-      r.state === s.state && r.occlusionType === s.occlusionType && r.separating === s.separating &&
-      r.margins.top === s.margins.top && r.margins.left === s.margins.left &&
-      r.margins.bottom === s.margins.bottom && r.margins.right === s.margins.right;
-  });
+  return reservedRegionsEqual(a, b);
 }
 
 

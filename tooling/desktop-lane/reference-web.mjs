@@ -1,9 +1,9 @@
 // Web reference run for the desktop lane coverage harness (gate T4).
 // Same harness, same packed @nyc-tron/ui and @nyc-tron/core archives and the
 // same provided packages (react, react-native, zustand, @nyc-tron/core) as the
-// desktop lanes, on React Native Web 0.21.4 and React 19.3 in Chromium, the
-// runtime of the repository's browser acceptance suite. Every other bare
-// specifier is replaced by the same throwing stub the lanes use.
+// desktop lanes, on React Native Web and React in Chromium at the versions the
+// repository's browser acceptance suite pins (the run records them). Every
+// other bare specifier is replaced by the same throwing stub the lanes use.
 //
 // Its only job is attribution: a component that also fails here with no props
 // and the same peer set does not fail because of the desktop lane's React

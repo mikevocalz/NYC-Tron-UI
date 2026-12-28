@@ -36,6 +36,14 @@ export interface UnitInputProps extends Omit<ViewProps,"children"> {
   disabled?:boolean;
   /** Hide the visible label (the field keeps it as its accessible name). @default false */
   hideLabel?:boolean;
+  /** Help text under the field, linked with `aria-describedby` (web) and `accessibilityHint` (native). */
+  description?:string;
+  /**
+   * An app-supplied error, for example a value another field rules out. A
+   * parse error from the person's own entry is shown in its place while there
+   * is one. Same name as Field, TextField, Select and OptionPicker.
+   */
+  error?:string;
   className?:string;
   unstyled?:boolean;
 }
@@ -58,7 +66,7 @@ function display(value:number,ctx:UnitContext|undefined,precision:number):string
  * announced. Results are clamped to `min` and `max`.
  */
 export function UnitInput({
-  label,scope,value,onCommit,context,units,onUnitChange,min,max,step=1,precision=2,disabled=false,hideLabel=false,
+  label,scope,value,onCommit,context,units,onUnitChange,min,max,step=1,precision=2,disabled=false,description,error:appError,hideLabel=false,
   className,unstyled=false,style,...rest
 }:UnitInputProps){
   const styled=!unstyled;
@@ -96,11 +104,16 @@ export function UnitInput({
     commit(base+steps*step*scale);
   };
   const errorId=`unit-error-${label.replace(/\W+/g,"-")}`;
+  const descriptionId=`unit-description-${label.replace(/\W+/g,"-")}`;
+  // The person's own parse error comes first; the app's error shows otherwise.
+  const shownError=error??(appError?.trim()?appError:undefined);
+  const describedBy=[shownError?errorId:undefined,description?descriptionId:undefined].filter(Boolean).join(" ")||undefined;
   return <View {...rest} {...{className:joinClasses("gap-1",className)}} style={[{opacity:disabled?0.5:1},style]}>
     {!hideLabel?<Text {...{className:joinClasses(styled&&"text-text-muted text-xs")}}>{label}</Text>:null}
     <View style={{flexDirection:"row",alignItems:"center",gap:4}}>
       <TextInput accessibilityLabel={label} editable={!disabled} aria-disabled={disabled} accessibilityState={{disabled}}
-        aria-invalid={!!error} aria-describedby={error?errorId:undefined}
+        aria-invalid={!!shownError} aria-describedby={describedBy}
+        {...(description?{accessibilityHint:description}:{})}
         value={editing?draft:shown}
         selectTextOnFocus inputMode="text" autoCorrect={false} autoCapitalize="none" returnKeyType="done"
         // Enter commits and keeps focus, so an error stays next to the text that caused it.
@@ -123,7 +136,7 @@ export function UnitInput({
           }
         }}
         {...{className:joinClasses(styled&&"rounded-control border bg-surface-sunken text-text px-2",
-          styled&&(error?"border-danger":editing?"border-focus":"border-border"))}}
+          styled&&(shownError?"border-danger":editing?"border-focus":"border-border"))}}
         style={{flex:1,minWidth:64,minHeight:44,fontVariant:["tabular-nums"]}}/>
       {context&&units&&units.length>1&&onUnitChange?<MenuButton label={label+" unit, "+context.unit}
         items={units.map(u=>({id:u,label:u,description:u===context.unit?"Current":undefined}))}
@@ -132,6 +145,7 @@ export function UnitInput({
         <Text {...{className:joinClasses(styled&&"text-text text-sm")}}>{context.unit}</Text>
       </MenuButton>:null}
     </View>
-    {error?<Text nativeID={errorId} accessibilityLiveRegion="assertive" {...{id:errorId,className:joinClasses(styled&&"text-danger text-xs")}}>{error}</Text>:null}
+    {shownError?<Text nativeID={errorId} accessibilityLiveRegion="assertive" {...{id:errorId,className:joinClasses(styled&&"text-danger text-xs")}}>{shownError}</Text>:null}
+    {description?<Text nativeID={descriptionId} {...{id:descriptionId,className:joinClasses(styled&&"text-text-muted text-xs")}}>{description}</Text>:null}
   </View>;
 }

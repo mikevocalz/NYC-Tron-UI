@@ -1,6 +1,6 @@
 # Windows-native UI execution lane
 
-React Native Windows (RNW) v0.85.0 targets RN0.85.3, uses Windows App SDK
+React Native Windows (RNW) v0.85.4 targets RN0.85.3, uses Windows App SDK
 1.8 and Visual Studio 2026. Shared NYC-Tron Expo58/mobile targets RN0.88.
 Therefore the native Windows control is **optional** and isolated in
 `@nyc-tron/windows-fluent-fabric`; do not downgrade mobile dependencies or import
@@ -51,14 +51,14 @@ C++/WinRT library, compile a generated `cpp-app` consumer, deploy it packaged
 and run a UI Automation smoke test. The smoke test finds the native items by
 their UIA names, checks that Home is selected at launch, and checks that a
 rejected request keeps Home while an accepted one moves the selection.
-Details and screenshot hashes: [Windows UIA smoke evidence](completion/evidence/windows/README.md).
+Details and screenshot hashes: [Windows UIA smoke evidence](../internal/completion/evidence/windows/README.md).
 
 That evidence predates the navigation transport and native window additions.
 Their updated workflow installs an actual archive, compiles/deploys its
 consumer, and records the exact archive hash only after the native checks pass.
 The release preserves those tested bytes rather than rebuilding its desktop
 archive afterward. Current run identities and limits belong in the
-[candidate report](completion/reports/V1-RELEASE-GATES.md).
+[candidate report](../internal/completion/reports/V1-RELEASE-GATES.md).
 
 ## Still unverified
 

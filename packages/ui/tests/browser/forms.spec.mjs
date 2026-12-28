@@ -73,7 +73,7 @@ test("select: keyboard open, move, typeahead, pick, escape",async({page})=>{
 });
 test("list rows, icon toggle and toolbar arrows",async({page})=>{
   await page.goto("/forms");
-  await page.getByRole("button",{name:"Table, 12 rows, 4 columns"}).click();
+  await page.getByRole("button",{name:"Table 12 rows, 4 columns"}).click();
   await expect(state(page)).toContainText("row 2");
   await expect(page.getByRole("list",{name:"Document blocks"}).getByRole("listitem")).toHaveCount(4);
   const bold=page.getByRole("button",{name:"Bold"});

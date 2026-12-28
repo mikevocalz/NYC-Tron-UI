@@ -1,0 +1,160 @@
+{
+  "schemaVersion": 1,
+  "sourceCommit": "3556efbf71cfea5e2532ba04cec8d63cb6000ce2",
+  "pullRequestHead": "52436ca10aefdb1d76f0a7fec9e8778bd1f84cc9",
+  "scope": "Historical native desktop runs for PR #123. Each direct mount pairs an installed public import and JSX use with a passing native check in result.json. Some checks cover several components. These runs do not establish physical device input, screen reader speech, all component states or release acceptance.",
+  "runs": [
+    {
+      "jobUrl": "https://github.com/mikevocalz/NYC-Tron-UI/actions/runs/49337188527/job/151845175876",
+      "execution": "macOS ARM64, Spark 0.0.3, AppKit native driver",
+      "consumer": [
+        "examples/macos-appkit/spark/App.tsx"
+      ],
+      "driver": "examples/macos-appkit/spark/verify-native.mjs",
+      "packageArtifact": {
+        "id": 16783539321,
+        "name": "macos-appkit-tested-package",
+        "sha256": "0ad14dca0c00e8263b19427bdf78f021549ee081576e7c28d04be42b7b8b6e77"
+      },
+      "testedArchive": {
+        "filename": "nyc-tron-macos-appkit-2.0.0-rc.1.tgz",
+        "sha256": "55eb219f5d28b2c76c8cd444e80f4478fa3f46c3f4d88a07783a93813bf9cd87"
+      },
+      "evidenceArtifact": {
+        "id": 16784473774,
+        "name": "macos-appkit-native-evidence",
+        "sha256": "e351e68c8ec19a5a44695370f03dbc78f6c2daa20ead952f3a62c4b087e3b711"
+      },
+      "result": {
+        "path": "nyc-tron-appkit-evidence/result.json",
+        "sha256": "b6d812b1b5d4bed85867259f85d773a3e89b16597cfee8e884496757269ac277",
+        "nativePayloadSha256": "e8d9a3fb24b2b771bba75a2a45ef9637311a8260239ff8e328028f3f89e683ec"
+      },
+      "directMounts": [
+        {
+          "id": "@nyc-tron/macos-appkit/anchored-inspector#AnchoredInspector",
+          "check": "native-popover-safe-region-shared-content-retained-identity-and-focus"
+        },
+        {
+          "id": "@nyc-tron/macos-appkit/button#Button",
+          "check": "native-appkit-controls-and-display-module"
+        },
+        {
+          "id": "@nyc-tron/macos-appkit/drag-drop#DragDropView",
+          "check": "native-cgevent-pointer-session-and-cross-window-document-transfer"
+        },
+        {
+          "id": "@nyc-tron/macos-appkit/segmented-control#SegmentedControl",
+          "check": "controlled-sidebar-and-native-appearance"
+        },
+        {
+          "id": "@nyc-tron/macos-appkit/select#Select",
+          "check": "controlled-native-text-and-selection"
+        },
+        {
+          "id": "@nyc-tron/macos-appkit/sidebar#Sidebar",
+          "check": "controlled-sidebar-and-native-appearance"
+        },
+        {
+          "id": "@nyc-tron/macos-appkit/split-view#SplitView",
+          "check": "native-appkit-controls-and-display-module"
+        },
+        {
+          "id": "@nyc-tron/macos-appkit/text-field#TextField",
+          "check": "controlled-native-text-and-selection"
+        },
+        {
+          "id": "@nyc-tron/macos-appkit/tooltip#Tooltip",
+          "check": "native-cgevent-tooltip-hover-presentation-and-dismissal"
+        }
+      ],
+      "otherEvidence": [
+        {
+          "id": "@nyc-tron/macos-appkit/sidebar#SidebarItem",
+          "check": "controlled-sidebar-and-native-appearance",
+          "implementation": "packages/macos-appkit/spark/src/sidebar.tsx",
+          "limit": "The app imported SidebarItem and declared three rows, two inside a fragment. Sidebar converted those declarations to Spark elements. React never mounted the SidebarItem wrapper itself. The driver verified all three RNSidebarItem classes and labels."
+        },
+        {
+          "id": "@nyc-tron/macos-appkit/popover#Popover",
+          "check": "native-popover-safe-region-shared-content-retained-identity-and-focus",
+          "implementation": "packages/macos-appkit/spark/src/anchored-inspector.tsx",
+          "limit": "AnchoredInspector mounted Popover through a relative import. The app did not import the public popover subpath."
+        }
+      ]
+    },
+    {
+      "jobUrl": "https://github.com/mikevocalz/NYC-Tron-UI/actions/runs/49337188329/job/151822714414",
+      "execution": "Windows, RNW 0.85, WinUI 3 Fabric, UI Automation",
+      "consumer": [
+        "packages/windows-fluent/rnw-fabric/example/App.tsx",
+        "packages/windows-fluent/rnw-fabric/example/NativeDrag.tsx",
+        "packages/windows-fluent/rnw-fabric/example/NativeOverlays.tsx"
+      ],
+      "driver": "packages/windows-fluent/rnw-fabric/example/scripts/uia-smoke.ps1",
+      "packageArtifact": {
+        "id": 16781964641,
+        "name": "windows-fabric-tested-package",
+        "sha256": "d1a6cf9888b85cbf6421a6615cd09bebd19b8b37907041d63d67ebf2e83c282f"
+      },
+      "testedArchive": {
+        "filename": "nyc-tron-windows-fluent-fabric-2.0.0-rc.1.tgz",
+        "sha256": "1a3e9e544ee0eea56fc0996f78fd679400403e72cf6a4de6e08646ee93aba463"
+      },
+      "evidenceArtifact": {
+        "id": 16781554893,
+        "name": "winui-fabric-uia-smoke",
+        "sha256": "f927660ac681a69756bc0ffff1297560face69ab5ab59fcf100257bd6269bfe2"
+      },
+      "result": {
+        "path": "result.json",
+        "sha256": "d4a1fe4bb8634955264aca71902bbe9c062bc35db40179e1814c088723d1f1eb",
+        "executableSha256": "b4ab736e1edb46e00e6d3d9abdffc8c9256cb7eec01c7900383fb28597ba95fe"
+      },
+      "directMounts": [
+        {
+          "id": "@nyc-tron/windows-fluent-fabric/drag-drop#WindowsDragSource",
+          "check": "native-cross-window-drag-accepted"
+        },
+        {
+          "id": "@nyc-tron/windows-fluent-fabric/drag-drop#WindowsDropTarget",
+          "check": "native-cross-window-drag-accepted"
+        },
+        {
+          "id": "@nyc-tron/windows-fluent-fabric/navigation-host#WindowsNavigationHost",
+          "check": "controlled-native-navigation"
+        },
+        {
+          "id": "@nyc-tron/windows-fluent-fabric/overlays#WindowsContextMenu",
+          "check": "native-context-menu-keyboard"
+        },
+        {
+          "id": "@nyc-tron/windows-fluent-fabric/overlays#WindowsInspector",
+          "check": "native-inspector-rapid-controlled-edit"
+        },
+        {
+          "id": "@nyc-tron/windows-fluent-fabric/overlays#WindowsMenuButton",
+          "check": "native-menu-disabled-command"
+        },
+        {
+          "id": "@nyc-tron/windows-fluent-fabric/overlays#WindowsTooltip",
+          "check": "native-tooltip"
+        }
+      ],
+      "otherEvidence": [
+        {
+          "id": "@nyc-tron/windows-fluent-fabric#TronNavigationView",
+          "check": "controlled-native-navigation",
+          "implementation": "packages/windows-fluent/rnw-fabric/src/navigation-host.windows.tsx",
+          "limit": "WindowsNavigationHost mounted TronNavigationView through a relative import. The app did not import the package root."
+        },
+        {
+          "id": "@nyc-tron/windows-fluent-fabric/overlays#WindowsPopover",
+          "check": "native-inspector-rapid-controlled-edit",
+          "implementation": "packages/windows-fluent/rnw-fabric/src/overlays.windows.tsx",
+          "limit": "The app imported WindowsInspector, an alias of WindowsPopover. It did not request the WindowsPopover export."
+        }
+      ]
+    }
+  ]
+}

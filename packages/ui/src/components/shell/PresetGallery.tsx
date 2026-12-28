@@ -3,6 +3,7 @@ import {I18nManager,Platform,Pressable,Text,View,type ViewProps} from "react-nat
 import {createStore,type StoreApi} from "zustand/vanilla";
 import {useStore} from "zustand";
 import {joinClasses} from "../styles.ts";
+import {accessibilityStateForRole} from "../web-aria-state.ts";
 import {nodeIsRTL,shellKey} from "./shell-keys.ts";
 import {filterPresets,galleryColumns,gridFocusTarget,validatePresets,type PresetFilter} from "./preset-model.ts";
 
@@ -92,8 +93,8 @@ export function PresetGallery({
   };
   const filterButton=(value:PresetFilter,text:string)=>{
     const on=filter===value;
-    return <Pressable key={value} accessibilityRole="button" accessibilityLabel={text} aria-pressed={on}
-      disabled={disabled} accessibilityState={{selected:on,disabled}} onPress={()=>{if(!on)current()?.onFilterChange?.(value);}}
+    return <Pressable key={value} accessibilityRole="button" accessibilityLabel={text} {...(Platform.OS==="web"?{"aria-pressed":on}:{})}
+      disabled={disabled} accessibilityState={accessibilityStateForRole("button",{selected:on,disabled})} onPress={()=>{if(!on)current()?.onFilterChange?.(value);}}
       {...{className:joinClasses("min-h-11 min-w-11 items-center justify-center px-3",
         styled&&"rounded-control focus-visible:ring-2 focus-visible:ring-focus",
         styled&&(on?"bg-surface-raised border border-border":"hover:bg-surface-sunken"))}}>
@@ -128,7 +129,7 @@ export function PresetGallery({
           </Pressable>
           {onFavoriteChange?<Pressable accessibilityRole="button"
             accessibilityLabel={(preset.favorite?"Remove ":"Add ")+preset.name+(preset.favorite?" from favorites":" to favorites")}
-            aria-pressed={!!preset.favorite} disabled={disabled} accessibilityState={{selected:!!preset.favorite,disabled}}
+            {...(Platform.OS==="web"?{"aria-pressed":!!preset.favorite}:{})} disabled={disabled} accessibilityState={accessibilityStateForRole("button",{selected:!!preset.favorite,disabled})}
             onPress={()=>favorite(preset.id)}
             {...{className:joinClasses("min-h-11 min-w-11 items-center justify-center",styled&&"rounded-control focus-visible:ring-2 focus-visible:ring-focus")}}
             style={{position:"absolute",top:4,right:4}}>

@@ -4,6 +4,7 @@ import {createStore,type StoreApi} from 'zustand/vanilla';
 import {useStore} from 'zustand';
 import {Toolbar} from '../Toolbar.tsx';
 import {joinClasses} from '../styles.ts';
+import {accessibilityStateForRole} from '../web-aria-state.ts';
 import {webToggleProps} from '../forms/toggle-a11y.ts';
 import {MenuButton} from './MenuButton.tsx';
 import {itemsForSelection,splitOverflow,validateToolbarItems,overflowDescription,type ToolbarItemSpec} from './contextual-toolbar-model.ts';
@@ -32,7 +33,7 @@ export function ContextualToolbar({scope="toolbar",revision=0,disabled=false,ite
  const renderItem=(item:ContextualToolbarItem,measure=false)=><Pressable key={item.id}
   onLayout={measure?e=>{const w=e.nativeEvent.layout.width;if(store.getState().widths[item.id]!==w)store.setState(s=>({widths:{...s.widths,[item.id]:w}}));}:undefined}
   accessible={!measure} focusable={!measure} {...(measure?{tabIndex:-1}:{})} accessibilityRole="button" accessibilityLabel={item.label} accessibilityHint={item.disabledReason}
-  {...(item.pressed===undefined?{}:webToggleProps(item.pressed))} accessibilityState={{disabled:disabled||!!item.disabledReason,...(item.pressed===undefined?{}:{selected:item.pressed})}}
+  {...(item.pressed===undefined?{}:webToggleProps(item.pressed))} accessibilityState={accessibilityStateForRole('button',{disabled:disabled||!!item.disabledReason,...(item.pressed===undefined?{}:{selected:item.pressed})})}
   disabled={disabled||!!item.disabledReason} onPress={()=>invoke(item.id)}
   {...{className:joinClasses(!unstyled&&'rounded-control px-3 gap-2 flex-row items-center justify-center focus-visible:ring-2 focus-visible:ring-focus',!unstyled&&(item.pressed?'bg-primary':'bg-surface-raised'),item.disabledReason&&'opacity-50')}} style={{minWidth:44,minHeight:44,flexShrink:0}}>
   {item.icon}<Text {...{className:joinClasses(!unstyled&&(item.pressed?'text-on-primary':'text-text'))}}>{item.label}</Text>

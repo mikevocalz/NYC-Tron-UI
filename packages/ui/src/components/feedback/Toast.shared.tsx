@@ -14,6 +14,7 @@ import { joinClasses } from "../styles.ts";
 import { CloseGlyph, StatusGlyph } from "./glyphs.tsx";
 import { createSystemFlag, type SystemFlag } from "./progress-model.ts";
 import { createToastStore, type ToastItem, type ToastStore, type ToastTone } from "./toast-model.ts";
+import { isQtHost } from "../platform-host.ts";
 import { themeMotion } from "@nyc-tron/core/theme";
 import { useTronTheme } from "../theme/theme-context.ts";
 import type { ToastApi, ToastPlacement, ToastProps, ToastProviderProps, ToastViewportProps } from "./Toast.types.ts";
@@ -30,7 +31,7 @@ const screenReader=createSystemFlag(
 );
 const useFlag=(flag:SystemFlag)=>useSyncExternalStore(flag.subscribe,flag.get,()=>false);
 
-const qtHost=String(Platform.OS)==="qnx"||String(Platform.OS)==="marathon";
+const qtHost=isQtHost();
 const pointerAndKeyboard=Platform.OS==="web"||qtHost;
 
 const ToastContext=createContext<ToastStore|null>(null);

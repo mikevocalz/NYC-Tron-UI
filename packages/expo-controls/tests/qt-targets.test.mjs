@@ -14,7 +14,7 @@ const coreRoot=resolve(packageRoot,"../core");
 const manifest=JSON.parse(readFileSync(resolve(packageRoot,"package.json"),"utf8"));
 const uiManifest=JSON.parse(readFileSync(resolve(uiRoot,"package.json"),"utf8"));
 const coreManifest=JSON.parse(readFileSync(resolve(coreRoot,"package.json"),"utf8"));
-const leaves=["NativeDropdown","Select","NativeActionMenu","NativePopover","NativeSliderField","NativeSplitButton","ContextMenu","FindReplacePopover","Tooltip"];
+const leaves=["NativeDropdown","Select","NativeActionMenu","NativePopover","NativeSliderField","NativeSplitButton","ContextMenu","NativeContextMenu","FindReplacePopover","Tooltip"];
 
 function sourcePath(root,target){
   const base=resolve(root,target.replace(/^\.\/dist\//,"src/").replace(/\.js$/,""));
@@ -83,6 +83,12 @@ function harness(os,{deferMeasurement=false,accessibilityInfo={},intl=Intl}={}){
     I18nManager:{isRTL:false},
     AccessibilityInfo:accessibilityInfo,
     PanResponder:{create:handlers=>({panHandlers:handlers})},
+    // Animated and Easing are React Native's own JavaScript, not a mobile
+    // provider. The QNX/Marathon kit builds of Switch and ProgressBar (the
+    // package's qnx and marathon conditions) already animate with them.
+    Animated:{Value:class{constructor(value){this.value=value;}setValue(value){this.value=value;}stopAnimation(){}interpolate(config){return config;}},
+      View:"Animated.View",timing:()=>({start(){},stop(){}}),loop:animation=>animation},
+    Easing:{out:fn=>fn,inOut:fn=>fn,quad:x=>x,ease:x=>x},
     StyleSheet:{create:styles=>styles,hairlineWidth:1},
     useWindowDimensions:()=>dimensions,
   };
@@ -95,7 +101,8 @@ function harness(os,{deferMeasurement=false,accessibilityInfo={},intl=Intl}={}){
       useSyncExternalStore:(_subscribe,get)=>get(),
       useState:initial=>{
         const [slots,index]=slot();
-        if(!(index in slots))slots[index]=initial;
+        // React calls a function initializer once; store its result, not the function.
+        if(!(index in slots))slots[index]=typeof initial==="function"?initial():initial;
         return [slots[index],next=>{slots[index]=typeof next==="function"?next(slots[index]):next;}];
       },
       useMemo:(fn,deps)=>{const [slots,index]=slot(),before=slots[index];if(!before||!deps||deps.some((dep,i)=>!Object.is(dep,before.deps[i])))slots[index]={deps,value:fn()};return slots[index].value;},
@@ -370,16 +377,20 @@ for(const os of ["qnx","marathon"]){
     assert.deepEqual(commits,[26,35,0,100]);
   });
 
-  test(`${os}: action menu dispatches enabled leaves once and restores its trigger`,()=>{
+  test(`${os}: action menu dispatches enabled leaves once and restores its trigger`,async()=>{
     const h=harness(os),actions=[],NativeActionMenu=h.leaf("NativeActionMenu").NativeActionMenu;
     const props={trigger:"Actions",accessibilityLabel:"Document actions",actions:[{id:"open",title:"Open",checked:true},{id:"locked",title:"Locked",disabled:true}],onAction:id=>actions.push(id)};
     let tree=h.render(NativeActionMenu,props);
     find(tree,node=>node.props.accessibilityLabel==="Document actions"&&node.type==="Pressable").props.onPress();
+    // The shared CommandPopover anchors to the trigger once it has been measured.
+    h.render(NativeActionMenu,props);await Promise.resolve();
     tree=h.render(NativeActionMenu,props);
     find(tree,node=>node.type==="Modal").props.onShow();
-    find(tree,node=>node.props.accessibilityLabel==="Locked").props.onPress();
+    // CommandPopover items take their name from their visible text.
+    const menuItem=name=>find(tree,node=>node.props.accessibilityRole==="menuitem"&&find(node.props.children,child=>child.props.children===name));
+    menuItem("Locked").props.onPress();
     assert.deepEqual(actions,[]);
-    const item=find(tree,node=>node.props.accessibilityLabel==="Open");
+    const item=menuItem("Open");
     assert.equal(item.props.role,"menuitem","native RN does not accept the web-only menuitemcheckbox role");
     assert.equal(item.props.accessibilityState.checked,true,"the supported native menu item keeps its checked state");
     item.props.onKeyDown({nativeEvent:{key:"Enter"}});item.props.onPress();
@@ -451,6 +462,12 @@ for(const os of ["qnx","marathon"]){
     const search=harness(os),closed=[],FindReplacePopover=search.leaf("FindReplacePopover").FindReplacePopover;
     const content=search.render(FindReplacePopover,{...popover,onOpenChange:open=>closed.push(open),document:{id:"document",revision:1},onFind:noop,onReplace:noop,onNavigate:noop});
     assert.ok(find(content,node=>node.type==="TextInput"&&node.props.accessibilityLabel==="Find text"));
+    // The find options are the kit Switch: a switch role with its checked state.
+    for(const name of ["Match case","Whole words"]){
+      const option=find(content,node=>node.type==="Pressable"&&node.props.accessibilityLabel===name);
+      assert.equal(option.props.accessibilityRole,"switch",name);
+      assert.equal(option.props["aria-checked"],false,name);
+    }
     find(content,node=>node.type==="Pressable"&&node.props.accessibilityLabel==="Close find and replace").props.onPress();
     assert.deepEqual(closed,[false]);
   });

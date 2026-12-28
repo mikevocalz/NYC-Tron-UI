@@ -6,8 +6,8 @@ import { copyFileSync, cpSync, existsSync, mkdirSync, mkdtempSync, readFileSync,
 import { tmpdir } from "node:os";
 import { dirname, join, relative } from "node:path";
 import { fileURLToPath } from "node:url";
-import { LEGACY_PROGRAM_ARCHIVE, LEGACY_PROGRAM_LEDGER, readLegacyProgramSnapshot, validateComponentProgram } from "../../docs/completion/reports/2026-11-22-forge-program/historical-program-reader.mjs";
-import { generateCrossReference } from "../library-cross-reference.mjs";
+import { LEGACY_PROGRAM_ARCHIVE, LEGACY_PROGRAM_LEDGER, readLegacyProgramSnapshot, validateComponentProgram } from "../../internal/completion/reports/2026-11-22-forge-program/historical-program-reader.mjs";
+import { generateCrossReference } from "../../internal/forge-imports/library-cross-reference.mjs";
 import { packageDirectories } from "../library-components.mjs";
 
 const root = fileURLToPath(new URL("../..", import.meta.url));
@@ -18,8 +18,25 @@ const MOVED_PREFIX = "packages/ui/src/components/forge/";
 // editor-control sources to Nitro Forge, so rebuild the pre-D10 layout in a
 // fixture: live sources and manifests, plus the removed forge exports restored
 // from the frozen migration record and placeholder files at the moved paths.
-function preD10Fixture(directory) {
-  cpSync(join(root, "docs/completion"), join(directory, "docs/completion"), { recursive: true });
+// The program records now live under internal/completion/; the validator reads
+// them at their original docs/completion/ paths, so copy back only the files
+// it reads (the baseline and each row's decision and evidence records) and the
+// archive itself.
+const RECORDS = "internal/completion";
+function programRecords(ledger) {
+  const paths = new Set(["baseline-roster.tsv"]);
+  for (const row of [...ledger.components, ...ledger.additions]) {
+    for (const path of [row.decision, ...(row.evidence ?? []), ...Object.values(row.platformEvidence ?? {}).flatMap(gate => gate?.evidence ?? [])]) if (typeof path === "string") paths.add(path);
+  }
+  return [...paths].filter(path => existsSync(join(root, RECORDS, path)));
+}
+function preD10Fixture(directory, { placeholders = true } = {}) {
+  const ledger = readLegacyProgramSnapshot();
+  cpSync(join(root, LEGACY_PROGRAM_ARCHIVE), join(directory, LEGACY_PROGRAM_ARCHIVE), { recursive: true });
+  for (const path of programRecords(ledger)) {
+    mkdirSync(dirname(join(directory, "docs/completion", path)), { recursive: true });
+    copyFileSync(join(root, RECORDS, path), join(directory, "docs/completion", path));
+  }
   mkdirSync(join(directory, "tooling"), { recursive: true });
   copyFileSync(join(root, "tooling/library-components.mjs"), join(directory, "tooling/library-components.mjs"));
   const migration = json("docs/library/editor-controls-migration.json");
@@ -35,17 +52,22 @@ function preD10Fixture(directory) {
     writeFileSync(join(directory, "packages", name, "package.json"), JSON.stringify(manifest));
   }
   const moved = [];
-  const ledger = readLegacyProgramSnapshot();
   for (const source of new Set([...ledger.components, ...ledger.additions].flatMap(row => row.sourceCandidates))) {
-    mkdirSync(join(directory, dirname(source)), { recursive: true });
-    if (existsSync(join(root, source))) copyFileSync(join(root, source), join(directory, source));
-    else { moved.push(source); writeFileSync(join(directory, source), "// Moved to @nitro-forge/editor-controls (docs/V1_DECISIONS.md D10).\n"); }
+    if (existsSync(join(root, source))) {
+      mkdirSync(join(directory, dirname(source)), { recursive: true });
+      copyFileSync(join(root, source), join(directory, source));
+    } else {
+      moved.push(source);
+      if (!placeholders) continue;
+      mkdirSync(join(directory, dirname(source)), { recursive: true });
+      writeFileSync(join(directory, source), "// Moved to @nitro-forge/editor-controls (docs/V1_DECISIONS.md D10).\n");
+    }
   }
   return moved;
 }
 
 test("old ledger links resolve to a pinned Forge home while the historical record retains all row fields", () => {
-  const pointer = json("docs/completion/library-progress.json");
+  const pointer = json("internal/completion/library-progress.json");
   assert.equal(pointer.status, "moved");
   assert.equal(pointer.owner, "mikevocalz/nitro-forge");
   assert.match(pointer.commit, /^[a-f0-9]{40}$/);
@@ -57,8 +79,15 @@ test("old ledger links resolve to a pinned Forge home while the historical recor
   }
   const ledger = readLegacyProgramSnapshot();
   assert.ok([...ledger.components, ...ledger.additions].every(row => row.acceptance === "unverified"));
-  // Against the live tree the record now stops at the first moved editor control.
-  assert.throws(() => validateComponentProgram(ledger), /source candidate has a missing file: ui\/src\/components\/forge\//);
+  // The live tree no longer has the original docs/completion/ layout.
+  assert.throws(() => validateComponentProgram(ledger), /needs the original docs\/completion\/ layout/);
+  // With the records restored but the live sources, the record stops at the
+  // first moved editor control.
+  const live = mkdtempSync(join(tmpdir(), "tron-live-sources-"));
+  try {
+    preD10Fixture(live, { placeholders: false });
+    assert.throws(() => validateComponentProgram(ledger, { rootDir: live }), /source candidate has a missing file: ui\/src\/components\/forge\//);
+  } finally { rmSync(live, { recursive: true, force: true }); }
   const fixture = mkdtempSync(join(tmpdir(), "tron-pre-d10-"));
   try {
     const moved = preD10Fixture(fixture);

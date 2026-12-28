@@ -28,7 +28,7 @@ if (catalog) {
   const { auditQnx } = await import("./qnx-audit.mjs");
   const { rows } = auditQnx();
   assert.ok(rows.every(row => !["native-review","unresolved"].includes(row.category)));
-  const registry = JSON.parse(readFileSync(join(tooling, "../registry/components.json"), "utf8"));
+  const registry = JSON.parse(readFileSync(join(tooling, "../agent-index/components.json"), "utf8"));
   const eligible = new Set(rows.filter(row => row.category !== "desktop-only").map(row => row.id));
   items.push(...registry.items.filter(item => eligible.has(item.id)));
   names.push("geometry", ...new Set(items.map(item => item.package.split("/")[1]).filter(name => !names.includes(name))));

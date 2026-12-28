@@ -169,7 +169,7 @@ How width is measured:
 `tooling/app-identity/launcher-targets.json` is the record. Only `measured`
 targets are enforced. Every row below has a CI capture of the built example
 at 89579c9 unless it says otherwise; the images are in
-`docs/completion/evidence/t3-app-identity-20261112/` and the full artifacts
+`internal/completion/evidence/t3-app-identity-20261112/` and the full artifacts
 are `launcher-captures-*` on the runs named.
 
 | Target | Status | Font | Lines | Box | Run (89579c9) | Capture |
@@ -246,7 +246,7 @@ iPhone the "Probe" label sits over a bright band of wallpaper and reads
 63.3 pt; the iPad reading (32.5 pt) is the right one. The probe is the
 XCUITest host app, not part of the comparison.
 
-Evidence in `docs/completion/evidence/t3-app-identity-20261112/`, each at
+Evidence in `internal/completion/evidence/t3-app-identity-20261112/`, each at
 89579c9:
 
 - `ios26.5-iphone17-home-crop-89579c9.png`: "Tron", "Tron Lab" and
@@ -310,6 +310,6 @@ Android boxes came from. They show the old name, not the built app.
 ## Design record (§3.3 for the launcher icon and label surfaces)
 
 The §3.3 sequence, run with each skill loaded, is in
-[`completion/evidence/t3-app-identity-20261112/SKILLS-3.3.md`](completion/evidence/t3-app-identity-20261112/SKILLS-3.3.md).
+[`completion/evidence/t3-app-identity-20261112/SKILLS-3.3.md`](../internal/completion/evidence/t3-app-identity-20261112/SKILLS-3.3.md).
 User research there is desk notes, not sessions, and is marked not met. The
 Mobbin references are saved in the collection linked from that file.

@@ -165,8 +165,8 @@ if (isMainModule(import.meta.url)) {
   try {
     const docsPath = resolve(options["--documentation"] ?? join(root, "docs/library/documentation.json"));
     result = await validateReleaseReadiness({ version: options["--version"], requireLibrary: options["--require-library"] === true, artifacts: options["--artifacts"],
-      manifest: json(join(root, "docs/library/components.json")), review: json(join(root, "docs/completion/distribution-review.json")),
-      evidence: loadLibraryEvidence(resolve(options["--evidence"] ?? join(root, "docs/library/evidence.json"))),
+      manifest: json(join(root, "docs/library/components.json")), review: json(join(root, "internal/completion/distribution-review.json")),
+      evidence: loadLibraryEvidence(resolve(options["--evidence"] ?? join(root, "internal/library-evidence/evidence.json"))),
       documentation: existsSync(docsPath) ? json(docsPath) : undefined });
     console.log("Release readiness: " + result.status + " (" + result.channel + "); " + result.library.componentCount + " public component exports; owner labels " + result.library.ownerConfirmation + ". No approval status changed.");
   } catch (error) {

@@ -53,6 +53,8 @@ function nativeAdapter(platform) {
     }).outputText;
     runInNewContext(code, { Date, exports, require: name => {
       if (name.startsWith(".")) return load(new URL(name, url));
+      // The shared civil-date model is pure; load its real source.
+      if (name === "@nyc-tron/ui/components/forms/civil-date") return load(new URL("../../ui/src/components/forms/civil-date.ts", import.meta.url));
       if (name === "@expo/ui/community/datetime-picker") { required++; return { default: Picker }; }
       assert.ok(nodes[name], "unexpected runtime import " + name);
       return nodes[name];

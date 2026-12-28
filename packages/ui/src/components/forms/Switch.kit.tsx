@@ -13,6 +13,7 @@ import { themeMotion } from "@nyc-tron/core/theme";
 import { createSystemFlag } from "../feedback/progress-model.ts";
 import { useTronTheme } from "../theme/theme-context.ts";
 import { joinClasses } from "../styles.ts";
+import { createSystemFlag } from "../feedback/progress-model.ts";
 import { isModified, webKey } from "./choice-keys.ts";
 import {
   isKeyboardPress, keyRepeat, requireName, switchGeometry, toggleKeyAction, validateDuration,
@@ -22,12 +23,16 @@ import type { SwitchProps } from "./Switch.types.ts";
 export type { SwitchProps, SwitchSize } from "./Switch.types.ts";
 
 
-// The platform's reduce-motion setting (RN Web reads prefers-reduced-motion), shared by every kit Switch.
+// The platform's reduce-motion setting as an external store, read and
+// listened to only while a switch is mounted (RN Web reads prefers-reduced-motion).
 const reducedMotion=createSystemFlag(
   ()=>AccessibilityInfo.isReduceMotionEnabled?.(),
   receive=>AccessibilityInfo.addEventListener?.("reduceMotionChanged",receive),
 );
-const useReduceMotion=()=>useSyncExternalStore(reducedMotion.subscribe,reducedMotion.get,()=>false);
+/** Follows the platform's reduce-motion setting. No React state: a shared external store. */
+function useReduceMotion():boolean{
+  return useSyncExternalStore(reducedMotion.subscribe,reducedMotion.get,()=>false);
+}
 
 /**
  * On/off control that takes effect immediately (a setting, not a form field
@@ -50,6 +55,7 @@ export function Switch({
   const g=switchGeometry(size);
   const styled=!unstyled;
   const reduce=useReduceMotion();
+  // One animated value per mounted switch, kept in a ref rather than React state.
   const animRef=useRef<Animated.Value|null>(null);
   if(!animRef.current)animRef.current=new Animated.Value(value?1:0);
   const anim=animRef.current;

@@ -1,9 +1,11 @@
 import {useLayoutEffect,useRef,type ComponentRef,type ReactNode,type Ref} from "react";
-import {Platform,Pressable,useWindowDimensions,type PressableProps} from "react-native";
+import {Pressable,useWindowDimensions,type PressableProps} from "react-native";
 import {createStore,type StoreApi} from "zustand/vanilla";
 import {useStore} from "zustand";
 import {CommandPopover,type CommandMenuItem} from "../overlays/CommandPopover.tsx";
 import {hasUsableRegion,type Rect2D} from "../overlays/popover-position.ts";
+import {measurableView,measureWindowFrame} from "../overlays/window-frame.ts";
+import {isQtHost} from "../platform-host.ts";
 import {joinClasses} from "../styles.ts";
 import {shellKey} from "./shell-keys.ts";
 
@@ -59,18 +61,19 @@ export function MenuButton({
   const open=()=>{
     const p=committed.current;
     if(!p||p.off||p.scope!==editScope)return;
-    const node=ref.current as unknown as {measureInWindow?:(cb:(x:number,y:number,w:number,h:number)=>void)=>void}|null;
-    if(!node?.measureInWindow)return;
+    const view=measurableView(ref.current);
+    if(!view)return;
     const request=store.getState().request+1;store.setState({request});
-    node.measureInWindow((x,y,width,height)=>{
-      const next={scope:editScope,request,rect:{x,y,width,height}};
-      if(owns(next)&&[x,y,width,height].every(Number.isFinite)&&width>0&&height>0)store.setState({anchor:next});
-    });
+    measureWindowFrame(view,rect=>{
+      if(!rect)return;
+      const next={scope:editScope,request,rect};
+      if(owns(next))store.setState({anchor:next});
+    },{nonEmpty:true});
   };
   const shown=anchor?.scope===editScope&&!off?anchor:undefined;
   const wasOpen=useRef(false);
   useLayoutEffect(()=>{
-    if(wasOpen.current&&!shown&&(String(Platform.OS)==="qnx"||String(Platform.OS)==="marathon"))ref.current?.focus?.();
+    if(wasOpen.current&&!shown&&isQtHost())ref.current?.focus?.();
     wasOpen.current=shown!==undefined;
   },[shown]);
   return <>

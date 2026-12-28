@@ -2,13 +2,13 @@ import { Host, Picker } from "@expo/ui";
 import { Text, View } from "react-native";
 import { Select } from "@nyc-tron/ui/components/Select";
 import {
-  dropdownOptions, joinDropdownClasses, validateDropdownOptions, type NativeDropdownProps,
+  dropdownOptionLabel, dropdownOptions, joinDropdownClasses, validateDropdownOptions, type NativeDropdownProps,
 } from "./NativeDropdown.types.ts";
 export type {
   NativeDropdownProps, NativeDropdownOption, NativeDropdownGroup,
   NativeDropdownBaseProps, NativeDropdownOptionsChoice, NativeDropdownGroupsChoice,
 } from "./NativeDropdown.types.ts";
-export { validateDropdownOptions, dropdownOptions } from "./NativeDropdown.types.ts";
+export { validateDropdownOptions, dropdownOptions, dropdownOptionLabel } from "./NativeDropdown.types.ts";
 
 /**
  * Web (and default) presentation.
@@ -26,7 +26,12 @@ export { validateDropdownOptions, dropdownOptions } from "./NativeDropdown.types
  * label, value and change contract.
  *
  * iOS and Android use NativeDropdown.native.tsx, which labels the platform
- * picker itself.
+ * picker itself. A disabled option also uses the token Select.
+ *
+ * @deprecated Use `Select` from `@nyc-tron/expo-controls/Select`, the one
+ * dropdown contract: the same `label`, `value`, `onValueChange`, `options` and
+ * `groups`, plus `description` and `error`. On iOS and Android it renders the
+ * platform picker; elsewhere the token-styled Select.
  */
 export function NativeDropdown(props:NativeDropdownProps){
   const {
@@ -37,6 +42,8 @@ export function NativeDropdown(props:NativeDropdownProps){
   validateDropdownOptions(value,options);
   if(groups!==undefined)return <Select {...rest} style={style} className={className} label={label} value={value}
     groups={groups} disabled={disabled} testID={testID} onValueChange={onValueChange}/>;
+  if(options.some(option=>option.disabled))return <Select {...rest} style={style} className={className} label={label} value={value}
+    options={options} disabled={disabled} testID={testID} onValueChange={onValueChange}/>;
   return <View {...rest} style={style} role="group" aria-label={label}
     {...{className:joinDropdownClasses("w-full min-w-0 gap-1",className)}}>
     <Text aria-hidden {...{className:joinDropdownClasses("text-sm text-text",labelClassName)}}>{label}</Text>
@@ -44,7 +51,7 @@ export function NativeDropdown(props:NativeDropdownProps){
       <Picker selectedValue={value} appearance={appearance} accessibilityLabel={label}
         onValueChange={next=>{if(!disabled && next!==value)onValueChange(next);}}
         enabled={!disabled && options.length>0} testID={testID}>
-        {options.map(option=><Picker.Item key={option.value} label={option.label} value={option.value}/>)}
+        {options.map(option=><Picker.Item key={option.value} label={dropdownOptionLabel(option)} value={option.value}/>)}
       </Picker>
     </Host>
   </View>;

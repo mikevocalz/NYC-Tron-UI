@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
 import { Platform, Pressable, View, type PressableProps } from "react-native";
 import { joinClasses } from "./styles.ts";
+import { accessibilityStateForRole } from "./web-aria-state.ts";
 
 export type IconButtonVariant="primary"|"secondary"|"outline"|"ghost"|"danger";
 export interface IconButtonProps extends Omit<PressableProps,"children"|"disabled"|"style"> {
@@ -47,7 +48,8 @@ export function IconButton({
   const merged:PressableProps["style"]=typeof style==='function'?state=>[target,radius,style(state),targetSize===undefined?undefined:target]:[target,radius,style,targetSize===undefined?undefined:target];
   return <Pressable {...rest} style={merged}
     accessibilityRole="button" aria-label={ariaLabel} accessibilityLabel={ariaLabel} accessibilityHint={accessibilityHint}
-    accessibilityState={{...rest.accessibilityState,disabled,...(selected===undefined?{}:{selected})}}
+    // Web reads the toggle state from aria-pressed; native keeps the selected trait.
+    accessibilityState={accessibilityStateForRole(rest.role??"button",{...rest.accessibilityState,disabled,...(selected===undefined?{}:{selected})})}
     {...(Platform.OS==="web"&&selected!==undefined?{"aria-pressed":selected}:{})}
     disabled={disabled} onPress={onPress}
     {...{className:joinClasses("shrink-0 items-center justify-center",

@@ -12,6 +12,16 @@ const modules = {
   "react-native": {Pressable: "Pressable", View: "View", Text: "Text", ActivityIndicator: "ActivityIndicator", Platform, StyleSheet: {flatten}},
   "./styles.ts": {joinClasses: (...values) => values.filter(Boolean).join(" ")},
 };
+// Button maps its accessibility state through the real web role table.
+const load = (file, exportsObject = {}) => {
+  const url = new URL(file, import.meta.url);
+  const {outputText: code} = ts.transpileModule(readFileSync(url, "utf8"), {
+    compilerOptions: {module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2022, jsx: ts.JsxEmit.ReactJSX},
+  });
+  runInNewContext(code, {exports: exportsObject, require: name => modules[name]}, {filename: url.pathname});
+  return exportsObject;
+};
+modules["./web-aria-state.ts"] = load("../src/components/web-aria-state.ts");
 const path = new URL("../src/components/Button.tsx", import.meta.url);
 const {outputText} = ts.transpileModule(readFileSync(path, "utf8"), {
   compilerOptions: {module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2022, jsx: ts.JsxEmit.ReactJSX},

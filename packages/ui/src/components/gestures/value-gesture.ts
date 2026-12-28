@@ -1,3 +1,5 @@
+import {createGestureLifecycle} from "./gesture-lifecycle.ts";
+
 /** Callbacks for {@linkcode createValueGesture}. */
 export interface ValueGestureCallbacks<T> {
   /** Read on every transition, so a control disabled mid-drag cancels. */
@@ -25,33 +27,27 @@ export interface ValueGesture<T> {
  */
 export function createValueGesture<T>(callbacks:ValueGestureCallbacks<T>):ValueGesture<T>{
   let session:{start:T;current:T}|undefined;
-  const cancel=()=>{
-    if(!session)return;
-    const {start}=session;
-    session=undefined;
-    callbacks.preview(start);
-  };
-  return {
-    get active(){return session!==undefined;},
-    begin(start){
-      cancel();
-      if(callbacks.disabled())return;
-      session={start,current:start};
-    },
-    update(next){
-      if(!session)return;
-      if(callbacks.disabled()){cancel();return;}
-      if(callbacks.equals(next,session.current))return;
-      session.current=next;
+  const end=()=>{const ended=session!;session=undefined;return ended;};
+  const lifecycle=createGestureLifecycle<T,[start:T]>({
+    disabled:()=>callbacks.disabled(),
+    start:start=>{session={start,current:start};},
+    move:next=>{
+      if(callbacks.equals(next,session!.current))return;
+      session!.current=next;
       callbacks.preview(next);
     },
-    release(){
-      if(!session)return;
-      const {start,current}=session;
-      session=undefined;
-      if(callbacks.disabled()){callbacks.preview(start);return;}
+    commit:()=>{
+      const {start,current}=end();
       if(!callbacks.equals(start,current))callbacks.commit(current);
     },
-    cancel,
+    // Cancel, and a release after the control became disabled, restore the start value.
+    cancel:()=>callbacks.preview(end().start),
+  });
+  return {
+    get active(){return lifecycle.active;},
+    begin(start){lifecycle.begin(start);},
+    update(next){lifecycle.move(next);},
+    release(){lifecycle.release();},
+    cancel:lifecycle.cancel,
   };
 }

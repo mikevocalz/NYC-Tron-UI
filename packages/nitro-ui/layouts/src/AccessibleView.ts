@@ -27,7 +27,7 @@ declare module "nitro-ui-renderer" {
 
 /**
  * A NitroUI container with screen-reader semantics: label, role, selection,
- * hidden subtree and modal focus. The 0.3.0 renderer's `View` has none of these.
+ * hidden subtree and modal focus. The 0.7.0 renderer's `View` has none of these.
  */
 export const AccessibleView: React.ComponentType<AccessibleViewProps & React.RefAttributes<NativeAccessibleView>> = registerView("NYCTronAccessibleView", () => new NativeAccessibleView(), {
   ...viewPropsSetters,

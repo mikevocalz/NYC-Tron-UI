@@ -1,6 +1,6 @@
 {
   "format": 1,
-  "typescript": "5.9.3",
+  "typescript": "6.0.3",
   "packages": {
     "@nyc-tron/macos-appkit": {
       ".": [
@@ -499,11 +499,11 @@
       "references": [
         "@legendapp/spark-context-menu@0.0.11/src/index.ts#ContextMenuOptions",
         "@legendapp/spark-context-menu@0.0.11/src/index.ts#ContextMenuResult",
-        "typescript@5.9.3/lib/lib.es2015.iterable.d.ts#Promise",
-        "typescript@5.9.3/lib/lib.es2015.promise.d.ts#Promise",
-        "typescript@5.9.3/lib/lib.es2015.symbol.wellknown.d.ts#Promise",
-        "typescript@5.9.3/lib/lib.es2018.promise.d.ts#Promise",
-        "typescript@5.9.3/lib/lib.es5.d.ts#Promise"
+        "typescript@6.0.3/lib/lib.es2015.iterable.d.ts#Promise",
+        "typescript@6.0.3/lib/lib.es2015.promise.d.ts#Promise",
+        "typescript@6.0.3/lib/lib.es2015.symbol.wellknown.d.ts#Promise",
+        "typescript@6.0.3/lib/lib.es2018.promise.d.ts#Promise",
+        "typescript@6.0.3/lib/lib.es5.d.ts#Promise"
       ]
     },
     "@nyc-tron/macos-appkit/dist/drag-drop.d.ts#DragDropView": {
@@ -524,11 +524,11 @@
       "references": [
         "@legendapp/spark-native-menu@0.0.11/src/api.ts#Menu",
         "@legendapp/spark-native-menu@0.0.11/src/api.ts#MenuOptions",
-        "typescript@5.9.3/lib/lib.es2015.iterable.d.ts#Promise",
-        "typescript@5.9.3/lib/lib.es2015.promise.d.ts#Promise",
-        "typescript@5.9.3/lib/lib.es2015.symbol.wellknown.d.ts#Promise",
-        "typescript@5.9.3/lib/lib.es2018.promise.d.ts#Promise",
-        "typescript@5.9.3/lib/lib.es5.d.ts#Promise"
+        "typescript@6.0.3/lib/lib.es2015.iterable.d.ts#Promise",
+        "typescript@6.0.3/lib/lib.es2015.promise.d.ts#Promise",
+        "typescript@6.0.3/lib/lib.es2015.symbol.wellknown.d.ts#Promise",
+        "typescript@6.0.3/lib/lib.es2018.promise.d.ts#Promise",
+        "typescript@6.0.3/lib/lib.es5.d.ts#Promise"
       ]
     },
     "@nyc-tron/macos-appkit/dist/popover.d.ts#Popover": {
@@ -697,11 +697,11 @@
         "@nyc-tron/core@2.0.0/dist/window-chrome.d.ts#TitleBarInsets",
         "@nyc-tron/core@2.0.0/dist/window-chrome.d.ts#WindowChromeHost",
         "@nyc-tron/core@2.0.0/dist/window-chrome.d.ts#WindowZoomControl",
-        "typescript@5.9.3/lib/lib.es2015.iterable.d.ts#Promise",
-        "typescript@5.9.3/lib/lib.es2015.promise.d.ts#Promise",
-        "typescript@5.9.3/lib/lib.es2015.symbol.wellknown.d.ts#Promise",
-        "typescript@5.9.3/lib/lib.es2018.promise.d.ts#Promise",
-        "typescript@5.9.3/lib/lib.es5.d.ts#Promise"
+        "typescript@6.0.3/lib/lib.es2015.iterable.d.ts#Promise",
+        "typescript@6.0.3/lib/lib.es2015.promise.d.ts#Promise",
+        "typescript@6.0.3/lib/lib.es2015.symbol.wellknown.d.ts#Promise",
+        "typescript@6.0.3/lib/lib.es2018.promise.d.ts#Promise",
+        "typescript@6.0.3/lib/lib.es5.d.ts#Promise"
       ]
     },
     "@nyc-tron/macos-appkit/dist/window-chrome.d.ts#MacOSWindowChromeHostOptions": {
@@ -716,12 +716,12 @@
       ],
       "references": [
         "@legendapp/spark-desktop-windows@0.0.11/src/types.ts#WindowInfo",
-        "typescript@5.9.3/lib/lib.es2015.iterable.d.ts#Promise",
-        "typescript@5.9.3/lib/lib.es2015.promise.d.ts#Promise",
-        "typescript@5.9.3/lib/lib.es2015.symbol.wellknown.d.ts#Promise",
-        "typescript@5.9.3/lib/lib.es2018.promise.d.ts#Promise",
-        "typescript@5.9.3/lib/lib.es5.d.ts#Pick",
-        "typescript@5.9.3/lib/lib.es5.d.ts#Promise"
+        "typescript@6.0.3/lib/lib.es2015.iterable.d.ts#Promise",
+        "typescript@6.0.3/lib/lib.es2015.promise.d.ts#Promise",
+        "typescript@6.0.3/lib/lib.es2015.symbol.wellknown.d.ts#Promise",
+        "typescript@6.0.3/lib/lib.es2018.promise.d.ts#Promise",
+        "typescript@6.0.3/lib/lib.es5.d.ts#Pick",
+        "typescript@6.0.3/lib/lib.es5.d.ts#Promise"
       ]
     },
     "@nyc-tron/macos-appkit/dist/window-chrome.d.ts#createMacOSWindowChromeHost": {
@@ -771,11 +771,11 @@
         "export interface Registration {\n    remove(): Promise<void>;\n}"
       ],
       "references": [
-        "typescript@5.9.3/lib/lib.es2015.iterable.d.ts#Promise",
-        "typescript@5.9.3/lib/lib.es2015.promise.d.ts#Promise",
-        "typescript@5.9.3/lib/lib.es2015.symbol.wellknown.d.ts#Promise",
-        "typescript@5.9.3/lib/lib.es2018.promise.d.ts#Promise",
-        "typescript@5.9.3/lib/lib.es5.d.ts#Promise"
+        "typescript@6.0.3/lib/lib.es2015.iterable.d.ts#Promise",
+        "typescript@6.0.3/lib/lib.es2015.promise.d.ts#Promise",
+        "typescript@6.0.3/lib/lib.es2015.symbol.wellknown.d.ts#Promise",
+        "typescript@6.0.3/lib/lib.es2018.promise.d.ts#Promise",
+        "typescript@6.0.3/lib/lib.es5.d.ts#Promise"
       ]
     },
     "@nyc-tron/macos-appkit/dist/window-controller.d.ts#WindowController": {
@@ -784,7 +784,7 @@
       ],
       "references": [
         "@nyc-tron/macos-appkit/dist/window-controller.d.ts#createWindowController",
-        "typescript@5.9.3/lib/lib.es5.d.ts#ReturnType"
+        "typescript@6.0.3/lib/lib.es5.d.ts#ReturnType"
       ]
     },
     "@nyc-tron/macos-appkit/dist/window-controller.d.ts#WindowControllerOptions": {
@@ -792,11 +792,11 @@
         "export interface WindowControllerOptions {\n    beforeClose?: (windowId: string) => boolean | Promise<boolean>;\n    onError?: (error: unknown) => void;\n}"
       ],
       "references": [
-        "typescript@5.9.3/lib/lib.es2015.iterable.d.ts#Promise",
-        "typescript@5.9.3/lib/lib.es2015.promise.d.ts#Promise",
-        "typescript@5.9.3/lib/lib.es2015.symbol.wellknown.d.ts#Promise",
-        "typescript@5.9.3/lib/lib.es2018.promise.d.ts#Promise",
-        "typescript@5.9.3/lib/lib.es5.d.ts#Promise"
+        "typescript@6.0.3/lib/lib.es2015.iterable.d.ts#Promise",
+        "typescript@6.0.3/lib/lib.es2015.promise.d.ts#Promise",
+        "typescript@6.0.3/lib/lib.es2015.symbol.wellknown.d.ts#Promise",
+        "typescript@6.0.3/lib/lib.es2018.promise.d.ts#Promise",
+        "typescript@6.0.3/lib/lib.es5.d.ts#Promise"
       ]
     },
     "@nyc-tron/macos-appkit/dist/window-controller.d.ts#WindowTransport": {
@@ -812,11 +812,11 @@
         "@nyc-tron/macos-appkit/dist/window-controller.d.ts#HostDisplay",
         "@nyc-tron/macos-appkit/dist/window-controller.d.ts#HostWindowEvent",
         "@nyc-tron/macos-appkit/dist/window-controller.d.ts#Registration",
-        "typescript@5.9.3/lib/lib.es2015.iterable.d.ts#Promise",
-        "typescript@5.9.3/lib/lib.es2015.promise.d.ts#Promise",
-        "typescript@5.9.3/lib/lib.es2015.symbol.wellknown.d.ts#Promise",
-        "typescript@5.9.3/lib/lib.es2018.promise.d.ts#Promise",
-        "typescript@5.9.3/lib/lib.es5.d.ts#Promise"
+        "typescript@6.0.3/lib/lib.es2015.iterable.d.ts#Promise",
+        "typescript@6.0.3/lib/lib.es2015.promise.d.ts#Promise",
+        "typescript@6.0.3/lib/lib.es2015.symbol.wellknown.d.ts#Promise",
+        "typescript@6.0.3/lib/lib.es2018.promise.d.ts#Promise",
+        "typescript@6.0.3/lib/lib.es5.d.ts#Promise"
       ]
     },
     "@nyc-tron/macos-appkit/dist/window-controller.d.ts#createWindowController": {
@@ -835,11 +835,11 @@
         "@nyc-tron/core@2.0.0/dist/window-lifecycle.d.ts#WindowRegistryState",
         "@nyc-tron/macos-appkit/dist/window-controller.d.ts#WindowControllerOptions",
         "@nyc-tron/macos-appkit/dist/window-controller.d.ts#WindowTransport",
-        "typescript@5.9.3/lib/lib.es2015.iterable.d.ts#Promise",
-        "typescript@5.9.3/lib/lib.es2015.promise.d.ts#Promise",
-        "typescript@5.9.3/lib/lib.es2015.symbol.wellknown.d.ts#Promise",
-        "typescript@5.9.3/lib/lib.es2018.promise.d.ts#Promise",
-        "typescript@5.9.3/lib/lib.es5.d.ts#Promise"
+        "typescript@6.0.3/lib/lib.es2015.iterable.d.ts#Promise",
+        "typescript@6.0.3/lib/lib.es2015.promise.d.ts#Promise",
+        "typescript@6.0.3/lib/lib.es2015.symbol.wellknown.d.ts#Promise",
+        "typescript@6.0.3/lib/lib.es2018.promise.d.ts#Promise",
+        "typescript@6.0.3/lib/lib.es5.d.ts#Promise"
       ]
     },
     "@nyc-tron/macos-appkit/dist/window-controller.d.ts#toSharedBounds": {
@@ -898,11 +898,11 @@
         "@nyc-tron/core@2.0.0/dist/window-lifecycle.d.ts#WindowRecord",
         "@nyc-tron/core@2.0.0/dist/window-lifecycle.d.ts#WindowRegistryState",
         "@nyc-tron/macos-appkit/dist/window-controller.d.ts#WindowControllerOptions",
-        "typescript@5.9.3/lib/lib.es2015.iterable.d.ts#Promise",
-        "typescript@5.9.3/lib/lib.es2015.promise.d.ts#Promise",
-        "typescript@5.9.3/lib/lib.es2015.symbol.wellknown.d.ts#Promise",
-        "typescript@5.9.3/lib/lib.es2018.promise.d.ts#Promise",
-        "typescript@5.9.3/lib/lib.es5.d.ts#Promise"
+        "typescript@6.0.3/lib/lib.es2015.iterable.d.ts#Promise",
+        "typescript@6.0.3/lib/lib.es2015.promise.d.ts#Promise",
+        "typescript@6.0.3/lib/lib.es2015.symbol.wellknown.d.ts#Promise",
+        "typescript@6.0.3/lib/lib.es2018.promise.d.ts#Promise",
+        "typescript@6.0.3/lib/lib.es5.d.ts#Promise"
       ]
     }
   },
@@ -1383,63 +1383,63 @@
         "export interface ViewProps extends ViewPropsAndroid, ViewPropsIOS, GestureResponderHandlers, Touchable, PointerEvents, AccessibilityProps {\n    children?: React.ReactNode | undefined;\n    hitSlop?: null | Insets | number | undefined;\n    id?: string | undefined;\n    needsOffscreenAlphaCompositing?: boolean | undefined;\n    onLayout?: ((event: LayoutChangeEvent) => void) | undefined;\n    pointerEvents?: 'box-none' | 'none' | 'box-only' | 'auto' | undefined;\n    removeClippedSubviews?: boolean | undefined;\n    style?: StyleProp<ViewStyle> | undefined;\n    testID?: string | undefined;\n    nativeID?: string | undefined;\n    collapsable?: boolean | undefined;\n    collapsableChildren?: boolean | undefined;\n}"
       ]
     },
-    "typescript@5.9.3/lib/lib.es2015.iterable.d.ts#Promise": {
+    "typescript@6.0.3/lib/lib.es2015.iterable.d.ts#Promise": {
       "package": "typescript",
-      "version": "5.9.3",
+      "version": "6.0.3",
       "file": "lib/lib.es2015.iterable.d.ts",
       "symbol": "Promise",
       "signatures": [
         "interface Promise<T> {\n}"
       ]
     },
-    "typescript@5.9.3/lib/lib.es2015.promise.d.ts#Promise": {
+    "typescript@6.0.3/lib/lib.es2015.promise.d.ts#Promise": {
       "package": "typescript",
-      "version": "5.9.3",
+      "version": "6.0.3",
       "file": "lib/lib.es2015.promise.d.ts",
       "symbol": "Promise",
       "signatures": [
         "Promise: PromiseConstructor"
       ]
     },
-    "typescript@5.9.3/lib/lib.es2015.symbol.wellknown.d.ts#Promise": {
+    "typescript@6.0.3/lib/lib.es2015.symbol.wellknown.d.ts#Promise": {
       "package": "typescript",
-      "version": "5.9.3",
+      "version": "6.0.3",
       "file": "lib/lib.es2015.symbol.wellknown.d.ts",
       "symbol": "Promise",
       "signatures": [
         "interface Promise<T> {\n    readonly [Symbol.toStringTag]: string;\n}"
       ]
     },
-    "typescript@5.9.3/lib/lib.es2018.promise.d.ts#Promise": {
+    "typescript@6.0.3/lib/lib.es2018.promise.d.ts#Promise": {
       "package": "typescript",
-      "version": "5.9.3",
+      "version": "6.0.3",
       "file": "lib/lib.es2018.promise.d.ts",
       "symbol": "Promise",
       "signatures": [
         "interface Promise<T> {\n    finally(onfinally?: (() => void) | undefined | null): Promise<T>;\n}"
       ]
     },
-    "typescript@5.9.3/lib/lib.es5.d.ts#Pick": {
+    "typescript@6.0.3/lib/lib.es5.d.ts#Pick": {
       "package": "typescript",
-      "version": "5.9.3",
+      "version": "6.0.3",
       "file": "lib/lib.es5.d.ts",
       "symbol": "Pick",
       "signatures": [
         "type Pick<T, K extends keyof T> = {\n    [P in K]: T[P];\n};"
       ]
     },
-    "typescript@5.9.3/lib/lib.es5.d.ts#Promise": {
+    "typescript@6.0.3/lib/lib.es5.d.ts#Promise": {
       "package": "typescript",
-      "version": "5.9.3",
+      "version": "6.0.3",
       "file": "lib/lib.es5.d.ts",
       "symbol": "Promise",
       "signatures": [
         "interface Promise<T> {\n    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): Promise<TResult1 | TResult2>;\n    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): Promise<T | TResult>;\n}"
       ]
     },
-    "typescript@5.9.3/lib/lib.es5.d.ts#ReturnType": {
+    "typescript@6.0.3/lib/lib.es5.d.ts#ReturnType": {
       "package": "typescript",
-      "version": "5.9.3",
+      "version": "6.0.3",
       "file": "lib/lib.es5.d.ts",
       "symbol": "ReturnType",
       "signatures": [

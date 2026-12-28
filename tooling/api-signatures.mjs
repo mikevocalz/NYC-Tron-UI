@@ -18,8 +18,9 @@ if (compilerRoot !== root && !existsSync(join(compilerRoot, "node_modules/typesc
 }
 // TypeScript 7 ships the native compiler with no JavaScript compiler API, so the
 // workspace reads declarations through Microsoft's TypeScript 6 API package.
-// An isolated consumer root keeps its own pinned TypeScript (5.9.3 for the
-// desktop lanes), which still exposes the API under the "typescript" name.
+// An isolated root uses its own "typescript" while that still has the API
+// (6.0.3 in the Spark lane), and otherwise its own @typescript/typescript6
+// (the RNW lane, which compiles with TypeScript 7).
 const compilerRequire = createRequire(join(compilerRoot, "package.json"));
 const installed = compilerRequire("typescript");
 const ts = typeof installed.createProgram === "function" ? installed : compilerRequire("@typescript/typescript6");

@@ -10,6 +10,7 @@ export interface ErrorMessageProps extends Omit<ViewProps,"children"> {
    * Accepted so Forge's `surface="night"` call sites compile unchanged. It does
    * not pick colors: the danger token resolves from the nearest scheme scope,
    * so a message inside `NightScope` already takes the dark value.
+   * @deprecated No effect. Wrap the message in `NightScope` for dark colors; drop the prop.
    */
   surface?:"page"|"night";
   className?:string;

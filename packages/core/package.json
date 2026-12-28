@@ -90,6 +90,11 @@
       "types": "./dist/window-chrome.d.ts",
       "react-native": "./dist/window-chrome.js",
       "default": "./dist/window-chrome.js"
+    },
+    "./binding-registry": {
+      "types": "./dist/binding-registry.d.ts",
+      "react-native": "./dist/binding-registry.js",
+      "default": "./dist/binding-registry.js"
     }
   },
   "scripts": {

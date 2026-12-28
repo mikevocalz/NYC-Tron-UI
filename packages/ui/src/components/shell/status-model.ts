@@ -1,3 +1,4 @@
+import {wholePercent} from "../feedback/progress-model.ts";
 /**
  * What the document is doing right now, as shown by {@linkcode StatusBar}.
  * Each state carries only the facts that state has.
@@ -69,5 +70,5 @@ export function activityAnnouncement(activity:StatusActivity):string{
 export function progressPercent(progress:number|undefined):number|undefined{
   if(progress===undefined)return undefined;
   if(!Number.isFinite(progress)||progress<0||progress>1)throw new RangeError("Invalid render progress");
-  return Math.round(progress*100);
+  return wholePercent(progress);
 }

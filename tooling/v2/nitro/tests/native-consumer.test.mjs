@@ -28,7 +28,7 @@ test("the manifest installs the tarballs and forces every Nitro package to the c
     assert.equal(manifest.overrides[name], "$" + name);
     assert.equal(manifest.dependencies[name] ?? manifest.devDependencies[name], NITRO_V1);
   }
-  assert.equal(manifest.dependencies.expo, "59.0.0");
+  assert.equal(manifest.dependencies.expo, "59.0.5");
   assert.equal(manifest.dependencies["react-native"], "0.89.1");
   assert.equal(NITRO_V1, "1.0.0-nightly.145.g8bde43445887");
   assert.equal(manifest.scripts.postinstall, "patch-package");

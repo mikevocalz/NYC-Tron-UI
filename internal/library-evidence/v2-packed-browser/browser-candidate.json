@@ -1,0 +1,84 @@
+{
+  "schemaVersion": 1,
+  "sourceCommit": "c0b42710c19b731b58271983d727d26dd41b77a2",
+  "sourceDirty": false,
+  "archives": [
+    {
+      "package": "@nyc-tron/core",
+      "filename": "nyc-tron-core-2.0.0-rc.1.tgz",
+      "version": "2.0.0-rc.1",
+      "sha256": "53770fa62410db68f47d26da9cac5cf5ad97672732f5b7d440180ed118fd299f",
+      "integrity": "sha512-mqgeWCVm0/G3C3zMkO+ylW9cRmkwlzV7iFaeOcVi1OQQGKljXWqFMzDE0IIrAgTJV0LrGzcZZnTq2F9zR7kxbw=="
+    },
+    {
+      "package": "@nyc-tron/ui",
+      "filename": "nyc-tron-ui-2.0.0-rc.1.tgz",
+      "version": "2.0.0-rc.1",
+      "sha256": "cebf965c3dcb4bfb6902307b07751f0320d0e88a24ba303bfe92fa04c18a2485",
+      "integrity": "sha512-RZ+ivWt8M26auRI37wVHXhBmJY+rwSZte5o3toYa1XDJ7/awJINZHhbIXsuZQ1cJHGsETnI9yYgwDR4Rp/nzhQ=="
+    },
+    {
+      "package": "@nyc-tron/expo-controls",
+      "filename": "nyc-tron-expo-controls-2.0.0-rc.1.tgz",
+      "version": "2.0.0-rc.1",
+      "sha256": "72dc6f3821f8aa0f8b133a1aeca55ef420eeda52e913fafd8341d985f2a40585",
+      "integrity": "sha512-3366z1pSDkqS5D65gKnAi7QMFrojSs+Xhg7H3HpJ9jpHht6pWhagpbc98v5T4osFkWjJ2WLp4I4iNwfloWEZ+Q=="
+    },
+    {
+      "package": "@nyc-tron/icons",
+      "filename": "nyc-tron-icons-2.0.0-rc.1.tgz",
+      "version": "2.0.0-rc.1",
+      "sha256": "37ab19565582ba13875d4fd9924feb690330cee1fbaba67a650c37257adb2fec",
+      "integrity": "sha512-PvnDd5g6FJqxsaC0sR9L109vkeBhtWgHmIjjDM145Mube6X8JP0ZgoIYiLHVpxFPufi+zrVQOCm+SNBMa908Xg=="
+    },
+    {
+      "package": "@nyc-tron/native-charts",
+      "filename": "nyc-tron-native-charts-2.0.0-rc.1.tgz",
+      "version": "2.0.0-rc.1",
+      "sha256": "db828aab19bb8d2548a0c382e36f08860061a653f702c5faaaff3c9be45daa1b",
+      "integrity": "sha512-sm/z77UtZH/Km1fafx/5o5Da/Mj1VVf3jjPI9SNeszhXQfuP9kfceXUp2hEyUotufQM46OA1NZEnZNENkXNKKw=="
+    },
+    {
+      "package": "@nyc-tron/native-controls",
+      "filename": "nyc-tron-native-controls-2.0.0-rc.1.tgz",
+      "version": "2.0.0-rc.1",
+      "sha256": "62839ef0222e5f4c1fe3ef41f54f2fa11baf45dd866a9877c82305a1e8dbe6a7",
+      "integrity": "sha512-ppR/hshhEGcast54Jguc0UZ4KzMqIrYT6Jjk802QMVP7Jw9jii8jNyyOfOnT6sM7rYnp63c3yFVHICLuzRMe2Q=="
+    },
+    {
+      "package": "@nyc-tron/native-navigation",
+      "filename": "nyc-tron-native-navigation-2.0.0-rc.1.tgz",
+      "version": "2.0.0-rc.1",
+      "sha256": "bdf6bb57f9b594cd0b7775c3e796fbb3b647d97e9ab479edc182e33e3b77e4e8",
+      "integrity": "sha512-XVl3rBhwJL1nc/EMa+5hfbh8iXfT2jw1UP9p0mIRvDkGv3tP6eEcLO+km+TMVwcn4dRzxeGRbYyQTvbbE0m5OA=="
+    },
+    {
+      "package": "@nyc-tron/panes",
+      "filename": "nyc-tron-panes-2.0.0-rc.1.tgz",
+      "version": "2.0.0-rc.1",
+      "sha256": "101140609485183e66103d8a52e11d108caaaab5c8b8bdfe4c4bf70e876a4075",
+      "integrity": "sha512-IC/V5f0wrxUvW5+5b787oKKN5iAshni39xAV/+Hmu6qu30bmqOs43QHr5qAbs6nJ264Jttx3XERzilkkZwV7fQ=="
+    },
+    {
+      "package": "@nyc-tron/reserved-regions",
+      "filename": "nyc-tron-reserved-regions-2.0.0-rc.1.tgz",
+      "version": "2.0.0-rc.1",
+      "sha256": "e9111a76b2fedb0a1eba67c200758327e23dbcba4de7d2ebf2d4cc430a970bf1",
+      "integrity": "sha512-7H3iWsmZbbmxBHPdckr+0inKyuPeY0Fakp4x1jTBNyxHnJ0N9lsLLSYsfM4eTQ7946vSq5IYyezgG7HUO+RTpg=="
+    },
+    {
+      "package": "@nyc-tron/spatial",
+      "filename": "nyc-tron-spatial-2.0.0-rc.1.tgz",
+      "version": "2.0.0-rc.1",
+      "sha256": "c11ae0880e8a624c52a6c9d8e9386e4abbfd0e0d602bcc89319088e1402c7276",
+      "integrity": "sha512-GczavZFMJ+40gN3FNvb3lxvd+ZsP8F1KiWjlsxQ7FExZQnU4rfpo5IgnR55uxIa+rZhbvHOqwNAw1UCRXZCAlw=="
+    }
+  ],
+  "installCommand": [
+    "npm",
+    "install",
+    "--allow-remote=all",
+    "--no-audit",
+    "--no-fund"
+  ]
+}

@@ -1,4 +1,4 @@
-// Screen-reader semantics for a NitroUI container. The NitroUI 0.3.0
+// Screen-reader semantics for a NitroUI container. The NitroUI 0.7.0
 // renderer's View sets no UIKit accessibility properties, so panes, tabs and
 // rail items need this to be labelled, selectable and hidden when covered.
 internal import NitroModules

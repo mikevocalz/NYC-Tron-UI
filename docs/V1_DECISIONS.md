@@ -41,20 +41,20 @@ their accompanying license texts. The pack gate verifies declared notices and
 license files are actually present in the produced archives. Exact is a design
 reference; its Contract/Rust runtime is not copied into NYC-Tron.
 
-`@nyc-tron/platform-services` imports unmodified `mediabunny` 1.65.2 under
+`@nyc-tron/platform-services` imports unmodified `mediabunny` 1.66.8 under
 MPL-2.0. Its package contains the license and a source-availability statement
 with the exact npm archive, upstream commit, and integrity value. See
 [the dependency notice](../packages/platform-services/THIRD_PARTY.md) and
-[release evidence](completion/reports/V1-RELEASE-GATES.md#licensing-and-distribution-review).
+[release evidence](../internal/completion/reports/V1-RELEASE-GATES.md#licensing-and-distribution-review).
 These are verifiable packaging facts. They do not establish an owner distribution
 sign-off. The previously required owner distribution review is tracked in
-[distribution-review.json](completion/distribution-review.json) and remains
+[distribution-review.json](../internal/completion/distribution-review.json) and remains
 `pending`. Stable publication checks an actual comment by the repository owner
 through GitHub's API, approving the exact version and SHA-256 of the produced
 sixteen-archive `SHA256SUMS`. Changing a local status field cannot satisfy this
 gate. The archives are retained as a CI artifact before the check, so they can
 be reviewed even when stable publication is blocked. The
-[release evidence report](completion/reports/V1-RELEASE-GATES.md#stable-publication-gate)
+[release evidence report](../internal/completion/reports/V1-RELEASE-GATES.md#stable-publication-gate)
 documents the record and approval statement; none is submitted or inferred here.
 
 ## D3. Scope: finish the complete component program with its proper owners
@@ -76,7 +76,7 @@ The twelve rows below are active work, rather than outside-scope deferrals:
 
 The complete per-row mapping, pinned external implementations, and remaining
 platform evidence belong in
-[V1-PLATFORM-CLOSURE.md](completion/reports/V1-PLATFORM-CLOSURE.md). Engine code
+[V1-PLATFORM-CLOSURE.md](../internal/completion/reports/V1-PLATFORM-CLOSURE.md). Engine code
 is not copied into the UI package to change an implementation count. The
 canonical ledger is not rewritten by a release summary.
 
@@ -109,7 +109,7 @@ readiness.
 | Documentation and distribution | Accurate candidate/support status, bundled licenses/notices, migration instructions, verified archive contents, and the recorded owner distribution review |
 
 Commands, observed results and commit-specific CI links are in
-[V1-RELEASE-GATES.md](completion/reports/V1-RELEASE-GATES.md). A green run on an
+[V1-RELEASE-GATES.md](../internal/completion/reports/V1-RELEASE-GATES.md). A green run on an
 earlier commit is evidence for that commit, not approval for a later candidate.
 
 ## D5. Desktop component scope (gate T4)
@@ -251,8 +251,8 @@ not apply to it. The release inventory is therefore sixteen archives: fourteen
 workspace archives and the two desktop archives. D1 and D2 are updated to say
 so. `tooling/release-readiness.mjs`, `tooling/pack-release.mjs`,
 `tooling/verify-packages.mjs`, `release.yml` and their tests already expect
-sixteen. The historical reports under `docs/completion/reports/` and
-`docs/completion/baseline-roster.tsv` still say fifteen; they are dated records
+sixteen. The historical reports under `internal/completion/reports/` and
+`internal/completion/baseline-roster.tsv` still say fifteen; they are dated records
 and are left as written.
 
 ## D9. Standalone UI library v1
@@ -282,9 +282,9 @@ Implementation is staged: T2 adds the library manifest; F1 reconciles the
 program; T4/F2 hand it to Forge without changing acceptance statuses; T3 changes
 the stable validator in its own reviewed pull request after T2/T4 merge; T5
 adds component docs, installation/theming guides, a kitchen-sink app, changelog,
-versioning policy and contributor guide. Until the separate tooling change,
-`tooling/release-readiness.mjs` still applies the superseded program check.
-This docs-only decision does not make that check pass.
+versioning policy and contributor guide. That tooling change has since landed:
+`tooling/release-readiness.mjs` now runs the library gate from
+`tooling/library-readiness.mjs` in place of the superseded program check.
 
 D1's GitHub Release tarball distribution and D2's owner approval rule remain:
 the owner's own GitHub comment must approve the exact version and SHA-256 of
@@ -356,7 +356,7 @@ subpaths disappears.
 
 Dated records keep what they measured. `docs/desktop-support.json` (D5, the
 rc.1 archive), `docs/qt/component-coverage.*` (revision `5a1ea4db`) and
-everything under `docs/completion/` still name the old forge paths. They are
+everything under `internal/completion/` still name the old forge paths. They are
 not rewritten.
 
 The change is breaking for anyone who imported a `components/forge/*` subpath.

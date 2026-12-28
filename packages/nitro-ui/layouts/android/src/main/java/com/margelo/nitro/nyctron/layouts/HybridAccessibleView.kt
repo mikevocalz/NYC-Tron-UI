@@ -9,7 +9,7 @@ import com.margelo.nitro.renderer.ViewOperations
 import com.margelo.nitro.renderer.ViewState
 
 /**
- * Screen-reader semantics for a NitroUI container. The NitroUI 0.3.0
+ * Screen-reader semantics for a NitroUI container. The NitroUI 0.7.0
  * renderer's View sets no content description, role or importance, so panes,
  * tabs and rail items need this to be labelled, selectable and hidden when
  * covered. `accessibilityViewIsModal` and the escape gesture are iOS

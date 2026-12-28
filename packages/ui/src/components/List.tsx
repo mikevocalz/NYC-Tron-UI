@@ -1,6 +1,7 @@
 import { Children, isValidElement, type ReactNode } from "react";
 import { Platform, Pressable, Text, View, type ViewProps } from "react-native";
 import { joinClasses } from "./styles.ts";
+import { accessibilityStateForRole } from "./web-aria-state.ts";
 
 export interface ListProps extends Omit<ViewProps,"children"|"role"> {
   children?:ReactNode;
@@ -70,13 +71,21 @@ export function ListItem({
   </>;
   const layout=joinClasses("min-h-11 w-full flex-row items-center gap-3",
     styled&&"px-3 py-2.5",styled&&selected&&"bg-primary/10 forced-colors:border-2 forced-colors:border-[Highlight]",className);
+  // ARIA allows aria-selected only on options, rows, cells, tabs and tree
+  // items, so a web row without one of those roles is marked aria-current.
+  const rowState=selected===undefined?undefined:accessibilityStateForRole(rest.accessibilityRole,{selected});
   if(!onPress)return <View {...rest} {...{className:layout}}
-    {...(selected===undefined?{}:{accessibilityState:{selected}})}>{body}</View>;
-  const label=typeof children==="string"||typeof children==="number"
+    {...(rowState===undefined?{}:{accessibilityState:rowState,
+      ...(rowState.selected===undefined?{"aria-current":selected?"true" as const:undefined}:{})})}>{body}</View>;
+  // Native screen readers hear "Title, supporting text". On the web the row is
+  // named from its own text instead (WCAG 2.5.3 Label in Name): the title and
+  // supporting lines are separate blocks, so a comma-joined aria-label never
+  // contains the visible text as checkers and speech input read it.
+  const label=Platform.OS!=="web"&&(typeof children==="string"||typeof children==="number")
     ?[String(children),supportingText].filter(Boolean).join(", "):undefined;
   return <Pressable {...rest} accessibilityRole="button" accessibilityLabel={label}
     accessibilityHint={accessibilityHint} disabled={disabled} onPress={onPress}
-    accessibilityState={{disabled,...(selected===undefined?{}:{selected})}}
+    accessibilityState={accessibilityStateForRole("button",{disabled,...(selected===undefined?{}:{selected})})}
     {...(Platform.OS==="web"&&selected!==undefined?{"aria-current":selected?"true":undefined}:{})}
     {...{className:joinClasses(layout,
       styled&&"focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-focus active:opacity-80 motion-reduce:transition-none",

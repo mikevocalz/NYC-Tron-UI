@@ -16,22 +16,10 @@ type Master = PanePlanInput["master"];
 type Detail = PanePlanInput["detail"];
 type Inspector = NonNullable<PanePlanInput["inspector"]>;
 
-/** Pane names read by screen readers and the close buttons. The app supplies translations. */
-export interface PaneHostLabels {
-  readonly master: string;
-  readonly detail: string;
-  readonly inspector: string;
-  readonly closeMaster: string;
-  readonly closeInspector: string;
-}
-
-export const DEFAULT_PANE_HOST_LABELS: PaneHostLabels = Object.freeze({
-  master: "Master pane",
-  detail: "Detail pane",
-  inspector: "Inspector pane",
-  closeMaster: "Close master pane",
-  closeInspector: "Close inspector",
-});
+// Pane names read by screen readers and the close buttons. The app supplies
+// translations. Defined in @nyc-tron/core/pane-plan, shared with @nyc-tron/panes.
+import { DEFAULT_PANE_HOST_LABELS, type PaneHostLabels } from "@nyc-tron/core/pane-plan";
+export { DEFAULT_PANE_HOST_LABELS, type PaneHostLabels };
 
 export interface AdaptivePaneHostProps {
   /** Master/Detail/Inspector are stable React children, not route owners. */

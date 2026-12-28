@@ -68,9 +68,9 @@ export function TextFieldFixture({ store }: Props) {
   const setErrorDraft = useStore(store, state => state.setErrorDraft);
   return <Section title="TextField" detail="Labels, helper text and errors remain visible. The draft survives layout changes.">
     <Card><View {...classes('gap-5')}>
-      <TextField id="kitchen-name" testID="field-editable" label="Project name" value={draft} onChangeText={setDraft} placeholder="Name your project" helperText="Try entering a name, then change the shell's layout below." />
-      <TextField id="kitchen-error" testID="field-error" label="Name with validation" value={errorDraft} onChangeText={setErrorDraft} placeholder="Project name" errorText={errorDraft.trim() ? undefined : 'Enter a project name before continuing.'} helperText="The error clears when this field has a value." />
-      <TextField id="kitchen-disabled" testID="field-disabled" label="Read-only name" value="Reference project" editable={false} helperText="This example cannot be edited." />
+      <TextField id="kitchen-name" testID="field-editable" label="Project name" value={draft} onChangeText={setDraft} placeholder="Name your project" description="Try entering a name, then change the shell's layout below." />
+      <TextField id="kitchen-error" testID="field-error" label="Name with validation" value={errorDraft} onChangeText={setErrorDraft} placeholder="Project name" error={errorDraft.trim() ? undefined : 'Enter a project name before continuing.'} description="The error clears when this field has a value." />
+      <TextField id="kitchen-disabled" testID="field-disabled" label="Read-only name" value="Reference project" editable={false} description="This example cannot be edited." />
       <Text testID="draft-result" {...classes('text-base text-text-muted')}>{draft ? `Draft: ${draft}` : 'No draft yet. Enter a project name above.'}</Text>
     </View></Card>
   </Section>;

@@ -20,6 +20,20 @@ export interface TriggerAnchor{
 type AnchorState={anchor:Rect2D|undefined;measured:boolean};
 
 /**
+ * The trigger's frame read in place, for RN web where the ref is a DOM
+ * element. RN web's `measureInWindow` reads the same rect but answers from a
+ * timer, which leaves the popover unmounted and focus on the trigger for a
+ * moment after open: a key typed in that gap reaches the trigger instead of
+ * the menu. Hosts without a DOM return `undefined` and measure asynchronously.
+ */
+function domFrame(node:unknown):Rect2D|undefined{
+  const element=node as {nodeType?:number;getBoundingClientRect?:()=>{left:number;top:number;width:number;height:number}}|null;
+  if(!element||element.nodeType!==1||typeof element.getBoundingClientRect!=="function")return undefined;
+  const {left,top,width,height}=element.getBoundingClientRect();
+  return [left,top,width,height].every(Number.isFinite)&&width>=0&&height>=0?{x:left,y:top,width,height}:undefined;
+}
+
+/**
  * Measures the trigger each time a popover opens, so trigger-based popovers
  * never ask the app for a rect. A moved or resized trigger is measured again
  * on the next open.
@@ -36,6 +50,9 @@ export function useTriggerAnchor(open:boolean,scope?:string,layoutRevision?:stri
   useLayoutEffect(()=>{
     const fresh=!session.current.open||session.current.scope!==scope;session.current={open,scope};
     if(!open){store.setState({measured:false});return;}
+    // Set inside the layout effect, so the popover mounts and takes focus in the task that opened it.
+    const now=domFrame(ref.current);
+    if(now){store.setState({anchor:now,measured:true});return;}
     if(fresh)store.setState({measured:false});
     let live=true;
     void measureAnchor(ref.current).then(next=>{

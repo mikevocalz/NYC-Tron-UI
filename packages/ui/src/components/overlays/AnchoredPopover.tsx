@@ -5,6 +5,7 @@ import {overlayStops} from "./overlay-stops.ts";
 import {TABBABLE_SELECTOR} from "./dialog-model.ts";
 import {cycleFocusIndex} from "./focus-cycle.ts";
 import {useRestoreFocus} from "./focus-restore.ts";
+import {closeOnEscapeRelease} from "./escape-key.ts";
 import {useTriggerAnchor} from "./useTriggerAnchor.ts";
 import {windowRegions} from "./measure-anchor.ts";
 import {isTriggerPopover,popoverTriggerState,renderPopoverTrigger,type PopoverBaseProps,type PopoverProps,type PopoverTriggerProps} from "./anchored-popover-types.ts";
@@ -51,13 +52,13 @@ function PopoverSurface({scope="popover",open,onOpenChange,anchor,usableRegions,
   const focusFirst=()=>{if(open&&committed.current?.token===token&&committed.current.available)(stops()[0]??node())?.focus?.();};
   const onKeyDown=(event:KeyEvent)=>{
     if(!open||(committed.current?.token!==token||!committed.current?.available))return;
-    const data=(event.nativeEvent??event) as unknown as {key:string;shiftKey?:boolean};
-    // React portals bubble through JSX parents. Only the active browser
-    // Modal handles Escape on keyup, so one key cannot close two overlays.
+    const data=(event.nativeEvent??event) as unknown as {key:string;shiftKey?:boolean;repeat?:boolean};
+    // React portals bubble through JSX parents. Only the popover that holds
+    // focus closes, so one key cannot close two overlays.
     if(Platform.OS==="web"&&!node()?.contains(event.target as unknown as Node))return;
     if(data.key==="Escape"){
-      event.preventDefault?.();event.stopPropagation?.();
-      if(Platform.OS!=="web")close();
+      if(Platform.OS==="web")closeOnEscapeRelease(event,data,close);
+      else{event.preventDefault?.();event.stopPropagation?.();close();}
       return;
     }
     // Native hosts own their Tab chain. DOM traversal must never trap a Qt

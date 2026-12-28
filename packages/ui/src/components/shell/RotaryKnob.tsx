@@ -1,14 +1,12 @@
-import {useLayoutEffect,useRef,type ComponentRef} from "react";
+import {useRef} from "react";
 import {Platform,Pressable,Text,View,type ViewProps} from "react-native";
-import {createStore,type StoreApi} from "zustand/vanilla";
 import {useStore} from "zustand";
 import {assertRange,formatStepValue,stepDecimalPlaces,type RangeConfig} from "./precision.ts";
-import {createDragController,type DragController} from "../gestures/drag-controller.ts";
 import type {DragPoint,DragTransport} from "../gestures/drag-transport.ts";
 import {PanResponderDrag} from "../gestures/PanResponderDrag.tsx";
 import {joinClasses} from "../styles.ts";
-import {shellKey} from "./shell-keys.ts";
-import {angleAround,applySliderKey,knobAngle,sliderKeyAction,valueFromAngle,valueFromDrag} from "./slider-model.ts";
+import {angleAround,applySliderKey,knobAngle,valueFromAngle,valueFromDrag} from "./slider-model.ts";
+import {useScopedValueDrag} from "./useScopedValueDrag.ts";
 import {UnitInput} from "./UnitInput.tsx";
 import type {UnitContext} from "./unit-expression.ts";
 
@@ -44,7 +42,7 @@ export interface RotaryKnobProps extends Omit<ViewProps,"children">,RangeConfig 
   unstyled?:boolean;
 }
 
-type Local={preview:number|undefined;fine:boolean;focused:boolean;center:DragPoint|undefined};
+type Local={preview:number|undefined;fine:boolean;focused:boolean};
 const FINE_HOLD_PX=28;
 
 /**
@@ -67,74 +65,53 @@ export function RotaryKnob({
   if(!Number.isFinite(value)||defaultValue!==undefined&&(!Number.isFinite(defaultValue)||defaultValue<min||defaultValue>max))throw new RangeError("Invalid slider value/default");
   if(!label.trim()||!scope.trim()||scope.length>512)throw new RangeError("Invalid control identity");
   const boundary=JSON.stringify([scope,revision,disabled,min,max,step,detents,value,context,unit,input,size]);
-  const mounted=useRef(false),gestureScope=useRef<string|null>(null);
-  const local=useRef<StoreApi<Local>|null>(null);
-  if(!local.current)local.current=createStore<Local>(()=>({preview:undefined,fine:false,focused:false,center:undefined}));
-  const store=local.current;
+  const gesture=useRef<{origin:DragPoint|undefined;from:number}>({origin:undefined,from:value});
+  const {store,latest,target:dial,geometry,allowed,drag,measure,keyDown}=useScopedValueDrag({
+    boundary,disabled,values:{boundary,value,range,input,disabled,onPreview,onCommit},
+    initial:():Local=>({preview:undefined,fine:false,focused:false}),
+    geometry:{
+      read:(x,y,w,h)=>[x,y,w,h].every(Number.isFinite)&&w>0&&h>0?{x:x+w/2,y:y+h/2}:undefined,
+      same:(a,b)=>a.x===b.x&&a.y===b.y,
+    },
+    drag:{
+      start:()=>{gesture.current.from=latest.current.value;store.setState({preview:latest.current.value,fine:false});},
+      move:point=>{
+        const g=gesture.current,p=latest.current;
+        if(!g.origin){g.origin=point;return;}
+        if(p.input==="circular"){
+          const c=geometry.current;
+          if(c)show(valueFromAngle(angleAround(point,c),store.getState().preview??p.value,p.range),false);
+          return;
+        }
+        // Vertical travel sets the value; sideways distance from the start selects fine precision.
+        const isFine=Math.abs(point.x-g.origin.x)>FINE_HOLD_PX;
+        show(valueFromDrag(g.from,0,point.y-g.origin.y,p.range,{fine:isFine}),isFine);
+      },
+      commit:valid=>{
+        const next=store.getState().preview,p=latest.current;
+        store.setState({preview:undefined,fine:false});
+        if(valid&&next!==undefined&&next!==p.value)p.onCommit(next);
+        else if(valid)p.onPreview?.(p.value);
+      },
+      cancel:valid=>{
+        store.setState({preview:undefined,fine:false});
+        if(valid)latest.current.onPreview?.(latest.current.value);
+      },
+    },
+  });
   const preview=useStore(store,s=>s.preview);
   const fine=useStore(store,s=>s.fine);
   const focused=useStore(store,s=>s.focused);
-  const dial=useRef<ComponentRef<typeof View>>(null);
-  const latest=useRef({boundary,value,range,input,disabled,onPreview,onCommit});
-  useLayoutEffect(()=>{latest.current={boundary,value,range,input,disabled,onPreview,onCommit};});
-  const allowed=()=>mounted.current&&!disabled&&latest.current.boundary===boundary;
-  const validDrag=()=>mounted.current&&!latest.current.disabled&&gestureScope.current===latest.current.boundary;
-  const gesture=useRef<{origin:DragPoint|undefined;from:number}>({origin:undefined,from:value});
-  const measure=()=>dial.current?.measureInWindow?.((x,y,w,h)=>{
-    if(mounted.current&&latest.current.boundary===boundary&&[x,y,w,h].every(Number.isFinite)&&w>0&&h>0){const center={x:x+w/2,y:y+h/2},before=store.getState().center;if(before&&(before.x!==center.x||before.y!==center.y))controller.current?.cancel();store.setState({center});}
-  });
   const show=(next:number,isFine:boolean)=>{
     if(next===store.getState().preview&&isFine===store.getState().fine)return;
     store.setState({preview:next,fine:isFine});
     latest.current.onPreview?.(next);
   };
-  const controller=useRef<DragController|null>(null);
-  if(!controller.current)controller.current=createDragController({
-    disabled:()=>!mounted.current||!!latest.current.disabled,
-    start:()=>{gestureScope.current=latest.current.boundary;gesture.current.from=latest.current.value;store.setState({preview:latest.current.value,fine:false});},
-    move:point=>{
-      if(!validDrag())return;
-      const g=gesture.current,p=latest.current;
-      if(!g.origin){g.origin=point;return;}
-      if(p.input==="circular"){
-        const c=store.getState().center;
-        if(c)show(valueFromAngle(angleAround(point,c),store.getState().preview??p.value,p.range),false);
-        return;
-      }
-      // Vertical travel sets the value; sideways distance from the start selects fine precision.
-      const isFine=Math.abs(point.x-g.origin.x)>FINE_HOLD_PX;
-      show(valueFromDrag(g.from,0,point.y-g.origin.y,p.range,{fine:isFine}),isFine);
-    },
-    commit:()=>{
-      const valid=validDrag();gestureScope.current=null;
-      const next=store.getState().preview,p=latest.current;
-      store.setState({preview:undefined,fine:false});
-      if(valid&&next!==undefined&&next!==p.value)p.onCommit(next);
-      else if(valid)p.onPreview?.(p.value);
-    },
-    cancel:()=>{
-      const valid=validDrag();gestureScope.current=null;
-      store.setState({preview:undefined,fine:false});
-      if(valid)latest.current.onPreview?.(latest.current.value);
-    },
-  });
-  const drag=controller.current;
-  useLayoutEffect(()=>{mounted.current=true;return()=>{mounted.current=false;gestureScope.current=null;drag.cancel();};},[drag]);
-  useLayoutEffect(()=>{drag.cancel();measure();},[boundary,drag]);
 
   const shown=preview??value;
   const commit=(next:number)=>{if(allowed()&&next!==latest.current.value)latest.current.onCommit(next);};
-  const onKeyDown=(event:unknown)=>{
-    if(!allowed())return;
-    const k=shellKey(event);
-    if(k.key==="Escape"){drag.cancel();return;}
-    if(k.ctrlKey||k.metaKey)return;
-    // A knob turns clockwise for both Right and Up, so arrows do not flip in RTL.
-    const action=sliderKeyAction(k.key,{shift:k.shiftKey,alt:k.altKey});
-    if(!action)return;
-    k.preventDefault();
-    commit(applySliderKey(value,action,range));
-  };
+  // A knob turns clockwise for both Right and Up, so arrows do not flip in RTL.
+  const onKeyDown=keyDown(action=>commit(applySliderKey(value,action,range)),{flipInRTL:false});
   const angle=knobAngle(shown,range);
   const canReset=defaultValue!==undefined&&defaultValue!==value;
   const dialSize=Math.max(44,size);

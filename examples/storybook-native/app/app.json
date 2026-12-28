@@ -1,0 +1,8 @@
+{
+  "expo": {
+    "name": "Tron Storybook",
+    "slug": "nyc-tron-storybook",
+    "ios": { "bundleIdentifier": "com.nyctron.storybook" },
+    "android": { "package": "com.nyctron.storybook" }
+  }
+}
