@@ -64,7 +64,7 @@ export function coverage(root) {
   try { revision=execFileSync('git',['rev-parse','HEAD'],{cwd:root,encoding:'utf8',stdio:['ignore','pipe','ignore']}).trim(); }
   catch { revision='unversioned'; }
   const summary=summarize(read('docs/library/components.json'),read('docs/library/completeness.json'),revision,packets);
-  const history=read('docs/library/evidence.json').historicalRuns.map(({execution,surface,sourceCommit,jobUrl})=>
+  const history=read('internal/library-evidence/evidence.json').historicalRuns.map(({execution,surface,sourceCommit,jobUrl})=>
     ({execution,surface,sourceCommit,jobUrl}));
   return {...summary,history,desktop:read('docs/desktop-support.json').evidence};
 }

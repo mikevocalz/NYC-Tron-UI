@@ -110,3 +110,67 @@ git -C /tmp/gh-pages push origin gh-pages
 To test the project prefix locally, run
 `DOCS_PREFIX=/NYC-Tron-UI npm --prefix website start` and visit
 http://127.0.0.1:4173/NYC-Tron-UI/components/button/.
+
+## Test coverage
+
+Open `/testing/` in the built site. Search by symbol or import path. Each
+component page lists current checks, device details, links to runs and the
+categories still open in the baseline audit. An empty build shows unverified
+imports. The earlier desktop measurements and simulator, emulator and browser
+runs stay separate. A mounted docs page proves only the page rendered.
+
+The **Test coverage site** workflow collects same-repository main runs for the
+exact commit and uploads `tested-documentation`. Serve that artifact to show
+the results. Building without the result files will show empty current counts.
+The workflow does not change a deployment or the release gate.
+
+- **Installed browser matrix** checks 13 imports in Chromium, WebKit and Firefox
+  on relevant PRs and main pushes. It includes root and direct paths for five
+  controls, plus direct Sheet, Dialog and AlertDialog imports.
+- [Tron physical device checks](../tooling/device-cloud/README.md) runs ten
+  imports on one selected mobile target. Each run uses paid device minutes.
+- **Tron hardware lab** requires an administrator-provisioned, isolated runner
+  labeled `tron-<target>`, Bash, Node 24, Git and a host-specific
+  `tron-device-test` executable. Restrict the runner group to this workflow
+  on main and protect the hardware-lab environment. No hardware drivers ship
+  with the dashboard. The script receives the target, Git SHA and destination
+  JSON path. It must build that checkout, execute the device checks, write
+  observed results and fail on transport or setup errors.
+
+A failed workflow is linked at target level. The collector discards older
+passes for that target. A failed assertion in a completed report marks the
+affected import as a regression. Missing checks stay open. The conservative
+full badge requires all seven checks across all 16 tracked targets plus a
+closed baseline audit. Platform-specific controls will remain partial until
+a reviewed applicability policy exists. TV and wearables are outside the
+current support inventory.
+
+### Device report contract
+
+For local review set `TRON_RESULTS` to a directory of `<target>.json` files
+and run `npm --prefix website run build`. Each file contains `revision`
+(the full Git SHA) and a nonempty `results` array. Each result has the exact
+manifest `id`, `target`, `device` with OS version, `check`, `runUrl` for
+the producing Actions run, and optional `status` (passed or failed).
+See [coverage.mjs](coverage.mjs) for accepted keys. Duplicate observations
+for the same import, target and check fail the build. A local report is for
+preview only. The collector validates workflow identity and run links.
+
+Before expanding coverage, capture the following evidence on the actual host.
+
+| Check | Evidence |
+| --- | --- |
+| render | Mount the installed import and assert the expected visible controls. |
+| interaction | Verify callback counts, disabled states, focus, editing and cancellation. |
+| visual | Compare approved light and dark images across themes, sizes and states. |
+| accessibility | Check spoken names, values, order, focus return, text scaling and reduced motion with the platform reader. |
+| adaptive | Preserve selection and draft text through rotation, split windows, fold postures and display changes. |
+| input | Exercise keyboard, pointer and supported stylus, wheel, gaze or controller input. |
+| performance | Record frame times and memory under repeated use against the host's reviewed budget. |
+
+On R1 and QNX, check that a wheel detent moves only the focused list. Repeat
+inside a modal, at each edge and after dismissal. Verify scrolling in both
+directions with ScrollView and LegendList and confirm no duplicate events.
+For pens check palm rejection and cancellation. For headsets verify focus,
+activation and dismissal on the headset. Keep session recordings and logs
+with the run. These are outstanding hardware checks.

@@ -29,3 +29,42 @@ test('Image and Photo examples use the published skyline with an explicit aspect
   const png=readFileSync(join(here,'dist/skyline.png'));
   assert.ok(png.readUInt32BE(16)>200 && png.readUInt32BE(20)>100);
 });
+
+import {coverage,summarize,checks,targets} from '../coverage.mjs';
+import {mkdtempSync,writeFileSync,rmSync} from 'node:fs';
+import {tmpdir} from 'node:os';
+
+test('current results are isolated by exact import, target and check',()=>{
+  const revision='1'.repeat(40);
+  const runUrl='https://github.com/mikevocalz/NYC-Tron-UI/actions/runs/123';
+  const id='@nyc-tron/ui#Button',alias='@nyc-tron/ui/components/Button#Button';
+  const inventory={components:manifest.components.filter(c=>[id,alias].includes(c.id))};
+  const audit={components:inventory.components.map(c=>({id:c.id,checks:{}}))};
+  const row={id,target:'ios',check:'render',device:'iPhone',runUrl};
+  const build=(results,rev=revision)=>summarize(inventory,audit,revision,[{file:'ios.json',packet:{revision:rev,results}}]);
+  assert.equal(build([row]).rows[id].label,'Partially tested');
+  assert.equal(build([row]).rows[alias].label,'Unverified');
+  assert.equal(build([{...row,status:'failed'}]).rows[id].label,'Regression');
+  for(const change of [{target:'android'},{check:'compile'},{id:'Button'},{runUrl:'https://example.com'},{device:''},{status:'skipped'}])
+    assert.throws(()=>build([{...row,...change}]));
+  assert.throws(()=>build([row,row]));
+  assert.throws(()=>build([row],'2'.repeat(40)));
+  const all=Object.keys(targets).map(target=>({file:target+'.json',packet:{revision,
+    results:checks.map(check=>({...row,target,check}))}}));
+  assert.equal(summarize(inventory,audit,revision,all).rows[id].label,'Fully tested');
+  audit.components.find(c=>c.id===id).checks.tests={status:'open'};
+  assert.equal(summarize(inventory,audit,revision,all).rows[id].label,'Partially tested');
+});
+
+test('absolute runner paths preserve workflow failures without component passes',t=>{
+  const dir=mkdtempSync(join(tmpdir(),'tron-report-'));
+  const old=process.env.TRON_RESULTS;
+  t.after(()=>{rmSync(dir,{recursive:true});if(old===undefined)delete process.env.TRON_RESULTS;else process.env.TRON_RESULTS=old;});
+  process.env.TRON_RESULTS=dir;
+  const {revision}=coverage(root);
+  writeFileSync(join(dir,'ios.json'),JSON.stringify({revision,unavailable:true,reason:'failure',
+    runUrl:'https://github.com/mikevocalz/NYC-Tron-UI/actions/runs/123'}));
+  const report=coverage(root);
+  assert.equal(report.counts.ios,0);
+  assert.equal(report.unavailable.ios.reason,'failure');
+});

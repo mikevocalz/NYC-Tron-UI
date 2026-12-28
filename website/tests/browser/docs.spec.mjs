@@ -5,7 +5,7 @@ const index=JSON.parse(readFileSync(new URL('../../dist/data/index.json',import.
 const axe=readFileSync(new URL('../../node_modules/axe-core/axe.min.js',import.meta.url),'utf8');
 test('all manifest component routes render their exact import, generated props, labels and accessibility notes',async({page})=>{
  const routeProof=[];const errors=[];page.on('pageerror',e=>errors.push(e.message));await page.goto('/');await expect(page.getByRole('heading',{level:1})).toContainText('Build with');
- for(const c of index.components){await page.evaluate(route=>{history.pushState({},'',route);dispatchEvent(new PopStateEvent('popstate'));},`/components/${c.slug}/`);await expect(page.getByRole('heading',{level:1})).toHaveText(c.symbol);await expect(page.locator('main')).toHaveAttribute('data-component-id',c.id);await expect(page.locator('main .code').first()).toHaveText(`import { ${c.symbol} } from ${JSON.stringify(c.importPath)};`);await expect(page.getByRole('heading',{level:2,name:'Accessibility',exact:true})).toBeVisible();await expect(page.locator('main')).toContainText(c.ownerConfirmation==='pending'?'Owner confirmation pending':'API contract');await expect(page.locator('main .badge').first()).toHaveText(c.stability??`Proposed ${c.proposedStability}`);routeProof.push({id:c.id,route:`/components/${c.slug}/`,importPath:c.importPath,symbol:c.symbol,label:c.stability??`Proposed ${c.proposedStability}`,ownerConfirmation:c.ownerConfirmation,status:'passed'});}
+ for(const c of index.components){await page.evaluate(route=>{history.pushState({},'',route);dispatchEvent(new PopStateEvent('popstate'));},`/components/${c.slug}/`);await expect(page.getByRole('heading',{level:1})).toHaveText(c.symbol);await expect(page.locator('main')).toHaveAttribute('data-component-id',c.id);await expect(page.locator('main .code').first()).toHaveText(`import { ${c.symbol} } from ${JSON.stringify(c.importPath)};`);await expect(page.getByRole('heading',{level:2,name:'Accessibility',exact:true})).toBeVisible();await expect(page.locator('main')).toContainText(c.ownerConfirmation==='pending'?'Owner confirmation pending':'API contract');await expect(page.locator('main .badge').first()).toHaveText(c.stability??`Proposed ${c.proposedStability}`);await expect(page.locator('main')).toContainText(index.coverage.rows[c.id].label);routeProof.push({id:c.id,route:`/components/${c.slug}/`,importPath:c.importPath,symbol:c.symbol,label:c.stability??`Proposed ${c.proposedStability}`,ownerConfirmation:c.ownerConfirmation,status:'passed'});}
  await test.step('narrow phones can read each export without scrolling sideways', async () => {
    await page.setViewportSize({width:320,height:720});
    const directory = page.locator('.directory');
@@ -32,6 +32,12 @@ test('all manifest component routes render their exact import, generated props, 
      expect(overflow, c.id).toBeLessThanOrEqual(1);
    }
  });
+ await page.goto('/testing/');
+ await expect(page.getByRole('heading',{name:'Test coverage'})).toBeVisible();
+ await expect(page.locator('main .catalog-grid section')).toHaveCount(index.components.length);
+ expect(await page.evaluate(()=>document.documentElement.scrollWidth-innerWidth)).toBeLessThanOrEqual(1);
+ await page.getByRole('textbox',{name:'Search components'}).fill('TextField');
+ await expect(page.locator('main .catalog-grid section')).toHaveCount(index.components.filter(c=>(c.symbol+' '+c.importPath).toLowerCase().includes('textfield')).length);
  expect(errors).toEqual([]);writeFileSync(new URL('../../generated/route-results.json',import.meta.url),JSON.stringify({schemaVersion:1,status:'passed',routes:routeProof},null,2)+'\n');console.log(`PASS: ${index.components.length} component pages rendered in Chromium with exact import bindings.`);
 });
 test('documented example works, search has an empty state, and state survives responsive resizing',async({page})=>{
