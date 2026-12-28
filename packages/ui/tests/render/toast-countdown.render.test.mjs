@@ -28,6 +28,8 @@ function load(url) {
   }).outputText;
   runInNewContext(code, { exports, setInterval, clearInterval, require: id => {
     if (id.startsWith(".")) return load(new URL(id, url));
+    // The real motion tokens, read from source so the test needs no build.
+    if (id === "@nyc-tron/core/theme") return load(new URL("../../../core/src/theme.ts", import.meta.url));
     assert.ok(modules.has(id), "unexpected runtime dependency: " + id);
     return modules.get(id);
   } }, { filename: url.pathname });

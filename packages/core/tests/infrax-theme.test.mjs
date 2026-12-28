@@ -27,7 +27,7 @@ test('InFraX emits exactly the variables NYC-Tron components read',()=>{
  const documented=new Set([...table.matchAll(/`(--(?:color|radius)-[a-z-]+)`/g)].map(m=>m[1]));
  for(const appearance of ['light','dark']){
   const vars=infraxTokens(appearance==='dark'?INFRAX_DARK_THEME:INFRAX_THEME);
-  assert.equal(Object.keys(vars).length,15,appearance);
+  assert.equal(Object.keys(vars).length,17,appearance);
   assert.deepEqual(new Set(Object.keys(vars)),documented,appearance);
  }
 });

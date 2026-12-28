@@ -14,6 +14,13 @@ export interface TronThemeColors {
   readonly danger?:string; readonly onDanger?:string; readonly accent?:string;
   /** Optional status tones for Banner, Badge and ErrorMessage marks (2026-11-05). */
   readonly info?:string; readonly success?:string;
+  /**
+   * Optional photo and video surfaces (2026-12-25): `canvas` sits behind
+   * every photo and viewfinder; `scrim` sits under any text drawn on an
+   * image. Use an opaque `scrim` of at least 60 % black: white text on it
+   * over a white photo is 5.74:1.
+   */
+  readonly canvas?:string; readonly scrim?:string;
 }
 /** Pre-alignment names, still accepted and still readable on validated themes. */
 export interface TronThemeColorAliases {
@@ -26,11 +33,30 @@ export interface TronThemeShape {
   readonly controlRadius:number; readonly cardRadius:number; readonly borderWidth:number;
   /** @deprecated Use `cardRadius`. */ readonly surfaceRadius:number;
 }
+/** A cubic Bézier easing curve as its two control points: x1, y1, x2, y2. */
+export type TronEasingCurve=readonly [number,number,number,number];
+/** Named easing curves shared by every animated component. */
+export interface TronEasing {
+  /** Moves that start and end on screen. */
+  readonly standard:TronEasingCurve;
+  /** Larger moves that need a stronger arrival, such as a connected transition. */
+  readonly emphasized:TronEasingCurve;
+  /** Content leaving the screen. */
+  readonly exit:TronEasingCurve;
+}
+export interface TronThemeMotion {
+  readonly fastMs:number;
+  readonly standardMs:number;
+  /** Optional (2026-12-25): a shared element moving between two screens. Read it through `themeMotion`. */
+  readonly connectedMs?:number;
+  /** Optional (2026-12-25): named easing curves. Read them through `themeMotion`. */
+  readonly easing?:TronEasing;
+}
 export interface TronTheme {
   readonly colors:TronThemeColors&TronThemeColorAliases;
   readonly shape:TronThemeShape;
   readonly density:"comfortable"|"compact"|"touch";
-  readonly motion:{readonly fastMs:number;readonly standardMs:number};
+  readonly motion:TronThemeMotion;
 }
 /** Input accepts either the current key or its deprecated alias for each value. */
 export interface TronThemeInput {
@@ -48,6 +74,7 @@ export const TRON_THEME_TOKENS={
     border:"--color-border",text:"--color-text",textMuted:"--color-text-muted",
     danger:"--color-danger",onDanger:"--color-on-danger",accent:"--color-accent",
     info:"--color-info",success:"--color-success",
+    canvas:"--color-canvas",scrim:"--color-scrim",
     focus:"--color-focus",
   },
   shape:{controlRadius:"--radius-control",cardRadius:"--radius-card"},
@@ -56,11 +83,11 @@ export const TRON_THEME_TOKENS={
   shape:Record<"controlRadius"|"cardRadius",string>;
 };
 /** Theme values that are native adapter metrics with no CSS class token. */
-export const TRON_NATIVE_METRICS=["shape.borderWidth","density","motion.fastMs","motion.standardMs"] as const;
+export const TRON_NATIVE_METRICS=["shape.borderWidth","density","motion.fastMs","motion.standardMs","motion.connectedMs","motion.easing"] as const;
 
 const COLOR_ALIASES=[["surfaceRaised","surface"],["text","foreground"],["textMuted","muted"],["surfaceSunken","background"]] as const;
 const REQUIRED_COLORS=["primary","onPrimary","surfaceRaised","surfaceSunken","border","text","textMuted","focus"] as const;
-const OPTIONAL_COLORS=["danger","onDanger","accent","info","success"] as const;
+const OPTIONAL_COLORS=["danger","onDanger","accent","info","success","canvas","scrim"] as const;
 
 // The current key wins over its alias. Validated themes expose both names,
 // so `{...theme.colors, text: "#111"}` still carries the old `foreground`;
@@ -85,9 +112,59 @@ export function validateTheme(theme:TronThemeInput):TronTheme {
   const cardRadius=pick(theme.shape.cardRadius,theme.shape.surfaceRadius);
   const shape={controlRadius:theme.shape.controlRadius,cardRadius:cardRadius as number,
     borderWidth:theme.shape.borderWidth,surfaceRadius:cardRadius as number};
-  if([shape.controlRadius,shape.cardRadius,shape.borderWidth,theme.motion.fastMs,theme.motion.standardMs]
+  const {connectedMs,easing}=theme.motion;
+  if([shape.controlRadius,shape.cardRadius,shape.borderWidth,theme.motion.fastMs,theme.motion.standardMs,
+    ...(connectedMs===undefined?[]:[connectedMs])]
     .some(n=>typeof n!=="number"||!Number.isFinite(n)||n<0))throw new RangeError("Invalid native theme metric");
-  return {colors,shape,density:theme.density,motion:theme.motion};
+  if(easing!==undefined)for(const name of EASING_NAMES)validateEasingCurve(easing[name],name);
+  const motion:TronThemeMotion={fastMs:theme.motion.fastMs,standardMs:theme.motion.standardMs,
+    ...(connectedMs===undefined?{}:{connectedMs}),
+    ...(easing===undefined?{}:{easing:{standard:easing.standard,emphasized:easing.emphasized,exit:easing.exit}})};
+  return {colors,shape,density:theme.density,motion};
+}
+
+const EASING_NAMES=["standard","emphasized","exit"] as const;
+/** Throws unless `curve` is four finite numbers with both x values in 0..1, as CSS `cubic-bezier()` requires. */
+function validateEasingCurve(curve:unknown,name:string):void{
+  const ok=Array.isArray(curve)&&curve.length===4&&curve.every(n=>typeof n==="number"&&Number.isFinite(n))
+    &&curve[0]>=0&&curve[0]<=1&&curve[2]>=0&&curve[2]<=1;
+  if(!ok)throw new RangeError("Invalid easing curve: "+name);
+}
+
+/** Default easing curves: the curves Material 3 names standard, emphasized decelerate and emphasized accelerate. */
+export const TRON_EASING:TronEasing=Object.freeze({
+  standard:Object.freeze([0.2,0,0,1] as const),
+  emphasized:Object.freeze([0.3,0,0,1] as const),
+  exit:Object.freeze([0.3,0,1,1] as const),
+});
+/** Default length of a connected (shared element) transition, in milliseconds. */
+export const TRON_CONNECTED_MS=280;
+
+/** Every motion value with the defaults filled in, for components and app code that animate. */
+export interface TronResolvedMotion {
+  readonly fastMs:number;
+  readonly standardMs:number;
+  readonly connectedMs:number;
+  readonly easing:TronEasing;
+}
+/**
+ * The theme's motion values, with `connectedMs` and `easing` taken from the
+ * defaults when the theme leaves them out. With no theme it returns the
+ * defaults (120 / 240 / 280 ms). Reduced motion is the caller's job: pair
+ * this with `motionDuration` from `FocusAndA11yLayer`.
+ */
+export function themeMotion(theme?:Pick<TronTheme,"motion">|null):TronResolvedMotion {
+  const motion=theme?.motion;
+  return {
+    fastMs:motion?.fastMs??120,
+    standardMs:motion?.standardMs??240,
+    connectedMs:motion?.connectedMs??TRON_CONNECTED_MS,
+    easing:motion?.easing??TRON_EASING,
+  };
+}
+/** A curve as a CSS easing function, e.g. `cubic-bezier(0.2, 0, 0, 1)`. */
+export function cssEasing(curve:TronEasingCurve):string {
+  return `cubic-bezier(${curve.join(", ")})`;
 }
 
 /** CSS custom properties for every token the theme defines. */
@@ -137,7 +214,7 @@ export interface TronThemeOverrides {
   readonly colors?:Partial<TronThemeColors>&Partial<TronThemeColorAliases>;
   readonly shape?:Partial<TronThemeShape>;
   readonly density?:TronTheme["density"];
-  readonly motion?:Partial<TronTheme["motion"]>;
+  readonly motion?:Partial<TronThemeMotion>;
 }
 
 function definedEntries<T extends object>(value:T|undefined):Record<string,unknown> {
@@ -165,4 +242,38 @@ export function createTronTheme(base:TronTheme|TronThemeInput,overrides:TronThem
     density:overrides.density??base.density,
     motion:{...base.motion,...definedEntries(overrides.motion)} as TronTheme["motion"],
   });
+}
+
+/** Physical facts about a screen, for sizing touch targets in millimetres. */
+export interface TronDeviceProfile {
+  /** Physical pixels per inch of the panel. */
+  readonly ppi:number;
+  /** Physical pixels per layout unit (React Native `PixelRatio.get()`). */
+  readonly pixelRatio:number;
+}
+export interface TronTargetSizeOptions {
+  /** Smallest target in layout units. @default 44 */
+  readonly minUnits?:number;
+  /** Smallest target in millimetres on the glass. @default 7 */
+  readonly minMillimetres?:number;
+  /** The result is rounded up to a multiple of this, in layout units. @default 4 */
+  readonly grid?:number;
+}
+/**
+ * Minimum touch target in layout units: the larger of `minUnits` (44) and
+ * `minMillimetres` (7 mm) on this panel, rounded to the nearest unit and
+ * then up to `grid`. 44 units is about 7 mm only on a 160 dpi baseline; on a
+ * denser panel shown at a pixel ratio of 1 it is smaller. On a 277.8 ppi
+ * panel at ratio 1, 44 units is 4.5 mm, so this returns 80 (7.3 mm). On a
+ * 160 dpi baseline it returns 44.
+ */
+export function minTargetSize(profile:TronDeviceProfile,options:TronTargetSizeOptions={}):number {
+  const {ppi,pixelRatio}=profile;
+  const {minUnits=44,minMillimetres=7,grid=4}=options;
+  for(const [name,value] of [["ppi",ppi],["pixelRatio",pixelRatio],["grid",grid]] as const)
+    if(typeof value!=="number"||!Number.isFinite(value)||value<=0)throw new RangeError("Invalid target size input: "+name);
+  for(const [name,value] of [["minUnits",minUnits],["minMillimetres",minMillimetres]] as const)
+    if(typeof value!=="number"||!Number.isFinite(value)||value<0)throw new RangeError("Invalid target size input: "+name);
+  const physical=Math.round(minMillimetres/25.4*ppi/pixelRatio);
+  return Math.ceil(Math.max(minUnits,physical)/grid)*grid;
 }

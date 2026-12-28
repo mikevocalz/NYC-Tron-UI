@@ -328,7 +328,7 @@ test("each component has types, web and Expo UI native forks with the same runti
   assert.match(src("Toast.native.tsx"),/Platform\.OS==="android"\?<SnackbarViewport/,"iOS keeps the kit viewport");
 });
 
-test("feedback files use only react, react-native, @expo/ui and local modules",()=>{
+test("feedback files use only react, react-native, @expo/ui, core theme tokens and local modules",()=>{
   const files=["Spinner.types.ts","Spinner.web.tsx","Spinner.native.tsx","ProgressBar.types.ts","ProgressBar.shared.tsx",
     "ProgressBar.web.tsx","ProgressBar.native.tsx","Toast.types.ts","Toast.shared.tsx","Toast.web.tsx","Toast.native.tsx",
     "progress-model.ts","toast-model.ts"];
@@ -336,7 +336,8 @@ test("feedback files use only react, react-native, @expo/ui and local modules",(
     const text=src(file);
     for(const m of text.matchAll(/from\s+"([^"]+)"/g)){
       const spec=m[1];
-      assert.ok(spec==="react"||spec==="react-native"||spec.startsWith("@expo/ui")||spec.startsWith("./")||spec.startsWith("../"),`${file}: ${spec}`);
+      // @nyc-tron/core/theme is the theme-agnostic token module (motion values), already a peer.
+      assert.ok(spec==="react"||spec==="react-native"||spec==="@nyc-tron/core/theme"||spec.startsWith("@expo/ui")||spec.startsWith("./")||spec.startsWith("../"),`${file}: ${spec}`);
       assert.ok(!spec.includes("forge"),`${file} must not import Forge`);
     }
     assert.ok(!/\b(?:pl|pr)-\d/.test(text),`${file}: use logical ps-/pe-`);
