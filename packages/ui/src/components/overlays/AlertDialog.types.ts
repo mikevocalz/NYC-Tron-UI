@@ -6,6 +6,7 @@
  * native AlertDialog.
  */
 import type {ComponentRef,ReactNode,Ref} from "react";
+import type {ReturnFocusTarget} from "./return-focus.ts";
 import type {View} from "react-native";
 import type {AlertDialogTone,DialogSize} from "./dialog-model.ts";
 export type {AlertDialogTone,DialogSize} from "./dialog-model.ts";
@@ -32,6 +33,14 @@ export interface AlertDialogProps {
   open:boolean;
   /** Called with `false` after Cancel, a dismissal, or Confirm when `closeOnConfirm`. The app owns `open`. */
   onOpenChange:(open:boolean)=>void;
+  /**
+   * The control that opened this overlay. When it closes, keyboard focus and
+   * the screen reader go back to it wherever the kit overlay draws off the
+   * web: QNX and Marathon, which have no DOM focus history, and the kit
+   * fallback on iOS and Android. The web restores the element focused before
+   * opening, and the system sheets and alerts restore focus themselves.
+   */
+  returnFocusRef?:ReturnFocusTarget;
   /** The question, as the dialog's heading and accessible name. */
   title:string;
   /** What happens if the person confirms. */
