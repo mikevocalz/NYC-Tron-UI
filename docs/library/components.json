@@ -57,7 +57,7 @@
   "inputs": [
     {
       "path": "docs/api-signatures.json",
-      "sha256": "0dbec95142cd83a66a8e9baf19f842a9f26048f6f6c8b24d67f0c54577ef0149"
+      "sha256": "323f0558087080577ddb418aecbd7f63a0c23eaed13fd9dacf2941181e0efde3"
     },
     {
       "path": "docs/api-signatures-windows.json",
@@ -2815,9 +2815,9 @@
           "entries": [
             {
               "exposure": "@nyc-tron/native-charts#NativeChart",
-              "condition": "react-native",
-              "file": "packages/native-charts/src/index.native.ts",
-              "build": "native"
+              "condition": "marathon",
+              "file": "packages/native-charts/src/index.qnx.ts",
+              "build": "qnx"
             }
           ]
         }
@@ -2895,9 +2895,9 @@
           "entries": [
             {
               "exposure": "@nyc-tron/native-charts/NativeChart#NativeChart",
-              "condition": "react-native",
-              "file": "packages/native-charts/src/NativeChart.native.tsx",
-              "build": "native"
+              "condition": "marathon",
+              "file": "packages/native-charts/src/NativeChart.qnx.tsx",
+              "build": "qnx"
             }
           ]
         }
@@ -2975,9 +2975,9 @@
           "entries": [
             {
               "exposure": "@nyc-tron/native-controls#ArcKnob",
-              "condition": "react-native",
-              "file": "packages/native-controls/src/index.ts",
-              "build": "shared"
+              "condition": "marathon",
+              "file": "packages/native-controls/src/index.qnx.ts",
+              "build": "qnx"
             }
           ]
         }
@@ -3055,9 +3055,9 @@
           "entries": [
             {
               "exposure": "@nyc-tron/native-controls#DisplayP3DiscLayer",
-              "condition": "react-native",
-              "file": "packages/native-controls/src/index.ts",
-              "build": "shared"
+              "condition": "marathon",
+              "file": "packages/native-controls/src/index.qnx.ts",
+              "build": "qnx"
             }
           ]
         }
@@ -3135,9 +3135,9 @@
           "entries": [
             {
               "exposure": "@nyc-tron/native-controls#XYPad",
-              "condition": "react-native",
-              "file": "packages/native-controls/src/index.ts",
-              "build": "shared"
+              "condition": "marathon",
+              "file": "packages/native-controls/src/index.qnx.ts",
+              "build": "qnx"
             }
           ]
         }
@@ -3215,9 +3215,9 @@
           "entries": [
             {
               "exposure": "@nyc-tron/native-controls/ArcKnob#ArcKnob",
-              "condition": "react-native",
-              "file": "packages/native-controls/src/ArcKnob.tsx",
-              "build": "shared"
+              "condition": "marathon",
+              "file": "packages/native-controls/src/ArcKnob.web.tsx",
+              "build": "web"
             }
           ]
         }
@@ -3295,9 +3295,9 @@
           "entries": [
             {
               "exposure": "@nyc-tron/native-controls/DisplayP3DiscLayer#DisplayP3DiscLayer",
-              "condition": "react-native",
-              "file": "packages/native-controls/src/DisplayP3DiscLayer.tsx",
-              "build": "shared"
+              "condition": "marathon",
+              "file": "packages/native-controls/src/DisplayP3DiscLayer.qnx.tsx",
+              "build": "qnx"
             }
           ]
         }
@@ -3373,9 +3373,9 @@
           "entries": [
             {
               "exposure": "@nyc-tron/native-controls/NativePointerInput#NativePointerInput",
-              "condition": "react-native",
-              "file": "packages/native-controls/src/NativePointerInput.tsx",
-              "build": "shared"
+              "condition": "marathon",
+              "file": "packages/native-controls/src/NativePointerInput.qnx.tsx",
+              "build": "qnx"
             }
           ]
         }
@@ -3451,9 +3451,9 @@
           "entries": [
             {
               "exposure": "@nyc-tron/native-controls/NativeVideoPlayer#NativeVideoPlayer",
-              "condition": "react-native",
-              "file": "packages/native-controls/src/NativeVideoPlayer.tsx",
-              "build": "shared"
+              "condition": "marathon",
+              "file": "packages/native-controls/src/NativeVideoPlayer.qnx.tsx",
+              "build": "qnx"
             }
           ]
         }
@@ -3531,9 +3531,9 @@
           "entries": [
             {
               "exposure": "@nyc-tron/native-controls/XYPad#XYPad",
-              "condition": "react-native",
-              "file": "packages/native-controls/src/XYPad.tsx",
-              "build": "shared"
+              "condition": "marathon",
+              "file": "packages/native-controls/src/XYPad.web.tsx",
+              "build": "web"
             }
           ]
         }
@@ -3609,9 +3609,9 @@
           "entries": [
             {
               "exposure": "@nyc-tron/native-navigation/NativeNavigationRail#NativeNavigationRail",
-              "condition": "react-native",
-              "file": "packages/native-navigation/src/NativeNavigationRail.native.tsx",
-              "build": "native"
+              "condition": "marathon",
+              "file": "packages/native-navigation/src/NativeNavigationRail.qnx.tsx",
+              "build": "qnx"
             }
           ]
         }
@@ -4165,9 +4165,9 @@
           "entries": [
             {
               "exposure": "@nyc-tron/reserved-regions#ReservedRegionsOverride",
-              "condition": "react-native",
-              "file": "packages/reserved-regions/src/index.native.ts",
-              "build": "native"
+              "condition": "marathon",
+              "file": "packages/reserved-regions/src/index.qnx.ts",
+              "build": "qnx"
             }
           ]
         }
@@ -8747,9 +8747,9 @@
           "entries": [
             {
               "exposure": "@nyc-tron/ui/components/feedback/ProgressBar#ProgressBar",
-              "condition": "react-native",
-              "file": "packages/ui/src/components/feedback/ProgressBar.native.tsx",
-              "build": "native"
+              "condition": "marathon",
+              "file": "packages/ui/src/components/feedback/ProgressBar.kit.tsx",
+              "build": "kit"
             }
           ]
         }
@@ -8825,9 +8825,9 @@
           "entries": [
             {
               "exposure": "@nyc-tron/ui/components/feedback/Spinner#Spinner",
-              "condition": "react-native",
-              "file": "packages/ui/src/components/feedback/Spinner.native.tsx",
-              "build": "native"
+              "condition": "marathon",
+              "file": "packages/ui/src/components/feedback/Spinner.kit.tsx",
+              "build": "kit"
             }
           ]
         }
@@ -8981,9 +8981,9 @@
           "entries": [
             {
               "exposure": "@nyc-tron/ui/components/feedback/Toast#Toast",
-              "condition": "react-native",
-              "file": "packages/ui/src/components/feedback/Toast.native.tsx",
-              "build": "native"
+              "condition": "marathon",
+              "file": "packages/ui/src/components/feedback/Toast.kit.tsx",
+              "build": "kit"
             }
           ]
         }
@@ -9059,9 +9059,9 @@
           "entries": [
             {
               "exposure": "@nyc-tron/ui/components/feedback/Toast#ToastProvider",
-              "condition": "react-native",
-              "file": "packages/ui/src/components/feedback/Toast.native.tsx",
-              "build": "native"
+              "condition": "marathon",
+              "file": "packages/ui/src/components/feedback/Toast.kit.tsx",
+              "build": "kit"
             }
           ]
         }
@@ -9137,9 +9137,9 @@
           "entries": [
             {
               "exposure": "@nyc-tron/ui/components/feedback/Toast#ToastViewport",
-              "condition": "react-native",
-              "file": "packages/ui/src/components/feedback/Toast.native.tsx",
-              "build": "native"
+              "condition": "marathon",
+              "file": "packages/ui/src/components/feedback/Toast.kit.tsx",
+              "build": "kit"
             }
           ]
         }
@@ -9249,9 +9249,9 @@
           "entries": [
             {
               "exposure": "@nyc-tron/ui/components/files/DropZone#DropZone",
-              "condition": "react-native",
-              "file": "packages/ui/src/components/files/DropZone.native.tsx",
-              "build": "native"
+              "condition": "marathon",
+              "file": "packages/ui/src/components/files/DropZone.qnx.tsx",
+              "build": "qnx"
             }
           ]
         }
@@ -10143,9 +10143,9 @@
           "entries": [
             {
               "exposure": "@nyc-tron/ui/components/forms/OptionPicker#OptionPicker",
-              "condition": "react-native",
-              "file": "packages/ui/src/components/forms/OptionPicker.native.ts",
-              "build": "native"
+              "condition": "marathon",
+              "file": "packages/ui/src/components/forms/OptionPicker.kit.ts",
+              "build": "kit"
             }
           ]
         }
@@ -10221,9 +10221,9 @@
           "entries": [
             {
               "exposure": "@nyc-tron/ui/components/forms/Radio#Radio",
-              "condition": "react-native",
-              "file": "packages/ui/src/components/forms/Radio.native.tsx",
-              "build": "native"
+              "condition": "marathon",
+              "file": "packages/ui/src/components/forms/Radio.kit.tsx",
+              "build": "kit"
             }
           ]
         }
@@ -10299,9 +10299,9 @@
           "entries": [
             {
               "exposure": "@nyc-tron/ui/components/forms/Radio#RadioGroup",
-              "condition": "react-native",
-              "file": "packages/ui/src/components/forms/Radio.native.tsx",
-              "build": "native"
+              "condition": "marathon",
+              "file": "packages/ui/src/components/forms/Radio.kit.tsx",
+              "build": "kit"
             }
           ]
         }
@@ -10377,9 +10377,9 @@
           "entries": [
             {
               "exposure": "@nyc-tron/ui/components/forms/Radio#RadioGroupItem",
-              "condition": "react-native",
-              "file": "packages/ui/src/components/forms/Radio.native.tsx",
-              "build": "native"
+              "condition": "marathon",
+              "file": "packages/ui/src/components/forms/Radio.kit.tsx",
+              "build": "kit"
             }
           ]
         }
@@ -10957,9 +10957,9 @@
           "entries": [
             {
               "exposure": "@nyc-tron/ui/components/gestures/GestureHandlerDrag#GestureHandlerDrag",
-              "condition": "react-native",
-              "file": "packages/ui/src/components/gestures/GestureHandlerDrag.tsx",
-              "build": "shared"
+              "condition": "marathon",
+              "file": "packages/ui/src/components/gestures/GestureHandlerDrag.kit.tsx",
+              "build": "kit"
             }
           ]
         }
@@ -14099,9 +14099,9 @@
           "entries": [
             {
               "exposure": "@nyc-tron/ui/components/overlays/AlertDialog#AlertDialog",
-              "condition": "react-native",
-              "file": "packages/ui/src/components/overlays/AlertDialog.native.tsx",
-              "build": "native"
+              "condition": "marathon",
+              "file": "packages/ui/src/components/overlays/AlertDialog.web.tsx",
+              "build": "web"
             }
           ]
         }
@@ -14465,9 +14465,9 @@
           "entries": [
             {
               "exposure": "@nyc-tron/ui/components/overlays/Dialog#Dialog",
-              "condition": "react-native",
-              "file": "packages/ui/src/components/overlays/Dialog.native.tsx",
-              "build": "native"
+              "condition": "marathon",
+              "file": "packages/ui/src/components/overlays/Dialog.web.tsx",
+              "build": "web"
             }
           ]
         }
@@ -14543,9 +14543,9 @@
           "entries": [
             {
               "exposure": "@nyc-tron/ui/components/overlays/Lightbox#Lightbox",
-              "condition": "react-native",
-              "file": "packages/ui/src/components/overlays/Lightbox.native.tsx",
-              "build": "native"
+              "condition": "marathon",
+              "file": "packages/ui/src/components/overlays/Lightbox.web.tsx",
+              "build": "web"
             }
           ]
         }
@@ -14855,9 +14855,9 @@
           "entries": [
             {
               "exposure": "@nyc-tron/ui/components/overlays/Sheet#Sheet",
-              "condition": "react-native",
-              "file": "packages/ui/src/components/overlays/Sheet.native.tsx",
-              "build": "native"
+              "condition": "marathon",
+              "file": "packages/ui/src/components/overlays/Sheet.qnx.tsx",
+              "build": "qnx"
             }
           ]
         }
