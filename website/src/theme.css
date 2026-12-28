@@ -37,3 +37,4 @@
   #root .component-nav .import-label { display: block; text-align: start }
   #root .component-title { font-size: clamp(1.875rem, 8.5vw, 2.4rem) }
 }
+#root .catalog-grid h3 { overflow-wrap: anywhere }

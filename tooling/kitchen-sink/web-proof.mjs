@@ -9,7 +9,9 @@ import { isMainModule, sourceFingerprint } from '../library-components.mjs';
 import { COMPONENT_CONTRACTS, DRAFT, MODES, importFor } from './contracts.mjs';
 import { verifyInstalledConsumer } from './prepare-consumer.mjs';
 
-export async function proveWeb({ consumer, webDirectory, tools, output, channel }) {
+export async function proveWeb({ consumer, webDirectory, tools, output, channel, engine = 'chromium' }) {
+  if (!['chromium', 'firefox', 'webkit'].includes(engine) || (channel && engine !== 'chromium')) throw new Error('Unsupported Playwright engine or channel');
+  const command = 'node tooling/kitchen-sink/web-proof.mjs --consumer <installed-consumer> --web-dir <consumer-web-export> --tools <browser-tools> --output <evidence.json> --engine ' + engine;
   const assertions = { passed: 0, failed: 0, skipped: 0 };
   const assert = new Proxy(strictAssert, { get(target, key) {
     const fn = Reflect.get(target, key);
@@ -19,7 +21,7 @@ export async function proveWeb({ consumer, webDirectory, tools, output, channel 
   if (!webDirectory.startsWith(consumer + sep)) throw new Error('The rendered export must belong to the installed-archive consumer');
   const candidate = verifyInstalledConsumer(consumer);
   const require = createRequire(join(resolve(tools), 'package.json'));
-  const { chromium } = require('playwright'), handler = require('serve-handler'), axe = require('axe-core');
+  const browserType = require('playwright')[engine], handler = require('serve-handler'), axe = require('axe-core');
   mkdirSync(dirname(output), { recursive: true });
   const server = createServer((request, response) => handler(request, response, { public: webDirectory }));
   await new Promise((yes, no) => { server.once('error', no); server.listen(0, '127.0.0.1', yes); });
@@ -27,7 +29,7 @@ export async function proveWeb({ consumer, webDirectory, tools, output, channel 
   let browser, evidence;
   const cases = [], screenshots = [], layoutCases = [];
   try {
-    browser = await chromium.launch({ headless: true, ...(channel ? { channel } : {}) });
+    browser = await browserType.launch({ headless: true, ...(channel ? { channel } : {}) });
     for (const mode of MODES) {
       const page = await browser.newPage({ viewport: { width: 1100, height: 900 } });
       const errors = []; page.on('pageerror', error => errors.push(error.message));
@@ -141,10 +143,10 @@ export async function proveWeb({ consumer, webDirectory, tools, output, channel 
     const artifact = path => ({ path, sha256: createHash('sha256').update(readFileSync(join(dirname(output), path))).digest('hex') });
     evidence = { schemaVersion: 1, kind: 'nyc-tron-library-render-evidence', platform: 'web', status: 'passed',
       manifestSha256: sourceFingerprint(readFileSync(resolve(dirname(fileURLToPath(import.meta.url)), '../../docs/library/components.json'))),
-      candidate, runner: { name: 'playwright', version: require('playwright/package.json').version, browser: browser.version(), node: process.version,
-        command: 'node tooling/kitchen-sink/web-proof.mjs --consumer <installed-consumer> --web-dir <consumer-web-export> --tools <browser-tools> --output <evidence.json>',
+      candidate, runner: { name: 'playwright', version: require('playwright/package.json').version, engine, browser: browser.version(), node: process.version,
+        command,
         testSource, testSha256, exitCode: 0, log: artifact(logPath), screenshots: screenshots.map(artifact) },
-      testCommand: 'node tooling/kitchen-sink/web-proof.mjs --consumer <installed-consumer> --web-dir <consumer-web-export> --tools <browser-tools> --output <evidence.json>',
+      testCommand: command,
       testSourceSha256: createHash('sha256').update(readFileSync(new URL('./web-proof.mjs', import.meta.url))).digest('hex'),
       assertions, artifacts: [artifact(resultsPath)], cases, screenshots, components,
       limits: ['Automated accessibility scan is not a complete WCAG audit or screen-reader speech proof.', 'Dirty local source is not release-candidate evidence.'] };
@@ -159,9 +161,9 @@ export async function proveWeb({ consumer, webDirectory, tools, output, channel 
 if (isMainModule(import.meta.url)) {
   const args = process.argv.slice(2), values = {};
   for (let i = 0; i < args.length; i += 2) {
-    if (!['--consumer', '--web-dir', '--tools', '--output', '--channel'].includes(args[i]) || !args[i + 1] || values[args[i]]) throw new Error('Usage: --consumer <dir> --web-dir <dir> --tools <dir> --output <json> [--channel chrome]');
+    if (!['--consumer', '--web-dir', '--tools', '--output', '--channel', '--engine'].includes(args[i]) || !args[i + 1] || values[args[i]]) throw new Error('Usage: --consumer <dir> --web-dir <dir> --tools <dir> --output <json> [--engine chromium|firefox|webkit] [--channel chrome]');
     values[args[i]] = args[i + 1];
   }
   for (const key of ['--consumer', '--web-dir', '--tools', '--output']) if (!values[key]) throw new Error(key + ' is required');
-  await proveWeb({ consumer: values['--consumer'], webDirectory: values['--web-dir'], tools: values['--tools'], output: values['--output'], channel: values['--channel'] });
+  await proveWeb({ consumer: values['--consumer'], webDirectory: values['--web-dir'], tools: values['--tools'], output: values['--output'], channel: values['--channel'], engine: values['--engine'] });
 }
