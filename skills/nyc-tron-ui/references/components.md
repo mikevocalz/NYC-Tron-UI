@@ -97,6 +97,7 @@ The import column points to the preferred path, including for root aliases.
 | `@nyc-tron/ui/components/data/FilterBar#ToggleChip` | `import { ToggleChip } from "@nyc-tron/ui/components/data/FilterBar";` | [ToggleChip](../../../llms/ui-data.txt) |
 | `@nyc-tron/ui/components/data/Pagination#Pagination` | `import { Pagination } from "@nyc-tron/ui/components/data/Pagination";` | [Pagination](../../../llms/ui-data.txt) |
 | `@nyc-tron/ui/components/data/RelationshipPicker#RelationshipPicker` | `import { RelationshipPicker } from "@nyc-tron/ui/components/data/RelationshipPicker";` | [RelationshipPicker](../../../llms/ui-data.txt) |
+| `@nyc-tron/ui/components/data/Scheduler#Scheduler` | `import { Scheduler } from "@nyc-tron/ui/components/data/Scheduler";` | [Scheduler](../../../llms/ui-data.txt) |
 | `@nyc-tron/ui/components/data/SortableList#SortableList` | `import { SortableList } from "@nyc-tron/ui/components/data/SortableList";` | [SortableList](../../../llms/ui-data.txt) |
 | `@nyc-tron/ui/components/data/StatCard#StatCard` | `import { StatCard } from "@nyc-tron/ui/components/data/StatCard";` | [StatCard](../../../llms/ui-data.txt) |
 | `@nyc-tron/ui/components/data/Timeline#Timeline` | `import { Timeline } from "@nyc-tron/ui/components/data/Timeline";` | [Timeline](../../../llms/ui-data.txt) |

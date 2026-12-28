@@ -228,12 +228,13 @@
   },
   "note": "Stable: Button, Card and TextField in @nyc-tron/ui (root and direct import of each, six exports). Every other component export is preview, including NavigationRail and NavigationShell, which the proposal had listed as stable. This label decision is separate from archive distribution approval.",
   "v2PreviewScope": {
-    "proposalSha256": "31811564b709508bb1571720431da0a0f52b44bb9f01717ce84399f0f3db2efb",
+    "proposalSha256": "67a58e219d263e13186a13adabde801274ec0e519f9a51475217d86bb45b857b",
     "exports": [
       "@nyc-tron/panes#AdaptiveSplitView",
       "@nyc-tron/panes/AdaptiveSplitView#AdaptiveSplitView",
       "@nyc-tron/panes/SplitView#SplitView",
       "@nyc-tron/ui/components/data/FilterBar#ToggleChip",
+      "@nyc-tron/ui/components/data/Scheduler#Scheduler",
       "@nyc-tron/ui/components/shell/FocusScope#FocusScope"
     ]
   }

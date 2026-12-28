@@ -14,7 +14,7 @@
   "inputs": [
     {
       "path": "docs/library/components.json",
-      "sha256": "6f497ba943a7cf960472c270d65c8ab2e918e6c3ea2f4cd3ed87ccc490c092bc"
+      "sha256": "b8602a5d2eed892569ed53417c4e744e060858e0f31f30c7fa7337ec55a2f363"
     }
   ],
   "ownerConfirmation": "confirmed",
@@ -70,11 +70,11 @@
     }
   },
   "summary": {
-    "componentCount": 223,
-    "preferredImportCount": 209,
+    "componentCount": 224,
+    "preferredImportCount": 210,
     "groupCount": 23,
     "proposedStable": 10,
-    "proposedPreview": 213
+    "proposedPreview": 214
   },
   "guides": [
     {
@@ -674,8 +674,8 @@
         "general components"
       ],
       "docs": "llms/ui-data.txt",
-      "count": 14,
-      "preferredCount": 14,
+      "count": 15,
+      "preferredCount": 15,
       "symbols": [
         "CheckRow",
         "Checklist",
@@ -685,6 +685,7 @@
         "FilterChip",
         "Pagination",
         "RelationshipPicker",
+        "Scheduler",
         "SortableList",
         "StatCard",
         "Timeline",
@@ -11732,6 +11733,191 @@
       ]
     },
     {
+      "name": "ui-scheduler-0d2f30a53a",
+      "id": "@nyc-tron/ui/components/data/Scheduler#Scheduler",
+      "title": "Scheduler",
+      "symbol": "Scheduler",
+      "description": "Scheduler is a general component exported by @nyc-tron/ui. Its public contract is shown below; the consuming app owns its appearance and state.",
+      "package": "@nyc-tron/ui",
+      "importPath": "@nyc-tron/ui/components/data/Scheduler",
+      "import": "import { Scheduler } from \"@nyc-tron/ui/components/data/Scheduler\";",
+      "preferred": true,
+      "preferredId": null,
+      "aliases": [],
+      "category": "general components",
+      "group": "ui-data",
+      "docs": "llms/ui-data.txt",
+      "stability": {
+        "label": "preview",
+        "proposed": "preview",
+        "ownerConfirmation": "confirmed",
+        "reason": "v2-only export starts in preview under the v2 completion brief."
+      },
+      "platforms": {
+        "ios": "not verified",
+        "android": "not verified",
+        "web": "not verified",
+        "macos": "not verified",
+        "windows": "not verified",
+        "visionos": "not verified",
+        "quest": "not verified",
+        "pico": "not verified",
+        "qnx": "not verified",
+        "marathon": "not verified"
+      },
+      "platformEvidence": [],
+      "props": [
+        {
+          "name": "allowResize",
+          "type": "boolean | undefined",
+          "required": false
+        },
+        {
+          "name": "allowResourceMove",
+          "type": "boolean | undefined",
+          "required": false
+        },
+        {
+          "name": "availability",
+          "type": "readonly SchedulerAvailability[] | undefined",
+          "required": false
+        },
+        {
+          "name": "className",
+          "type": "string | undefined",
+          "required": false
+        },
+        {
+          "name": "day",
+          "type": "SchedulerDay",
+          "required": true
+        },
+        {
+          "name": "editable",
+          "type": "boolean | undefined",
+          "required": false
+        },
+        {
+          "name": "focusedResourceId",
+          "type": "string | undefined",
+          "required": false
+        },
+        {
+          "name": "hourHeight",
+          "type": "number | undefined",
+          "required": false
+        },
+        {
+          "name": "labels",
+          "type": "SchedulerLabels | undefined",
+          "required": false
+        },
+        {
+          "name": "minimumColumnWidth",
+          "type": "number | undefined",
+          "required": false
+        },
+        {
+          "name": "now",
+          "type": "Date",
+          "required": true
+        },
+        {
+          "name": "onEmptySlotPress",
+          "type": "((slot: SchedulerSlotSelection) => void) | undefined",
+          "required": false
+        },
+        {
+          "name": "onEventMove",
+          "type": "((event: SchedulerEvent, proposal: SchedulerEvent) => void) | undefined",
+          "required": false
+        },
+        {
+          "name": "onEventResize",
+          "type": "((event: SchedulerEvent, proposal: SchedulerEvent, edge: SchedulerResizeEdge) => void) | undefined",
+          "required": false
+        },
+        {
+          "name": "onEventSelect",
+          "type": "((event: SchedulerEvent) => void) | undefined",
+          "required": false
+        },
+        {
+          "name": "onViewChange",
+          "type": "((view: SchedulerView) => void) | undefined",
+          "required": false
+        },
+        {
+          "name": "renderEvent",
+          "type": "((event: SchedulerEvent, selected: boolean) => ReactNode) | undefined",
+          "required": false
+        },
+        {
+          "name": "renderResourceHeader",
+          "type": "((resource: SchedulerResource) => ReactNode) | undefined",
+          "required": false
+        },
+        {
+          "name": "resourceFilter",
+          "type": "readonly string[] | undefined",
+          "required": false
+        },
+        {
+          "name": "selectedEventId",
+          "type": "string | null | undefined",
+          "required": false
+        },
+        {
+          "name": "showCurrentTime",
+          "type": "boolean | undefined",
+          "required": false
+        },
+        {
+          "name": "slotMinutes",
+          "type": "number | undefined",
+          "required": false
+        },
+        {
+          "name": "testID",
+          "type": "string | undefined",
+          "required": false
+        },
+        {
+          "name": "timeGutterWidth",
+          "type": "number | undefined",
+          "required": false
+        },
+        {
+          "name": "view",
+          "type": "SchedulerView | undefined",
+          "required": false
+        }
+      ],
+      "propsFrom": "./dist/components/data/Scheduler.d.ts",
+      "inheritedProps": {
+        "count": 0,
+        "from": [],
+        "sources": []
+      },
+      "otherContracts": [],
+      "signatures": [
+        "export declare function Scheduler({ day, now, view, focusedResourceId, resourceFilter, hourHeight, slotMinutes, minimumColumnWidth, timeGutterWidth, selectedEventId, editable, allowResourceMove, allowResize, showCurrentTime, availability, labels, onViewChange, onEventSelect, onEventMove, onEventResize, onEmptySlotPress, renderEvent, renderResourceHeader, className, testID, }: SchedulerProps): import(\"react\").JSX.Element;"
+      ],
+      "example": {
+        "status": "platform example; runtime verification pending",
+        "code": "import * as React from \"react\";\nimport { Text } from \"react-native\";\nimport { Scheduler as Component } from \"@nyc-tron/ui/components/data/Scheduler\";\n\n// Minimal controlled data. Connect callbacks to your app's Zustand store.\nconst props = {\n    \"day\": { \"dayStart\": new Date(0), \"timeZone\": \"sample\", \"startHour\": 0, \"endHour\": 1, \"resources\": [], \"events\": [] },\n    \"now\": new Date(0),\n} satisfies React.ComponentProps<typeof Component>;\n\nexport default function Example() {\n  return <Component {...props} />;\n}\n",
+        "limitations": []
+      },
+      "accessibility": [
+        "Provide a meaningful accessible name for interactive content. Preserve focus order, text scaling and reduced-motion preferences.",
+        "The platform table records measured support, not screen-reader speech or physical input acceptance.",
+        "Source-declared roles: button, status. Verify the active role, name and value in the mounted host; source inspection is not assistive-technology output."
+      ],
+      "declarationIdentities": [
+        "@nyc-tron/ui/dist/components/data/Scheduler.d.ts#Scheduler"
+      ]
+    },
+    {
       "name": "ui-sortablelist-696bb55d5b",
       "id": "@nyc-tron/ui/components/data/SortableList#SortableList",
       "title": "SortableList",
@@ -20449,7 +20635,7 @@
       "props": [
         {
           "name": "align",
-          "type": "\"center\" | \"start\" | \"end\" | undefined",
+          "type": "\"start\" | \"end\" | \"center\" | undefined",
           "required": false
         },
         {

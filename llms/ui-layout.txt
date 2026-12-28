@@ -137,7 +137,7 @@ import { ContentFrame } from "@nyc-tron/ui/components/layout/ContentFrame";
 - Platforms: supported (recorded measurement): macos, windows; not verified: ios, android, web, visionos, quest, pico, qnx, marathon (desktop measurements: docs/desktop-support.json)
 
 Props:
-- `align?: "center" | "start" | "end" | undefined`
+- `align?: "start" | "end" | "center" | undefined`
 - `className?: string | undefined`
 - `maxWidth: number` (required)
 - Inherits 12 React Native props from ViewProps (react-native@0.89.1/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#GestureResponderHandlers declarations).

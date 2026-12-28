@@ -57,7 +57,7 @@
   "inputs": [
     {
       "path": "docs/api-signatures.json",
-      "sha256": "861d73c7046541800ad544868f51ec163de5c59ea09a2c0f9a65f9c4debc806f"
+      "sha256": "29f647f6cc2dd5a31dcafbb66137139d86dc52a466c1a8e0346a788e488c5f2b"
     },
     {
       "path": "docs/api-signatures-windows.json",
@@ -69,7 +69,7 @@
     },
     {
       "path": "docs/api-surface.json",
-      "sha256": "1de7c461c8adce06ff17b2e76eb0223f105138f8e9ec3e3151cad2818790162c"
+      "sha256": "41e9681b16a3dda88e21f074b17448302522d545dd713141e017163ef1e77029"
     },
     {
       "path": "docs/desktop-support.json",
@@ -78,11 +78,11 @@
   ],
   "summary": {
     "packageCount": 21,
-    "publicSymbolExportCount": 1982,
-    "componentCount": 223,
-    "declarationIdentityCount": 199,
+    "publicSymbolExportCount": 1997,
+    "componentCount": 224,
+    "declarationIdentityCount": 200,
     "proposedStable": 10,
-    "proposedPreview": 213,
+    "proposedPreview": 214,
     "proposedStableIdentityCount": 5
   },
   "packages": [
@@ -196,8 +196,8 @@
     },
     {
       "package": "@nyc-tron/ui",
-      "exportCount": 172,
-      "componentExposureCount": 160,
+      "exportCount": 173,
+      "componentExposureCount": 161,
       "snapshot": "docs/api-signatures.json"
     },
     {
@@ -7896,6 +7896,84 @@
         {
           "path": "docs/api-signatures.json",
           "declaration": "@nyc-tron/ui/dist/components/data/RelationshipPicker.d.ts#RelationshipPicker",
+          "kind": "public declaration snapshot; not runtime acceptance"
+        }
+      ]
+    },
+    {
+      "id": "@nyc-tron/ui/components/data/Scheduler#Scheduler",
+      "package": "@nyc-tron/ui",
+      "importPath": "@nyc-tron/ui/components/data/Scheduler",
+      "subpath": "./components/data/Scheduler",
+      "symbol": "Scheduler",
+      "category": "general components",
+      "stability": "preview",
+      "proposedStability": "preview",
+      "ownerConfirmation": "confirmed",
+      "stabilityReason": "v2-only export starts in preview under the v2 completion brief.",
+      "declarationIdentities": [
+        "@nyc-tron/ui/dist/components/data/Scheduler.d.ts#Scheduler"
+      ],
+      "variants": [
+        {
+          "target": "./dist/components/data/Scheduler.d.ts",
+          "snapshot": "docs/api-signatures.json",
+          "declarationIdentity": "@nyc-tron/ui/dist/components/data/Scheduler.d.ts#Scheduler"
+        }
+      ],
+      "aliases": [],
+      "platforms": {
+        "ios": {
+          "status": "not verified"
+        },
+        "android": {
+          "status": "not verified"
+        },
+        "web": {
+          "status": "not verified"
+        },
+        "macos": {
+          "status": "not verified"
+        },
+        "windows": {
+          "status": "not verified"
+        },
+        "visionos": {
+          "status": "not verified"
+        },
+        "quest": {
+          "status": "not verified"
+        },
+        "pico": {
+          "status": "not verified"
+        },
+        "qnx": {
+          "status": "not verified",
+          "entries": [
+            {
+              "exposure": "@nyc-tron/ui/components/data/Scheduler#Scheduler",
+              "condition": "react-native",
+              "file": "packages/ui/src/components/data/Scheduler.tsx",
+              "build": "shared"
+            }
+          ]
+        },
+        "marathon": {
+          "status": "not verified",
+          "entries": [
+            {
+              "exposure": "@nyc-tron/ui/components/data/Scheduler#Scheduler",
+              "condition": "react-native",
+              "file": "packages/ui/src/components/data/Scheduler.tsx",
+              "build": "shared"
+            }
+          ]
+        }
+      },
+      "evidence": [
+        {
+          "path": "docs/api-signatures.json",
+          "declaration": "@nyc-tron/ui/dist/components/data/Scheduler.d.ts#Scheduler",
           "kind": "public declaration snapshot; not runtime acceptance"
         }
       ]
@@ -24341,6 +24419,34 @@
       ]
     },
     {
+      "declarationIdentity": "@nyc-tron/ui/dist/components/data/Scheduler.d.ts#SchedulerAvailability",
+      "reason": "type-only declaration",
+      "exports": [
+        "@nyc-tron/ui/components/data/Scheduler#SchedulerAvailability"
+      ]
+    },
+    {
+      "declarationIdentity": "@nyc-tron/ui/dist/components/data/Scheduler.d.ts#SchedulerLabels",
+      "reason": "type-only declaration",
+      "exports": [
+        "@nyc-tron/ui/components/data/Scheduler#SchedulerLabels"
+      ]
+    },
+    {
+      "declarationIdentity": "@nyc-tron/ui/dist/components/data/Scheduler.d.ts#SchedulerProps",
+      "reason": "type-only declaration",
+      "exports": [
+        "@nyc-tron/ui/components/data/Scheduler#SchedulerProps"
+      ]
+    },
+    {
+      "declarationIdentity": "@nyc-tron/ui/dist/components/data/Scheduler.d.ts#SchedulerSlotSelection",
+      "reason": "type-only declaration",
+      "exports": [
+        "@nyc-tron/ui/components/data/Scheduler#SchedulerSlotSelection"
+      ]
+    },
+    {
       "declarationIdentity": "@nyc-tron/ui/dist/components/data/SortableList.d.ts#SortableItem",
       "reason": "type-only declaration",
       "exports": [
@@ -24415,6 +24521,76 @@
       "reason": "type-only declaration",
       "exports": [
         "@nyc-tron/ui/components/data/DaySchedule#DayScheduleEntry"
+      ]
+    },
+    {
+      "declarationIdentity": "@nyc-tron/ui/dist/components/data/scheduler-model.d.ts#SchedulerBounds",
+      "reason": "type-only declaration",
+      "exports": [
+        "@nyc-tron/ui/components/data/Scheduler#SchedulerBounds"
+      ]
+    },
+    {
+      "declarationIdentity": "@nyc-tron/ui/dist/components/data/scheduler-model.d.ts#SchedulerColumnGeometry",
+      "reason": "type-only declaration",
+      "exports": [
+        "@nyc-tron/ui/components/data/Scheduler#SchedulerColumnGeometry"
+      ]
+    },
+    {
+      "declarationIdentity": "@nyc-tron/ui/dist/components/data/scheduler-model.d.ts#SchedulerColumn",
+      "reason": "type-only declaration",
+      "exports": [
+        "@nyc-tron/ui/components/data/Scheduler#SchedulerColumn"
+      ]
+    },
+    {
+      "declarationIdentity": "@nyc-tron/ui/dist/components/data/scheduler-model.d.ts#SchedulerDay",
+      "reason": "type-only declaration",
+      "exports": [
+        "@nyc-tron/ui/components/data/Scheduler#SchedulerDay"
+      ]
+    },
+    {
+      "declarationIdentity": "@nyc-tron/ui/dist/components/data/scheduler-model.d.ts#SchedulerEventPlacement",
+      "reason": "type-only declaration",
+      "exports": [
+        "@nyc-tron/ui/components/data/Scheduler#SchedulerEventPlacement"
+      ]
+    },
+    {
+      "declarationIdentity": "@nyc-tron/ui/dist/components/data/scheduler-model.d.ts#SchedulerEventRect",
+      "reason": "type-only declaration",
+      "exports": [
+        "@nyc-tron/ui/components/data/Scheduler#SchedulerEventRect"
+      ]
+    },
+    {
+      "declarationIdentity": "@nyc-tron/ui/dist/components/data/scheduler-model.d.ts#SchedulerEvent",
+      "reason": "type-only declaration",
+      "exports": [
+        "@nyc-tron/ui/components/data/Scheduler#SchedulerEvent"
+      ]
+    },
+    {
+      "declarationIdentity": "@nyc-tron/ui/dist/components/data/scheduler-model.d.ts#SchedulerResizeEdge",
+      "reason": "type-only declaration",
+      "exports": [
+        "@nyc-tron/ui/components/data/Scheduler#SchedulerResizeEdge"
+      ]
+    },
+    {
+      "declarationIdentity": "@nyc-tron/ui/dist/components/data/scheduler-model.d.ts#SchedulerResource",
+      "reason": "type-only declaration",
+      "exports": [
+        "@nyc-tron/ui/components/data/Scheduler#SchedulerResource"
+      ]
+    },
+    {
+      "declarationIdentity": "@nyc-tron/ui/dist/components/data/scheduler-model.d.ts#SchedulerView",
+      "reason": "type-only declaration",
+      "exports": [
+        "@nyc-tron/ui/components/data/Scheduler#SchedulerView"
       ]
     },
     {
@@ -28801,7 +28977,7 @@
   "stabilityReview": {
     "reviewer": "mikevocalz",
     "decision": "2026-12-20 owner direction for NYC-Tron UI v2: all public component imports have a stable API contract. Platform verification and distribution approval remain separate. 2026-12-21 (ET): the v2 aliases RailLayout (of NavigationShell) and NativeContextMenu (of ContextMenu) are stable. The owner delegated this choice to Claude (\"U decide all\"); Claude chose stable because each name aliases an export that is already stable.",
-    "proposalSha256": "31811564b709508bb1571720431da0a0f52b44bb9f01717ce84399f0f3db2efb",
+    "proposalSha256": "67a58e219d263e13186a13adabde801274ec0e519f9a51475217d86bb45b857b",
     "inheritedProposalSha256": "4fb7effb78f9800ea8dd989f0af68844edc64872d8dc9e572ea66c5f87289bcc"
   }
 }
