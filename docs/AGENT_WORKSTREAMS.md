@@ -41,3 +41,20 @@ No silent peer upgrades or Vercel deployment.
 - https://learn.microsoft.com/en-us/windows/apps/develop/ui/controls/navigationview
 - https://devblogs.microsoft.com/react-native/react-native-windows-v0-85-is-here/
 - Original foldable skill: `mikevocalz/nyc-mon/skills/mikevocalz-foldable-layouts/SKILL.md`.
+
+## Scheduling suite workstreams (PR #148)
+
+The following Copilot agent profiles define the scheduling team lanes in
+`.github/agents/`. They are role definitions, not proof that an external
+agent was launched or completed work. This ChatGPT session has no standalone
+subagent-spawn capability; do not mark these lanes active until a supported
+agent session or human reviewer actually takes the work.
+
+| Lane | Agent profile | Owns | Required evidence |
+| --- | --- | --- | --- |
+| Scheduling engine | `scheduling-engine.agent.md` | Pure interval math, snapping, overlap layout, move/resize proposals, civil-time correctness | Deterministic model tests, DST and boundary cases |
+| Responsive scheduling UI | `scheduling-responsive.agent.md` | Calendar/agenda/timeline/resource presentation across phone, tablet, foldable, split panes and desktop | Container-width browser tests, fold geometry tests, native builds |
+| Scheduling quality | `scheduling-quality.agent.md` | Independent interaction, accessibility, API and Moyo regression review | Keyboard/screen-reader checks, pointer tests, Moyo parity report |
+
+No GitHub team reviewer is assumed: this repository is owned by a personal
+account, and no verified organization team slug was available to request.

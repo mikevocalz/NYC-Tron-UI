@@ -145,6 +145,7 @@
     "./components/data/FilterBar",
     "./components/data/Pagination",
     "./components/data/RelationshipPicker",
+    "./components/data/Scheduler",
     "./components/data/SortableList",
     "./components/data/StatCard",
     "./components/data/Timeline",

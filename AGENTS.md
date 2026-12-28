@@ -58,6 +58,8 @@ pinned runtime and preserve its state, window and ownership contracts.
 
 User requirement (2026-11-07): use subagents for scoped implementation and independent review. Apply relevant native, domain and project skills, and the no-ai-slop skill, to implementation and reports.
 
+For calendar and scheduling work, read `skills/nyc-tron-scheduling/SKILL.md` before changing `CalendarMonthGrid`, `DaySchedule`, timeline, resource scheduling or drag interactions. Preserve Moyo's current scheduler until a parity-backed migration is explicitly approved. Use the scheduling engine, responsive UI and quality agent profiles in `.github/agents/` as separate review lanes; profiles are not active assignments unless an agent session is launched.
+
 ## Native feel and adaptive content
 
 User direction (2026-11-09): learn from Expo Exact and its Softwear preview.
