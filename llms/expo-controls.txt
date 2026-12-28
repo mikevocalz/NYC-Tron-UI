@@ -307,9 +307,9 @@ Props:
 - `labelClassName?: string | undefined`
 - `onValueChange: (value: string) => void` (required)
 - `options?: readonly NativeDropdownOption[] | undefined`
-- `testID?: string | undefined`: Used to locate this view in end-to-end tests. > This disables the 'layout-only view removal' optimization for this view! See https://reactnative.dev/docs/view#testid
+- `testID?: string | undefined`
 - `value: string` (required)
-- Inherits 112 React Native props from ViewProps (react-native@0.89.1, react-native@0.89.1/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#GestureResponderHandlers declarations).
+- Inherits 12 React Native props from ViewProps (react-native@0.89.1/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#GestureResponderHandlers declarations).
 
 Example (platform example; runtime verification pending):
 
@@ -511,7 +511,7 @@ Props:
 - `triggerClassName?: string | undefined`
 - `unstyled?: boolean | undefined`
 - `value: string` (required)
-- Inherits 112 React Native props from ViewProps (react-native@0.89.1, react-native@0.89.1/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#GestureResponderHandlers declarations).
+- Inherits 12 React Native props from ViewProps (react-native@0.89.1/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#GestureResponderHandlers declarations).
 
 Example (platform example; runtime verification pending):
 

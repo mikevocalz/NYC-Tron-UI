@@ -50,7 +50,7 @@
   "inputs": [
     {
       "path": "docs/api-signatures.json",
-      "sha256": "f77fa095e14f45aeb15284ce2c2730cb89452bc477b811c0dc3fb11d6d4b48a5"
+      "sha256": "456dea4c81707bbf0b13c22f6a3b0618da4dc9c548c3fe092b02a110ed2138a3"
     },
     {
       "path": "docs/api-signatures-windows.json",
@@ -71,7 +71,7 @@
   ],
   "summary": {
     "packageCount": 21,
-    "publicSymbolExportCount": 1921,
+    "publicSymbolExportCount": 1922,
     "componentCount": 217,
     "declarationIdentityCount": 195,
     "proposedStable": 10,
@@ -19865,6 +19865,13 @@
       "reason": "type-only declaration",
       "exports": [
         "@nyc-tron/ui/components/forms/SearchBar#SearchBarProps"
+      ]
+    },
+    {
+      "declarationIdentity": "@nyc-tron/ui/dist/components/forms/SettingSwitch.d.ts#SettingSwitchProps",
+      "reason": "type-only declaration",
+      "exports": [
+        "@nyc-tron/ui/components/forms/SettingSwitch#SettingSwitchProps"
       ]
     },
     {
