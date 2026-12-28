@@ -328,7 +328,7 @@ test("each component has types, web and Expo UI native forks with the same runti
   assert.match(src("Toast.native.tsx"),/Platform\.OS==="android"\?<SnackbarViewport/,"iOS keeps the kit viewport");
 });
 
-test("feedback files use only react, react-native, @expo/ui and local modules",()=>{
+test("feedback files use only react, react-native, @expo/ui, core theme tokens and local modules",()=>{
   const files=["Spinner.types.ts","Spinner.web.tsx","Spinner.native.tsx","ProgressBar.types.ts","ProgressBar.shared.tsx",
     "ProgressBar.web.tsx","ProgressBar.native.tsx","Toast.types.ts","Toast.shared.tsx","Toast.web.tsx","Toast.native.tsx",
     "progress-model.ts","toast-model.ts"];
@@ -336,7 +336,8 @@ test("feedback files use only react, react-native, @expo/ui and local modules",(
     const text=src(file);
     for(const m of text.matchAll(/from\s+"([^"]+)"/g)){
       const spec=m[1];
-      assert.ok(spec==="react"||spec==="react-native"||spec.startsWith("@expo/ui")||spec.startsWith("./")||spec.startsWith("../"),`${file}: ${spec}`);
+      // @nyc-tron/core/theme is the theme-agnostic token module (motion values), already a peer.
+      assert.ok(spec==="react"||spec==="react-native"||spec==="@nyc-tron/core/theme"||spec.startsWith("@expo/ui")||spec.startsWith("./")||spec.startsWith("../"),`${file}: ${spec}`);
       assert.ok(!spec.includes("forge"),`${file} must not import Forge`);
     }
     assert.ok(!/\b(?:pl|pr)-\d/.test(text),`${file}: use logical ps-/pe-`);
@@ -391,4 +392,25 @@ test("package exports the feedback subpaths with web and native conditions (adde
     assert.match(entry["react-native"],/\.native\.js$/,name);
     assert.match(entry.browser,/\.web\.js$/,name);
   }
+});
+
+test("timeLeft counts down, freezes while paused or queued, and is Infinity for sticky toasts",()=>{
+  const clock=fakeClock();
+  const store=createToastStore({maxVisible:1,scheduler:clock.scheduler});
+  const undo={label:"Undo",onPress:noop};
+  const id=store.show({title:"Deleted 3 photos",action:undo,duration:6000});
+  const waiting=store.show({title:"Second",duration:4000});
+  assert.equal(store.timeLeft(id),6000);
+  clock.advance(1500);
+  assert.equal(store.timeLeft(id),4500);
+  store.pause("focus");
+  clock.advance(10000);
+  assert.equal(store.timeLeft(id),4500,"focus on the toast holds the countdown");
+  assert.equal(store.timeLeft(waiting),4000,"a queued toast has not started");
+  store.resume("focus");
+  clock.advance(4500);
+  assert.equal(store.timeLeft(id),0,"gone once it expires");
+  assert.equal(store.timeLeft(waiting),4000);
+  assert.equal(store.timeLeft(store.show({title:"Sticky",action:undo})),Infinity);
+  assert.equal(store.timeLeft("missing"),0);
 });

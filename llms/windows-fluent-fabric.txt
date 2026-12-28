@@ -13,7 +13,7 @@ import { TronNavigationView } from "@nyc-tron/windows-fluent-fabric";
 - Id: `@nyc-tron/windows-fluent-fabric#TronNavigationView`
 - Package: `@nyc-tron/windows-fluent-fabric`; category: general components
 - Stability: preview (owner-confirmed)
-- Platforms: not verified: ios, android, web, macos, windows, visionos, quest, pico
+- Platforms: not verified: ios, android, web, macos, windows, visionos, quest, pico, qnx, marathon
 
 Props:
 - `footerItems?: readonly Destination[] | undefined`
@@ -64,7 +64,7 @@ import { WindowsDragSource } from "@nyc-tron/windows-fluent-fabric/drag-drop";
 - Id: `@nyc-tron/windows-fluent-fabric/drag-drop#WindowsDragSource`
 - Package: `@nyc-tron/windows-fluent-fabric`; category: general components
 - Stability: preview (owner-confirmed)
-- Platforms: not verified: ios, android, web, macos, windows, visionos, quest, pico
+- Platforms: not verified: ios, android, web, macos, windows, visionos, quest, pico, qnx, marathon
 
 Props:
 - `disabled?: boolean | undefined`
@@ -121,7 +121,7 @@ import { WindowsDropTarget } from "@nyc-tron/windows-fluent-fabric/drag-drop";
 - Id: `@nyc-tron/windows-fluent-fabric/drag-drop#WindowsDropTarget`
 - Package: `@nyc-tron/windows-fluent-fabric`; category: general components
 - Stability: preview (owner-confirmed)
-- Platforms: not verified: ios, android, web, macos, windows, visionos, quest, pico
+- Platforms: not verified: ios, android, web, macos, windows, visionos, quest, pico, qnx, marathon
 
 Props:
 - `approve: (offer: DragOffer) => boolean | Promise<boolean>` (required)
@@ -177,7 +177,7 @@ import { WindowsNavigationHost } from "@nyc-tron/windows-fluent-fabric/navigatio
 - Id: `@nyc-tron/windows-fluent-fabric/navigation-host#WindowsNavigationHost`
 - Package: `@nyc-tron/windows-fluent-fabric`; category: general components
 - Stability: preview (owner-confirmed)
-- Platforms: not verified: ios, android, web, macos, windows, visionos, quest, pico
+- Platforms: not verified: ios, android, web, macos, windows, visionos, quest, pico, qnx, marathon
 
 Props:
 - `binding: WindowsNavigationBinding` (required)
@@ -217,7 +217,7 @@ import { WindowsContextMenu } from "@nyc-tron/windows-fluent-fabric/overlays";
 - Id: `@nyc-tron/windows-fluent-fabric/overlays#WindowsContextMenu`
 - Package: `@nyc-tron/windows-fluent-fabric`; category: general components
 - Stability: preview (owner-confirmed)
-- Platforms: not verified: ios, android, web, macos, windows, visionos, quest, pico
+- Platforms: not verified: ios, android, web, macos, windows, visionos, quest, pico, qnx, marathon
 
 Props:
 - `disabled?: boolean | undefined`
@@ -265,7 +265,7 @@ import { WindowsInspector } from "@nyc-tron/windows-fluent-fabric/overlays";
 - Id: `@nyc-tron/windows-fluent-fabric/overlays#WindowsInspector`
 - Package: `@nyc-tron/windows-fluent-fabric`; category: general components
 - Stability: preview (owner-confirmed)
-- Platforms: not verified: ios, android, web, macos, windows, visionos, quest, pico
+- Platforms: not verified: ios, android, web, macos, windows, visionos, quest, pico, qnx, marathon
 
 Props:
 - `actions?: readonly CommandMenuItem[] | undefined`
@@ -318,7 +318,7 @@ import { WindowsMenuButton } from "@nyc-tron/windows-fluent-fabric/overlays";
 - Id: `@nyc-tron/windows-fluent-fabric/overlays#WindowsMenuButton`
 - Package: `@nyc-tron/windows-fluent-fabric`; category: general components
 - Stability: preview (owner-confirmed)
-- Platforms: not verified: ios, android, web, macos, windows, visionos, quest, pico
+- Platforms: not verified: ios, android, web, macos, windows, visionos, quest, pico, qnx, marathon
 
 Props:
 - `disabled?: boolean | undefined`
@@ -366,7 +366,7 @@ import { WindowsPopover } from "@nyc-tron/windows-fluent-fabric/overlays";
 - Id: `@nyc-tron/windows-fluent-fabric/overlays#WindowsPopover`
 - Package: `@nyc-tron/windows-fluent-fabric`; category: general components
 - Stability: preview (owner-confirmed)
-- Platforms: not verified: ios, android, web, macos, windows, visionos, quest, pico
+- Platforms: not verified: ios, android, web, macos, windows, visionos, quest, pico, qnx, marathon
 
 Props:
 - `actions?: readonly CommandMenuItem[] | undefined`
@@ -419,7 +419,7 @@ import { WindowsTooltip } from "@nyc-tron/windows-fluent-fabric/overlays";
 - Id: `@nyc-tron/windows-fluent-fabric/overlays#WindowsTooltip`
 - Package: `@nyc-tron/windows-fluent-fabric`; category: general components
 - Stability: preview (owner-confirmed)
-- Platforms: not verified: ios, android, web, macos, windows, visionos, quest, pico
+- Platforms: not verified: ios, android, web, macos, windows, visionos, quest, pico, qnx, marathon
 
 Props:
 - `disabled?: boolean | undefined`

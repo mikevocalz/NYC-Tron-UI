@@ -19,6 +19,8 @@ and documented platform contracts.** No NYC-MON palette is imposed on consumers.
 
 ## Documentation and examples
 
+See [test coverage](website/README.md#test-coverage) for the verification dashboard, browser matrix and opt-in device runs.
+
 The [documentation app](website/README.md) builds a page for every exported
 component, with generated props, examples, accessibility notes and platform
 records. Run it locally with `npm --prefix website ci --ignore-scripts`,

@@ -7,7 +7,7 @@ Each component entry represents one public import path and exported symbol.
 public imports. Conditional declaration targets are variants of the same entry.
 Every other public symbol has an explicit exclusion and reason.
 
-The manifest lists 214 general component exports with 193 declaration
+The manifest lists 217 general component exports with 195 declaration
 identities. These include two React 19 context providers that the older
 desktop inventory omitted. Helpers and types also have files and export
 subpaths, so counting those paths would overstate the component count.
@@ -20,14 +20,14 @@ rejects any return of a `components/forge/*` export.
 
 [stability-review.json](stability-review.json) records the owner's label
 decision for 164 rc.3 exports. The v2 completion brief assigns preview to the
-50 additional v2 exports. The file binds those exports to the v2 inventory
+53 additional exports. The file binds those exports to the v2 inventory
 digest separately from the original rc.3 decision.
 
 The **six stable exports** cover `Button`, `Card` and `TextField` in `@nyc-tron/ui`,
 each by its root import and its direct import
 (`@nyc-tron/ui/components/<Name>`).
 
-The **208 preview exports** include `NavigationRail` and
+The **211 preview exports** include `NavigationRail` and
 `NavigationShell`.
 
 The generator proposed five stable controls (ten exports). The

@@ -403,7 +403,9 @@
             "windows",
             "visionos",
             "quest",
-            "pico"
+            "pico",
+            "qnx",
+            "marathon"
           ],
           "properties": {
             "ios": {
@@ -463,6 +465,22 @@
               ]
             },
             "pico": {
+              "type": "string",
+              "enum": [
+                "supported",
+                "struck",
+                "not verified"
+              ]
+            },
+            "qnx": {
+              "type": "string",
+              "enum": [
+                "supported",
+                "struck",
+                "not verified"
+              ]
+            },
+            "marathon": {
               "type": "string",
               "enum": [
                 "supported",

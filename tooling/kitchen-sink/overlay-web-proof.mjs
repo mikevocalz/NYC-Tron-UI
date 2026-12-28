@@ -6,12 +6,12 @@ import { createRequire } from 'node:module';
 import { join, resolve, sep } from 'node:path';
 import { verifyInstalledConsumer } from './prepare-consumer.mjs';
 
-const [consumerPath, webPath, tools, output, ...extra] = process.argv.slice(2);
-if (!consumerPath || !webPath || !tools || !output || extra.length) {
-  throw new Error('Usage: overlay-web-proof.mjs <installed-consumer> <web-export> <tools> <new-output-dir>');
+const [consumerPath, webPath, tools, output, engine = 'chromium', ...extra] = process.argv.slice(2);
+if (!consumerPath || !webPath || !tools || !output || extra.length || !['chromium', 'firefox', 'webkit'].includes(engine)) {
+  throw new Error('Usage: overlay-web-proof.mjs <installed-consumer> <web-export> <tools> <new-output-dir> [chromium|firefox|webkit]');
 }
 const require = createRequire(join(resolve(tools), 'package.json'));
-const { chromium } = require('playwright');
+const browserType = require('playwright')[engine];
 const handler = require('serve-handler');
 const consumer = realpathSync(consumerPath);
 const web = realpathSync(webPath);
@@ -38,8 +38,8 @@ const capture = async file => {
   captures.push({ file, sha256: digest(join(out, file)) });
 };
 try {
-  const executablePath = process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH;
-  browser = await chromium.launch({ headless: true, ...(executablePath ? { executablePath } : {}) });
+  const executablePath = engine === 'chromium' && process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH;
+  browser = await browserType.launch({ headless: true, ...(executablePath ? { executablePath } : {}) });
   page = await browser.newPage({ viewport: { width: 390, height: 800 }, reducedMotion: 'reduce' });
   const pageErrors = [];
   page.on('pageerror', error => pageErrors.push(error.message));
@@ -58,6 +58,9 @@ try {
   const scope = await one('fixture-Overlays').innerText();
   check('Overlay import scope is explicitly direct-only', () => contains(scope, 'These examples use direct imports in both import modes.'));
   const opener = one('kitchen-sheet-open-half');
+  // WebKit may leave pointer-activated buttons unfocused. Establish the
+  // focus origin explicitly before checking restoration after dismissal.
+  await opener.focus();
   await opener.click();
   const sheet = named('dialog', 'Plan a route');
   await ready(sheet);
@@ -115,6 +118,7 @@ try {
 
   current = 'Dialog / direct';
   const reviewTrigger = one('kitchen-dialog-open');
+  await reviewTrigger.focus();
   await reviewTrigger.click();
   const dialog = named('dialog', 'Route review');
   await ready(dialog);
@@ -175,8 +179,8 @@ try {
 } finally {
   const report = { status: failure ? 'failed' : 'passed', platform: 'web', mode: 'direct', candidate,
     fixtureSha256: digest(join(consumer, 'overlay-fixtures.tsx')), sourceSha256: digest(new URL(import.meta.url)),
-    browser: browser?.version(), assertions, cases, checks, captures, failure,
-    limits: ['Overlay fixture results are separate from the release-readiness receipts.', 'Keyboard viewport was simulated in Chromium.', 'No iOS or Android native execution, physical keyboard, or screen reader tested.', 'No assertions about the original five contracts or root import mode.'] };
+    engine, browser: browser?.version(), assertions, cases, checks, captures, failure,
+    limits: ['Overlay fixture results are separate from the release-readiness receipts.', 'Keyboard viewport was simulated.', 'No iOS or Android native execution, physical keyboard, or screen reader tested.', 'No assertions about the original five contracts or root import mode.'] };
   writeFileSync(join(out, 'results.json'), JSON.stringify(report, null, 2) + '\n');
   if (browser) await browser.close();
   await new Promise(done => server.close(done));

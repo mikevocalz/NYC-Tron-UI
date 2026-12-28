@@ -1,0 +1,102 @@
+name: Tron physical device checks
+run-name: Device ${{ inputs.target }}
+on:
+  workflow_dispatch:
+    inputs:
+      target:
+        description: Real device (uses BrowserStack minutes)
+        required: true
+        type: choice
+        options: [ios, ipados, android, android-tablet, foldable]
+permissions:
+  contents: read
+jobs:
+  build:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ${{ (inputs.target == 'ios' || inputs.target == 'ipados') && 'xcode-27' || 'ubuntu-latest' }}
+    timeout-minutes: 90
+    env:
+      CI: '1'
+      EXPO_NO_TELEMETRY: '1'
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '24.19.0'
+      - uses: actions/setup-java@v4
+        if: runner.os == 'Linux'
+        with:
+          distribution: temurin
+          java-version: '17'
+      - run: node --test tooling/device-cloud/*.test.mjs
+      - name: Pack the current revision
+        run: |
+          corepack enable
+          corepack pnpm install --frozen-lockfile
+          corepack pnpm --filter @nyc-tron/core --filter @nyc-tron/ui build
+          node tooling/pack-release.mjs "$RUNNER_TEMP/packs" --packages core,ui
+          node tooling/kitchen-sink/archive-index.mjs "$RUNNER_TEMP/packs"
+      - name: Build APK for real ARM64 devices
+        if: runner.os == 'Linux'
+        run: |
+          node tooling/v2/expo59-consumer.mjs "$RUNNER_TEMP/packs" "$RUNNER_TEMP/consumer" --android
+          cd "$RUNNER_TEMP/consumer"
+          npx --no-install expo prebuild --platform android --no-install
+          cd android
+          bash "$GITHUB_WORKSPACE/tooling/native/gradle-assemble.sh" assembleRelease --no-daemon --max-workers=4 -PreactNativeArchitectures=arm64-v8a
+          cp app/build/outputs/apk/release/app-release.apk "$RUNNER_TEMP/lab.apk"
+      - name: Build iPhone and iPad package for BrowserStack re-signing
+        if: runner.os == 'macOS'
+        env:
+          DEVELOPER_DIR: /Applications/Xcode_27.1.app/Contents/Developer
+        run: |
+          node tooling/v2/expo59-consumer.mjs "$RUNNER_TEMP/packs" "$RUNNER_TEMP/consumer"
+          cd "$RUNNER_TEMP/consumer"
+          node -e "const a=require('./app.json');a.expo.ios.supportsTablet=true;require('node:fs').writeFileSync('app.json',JSON.stringify(a))"
+          npx --no-install expo prebuild --platform ios --no-install
+          cd ios
+          pod install
+          workspace=$(find . -maxdepth 1 -name '*.xcworkspace' -print -quit)
+          test -n "$workspace"
+          xcodebuild -workspace "$workspace" -scheme "$(basename "$workspace" .xcworkspace)" -configuration Release -sdk iphoneos -derivedDataPath "$RUNNER_TEMP/derived" -destination 'generic/platform=iOS' CODE_SIGNING_ALLOWED=NO build
+          cd "$RUNNER_TEMP"
+          mkdir Payload
+          cp -R derived/Build/Products/Release-iphoneos/*.app Payload/
+          codesign --force --deep --sign - Payload/*.app
+          zip -qry lab.ipa Payload
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: device-binary
+          path: |
+            ${{ runner.temp }}/lab.apk
+            ${{ runner.temp }}/lab.ipa
+          retention-days: 1
+          if-no-files-found: error
+  test:
+    needs: build
+    runs-on: ubuntu-latest
+    environment: device-cloud
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '24.19.0'
+      - uses: actions/download-artifact@v4
+        with:
+          name: device-binary
+          path: ${{ runner.temp }}
+      - run: node tooling/device-cloud/run.mjs
+        env:
+          TARGET: ${{ inputs.target }}
+          BROWSERSTACK_USERNAME: ${{ secrets.BROWSERSTACK_USERNAME }}
+          BROWSERSTACK_ACCESS_KEY: ${{ secrets.BROWSERSTACK_ACCESS_KEY }}
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: tron-verification-${{ inputs.target }}
+          path: ${{ inputs.target }}.json
+          if-no-files-found: error

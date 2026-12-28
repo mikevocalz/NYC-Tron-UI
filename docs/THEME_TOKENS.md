@@ -27,19 +27,44 @@ the caller passes one; otherwise the token applies.
 | `info` | `--color-info` | `bg-info`, `bg-info/10`, `border-info`, `text-info` | Banner (info) border and mark, Badge (info) dot, reference tones 4 and 8, SheetTabs tone |
 | `success` | `--color-success` | `bg-success`, `bg-success/10`, `border-success`, `text-success` | Banner (success) border and mark, Badge (success) dot, reference tones 3 and 7, sparkline high mark, SheetTabs tone |
 | `focus` | `--color-focus` | `ring-focus`, `border-focus` | Keyboard focus rings, focused PaneSplitter divider, focused formula input, SpreadsheetGrid active cell, TreeGrid focused row, focused PrecisionScrubber scale and value field; InkToolbar controls; Office cluster: selected slide object outline and resize handle, focused swatch |
+| `canvas` | `--color-canvas` | `bg-canvas` | Background behind photos, video and a camera viewfinder (app media surfaces) |
+| `scrim` | `--color-scrim` | `bg-scrim` | Layer under any text or control drawn on top of a photo |
 | `controlRadius` | `--radius-control` | `rounded-control` | Buttons, rail items, inputs, chips; InkToolbar controls |
 | `cardRadius` | `--radius-card` | `rounded-card` | Card, record cards |
 
-`danger`, `onDanger`, `accent`, `info` and `success` are optional in `TronTheme`; a theme that
+`danger`, `onDanger`, `accent`, `info`, `success`, `canvas` and `scrim` are optional in `TronTheme`; a theme that
 omits them leaves those recipes without a color, so define them for any app
 that shows errors or the Forge controls. `themeCssVariables(theme)` from
 `@nyc-tron/core/theme` returns these variables for a validated theme.
 
 ### Native-only metrics
 
-`shape.borderWidth`, `density`, `motion.fastMs` and `motion.standardMs` have
-no Tailwind class token. Native adapters map them to platform resources
-(stroke width, control density, animation durations).
+`shape.borderWidth`, `density`, `motion.fastMs`, `motion.standardMs`,
+`motion.connectedMs` and `motion.easing` have no Tailwind class token. Native
+adapters map them to platform resources (stroke width, control density,
+animation durations and curves).
+
+`motion.connectedMs` (a shared element moving between screens) and
+`motion.easing` (`standard`, `emphasized` and `exit` cubic Bézier curves) are
+optional. Read motion through `themeMotion(theme)`, which fills in 280 ms and
+the default curves when a theme leaves them out, and turn a curve into CSS with
+`cssEasing(curve)`. The kit Switch and the kit toast viewport read these values
+from the nearest `TronThemeProvider`.
+
+| Curve | Control points | Use |
+| --- | --- | --- |
+| `standard` | 0.2, 0, 0, 1 | Moves that start and end on screen |
+| `emphasized` | 0.3, 0, 0, 1 | Larger moves, such as a connected transition |
+| `exit` | 0.3, 0, 1, 1 | Content leaving the screen |
+
+### Touch target size
+
+`minTargetSize({ppi, pixelRatio})` from `@nyc-tron/core/theme` returns the
+smallest touch target in layout units: the larger of 44 units and 7 mm on
+that panel, rounded to the nearest unit and then up to a 4-unit grid. 44
+units is about 7 mm only on a 160 dpi baseline. On a 277.8 ppi panel shown at
+a pixel ratio of 1, 44 units is 4.5 mm, so the function returns 80 (7.3 mm).
+The app supplies the panel's ppi from its device profile.
 
 ### Deprecated `TronTheme` keys
 
@@ -275,10 +300,13 @@ in a browser test, in this change.
 | `info` | `#1d5fa8` | `#8ab8ff` |
 | `success` | `#1e7a3c` | `#6fd08c` |
 | `focus` | `#1f5fd1` | `#7aa7ff` |
+| `canvas` | `#000000` | `#000000` |
+| `scrim` | `rgba(0, 0, 0, 0.6)` | `rgba(0, 0, 0, 0.6)` |
 | `controlRadius` / `cardRadius` | 8 / 12 | 8 / 12 |
 
 `shape.borderWidth` is 1, `density` is `comfortable` and motion is 120 / 240
-ms in both. They are the reference values above with a darker light `border`
+ms, 280 ms connected, with the default curves, in both. `canvas` is black in
+both appearances because photos read best on black. They are the reference values above with a darker light `border`
 and a lighter dark `border`, so a bordered input meets WCAG 1.4.11 on its own.
 Measured WCAG 2.1 contrast, light / dark:
 

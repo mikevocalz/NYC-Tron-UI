@@ -9,6 +9,7 @@
 import type {ComponentRef,ReactNode,Ref} from "react";
 import type {StyleProp,View,ViewStyle} from "react-native";
 import type {SheetSnapPoint} from "./sheet-model.ts";
+import type {ReturnFocusTarget} from "./return-focus.ts";
 export type {SheetSnapPoint} from "./sheet-model.ts";
 
 /** Commands are available even while the content View is unmounted. */
@@ -47,6 +48,14 @@ export interface SheetProps {
    * hidden. @default true
    */
   dismissible?:boolean;
+  /**
+   * The control that opened this overlay. When it closes, keyboard focus and
+   * the screen reader go back to it wherever the kit overlay draws off the
+   * web: QNX and Marathon, which have no DOM focus history, and the kit
+   * fallback on iOS and Android. The web restores the element focused before
+   * opening, and the system sheets and alerts restore focus themselves.
+   */
+  returnFocusRef?:ReturnFocusTarget;
   /** Accessible name of the close button, in the app's language. Required. */
   closeLabel:string;
   /** Glyph for the close button. Defaults to a drawn cross in `text` color. */

@@ -5,10 +5,13 @@
  * Modified for NYC-Tron UI (2026-11): plain token-styled switch for hosts
  * without Expo UI (QNX, Marathon); NYC-MON neon styling removed.
  */
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useSyncExternalStore } from "react";
 import {
   AccessibilityInfo, Animated, Easing, Platform, Pressable, Text, View,
 } from "react-native";
+import { themeMotion } from "@nyc-tron/core/theme";
+import { createSystemFlag } from "../feedback/progress-model.ts";
+import { useTronTheme } from "../theme/theme-context.ts";
 import { joinClasses } from "../styles.ts";
 import { isModified, webKey } from "./choice-keys.ts";
 import {
@@ -19,18 +22,12 @@ import type { SwitchProps } from "./Switch.types.ts";
 export type { SwitchProps, SwitchSize } from "./Switch.types.ts";
 
 
-/** Follows the platform's reduce-motion setting (RN Web reads prefers-reduced-motion). */
-function useReduceMotion():boolean{
-  const [reduce,setReduce]=useState(false);
-  useEffect(()=>{
-    let alive=true;
-    let sub:{remove?:()=>void}|undefined;
-    try{AccessibilityInfo.isReduceMotionEnabled?.()?.then(v=>{if(alive)setReduce(!!v);},()=>{});}catch{}
-    try{sub=AccessibilityInfo.addEventListener("reduceMotionChanged",v=>setReduce(!!v));}catch{}
-    return ()=>{alive=false;sub?.remove?.();};
-  },[]);
-  return reduce;
-}
+// The platform's reduce-motion setting (RN Web reads prefers-reduced-motion), shared by every kit Switch.
+const reducedMotion=createSystemFlag(
+  ()=>AccessibilityInfo.isReduceMotionEnabled?.(),
+  receive=>AccessibilityInfo.addEventListener?.("reduceMotionChanged",receive),
+);
+const useReduceMotion=()=>useSyncExternalStore(reducedMotion.subscribe,reducedMotion.get,()=>false);
 
 /**
  * On/off control that takes effect immediately (a setting, not a form field
@@ -43,22 +40,26 @@ function useReduceMotion():boolean{
  * Android use @expo/ui's universal Switch (`Switch.tsx`, `Switch.native.tsx`).
  */
 export function Switch({
-  ref,value,onValueChange,label,size="md",disabled=false,animationMs=150,colorScheme:_colorScheme,color:_color,style,
+  ref,value,onValueChange,label,size="md",disabled=false,animationMs,colorScheme:_colorScheme,color:_color,style,
   className,trackClassName,thumbClassName,labelClassName,unstyled=false,...rest
 }:SwitchProps){
   const name=requireName("Switch",label,rest.accessibilityLabel);
-  const duration=validateDuration(animationMs);
+  const motion=themeMotion(useTronTheme()?.theme);
+  const duration=validateDuration(animationMs??motion.fastMs);
+  const [x1,y1,x2,y2]=motion.easing.standard;
   const g=switchGeometry(size);
   const styled=!unstyled;
   const reduce=useReduceMotion();
-  const [anim]=useState(()=>new Animated.Value(value?1:0));
+  const animRef=useRef<Animated.Value|null>(null);
+  if(!animRef.current)animRef.current=new Animated.Value(value?1:0);
+  const anim=animRef.current;
   useEffect(()=>{
     const to=value?1:0;
     if(reduce||duration===0){anim.stopAnimation();anim.setValue(to);return;}
-    const run=Animated.timing(anim,{toValue:to,duration,easing:Easing.out(Easing.quad),useNativeDriver:false});
+    const run=Animated.timing(anim,{toValue:to,duration,easing:Easing.bezier(x1,y1,x2,y2),useNativeDriver:false});
     run.start();
     return ()=>run.stop();
-  },[value,reduce,duration,anim]);
+  },[value,reduce,duration,anim,x1,y1,x2,y2]);
   const toggle=()=>{if(!disabled)onValueChange(!value);};
   const onKeyDown=(event:unknown)=>{
     const k=webKey(event);

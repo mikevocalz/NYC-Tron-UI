@@ -197,6 +197,12 @@
             "SpatialUnavailableReason": [
               "@nyc-tron/core/dist/spatial-provider.d.ts#SpatialUnavailableReason"
             ],
+            "TRON_CONNECTED_MS": [
+              "@nyc-tron/core/dist/theme.d.ts#TRON_CONNECTED_MS"
+            ],
+            "TRON_EASING": [
+              "@nyc-tron/core/dist/theme.d.ts#TRON_EASING"
+            ],
             "TRON_NATIVE_METRICS": [
               "@nyc-tron/core/dist/theme.d.ts#TRON_NATIVE_METRICS"
             ],
@@ -212,6 +218,21 @@
             "TrailingInspectorLayoutInput": [
               "@nyc-tron/core/dist/folds.d.ts#TrailingInspectorLayoutInput"
             ],
+            "TronDeviceProfile": [
+              "@nyc-tron/core/dist/theme.d.ts#TronDeviceProfile"
+            ],
+            "TronEasing": [
+              "@nyc-tron/core/dist/theme.d.ts#TronEasing"
+            ],
+            "TronEasingCurve": [
+              "@nyc-tron/core/dist/theme.d.ts#TronEasingCurve"
+            ],
+            "TronResolvedMotion": [
+              "@nyc-tron/core/dist/theme.d.ts#TronResolvedMotion"
+            ],
+            "TronTargetSizeOptions": [
+              "@nyc-tron/core/dist/theme.d.ts#TronTargetSizeOptions"
+            ],
             "TronTheme": [
               "@nyc-tron/core/dist/theme.d.ts#TronTheme"
             ],
@@ -223,6 +244,9 @@
             ],
             "TronThemeInput": [
               "@nyc-tron/core/dist/theme.d.ts#TronThemeInput"
+            ],
+            "TronThemeMotion": [
+              "@nyc-tron/core/dist/theme.d.ts#TronThemeMotion"
             ],
             "TronThemeOverrides": [
               "@nyc-tron/core/dist/theme.d.ts#TronThemeOverrides"
@@ -263,6 +287,9 @@
             "createTronTheme": [
               "@nyc-tron/core/dist/theme.d.ts#createTronTheme"
             ],
+            "cssEasing": [
+              "@nyc-tron/core/dist/theme.d.ts#cssEasing"
+            ],
             "expoUiCssVariables": [
               "@nyc-tron/core/dist/theme.d.ts#expoUiCssVariables"
             ],
@@ -280,6 +307,9 @@
             ],
             "foldPostureFromRegions": [
               "@nyc-tron/core/dist/folds.d.ts#foldPostureFromRegions"
+            ],
+            "minTargetSize": [
+              "@nyc-tron/core/dist/theme.d.ts#minTargetSize"
             ],
             "missingSpatialPermissions": [
               "@nyc-tron/core/dist/spatial-provider.d.ts#missingSpatialPermissions"
@@ -319,6 +349,9 @@
             ],
             "themeCssVariables": [
               "@nyc-tron/core/dist/theme.d.ts#themeCssVariables"
+            ],
+            "themeMotion": [
+              "@nyc-tron/core/dist/theme.d.ts#themeMotion"
             ],
             "toModelHandoffParams": [
               "@nyc-tron/core/dist/spatial-interactions.d.ts#toModelHandoffParams"
@@ -764,11 +797,32 @@
             "EXPO_UI_TOKEN_MAP": [
               "@nyc-tron/core/dist/theme.d.ts#EXPO_UI_TOKEN_MAP"
             ],
+            "TRON_CONNECTED_MS": [
+              "@nyc-tron/core/dist/theme.d.ts#TRON_CONNECTED_MS"
+            ],
+            "TRON_EASING": [
+              "@nyc-tron/core/dist/theme.d.ts#TRON_EASING"
+            ],
             "TRON_NATIVE_METRICS": [
               "@nyc-tron/core/dist/theme.d.ts#TRON_NATIVE_METRICS"
             ],
             "TRON_THEME_TOKENS": [
               "@nyc-tron/core/dist/theme.d.ts#TRON_THEME_TOKENS"
+            ],
+            "TronDeviceProfile": [
+              "@nyc-tron/core/dist/theme.d.ts#TronDeviceProfile"
+            ],
+            "TronEasing": [
+              "@nyc-tron/core/dist/theme.d.ts#TronEasing"
+            ],
+            "TronEasingCurve": [
+              "@nyc-tron/core/dist/theme.d.ts#TronEasingCurve"
+            ],
+            "TronResolvedMotion": [
+              "@nyc-tron/core/dist/theme.d.ts#TronResolvedMotion"
+            ],
+            "TronTargetSizeOptions": [
+              "@nyc-tron/core/dist/theme.d.ts#TronTargetSizeOptions"
             ],
             "TronTheme": [
               "@nyc-tron/core/dist/theme.d.ts#TronTheme"
@@ -782,6 +836,9 @@
             "TronThemeInput": [
               "@nyc-tron/core/dist/theme.d.ts#TronThemeInput"
             ],
+            "TronThemeMotion": [
+              "@nyc-tron/core/dist/theme.d.ts#TronThemeMotion"
+            ],
             "TronThemeOverrides": [
               "@nyc-tron/core/dist/theme.d.ts#TronThemeOverrides"
             ],
@@ -791,11 +848,20 @@
             "createTronTheme": [
               "@nyc-tron/core/dist/theme.d.ts#createTronTheme"
             ],
+            "cssEasing": [
+              "@nyc-tron/core/dist/theme.d.ts#cssEasing"
+            ],
             "expoUiCssVariables": [
               "@nyc-tron/core/dist/theme.d.ts#expoUiCssVariables"
             ],
+            "minTargetSize": [
+              "@nyc-tron/core/dist/theme.d.ts#minTargetSize"
+            ],
             "themeCssVariables": [
               "@nyc-tron/core/dist/theme.d.ts#themeCssVariables"
+            ],
+            "themeMotion": [
+              "@nyc-tron/core/dist/theme.d.ts#themeMotion"
             ],
             "validateTheme": [
               "@nyc-tron/core/dist/theme.d.ts#validateTheme"
@@ -1789,6 +1855,7 @@
           "target": "./dist/index.native.d.ts",
           "conditions": {
             "types": "./dist/index.native.d.ts",
+            "marathon": "./dist/index.qnx.js",
             "qnx": "./dist/index.qnx.js",
             "browser": "./dist/index.web.js",
             "react-native": "./dist/index.native.js",
@@ -1836,6 +1903,7 @@
           "target": "./dist/NativeChart.native.d.ts",
           "conditions": {
             "types": "./dist/NativeChart.native.d.ts",
+            "marathon": "./dist/NativeChart.qnx.js",
             "qnx": "./dist/NativeChart.qnx.js",
             "browser": "./dist/NativeChart.web.js",
             "react-native": "./dist/NativeChart.native.js",
@@ -1906,6 +1974,7 @@
           "target": "./dist/index.d.ts",
           "conditions": {
             "types": "./dist/index.d.ts",
+            "marathon": "./dist/index.qnx.js",
             "qnx": "./dist/index.qnx.js",
             "browser": "./dist/index.web.js",
             "react-native": "./dist/index.js",
@@ -1941,6 +2010,7 @@
           "target": "./dist/ArcKnob.d.ts",
           "conditions": {
             "types": "./dist/ArcKnob.d.ts",
+            "marathon": "./dist/ArcKnob.web.js",
             "qnx": "./dist/ArcKnob.web.js",
             "browser": "./dist/ArcKnob.web.js",
             "react-native": "./dist/ArcKnob.js",
@@ -1961,6 +2031,7 @@
           "target": "./dist/DisplayP3DiscLayer.d.ts",
           "conditions": {
             "types": "./dist/DisplayP3DiscLayer.d.ts",
+            "marathon": "./dist/DisplayP3DiscLayer.qnx.js",
             "qnx": "./dist/DisplayP3DiscLayer.qnx.js",
             "browser": "./dist/DisplayP3DiscLayer.web.js",
             "react-native": "./dist/DisplayP3DiscLayer.js",
@@ -1981,6 +2052,7 @@
           "target": "./dist/NativePointerInput.d.ts",
           "conditions": {
             "types": "./dist/NativePointerInput.d.ts",
+            "marathon": "./dist/NativePointerInput.qnx.js",
             "qnx": "./dist/NativePointerInput.qnx.js",
             "browser": "./dist/NativePointerInput.web.js",
             "react-native": "./dist/NativePointerInput.js",
@@ -2001,6 +2073,7 @@
           "target": "./dist/NativeVideoPlayer.d.ts",
           "conditions": {
             "types": "./dist/NativeVideoPlayer.d.ts",
+            "marathon": "./dist/NativeVideoPlayer.qnx.js",
             "qnx": "./dist/NativeVideoPlayer.qnx.js",
             "browser": "./dist/NativeVideoPlayer.web.js",
             "react-native": "./dist/NativeVideoPlayer.js",
@@ -2024,6 +2097,7 @@
           "target": "./dist/XYPad.d.ts",
           "conditions": {
             "types": "./dist/XYPad.d.ts",
+            "marathon": "./dist/XYPad.web.js",
             "qnx": "./dist/XYPad.web.js",
             "browser": "./dist/XYPad.web.js",
             "react-native": "./dist/XYPad.js",
@@ -2115,6 +2189,7 @@
           "target": "./dist/NativeNavigationRail.native.d.ts",
           "conditions": {
             "types": "./dist/NativeNavigationRail.native.d.ts",
+            "marathon": "./dist/NativeNavigationRail.qnx.js",
             "qnx": "./dist/NativeNavigationRail.qnx.js",
             "react-native": "./dist/NativeNavigationRail.native.js",
             "browser": "./dist/NativeNavigationRail.web.js",
@@ -2929,6 +3004,7 @@
           "target": "./dist/index.d.ts",
           "conditions": {
             "types": "./dist/index.d.ts",
+            "marathon": "./dist/index.qnx.js",
             "qnx": "./dist/index.qnx.js",
             "browser": "./dist/index.js",
             "react-native": "./dist/index.native.js",
@@ -4379,6 +4455,12 @@
             ],
             "FilterChipProps": [
               "@nyc-tron/ui/dist/components/data/FilterBar.d.ts#FilterChipProps"
+            ],
+            "ToggleChip": [
+              "@nyc-tron/ui/dist/components/data/FilterBar.d.ts#ToggleChip"
+            ],
+            "ToggleChipProps": [
+              "@nyc-tron/ui/dist/components/data/FilterBar.d.ts#ToggleChipProps"
             ]
           }
         }
@@ -4826,6 +4908,7 @@
           "target": "./dist/components/feedback/ProgressBar.web.d.ts",
           "conditions": {
             "types": "./dist/components/feedback/ProgressBar.web.d.ts",
+            "marathon": "./dist/components/feedback/ProgressBar.kit.js",
             "qnx": "./dist/components/feedback/ProgressBar.kit.js",
             "browser": "./dist/components/feedback/ProgressBar.web.js",
             "react-native": "./dist/components/feedback/ProgressBar.native.js",
@@ -4855,6 +4938,7 @@
           "target": "./dist/components/feedback/Spinner.web.d.ts",
           "conditions": {
             "types": "./dist/components/feedback/Spinner.web.d.ts",
+            "marathon": "./dist/components/feedback/Spinner.kit.js",
             "qnx": "./dist/components/feedback/Spinner.kit.js",
             "browser": "./dist/components/feedback/Spinner.web.js",
             "react-native": "./dist/components/feedback/Spinner.native.js",
@@ -4902,6 +4986,7 @@
           "target": "./dist/components/feedback/Toast.web.d.ts",
           "conditions": {
             "types": "./dist/components/feedback/Toast.web.d.ts",
+            "marathon": "./dist/components/feedback/Toast.kit.js",
             "qnx": "./dist/components/feedback/Toast.kit.js",
             "browser": "./dist/components/feedback/Toast.web.js",
             "react-native": "./dist/components/feedback/Toast.native.js",
@@ -4991,6 +5076,7 @@
           "target": "./dist/components/files/DropZone.web.d.ts",
           "conditions": {
             "types": "./dist/components/files/DropZone.web.d.ts",
+            "marathon": "./dist/components/files/DropZone.qnx.js",
             "qnx": "./dist/components/files/DropZone.qnx.js",
             "browser": "./dist/components/files/DropZone.web.js",
             "react-native": "./dist/components/files/DropZone.native.js",
@@ -5340,6 +5426,7 @@
           "target": "./dist/components/forms/OptionPicker.web.d.ts",
           "conditions": {
             "types": "./dist/components/forms/OptionPicker.web.d.ts",
+            "marathon": "./dist/components/forms/OptionPicker.kit.js",
             "qnx": "./dist/components/forms/OptionPicker.kit.js",
             "browser": "./dist/components/forms/OptionPicker.web.js",
             "react-native": "./dist/components/forms/OptionPicker.native.js",
@@ -5363,6 +5450,7 @@
           "target": "./dist/components/forms/Radio.web.d.ts",
           "conditions": {
             "types": "./dist/components/forms/Radio.web.d.ts",
+            "marathon": "./dist/components/forms/Radio.kit.js",
             "qnx": "./dist/components/forms/Radio.kit.js",
             "browser": "./dist/components/forms/Radio.web.js",
             "react-native": "./dist/components/forms/Radio.native.js",
@@ -5419,6 +5507,9 @@
           "symbols": {
             "SettingSwitch": [
               "@nyc-tron/ui/dist/components/forms/SettingSwitch.d.ts#SettingSwitch"
+            ],
+            "SettingSwitchProps": [
+              "@nyc-tron/ui/dist/components/forms/SettingSwitch.d.ts#SettingSwitchProps"
             ]
           }
         }
@@ -5644,6 +5735,7 @@
           "target": "./dist/components/gestures/GestureHandlerDrag.d.ts",
           "conditions": {
             "types": "./dist/components/gestures/GestureHandlerDrag.d.ts",
+            "marathon": "./dist/components/gestures/GestureHandlerDrag.kit.js",
             "qnx": "./dist/components/gestures/GestureHandlerDrag.kit.js",
             "react-native": "./dist/components/gestures/GestureHandlerDrag.js",
             "default": "./dist/components/gestures/GestureHandlerDrag.js"
@@ -6192,6 +6284,7 @@
           "target": "./dist/components/overlays/AlertDialog.web.d.ts",
           "conditions": {
             "types": "./dist/components/overlays/AlertDialog.web.d.ts",
+            "marathon": "./dist/components/overlays/AlertDialog.web.js",
             "qnx": "./dist/components/overlays/AlertDialog.web.js",
             "browser": "./dist/components/overlays/AlertDialog.web.js",
             "react-native": "./dist/components/overlays/AlertDialog.native.js",
@@ -6284,6 +6377,7 @@
           "target": "./dist/components/overlays/Dialog.web.d.ts",
           "conditions": {
             "types": "./dist/components/overlays/Dialog.web.d.ts",
+            "marathon": "./dist/components/overlays/Dialog.web.js",
             "qnx": "./dist/components/overlays/Dialog.web.js",
             "browser": "./dist/components/overlays/Dialog.web.js",
             "react-native": "./dist/components/overlays/Dialog.native.js",
@@ -6313,6 +6407,7 @@
           "target": "./dist/components/overlays/Lightbox.web.d.ts",
           "conditions": {
             "types": "./dist/components/overlays/Lightbox.web.d.ts",
+            "marathon": "./dist/components/overlays/Lightbox.web.js",
             "qnx": "./dist/components/overlays/Lightbox.web.js",
             "browser": "./dist/components/overlays/Lightbox.web.js",
             "react-native": "./dist/components/overlays/Lightbox.native.js",
@@ -6378,6 +6473,7 @@
           "target": "./dist/components/overlays/Sheet.d.ts",
           "conditions": {
             "types": "./dist/components/overlays/Sheet.d.ts",
+            "marathon": "./dist/components/overlays/Sheet.qnx.js",
             "qnx": "./dist/components/overlays/Sheet.qnx.js",
             "browser": "./dist/components/overlays/Sheet.js",
             "react-native": "./dist/components/overlays/Sheet.native.js",
@@ -6794,6 +6890,51 @@
             ],
             "useAnnounce": [
               "@nyc-tron/ui/dist/components/shell/FocusAndA11yLayer.d.ts#useAnnounce"
+            ]
+          }
+        }
+      ],
+      "./components/shell/FocusScope": [
+        {
+          "target": "./dist/components/shell/FocusScope.d.ts",
+          "conditions": {
+            "types": "./dist/components/shell/FocusScope.d.ts",
+            "react-native": "./dist/components/shell/FocusScope.js",
+            "default": "./dist/components/shell/FocusScope.js"
+          },
+          "symbols": {
+            "FocusScope": [
+              "@nyc-tron/ui/dist/components/shell/FocusScope.d.ts#FocusScope"
+            ],
+            "FocusScopeItem": [
+              "@nyc-tron/ui/dist/components/shell/focus-scope.d.ts#FocusScopeItem"
+            ],
+            "FocusScopeOptions": [
+              "@nyc-tron/ui/dist/components/shell/focus-scope.d.ts#FocusScopeOptions"
+            ],
+            "FocusScopeProps": [
+              "@nyc-tron/ui/dist/components/shell/FocusScope.d.ts#FocusScopeProps"
+            ],
+            "FocusScopeState": [
+              "@nyc-tron/ui/dist/components/shell/focus-scope.d.ts#FocusScopeState"
+            ],
+            "FocusScopeStore": [
+              "@nyc-tron/ui/dist/components/shell/focus-scope.d.ts#FocusScope"
+            ],
+            "UseFocusItemOptions": [
+              "@nyc-tron/ui/dist/components/shell/FocusScope.d.ts#UseFocusItemOptions"
+            ],
+            "createFocusScope": [
+              "@nyc-tron/ui/dist/components/shell/focus-scope.d.ts#createFocusScope"
+            ],
+            "focusScopeKey": [
+              "@nyc-tron/ui/dist/components/shell/focus-scope.d.ts#focusScopeKey"
+            ],
+            "useFocusItem": [
+              "@nyc-tron/ui/dist/components/shell/FocusScope.d.ts#useFocusItem"
+            ],
+            "useFocusScope": [
+              "@nyc-tron/ui/dist/components/shell/FocusScope.d.ts#useFocusScope"
             ]
           }
         }
@@ -8417,7 +8558,7 @@
               "@nyc-tron/ui/dist/components/theme/TronThemeProvider.types.d.ts#TronThemeProviderProps"
             ],
             "useTronTheme": [
-              "@nyc-tron/ui/dist/components/theme/TronThemeProvider.shared.d.ts#useTronTheme"
+              "@nyc-tron/ui/dist/components/theme/theme-context.d.ts#useTronTheme"
             ]
           }
         }
@@ -9472,25 +9613,74 @@
         "typescript@6.0.3/lib/lib.es5.d.ts#Readonly"
       ]
     },
+    "@nyc-tron/core/dist/theme.d.ts#TRON_CONNECTED_MS": {
+      "signatures": [
+        "export declare const TRON_CONNECTED_MS = 280;"
+      ],
+      "references": []
+    },
+    "@nyc-tron/core/dist/theme.d.ts#TRON_EASING": {
+      "signatures": [
+        "export declare const TRON_EASING: TronEasing;"
+      ],
+      "references": [
+        "@nyc-tron/core/dist/theme.d.ts#TronEasing"
+      ]
+    },
     "@nyc-tron/core/dist/theme.d.ts#TRON_NATIVE_METRICS": {
       "signatures": [
-        "export declare const TRON_NATIVE_METRICS: readonly [\n    \"shape.borderWidth\",\n    \"density\",\n    \"motion.fastMs\",\n    \"motion.standardMs\"\n];"
+        "export declare const TRON_NATIVE_METRICS: readonly [\n    \"shape.borderWidth\",\n    \"density\",\n    \"motion.fastMs\",\n    \"motion.standardMs\",\n    \"motion.connectedMs\",\n    \"motion.easing\"\n];"
       ],
       "references": []
     },
     "@nyc-tron/core/dist/theme.d.ts#TRON_THEME_TOKENS": {
       "signatures": [
-        "export declare const TRON_THEME_TOKENS: {\n    readonly colors: {\n        readonly primary: \"--color-primary\";\n        readonly onPrimary: \"--color-on-primary\";\n        readonly surfaceRaised: \"--color-surface-raised\";\n        readonly surfaceSunken: \"--color-surface-sunken\";\n        readonly border: \"--color-border\";\n        readonly text: \"--color-text\";\n        readonly textMuted: \"--color-text-muted\";\n        readonly danger: \"--color-danger\";\n        readonly onDanger: \"--color-on-danger\";\n        readonly accent: \"--color-accent\";\n        readonly info: \"--color-info\";\n        readonly success: \"--color-success\";\n        readonly focus: \"--color-focus\";\n    };\n    readonly shape: {\n        readonly controlRadius: \"--radius-control\";\n        readonly cardRadius: \"--radius-card\";\n    };\n};"
+        "export declare const TRON_THEME_TOKENS: {\n    readonly colors: {\n        readonly primary: \"--color-primary\";\n        readonly onPrimary: \"--color-on-primary\";\n        readonly surfaceRaised: \"--color-surface-raised\";\n        readonly surfaceSunken: \"--color-surface-sunken\";\n        readonly border: \"--color-border\";\n        readonly text: \"--color-text\";\n        readonly textMuted: \"--color-text-muted\";\n        readonly danger: \"--color-danger\";\n        readonly onDanger: \"--color-on-danger\";\n        readonly accent: \"--color-accent\";\n        readonly info: \"--color-info\";\n        readonly success: \"--color-success\";\n        readonly canvas: \"--color-canvas\";\n        readonly scrim: \"--color-scrim\";\n        readonly focus: \"--color-focus\";\n    };\n    readonly shape: {\n        readonly controlRadius: \"--radius-control\";\n        readonly cardRadius: \"--radius-card\";\n    };\n};"
+      ],
+      "references": []
+    },
+    "@nyc-tron/core/dist/theme.d.ts#TronDeviceProfile": {
+      "signatures": [
+        "export interface TronDeviceProfile {\n    readonly ppi: number;\n    readonly pixelRatio: number;\n}"
+      ],
+      "references": []
+    },
+    "@nyc-tron/core/dist/theme.d.ts#TronEasing": {
+      "signatures": [
+        "export interface TronEasing {\n    readonly standard: TronEasingCurve;\n    readonly emphasized: TronEasingCurve;\n    readonly exit: TronEasingCurve;\n}"
+      ],
+      "references": [
+        "@nyc-tron/core/dist/theme.d.ts#TronEasingCurve"
+      ]
+    },
+    "@nyc-tron/core/dist/theme.d.ts#TronEasingCurve": {
+      "signatures": [
+        "export type TronEasingCurve = readonly [\n    number,\n    number,\n    number,\n    number\n];"
+      ],
+      "references": []
+    },
+    "@nyc-tron/core/dist/theme.d.ts#TronResolvedMotion": {
+      "signatures": [
+        "export interface TronResolvedMotion {\n    readonly fastMs: number;\n    readonly standardMs: number;\n    readonly connectedMs: number;\n    readonly easing: TronEasing;\n}"
+      ],
+      "references": [
+        "@nyc-tron/core/dist/theme.d.ts#TronEasing"
+      ]
+    },
+    "@nyc-tron/core/dist/theme.d.ts#TronTargetSizeOptions": {
+      "signatures": [
+        "export interface TronTargetSizeOptions {\n    readonly minUnits?: number;\n    readonly minMillimetres?: number;\n    readonly grid?: number;\n}"
       ],
       "references": []
     },
     "@nyc-tron/core/dist/theme.d.ts#TronTheme": {
       "signatures": [
-        "export interface TronTheme {\n    readonly colors: TronThemeColors & TronThemeColorAliases;\n    readonly shape: TronThemeShape;\n    readonly density: \"comfortable\" | \"compact\" | \"touch\";\n    readonly motion: {\n        readonly fastMs: number;\n        readonly standardMs: number;\n    };\n}"
+        "export interface TronTheme {\n    readonly colors: TronThemeColors & TronThemeColorAliases;\n    readonly shape: TronThemeShape;\n    readonly density: \"comfortable\" | \"compact\" | \"touch\";\n    readonly motion: TronThemeMotion;\n}"
       ],
       "references": [
         "@nyc-tron/core/dist/theme.d.ts#TronThemeColorAliases",
         "@nyc-tron/core/dist/theme.d.ts#TronThemeColors",
+        "@nyc-tron/core/dist/theme.d.ts#TronThemeMotion",
         "@nyc-tron/core/dist/theme.d.ts#TronThemeShape"
       ]
     },
@@ -9502,7 +9692,7 @@
     },
     "@nyc-tron/core/dist/theme.d.ts#TronThemeColors": {
       "signatures": [
-        "export interface TronThemeColors {\n    readonly primary: string;\n    readonly onPrimary: string;\n    readonly surfaceRaised: string;\n    readonly surfaceSunken: string;\n    readonly border: string;\n    readonly text: string;\n    readonly textMuted: string;\n    readonly focus: string;\n    readonly danger?: string;\n    readonly onDanger?: string;\n    readonly accent?: string;\n    readonly info?: string;\n    readonly success?: string;\n}"
+        "export interface TronThemeColors {\n    readonly primary: string;\n    readonly onPrimary: string;\n    readonly surfaceRaised: string;\n    readonly surfaceSunken: string;\n    readonly border: string;\n    readonly text: string;\n    readonly textMuted: string;\n    readonly focus: string;\n    readonly danger?: string;\n    readonly onDanger?: string;\n    readonly accent?: string;\n    readonly info?: string;\n    readonly success?: string;\n    readonly canvas?: string;\n    readonly scrim?: string;\n}"
       ],
       "references": []
     },
@@ -9518,14 +9708,23 @@
         "typescript@6.0.3/lib/lib.es5.d.ts#Partial"
       ]
     },
+    "@nyc-tron/core/dist/theme.d.ts#TronThemeMotion": {
+      "signatures": [
+        "export interface TronThemeMotion {\n    readonly fastMs: number;\n    readonly standardMs: number;\n    readonly connectedMs?: number;\n    readonly easing?: TronEasing;\n}"
+      ],
+      "references": [
+        "@nyc-tron/core/dist/theme.d.ts#TronEasing"
+      ]
+    },
     "@nyc-tron/core/dist/theme.d.ts#TronThemeOverrides": {
       "signatures": [
-        "export interface TronThemeOverrides {\n    readonly colors?: Partial<TronThemeColors> & Partial<TronThemeColorAliases>;\n    readonly shape?: Partial<TronThemeShape>;\n    readonly density?: TronTheme[\"density\"];\n    readonly motion?: Partial<TronTheme[\"motion\"]>;\n}"
+        "export interface TronThemeOverrides {\n    readonly colors?: Partial<TronThemeColors> & Partial<TronThemeColorAliases>;\n    readonly shape?: Partial<TronThemeShape>;\n    readonly density?: TronTheme[\"density\"];\n    readonly motion?: Partial<TronThemeMotion>;\n}"
       ],
       "references": [
         "@nyc-tron/core/dist/theme.d.ts#TronTheme",
         "@nyc-tron/core/dist/theme.d.ts#TronThemeColorAliases",
         "@nyc-tron/core/dist/theme.d.ts#TronThemeColors",
+        "@nyc-tron/core/dist/theme.d.ts#TronThemeMotion",
         "@nyc-tron/core/dist/theme.d.ts#TronThemeShape",
         "typescript@6.0.3/lib/lib.es5.d.ts#Partial"
       ]
@@ -9546,6 +9745,14 @@
         "@nyc-tron/core/dist/theme.d.ts#TronThemeOverrides"
       ]
     },
+    "@nyc-tron/core/dist/theme.d.ts#cssEasing": {
+      "signatures": [
+        "export declare function cssEasing(curve: TronEasingCurve): string;"
+      ],
+      "references": [
+        "@nyc-tron/core/dist/theme.d.ts#TronEasingCurve"
+      ]
+    },
     "@nyc-tron/core/dist/theme.d.ts#expoUiCssVariables": {
       "signatures": [
         "export declare function expoUiCssVariables(theme: TronTheme): Readonly<Record<string, string>>;"
@@ -9556,6 +9763,15 @@
         "typescript@6.0.3/lib/lib.es5.d.ts#Record"
       ]
     },
+    "@nyc-tron/core/dist/theme.d.ts#minTargetSize": {
+      "signatures": [
+        "export declare function minTargetSize(profile: TronDeviceProfile, options?: TronTargetSizeOptions): number;"
+      ],
+      "references": [
+        "@nyc-tron/core/dist/theme.d.ts#TronDeviceProfile",
+        "@nyc-tron/core/dist/theme.d.ts#TronTargetSizeOptions"
+      ]
+    },
     "@nyc-tron/core/dist/theme.d.ts#themeCssVariables": {
       "signatures": [
         "export declare function themeCssVariables(theme: TronTheme): Readonly<Record<string, string>>;"
@@ -9564,6 +9780,16 @@
         "@nyc-tron/core/dist/theme.d.ts#TronTheme",
         "typescript@6.0.3/lib/lib.es5.d.ts#Readonly",
         "typescript@6.0.3/lib/lib.es5.d.ts#Record"
+      ]
+    },
+    "@nyc-tron/core/dist/theme.d.ts#themeMotion": {
+      "signatures": [
+        "export declare function themeMotion(theme?: Pick<TronTheme, \"motion\"> | null): TronResolvedMotion;"
+      ],
+      "references": [
+        "@nyc-tron/core/dist/theme.d.ts#TronResolvedMotion",
+        "@nyc-tron/core/dist/theme.d.ts#TronTheme",
+        "typescript@6.0.3/lib/lib.es5.d.ts#Pick"
       ]
     },
     "@nyc-tron/core/dist/theme.d.ts#validateTheme": {
@@ -14155,6 +14381,23 @@
       ],
       "references": []
     },
+    "@nyc-tron/ui/dist/components/data/FilterBar.d.ts#ToggleChip": {
+      "signatures": [
+        "export declare function ToggleChip({ label, selected, onSelectedChange, disabled, className, testID }: ToggleChipProps): import(\"react\").JSX.Element;"
+      ],
+      "references": [
+        "@nyc-tron/ui/dist/components/data/FilterBar.d.ts#ToggleChipProps",
+        "@types/react@19.3.0/index.d.ts#$module",
+        "@types/react@19.3.0/index.d.ts#React.JSX",
+        "@types/react@19.3.0/index.d.ts#React.JSX.Element"
+      ]
+    },
+    "@nyc-tron/ui/dist/components/data/FilterBar.d.ts#ToggleChipProps": {
+      "signatures": [
+        "export interface ToggleChipProps {\n    label: string;\n    selected: boolean;\n    onSelectedChange: (selected: boolean) => void;\n    disabled?: boolean;\n    className?: string;\n    testID?: string;\n}"
+      ],
+      "references": []
+    },
     "@nyc-tron/ui/dist/components/data/Pagination.d.ts#Pagination": {
       "signatures": [
         "export declare function Pagination({ page, pageSize, totalCount, onPageChange, pageSizeOptions, onPageSizeChange, compact, locale, labels, disabled, className, testID, }: PaginationProps): import(\"react\").JSX.Element;"
@@ -14931,7 +15174,7 @@
     },
     "@nyc-tron/ui/dist/components/feedback/Toast.shared.d.ts#Toast": {
       "signatures": [
-        "export declare function Toast({ ref, tone, title, description, action, onDismiss, dismissLabel, live, icon, className, titleClassName, descriptionClassName, actionClassName, unstyled, ...rest }: ToastProps): import(\"react\").JSX.Element;"
+        "export declare function Toast({ ref, tone, title, description, action, countdown, onDismiss, dismissLabel, live, icon, className, titleClassName, descriptionClassName, actionClassName, unstyled, ...rest }: ToastProps): import(\"react\").JSX.Element;"
       ],
       "references": [
         "@nyc-tron/ui/dist/components/feedback/Toast.types.d.ts#ToastProps",
@@ -14970,7 +15213,7 @@
     },
     "@nyc-tron/ui/dist/components/feedback/Toast.types.d.ts#ToastProps": {
       "signatures": [
-        "export interface ToastProps extends Omit<ViewProps, \"children\" | \"role\"> {\n    ref?: Ref<ComponentRef<typeof View>>;\n    tone?: ToastTone;\n    title: string;\n    description?: string;\n    action?: ToastAction;\n    onDismiss?: () => void;\n    dismissLabel?: string;\n    live?: ToastLive | \"off\";\n    icon?: ReactNode;\n    className?: string;\n    titleClassName?: string;\n    descriptionClassName?: string;\n    actionClassName?: string;\n    unstyled?: boolean;\n}"
+        "export interface ToastProps extends Omit<ViewProps, \"children\" | \"role\"> {\n    ref?: Ref<ComponentRef<typeof View>>;\n    tone?: ToastTone;\n    title: string;\n    description?: string;\n    action?: ToastAction;\n    countdown?: ReactNode;\n    onDismiss?: () => void;\n    dismissLabel?: string;\n    live?: ToastLive | \"off\";\n    icon?: ReactNode;\n    className?: string;\n    titleClassName?: string;\n    descriptionClassName?: string;\n    actionClassName?: string;\n    unstyled?: boolean;\n}"
       ],
       "references": [
         "@nyc-tron/ui/dist/components/feedback/toast-model.d.ts#ToastAction",
@@ -15102,7 +15345,7 @@
     },
     "@nyc-tron/ui/dist/components/feedback/toast-model.d.ts#ToastStore": {
       "signatures": [
-        "export interface ToastStore {\n    show(options: ToastOptions): string;\n    dismiss(id?: string): boolean;\n    pause(reason: string): void;\n    resume(reason: string): void;\n    getSnapshot(): ToastSnapshot;\n    subscribe(listener: () => void): () => void;\n}"
+        "export interface ToastStore {\n    show(options: ToastOptions): string;\n    dismiss(id?: string): boolean;\n    pause(reason: string): void;\n    resume(reason: string): void;\n    timeLeft(id: string): number;\n    getSnapshot(): ToastSnapshot;\n    subscribe(listener: () => void): () => void;\n}"
       ],
       "references": [
         "@nyc-tron/ui/dist/components/feedback/toast-model.d.ts#ToastOptions",
@@ -15882,13 +16125,20 @@
     },
     "@nyc-tron/ui/dist/components/forms/SettingSwitch.d.ts#SettingSwitch": {
       "signatures": [
-        "export declare function SettingSwitch({ label, on, onChange, disabled, styled, hint }: {\n    label: string;\n    on: boolean;\n    onChange: (on: boolean) => void;\n    disabled: boolean;\n    styled: boolean;\n    hint?: string | undefined;\n}): import(\"react\").JSX.Element;"
+        "export declare function SettingSwitch({ label, on, onChange, disabled, styled, hint, testID }: SettingSwitchProps): import(\"react\").JSX.Element;"
       ],
       "references": [
+        "@nyc-tron/ui/dist/components/forms/SettingSwitch.d.ts#SettingSwitchProps",
         "@types/react@19.3.0/index.d.ts#$module",
         "@types/react@19.3.0/index.d.ts#React.JSX",
         "@types/react@19.3.0/index.d.ts#React.JSX.Element"
       ]
+    },
+    "@nyc-tron/ui/dist/components/forms/SettingSwitch.d.ts#SettingSwitchProps": {
+      "signatures": [
+        "export interface SettingSwitchProps {\n    label: string;\n    on: boolean;\n    onChange: (on: boolean) => void;\n    disabled?: boolean;\n    styled?: boolean;\n    hint?: string | undefined;\n    testID?: string;\n}"
+      ],
+      "references": []
     },
     "@nyc-tron/ui/dist/components/forms/Switch.d.ts#Switch": {
       "signatures": [
@@ -17220,11 +17470,12 @@
     },
     "@nyc-tron/ui/dist/components/overlays/AlertDialog.types.d.ts#AlertDialogProps": {
       "signatures": [
-        "export interface AlertDialogProps {\n    ref?: Ref<ComponentRef<typeof View>>;\n    open: boolean;\n    onOpenChange: (open: boolean) => void;\n    title: string;\n    description?: string;\n    children?: ReactNode;\n    confirmLabel: string;\n    cancelLabel?: string;\n    onConfirm: () => void;\n    onCancel?: () => void;\n    tone?: AlertDialogTone;\n    busy?: boolean;\n    closeOnConfirm?: boolean;\n    dismissible?: boolean;\n    closeOnBackdrop?: boolean;\n    size?: DialogSize;\n    testID?: string;\n    className?: string;\n    overlayClassName?: string;\n    contentClassName?: string;\n    titleClassName?: string;\n    descriptionClassName?: string;\n    footerClassName?: string;\n    unstyled?: boolean;\n    colorScheme?: \"light\" | \"dark\";\n}"
+        "export interface AlertDialogProps {\n    ref?: Ref<ComponentRef<typeof View>>;\n    open: boolean;\n    onOpenChange: (open: boolean) => void;\n    returnFocusRef?: ReturnFocusTarget;\n    title: string;\n    description?: string;\n    children?: ReactNode;\n    confirmLabel: string;\n    cancelLabel?: string;\n    onConfirm: () => void;\n    onCancel?: () => void;\n    tone?: AlertDialogTone;\n    busy?: boolean;\n    closeOnConfirm?: boolean;\n    dismissible?: boolean;\n    closeOnBackdrop?: boolean;\n    size?: DialogSize;\n    testID?: string;\n    className?: string;\n    overlayClassName?: string;\n    contentClassName?: string;\n    titleClassName?: string;\n    descriptionClassName?: string;\n    footerClassName?: string;\n    unstyled?: boolean;\n    colorScheme?: \"light\" | \"dark\";\n}"
       ],
       "references": [
         "@nyc-tron/ui/dist/components/overlays/dialog-model.d.ts#AlertDialogTone",
         "@nyc-tron/ui/dist/components/overlays/dialog-model.d.ts#DialogSize",
+        "@nyc-tron/ui/dist/components/overlays/return-focus.d.ts#ReturnFocusTarget",
         "@types/react@19.3.0/index.d.ts#React.ComponentRef",
         "@types/react@19.3.0/index.d.ts#React.ReactNode",
         "@types/react@19.3.0/index.d.ts#React.Ref",
@@ -17233,7 +17484,7 @@
     },
     "@nyc-tron/ui/dist/components/overlays/AlertDialog.web.d.ts#AlertDialog": {
       "signatures": [
-        "export declare function AlertDialog({ ref, open, onOpenChange, title, description, children, confirmLabel, cancelLabel, onConfirm, onCancel, tone, busy, closeOnConfirm, dismissible, closeOnBackdrop, size, testID, className, overlayClassName, contentClassName, titleClassName, descriptionClassName, footerClassName, unstyled, colorScheme, }: AlertDialogProps): import(\"react\").JSX.Element;"
+        "export declare function AlertDialog({ ref, open, onOpenChange, returnFocusRef, title, description, children, confirmLabel, cancelLabel, onConfirm, onCancel, tone, busy, closeOnConfirm, dismissible, closeOnBackdrop, size, testID, className, overlayClassName, contentClassName, titleClassName, descriptionClassName, footerClassName, unstyled, colorScheme, }: AlertDialogProps): import(\"react\").JSX.Element;"
       ],
       "references": [
         "@nyc-tron/ui/dist/components/overlays/AlertDialog.types.d.ts#AlertDialogProps",
@@ -17295,12 +17546,13 @@
     },
     "@nyc-tron/ui/dist/components/overlays/Dialog.types.d.ts#DialogOptions": {
       "signatures": [
-        "interface DialogOptions {\n    ref?: Ref<ComponentRef<typeof View>>;\n    open: boolean;\n    onOpenChange: (open: boolean) => void;\n    showCloseButton?: boolean;\n    closeButtonLabel?: string;\n    description?: string;\n    children?: ReactNode;\n    footer?: ReactNode;\n    dismissible?: boolean;\n    closeOnBackdrop?: boolean;\n    busy?: boolean;\n    size?: DialogSize;\n    initialFocusRef?: RefObject<{\n        focus?: () => void;\n    } | null>;\n    onDismiss?: (reason: DialogDismissReason) => void;\n    safeAreaInsets?: DialogInsets;\n    reduceMotion?: boolean;\n    backdropLabel?: string;\n    role?: \"dialog\" | \"alertdialog\";\n    testID?: string;\n    className?: string;\n    overlayClassName?: string;\n    contentClassName?: string;\n    titleClassName?: string;\n    descriptionClassName?: string;\n    bodyClassName?: string;\n    footerClassName?: string;\n    unstyled?: boolean;\n    colorScheme?: \"light\" | \"dark\";\n}"
+        "interface DialogOptions {\n    ref?: Ref<ComponentRef<typeof View>>;\n    open: boolean;\n    onOpenChange: (open: boolean) => void;\n    showCloseButton?: boolean;\n    closeButtonLabel?: string;\n    description?: string;\n    children?: ReactNode;\n    footer?: ReactNode;\n    dismissible?: boolean;\n    closeOnBackdrop?: boolean;\n    busy?: boolean;\n    size?: DialogSize;\n    initialFocusRef?: RefObject<{\n        focus?: () => void;\n    } | null>;\n    returnFocusRef?: ReturnFocusTarget;\n    onDismiss?: (reason: DialogDismissReason) => void;\n    safeAreaInsets?: DialogInsets;\n    reduceMotion?: boolean;\n    backdropLabel?: string;\n    role?: \"dialog\" | \"alertdialog\";\n    testID?: string;\n    className?: string;\n    overlayClassName?: string;\n    contentClassName?: string;\n    titleClassName?: string;\n    descriptionClassName?: string;\n    bodyClassName?: string;\n    footerClassName?: string;\n    unstyled?: boolean;\n    colorScheme?: \"light\" | \"dark\";\n}"
       ],
       "references": [
         "@nyc-tron/ui/dist/components/overlays/dialog-model.d.ts#DialogDismissReason",
         "@nyc-tron/ui/dist/components/overlays/dialog-model.d.ts#DialogInsets",
         "@nyc-tron/ui/dist/components/overlays/dialog-model.d.ts#DialogSize",
+        "@nyc-tron/ui/dist/components/overlays/return-focus.d.ts#ReturnFocusTarget",
         "@types/react@19.3.0/index.d.ts#React.ComponentRef",
         "@types/react@19.3.0/index.d.ts#React.ReactNode",
         "@types/react@19.3.0/index.d.ts#React.Ref",
@@ -17318,7 +17570,7 @@
     },
     "@nyc-tron/ui/dist/components/overlays/Dialog.web.d.ts#Dialog": {
       "signatures": [
-        "export declare function Dialog({ ref, open, onOpenChange, title, accessibilityLabel, showCloseButton, closeButtonLabel, description, children, footer, dismissible, closeOnBackdrop, busy, size, initialFocusRef, onDismiss, safeAreaInsets, reduceMotion, backdropLabel, role, testID, className, overlayClassName, contentClassName, titleClassName, descriptionClassName, bodyClassName, footerClassName, unstyled, colorScheme: _colorScheme, }: DialogProps): import(\"react\").JSX.Element;"
+        "export declare function Dialog({ ref, open, onOpenChange, title, accessibilityLabel, showCloseButton, closeButtonLabel, description, children, footer, dismissible, closeOnBackdrop, busy, size, initialFocusRef, returnFocusRef, onDismiss, safeAreaInsets, reduceMotion, backdropLabel, role, testID, className, overlayClassName, contentClassName, titleClassName, descriptionClassName, bodyClassName, footerClassName, unstyled, colorScheme: _colorScheme, }: DialogProps): import(\"react\").JSX.Element;"
       ],
       "references": [
         "@nyc-tron/ui/dist/components/overlays/Dialog.types.d.ts#DialogOptions",
@@ -17445,10 +17697,11 @@
     },
     "@nyc-tron/ui/dist/components/overlays/Sheet.types.d.ts#SheetProps": {
       "signatures": [
-        "export interface SheetProps {\n    ref?: Ref<ComponentRef<typeof View>>;\n    controllerRef?: Ref<SheetController>;\n    open?: boolean;\n    defaultOpen?: boolean;\n    onOpenChange?: (open: boolean) => void;\n    title: string;\n    children?: ReactNode;\n    snapPoints?: readonly SheetSnapPoint[];\n    dismissible?: boolean;\n    closeLabel: string;\n    closeIcon?: ReactNode;\n    colorScheme?: \"light\" | \"dark\";\n    bodyMode?: \"scroll\" | \"custom\";\n    snapLabel?: string;\n    testID?: string;\n    style?: StyleProp<ViewStyle>;\n    className?: string;\n    headerClassName?: string;\n    titleClassName?: string;\n    closeClassName?: string;\n    bodyClassName?: string;\n    unstyled?: boolean;\n}"
+        "export interface SheetProps {\n    ref?: Ref<ComponentRef<typeof View>>;\n    controllerRef?: Ref<SheetController>;\n    open?: boolean;\n    defaultOpen?: boolean;\n    onOpenChange?: (open: boolean) => void;\n    title: string;\n    children?: ReactNode;\n    snapPoints?: readonly SheetSnapPoint[];\n    dismissible?: boolean;\n    returnFocusRef?: ReturnFocusTarget;\n    closeLabel: string;\n    closeIcon?: ReactNode;\n    colorScheme?: \"light\" | \"dark\";\n    bodyMode?: \"scroll\" | \"custom\";\n    snapLabel?: string;\n    testID?: string;\n    style?: StyleProp<ViewStyle>;\n    className?: string;\n    headerClassName?: string;\n    titleClassName?: string;\n    closeClassName?: string;\n    bodyClassName?: string;\n    unstyled?: boolean;\n}"
       ],
       "references": [
         "@nyc-tron/ui/dist/components/overlays/Sheet.types.d.ts#SheetController",
+        "@nyc-tron/ui/dist/components/overlays/return-focus.d.ts#ReturnFocusTarget",
         "@nyc-tron/ui/dist/components/overlays/sheet-model.d.ts#SheetSnapPoint",
         "@types/react@19.3.0/index.d.ts#React.ComponentRef",
         "@types/react@19.3.0/index.d.ts#React.ReactNode",
@@ -17664,6 +17917,14 @@
       ],
       "references": [
         "@nyc-tron/ui/dist/components/overlays/portal-store.d.ts#PortalStore"
+      ]
+    },
+    "@nyc-tron/ui/dist/components/overlays/return-focus.d.ts#ReturnFocusTarget": {
+      "signatures": [
+        "export type ReturnFocusTarget = RefObject<{\n    focus?: () => void;\n} | null>;"
+      ],
+      "references": [
+        "@types/react@19.3.0/index.d.ts#React.RefObject"
       ]
     },
     "@nyc-tron/ui/dist/components/overlays/sheet-model.d.ts#SheetSnapPoint": {
@@ -17937,6 +18198,52 @@
       ],
       "references": [
         "@nyc-tron/ui/dist/components/shell/a11y-model.d.ts#Politeness"
+      ]
+    },
+    "@nyc-tron/ui/dist/components/shell/FocusScope.d.ts#FocusScope": {
+      "signatures": [
+        "export declare function FocusScope({ scope, children, onKeyDown, ...rest }: FocusScopeProps): import(\"react\").JSX.Element;"
+      ],
+      "references": [
+        "@nyc-tron/ui/dist/components/shell/FocusScope.d.ts#FocusScopeProps",
+        "@types/react@19.3.0/index.d.ts#$module",
+        "@types/react@19.3.0/index.d.ts#React.JSX",
+        "@types/react@19.3.0/index.d.ts#React.JSX.Element"
+      ]
+    },
+    "@nyc-tron/ui/dist/components/shell/FocusScope.d.ts#FocusScopeProps": {
+      "signatures": [
+        "export interface FocusScopeProps extends Omit<ViewProps, \"children\"> {\n    scope: FocusScopeStore;\n    children?: ReactNode;\n}"
+      ],
+      "references": [
+        "@nyc-tron/ui/dist/components/shell/focus-scope.d.ts#FocusScope",
+        "@types/react@19.3.0/index.d.ts#React.ReactNode",
+        "react-native@0.89.1/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#ViewProps",
+        "typescript@6.0.3/lib/lib.es5.d.ts#Omit"
+      ]
+    },
+    "@nyc-tron/ui/dist/components/shell/FocusScope.d.ts#UseFocusItemOptions": {
+      "signatures": [
+        "export interface UseFocusItemOptions {\n    id: string;\n    disabled?: boolean;\n    onActivate?: () => void;\n}"
+      ],
+      "references": []
+    },
+    "@nyc-tron/ui/dist/components/shell/FocusScope.d.ts#useFocusItem": {
+      "signatures": [
+        "export declare function useFocusItem({ id, disabled, onActivate }: UseFocusItemOptions): {\n    focused: boolean;\n    ringClassName: string;\n    ref: import(\"react\").RefObject<unknown>;\n};"
+      ],
+      "references": [
+        "@nyc-tron/ui/dist/components/shell/FocusScope.d.ts#UseFocusItemOptions",
+        "@types/react@19.3.0/index.d.ts#$module",
+        "@types/react@19.3.0/index.d.ts#React.RefObject"
+      ]
+    },
+    "@nyc-tron/ui/dist/components/shell/FocusScope.d.ts#useFocusScope": {
+      "signatures": [
+        "export declare function useFocusScope(): FocusScopeStore | null;"
+      ],
+      "references": [
+        "@nyc-tron/ui/dist/components/shell/focus-scope.d.ts#FocusScope"
       ]
     },
     "@nyc-tron/ui/dist/components/shell/HistoryPanel.d.ts#HistoryPanel": {
@@ -18960,6 +19267,51 @@
       "references": [
         "@nyc-tron/ui/dist/components/shell/find-replace-model.d.ts#FindResponse"
       ]
+    },
+    "@nyc-tron/ui/dist/components/shell/focus-scope.d.ts#FocusScope": {
+      "signatures": [
+        "export interface FocusScope extends StoreApi<FocusScopeState> {\n    register(item: FocusScopeItem): () => void;\n    focus(id: string): boolean;\n    step(delta: number): string | null;\n    activate(): boolean;\n    back(): boolean;\n}"
+      ],
+      "references": [
+        "@nyc-tron/ui/dist/components/shell/focus-scope.d.ts#FocusScopeItem",
+        "@nyc-tron/ui/dist/components/shell/focus-scope.d.ts#FocusScopeState",
+        "zustand@5.1.0/esm/vanilla.d.mts#StoreApi"
+      ]
+    },
+    "@nyc-tron/ui/dist/components/shell/focus-scope.d.ts#FocusScopeItem": {
+      "signatures": [
+        "export interface FocusScopeItem {\n    readonly id: string;\n    readonly disabled?: boolean;\n    readonly onActivate?: () => void;\n    readonly onFocus?: () => void;\n}"
+      ],
+      "references": []
+    },
+    "@nyc-tron/ui/dist/components/shell/focus-scope.d.ts#FocusScopeOptions": {
+      "signatures": [
+        "export interface FocusScopeOptions {\n    readonly onBack?: () => void;\n    readonly wrap?: boolean;\n}"
+      ],
+      "references": []
+    },
+    "@nyc-tron/ui/dist/components/shell/focus-scope.d.ts#FocusScopeState": {
+      "signatures": [
+        "export interface FocusScopeState {\n    readonly items: readonly FocusScopeItem[];\n    readonly focused: string | null;\n}"
+      ],
+      "references": [
+        "@nyc-tron/ui/dist/components/shell/focus-scope.d.ts#FocusScopeItem"
+      ]
+    },
+    "@nyc-tron/ui/dist/components/shell/focus-scope.d.ts#createFocusScope": {
+      "signatures": [
+        "export declare function createFocusScope({ onBack, wrap }?: FocusScopeOptions): FocusScope;"
+      ],
+      "references": [
+        "@nyc-tron/ui/dist/components/shell/focus-scope.d.ts#FocusScope",
+        "@nyc-tron/ui/dist/components/shell/focus-scope.d.ts#FocusScopeOptions"
+      ]
+    },
+    "@nyc-tron/ui/dist/components/shell/focus-scope.d.ts#focusScopeKey": {
+      "signatures": [
+        "export declare function focusScopeKey(key: string): {\n    step: number;\n} | \"activate\" | \"back\" | null;"
+      ],
+      "references": []
     },
     "@nyc-tron/ui/dist/components/shell/history-model.d.ts#HistoryEntry": {
       "signatures": [
@@ -20334,14 +20686,6 @@
         "@types/react@19.3.0/index.d.ts#React.ReactNode"
       ]
     },
-    "@nyc-tron/ui/dist/components/theme/TronThemeProvider.shared.d.ts#useTronTheme": {
-      "signatures": [
-        "export declare function useTronTheme(): TronThemeContextValue | null;"
-      ],
-      "references": [
-        "@nyc-tron/ui/dist/components/theme/TronThemeProvider.types.d.ts#TronThemeContextValue"
-      ]
-    },
     "@nyc-tron/ui/dist/components/theme/TronThemeProvider.types.d.ts#TronThemeContextValue": {
       "signatures": [
         "export interface TronThemeContextValue {\n    readonly theme: TronTheme;\n    readonly colorScheme: TronResolvedColorScheme;\n    readonly variables: Readonly<Record<string, string>>;\n}"
@@ -20372,6 +20716,14 @@
         "@types/react@19.3.0/index.d.ts#$module",
         "@types/react@19.3.0/index.d.ts#React.JSX",
         "@types/react@19.3.0/index.d.ts#React.JSX.Element"
+      ]
+    },
+    "@nyc-tron/ui/dist/components/theme/theme-context.d.ts#useTronTheme": {
+      "signatures": [
+        "export declare function useTronTheme(): TronThemeContextValue | null;"
+      ],
+      "references": [
+        "@nyc-tron/ui/dist/components/theme/TronThemeProvider.types.d.ts#TronThemeContextValue"
       ]
     },
     "@nyc-tron/ui/dist/components/theme/theme-provider-model.d.ts#TronColorSchemePreference": {

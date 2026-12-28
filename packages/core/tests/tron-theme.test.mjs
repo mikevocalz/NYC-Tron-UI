@@ -52,7 +52,7 @@ test("createTronTheme deep-merges one group at a time and validates",()=>{
   assert.equal(purple.colors.success,tronLightTheme.colors.success,"optional colors are kept");
   assert.equal(purple.shape.controlRadius,4);
   assert.equal(purple.shape.cardRadius,12);
-  assert.deepEqual(purple.motion,{fastMs:80,standardMs:240});
+  assert.deepEqual(purple.motion,{...tronLightTheme.motion,fastMs:80});
   assert.equal(purple.density,"comfortable");
   assert.equal(tronLightTheme.colors.primary,"#1f5fd1","the base theme is not mutated");
   assert.equal(createTronTheme(tronLightTheme,{density:"compact"}).density,"compact");

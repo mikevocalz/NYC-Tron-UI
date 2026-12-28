@@ -1448,6 +1448,23 @@
       }
     },
     {
+      "id": "@nyc-tron/ui/components/data/FilterBar#ToggleChip",
+      "checks": {
+        "platforms": {"status": "open", "reason": "One shared source for web, native and the Qt hosts; run it on iOS, Android, web and QNX before claiming support."},
+        "api": {"status": "open", "reason": "Review the controlled selected/onSelectedChange contract with a consuming filter row."},
+        "states": {"status": "open", "reason": "Assert unselected, selected, disabled and pressed states in a mounted host; the render test checks props only."},
+        "sizesAndVariants": {"status": "open", "reason": "Measure the 44pt minimum target and label wrapping with large text."},
+        "theming": {"status": "open", "reason": "Measure primary-fill and on-primary contrast in light, dark and high contrast."},
+        "accessibility": {"status": "open", "reason": "Verify the toggle button role, pressed or checked state and name with VoiceOver, TalkBack and a browser screen reader.", "evidence": ["packages/ui/tests/render/toggle-chip.render.test.mjs"]},
+        "composition": {"status": "open", "reason": "Check a named group of chips inside a horizontal scroll container."},
+        "spatial": {"status": "open", "reason": "No run under a v2 spatial provider."},
+        "tests": {"status": "open", "reason": "Mocked-render test covers role, state, key toggling and the blank-label error; no mounted host run.", "evidence": ["packages/ui/tests/render/toggle-chip.render.test.mjs"]},
+        "docs": {"status": "open", "reason": "Collect the published documentation verification receipt for this export."},
+        "kitchenSink": {"status": "open", "reason": "Add a filter row fixture and capture its interaction results."},
+        "evidence": {"status": "open", "reason": "Collect platform-specific evidence for this preview export."}
+      }
+    },
+    {
       "id": "@nyc-tron/ui/components/data/Pagination#Pagination",
       "checks": {
         "platforms": {"status": "open", "reason": "Shared export target on web and native; source does not expose separate .native/.web targets at this public subpath. Need an applicability decision and Expo UI equivalent check.", "evidence": ["packages/ui/src/components/data/Pagination.tsx"]},
@@ -3077,6 +3094,23 @@
         "docs": {"status": "open", "reason": "Generated route /components/ui-focusanda11ylayer-f317ff9a41/ and declaration-derived props metadata are indexed. Example status: platform example; runtime verification pending. Verify the example runs; skill points to the per-export registry rather than repeating every entry.", "evidence": ["docs/library/documentation.json", "docs/api-signatures.json", "llms/ui-shell.txt", "skills/nyc-tron-ui/SKILL.md"]},
         "kitchenSink": {"status": "open", "reason": "No per-export kitchen-sink state fixture at the baseline; add one or link the owning screen."},
         "evidence": {"status": "open", "reason": "Receipt index is empty at this exact baseline. Reuse prior runtime results only as historical evidence; bind new execution to the tested commit and true host level.", "evidence": ["docs/library/evidence.json"]}
+      }
+    },
+    {
+      "id": "@nyc-tron/ui/components/shell/FocusScope#FocusScope",
+      "checks": {
+        "platforms": {"status": "open", "reason": "Drive a scope with the R1 wheel through MediaInput on QNX, and with keys on web, before claiming support."},
+        "api": {"status": "open", "reason": "Review createFocusScope, useFocusItem and the step, activate and back calls with the Camera and Photos screens."},
+        "states": {"status": "open", "reason": "Assert focused, disabled and unregistered items in a mounted host; the tests run the store and the key handler only.", "evidence": ["packages/ui/tests/focus-scope.test.mjs", "packages/ui/tests/render/focus-scope.render.test.mjs"]},
+        "sizesAndVariants": {"status": "open", "reason": "Measure the focus ring on 44pt and 80pt targets on the R1 panel."},
+        "theming": {"status": "open", "reason": "Measure focus ring contrast against surfaces and the camera canvas in light, dark and high contrast."},
+        "accessibility": {"status": "open", "reason": "Verify that the screen reader follows each wheel step on QNX and that Tab still leaves the scope on web."},
+        "composition": {"status": "open", "reason": "Check nested scopes, such as a segmented control inside a camera control bar."},
+        "spatial": {"status": "open", "reason": "No run under a v2 spatial provider."},
+        "tests": {"status": "open", "reason": "Store and key-mapping tests only; no mounted host run.", "evidence": ["packages/ui/tests/focus-scope.test.mjs", "packages/ui/tests/render/focus-scope.render.test.mjs"]},
+        "docs": {"status": "open", "reason": "Collect the published documentation verification receipt for this export."},
+        "kitchenSink": {"status": "open", "reason": "Add a wheel-driven fixture and capture its interaction results."},
+        "evidence": {"status": "open", "reason": "Collect platform-specific evidence for this preview export."}
       }
     },
     {
