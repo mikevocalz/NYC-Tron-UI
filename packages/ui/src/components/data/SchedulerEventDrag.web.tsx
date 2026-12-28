@@ -1,6 +1,6 @@
 import {useMemo,useRef} from "react";
 import {Animated,PanResponder} from "react-native";
-import type {SchedulerEventDragProps} from "./SchedulerEventDrag.tsx";
+import type {SchedulerEventDragProps} from "./SchedulerEventDrag.types.ts";
 
 /** Web mouse, touch and pen drag. The event card supplies keyboard alternatives. */
 export function SchedulerEventDrag(props:SchedulerEventDragProps){

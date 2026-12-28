@@ -928,9 +928,11 @@
       "default": "./dist/components/forms/app-form.web.js"
     },
     "./components/data/Scheduler": {
-      "types": "./dist/components/data/Scheduler.d.ts",
-      "react-native": "./dist/components/data/Scheduler.js",
-      "default": "./dist/components/data/Scheduler.js"
+      "types": "./dist/components/data/Scheduler.web.d.ts",
+      "qnx": "./dist/components/data/Scheduler.web.js",
+      "browser": "./dist/components/data/Scheduler.web.js",
+      "react-native": "./dist/components/data/Scheduler.native.js",
+      "default": "./dist/components/data/Scheduler.web.js"
     }
   },
   "scripts": {

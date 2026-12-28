@@ -57,7 +57,7 @@
   "inputs": [
     {
       "path": "docs/api-signatures.json",
-      "sha256": "29f647f6cc2dd5a31dcafbb66137139d86dc52a466c1a8e0346a788e488c5f2b"
+      "sha256": "7a902ff28ad45dd66d4d85c6886ae9d7997afbd0aeaf0231355e521b6b3cdd4a"
     },
     {
       "path": "docs/api-signatures-windows.json",
@@ -78,7 +78,7 @@
   ],
   "summary": {
     "packageCount": 21,
-    "publicSymbolExportCount": 1997,
+    "publicSymbolExportCount": 2019,
     "componentCount": 224,
     "declarationIdentityCount": 200,
     "proposedStable": 10,
@@ -7912,13 +7912,13 @@
       "ownerConfirmation": "confirmed",
       "stabilityReason": "v2-only export starts in preview under the v2 completion brief.",
       "declarationIdentities": [
-        "@nyc-tron/ui/dist/components/data/Scheduler.d.ts#Scheduler"
+        "@nyc-tron/ui/dist/components/data/Scheduler.web.d.ts#Scheduler"
       ],
       "variants": [
         {
-          "target": "./dist/components/data/Scheduler.d.ts",
+          "target": "./dist/components/data/Scheduler.web.d.ts",
           "snapshot": "docs/api-signatures.json",
-          "declarationIdentity": "@nyc-tron/ui/dist/components/data/Scheduler.d.ts#Scheduler"
+          "declarationIdentity": "@nyc-tron/ui/dist/components/data/Scheduler.web.d.ts#Scheduler"
         }
       ],
       "aliases": [],
@@ -7952,9 +7952,9 @@
           "entries": [
             {
               "exposure": "@nyc-tron/ui/components/data/Scheduler#Scheduler",
-              "condition": "react-native",
-              "file": "packages/ui/src/components/data/Scheduler.tsx",
-              "build": "shared"
+              "condition": "qnx",
+              "file": "packages/ui/src/components/data/Scheduler.web.tsx",
+              "build": "web"
             }
           ]
         },
@@ -7964,8 +7964,8 @@
             {
               "exposure": "@nyc-tron/ui/components/data/Scheduler#Scheduler",
               "condition": "react-native",
-              "file": "packages/ui/src/components/data/Scheduler.tsx",
-              "build": "shared"
+              "file": "packages/ui/src/components/data/Scheduler.native.tsx",
+              "build": "native"
             }
           ]
         }
@@ -7973,7 +7973,7 @@
       "evidence": [
         {
           "path": "docs/api-signatures.json",
-          "declaration": "@nyc-tron/ui/dist/components/data/Scheduler.d.ts#Scheduler",
+          "declaration": "@nyc-tron/ui/dist/components/data/Scheduler.web.d.ts#Scheduler",
           "kind": "public declaration snapshot; not runtime acceptance"
         }
       ]
@@ -20586,6 +20586,22 @@
       ]
     },
     {
+      "declarationIdentity": "@nyc-tron/core/dist/theme.d.ts#TRON_CONNECTED_MS",
+      "reason": "non-callable exported value",
+      "exports": [
+        "@nyc-tron/core#TRON_CONNECTED_MS",
+        "@nyc-tron/core/theme#TRON_CONNECTED_MS"
+      ]
+    },
+    {
+      "declarationIdentity": "@nyc-tron/core/dist/theme.d.ts#TRON_EASING",
+      "reason": "non-callable exported value",
+      "exports": [
+        "@nyc-tron/core#TRON_EASING",
+        "@nyc-tron/core/theme#TRON_EASING"
+      ]
+    },
+    {
       "declarationIdentity": "@nyc-tron/core/dist/theme.d.ts#TRON_NATIVE_METRICS",
       "reason": "non-callable exported value",
       "exports": [
@@ -20599,6 +20615,46 @@
       "exports": [
         "@nyc-tron/core#TRON_THEME_TOKENS",
         "@nyc-tron/core/theme#TRON_THEME_TOKENS"
+      ]
+    },
+    {
+      "declarationIdentity": "@nyc-tron/core/dist/theme.d.ts#TronDeviceProfile",
+      "reason": "type-only declaration",
+      "exports": [
+        "@nyc-tron/core#TronDeviceProfile",
+        "@nyc-tron/core/theme#TronDeviceProfile"
+      ]
+    },
+    {
+      "declarationIdentity": "@nyc-tron/core/dist/theme.d.ts#TronEasingCurve",
+      "reason": "type-only declaration",
+      "exports": [
+        "@nyc-tron/core#TronEasingCurve",
+        "@nyc-tron/core/theme#TronEasingCurve"
+      ]
+    },
+    {
+      "declarationIdentity": "@nyc-tron/core/dist/theme.d.ts#TronEasing",
+      "reason": "type-only declaration",
+      "exports": [
+        "@nyc-tron/core#TronEasing",
+        "@nyc-tron/core/theme#TronEasing"
+      ]
+    },
+    {
+      "declarationIdentity": "@nyc-tron/core/dist/theme.d.ts#TronResolvedMotion",
+      "reason": "type-only declaration",
+      "exports": [
+        "@nyc-tron/core#TronResolvedMotion",
+        "@nyc-tron/core/theme#TronResolvedMotion"
+      ]
+    },
+    {
+      "declarationIdentity": "@nyc-tron/core/dist/theme.d.ts#TronTargetSizeOptions",
+      "reason": "type-only declaration",
+      "exports": [
+        "@nyc-tron/core#TronTargetSizeOptions",
+        "@nyc-tron/core/theme#TronTargetSizeOptions"
       ]
     },
     {
@@ -20623,6 +20679,14 @@
       "exports": [
         "@nyc-tron/core#TronThemeInput",
         "@nyc-tron/core/theme#TronThemeInput"
+      ]
+    },
+    {
+      "declarationIdentity": "@nyc-tron/core/dist/theme.d.ts#TronThemeMotion",
+      "reason": "type-only declaration",
+      "exports": [
+        "@nyc-tron/core#TronThemeMotion",
+        "@nyc-tron/core/theme#TronThemeMotion"
       ]
     },
     {
@@ -20658,6 +20722,14 @@
       ]
     },
     {
+      "declarationIdentity": "@nyc-tron/core/dist/theme.d.ts#cssEasing",
+      "reason": "callable model/helper with a non-React return type",
+      "exports": [
+        "@nyc-tron/core#cssEasing",
+        "@nyc-tron/core/theme#cssEasing"
+      ]
+    },
+    {
       "declarationIdentity": "@nyc-tron/core/dist/theme.d.ts#expoUiCssVariables",
       "reason": "callable model/helper with a non-React return type",
       "exports": [
@@ -20666,11 +20738,27 @@
       ]
     },
     {
+      "declarationIdentity": "@nyc-tron/core/dist/theme.d.ts#minTargetSize",
+      "reason": "callable model/helper with a non-React return type",
+      "exports": [
+        "@nyc-tron/core#minTargetSize",
+        "@nyc-tron/core/theme#minTargetSize"
+      ]
+    },
+    {
       "declarationIdentity": "@nyc-tron/core/dist/theme.d.ts#themeCssVariables",
       "reason": "callable model/helper with a non-React return type",
       "exports": [
         "@nyc-tron/core#themeCssVariables",
         "@nyc-tron/core/theme#themeCssVariables"
+      ]
+    },
+    {
+      "declarationIdentity": "@nyc-tron/core/dist/theme.d.ts#themeMotion",
+      "reason": "callable model/helper with a non-React return type",
+      "exports": [
+        "@nyc-tron/core#themeMotion",
+        "@nyc-tron/core/theme#themeMotion"
       ]
     },
     {
@@ -24419,28 +24507,28 @@
       ]
     },
     {
-      "declarationIdentity": "@nyc-tron/ui/dist/components/data/Scheduler.d.ts#SchedulerAvailability",
+      "declarationIdentity": "@nyc-tron/ui/dist/components/data/Scheduler.shared.d.ts#SchedulerAvailability",
       "reason": "type-only declaration",
       "exports": [
         "@nyc-tron/ui/components/data/Scheduler#SchedulerAvailability"
       ]
     },
     {
-      "declarationIdentity": "@nyc-tron/ui/dist/components/data/Scheduler.d.ts#SchedulerLabels",
+      "declarationIdentity": "@nyc-tron/ui/dist/components/data/Scheduler.shared.d.ts#SchedulerLabels",
       "reason": "type-only declaration",
       "exports": [
         "@nyc-tron/ui/components/data/Scheduler#SchedulerLabels"
       ]
     },
     {
-      "declarationIdentity": "@nyc-tron/ui/dist/components/data/Scheduler.d.ts#SchedulerProps",
+      "declarationIdentity": "@nyc-tron/ui/dist/components/data/Scheduler.shared.d.ts#SchedulerProps",
       "reason": "type-only declaration",
       "exports": [
         "@nyc-tron/ui/components/data/Scheduler#SchedulerProps"
       ]
     },
     {
-      "declarationIdentity": "@nyc-tron/ui/dist/components/data/Scheduler.d.ts#SchedulerSlotSelection",
+      "declarationIdentity": "@nyc-tron/ui/dist/components/data/Scheduler.shared.d.ts#SchedulerSlotSelection",
       "reason": "type-only declaration",
       "exports": [
         "@nyc-tron/ui/components/data/Scheduler#SchedulerSlotSelection"
@@ -28538,13 +28626,6 @@
       ]
     },
     {
-      "declarationIdentity": "@nyc-tron/ui/dist/components/theme/TronThemeProvider.shared.d.ts#useTronTheme",
-      "reason": "callable model/helper with a non-React return type",
-      "exports": [
-        "@nyc-tron/ui/components/theme/TronThemeProvider#useTronTheme"
-      ]
-    },
-    {
       "declarationIdentity": "@nyc-tron/ui/dist/components/theme/TronThemeProvider.types.d.ts#TronThemeContextValue",
       "reason": "type-only declaration",
       "exports": [
@@ -28556,6 +28637,13 @@
       "reason": "type-only declaration",
       "exports": [
         "@nyc-tron/ui/components/theme/TronThemeProvider#TronThemeProviderProps"
+      ]
+    },
+    {
+      "declarationIdentity": "@nyc-tron/ui/dist/components/theme/theme-context.d.ts#useTronTheme",
+      "reason": "callable model/helper with a non-React return type",
+      "exports": [
+        "@nyc-tron/ui/components/theme/TronThemeProvider#useTronTheme"
       ]
     },
     {
@@ -28977,7 +29065,7 @@
   "stabilityReview": {
     "reviewer": "mikevocalz",
     "decision": "2026-12-20 owner direction for NYC-Tron UI v2: all public component imports have a stable API contract. Platform verification and distribution approval remain separate. 2026-12-21 (ET): the v2 aliases RailLayout (of NavigationShell) and NativeContextMenu (of ContextMenu) are stable. The owner delegated this choice to Claude (\"U decide all\"); Claude chose stable because each name aliases an export that is already stable.",
-    "proposalSha256": "67a58e219d263e13186a13adabde801274ec0e519f9a51475217d86bb45b857b",
+    "proposalSha256": "34c90e61878bf48eed3ad71bb431cb17e2c73b19cb09d2b672af6a013fbdca02",
     "inheritedProposalSha256": "4fb7effb78f9800ea8dd989f0af68844edc64872d8dc9e572ea66c5f87289bcc"
   }
 }

@@ -495,7 +495,6 @@ export default function Example() {
 Accessibility:
 - Provide a meaningful accessible name for interactive content. Preserve focus order, text scaling and reduced-motion preferences.
 - The platform table records measured support, not screen-reader speech or physical input acceptance.
-- Source-declared roles: button, status. Verify the active role, name and value in the mounted host; source inspection is not assistive-technology output.
 
 ## SortableList (@nyc-tron/ui/components/data/SortableList)
 

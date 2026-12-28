@@ -791,7 +791,7 @@
       "name": "core/theme",
       "type": "registry:lib",
       "title": "core theme",
-      "description": "Pure TypeScript module from @nyc-tron/core, no React. Exports EXPO_UI_TOKEN_MAP, TRON_NATIVE_METRICS, TRON_THEME_TOKENS, TronTheme.",
+      "description": "Pure TypeScript module from @nyc-tron/core, no React. Exports EXPO_UI_TOKEN_MAP, TRON_CONNECTED_MS, TRON_EASING, TRON_NATIVE_METRICS.",
       "categories": [
         "core"
       ],
@@ -807,17 +807,28 @@
         "subpath": "@nyc-tron/core/theme",
         "exports": [
           "EXPO_UI_TOKEN_MAP",
+          "TRON_CONNECTED_MS",
+          "TRON_EASING",
           "TRON_NATIVE_METRICS",
           "TRON_THEME_TOKENS",
+          "TronDeviceProfile",
+          "TronEasing",
+          "TronEasingCurve",
+          "TronResolvedMotion",
+          "TronTargetSizeOptions",
           "TronTheme",
           "TronThemeColorAliases",
           "TronThemeColors",
           "TronThemeInput",
+          "TronThemeMotion",
           "TronThemeOverrides",
           "TronThemeShape",
           "createTronTheme",
+          "cssEasing",
           "expoUiCssVariables",
+          "minTargetSize",
           "themeCssVariables",
+          "themeMotion",
           "validateTheme"
         ],
         "support": true
@@ -1203,20 +1214,40 @@
       "categories": [
         "general components"
       ],
+      "dependencies": [
+        "react-native-gesture-handler@>=3.3.0 <4",
+        "react-native-reanimated@>=4.0.0 <5",
+        "react-native-worklets@>=0.5.0 <1"
+      ],
       "registryDependencies": [
         "@nyc-tron/styles",
         "@nyc-tron/useLocalStore"
       ],
       "files": [
         {
-          "path": "packages/ui/src/components/data/Scheduler.tsx",
+          "path": "packages/ui/src/components/data/Scheduler.native.tsx",
           "type": "registry:ui",
-          "target": "@components/nyc-tron/ui/components/data/Scheduler.tsx"
+          "target": "@components/nyc-tron/ui/components/data/Scheduler.native.tsx"
         },
         {
-          "path": "packages/ui/src/components/data/SchedulerEventDrag.tsx",
+          "path": "packages/ui/src/components/data/Scheduler.shared.tsx",
           "type": "registry:ui",
-          "target": "@components/nyc-tron/ui/components/data/SchedulerEventDrag.tsx"
+          "target": "@components/nyc-tron/ui/components/data/Scheduler.shared.tsx"
+        },
+        {
+          "path": "packages/ui/src/components/data/Scheduler.web.tsx",
+          "type": "registry:ui",
+          "target": "@components/nyc-tron/ui/components/data/Scheduler.web.tsx"
+        },
+        {
+          "path": "packages/ui/src/components/data/SchedulerEventDrag.native.tsx",
+          "type": "registry:ui",
+          "target": "@components/nyc-tron/ui/components/data/SchedulerEventDrag.native.tsx"
+        },
+        {
+          "path": "packages/ui/src/components/data/SchedulerEventDrag.types.ts",
+          "type": "registry:lib",
+          "target": "@components/nyc-tron/ui/components/data/SchedulerEventDrag.types.ts"
         },
         {
           "path": "packages/ui/src/components/data/SchedulerEventDrag.web.tsx",
@@ -1253,7 +1284,13 @@
         "peers": {
           "react": ">=19.0.0",
           "react-native": ">=0.88.0"
-        }
+        },
+        "optionalPeers": [
+          "react-native-gesture-handler",
+          "react-native-reanimated",
+          "react-native-worklets"
+        ],
+        "requiresNativeRebuild": true
       }
     },
     {

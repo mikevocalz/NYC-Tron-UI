@@ -14,4 +14,3 @@ export interface SchedulerEventDragProps {
 }
 
 /** Platform-selected gesture wrapper for schedule events and resize handles. */
-export {SchedulerEventDrag} from "./SchedulerEventDrag.web.tsx";

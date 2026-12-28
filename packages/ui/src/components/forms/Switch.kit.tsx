@@ -13,7 +13,6 @@ import { themeMotion } from "@nyc-tron/core/theme";
 import { createSystemFlag } from "../feedback/progress-model.ts";
 import { useTronTheme } from "../theme/theme-context.ts";
 import { joinClasses } from "../styles.ts";
-import { createSystemFlag } from "../feedback/progress-model.ts";
 import { isModified, webKey } from "./choice-keys.ts";
 import {
   isKeyboardPress, keyRepeat, requireName, switchGeometry, toggleKeyAction, validateDuration,

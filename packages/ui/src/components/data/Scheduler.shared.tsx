@@ -1,8 +1,8 @@
-import { type ReactNode } from "react";
+import { type ComponentType, type ReactNode } from "react";
 import { Pressable, ScrollView, Text, View, type LayoutChangeEvent } from "react-native";
 import { joinClasses } from "../styles.ts";
 import { useLocalStore } from "../useLocalStore.ts";
-import { SchedulerEventDrag } from "./SchedulerEventDrag";
+import type {SchedulerEventDragProps} from "./SchedulerEventDrag.types.ts";
 import {
   assignSchedulerLanes, columnsForSchedulerView, columnIdForSchedulerEvent,
   currentTimeOffset, eventRect, eventsForSchedulerView, proposeScheduleMove,
@@ -110,7 +110,8 @@ function clamp(value:number,min:number,max:number):number {
  * but never shrink below minimumColumnWidth. Narrow panes scroll horizontally
  * instead of crushing resource columns or losing scheduling controls.
  */
-export function Scheduler({
+export function SchedulerBody({
+  Drag,
   day, now, view="day", focusedResourceId, resourceFilter=[],
   hourHeight=DEFAULT_HOUR_HEIGHT, slotMinutes=15,
   minimumColumnWidth=DEFAULT_COLUMN_WIDTH, timeGutterWidth=DEFAULT_GUTTER_WIDTH,
@@ -118,7 +119,7 @@ export function Scheduler({
   showCurrentTime=true, availability=[], labels, onViewChange, onEventSelect,
   onEventMove, onEventResize, onEmptySlotPress, renderEvent, renderResourceHeader,
   className, testID,
-}:SchedulerProps) {
+}:SchedulerProps&{Drag:ComponentType<SchedulerEventDragProps>}) {
   if(!Number.isFinite(hourHeight)||hourHeight<32||hourHeight>240||
     !Number.isInteger(slotMinutes)||slotMinutes<1||slotMinutes>1440||
     !Number.isInteger(day.startHour)||!Number.isInteger(day.endHour)||
@@ -264,7 +265,7 @@ export function Scheduler({
                     const canResize=editable&&!event.disabled&&event.resizable!==false&&allowResize&&!!onEventResize;
                     const handleHeight=32;
                     return <View key={event.id} pointerEvents="box-none">
-                      <SchedulerEventDrag top={top} height={height} left={left} width={width}
+                      <Drag top={top} height={height} left={left} width={width}
                         snapX={view==="day"&&allowResourceMove?geometry.columnWidth:0} snapY={snapPx} enabled={canMove} horizontalEnabled={view==="day"&&allowResourceMove}
                         onCommit={(dx,dy)=>moveEvent(event,dx,dy)}>
                         <Pressable accessibilityRole="button"
@@ -292,10 +293,10 @@ export function Scheduler({
                             {event.conflict?<Text numberOfLines={1} {...{className:"text-xs text-danger"}}>Conflict</Text>:null}
                           </>}
                         </Pressable>
-                      </SchedulerEventDrag>
+                      </Drag>
 
                       {canResize?<>
-                        <SchedulerEventDrag top={Math.max(0,top-handleHeight/2)} height={handleHeight} left={left} width={width}
+                        <Drag top={Math.max(0,top-handleHeight/2)} height={handleHeight} left={left} width={width}
                           snapX={0} snapY={snapPx} enabled={canResize} horizontalEnabled={false}
                           onCommit={(_dx,dy)=>resizeEvent(event,"start",dy)}>
                           <Pressable accessibilityRole="button" accessibilityLabel={labels?.resizeStart?.(event.title)??`Resize start of ${event.title}`}
@@ -306,8 +307,8 @@ export function Scheduler({
                             {...{className:"h-full w-full items-center justify-center bg-transparent"}}>
                             <Text {...{className:"text-xs text-text-muted"}}>━━━━</Text>
                           </Pressable>
-                        </SchedulerEventDrag>
-                        <SchedulerEventDrag top={Math.max(0,top+height-handleHeight/2)} height={handleHeight} left={left} width={width}
+                        </Drag>
+                        <Drag top={Math.max(0,top+height-handleHeight/2)} height={handleHeight} left={left} width={width}
                           snapX={0} snapY={snapPx} enabled={canResize}
                           onCommit={(_dx,dy)=>resizeEvent(event,"end",dy)}>
                           <Pressable accessibilityRole="button" accessibilityLabel={labels?.resizeEnd?.(event.title)??`Resize end of ${event.title}`}
@@ -318,7 +319,7 @@ export function Scheduler({
                             {...{className:"h-full w-full items-center justify-center bg-transparent"}}>
                             <Text {...{className:"text-xs text-text-muted"}}>━━━━</Text>
                           </Pressable>
-                        </SchedulerEventDrag>
+                        </Drag>
                       </>:null}
                     </View>;
                   })}

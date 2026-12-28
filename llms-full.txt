@@ -3300,7 +3300,6 @@ export default function Example() {
 Accessibility:
 - Provide a meaningful accessible name for interactive content. Preserve focus order, text scaling and reduced-motion preferences.
 - The platform table records measured support, not screen-reader speech or physical input acceptance.
-- Source-declared roles: button, status. Verify the active role, name and value in the mounted host; source inspection is not assistive-technology output.
 
 ## SortableList (@nyc-tron/ui/components/data/SortableList)
 
@@ -4051,6 +4050,7 @@ Props:
 - `action?: ToastAction | undefined`
 - `actionClassName?: string | undefined`
 - `className?: string | undefined`
+- `countdown?: React.ReactNode`
 - `description?: string | undefined`
 - `descriptionClassName?: string | undefined`
 - `dismissLabel?: string | undefined`
@@ -5736,6 +5736,7 @@ Props:
 - `open: boolean` (required)
 - `overlayClassName?: string | undefined`
 - `ref?: React.Ref<any> | undefined`
+- `returnFocusRef?: any`
 - `size?: DialogSize | undefined`
 - `testID?: string | undefined`
 - `title: string` (required)
@@ -5969,6 +5970,7 @@ Props:
 - `overlayClassName?: string | undefined`
 - `reduceMotion?: boolean | undefined`
 - `ref?: React.Ref<any> | undefined`
+- `returnFocusRef?: any`
 - `role?: "dialog" | "alertdialog" | undefined`
 - `safeAreaInsets?: DialogInsets | undefined`
 - `showCloseButton?: boolean | undefined`
@@ -6197,6 +6199,7 @@ Props:
 - `onOpenChange?: ((open: boolean) => void) | undefined`
 - `open?: boolean | undefined`
 - `ref?: React.Ref<any> | undefined`
+- `returnFocusRef?: any`
 - `snapLabel?: string | undefined`
 - `snapPoints?: readonly SheetSnapPoint[] | undefined`
 - `style?: any`

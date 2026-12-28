@@ -14,7 +14,7 @@
   "inputs": [
     {
       "path": "docs/library/components.json",
-      "sha256": "b8602a5d2eed892569ed53417c4e744e060858e0f31f30c7fa7337ec55a2f363"
+      "sha256": "bd1265c0c669f7b1276fbad14b325bfbf3ced2f9c8d8ad6b5d05995ff266a993"
     }
   ],
   "ownerConfirmation": "confirmed",
@@ -11893,7 +11893,7 @@
           "required": false
         }
       ],
-      "propsFrom": "./dist/components/data/Scheduler.d.ts",
+      "propsFrom": "./dist/components/data/Scheduler.web.d.ts",
       "inheritedProps": {
         "count": 0,
         "from": [],
@@ -11901,7 +11901,7 @@
       },
       "otherContracts": [],
       "signatures": [
-        "export declare function Scheduler({ day, now, view, focusedResourceId, resourceFilter, hourHeight, slotMinutes, minimumColumnWidth, timeGutterWidth, selectedEventId, editable, allowResourceMove, allowResize, showCurrentTime, availability, labels, onViewChange, onEventSelect, onEventMove, onEventResize, onEmptySlotPress, renderEvent, renderResourceHeader, className, testID, }: SchedulerProps): import(\"react\").JSX.Element;"
+        "export declare function Scheduler(props: SchedulerProps): import(\"react\").JSX.Element;"
       ],
       "example": {
         "status": "platform example; runtime verification pending",
@@ -11910,11 +11910,10 @@
       },
       "accessibility": [
         "Provide a meaningful accessible name for interactive content. Preserve focus order, text scaling and reduced-motion preferences.",
-        "The platform table records measured support, not screen-reader speech or physical input acceptance.",
-        "Source-declared roles: button, status. Verify the active role, name and value in the mounted host; source inspection is not assistive-technology output."
+        "The platform table records measured support, not screen-reader speech or physical input acceptance."
       ],
       "declarationIdentities": [
-        "@nyc-tron/ui/dist/components/data/Scheduler.d.ts#Scheduler"
+        "@nyc-tron/ui/dist/components/data/Scheduler.web.d.ts#Scheduler"
       ]
     },
     {
@@ -13730,6 +13729,11 @@
           "required": false
         },
         {
+          "name": "countdown",
+          "type": "React.ReactNode",
+          "required": false
+        },
+        {
           "name": "description",
           "type": "string | undefined",
           "required": false
@@ -13797,7 +13801,7 @@
       },
       "otherContracts": [],
       "signatures": [
-        "export declare function Toast({ ref, tone, title, description, action, onDismiss, dismissLabel, live, icon, className, titleClassName, descriptionClassName, actionClassName, unstyled, ...rest }: ToastProps): import(\"react\").JSX.Element;"
+        "export declare function Toast({ ref, tone, title, description, action, countdown, onDismiss, dismissLabel, live, icon, className, titleClassName, descriptionClassName, actionClassName, unstyled, ...rest }: ToastProps): import(\"react\").JSX.Element;"
       ],
       "example": {
         "status": "platform example; runtime verification pending",
@@ -21114,6 +21118,11 @@
           "required": false
         },
         {
+          "name": "returnFocusRef",
+          "type": "any",
+          "required": false
+        },
+        {
           "name": "size",
           "type": "DialogSize | undefined",
           "required": false
@@ -21152,7 +21161,7 @@
       },
       "otherContracts": [],
       "signatures": [
-        "export declare function AlertDialog({ ref, open, onOpenChange, title, description, children, confirmLabel, cancelLabel, onConfirm, onCancel, tone, busy, closeOnConfirm, dismissible, closeOnBackdrop, size, testID, className, overlayClassName, contentClassName, titleClassName, descriptionClassName, footerClassName, unstyled, colorScheme, }: AlertDialogProps): import(\"react\").JSX.Element;"
+        "export declare function AlertDialog({ ref, open, onOpenChange, returnFocusRef, title, description, children, confirmLabel, cancelLabel, onConfirm, onCancel, tone, busy, closeOnConfirm, dismissible, closeOnBackdrop, size, testID, className, overlayClassName, contentClassName, titleClassName, descriptionClassName, footerClassName, unstyled, colorScheme, }: AlertDialogProps): import(\"react\").JSX.Element;"
       ],
       "example": {
         "status": "platform example; runtime verification pending",
@@ -21735,6 +21744,11 @@
           "required": false
         },
         {
+          "name": "returnFocusRef",
+          "type": "any",
+          "required": false
+        },
+        {
           "name": "role",
           "type": "\"dialog\" | \"alertdialog\" | undefined",
           "required": false
@@ -21783,7 +21797,7 @@
       },
       "otherContracts": [],
       "signatures": [
-        "export declare function Dialog({ ref, open, onOpenChange, title, accessibilityLabel, showCloseButton, closeButtonLabel, description, children, footer, dismissible, closeOnBackdrop, busy, size, initialFocusRef, onDismiss, safeAreaInsets, reduceMotion, backdropLabel, role, testID, className, overlayClassName, contentClassName, titleClassName, descriptionClassName, bodyClassName, footerClassName, unstyled, colorScheme: _colorScheme, }: DialogProps): import(\"react\").JSX.Element;"
+        "export declare function Dialog({ ref, open, onOpenChange, title, accessibilityLabel, showCloseButton, closeButtonLabel, description, children, footer, dismissible, closeOnBackdrop, busy, size, initialFocusRef, returnFocusRef, onDismiss, safeAreaInsets, reduceMotion, backdropLabel, role, testID, className, overlayClassName, contentClassName, titleClassName, descriptionClassName, bodyClassName, footerClassName, unstyled, colorScheme: _colorScheme, }: DialogProps): import(\"react\").JSX.Element;"
       ],
       "example": {
         "status": "platform example; runtime verification pending",
@@ -22252,6 +22266,11 @@
         {
           "name": "ref",
           "type": "React.Ref<any> | undefined",
+          "required": false
+        },
+        {
+          "name": "returnFocusRef",
+          "type": "any",
           "required": false
         },
         {
