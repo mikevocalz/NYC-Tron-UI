@@ -1,12 +1,12 @@
 {
   "schemaVersion": 1,
   "sourceCommit": "6c944e66dfe7686324aa7fca9bd95ad0db1db5ff",
-  "exportProposalSha256": "7b8caa9dff9ff9f471681cc4d26316a9014aa59c5cdcce1833c94128c553c4ec",
+  "exportProposalSha256": "85ca5118b905165ce47deba200032c9270b33018446d1371de7c9ca6bb3436d3",
   "summary": {
-    "exports": 217,
+    "exports": 218,
     "complete": 0,
-    "open": 217,
-    "openChecks": 2491
+    "open": 218,
+    "openChecks": 2503
   },
   "components": [
     {
@@ -7796,6 +7796,66 @@
           "evidence": [
             "docs/library/evidence.json"
           ]
+        }
+      }
+    },
+    {
+      "id": "@nyc-tron/ui/components/data/FilterBar#ToggleChip",
+      "status": "open",
+      "checks": {
+        "platforms": {
+          "status": "open",
+          "reason": "One shared source for web, native and the Qt hosts; run it on iOS, Android, web and QNX before claiming support."
+        },
+        "api": {
+          "status": "open",
+          "reason": "Review the controlled selected/onSelectedChange contract with a consuming filter row."
+        },
+        "states": {
+          "status": "open",
+          "reason": "Assert unselected, selected, disabled and pressed states in a mounted host; the render test checks props only."
+        },
+        "sizesAndVariants": {
+          "status": "open",
+          "reason": "Measure the 44pt minimum target and label wrapping with large text."
+        },
+        "theming": {
+          "status": "open",
+          "reason": "Measure primary-fill and on-primary contrast in light, dark and high contrast."
+        },
+        "accessibility": {
+          "status": "open",
+          "reason": "Verify the toggle button role, pressed or checked state and name with VoiceOver, TalkBack and a browser screen reader.",
+          "evidence": [
+            "packages/ui/tests/render/toggle-chip.render.test.mjs"
+          ]
+        },
+        "composition": {
+          "status": "open",
+          "reason": "Check a named group of chips inside a horizontal scroll container."
+        },
+        "spatial": {
+          "status": "open",
+          "reason": "No run under a v2 spatial provider."
+        },
+        "tests": {
+          "status": "open",
+          "reason": "Mocked-render test covers role, state, key toggling and the blank-label error; no mounted host run.",
+          "evidence": [
+            "packages/ui/tests/render/toggle-chip.render.test.mjs"
+          ]
+        },
+        "docs": {
+          "status": "open",
+          "reason": "Collect the published documentation verification receipt for this export."
+        },
+        "kitchenSink": {
+          "status": "open",
+          "reason": "Add a filter row fixture and capture its interaction results."
+        },
+        "evidence": {
+          "status": "open",
+          "reason": "Collect platform-specific evidence for this preview export."
         }
       }
     },
