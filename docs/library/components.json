@@ -50,7 +50,7 @@
   "inputs": [
     {
       "path": "docs/api-signatures.json",
-      "sha256": "b45f117380685157316e2a9106bd62d9bbee8bc9d52cfccce62910f6fe074308"
+      "sha256": "e70fff08b23b75da8296b239f784161fffb06b4524ca9b49c5dd9da4dabdb117"
     },
     {
       "path": "docs/api-signatures-windows.json",
@@ -71,7 +71,7 @@
   ],
   "summary": {
     "packageCount": 21,
-    "publicSymbolExportCount": 1885,
+    "publicSymbolExportCount": 1887,
     "componentCount": 214,
     "declarationIdentityCount": 193,
     "proposedStable": 10,
@@ -19935,6 +19935,13 @@
       ]
     },
     {
+      "declarationIdentity": "@nyc-tron/ui/dist/components/gestures/drag-transport.d.ts#AbsoluteTouchPoint",
+      "reason": "type-only declaration",
+      "exports": [
+        "@nyc-tron/ui/components/gestures/drag-transport#AbsoluteTouchPoint"
+      ]
+    },
+    {
       "declarationIdentity": "@nyc-tron/ui/dist/components/gestures/drag-transport.d.ts#DragPoint",
       "reason": "type-only declaration",
       "exports": [
@@ -19961,6 +19968,13 @@
       "reason": "type-only declaration",
       "exports": [
         "@nyc-tron/ui/components/gestures/drag-transport#KeyEventLike"
+      ]
+    },
+    {
+      "declarationIdentity": "@nyc-tron/ui/dist/components/gestures/drag-transport.d.ts#dragPointFromTouch",
+      "reason": "callable model/helper with a non-React return type",
+      "exports": [
+        "@nyc-tron/ui/components/gestures/drag-transport#dragPointFromTouch"
       ]
     },
     {
