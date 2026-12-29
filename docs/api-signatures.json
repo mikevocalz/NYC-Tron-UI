@@ -5633,6 +5633,9 @@
             "default": "./dist/components/gestures/drag-transport.js"
           },
           "symbols": {
+            "AbsoluteTouchPoint": [
+              "@nyc-tron/ui/dist/components/gestures/drag-transport.d.ts#AbsoluteTouchPoint"
+            ],
             "DragPoint": [
               "@nyc-tron/ui/dist/components/gestures/drag-transport.d.ts#DragPoint"
             ],
@@ -5644,6 +5647,9 @@
             ],
             "KeyEventLike": [
               "@nyc-tron/ui/dist/components/gestures/drag-transport.d.ts#KeyEventLike"
+            ],
+            "dragPointFromTouch": [
+              "@nyc-tron/ui/dist/components/gestures/drag-transport.d.ts#dragPointFromTouch"
             ],
             "keyboardKey": [
               "@nyc-tron/ui/dist/components/gestures/drag-transport.d.ts#keyboardKey"
@@ -16079,6 +16085,12 @@
         "@nyc-tron/ui/dist/components/gestures/drag-controller.d.ts#DragControllerCallbacks"
       ]
     },
+    "@nyc-tron/ui/dist/components/gestures/drag-transport.d.ts#AbsoluteTouchPoint": {
+      "signatures": [
+        "export interface AbsoluteTouchPoint {\n    absoluteX: number;\n    absoluteY: number;\n}"
+      ],
+      "references": []
+    },
     "@nyc-tron/ui/dist/components/gestures/drag-transport.d.ts#DragPoint": {
       "signatures": [
         "export interface DragPoint {\n    x: number;\n    y: number;\n}"
@@ -16108,6 +16120,15 @@
         "export interface KeyEventLike {\n    readonly key?: string;\n    readonly nativeEvent?: {\n        readonly key?: string;\n    };\n}"
       ],
       "references": []
+    },
+    "@nyc-tron/ui/dist/components/gestures/drag-transport.d.ts#dragPointFromTouch": {
+      "signatures": [
+        "export declare function dragPointFromTouch(touch: AbsoluteTouchPoint | undefined, fallback: DragPoint): DragPoint;"
+      ],
+      "references": [
+        "@nyc-tron/ui/dist/components/gestures/drag-transport.d.ts#AbsoluteTouchPoint",
+        "@nyc-tron/ui/dist/components/gestures/drag-transport.d.ts#DragPoint"
+      ]
     },
     "@nyc-tron/ui/dist/components/gestures/drag-transport.d.ts#keyboardKey": {
       "signatures": [
