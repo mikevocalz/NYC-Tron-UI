@@ -14,7 +14,7 @@
   "inputs": [
     {
       "path": "docs/library/components.json",
-      "sha256": "dce7133625a7b5f63eaff1e1030ef700643fbf805292e4b53d42d2284709f3ac"
+      "sha256": "2c369510da5be807ac10a0c6077e2f6c7873768ede9c75ceaebd2b21ff54cb43"
     }
   ],
   "ownerConfirmation": "confirmed",
@@ -11844,6 +11844,16 @@
         {
           "name": "focusedResourceId",
           "type": "string | undefined",
+          "required": false
+        },
+        {
+          "name": "formatHour",
+          "type": "((hour: number) => string) | undefined",
+          "required": false
+        },
+        {
+          "name": "formatTime",
+          "type": "((minuteOfDay: number) => string) | undefined",
           "required": false
         },
         {

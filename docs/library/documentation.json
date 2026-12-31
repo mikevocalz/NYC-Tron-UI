@@ -3,7 +3,7 @@
   "verification": {
     "path": "website/generated/verification.json"
   },
-  "manifestSha256": "dce7133625a7b5f63eaff1e1030ef700643fbf805292e4b53d42d2284709f3ac",
+  "manifestSha256": "2c369510da5be807ac10a0c6077e2f6c7873768ede9c75ceaebd2b21ff54cb43",
   "ownerConfirmation": "confirmed",
   "source": "website/src/App.tsx",
   "componentCount": 224,
@@ -2691,7 +2691,7 @@
       "proposedStability": "preview",
       "example": "website/generated/examples/ui-scheduler-0d2f30a53a.tsx",
       "pageSha256": "bac5cd0cc9c533e8eb6e3fa96ea481403ae8e42c693b527a6351669bb817720f",
-      "dataSha256": "f8b942d7f14cd4c40fa9f6036fa5ce00f880d716a5bbaa9d6d3c72ace3375f71",
+      "dataSha256": "9be045b34bcdc625866e2f0d81dc7faca342c5b039467c4daf4f97edadf826dd",
       "pageSourceSha256": "36fe6aba121293cf1e714efb235a8585d9d6db4371ec662474ec609bb8cf297b",
       "exampleSha256": "fd4ab9660071fdcc4df443636c24be9a08791b11261b01c33f81ad4aeec21e48",
       "exampleStatus": "platform example; runtime verification pending",

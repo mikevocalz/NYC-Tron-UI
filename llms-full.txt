@@ -3260,6 +3260,8 @@ Props:
 - `day: SchedulerDay` (required)
 - `editable?: boolean | undefined`
 - `focusedResourceId?: string | undefined`
+- `formatHour?: ((hour: number) => string) | undefined`
+- `formatTime?: ((minuteOfDay: number) => string) | undefined`
 - `hourHeight?: number | undefined`
 - `labels?: SchedulerLabels | undefined`
 - `minimumColumnWidth?: number | undefined`

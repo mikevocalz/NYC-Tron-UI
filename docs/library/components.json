@@ -57,7 +57,7 @@
   "inputs": [
     {
       "path": "docs/api-signatures.json",
-      "sha256": "66e926f84ced39305f845a26c3ee3399982dd6933f2dce0a505b44def98c0f1a"
+      "sha256": "0a149368173eec9f7ca4a2ad7f5ac0896062b09650a24f0caf9a24d34137f6b7"
     },
     {
       "path": "docs/api-signatures-windows.json",
@@ -78,7 +78,7 @@
   ],
   "summary": {
     "packageCount": 21,
-    "publicSymbolExportCount": 2020,
+    "publicSymbolExportCount": 2022,
     "componentCount": 224,
     "declarationIdentityCount": 200,
     "proposedStable": 10,
@@ -24532,6 +24532,20 @@
       "reason": "type-only declaration",
       "exports": [
         "@nyc-tron/ui/components/data/Scheduler#SchedulerSlotSelection"
+      ]
+    },
+    {
+      "declarationIdentity": "@nyc-tron/ui/dist/components/data/Scheduler.shared.d.ts#formatSchedulerHour",
+      "reason": "callable model/helper with a non-React return type",
+      "exports": [
+        "@nyc-tron/ui/components/data/Scheduler#formatSchedulerHour"
+      ]
+    },
+    {
+      "declarationIdentity": "@nyc-tron/ui/dist/components/data/Scheduler.shared.d.ts#formatSchedulerTime",
+      "reason": "callable model/helper with a non-React return type",
+      "exports": [
+        "@nyc-tron/ui/components/data/Scheduler#formatSchedulerTime"
       ]
     },
     {
