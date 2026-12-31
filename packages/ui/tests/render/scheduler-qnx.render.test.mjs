@@ -26,7 +26,7 @@ function sourcePath(target) {
 
 // One render pass: function components are called with hook slots keyed by
 // tree path, host elements are kept as plain objects.
-function harness(condition, { intl }) {
+function harness(condition, { intl, theme = null }) {
   const imports = new Set(), cache = new Map(), frames = new Map();
   let frame = null;
   const slot = () => { const index = frame.cursor++; return [frame.slots, index]; };
@@ -37,10 +37,13 @@ function harness(condition, { intl }) {
       useRef: value => { const [slots, index] = slot(); return slots[index] ??= { current: value }; },
       useMemo: fn => { const [slots, index] = slot(); return slots[index] ??= fn(); },
       useSyncExternalStore: (_subscribe, get) => get(),
+      // useTronTheme reads the nearest provider; `theme` stands in for one.
+      createContext: value => ({ Provider: "Provider", value }),
+      useContext: () => theme && { theme, colorScheme: "light", variables: {} },
     },
     "react/jsx-runtime": { jsx: element, jsxs: element, Fragment: "Fragment" },
     "react-native": new Proxy({
-      Platform: { OS: condition }, View: "View", Text: "Text", Pressable: "Pressable", ScrollView: "ScrollView",
+      Platform: { OS: condition }, StyleSheet: { hairlineWidth: 0.5 }, View: "View", Text: "Text", Pressable: "Pressable", ScrollView: "ScrollView",
       Animated: { View: "Animated.View", ValueXY },
       PanResponder: { create: handlers => ({ panHandlers: handlers }) },
     }, { get: (object, key) => { assert.ok(key in object, `Scheduler used a React Native API the harness does not model: ${String(key)}`); return object[key]; } }),
@@ -181,6 +184,75 @@ test("qnx: with Intl present the same UTC schedule formats identically", () => {
   const { Scheduler } = h.module();
   const day = schedule("UTC", "2026-03-02T00:00:00Z", [lesson("Review", "2026-03-02T08:00:00Z", "2026-03-02T09:15:00Z")]);
   const tree = h.render(Scheduler, { day, now: new Date("2026-03-02T10:00:00Z"), view: "day" });
-  // ICU puts a narrow no-break space before AM/PM; the fallback uses a plain space.
-  assert.deepEqual(eventLabels(tree).map(label => label.replace(/\u202f/g, " ")), ["Review, 8:00 AM to 9:15 AM"]);
+  assert.deepEqual(eventLabels(tree), ["Review, 8:00 AM to 9:15 AM"]);
+});
+
+// A theme no stock preset uses, so every value seen below must come from it.
+const theme = {
+  colors: {
+    primary: "#a01070", onPrimary: "#fff1f8", surfaceRaised: "#10203a", surfaceSunken: "#0a1426",
+    border: "#3d5a80", text: "#f4f1de", textMuted: "#98c1d9", focus: "#ee6c4d", accent: "#e0fbfc",
+    danger: "#ff3366", success: "#2ec4b6",
+  },
+  shape: { controlRadius: 3, cardRadius: 11, borderWidth: 2 },
+  density: "touch", motion: { fastMs: 90, standardMs: 180 },
+};
+const flat = style => Object.assign({}, ...[style].flat(Infinity).filter(Boolean));
+
+test("qnx: gutter labels, grid lines, the now line and event blocks take their colours from the theme", () => {
+  const h = harness("qnx", { intl: false, theme });
+  const { Scheduler } = h.module();
+  const day = schedule("UTC", "2026-03-02T00:00:00Z", [lesson("Review", "2026-03-02T08:00:00Z", "2026-03-02T09:15:00Z")]);
+  const tree = h.render(Scheduler, { day, now: new Date("2026-03-02T10:00:00Z"), view: "day", selectedEventId: null });
+  const label = all(tree, node => node.type === "Text" && node.props.children === "8AM")[0];
+  assert.equal(flat(label.props.style).color, theme.colors.textMuted);
+  const rules = all(tree, node => node.type === "View" && flat(node.props.style).position === "absolute" && flat(node.props.style).height === theme.shape.borderWidth);
+  assert.ok(rules.length >= 5, "one rule per hour, as tall as the theme's border width");
+  for (const rule of rules) assert.equal(flat(rule.props.style).backgroundColor, theme.colors.border);
+  const now = all(tree, node => node.type === "View" && flat(node.props.style).zIndex === 20)[0];
+  assert.equal(flat(now.props.style).backgroundColor, theme.colors.accent);
+  assert.equal(flat(now.props.style).height, theme.shape.borderWidth * 2);
+  const block = all(tree, node => node.type === "Pressable" && /^Review, /.test(node.props.accessibilityLabel ?? ""))[0];
+  const style = flat(block.props.style);
+  assert.deepEqual([style.backgroundColor, style.borderColor, style.borderWidth, style.borderRadius],
+    [theme.colors.surfaceRaised, theme.colors.border, theme.shape.borderWidth, theme.shape.controlRadius]);
+  const title = all(block, node => node.type === "Text" && node.props.children === "Review")[0];
+  assert.equal(flat(title.props.style).color, theme.colors.text);
+  const range = all(block, node => node.type === "Text" && /AM/.test([node.props.children].flat().join("")))[0];
+  assert.equal(flat(range.props.style).color, theme.colors.textMuted);
+
+  const selected = h.render(Scheduler, { day, now: new Date("2026-03-02T10:00:00Z"), view: "day", selectedEventId: "Review" });
+  const on = flat(all(selected, node => node.type === "Pressable" && /^Review, /.test(node.props.accessibilityLabel ?? ""))[0].props.style);
+  assert.deepEqual([on.backgroundColor, on.borderColor], [theme.colors.surfaceSunken, theme.colors.primary]);
+});
+
+test("qnx: without a theme provider no inline colour is set and the theme classes apply", () => {
+  const h = harness("qnx", { intl: false });
+  const { Scheduler } = h.module();
+  const day = schedule("UTC", "2026-03-02T00:00:00Z", [lesson("Review", "2026-03-02T08:00:00Z", "2026-03-02T09:15:00Z")]);
+  const tree = h.render(Scheduler, { day, now: new Date("2026-03-02T10:00:00Z"), view: "day" });
+  const colored = all(tree, node => { const style = flat(node.props.style); return "color" in style || "backgroundColor" in style || "borderColor" in style; });
+  assert.deepEqual(colored, []);
+  const label = all(tree, node => node.type === "Text" && node.props.children === "8AM")[0];
+  assert.match(label.props.className, /text-text-muted/);
+});
+
+test("qnx: formatHour and formatTime replace every hour label and event time", () => {
+  const h = harness("qnx", { intl: false });
+  const { Scheduler, formatSchedulerHour, formatSchedulerTime } = h.module();
+  assert.equal(formatSchedulerHour(15), "3PM");
+  assert.equal(formatSchedulerTime(570), "9:30 AM");
+  const pad = n => String(n).padStart(2, "0");
+  const formatHour = hour => `${pad(hour)}:00`;
+  const formatTime = minute => `${pad(Math.floor(minute / 60))}:${pad(minute % 60)}`;
+  const day = { ...schedule("UTC", "2026-03-02T00:00:00Z", [lesson("Review", "2026-03-02T09:30:00Z", "2026-03-02T15:00:00Z")]), startHour: 8, endHour: 16 };
+  const tree = h.render(Scheduler, { day, now: new Date("2026-03-02T10:00:00Z"), view: "day", formatHour, formatTime, onEmptySlotPress: () => {} });
+  const shown = texts(tree);
+  for (const label of ["08:00", "09:00", "15:00", "16:00"]) assert.ok(shown.includes(label), label);
+  assert.equal(shown.some(text => /AM|PM/.test(text)), false, "no 12-hour text is left");
+  assert.deepEqual(eventLabels(tree), ["Review, 09:30 to 15:00"]);
+  assert.ok(shown.includes("09:30 – 15:00"));
+  const slot = all(tree, node => node.type === "Pressable" && /^Create event/.test(node.props.accessibilityLabel ?? ""))
+    .map(node => node.props.accessibilityLabel);
+  assert.ok(slot.includes("Create event for Room A at 15:00"));
 });

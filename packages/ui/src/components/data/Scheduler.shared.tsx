@@ -1,14 +1,16 @@
 import { type ComponentType, type ReactNode } from "react";
-import { Platform, Pressable, ScrollView, Text, View, type LayoutChangeEvent } from "react-native";
+import { Platform, Pressable, ScrollView, StyleSheet, Text, View, type LayoutChangeEvent } from "react-native";
+import type { TronTheme } from "@nyc-tron/core/theme";
 import { joinClasses } from "../styles.ts";
 import { useLocalStore } from "../useLocalStore.ts";
 import { accessibilityStateForRole } from "../web-aria-state.ts";
+import { useTronTheme } from "../theme/theme-context.ts";
 import type {SchedulerEventDragProps} from "./SchedulerEventDrag.types.ts";
 import {
   assignSchedulerLanes, columnsForSchedulerView, columnIdForSchedulerEvent,
-  currentTimeOffset, eventRect, eventsForSchedulerView, hasIntlDateTimeFormat, proposeScheduleMove,
+  currentTimeOffset, eventRect, eventsForSchedulerView, proposeScheduleMove,
   proposeScheduleResize, resolveSchedulerColumns, schedulerDayKey, schedulerGridHeight,
-  schedulerHourRules, SCHEDULER_LOCAL_TIME_ZONE, zonedMinutesOfDay, type SchedulerDay, type SchedulerEvent,
+  schedulerHourRules, zonedMinutesOfDay, type SchedulerDay, type SchedulerEvent,
   type SchedulerResizeEdge, type SchedulerResource, type SchedulerView,
 } from "./scheduler-model.ts";
 
@@ -75,6 +77,19 @@ export interface SchedulerProps {
   onEventResize?: (event: SchedulerEvent, proposal: SchedulerEvent, edge: SchedulerResizeEdge) => void;
   /** The host resolves the wall-clock slot into its own booking/instant model. */
   onEmptySlotPress?: (slot: SchedulerSlotSelection) => void;
+  /**
+   * Label for an hour rule in the time gutter and in the empty-slot button's
+   * accessible name. Receives 0-24.
+   * @default 12-hour labels such as "9AM" and "3PM"
+   */
+  formatHour?: (hour: number) => string;
+  /**
+   * Every time the Scheduler draws for an event: the block's time range and
+   * its accessible name. Receives minutes since midnight in the schedule's
+   * zone (`zonedMinutesOfDay`, which also works on Hermes without Intl).
+   * @default 12-hour times such as "9:30 AM"
+   */
+  formatTime?: (minuteOfDay: number) => string;
   renderEvent?: (event: SchedulerEvent, selected: boolean) => ReactNode;
   renderResourceHeader?: (resource: SchedulerResource) => ReactNode;
   className?: string;
@@ -82,32 +97,56 @@ export interface SchedulerProps {
 }
 
 interface SchedulerLocalState { width: number }
-const TIME_LABEL_TAIL = 24;
 const DEFAULT_HOUR_HEIGHT = 64;
 const DEFAULT_COLUMN_WIDTH = 184;
 const DEFAULT_GUTTER_WIDTH = 64;
 
-function formatHourLabel(hour:number):string {
-  const suffix=hour<12?"AM":"PM";
+/** The default `formatHour`: "12AM", "9AM", "3PM". */
+export function formatSchedulerHour(hour:number):string {
+  const suffix=hour<12||hour===24?"AM":"PM";
   const normalized=hour%12===0?12:hour%12;
   return `${normalized}${suffix}`;
 }
-/**
- * "9:30 AM" in the schedule zone. Without Intl (Hermes built without it on
- * react-native-qnx) the wall clock comes from zonedMinutesOfDay: UTC for
- * "UTC", the device zone otherwise.
- */
-function formatTime(instant:Date,timeZone:string):string {
-  if(hasIntlDateTimeFormat()){
-    return new Intl.DateTimeFormat("en-US",{
-      timeZone:timeZone===SCHEDULER_LOCAL_TIME_ZONE?undefined:timeZone,hour:"numeric",minute:"2-digit",
-    }).format(instant);
-  }
-  const minutes=zonedMinutesOfDay(instant,timeZone);
-  const hour=Math.floor(minutes/60);
+/** The default `formatTime`: "9:30 AM" for 570, "12:00 PM" for 720. */
+export function formatSchedulerTime(minuteOfDay:number):string {
+  const hour=Math.floor(minuteOfDay/60)%24;
   const normalized=hour%12===0?12:hour%12;
-  return `${normalized}:${String(minutes%60).padStart(2,"0")} ${hour<12?"AM":"PM"}`;
+  return `${normalized}:${String(Math.round(minuteOfDay)%60).padStart(2,"0")} ${hour<12?"AM":"PM"}`;
 }
+
+/**
+ * Inline colours, radii and border widths from the nearest TronThemeProvider.
+ * Hosts without Uniwind (QNX, Marathon) ignore className, so these are what
+ * paint the schedule there. Without a provider every entry is empty and the
+ * className tokens, which read the app's theme CSS variables, apply.
+ */
+function schedulerThemeStyles(theme:TronTheme|undefined){
+  if(!theme)return {
+    line:StyleSheet.hairlineWidth, label:{}, rule:{}, now:{}, frame:{}, toolbar:{}, empty:{}, segment:{}, segmentOn:{},
+    event:{}, eventOn:{}, title:{}, muted:{}, conflict:{}, tone:()=>({}),
+  };
+  const c=theme.colors, line=theme.shape.borderWidth;
+  const tones={available:c.success??c.primary,blocked:c.accent??c.primary,busy:c.surfaceSunken,unavailable:c.danger??c.textMuted};
+  return {
+    line,
+    label:{color:c.textMuted},
+    rule:{backgroundColor:c.border},
+    now:{backgroundColor:c.accent??c.primary},
+    frame:{backgroundColor:c.surfaceRaised,borderColor:c.border,borderWidth:line,borderRadius:theme.shape.cardRadius},
+    toolbar:{backgroundColor:c.surfaceRaised,borderColor:c.border,borderWidth:line,borderRadius:theme.shape.controlRadius},
+    empty:{borderColor:c.border,borderWidth:line,borderRadius:theme.shape.cardRadius},
+    segment:{borderRadius:theme.shape.controlRadius},
+    segmentOn:{backgroundColor:c.surfaceSunken},
+    event:{backgroundColor:c.surfaceRaised,borderColor:c.border,borderWidth:line,borderRadius:theme.shape.controlRadius},
+    eventOn:{backgroundColor:c.surfaceSunken,borderColor:c.primary},
+    title:{color:c.text},
+    muted:{color:c.textMuted},
+    conflict:{color:c.danger??c.text},
+    // Availability is a tint: the tone at a tenth of its strength.
+    tone:(status:SchedulerAvailability["status"])=>({backgroundColor:tones[status],opacity:status==="busy"?1:0.1}),
+  };
+}
+
 function keyFromEvent(event:{key?:string;nativeEvent?:{key?:string}}):string|undefined {
   return event.key??event.nativeEvent?.key;
 }
@@ -126,6 +165,12 @@ function clamp(value:number,min:number,max:number):number {
  * Responsive sizing is container-first: columns stretch to fill a wide pane,
  * but never shrink below minimumColumnWidth. Narrow panes scroll horizontally
  * instead of crushing resource columns or losing scheduling controls.
+ *
+ * Colours, radii and border widths come from the theme: inside a
+ * `TronThemeProvider` they are set inline from its theme, which is what QNX
+ * and Marathon draw, and elsewhere the className tokens read the app's theme
+ * CSS variables. `formatHour` and `formatTime` replace the 12-hour labels,
+ * for example with a 24-hour clock.
  */
 export function SchedulerBody({
   Drag,
@@ -134,7 +179,8 @@ export function SchedulerBody({
   minimumColumnWidth=DEFAULT_COLUMN_WIDTH, timeGutterWidth=DEFAULT_GUTTER_WIDTH,
   selectedEventId=null, editable=false, allowResourceMove=false, allowResize=true,
   showCurrentTime=true, availability=[], labels, onViewChange, onEventSelect,
-  onEventMove, onEventResize, onEmptySlotPress, renderEvent, renderResourceHeader,
+  onEventMove, onEventResize, onEmptySlotPress, formatHour=formatSchedulerHour,
+  formatTime:formatMinute=formatSchedulerTime, renderEvent, renderResourceHeader,
   className, testID,
 }:SchedulerProps&{Drag:ComponentType<SchedulerEventDragProps>}) {
   if(!Number.isFinite(hourHeight)||hourHeight<32||hourHeight>240||
@@ -165,6 +211,10 @@ export function SchedulerBody({
   const dayKey=schedulerDayKey(day.dayStart,day.timeZone);
   const snapPx=(slotMinutes/60)*hourHeight;
   const web=Platform.OS==="web";
+  const themed=schedulerThemeStyles(useTronTheme()?.theme);
+  const timeOf=(instant:Date)=>formatMinute(zonedMinutesOfDay(instant,day.timeZone));
+  // Resize handles are half an hour tall, centred on the event's edge.
+  const handleHeight=hourHeight/2;
 
   const byColumn=new Map(columns.map(column=>[
     column.id,
@@ -211,23 +261,24 @@ export function SchedulerBody({
 
   return <View onLayout={onLayout} testID={testID} {...{className:joinClasses("w-full min-w-0 flex-1 overflow-hidden gap-3",className)}}>
     <View {...{className:"flex-row flex-wrap items-center justify-between gap-3"}}>
-      <View {...{className:"flex-row items-center gap-1 rounded-control border border-border bg-surface-raised p-1"}}>
+      <View style={themed.toolbar} {...{className:"flex-row items-center gap-1 rounded-control border border-border bg-surface-raised p-1"}}>
         {(["day","week"] as const).map(value=><Pressable key={value}
           accessibilityRole="button" accessibilityState={accessibilityStateForRole("button",{selected:view===value})}
           {...(web?{"aria-pressed":view===value}:{})}
           disabled={!onViewChange||view===value} onPress={()=>onViewChange?.(value)}
-          {...{className:joinClasses("rounded-control px-3 py-2",view===value&&"bg-surface-selected")}}>
-          <Text {...{className:"text-sm font-medium text-text"}}>{value==="day"?(labels?.day??"Day"):(labels?.week??"Week")}</Text>
+          style={[themed.segment,view===value&&themed.segmentOn]}
+          {...{className:joinClasses("rounded-control px-3 py-2",view===value&&"bg-surface-sunken")}}>
+          <Text style={themed.title} {...{className:"text-sm font-medium text-text"}}>{value==="day"?(labels?.day??"Day"):(labels?.week??"Week")}</Text>
         </Pressable>)}
       </View>
-      <Text accessibilityLiveRegion="polite" role="status" {...{className:"text-xs text-text-muted"}}>
+      <Text accessibilityLiveRegion="polite" role="status" style={themed.muted} {...{className:"text-xs text-text-muted"}}>
         {view==="day"?dayKey:"Week view"}
       </Text>
     </View>
 
-    {columns.length===0?<View role="status" {...{className:"flex-1 items-center justify-center rounded-card border border-border p-6"}}>
-      <Text {...{className:"font-medium text-text"}}>No resources to display</Text>
-    </View>:<View {...{className:"min-h-0 flex-1 overflow-hidden rounded-card border border-border bg-surface-raised"}}>
+    {columns.length===0?<View role="status" style={themed.empty} {...{className:"flex-1 items-center justify-center rounded-card border border-border p-6"}}>
+      <Text style={themed.title} {...{className:"font-medium text-text"}}>No resources to display</Text>
+    </View>:<View style={themed.frame} {...{className:"min-h-0 flex-1 overflow-hidden rounded-card border border-border bg-surface-raised"}}>
       <ScrollView horizontal style={{flex:1}} contentContainerStyle={{flexGrow:1}} showsHorizontalScrollIndicator>
         <View style={{width:geometry.contentWidth,flex:1}}>
           {/* On web the hour grid is itself a tab stop, so keyboard users can
@@ -237,14 +288,17 @@ export function SchedulerBody({
             <View style={{width:geometry.contentWidth}} {...{className:"flex-row border-b border-border bg-surface-raised"}}>
               <View style={{width:timeGutterWidth}}/>
               {columns.map(column=><View key={column.id} style={{width:geometry.columnWidth}} {...{className:"flex-row items-center border-s border-border px-3 py-3"}}>
-                {view==="day"&&column.resource&&renderResourceHeader?renderResourceHeader(column.resource):<Text numberOfLines={1} {...{className:"flex-1 text-sm font-semibold text-text"}}>{column.label}</Text>}
+                {view==="day"&&column.resource&&renderResourceHeader?renderResourceHeader(column.resource):<Text numberOfLines={1} style={themed.title} {...{className:"flex-1 text-sm font-semibold text-text"}}>{column.label}</Text>}
               </View>)}
             </View>
-            <View style={{width:geometry.contentWidth,height:gridHeight+TIME_LABEL_TAIL,flexDirection:"row"}}>
+            <View style={{width:geometry.contentWidth,height:gridHeight+hourHeight/2,flexDirection:"row"}}>
               <View style={{width:timeGutterWidth}}>
-                {hours.map((hour,index)=><Text key={hour}
-                  style={{position:"absolute",top:Math.max(0,index*hourHeight-6),right:8}}
-                  {...{className:"text-xs text-text-muted"}}>{formatHourLabel(hour)}</Text>)}
+                {/* Each label is centred on its rule; the first sits below the top edge. */}
+                {hours.map((hour,index)=><View key={hour} pointerEvents="none"
+                  style={{position:"absolute",top:index===0?0:index*hourHeight-hourHeight/2,height:index===0?hourHeight/2:hourHeight,left:0,right:0,justifyContent:index===0?"flex-start":"center"}}
+                  {...{className:"items-end pe-2"}}>
+                  <Text style={themed.label} {...{className:"text-xs text-text-muted"}}>{formatHour(hour)}</Text>
+                </View>)}
               </View>
 
               {columns.map(column=>{
@@ -254,10 +308,10 @@ export function SchedulerBody({
                 const columnEvents=placed;
                 const columnNowOffset=!showCurrentTime?null:(view==="week"&&column.id===todayKey?currentTimeOffset(now,day,hourHeight):currentOffset);
                 return <View key={column.id} style={{width:geometry.columnWidth,height:gridHeight,position:"relative"}} {...{className:"border-s border-border"}}>
-                  {hours.map((hour,index)=><View key={hour} style={{position:"absolute",top:index*hourHeight,left:0,right:0,height:1}} {...{className:"bg-border/50"}}/>)}
+                  {hours.map((hour,index)=><View key={hour} style={[{position:"absolute",top:index*hourHeight,left:0,right:0,height:themed.line},themed.rule]} {...{className:"bg-border"}}/>)}
                   {onEmptySlotPress?hours.slice(0,-1).map(hour=><Pressable key={hour}
                     accessibilityRole="button"
-                    accessibilityLabel={labels?.emptySlot?.(column.label,formatHourLabel(hour))??`Create event for ${column.label} at ${formatHourLabel(hour)}`}
+                    accessibilityLabel={labels?.emptySlot?.(column.label,formatHour(hour))??`Create event for ${column.label} at ${formatHour(hour)}`}
                     onPress={()=>onEmptySlotPress({resourceId:columnResourceId,dateKey:columnDateKey,startMinute:hour*60,endMinute:Math.min(hour*60+slotMinutes,day.endHour*60),timeZone:day.timeZone})}
                     style={{position:"absolute",top:(hour-day.startHour)*hourHeight,height:hourHeight,left:0,right:0,zIndex:0}}
                     {...{className:"bg-transparent"}}/>):null}
@@ -269,8 +323,8 @@ export function SchedulerBody({
                     const top=((startMinute-day.startHour*60)/60)*hourHeight;
                     const height=((endMinute-startMinute)/60)*hourHeight;
                     return <View key={`${item.resourceId}-${item.dateKey}-${index}`} pointerEvents="none"
-                      style={{position:"absolute",top,height,left:0,right:0,zIndex:1}}
-                      {...{className:item.status==="available"?"bg-success/10":item.status==="blocked"?"bg-warning/10":item.status==="busy"?"bg-surface-sunken":"bg-danger/10"}}/>;
+                      style={[{position:"absolute",top,height,left:0,right:0,zIndex:1},themed.tone(item.status)]}
+                      {...{className:item.status==="available"?"bg-success/10":item.status==="blocked"?"bg-accent/10":item.status==="busy"?"bg-surface-sunken":"bg-danger/10"}}/>;
                   })}
 
                   {columnEvents.map(placement=>{
@@ -285,13 +339,12 @@ export function SchedulerBody({
                     const selected=event.id===selectedEventId;
                     const canMove=editable&&!event.disabled&&event.movable!==false&&!!onEventMove;
                     const canResize=editable&&!event.disabled&&event.resizable!==false&&allowResize&&!!onEventResize;
-                    const handleHeight=32;
                     return <View key={event.id} pointerEvents="box-none">
                       <Drag top={top} height={height} left={left} width={width}
                         snapX={view==="day"&&allowResourceMove?geometry.columnWidth:0} snapY={snapPx} enabled={canMove} horizontalEnabled={view==="day"&&allowResourceMove}
                         onCommit={(dx,dy)=>moveEvent(event,dx,dy)}>
                         <Pressable accessibilityRole="button"
-                          accessibilityLabel={`${event.title}, ${formatTime(event.start,day.timeZone)} to ${formatTime(event.end,day.timeZone)}`}
+                          accessibilityLabel={`${event.title}, ${timeOf(event.start)} to ${timeOf(event.end)}`}
                           accessibilityState={accessibilityStateForRole("button",{selected,disabled:!onEventSelect})}
                           {...(web?{"aria-pressed":selected}:{})}
                           accessibilityActions={[{name:"increment",label:"Move later"},{name:"decrement",label:"Move earlier"},{name:"expand",label:"Extend event"},{name:"collapse",label:"Shorten event"}]}
@@ -305,15 +358,15 @@ export function SchedulerBody({
                           }}
                           disabled={!onEventSelect}
                           onPress={()=>onEventSelect?.(event)}
-                          style={{flex:1,minWidth:0}}
-                          {...{className:joinClasses("overflow-hidden rounded-control border border-border bg-surface-raised p-2",selected&&"border-accent bg-surface-selected")}}>
+                          style={[{flex:1,minWidth:0},themed.event,selected&&themed.eventOn]}
+                          {...{className:joinClasses("overflow-hidden rounded-control border border-border bg-surface-raised p-2",selected&&"border-primary bg-surface-sunken")}}>
                           {renderEvent?renderEvent(event,selected):<>
-                            <Text numberOfLines={2} {...{className:"text-xs font-semibold text-text"}}>{event.title}</Text>
-                            {height>40?<Text numberOfLines={1} {...{className:"text-xs text-text-muted"}}>{formatTime(event.start,day.timeZone)} – {formatTime(event.end,day.timeZone)}</Text>:null}
-                            {event.kind?<Text numberOfLines={1} {...{className:"text-xs text-text-muted"}}>{event.kind}</Text>:null}
-                            {event.status?<Text numberOfLines={1} {...{className:"text-xs text-text-muted"}}>{event.status}</Text>:null}
-                            {event.recurrenceLabel?<Text numberOfLines={1} {...{className:"text-xs text-text-muted"}}>{event.recurrenceLabel}</Text>:null}
-                            {event.conflict?<Text numberOfLines={1} {...{className:"text-xs text-danger"}}>Conflict</Text>:null}
+                            <Text numberOfLines={2} style={themed.title} {...{className:"text-xs font-semibold text-text"}}>{event.title}</Text>
+                            {height>hourHeight*0.625?<Text numberOfLines={1} style={themed.muted} {...{className:"text-xs text-text-muted"}}>{timeOf(event.start)} – {timeOf(event.end)}</Text>:null}
+                            {event.kind?<Text numberOfLines={1} style={themed.muted} {...{className:"text-xs text-text-muted"}}>{event.kind}</Text>:null}
+                            {event.status?<Text numberOfLines={1} style={themed.muted} {...{className:"text-xs text-text-muted"}}>{event.status}</Text>:null}
+                            {event.recurrenceLabel?<Text numberOfLines={1} style={themed.muted} {...{className:"text-xs text-text-muted"}}>{event.recurrenceLabel}</Text>:null}
+                            {event.conflict?<Text numberOfLines={1} style={themed.conflict} {...{className:"text-xs text-danger"}}>Conflict</Text>:null}
                           </>}
                         </Pressable>
                       </Drag>
@@ -328,7 +381,7 @@ export function SchedulerBody({
                             onKeyDown={keyEvent=>{const key=keyFromEvent(keyEvent as unknown as {key?:string;nativeEvent?:{key?:string}});if(key==="ArrowUp")nudgeResize(event,"start",-slotMinutes);if(key==="ArrowDown")nudgeResize(event,"start",slotMinutes);}}
                             onPress={()=>nudgeResize(event,"start",-slotMinutes)}
                             {...{className:"h-full w-full items-center justify-center bg-transparent"}}>
-                            <Text {...{className:"text-xs text-text-muted"}}>━━━━</Text>
+                            <Text style={themed.muted} {...{className:"text-xs text-text-muted"}}>━━━━</Text>
                           </Pressable>
                         </Drag>
                         <Drag top={Math.max(0,top+height-handleHeight/2)} height={handleHeight} left={left} width={width}
@@ -340,14 +393,14 @@ export function SchedulerBody({
                             onKeyDown={keyEvent=>{const key=keyFromEvent(keyEvent as unknown as {key?:string;nativeEvent?:{key?:string}});if(key==="ArrowUp")nudgeResize(event,"end",-slotMinutes);if(key==="ArrowDown")nudgeResize(event,"end",slotMinutes);}}
                             onPress={()=>nudgeResize(event,"end",slotMinutes)}
                             {...{className:"h-full w-full items-center justify-center bg-transparent"}}>
-                            <Text {...{className:"text-xs text-text-muted"}}>━━━━</Text>
+                            <Text style={themed.muted} {...{className:"text-xs text-text-muted"}}>━━━━</Text>
                           </Pressable>
                         </Drag>
                       </>:null}
                     </View>;
                   })}
 
-                  {columnNowOffset===null?null:<View pointerEvents="none" style={{position:"absolute",top:columnNowOffset,left:0,right:0,height:2,zIndex:20}} {...{className:"bg-accent"}}/>}
+                  {columnNowOffset===null?null:<View pointerEvents="none" style={[{position:"absolute",top:columnNowOffset,left:0,right:0,height:themed.line*2,zIndex:20},themed.now]} {...{className:"bg-accent"}}/>}
                 </View>;
               })}
             </View>
