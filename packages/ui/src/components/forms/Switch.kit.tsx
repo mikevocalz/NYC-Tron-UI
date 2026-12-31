@@ -22,6 +22,12 @@ import type { SwitchProps } from "./Switch.types.ts";
 export type { SwitchProps, SwitchSize } from "./Switch.types.ts";
 
 
+// Key handlers are attached on web and on the Qt hosts (QNX, Marathon), the
+// same hosts Toast and Sheet listen on. Today the Qt host forwards key events
+// to text inputs and native Qt controls, not to plain views, so a QNX app
+// drives this row through a focus scope or by pressing it.
+const keyHost=Platform.OS==="web"||String(Platform.OS)==="qnx"||String(Platform.OS)==="marathon";
+
 // The platform's reduce-motion setting as an external store, read and
 // listened to only while a switch is mounted (RN Web reads prefers-reduced-motion).
 const reducedMotion=createSystemFlag(
@@ -36,7 +42,8 @@ function useReduceMotion():boolean{
 /**
  * On/off control that takes effect immediately (a setting, not a form field
  * waiting for Submit). The whole row, label included, is one 44pt target
- * with the `switch` role and `checked` state. On web Space and Enter toggle.
+ * with the `switch` role and `checked` state. On web, QNX and Marathon Space
+ * and Enter toggle, and a held key toggles once.
  * The thumb's position is set with `marginStart`, so it mirrors in RTL and
  * on/off is shown by position as well as by the track fill.
  *
@@ -76,14 +83,14 @@ export function Switch({
   };
   return (
     <Pressable {...rest} ref={ref}
-      {...(Platform.OS==="web"?{onKeyDown}:{})}
+      {...(keyHost?{onKeyDown}:{})}
       accessibilityRole="switch"
       accessibilityLabel={name}
       accessibilityState={{...rest.accessibilityState,checked:value,disabled}}
       aria-checked={value}
       disabled={disabled}
       // RN Web also presses on the Enter/Space keyup; onKeyDown already toggled.
-      onPress={event=>{if(Platform.OS==="web"&&isKeyboardPress(event))return;toggle();}}
+      onPress={event=>{if(keyHost&&isKeyboardPress(event))return;toggle();}}
       style={[{minHeight:44,minWidth:44},style]}
       {...{className:joinClasses("flex-row items-center",
         styled&&"gap-3 rounded-control focus-visible:ring-2 focus-visible:ring-focus",

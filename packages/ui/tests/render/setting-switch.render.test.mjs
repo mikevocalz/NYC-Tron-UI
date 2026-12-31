@@ -4,29 +4,43 @@ import { readFileSync } from "node:fs";
 import { runInNewContext } from "node:vm";
 import ts from "@typescript/typescript6";
 
-// Loads SettingSwitch with a stub react-native for one Platform.OS, so the
-// key handling can be checked per host without a renderer.
+// Loads SettingSwitch and the kit Switch it renders with a stub react-native
+// for one Platform.OS, so the key handling can be checked per host without a
+// renderer. render() returns the Switch row SettingSwitch produces.
 function loadFor(os) {
   const Pressable = Symbol("Pressable"), Text = Symbol("Text"), View = Symbol("View");
+  const AnimatedValue = class { constructor(v) { this.v = v; } interpolate(c) { return c; } setValue() {} stopAnimation() {} };
   const modules = new Map([
-    ["react-native", { Platform: { OS: os }, Pressable, Text, View }],
+    ["react-native", {
+      Platform: { OS: os }, Pressable, Text, View,
+      AccessibilityInfo: { isReduceMotionEnabled: () => Promise.resolve(false), addEventListener: () => ({ remove() {} }) },
+      Animated: { Value: AnimatedValue, View: Symbol("Animated.View"), timing: () => ({ start() {}, stop() {} }) },
+      Easing: { bezier: () => x => x },
+    }],
+    ["react", {
+      useEffect() {}, useRef: current => ({ current }), useSyncExternalStore: (_subscribe, get) => get(),
+      createContext: value => ({ value }), useContext: context => context.value,
+    }],
     ["react/jsx-runtime", { jsx: (type, props) => ({ type, props }), jsxs: (type, props) => ({ type, props }) }],
   ]);
   const load = url => {
     if (modules.has(url.href)) return modules.get(url.href);
     const exports = {};
+    modules.set(url.href, exports);
     const code = ts.transpileModule(readFileSync(url, "utf8"), {
       compilerOptions: { module: ts.ModuleKind.CommonJS, jsx: ts.JsxEmit.ReactJSX },
     }).outputText;
     runInNewContext(code, { exports, require: id => {
       if (id.startsWith(".")) return load(new URL(id, url));
+      if (id.startsWith("@nyc-tron/core/")) return load(new URL("../../../core/src/" + id.slice(15) + ".ts", import.meta.url));
       assert.ok(modules.has(id), "unexpected runtime dependency: " + id);
       return modules.get(id);
     } }, { filename: url.pathname });
-    modules.set(url.href, exports);
     return exports;
   };
-  return { ...load(new URL("../../src/components/forms/SettingSwitch.tsx", import.meta.url)), Pressable };
+  const { SettingSwitch } = load(new URL("../../src/components/forms/SettingSwitch.tsx", import.meta.url));
+  const render = props => { const out = SettingSwitch(props); return out.type(out.props); };
+  return { SettingSwitch: render, Pressable };
 }
 // Objects built inside the vm context have another realm's prototypes.
 const plain = value => JSON.parse(JSON.stringify(value));
@@ -43,10 +57,11 @@ test("disabled and styled are optional and default to an enabled, styled row", (
   assert.equal(row.props.disabled, false);
   assert.deepEqual(plain(row.props.accessibilityState), { checked: false, disabled: false });
   assert.match(row.props.className, /rounded-control/);
+  assert.equal(row.props.style[0].minHeight, 44);
   assert.equal(row.props.accessibilityLabel, "Grid");
   assert.equal(row.props.onKeyDown, undefined, "iOS delivers no key events to a Pressable");
   const unstyled = SettingSwitch({ label: "Grid", on: true, onChange: () => {}, styled: false });
-  assert.equal(unstyled.props.className, "", "styled false adds no classes");
+  assert.doesNotMatch(unstyled.props.className, /rounded-control/, "styled false adds no recipe classes");
 });
 
 test("a label is required", () => {
@@ -83,5 +98,5 @@ test("a disabled row ignores keys and presses", () => {
   row.props.onKeyDown(key(" "));
   row.props.onPress({ nativeEvent: { type: "press" } });
   assert.deepEqual(seen, []);
-  assert.equal(row.props.style.opacity, 0.5);
+  assert.match(row.props.className, /opacity-50/);
 });
