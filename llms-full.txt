@@ -4411,9 +4411,11 @@ Props:
 - `label: string` (required)
 - `labels?: CalendarMonthGridLabels | undefined`
 - `locale?: string | undefined`
+- `markedDates?: Readonly<Record<string, number>> | undefined`
 - `maximumDate?: string | undefined`
 - `minimumDate?: string | undefined`
 - `onValueChange: (date: string) => void` (required)
+- `onVisibleMonthChange?: ((month: string) => void) | undefined`
 - `testID?: string | undefined`
 - `today?: string | undefined`
 - `value?: string | undefined`
