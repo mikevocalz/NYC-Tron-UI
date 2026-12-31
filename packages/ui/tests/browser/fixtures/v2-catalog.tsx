@@ -3,7 +3,7 @@
 // data-status="rendered" or "failed", so one throwing component cannot hide
 // the others. Values are app-owned and live in one zustand store.
 import { Component, type ReactNode } from "react";
-import { AppRegistry, ScrollView, Text, View } from "react-native";
+import { AppRegistry, Pressable, ScrollView, Text, View } from "react-native";
 import { create } from "zustand";
 import { Card as RootCard, NavigationShell as RootShell, RailLayout as RootRailLayout } from "@nyc-tron/ui";
 import { Card } from "@nyc-tron/ui/components/Card";
@@ -36,6 +36,7 @@ import { Portal, PortalHost, PortalProvider } from "@nyc-tron/ui/components/over
 import { Sheet } from "@nyc-tron/ui/components/overlays/Sheet";
 import { AssetBrowser } from "@nyc-tron/ui/components/shell/AssetBrowser";
 import { FindReplaceContent } from "@nyc-tron/ui/components/shell/FindReplaceContent";
+import { FocusScope, createFocusScope, useFocusItem } from "@nyc-tron/ui/components/shell/FocusScope";
 import { FindReplacePopover } from "@nyc-tron/ui/components/shell/FindReplacePopover";
 import { HistoryPanel } from "@nyc-tron/ui/components/shell/HistoryPanel";
 import { InspectorSearch } from "@nyc-tron/ui/components/shell/InspectorSearch";
@@ -102,6 +103,17 @@ const schedulerDay = {
   }],
 };
 
+// One scope for the catalog's FocusScope entry; arrow keys move between its
+// two items and Enter activates the focused one.
+const focusScope = createFocusScope({ onBack: () => log("scope back") });
+function ScopeItem({ id, label }: { id: string; label: string }) {
+  const { ringClassName, ref } = useFocusItem({ id, onActivate: () => log(`scope ${id}`) });
+  return <Pressable ref={ref as never} accessibilityRole="button" onPress={() => log(`scope ${id}`)}
+    {...{ className: `rounded-control border border-border px-3 py-2 ${ringClassName}` }}>
+    <Text {...{ className: "text-text" }}>{label}</Text>
+  </Pressable>;
+}
+
 // `?only=<id>` renders a single entry, for isolating a failure.
 const ONLY = new URLSearchParams(location.search).get("only");
 class Entry extends Component<{ id: string; children: ReactNode }, { error?: string }> {
@@ -152,6 +164,9 @@ function Catalog() {
     <Entry id="FieldGroup"><FieldGroup title="Account"><FieldSection title="Profile"><Text {...{ className: "text-text" }}>Name and avatar</Text></FieldSection></FieldGroup></Entry>
     <Entry id="TreeGrid"><View style={{ height: 160 }}><TreeGrid label="Files" columns={[{ id: "size", title: "Size" }]}
       nodes={[{ id: "src", label: "src", values: { size: "4 files" }, children: [{ id: "a", label: "app.tsx", values: { size: "2 KB" } }] }]}/></View></Entry>
+    <Entry id="FocusScope"><FocusScope scope={focusScope} style={{ flexDirection: "row", gap: 8 }}>
+      <ScopeItem id="first" label="First stop"/><ScopeItem id="second" label="Second stop"/>
+    </FocusScope></Entry>
     <Entry id="Scheduler"><View style={{ height: 280 }}><Scheduler day={schedulerDay} now={new Date("2026-12-23T14:30:00Z")} view="day"/></View></Entry>
     <Entry id="ProgressBar"><ProgressBar label="Upload" value={40} showValue/><ProgressBar label="Syncing" indeterminate/></Entry>
     <Entry id="Spinner"><Spinner label="Loading orders"/></Entry>
