@@ -14919,18 +14919,19 @@
     },
     "@nyc-tron/ui/dist/components/data/Scheduler.shared.d.ts#SchedulerLabels": {
       "signatures": [
-        "export interface SchedulerLabels {\n    day?: string;\n    week?: string;\n    now?: string;\n    grid?: string;\n    moveEvent?: (title: string) => string;\n    resizeStart?: (title: string) => string;\n    resizeEnd?: (title: string) => string;\n    emptySlot?: (resource: string, hour: string) => string;\n}"
+        "export interface SchedulerLabels {\n    day?: string;\n    week?: string;\n    now?: string;\n    grid?: string;\n    moveEvent?: (title: string) => string;\n    resizeStart?: (title: string) => string;\n    resizeEnd?: (title: string) => string;\n    emptySlot?: (resource: string, hour: string) => string;\n    weekView?: string;\n    noResources?: string;\n}"
       ],
       "references": []
     },
     "@nyc-tron/ui/dist/components/data/Scheduler.shared.d.ts#SchedulerProps": {
       "signatures": [
-        "export interface SchedulerProps {\n    day: SchedulerDay;\n    now: Date;\n    view?: SchedulerView;\n    focusedResourceId?: string;\n    resourceFilter?: readonly string[];\n    hourHeight?: number;\n    slotMinutes?: number;\n    minimumColumnWidth?: number;\n    timeGutterWidth?: number;\n    selectedEventId?: string | null;\n    editable?: boolean;\n    allowResourceMove?: boolean;\n    allowResize?: boolean;\n    showCurrentTime?: boolean;\n    availability?: readonly SchedulerAvailability[];\n    labels?: SchedulerLabels;\n    onViewChange?: (view: SchedulerView) => void;\n    onEventSelect?: (event: SchedulerEvent) => void;\n    onEventMove?: (event: SchedulerEvent, proposal: SchedulerEvent) => void;\n    onEventResize?: (event: SchedulerEvent, proposal: SchedulerEvent, edge: SchedulerResizeEdge) => void;\n    onEmptySlotPress?: (slot: SchedulerSlotSelection) => void;\n    formatHour?: (hour: number) => string;\n    formatTime?: (minuteOfDay: number) => string;\n    renderEvent?: (event: SchedulerEvent, selected: boolean) => ReactNode;\n    renderResourceHeader?: (resource: SchedulerResource) => ReactNode;\n    className?: string;\n    testID?: string;\n}"
+        "export interface SchedulerProps {\n    day: SchedulerDay;\n    now: Date;\n    view?: SchedulerView;\n    focusedResourceId?: string;\n    resourceFilter?: readonly string[];\n    hourHeight?: number;\n    slotMinutes?: number;\n    minimumColumnWidth?: number;\n    timeGutterWidth?: number;\n    selectedEventId?: string | null;\n    editable?: boolean;\n    allowResourceMove?: boolean;\n    allowResize?: boolean;\n    showCurrentTime?: boolean;\n    showViewSwitcher?: boolean;\n    initialScrollMinute?: number;\n    formatColumnLabel?: (column: SchedulerColumn) => string;\n    availability?: readonly SchedulerAvailability[];\n    labels?: SchedulerLabels;\n    onViewChange?: (view: SchedulerView) => void;\n    onEventSelect?: (event: SchedulerEvent) => void;\n    onEventMove?: (event: SchedulerEvent, proposal: SchedulerEvent) => void;\n    onEventResize?: (event: SchedulerEvent, proposal: SchedulerEvent, edge: SchedulerResizeEdge) => void;\n    onEmptySlotPress?: (slot: SchedulerSlotSelection) => void;\n    formatHour?: (hour: number) => string;\n    formatTime?: (minuteOfDay: number) => string;\n    renderEvent?: (event: SchedulerEvent, selected: boolean) => ReactNode;\n    renderResourceHeader?: (resource: SchedulerResource) => ReactNode;\n    className?: string;\n    testID?: string;\n}"
       ],
       "references": [
         "@nyc-tron/ui/dist/components/data/Scheduler.shared.d.ts#SchedulerAvailability",
         "@nyc-tron/ui/dist/components/data/Scheduler.shared.d.ts#SchedulerLabels",
         "@nyc-tron/ui/dist/components/data/Scheduler.shared.d.ts#SchedulerSlotSelection",
+        "@nyc-tron/ui/dist/components/data/scheduler-model.d.ts#SchedulerColumn",
         "@nyc-tron/ui/dist/components/data/scheduler-model.d.ts#SchedulerDay",
         "@nyc-tron/ui/dist/components/data/scheduler-model.d.ts#SchedulerEvent",
         "@nyc-tron/ui/dist/components/data/scheduler-model.d.ts#SchedulerResizeEdge",

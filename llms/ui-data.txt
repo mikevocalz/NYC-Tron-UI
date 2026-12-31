@@ -455,9 +455,11 @@ Props:
 - `day: SchedulerDay` (required)
 - `editable?: boolean | undefined`
 - `focusedResourceId?: string | undefined`
+- `formatColumnLabel?: ((column: SchedulerColumn) => string) | undefined`
 - `formatHour?: ((hour: number) => string) | undefined`
 - `formatTime?: ((minuteOfDay: number) => string) | undefined`
 - `hourHeight?: number | undefined`
+- `initialScrollMinute?: number | undefined`
 - `labels?: SchedulerLabels | undefined`
 - `minimumColumnWidth?: number | undefined`
 - `now: Date` (required)
@@ -471,6 +473,7 @@ Props:
 - `resourceFilter?: readonly string[] | undefined`
 - `selectedEventId?: string | null | undefined`
 - `showCurrentTime?: boolean | undefined`
+- `showViewSwitcher?: boolean | undefined`
 - `slotMinutes?: number | undefined`
 - `testID?: string | undefined`
 - `timeGutterWidth?: number | undefined`

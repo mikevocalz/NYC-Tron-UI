@@ -14,7 +14,7 @@
   "inputs": [
     {
       "path": "docs/library/components.json",
-      "sha256": "2c369510da5be807ac10a0c6077e2f6c7873768ede9c75ceaebd2b21ff54cb43"
+      "sha256": "f7794ede803392ec48d60a0ed792e833dfedbe8ec926ed092e0756d2f48c2efe"
     }
   ],
   "ownerConfirmation": "confirmed",
@@ -11847,6 +11847,11 @@
           "required": false
         },
         {
+          "name": "formatColumnLabel",
+          "type": "((column: SchedulerColumn) => string) | undefined",
+          "required": false
+        },
+        {
           "name": "formatHour",
           "type": "((hour: number) => string) | undefined",
           "required": false
@@ -11858,6 +11863,11 @@
         },
         {
           "name": "hourHeight",
+          "type": "number | undefined",
+          "required": false
+        },
+        {
+          "name": "initialScrollMinute",
           "type": "number | undefined",
           "required": false
         },
@@ -11923,6 +11933,11 @@
         },
         {
           "name": "showCurrentTime",
+          "type": "boolean | undefined",
+          "required": false
+        },
+        {
+          "name": "showViewSwitcher",
           "type": "boolean | undefined",
           "required": false
         },
