@@ -118,7 +118,7 @@ test("the qnx and marathon conditions select the Animated and PanResponder build
   for (const condition of ["qnx", "marathon"]) {
     const url = execFileSync(process.execPath, [`--conditions=${condition}`, "--conditions=react-native", "--input-type=module", "-e",
       "console.log(import.meta.resolve('@nyc-tron/ui/components/data/Scheduler'))"], { cwd: uiRoot, encoding: "utf8" }).trim();
-    assert.ok(fileURLToPath(url).endsWith("dist/components/data/Scheduler.web.js"), `${condition}: ${url}`);
+    assert.ok(fileURLToPath(url).replaceAll("\\", "/").endsWith("dist/components/data/Scheduler.web.js"), `${condition}: ${url}`);
   }
 });
 
