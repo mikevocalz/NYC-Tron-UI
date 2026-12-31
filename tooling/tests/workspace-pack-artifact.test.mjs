@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { execFileSync, spawnSync } from "node:child_process";
 import { createHash } from "node:crypto";
-import { cpSync, existsSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync, symlinkSync, writeFileSync } from "node:fs";
+import { cpSync, existsSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, realpathSync, rmSync, symlinkSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -80,7 +80,9 @@ test("a relocated canonical artifact retains the producer's exact checkout packa
   const result = verifyWorkspacePackages(relocated, { ...f.options, manifestSha256: f.recorded.manifestSha256 });
   assert.deepEqual(result.manifest, f.recorded.manifest);
   assert.deepEqual([...result.archives.keys()].sort(), f.packages.map(pkg => pkg.name).sort());
-  assert.equal(result.archives.get("@nyc-tron/core").path, join(relocated, filename("@nyc-tron/core", f.options.version)));
+  // The verifier resolves the artifact directory; macOS tmpdir() is /var/..., a symlink to /private/var/...
+  assert.equal(realpathSync(result.archives.get("@nyc-tron/core").path),
+    realpathSync(join(relocated, filename("@nyc-tron/core", f.options.version))));
   assert.throws(() => recordWorkspacePackages(f.artifacts, f.options), /EEXIST/);
 });
 
