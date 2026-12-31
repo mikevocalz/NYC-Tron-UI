@@ -16284,7 +16284,7 @@
     },
     "@nyc-tron/ui/dist/components/forms/CalendarMonthGrid.d.ts#CalendarMonthGrid": {
       "signatures": [
-        "export declare function CalendarMonthGrid({ label, value, onValueChange, minimumDate, maximumDate, today, weekStartsOn, locale, labels, disabled, className, testID, }: CalendarMonthGridProps): import(\"react\").JSX.Element;"
+        "export declare function CalendarMonthGrid({ label, value, onValueChange, onVisibleMonthChange, minimumDate, maximumDate, today, weekStartsOn, locale, markedDates, labels, disabled, className, testID, }: CalendarMonthGridProps): import(\"react\").JSX.Element;"
       ],
       "references": [
         "@nyc-tron/ui/dist/components/forms/CalendarMonthGrid.d.ts#CalendarMonthGridProps",
@@ -16295,17 +16295,19 @@
     },
     "@nyc-tron/ui/dist/components/forms/CalendarMonthGrid.d.ts#CalendarMonthGridLabels": {
       "signatures": [
-        "export interface CalendarMonthGridLabels {\n    previousMonth?: string;\n    nextMonth?: string;\n}"
+        "export interface CalendarMonthGridLabels {\n    previousMonth?: string;\n    nextMonth?: string;\n    events?: (count: number) => string;\n}"
       ],
       "references": []
     },
     "@nyc-tron/ui/dist/components/forms/CalendarMonthGrid.d.ts#CalendarMonthGridProps": {
       "signatures": [
-        "export interface CalendarMonthGridProps {\n    label: string;\n    value?: string;\n    onValueChange: (date: string) => void;\n    minimumDate?: string;\n    maximumDate?: string;\n    today?: string;\n    weekStartsOn?: Weekday;\n    locale?: string;\n    labels?: CalendarMonthGridLabels;\n    disabled?: boolean;\n    className?: string;\n    testID?: string;\n}"
+        "export interface CalendarMonthGridProps {\n    label: string;\n    value?: string;\n    onValueChange: (date: string) => void;\n    onVisibleMonthChange?: (month: string) => void;\n    minimumDate?: string;\n    maximumDate?: string;\n    today?: string;\n    weekStartsOn?: Weekday;\n    locale?: string;\n    markedDates?: Readonly<Record<string, number>>;\n    labels?: CalendarMonthGridLabels;\n    disabled?: boolean;\n    className?: string;\n    testID?: string;\n}"
       ],
       "references": [
         "@nyc-tron/ui/dist/components/forms/CalendarMonthGrid.d.ts#CalendarMonthGridLabels",
-        "@nyc-tron/ui/dist/components/forms/calendar-month-model.d.ts#Weekday"
+        "@nyc-tron/ui/dist/components/forms/calendar-month-model.d.ts#Weekday",
+        "typescript@6.0.3/lib/lib.es5.d.ts#Readonly",
+        "typescript@6.0.3/lib/lib.es5.d.ts#Record"
       ]
     },
     "@nyc-tron/ui/dist/components/forms/Checkbox.d.ts#Checkbox": {

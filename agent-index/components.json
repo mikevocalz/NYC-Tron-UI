@@ -14,7 +14,7 @@
   "inputs": [
     {
       "path": "docs/library/components.json",
-      "sha256": "f7794ede803392ec48d60a0ed792e833dfedbe8ec926ed092e0756d2f48c2efe"
+      "sha256": "451e8708aa383e0d898e27c2fd6df82d81bda534650aecef91db03b1cdeb1232"
     }
   ],
   "ownerConfirmation": "confirmed",
@@ -14694,6 +14694,11 @@
           "required": false
         },
         {
+          "name": "markedDates",
+          "type": "Readonly<Record<string, number>> | undefined",
+          "required": false
+        },
+        {
           "name": "maximumDate",
           "type": "string | undefined",
           "required": false
@@ -14707,6 +14712,11 @@
           "name": "onValueChange",
           "type": "(date: string) => void",
           "required": true
+        },
+        {
+          "name": "onVisibleMonthChange",
+          "type": "((month: string) => void) | undefined",
+          "required": false
         },
         {
           "name": "testID",
@@ -14737,7 +14747,7 @@
       },
       "otherContracts": [],
       "signatures": [
-        "export declare function CalendarMonthGrid({ label, value, onValueChange, minimumDate, maximumDate, today, weekStartsOn, locale, labels, disabled, className, testID, }: CalendarMonthGridProps): import(\"react\").JSX.Element;"
+        "export declare function CalendarMonthGrid({ label, value, onValueChange, onVisibleMonthChange, minimumDate, maximumDate, today, weekStartsOn, locale, markedDates, labels, disabled, className, testID, }: CalendarMonthGridProps): import(\"react\").JSX.Element;"
       ],
       "example": {
         "status": "platform example; runtime verification pending",

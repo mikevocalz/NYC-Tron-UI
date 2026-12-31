@@ -3,7 +3,7 @@
   "verification": {
     "path": "website/generated/verification.json"
   },
-  "manifestSha256": "f7794ede803392ec48d60a0ed792e833dfedbe8ec926ed092e0756d2f48c2efe",
+  "manifestSha256": "451e8708aa383e0d898e27c2fd6df82d81bda534650aecef91db03b1cdeb1232",
   "ownerConfirmation": "confirmed",
   "source": "website/src/App.tsx",
   "componentCount": 224,
@@ -3381,7 +3381,7 @@
       "proposedStability": "preview",
       "example": "website/generated/examples/ui-calendarmonthgrid-00a8a86584.tsx",
       "pageSha256": "26caefb13061c3a906fca19c9da148b5f5d1b752a8e2449ad4d74ea855781e4c",
-      "dataSha256": "390f4aff91b510410083860e0385aff92e81cfaaa2fbe434f3a02d7483144f0f",
+      "dataSha256": "09a84845afa5573d7ee7332ddd79ec873937192ba47cb99631707b01affa6b7e",
       "pageSourceSha256": "36fe6aba121293cf1e714efb235a8585d9d6db4371ec662474ec609bb8cf297b",
       "exampleSha256": "b4dc7019fd21f4c4274ddcb1ea838a88ac6b206f86b668acd65ced382bd69253",
       "exampleStatus": "platform example; runtime verification pending",

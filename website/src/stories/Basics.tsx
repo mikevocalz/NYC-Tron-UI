@@ -286,7 +286,8 @@ export const basics: Record<string, React.ComponentType<any>> = {
   ]} />,
   CalendarMonthGrid() {
     const [day,state] = useLocalStore(() => "2026-10-12");
-    return <CalendarMonthGrid label="Departure date" value={day} onValueChange={state.set} />;
+    return <CalendarMonthGrid label="Departure date" value={day} onValueChange={state.set}
+      markedDates={{"2026-10-05":1,"2026-10-12":2,"2026-10-21":3}} onVisibleMonthChange={() => {}} />;
   },
   Checkbox() {
     const [checked,state] = useLocalStore(() => true);

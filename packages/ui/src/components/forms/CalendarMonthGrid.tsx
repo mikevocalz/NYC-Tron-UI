@@ -4,7 +4,8 @@
  * Copyright (c) 2026 Michael Allen; Copyright (c) 2025 Gursel Cakar.
  * NYC-Tron keeps the controlled civil value and the 44pt day target, adds the
  * WAI-ARIA date grid keyboard model, locale labels and week start, and uses
- * the app's semantic tokens instead of the Starter preset.
+ * the app's semantic tokens instead of the Starter preset. Days can carry an
+ * item count, shown as a dot and read out with the day's name.
  */
 import {useId,useLayoutEffect,useRef,type ComponentRef} from "react";
 import {I18nManager,Platform,Pressable,Text,View,type Role} from "react-native";
@@ -21,6 +22,12 @@ export interface CalendarMonthGridLabels {
   previousMonth?:string;
   /** @default "Next month" */
   nextMonth?:string;
+  /**
+   * Text appended to a marked day's accessible name, after a comma. Receives
+   * the day's count from {@linkcode CalendarMonthGridProps.markedDates}.
+   * @default count => count === 1 ? "1 event" : `${count} events`
+   */
+  events?:(count:number)=>string;
 }
 
 export interface CalendarMonthGridProps {
@@ -29,6 +36,14 @@ export interface CalendarMonthGridProps {
   /** Selected civil date, `YYYY-MM-DD`. An empty string or undefined means nothing is selected. */
   value?:string;
   onValueChange:(date:string)=>void;
+  /**
+   * Called with the first day of the newly shown month, `YYYY-MM-01`, when the
+   * month buttons, keyboard navigation or a press on a neighbouring month's day
+   * move the grid to another month. Not called on the first render, or when a
+   * new {@linkcode CalendarMonthGridProps.value} moves the grid. Use it to keep
+   * a host header or {@linkcode CalendarMonthGridProps.markedDates} in step.
+   */
+  onVisibleMonthChange?:(month:string)=>void;
   /** Inclusive civil bounds. Days outside them stay visible and cannot be chosen. */
   minimumDate?:string;
   maximumDate?:string;
@@ -38,6 +53,14 @@ export interface CalendarMonthGridProps {
   weekStartsOn?:Weekday;
   /** BCP 47 locale for the month title, weekday names and day names. Defaults to the runtime's. */
   locale?:string;
+  /**
+   * Item counts keyed by civil date, `YYYY-MM-DD`. A day with a count above 0
+   * shows a dot under its number, and its accessible name ends with
+   * {@linkcode CalendarMonthGridLabels.events}. 0 or a missing key means no
+   * items. A count must be a whole number of 0 or more.
+   * @throws RangeError when a visible day's count is negative or not a whole number.
+   */
+  markedDates?:Readonly<Record<string,number>>;
   labels?:CalendarMonthGridLabels;
   disabled?:boolean;
   className?:string;
@@ -80,6 +103,14 @@ function visibleWeeks(month:string,start:Weekday){
   }));
 }
 
+const eventCount=(count:number)=>count===1?"1 event":`${count} events`;
+function markCount(marks:Readonly<Record<string,number>>|undefined,date:string){
+  const count=marks?.[date];
+  if(count===undefined)return 0;
+  if(!Number.isSafeInteger(count)||count<0)throw new RangeError(`CalendarMonthGrid markedDates["${date}"] must be a whole number of 0 or more`);
+  return count;
+}
+
 function Chevron({direction}:{direction:"previous"|"next"}){
   // Two border edges of a rotated square; borders survive forced colors.
   return <View aria-hidden importantForAccessibility="no-hide-descendants"
@@ -93,7 +124,7 @@ function Chevron({direction}:{direction:"previous"|"next"}){
  * owns the selected value, its time zone and what a date means.
  */
 export function CalendarMonthGrid({
-  label,value,onValueChange,minimumDate,maximumDate,today=civilToday(),weekStartsOn=0,locale,labels,disabled=false,className,testID,
+  label,value,onValueChange,onVisibleMonthChange,minimumDate,maximumDate,today=civilToday(),weekStartsOn=0,locale,markedDates,labels,disabled=false,className,testID,
 }:CalendarMonthGridProps){
   const bounds={min:minimumDate,max:maximumDate};
   checkBounds(bounds);
@@ -110,7 +141,14 @@ export function CalendarMonthGrid({
   },[state,focused,selected,disabled,store]);
   const titleId=useId();
   const month=firstOfMonth(focused);
-  const move=(date:string,moveFocus:boolean)=>store.set({focused:date,forValue:selected,moveFocus});
+  const move=(date:string,moveFocus:boolean)=>{
+    // Read the store, not this render's month: a press on a neighbouring
+    // month's day focuses and then chooses it within one render.
+    const shown=firstOfMonth(store.get().focused);
+    store.set({focused:date,forValue:selected,moveFocus});
+    const next=firstOfMonth(date);
+    if(next!==shown)onVisibleMonthChange?.(next);
+  };
   const stepMonth=(delta:number)=>{
     const target=addMonths(focused,delta);
     move(minimumDate!==undefined&&target<minimumDate?minimumDate:maximumDate!==undefined&&target>maximumDate?maximumDate:target,false);
@@ -170,7 +208,10 @@ export function CalendarMonthGrid({
               const isSelected=date===selected;
               const isToday=date===today;
               const enabled=!disabled&&withinBounds(date,bounds);
-              const name=dayName.format(MONTH_DATE(date));
+              const count=markCount(markedDates,date);
+              const name=count>0
+                ?`${dayName.format(MONTH_DATE(date))}, ${(labels?.events??eventCount)(count)}`
+                :dayName.format(MONTH_DATE(date));
               const web=Platform.OS==="web"
                 // RN Web renders any ARIA role; RN's Role type lists `cell` but not `gridcell`.
                 ?{role:"gridcell" as unknown as Role,tabIndex:(date===focused&&enabled?0:-1) as 0|-1,"aria-selected":isSelected,onKeyDown:onKeyDown(date)}
@@ -195,6 +236,12 @@ export function CalendarMonthGrid({
                   <Text {...{className:joinClasses("text-sm",isSelected?"font-semibold text-on-primary":inMonth?"text-text":"text-text-muted",isToday&&!isSelected&&"font-semibold")}}>
                     {Number(date.slice(8))}
                   </Text>
+                  {count>0&&(
+                    // Absolute, so the dot never changes the cell size or moves the number.
+                    <View aria-hidden importantForAccessibility="no-hide-descendants"
+                      style={{position:"absolute",bottom:5,left:"50%",marginLeft:-3,width:6,height:6,borderRadius:3}}
+                      {...{className:joinClasses(isSelected?"bg-on-primary":"bg-primary","forced-colors:forced-color-adjust-none forced-colors:bg-[CanvasText]")}}/>
+                  )}
                 </Pressable>
               );
             })}

@@ -144,7 +144,7 @@ export function formatSchedulerTime(minuteOfDay:number):string {
  */
 function schedulerThemeStyles(theme:TronTheme|undefined){
   if(!theme)return {
-    line:StyleSheet.hairlineWidth, label:{}, rule:{}, now:{}, frame:{}, toolbar:{}, empty:{}, segment:{}, segmentOn:{}, header:{},
+    line:StyleSheet.hairlineWidth, label:{}, rule:{}, now:{}, frame:{}, toolbar:{}, empty:{}, segment:{}, segmentOn:{}, header:{}, headerRow:{},
     event:{}, eventOn:{}, title:{}, muted:{}, conflict:{}, tone:()=>({}),
   };
   const c=theme.colors, line=theme.shape.borderWidth;
@@ -160,6 +160,7 @@ function schedulerThemeStyles(theme:TronTheme|undefined){
     toolbar:{backgroundColor:c.surfaceRaised,borderColor:c.border,borderWidth:line,borderRadius:theme.shape.controlRadius,padding:unit},
     empty:{borderColor:c.border,borderWidth:line,borderRadius:theme.shape.cardRadius},
     segment:{borderRadius:theme.shape.controlRadius,paddingHorizontal:unit*3,paddingVertical:unit*2},
+    headerRow:{backgroundColor:c.surfaceRaised,borderColor:c.border,borderBottomWidth:line},
     header:{paddingHorizontal:unit*3,paddingVertical:unit*3,borderColor:c.border,borderStartWidth:line},
     segmentOn:{backgroundColor:c.surfaceSunken},
     event:{backgroundColor:c.surfaceRaised,borderColor:c.border,borderWidth:line,borderRadius:theme.shape.controlRadius},
@@ -326,16 +327,20 @@ export function SchedulerBody({
     </View>:<View style={themed.frame} {...{className:"min-h-0 flex-1 overflow-hidden rounded-card border border-border bg-surface-raised"}}>
       <ScrollView horizontal style={{flex:1}} contentContainerStyle={{flexGrow:1}} showsHorizontalScrollIndicator>
         <View style={{width:geometry.contentWidth,flex:1}}>
+          {/* The header row sits outside the vertical scroller: it scrolls
+              sideways with the columns and stays put when the grid scrolls,
+              including the initial scroll, with no sticky-header support
+              (react-native-qnx moves sticky headers only from onScroll). */}
+          <View style={[{width:geometry.contentWidth},themed.headerRow]} {...{className:"flex-row border-b border-border bg-surface-raised"}}>
+            <View style={{width:timeGutterWidth}}/>
+            {columns.map(column=><View key={column.id} style={[{width:geometry.columnWidth},themed.header]} {...{className:"flex-row items-center border-s border-border px-3 py-3"}}>
+              {view==="day"&&column.resource&&renderResourceHeader?renderResourceHeader(column.resource):<Text numberOfLines={1} accessibilityLabel={column.label} style={themed.title} {...{className:"flex-1 text-sm font-semibold text-text"}}>{formatColumnLabel?formatColumnLabel(column):column.label}</Text>}
+            </View>)}
+          </View>
           {/* On web the hour grid is itself a tab stop, so keyboard users can
               scroll it when no event or slot inside is pressable. */}
-          <ScrollView ref={grid} onContentSizeChange={onGridContentSize} style={{flex:1}} stickyHeaderIndices={[0]} showsVerticalScrollIndicator
+          <ScrollView ref={grid} onContentSizeChange={onGridContentSize} style={{flex:1}} showsVerticalScrollIndicator
             {...(web?{tabIndex:0,"aria-label":labels?.grid??"Schedule"}:{})}>
-            <View style={{width:geometry.contentWidth}} {...{className:"flex-row border-b border-border bg-surface-raised"}}>
-              <View style={{width:timeGutterWidth}}/>
-              {columns.map(column=><View key={column.id} style={[{width:geometry.columnWidth},themed.header]} {...{className:"flex-row items-center border-s border-border px-3 py-3"}}>
-                {view==="day"&&column.resource&&renderResourceHeader?renderResourceHeader(column.resource):<Text numberOfLines={1} accessibilityLabel={column.label} style={themed.title} {...{className:"flex-1 text-sm font-semibold text-text"}}>{formatColumnLabel?formatColumnLabel(column):column.label}</Text>}
-              </View>)}
-            </View>
             <View style={{width:geometry.contentWidth,height:gridHeight+hourHeight/2,flexDirection:"row"}}>
               <View style={{width:timeGutterWidth}}>
                 {/* Each label is centred on its rule; the first sits below the top edge. */}
