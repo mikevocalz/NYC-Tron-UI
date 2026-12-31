@@ -31,7 +31,7 @@ and only needed by the subpaths that import them:
 | --- | --- |
 | `@nyc-tron/core` | 22 shell, overlay, file and window subpaths, for example `components/shell/AdaptiveDock`, `components/overlays/CommandPalette` and `components/window/WindowTitleBar` |
 | `zustand` ^5 | 41 stateful subpaths, for example `components/shell/InspectorPanel`, `components/shell/PrecisionScrubber`, `components/data/DataTable`, `components/data/TreeGrid`, `components/Select`, `components/local-store` and `components/useLocalStore` |
-| `solito` ^5 | `components/content/Image` and `components/content/Photo` use `solito/image` with `expo-image` ^59 on native and `next` ^16.5.3 on web. Use a sized parent or an aspect ratio. Images load directly from the supplied URL. React Native handles tiled repeats because Solito 5 cannot render that mode. |
+| `solito` ^5 | `components/content/Image` and `components/content/Photo` use `solito/image` with `expo-image` ^59 on native and `next` ^16.5.3 on web. Use a sized parent or an aspect ratio. Images load directly from the supplied URL. React Native handles tiled repeats because Solito 5 cannot render that mode. Under the `qnx` and `marathon` conditions both subpaths resolve to a build that draws with React Native `Image` and needs neither `solito` nor `expo-image`. |
 | `@expo/ui` ^59 | `components/forms/Switch`, `components/forms/Checkbox`, `components/forms/Textarea`, `components/forms/app-form` (native), `components/feedback/CircularProgress` (native), `components/overlays/Sheet` |
 | `@tanstack/react-table` ^9 | `components/data/DataTable` |
 | `@tanstack/react-form` ^1.33.6 | `components/forms/app-form` |

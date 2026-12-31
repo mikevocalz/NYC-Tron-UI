@@ -3,7 +3,7 @@
   "verification": {
     "path": "website/generated/verification.json"
   },
-  "manifestSha256": "451e8708aa383e0d898e27c2fd6df82d81bda534650aecef91db03b1cdeb1232",
+  "manifestSha256": "2d71636553332ff0602281bb3ce4803f9aa89eb3b4b125e40112fbb2dd0b81bd",
   "ownerConfirmation": "confirmed",
   "source": "website/src/App.tsx",
   "componentCount": 224,
@@ -2289,9 +2289,9 @@
       "proposedStability": "preview",
       "example": "website/generated/examples/ui-image-1d849006a4.tsx",
       "pageSha256": "b1819fcb950f4b4c36c5da197d666ae773e8e72950ce7489c4b7268df841dcf9",
-      "dataSha256": "9d418489a8ff8366e3842a8d3e46107bbbed719462371cd01a478af20426043c",
+      "dataSha256": "b160dc5ff9785b871d734764b302f1c14382805696cdd59a84cb12517acd7ba6",
       "pageSourceSha256": "36fe6aba121293cf1e714efb235a8585d9d6db4371ec662474ec609bb8cf297b",
-      "exampleSha256": "c406dbf0782246f25dd65cb370153cd791e8c253e21b1cba441ccbd0de19124d",
+      "exampleSha256": "31d3c8a0ebfffdee3b5b021b9f6b8ad2ac0275e94047efb67959fd6ab7b2fcef",
       "exampleStatus": "platform example; runtime verification pending",
       "unresolvedExampleProps": []
     },
@@ -2374,9 +2374,9 @@
       "proposedStability": "preview",
       "example": "website/generated/examples/ui-photo-3f12f94949.tsx",
       "pageSha256": "f12c681be8fa74a9074082530c8c60847274a141eb72b16da1832da3c7b4ef9b",
-      "dataSha256": "c9fe17512624aae15bfb73af5b139bc9d0d15f22e710ca8eeb120df97243fcd6",
+      "dataSha256": "59dd5013828a65f2a27870f262eb34f51f4c68bee701e83812b90125898f80d0",
       "pageSourceSha256": "36fe6aba121293cf1e714efb235a8585d9d6db4371ec662474ec609bb8cf297b",
-      "exampleSha256": "cf354366bdf66388227f0d39dc327eb87e1dcd64385114c83f290583baf4bcda",
+      "exampleSha256": "32481053c5703f729604f045c44d0c5a3afadaaa71122de3a0f4472af0e1f6d9",
       "exampleStatus": "platform example; runtime verification pending",
       "unresolvedExampleProps": []
     },

@@ -57,7 +57,7 @@
   "inputs": [
     {
       "path": "docs/api-signatures.json",
-      "sha256": "5a6bfb7fc9831466cdade5bc7023fb4d675a8ce425e6847bfc5e137296fb90e1"
+      "sha256": "6ed30bf8f67cff9cd457d82e8845bb5e1df10c30514e3ed986517e5077221d84"
     },
     {
       "path": "docs/api-signatures-windows.json",
@@ -6808,9 +6808,9 @@
           "entries": [
             {
               "exposure": "@nyc-tron/ui/components/content/Image#Image",
-              "condition": "react-native",
-              "file": "packages/ui/src/components/content/Image.tsx",
-              "build": "shared"
+              "condition": "qnx",
+              "file": "packages/ui/src/components/content/Image.qnx.tsx",
+              "build": "qnx"
             }
           ]
         },
@@ -6819,9 +6819,9 @@
           "entries": [
             {
               "exposure": "@nyc-tron/ui/components/content/Image#Image",
-              "condition": "react-native",
-              "file": "packages/ui/src/components/content/Image.tsx",
-              "build": "shared"
+              "condition": "marathon",
+              "file": "packages/ui/src/components/content/Image.qnx.tsx",
+              "build": "qnx"
             }
           ]
         }
@@ -7060,9 +7060,9 @@
           "entries": [
             {
               "exposure": "@nyc-tron/ui/components/content/Photo#Photo",
-              "condition": "react-native",
-              "file": "packages/ui/src/components/content/Photo.tsx",
-              "build": "shared"
+              "condition": "qnx",
+              "file": "packages/ui/src/components/content/Photo.qnx.tsx",
+              "build": "qnx"
             }
           ]
         },
@@ -7071,9 +7071,9 @@
           "entries": [
             {
               "exposure": "@nyc-tron/ui/components/content/Photo#Photo",
-              "condition": "react-native",
-              "file": "packages/ui/src/components/content/Photo.tsx",
-              "build": "shared"
+              "condition": "marathon",
+              "file": "packages/ui/src/components/content/Photo.qnx.tsx",
+              "build": "qnx"
             }
           ]
         }

@@ -14,7 +14,7 @@
   "inputs": [
     {
       "path": "docs/library/components.json",
-      "sha256": "451e8708aa383e0d898e27c2fd6df82d81bda534650aecef91db03b1cdeb1232"
+      "sha256": "2d71636553332ff0602281bb3ce4803f9aa89eb3b4b125e40112fbb2dd0b81bd"
     }
   ],
   "ownerConfirmation": "confirmed",
@@ -10293,7 +10293,7 @@
       ],
       "example": {
         "status": "platform example; runtime verification pending",
-        "code": "// Install solito@5 with expo-image@59 on native or next@16.5.3 on web.\nimport { Image } from \"@nyc-tron/ui/components/content/Image\";\n\nconst skyline = \"https://mikevocalz.github.io/NYC-Tron-UI/skyline.png\";\n\nexport default function Example() {\n  return (\n    <Image\n      source={skyline}\n      alt=\"The evening sun behind the Manhattan skyline\"\n      aspectRatio={2.1}\n      style={{ width: \"100%\", maxWidth: 640, alignSelf: \"center\" }}\n    />\n  );\n}\n",
+        "code": "// Install solito@5 with expo-image@59 on native or next@16.5.3 on web.\n// QNX and Marathon builds use React Native Image and need neither.\nimport { Image } from \"@nyc-tron/ui/components/content/Image\";\n\nconst skyline = \"https://mikevocalz.github.io/NYC-Tron-UI/skyline.png\";\n\nexport default function Example() {\n  return (\n    <Image\n      source={skyline}\n      alt=\"The evening sun behind the Manhattan skyline\"\n      aspectRatio={2.1}\n      style={{ width: \"100%\", maxWidth: 640, alignSelf: \"center\" }}\n    />\n  );\n}\n",
         "limitations": []
       },
       "accessibility": [
@@ -10614,7 +10614,7 @@
       ],
       "example": {
         "status": "platform example; runtime verification pending",
-        "code": "// Install solito@5 with expo-image@59 on native or next@16.5.3 on web.\nimport { Photo } from \"@nyc-tron/ui/components/content/Photo\";\n\nconst skyline = \"https://mikevocalz.github.io/NYC-Tron-UI/skyline.png\";\n\nexport default function Example() {\n  return (\n    <Photo\n      image={{ src: skyline }}\n      alt=\"The evening sun behind the Manhattan skyline\"\n      aspectRatio={2.1}\n      style={{ width: \"100%\", maxWidth: 640, alignSelf: \"center\" }}\n    />\n  );\n}\n",
+        "code": "// Install solito@5 with expo-image@59 on native or next@16.5.3 on web.\n// QNX and Marathon builds use React Native Image and need neither.\nimport { Photo } from \"@nyc-tron/ui/components/content/Photo\";\n\nconst skyline = \"https://mikevocalz.github.io/NYC-Tron-UI/skyline.png\";\n\nexport default function Example() {\n  return (\n    <Photo\n      image={{ src: skyline }}\n      alt=\"The evening sun behind the Manhattan skyline\"\n      aspectRatio={2.1}\n      style={{ width: \"100%\", maxWidth: 640, alignSelf: \"center\" }}\n    />\n  );\n}\n",
         "limitations": []
       },
       "accessibility": [
