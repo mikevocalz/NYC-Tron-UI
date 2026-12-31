@@ -14,6 +14,7 @@ import {CheckGlyph,CloseGlyph} from "../feedback/glyphs.tsx";
 import {isModified,webKey} from "../forms/choice-keys.ts";
 import {isKeyboardPress,keyRepeat,toggleKeyAction} from "../forms/toggle-model.ts";
 import {webToggleProps} from "../forms/toggle-a11y.ts";
+import {accessibilityStateForRole} from "../web-aria-state.ts";
 import {joinClasses} from "../styles.ts";
 
 export interface FilterChipProps {
@@ -87,7 +88,9 @@ export function ToggleChip({label,selected,onSelectedChange,disabled=false,class
   return (
     <Pressable accessibilityRole="togglebutton" {...webToggleProps(selected)}
       aria-label={label} accessibilityLabel={label} testID={testID}
-      accessibilityState={{checked:selected,disabled}} aria-disabled={disabled} disabled={disabled}
+      // Web reads the toggle state from aria-pressed; aria-checked is not
+      // allowed on a button, so web drops checked and native keeps it.
+      accessibilityState={accessibilityStateForRole("button",{checked:selected,disabled})} aria-disabled={disabled} disabled={disabled}
       {...(keyHost?{onKeyDown}:{})}
       // RN Web also presses on the Enter/Space keyup; onKeyDown already toggled.
       onPress={event=>{if(keyHost&&isKeyboardPress(event))return;toggle();}}
