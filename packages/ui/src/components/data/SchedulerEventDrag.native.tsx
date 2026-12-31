@@ -2,7 +2,7 @@ import {useMemo} from "react";
 import {Gesture,GestureDetector} from "react-native-gesture-handler";
 import Animated,{useAnimatedStyle,useSharedValue,withSpring} from "react-native-reanimated";
 import {scheduleOnRN} from "react-native-worklets";
-import type {SchedulerEventDragProps} from "./SchedulerEventDrag.tsx";
+import type {SchedulerEventDragProps} from "./SchedulerEventDrag.types.ts";
 
 /** Native drag stays on the UI thread and commits once after release. */
 export function SchedulerEventDrag({children,top,height,left,width,onCommit,snapX,snapY,enabled=true,horizontalEnabled=false}:SchedulerEventDragProps){

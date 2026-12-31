@@ -88,7 +88,7 @@ function harness(os,{deferMeasurement=false,accessibilityInfo={},intl=Intl}={}){
     // package's qnx and marathon conditions) already animate with them.
     Animated:{Value:class{constructor(value){this.value=value;}setValue(value){this.value=value;}stopAnimation(){}interpolate(config){return config;}},
       View:"Animated.View",timing:()=>({start(){},stop(){}}),loop:animation=>animation},
-    Easing:{out:fn=>fn,inOut:fn=>fn,quad:x=>x,ease:x=>x},
+    Easing:{out:fn=>fn,inOut:fn=>fn,quad:x=>x,ease:x=>x,bezier:()=>x=>x},
     StyleSheet:{create:styles=>styles,hairlineWidth:1},
     useWindowDimensions:()=>dimensions,
   };
@@ -96,6 +96,7 @@ function harness(os,{deferMeasurement=false,accessibilityInfo={},intl=Intl}={}){
     react:{
       createContext:value=>({Provider:"ContextProvider",value}),
       use:context=>context.value,
+      useContext:context=>context.value,
       useRef:value=>{const [slots,index]=slot();return slots[index]??=( {current:value} );},
       useEffect:effect,useLayoutEffect:effect,
       useSyncExternalStore:(_subscribe,get)=>get(),

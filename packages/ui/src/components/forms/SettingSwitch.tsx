@@ -8,11 +8,13 @@ export interface SettingSwitchProps {
   on:boolean;
   /** Maps to `Switch` `onValueChange`. */
   onChange:(on:boolean)=>void;
-  disabled:boolean;
-  /** `false` maps to `Switch` `unstyled`. */
-  styled:boolean;
+  /** @default false */
+  disabled?:boolean;
+  /** `false` maps to `Switch` `unstyled`. @default true */
+  styled?:boolean;
   /** Maps to `accessibilityHint`. */
   hint?:string|undefined;
+  testID?:string;
 }
 
 /**
@@ -21,15 +23,15 @@ export interface SettingSwitchProps {
  *
  * It renders `Switch` through its portable kit implementation on every host,
  * so this subpath never loads Expo UI and keeps working on QNX and Marathon.
- * Role, checked state, Space/Enter on web and reduced motion come from
- * `Switch`.
+ * Role, checked state, Space/Enter on web, QNX and Marathon, a blank-label
+ * check and reduced motion come from `Switch`.
  *
  * @deprecated Use `Switch` from `@nyc-tron/ui/components/forms/Switch`
  * (`on` -> `value`, `onChange` -> `onValueChange`, `styled={false}` ->
  * `unstyled`, `hint` -> `accessibilityHint`). `Switch` also uses the native
  * SwiftUI and Compose controls on iOS and Android.
  */
-export function SettingSwitch({label,on,onChange,disabled,styled,hint}:SettingSwitchProps){
+export function SettingSwitch({label,on,onChange,disabled=false,styled=true,hint,testID}:SettingSwitchProps){
   return <Switch label={label} value={on} onValueChange={onChange} disabled={disabled} unstyled={!styled}
-    accessibilityHint={hint} style={{paddingHorizontal:4}}/>;
+    accessibilityHint={hint} testID={testID} style={{paddingHorizontal:4}}/>;
 }

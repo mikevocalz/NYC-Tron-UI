@@ -67,7 +67,7 @@ Props:
 - `boxClassName?: string | undefined`
 - `checked: CheckedState` (required)
 - `className?: string | undefined`
-- `color?: any`
+- `color?: ____ColorValue_Internal | undefined`
 - `colorScheme?: "light" | "dark" | undefined`
 - `description?: string | undefined`
 - `descriptionClassName?: string | undefined`
@@ -80,9 +80,9 @@ Props:
 - `onCheckedChange: (next: boolean) => void` (required)
 - `ref?: React.Ref<any> | undefined`
 - `rowClassName?: string | undefined`
-- `style?: any`
+- `style?: StyleProp<ViewStyle> | undefined`
 - `unstyled?: boolean | undefined`
-- Inherits 12 React Native props from PressableProps, ViewProps (react-native@0.89.1/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#GestureResponderHandlers declarations).
+- Inherits 126 React Native props from PressableProps, ViewProps (react-native@0.89.1, react-native@0.89.1/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#GestureResponderHandlers declarations).
 
 Example (platform example; runtime verification pending):
 
@@ -124,7 +124,7 @@ Props:
 - `error?: string | undefined`
 - `errorText?: string | undefined`
 - `helperText?: string | undefined`
-- `id: string` (required)
+- `id: string` (required): Used to locate this view from native classes. Has precedence over `nativeID` prop. > This disables the 'layout-only view removal' optimization for this view! See https://reactnative.dev/docs/view#id
 - `inputClassName?: string | undefined`
 - `invalidAmountText: string` (required)
 - `label: string` (required)
@@ -135,7 +135,7 @@ Props:
 - `startAdornment?: React.ReactNode`
 - `unstyled?: boolean | undefined`
 - `value: string | null` (required)
-- Inherits 12 React Native props from TextInputProps, ViewProps (react-native@0.89.1/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#GestureResponderHandlers declarations).
+- Inherits 174 React Native props from TextInputProps, ViewProps (react-native@0.89.1, react-native@0.89.1/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#GestureResponderHandlers declarations).
 
 Example (interactive fixture available):
 
@@ -183,7 +183,7 @@ Props:
 - `error?: string | undefined`
 - `errorClassName?: string | undefined`
 - `errorPrefix?: string | undefined`
-- `id?: string | undefined`
+- `id?: string | undefined`: Used to locate this view from native classes. Has precedence over `nativeID` prop. > This disables the 'layout-only view removal' optimization for this view! See https://reactnative.dev/docs/view#id
 - `invalid?: boolean | undefined`
 - `label: string` (required)
 - `labelClassName?: string | undefined`
@@ -191,7 +191,7 @@ Props:
 - `required?: boolean | undefined`
 - `requiredText?: string | undefined`
 - `unstyled?: boolean | undefined`
-- Inherits 12 React Native props from ViewProps (react-native@0.89.1/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#GestureResponderHandlers declarations).
+- Inherits 112 React Native props from ViewProps (react-native@0.89.1, react-native@0.89.1/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#GestureResponderHandlers declarations).
 
 Example (platform example; runtime verification pending):
 
@@ -272,13 +272,14 @@ import { Label } from "@nyc-tron/ui/components/forms/Field";
 Props:
 - `children: React.ReactNode` (required)
 - `className?: string | undefined`
-- `disabled?: boolean | undefined`
+- `disabled?: boolean | undefined`: Specifies the disabled state of the text view for testing purposes.
 - `nativeID?: string | undefined`
 - `ref?: React.Ref<unknown> | undefined`
 - `required?: boolean | undefined`
 - `requiredClassName?: string | undefined`
 - `requiredText?: string | undefined`
 - `unstyled?: boolean | undefined`
+- Inherits 71 React Native props from TextProps (react-native@0.89.1 declarations).
 
 Example (platform example; runtime verification pending):
 
@@ -318,7 +319,7 @@ Props:
 - `error?: string | undefined`
 - `errorText?: string | undefined`
 - `helperText?: string | undefined`
-- `id: string` (required)
+- `id: string` (required): Used to locate this view from native classes. Has precedence over `nativeID` prop. > This disables the 'layout-only view removal' optimization for this view! See https://reactnative.dev/docs/view#id
 - `inputClassName?: string | undefined`
 - `label: string` (required)
 - `labelClassName?: string | undefined`
@@ -328,7 +329,7 @@ Props:
 - `startAdornment?: React.ReactNode`
 - `unstyled?: boolean | undefined`
 - `value: string` (required)
-- Inherits 12 React Native props from TextInputProps, ViewProps (react-native@0.89.1/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#GestureResponderHandlers declarations).
+- Inherits 169 React Native props from TextInputProps, ViewProps (react-native@0.89.1, react-native@0.89.1/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#GestureResponderHandlers declarations).
 
 Example (interactive fixture available):
 
@@ -411,10 +412,10 @@ Props:
 - `label?: string | undefined`
 - `labelClassName?: string | undefined`
 - `ref?: React.Ref<any> | undefined`
-- `style?: any`
+- `style?: StyleProp<ViewStyle> | undefined`
 - `unstyled?: boolean | undefined`
 - `value: string` (required)
-- Inherits 12 React Native props from PressableProps, ViewProps (react-native@0.89.1/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#GestureResponderHandlers declarations).
+- Inherits 126 React Native props from PressableProps, ViewProps (react-native@0.89.1, react-native@0.89.1/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#GestureResponderHandlers declarations).
 
 Example (interactive fixture available):
 
@@ -466,7 +467,7 @@ Props:
 - `ref?: React.Ref<any> | undefined`
 - `unstyled?: boolean | undefined`
 - `value: string` (required)
-- Inherits 12 React Native props from ViewProps (react-native@0.89.1/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#GestureResponderHandlers declarations).
+- Inherits 112 React Native props from ViewProps (react-native@0.89.1, react-native@0.89.1/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#GestureResponderHandlers declarations).
 
 Example (interactive fixture available):
 
@@ -515,10 +516,10 @@ Props:
 - `label?: string | undefined`
 - `labelClassName?: string | undefined`
 - `ref?: React.Ref<any> | undefined`
-- `style?: any`
+- `style?: StyleProp<ViewStyle> | undefined`
 - `unstyled?: boolean | undefined`
 - `value: string` (required)
-- Inherits 12 React Native props from PressableProps, ViewProps (react-native@0.89.1/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#GestureResponderHandlers declarations).
+- Inherits 126 React Native props from PressableProps, ViewProps (react-native@0.89.1, react-native@0.89.1/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#GestureResponderHandlers declarations).
 
 Example (interactive fixture available):
 
@@ -608,12 +609,13 @@ import { SettingSwitch } from "@nyc-tron/ui/components/forms/SettingSwitch";
 - Platforms: not verified: ios, android, web, macos, windows, visionos, quest, pico, qnx, marathon
 
 Props:
-- `disabled: boolean` (required)
+- `disabled?: boolean | undefined`
 - `hint?: string | undefined`
 - `label: string` (required)
 - `on: boolean` (required)
 - `onChange: (on: boolean) => void` (required)
-- `styled: boolean` (required)
+- `styled?: boolean | undefined`
+- `testID?: string | undefined`
 
 Example (interactive fixture available):
 
@@ -652,7 +654,7 @@ import { Switch } from "@nyc-tron/ui/components/forms/Switch";
 Props:
 - `animationMs?: number | undefined`
 - `className?: string | undefined`
-- `color?: any`
+- `color?: ____ColorValue_Internal | undefined`
 - `colorScheme?: "light" | "dark" | undefined`
 - `disabled?: boolean | undefined`
 - `label?: string | undefined`
@@ -660,12 +662,12 @@ Props:
 - `onValueChange: (next: boolean) => void` (required)
 - `ref?: React.Ref<any> | undefined`
 - `size?: SwitchSize | undefined`
-- `style?: any`
+- `style?: StyleProp<ViewStyle> | undefined`
 - `thumbClassName?: string | undefined`
 - `trackClassName?: string | undefined`
 - `unstyled?: boolean | undefined`
 - `value: boolean` (required)
-- Inherits 12 React Native props from PressableProps, ViewProps (react-native@0.89.1/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#GestureResponderHandlers declarations).
+- Inherits 126 React Native props from PressableProps, ViewProps (react-native@0.89.1, react-native@0.89.1/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#GestureResponderHandlers declarations).
 
 Example (platform example; runtime verification pending):
 
@@ -712,16 +714,16 @@ Props:
 - `inset?: number | undefined`
 - `invalid?: boolean | undefined`
 - `lineHeight?: number | undefined`
-- `maxLength?: number | undefined`
+- `maxLength?: number | undefined`: Limits the maximum number of characters that can be entered. Use this instead of implementing the logic in JS to avoid flicker.
 - `maxRows?: number | undefined`
 - `minRows?: number | undefined`
 - `onBlur?: ((event?: Parameters<NonNullable<TextInputProps["onBlur"]>>[0]) => void) | undefined`
 - `onFocus?: ((event?: Parameters<NonNullable<TextInputProps["onFocus"]>>[0]) => void) | undefined`
 - `ref?: React.Ref<any> | undefined`
-- `rows?: number | undefined`
+- `rows?: number | undefined`: Sets the number of rows for a `TextInput`. Use it with multiline set to `true` to be able to fill the lines.
 - `showCount?: boolean | undefined`
 - `unstyled?: boolean | undefined`
-- Inherits 12 React Native props from TextInputProps, ViewProps (react-native@0.89.1/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#GestureResponderHandlers declarations).
+- Inherits 175 React Native props from TextInputProps, ViewProps (react-native@0.89.1, react-native@0.89.1/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#GestureResponderHandlers declarations).
 
 Example (platform example; runtime verification pending):
 

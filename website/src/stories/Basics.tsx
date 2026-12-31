@@ -21,7 +21,9 @@ import { Timestamp } from "../../../packages/ui/src/components/content/Timestamp
 import { CheckRow, Checklist } from "../../../packages/ui/src/components/data/Checklist";
 import { DataTable } from "../../../packages/ui/src/components/data/DataTable";
 import { DaySchedule } from "../../../packages/ui/src/components/data/DaySchedule";
-import { FilterBar, FilterChip } from "../../../packages/ui/src/components/data/FilterBar";
+import { FilterBar, FilterChip, ToggleChip } from "../../../packages/ui/src/components/data/FilterBar";
+import { Scheduler } from "../../../packages/ui/src/components/data/Scheduler.web";
+import { FocusScope, createFocusScope, useFocusItem } from "../../../packages/ui/src/components/shell/FocusScope";
 import { Pagination } from "../../../packages/ui/src/components/data/Pagination";
 import { RelationshipPicker } from "../../../packages/ui/src/components/data/RelationshipPicker";
 import { SortableList } from "../../../packages/ui/src/components/data/SortableList";
@@ -113,6 +115,36 @@ function Filters() {
   </FilterBar>;
 }
 
+function Media() {
+  const [photos, state] = useLocalStore(() => true);
+  return <View role="group" aria-label="Show" style={{ flexDirection: "row", gap: 8 }}>
+    <ToggleChip label="Photos" selected={photos} onSelectedChange={state.set} />
+  </View>;
+}
+
+const tourScope = createFocusScope();
+function Stop({ id, label }: { id: string; label: string }) {
+  const { ringClassName, ref } = useFocusItem({ id });
+  return <View ref={ref as never} {...{ className: `rounded-control border border-border px-3 py-2 ${ringClassName}` }}>
+    <Text {...{ className: "text-text" }}>{label}</Text>
+  </View>;
+}
+function Stops() {
+  return <FocusScope scope={tourScope} style={{ flexDirection: "row", gap: 8 }}>
+    {routes.map(r => <Stop key={r.id} id={r.id} label={r.label} />)}
+  </FocusScope>;
+}
+
+function Tours() {
+  const [view, state] = useLocalStore<"day" | "week">(() => "day");
+  return <View style={{ height: 320 }}><Scheduler view={view} onViewChange={state.set} now={new Date(date)} day={{
+    dayStart: new Date(date), timeZone: "UTC", startHour: 9, endHour: 17,
+    resources: [{ id: "tour", label: "Walking tour" }],
+    events: routes.map((r, i) => ({ id: r.id, resourceId: "tour", title: r.label,
+      start: new Date(date - 3_600_000 + i * 3_600_000), end: new Date(date - 900_000 + i * 3_600_000) })),
+  }} /></View>;
+}
+
 function ToastTrigger() {
   const toast = useToast();
   return <Button title="Show toast" onPress={() => toast.show({title:"Route saved"})} />;
@@ -202,6 +234,9 @@ export const basics: Record<string, React.ComponentType<any>> = {
   }))} />,
   FilterBar: Filters,
   FilterChip: Filters,
+  ToggleChip: Media,
+  Scheduler: Tours,
+  FocusScope: Stops,
   Pagination() {
     const [page,state] = useLocalStore(() => 1);
     return <Pagination page={page} pageSize={10} totalCount={72} onPageChange={state.set} />;

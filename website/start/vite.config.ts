@@ -13,6 +13,10 @@ export default defineConfig({
     alias: {
       'react-native': resolve(import.meta.dirname, '../src/native.web.tsx'),
       'zustand': resolve(import.meta.dirname, '../node_modules/zustand'),
+      // The docs app renders @nyc-tron/ui source, whose components import the
+      // workspace core by package name (an optional peer this host does not
+      // install). Point it at the core source, as the Storybook build does.
+      '@nyc-tron/core': resolve(import.meta.dirname, '../../packages/core/src'),
     },
   },
   environments: {

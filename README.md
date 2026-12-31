@@ -25,6 +25,8 @@ and documented platform contracts.** No NYC-MON palette is imposed on consumers.
 Each page includes example code, props, accessibility notes and platform records.
 See the [documentation build guide](website/README.md) and the
 [on-device Storybook example](examples/storybook-native/README.md).
+See [test coverage](website/README.md#test-coverage) for the verification
+dashboard, browser matrix and opt-in device runs.
 Component stability labels follow the owner-confirmed manifest
 ([docs/library/README.md](docs/library/README.md#owner-confirmed-labels)).
 

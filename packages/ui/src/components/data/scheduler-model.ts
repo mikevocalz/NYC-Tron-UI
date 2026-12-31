@@ -30,7 +30,12 @@ export interface SchedulerEvent {
 export interface SchedulerDay {
   /** An instant on the displayed civil date. */
   dayStart: Date;
-  /** IANA zone used to lay out and label this schedule. */
+  /**
+   * IANA zone used to lay out and label this schedule, or "local" for the
+   * device zone. On runtimes without `Intl` (Hermes built without Intl, as on
+   * react-native-qnx) only "UTC" and the device zone can be honored; any
+   * other zone is laid out in the device zone.
+   */
   timeZone: string;
   startHour: number;
   endHour: number;
@@ -76,10 +81,43 @@ const MIN_EVENT_HEIGHT = 24;
 const LANE_GAP_FRACTION = 0.02;
 const WEEKDAYS = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"] as const;
 
+/**
+ * `SchedulerDay.timeZone` value for the device's own zone. Pass it when the
+ * schedule follows the host clock rather than a named IANA zone.
+ */
+export const SCHEDULER_LOCAL_TIME_ZONE = "local";
+
+/**
+ * True when the runtime has `Intl.DateTimeFormat`. Hermes built with
+ * HERMES_ENABLE_INTL=OFF (the Marathon R1 and other react-native-qnx images)
+ * has no global `Intl` at all.
+ */
+export function hasIntlDateTimeFormat(): boolean {
+  return typeof Intl !== "undefined" && typeof Intl.DateTimeFormat === "function";
+}
+
+/**
+ * Wall-clock parts of an instant in a zone. Without Intl, "UTC" reads the UTC
+ * getters and every other zone, "local" included, reads the device's local
+ * getters: a named IANA zone is then treated as the device zone, because the
+ * runtime has no time zone database to convert with.
+ */
 function zonedParts(instant: Date, timeZone: string) {
   if (!Number.isFinite(instant.getTime())) throw new RangeError("Invalid event instant");
+  if (!hasIntlDateTimeFormat()) {
+    return timeZone === "UTC"
+      ? {
+        year: instant.getUTCFullYear(), month: instant.getUTCMonth() + 1, day: instant.getUTCDate(),
+        hour: instant.getUTCHours(), minute: instant.getUTCMinutes(), weekday: instant.getUTCDay(),
+      }
+      : {
+        year: instant.getFullYear(), month: instant.getMonth() + 1, day: instant.getDate(),
+        hour: instant.getHours(), minute: instant.getMinutes(), weekday: instant.getDay(),
+      };
+  }
   const parts = new Intl.DateTimeFormat("en-US", {
-    timeZone, year: "numeric", month: "2-digit", day: "2-digit",
+    timeZone: timeZone === SCHEDULER_LOCAL_TIME_ZONE ? undefined : timeZone,
+    year: "numeric", month: "2-digit", day: "2-digit",
     weekday: "short", hour: "2-digit", minute: "2-digit", hourCycle: "h23",
   }).formatToParts(instant);
   const read = (type: Intl.DateTimeFormatPartTypes) => parts.find(part => part.type === type)?.value ?? "";

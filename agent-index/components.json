@@ -14,7 +14,7 @@
   "inputs": [
     {
       "path": "docs/library/components.json",
-      "sha256": "b8602a5d2eed892569ed53417c4e744e060858e0f31f30c7fa7337ec55a2f363"
+      "sha256": "f7794ede803392ec48d60a0ed792e833dfedbe8ec926ed092e0756d2f48c2efe"
     }
   ],
   "ownerConfirmation": "confirmed",
@@ -1183,7 +1183,8 @@
         {
           "name": "testID",
           "type": "string | undefined",
-          "required": false
+          "required": false,
+          "description": "Used to locate this view in end-to-end tests. > This disables the 'layout-only view removal' optimization for this view! See https://reactnative.dev/docs/view#testid"
         },
         {
           "name": "value",
@@ -1193,11 +1194,12 @@
       ],
       "propsFrom": "./dist/index.d.ts",
       "inheritedProps": {
-        "count": 12,
+        "count": 112,
         "from": [
           "ViewProps"
         ],
         "sources": [
+          "react-native@0.89.1 declarations",
           "react-native@0.89.1/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#GestureResponderHandlers"
         ]
       },
@@ -2129,7 +2131,8 @@
         {
           "name": "testID",
           "type": "string | undefined",
-          "required": false
+          "required": false,
+          "description": "Used to locate this view in end-to-end tests. > This disables the 'layout-only view removal' optimization for this view! See https://reactnative.dev/docs/view#testid"
         },
         {
           "name": "value",
@@ -2139,11 +2142,12 @@
       ],
       "propsFrom": "./dist/components/NativeDropdown.d.ts",
       "inheritedProps": {
-        "count": 12,
+        "count": 112,
         "from": [
           "ViewProps"
         ],
         "sources": [
+          "react-native@0.89.1 declarations",
           "react-native@0.89.1/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#GestureResponderHandlers"
         ]
       },
@@ -2624,11 +2628,12 @@
       ],
       "propsFrom": "./dist/components/Select.web.d.ts",
       "inheritedProps": {
-        "count": 12,
+        "count": 112,
         "from": [
           "ViewProps"
         ],
         "sources": [
+          "react-native@0.89.1 declarations",
           "react-native@0.89.1/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#GestureResponderHandlers"
         ]
       },
@@ -6329,11 +6334,12 @@
       ],
       "propsFrom": "./dist/index.d.ts",
       "inheritedProps": {
-        "count": 12,
+        "count": 113,
         "from": [
           "ViewProps"
         ],
         "sources": [
+          "react-native@0.89.1 declarations",
           "react-native@0.89.1/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#GestureResponderHandlers"
         ]
       },
@@ -6399,12 +6405,12 @@
         },
         {
           "name": "className",
-          "type": "string",
+          "type": "string | undefined",
           "required": false
         },
         {
           "name": "container",
-          "type": "Rect",
+          "type": "Rect | undefined",
           "required": false
         },
         {
@@ -6414,37 +6420,37 @@
         },
         {
           "name": "detailClassName",
-          "type": "string",
+          "type": "string | undefined",
           "required": false
         },
         {
           "name": "features",
-          "type": "readonly FoldFeature[]",
+          "type": "readonly FoldFeature[] | undefined",
           "required": false
         },
         {
           "name": "includeOcclusions",
-          "type": "boolean",
+          "type": "boolean | undefined",
           "required": false
         },
         {
           "name": "inspectorClassName",
-          "type": "string",
+          "type": "string | undefined",
           "required": false
         },
         {
           "name": "isRTL",
-          "type": "boolean",
+          "type": "boolean | undefined",
           "required": false
         },
         {
           "name": "labels",
-          "type": "Partial<PaneHostLabels>",
+          "type": "Partial<PaneHostLabels> | undefined",
           "required": false
         },
         {
           "name": "masterClassName",
-          "type": "string",
+          "type": "string | undefined",
           "required": false
         },
         {
@@ -6454,7 +6460,7 @@
         },
         {
           "name": "onDismissInspector",
-          "type": "() => void",
+          "type": "(() => void) | undefined",
           "required": false
         },
         {
@@ -6464,22 +6470,22 @@
         },
         {
           "name": "onPlanChange",
-          "type": "(plan: PanePlan) => void",
+          "type": "((plan: PanePlan) => void) | undefined",
           "required": false
         },
         {
           "name": "posture",
-          "type": "PanePlanInput[\"posture\"]",
+          "type": "\"flat\" | \"book\" | \"tabletop\" | undefined",
           "required": false
         },
         {
           "name": "presentation",
-          "type": "Presentation",
+          "type": "Presentation | undefined",
           "required": false
         },
         {
           "name": "regions",
-          "type": "readonly ReservedRegion[]",
+          "type": "readonly ReservedRegion[] | undefined",
           "required": false
         },
         {
@@ -6495,11 +6501,12 @@
       ],
       "propsFrom": "./dist/index.d.ts",
       "inheritedProps": {
-        "count": 12,
+        "count": 113,
         "from": [
           "ViewProps"
         ],
         "sources": [
+          "react-native@0.89.1 declarations",
           "react-native@0.89.1/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#GestureResponderHandlers"
         ]
       },
@@ -6680,11 +6687,12 @@
       ],
       "propsFrom": "./dist/components/AdaptivePaneHost.d.ts",
       "inheritedProps": {
-        "count": 12,
+        "count": 113,
         "from": [
           "ViewProps"
         ],
         "sources": [
+          "react-native@0.89.1 declarations",
           "react-native@0.89.1/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#GestureResponderHandlers"
         ]
       },
@@ -6750,12 +6758,12 @@
         },
         {
           "name": "className",
-          "type": "string",
+          "type": "string | undefined",
           "required": false
         },
         {
           "name": "container",
-          "type": "Rect",
+          "type": "Rect | undefined",
           "required": false
         },
         {
@@ -6765,37 +6773,37 @@
         },
         {
           "name": "detailClassName",
-          "type": "string",
+          "type": "string | undefined",
           "required": false
         },
         {
           "name": "features",
-          "type": "readonly FoldFeature[]",
+          "type": "readonly FoldFeature[] | undefined",
           "required": false
         },
         {
           "name": "includeOcclusions",
-          "type": "boolean",
+          "type": "boolean | undefined",
           "required": false
         },
         {
           "name": "inspectorClassName",
-          "type": "string",
+          "type": "string | undefined",
           "required": false
         },
         {
           "name": "isRTL",
-          "type": "boolean",
+          "type": "boolean | undefined",
           "required": false
         },
         {
           "name": "labels",
-          "type": "Partial<PaneHostLabels>",
+          "type": "Partial<PaneHostLabels> | undefined",
           "required": false
         },
         {
           "name": "masterClassName",
-          "type": "string",
+          "type": "string | undefined",
           "required": false
         },
         {
@@ -6805,7 +6813,7 @@
         },
         {
           "name": "onDismissInspector",
-          "type": "() => void",
+          "type": "(() => void) | undefined",
           "required": false
         },
         {
@@ -6815,22 +6823,22 @@
         },
         {
           "name": "onPlanChange",
-          "type": "(plan: PanePlan) => void",
+          "type": "((plan: PanePlan) => void) | undefined",
           "required": false
         },
         {
           "name": "posture",
-          "type": "PanePlanInput[\"posture\"]",
+          "type": "\"flat\" | \"book\" | \"tabletop\" | undefined",
           "required": false
         },
         {
           "name": "presentation",
-          "type": "Presentation",
+          "type": "Presentation | undefined",
           "required": false
         },
         {
           "name": "regions",
-          "type": "readonly ReservedRegion[]",
+          "type": "readonly ReservedRegion[] | undefined",
           "required": false
         },
         {
@@ -6846,11 +6854,12 @@
       ],
       "propsFrom": "./dist/components/AdaptiveSplitView.d.ts",
       "inheritedProps": {
-        "count": 12,
+        "count": 113,
         "from": [
           "ViewProps"
         ],
         "sources": [
+          "react-native@0.89.1 declarations",
           "react-native@0.89.1/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#GestureResponderHandlers"
         ]
       },
@@ -6908,12 +6917,12 @@
       "props": [
         {
           "name": "className",
-          "type": "string",
+          "type": "string | undefined",
           "required": false
         },
         {
           "name": "compactPrimary",
-          "type": "boolean",
+          "type": "boolean | undefined",
           "required": false
         },
         {
@@ -6923,112 +6932,112 @@
         },
         {
           "name": "detail",
-          "type": "ReactNode",
+          "type": "React.ReactNode",
           "required": true
         },
         {
           "name": "detailClassName",
-          "type": "string",
+          "type": "string | undefined",
           "required": false
         },
         {
           "name": "detailConfig",
-          "type": "Detail",
+          "type": "{ readonly minWidth: number; readonly minHeight?: number; }",
           "required": true
         },
         {
           "name": "features",
-          "type": "readonly FoldFeature[]",
+          "type": "readonly FoldFeature[] | undefined",
           "required": false
         },
         {
           "name": "includeOcclusions",
-          "type": "boolean",
+          "type": "boolean | undefined",
           "required": false
         },
         {
           "name": "inspector",
-          "type": "ReactNode",
+          "type": "React.ReactNode",
           "required": false
         },
         {
           "name": "inspectorClassName",
-          "type": "string",
+          "type": "string | undefined",
           "required": false
         },
         {
           "name": "inspectorConfig",
-          "type": "Omit<Inspector, \"open\">",
+          "type": "Omit<{ readonly open: boolean; readonly preferredWidth: number; readonly minWidth: number; }, \"open\"> | undefined",
           "required": false
         },
         {
           "name": "inspectorOpen",
-          "type": "boolean",
+          "type": "boolean | undefined",
           "required": false
         },
         {
           "name": "isRTL",
-          "type": "boolean",
+          "type": "boolean | undefined",
           "required": false
         },
         {
           "name": "labels",
-          "type": "Partial<PaneHostLabels>",
+          "type": "Partial<PaneHostLabels> | undefined",
           "required": false
         },
         {
           "name": "master",
-          "type": "ReactNode",
+          "type": "React.ReactNode",
           "required": true
         },
         {
           "name": "masterClassName",
-          "type": "string",
+          "type": "string | undefined",
           "required": false
         },
         {
           "name": "masterConfig",
-          "type": "Omit<Master, \"openOnCompact\">",
+          "type": "Omit<{ readonly present: boolean; readonly openOnCompact?: boolean; readonly minWidth: number; readonly preferredWidth: number; readonly minHeight?: number; }, \"openOnCompact\">",
           "required": true
         },
         {
           "name": "masterOpenOnCompact",
-          "type": "boolean",
+          "type": "boolean | undefined",
           "required": false
         },
         {
           "name": "onDismissInspector",
-          "type": "() => void",
+          "type": "(() => void) | undefined",
           "required": false
         },
         {
           "name": "onDismissMaster",
-          "type": "() => void",
+          "type": "(() => void) | undefined",
           "required": false
         },
         {
           "name": "onLayout",
-          "type": "any",
+          "type": "((event: LayoutChangeEvent) => unknown) | undefined",
           "required": false
         },
         {
           "name": "onPlanChange",
-          "type": "(plan: PanePlan) => void",
+          "type": "((plan: PanePlan) => void) | undefined",
           "required": false
         },
         {
           "name": "posture",
-          "type": "PanePlanInput[\"posture\"]",
+          "type": "\"flat\" | \"book\" | \"tabletop\" | undefined",
           "required": false
         },
         {
           "name": "presentation",
-          "type": "Presentation",
+          "type": "Presentation | undefined",
           "required": false
         },
         {
           "name": "regions",
-          "type": "readonly ReservedRegion[]",
+          "type": "readonly ReservedRegion[] | undefined",
           "required": false
         },
         {
@@ -7038,17 +7047,18 @@
         },
         {
           "name": "style",
-          "type": "any",
+          "type": "____ViewStyleProp_Internal | undefined",
           "required": false
         }
       ],
       "propsFrom": "./dist/components/SafeAreaFoldableLayout.d.ts",
       "inheritedProps": {
-        "count": 12,
+        "count": 111,
         "from": [
           "ViewProps"
         ],
         "sources": [
+          "react-native@0.89.1 declarations",
           "react-native@0.89.1/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#GestureResponderHandlers"
         ]
       },
@@ -7058,7 +7068,7 @@
       ],
       "example": {
         "status": "platform example; runtime verification pending",
-        "code": "import * as React from \"react\";\nimport { Text } from \"react-native\";\nimport { SafeAreaFoldableLayout as Component } from \"@nyc-tron/panes/SafeAreaFoldableLayout\";\n\n// Minimal controlled data. Connect callbacks to your app's Zustand store.\nconst props = {\n    \"container\": {x:0,y:0,width:800,height:600},\n    \"detail\": <Text>Example content</Text>,\n    \"detailConfig\": { \"minWidth\": 240 },\n    \"master\": <Text>Example content</Text>,\n    \"masterConfig\": {  },\n    \"safeAreaInsets\": { \"top\": 1, \"right\": 1, \"bottom\": 1, \"left\": 1 },\n} satisfies React.ComponentProps<typeof Component>;\n\nexport default function Example() {\n  return <Component {...props} />;\n}\n",
+        "code": "import * as React from \"react\";\nimport { Text } from \"react-native\";\nimport { SafeAreaFoldableLayout as Component } from \"@nyc-tron/panes/SafeAreaFoldableLayout\";\n\n// Minimal controlled data. Connect callbacks to your app's Zustand store.\nconst props = {\n    \"container\": {x:0,y:0,width:800,height:600},\n    \"detail\": <Text>Example content</Text>,\n    \"detailConfig\": { \"minWidth\": 240 },\n    \"master\": <Text>Example content</Text>,\n    \"masterConfig\": { \"present\": false, \"minWidth\": 240, \"preferredWidth\": 240 },\n    \"safeAreaInsets\": { \"top\": 1, \"right\": 1, \"bottom\": 1, \"left\": 1 },\n} satisfies React.ComponentProps<typeof Component>;\n\nexport default function Example() {\n  return <Component {...props} />;\n}\n",
         "limitations": []
       },
       "accessibility": [
@@ -7477,12 +7487,13 @@
       ],
       "propsFrom": "./dist/index.d.ts",
       "inheritedProps": {
-        "count": 12,
+        "count": 128,
         "from": [
           "PressableProps",
           "ViewProps"
         ],
         "sources": [
+          "react-native@0.89.1 declarations",
           "react-native@0.89.1/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#GestureResponderHandlers"
         ]
       },
@@ -7572,11 +7583,12 @@
       ],
       "propsFrom": "./dist/index.d.ts",
       "inheritedProps": {
-        "count": 12,
+        "count": 113,
         "from": [
           "ViewProps"
         ],
         "sources": [
+          "react-native@0.89.1 declarations",
           "react-native@0.89.1/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#GestureResponderHandlers"
         ]
       },
@@ -7724,11 +7736,12 @@
       ],
       "propsFrom": "./dist/index.d.ts",
       "inheritedProps": {
-        "count": 12,
+        "count": 113,
         "from": [
           "ViewProps"
         ],
         "sources": [
+          "react-native@0.89.1 declarations",
           "react-native@0.89.1/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#GestureResponderHandlers"
         ]
       },
@@ -7828,11 +7841,12 @@
       ],
       "propsFrom": "./dist/index.d.ts",
       "inheritedProps": {
-        "count": 12,
+        "count": 113,
         "from": [
           "ViewProps"
         ],
         "sources": [
+          "react-native@0.89.1 declarations",
           "react-native@0.89.1/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#GestureResponderHandlers"
         ]
       },
@@ -7929,11 +7943,12 @@
       ],
       "propsFrom": "./dist/index.d.ts",
       "inheritedProps": {
-        "count": 12,
+        "count": 113,
         "from": [
           "ViewProps"
         ],
         "sources": [
+          "react-native@0.89.1 declarations",
           "react-native@0.89.1/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#GestureResponderHandlers"
         ]
       },
@@ -8023,7 +8038,8 @@
         {
           "name": "id",
           "type": "string",
-          "required": true
+          "required": true,
+          "description": "Used to locate this view from native classes. Has precedence over `nativeID` prop. > This disables the 'layout-only view removal' optimization for this view! See https://reactnative.dev/docs/view#id"
         },
         {
           "name": "inputClassName",
@@ -8058,12 +8074,13 @@
       ],
       "propsFrom": "./dist/index.d.ts",
       "inheritedProps": {
-        "count": 12,
+        "count": 180,
         "from": [
           "TextInputProps",
           "ViewProps"
         ],
         "sources": [
+          "react-native@0.89.1 declarations",
           "react-native@0.89.1/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#GestureResponderHandlers"
         ]
       },
@@ -8193,12 +8210,13 @@
       ],
       "propsFrom": "./dist/components/Button.d.ts",
       "inheritedProps": {
-        "count": 12,
+        "count": 128,
         "from": [
           "PressableProps",
           "ViewProps"
         ],
         "sources": [
+          "react-native@0.89.1 declarations",
           "react-native@0.89.1/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#GestureResponderHandlers"
         ]
       },
@@ -8288,11 +8306,12 @@
       ],
       "propsFrom": "./dist/components/Card.d.ts",
       "inheritedProps": {
-        "count": 12,
+        "count": 113,
         "from": [
           "ViewProps"
         ],
         "sources": [
+          "react-native@0.89.1 declarations",
           "react-native@0.89.1/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#GestureResponderHandlers"
         ]
       },
@@ -8408,11 +8427,12 @@
       ],
       "propsFrom": "./dist/components/DragGrabHandle.d.ts",
       "inheritedProps": {
-        "count": 12,
+        "count": 112,
         "from": [
           "ViewProps"
         ],
         "sources": [
+          "react-native@0.89.1 declarations",
           "react-native@0.89.1/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#GestureResponderHandlers"
         ]
       },
@@ -8483,11 +8503,12 @@
       ],
       "propsFrom": "./dist/components/FieldGroup.d.ts",
       "inheritedProps": {
-        "count": 12,
+        "count": 113,
         "from": [
           "ViewProps"
         ],
         "sources": [
+          "react-native@0.89.1 declarations",
           "react-native@0.89.1/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#GestureResponderHandlers"
         ]
       },
@@ -8590,11 +8611,12 @@
       ],
       "propsFrom": "./dist/components/FieldGroup.d.ts",
       "inheritedProps": {
-        "count": 12,
+        "count": 112,
         "from": [
           "ViewProps"
         ],
         "sources": [
+          "react-native@0.89.1 declarations",
           "react-native@0.89.1/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#GestureResponderHandlers"
         ]
       },
@@ -8657,12 +8679,14 @@
         {
           "name": "accessibilityHint",
           "type": "string | undefined",
-          "required": false
+          "required": false,
+          "description": "An accessibility hint helps users understand what will happen when they perform an action on the accessibility element when that result is not obvious from the accessibility label. See https://reactnative.dev/docs/view#accessibilityHint"
         },
         {
           "name": "aria-label",
           "type": "string",
-          "required": true
+          "required": true,
+          "description": "Alias for accessibilityLabel https://reactnative.dev/docs/view#accessibilitylabel https://github.com/facebook/react-native/issues/34424"
         },
         {
           "name": "className",
@@ -8696,7 +8720,7 @@
         },
         {
           "name": "style",
-          "type": "any",
+          "type": "____ViewStyleProp_Internal | ((state: PressableStateCallbackType) => ViewStyleProp) | undefined",
           "required": false
         },
         {
@@ -8717,12 +8741,13 @@
       ],
       "propsFrom": "./dist/components/IconButton.d.ts",
       "inheritedProps": {
-        "count": 12,
+        "count": 125,
         "from": [
           "PressableProps",
           "ViewProps"
         ],
         "sources": [
+          "react-native@0.89.1 declarations",
           "react-native@0.89.1/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#GestureResponderHandlers"
         ]
       },
@@ -8901,7 +8926,8 @@
         {
           "name": "aria-label",
           "type": "string | undefined",
-          "required": false
+          "required": false,
+          "description": "Alias for accessibilityLabel https://reactnative.dev/docs/view#accessibilitylabel https://github.com/facebook/react-native/issues/34424"
         },
         {
           "name": "children",
@@ -8921,11 +8947,12 @@
       ],
       "propsFrom": "./dist/components/List.d.ts",
       "inheritedProps": {
-        "count": 12,
+        "count": 111,
         "from": [
           "ViewProps"
         ],
         "sources": [
+          "react-native@0.89.1 declarations",
           "react-native@0.89.1/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#GestureResponderHandlers"
         ]
       },
@@ -8987,7 +9014,8 @@
         {
           "name": "accessibilityHint",
           "type": "string | undefined",
-          "required": false
+          "required": false,
+          "description": "An accessibility hint helps users understand what will happen when they perform an action on the accessibility element when that result is not obvious from the accessibility label. See https://reactnative.dev/docs/view#accessibilityHint"
         },
         {
           "name": "children",
@@ -9047,11 +9075,12 @@
       ],
       "propsFrom": "./dist/components/List.d.ts",
       "inheritedProps": {
-        "count": 12,
+        "count": 111,
         "from": [
           "ViewProps"
         ],
         "sources": [
+          "react-native@0.89.1 declarations",
           "react-native@0.89.1/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#GestureResponderHandlers"
         ]
       },
@@ -9200,11 +9229,12 @@
       ],
       "propsFrom": "./dist/components/NavigationRail.d.ts",
       "inheritedProps": {
-        "count": 12,
+        "count": 113,
         "from": [
           "ViewProps"
         ],
         "sources": [
+          "react-native@0.89.1 declarations",
           "react-native@0.89.1/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#GestureResponderHandlers"
         ]
       },
@@ -9304,11 +9334,12 @@
       ],
       "propsFrom": "./dist/components/NavigationRail.d.ts",
       "inheritedProps": {
-        "count": 12,
+        "count": 113,
         "from": [
           "ViewProps"
         ],
         "sources": [
+          "react-native@0.89.1 declarations",
           "react-native@0.89.1/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#GestureResponderHandlers"
         ]
       },
@@ -9405,11 +9436,12 @@
       ],
       "propsFrom": "./dist/components/NavigationRail.d.ts",
       "inheritedProps": {
-        "count": 12,
+        "count": 113,
         "from": [
           "ViewProps"
         ],
         "sources": [
+          "react-native@0.89.1 declarations",
           "react-native@0.89.1/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#GestureResponderHandlers"
         ]
       },
@@ -9472,12 +9504,14 @@
         {
           "name": "aria-label",
           "type": "string | undefined",
-          "required": false
+          "required": false,
+          "description": "Alias for accessibilityLabel https://reactnative.dev/docs/view#accessibilitylabel https://github.com/facebook/react-native/issues/34424"
         },
         {
           "name": "aria-labelledby",
           "type": "string | undefined",
-          "required": false
+          "required": false,
+          "description": "Identifies the element that labels the element it is applied to. When the assistive technology focuses on the component with this props, the text is read aloud. The value should should match the nativeID of the related element."
         },
         {
           "name": "className",
@@ -9496,7 +9530,7 @@
         },
         {
           "name": "labelStyle",
-          "type": "any",
+          "type": "StyleProp<TextStyle> | undefined",
           "required": false
         },
         {
@@ -9516,7 +9550,7 @@
         },
         {
           "name": "segmentStyle",
-          "type": "any",
+          "type": "StyleProp<ViewStyle> | ((state: { selected: boolean; disabled: boolean; pressed: boolean; }) => StyleProp<ViewStyle>) | undefined",
           "required": false
         },
         {
@@ -9532,11 +9566,12 @@
       ],
       "propsFrom": "./dist/components/SegmentedControl.d.ts",
       "inheritedProps": {
-        "count": 12,
+        "count": 110,
         "from": [
           "ViewProps"
         ],
         "sources": [
+          "react-native@0.89.1 declarations",
           "react-native@0.89.1/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#GestureResponderHandlers"
         ]
       },
@@ -9675,11 +9710,12 @@
       ],
       "propsFrom": "./dist/components/Select.d.ts",
       "inheritedProps": {
-        "count": 12,
+        "count": 112,
         "from": [
           "ViewProps"
         ],
         "sources": [
+          "react-native@0.89.1 declarations",
           "react-native@0.89.1/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#GestureResponderHandlers"
         ]
       },
@@ -9742,7 +9778,8 @@
         {
           "name": "aria-label",
           "type": "string | undefined",
-          "required": false
+          "required": false,
+          "description": "Alias for accessibilityLabel https://reactnative.dev/docs/view#accessibilitylabel https://github.com/facebook/react-native/issues/34424"
         },
         {
           "name": "className",
@@ -9761,7 +9798,7 @@
         },
         {
           "name": "semantics",
-          "type": "\"tabs\" | \"navigation\" | undefined",
+          "type": "\"navigation\" | \"tabs\" | undefined",
           "required": false
         },
         {
@@ -9782,11 +9819,12 @@
       ],
       "propsFrom": "./dist/components/TabBar.d.ts",
       "inheritedProps": {
-        "count": 12,
+        "count": 111,
         "from": [
           "ViewProps"
         ],
         "sources": [
+          "react-native@0.89.1 declarations",
           "react-native@0.89.1/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#GestureResponderHandlers"
         ]
       },
@@ -9875,7 +9913,8 @@
         {
           "name": "id",
           "type": "string",
-          "required": true
+          "required": true,
+          "description": "Used to locate this view from native classes. Has precedence over `nativeID` prop. > This disables the 'layout-only view removal' optimization for this view! See https://reactnative.dev/docs/view#id"
         },
         {
           "name": "inputClassName",
@@ -9910,12 +9949,13 @@
       ],
       "propsFrom": "./dist/components/TextField.d.ts",
       "inheritedProps": {
-        "count": 12,
+        "count": 180,
         "from": [
           "TextInputProps",
           "ViewProps"
         ],
         "sources": [
+          "react-native@0.89.1 declarations",
           "react-native@0.89.1/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#GestureResponderHandlers"
         ]
       },
@@ -10018,11 +10058,12 @@
       ],
       "propsFrom": "./dist/components/Toolbar.d.ts",
       "inheritedProps": {
-        "count": 12,
+        "count": 112,
         "from": [
           "ViewProps"
         ],
         "sources": [
+          "react-native@0.89.1 declarations",
           "react-native@0.89.1/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#GestureResponderHandlers"
         ]
       },
@@ -10206,7 +10247,7 @@
         },
         {
           "name": "fit",
-          "type": "any",
+          "type": "ImageResizeMode | undefined",
           "required": false
         },
         {
@@ -10231,7 +10272,7 @@
         },
         {
           "name": "style",
-          "type": "any",
+          "type": "StyleProp<ViewStyle> | undefined",
           "required": false
         },
         {
@@ -10349,11 +10390,12 @@
       ],
       "propsFrom": "./dist/components/content/KeyValueList.d.ts",
       "inheritedProps": {
-        "count": 12,
+        "count": 113,
         "from": [
           "ViewProps"
         ],
         "sources": [
+          "react-native@0.89.1 declarations",
           "react-native@0.89.1/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#GestureResponderHandlers"
         ]
       },
@@ -10551,7 +10593,7 @@
         },
         {
           "name": "style",
-          "type": "any",
+          "type": "StyleProp<ViewStyle> | undefined",
           "required": false
         },
         {
@@ -11040,11 +11082,12 @@
       ],
       "propsFrom": "./dist/components/data/DataTable.d.ts",
       "inheritedProps": {
-        "count": 12,
+        "count": 113,
         "from": [
           "ViewProps"
         ],
         "sources": [
+          "react-native@0.89.1 declarations",
           "react-native@0.89.1/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#GestureResponderHandlers"
         ]
       },
@@ -11170,11 +11213,12 @@
       ],
       "propsFrom": "./dist/components/data/DaySchedule.d.ts",
       "inheritedProps": {
-        "count": 12,
+        "count": 112,
         "from": [
           "ViewProps"
         ],
         "sources": [
+          "react-native@0.89.1 declarations",
           "react-native@0.89.1/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#GestureResponderHandlers"
         ]
       },
@@ -11803,7 +11847,27 @@
           "required": false
         },
         {
+          "name": "formatColumnLabel",
+          "type": "((column: SchedulerColumn) => string) | undefined",
+          "required": false
+        },
+        {
+          "name": "formatHour",
+          "type": "((hour: number) => string) | undefined",
+          "required": false
+        },
+        {
+          "name": "formatTime",
+          "type": "((minuteOfDay: number) => string) | undefined",
+          "required": false
+        },
+        {
           "name": "hourHeight",
+          "type": "number | undefined",
+          "required": false
+        },
+        {
+          "name": "initialScrollMinute",
           "type": "number | undefined",
           "required": false
         },
@@ -11873,6 +11937,11 @@
           "required": false
         },
         {
+          "name": "showViewSwitcher",
+          "type": "boolean | undefined",
+          "required": false
+        },
+        {
           "name": "slotMinutes",
           "type": "number | undefined",
           "required": false
@@ -11893,7 +11962,7 @@
           "required": false
         }
       ],
-      "propsFrom": "./dist/components/data/Scheduler.d.ts",
+      "propsFrom": "./dist/components/data/Scheduler.web.d.ts",
       "inheritedProps": {
         "count": 0,
         "from": [],
@@ -11901,7 +11970,7 @@
       },
       "otherContracts": [],
       "signatures": [
-        "export declare function Scheduler({ day, now, view, focusedResourceId, resourceFilter, hourHeight, slotMinutes, minimumColumnWidth, timeGutterWidth, selectedEventId, editable, allowResourceMove, allowResize, showCurrentTime, availability, labels, onViewChange, onEventSelect, onEventMove, onEventResize, onEmptySlotPress, renderEvent, renderResourceHeader, className, testID, }: SchedulerProps): import(\"react\").JSX.Element;"
+        "export declare function Scheduler(props: SchedulerProps): import(\"react\").JSX.Element;"
       ],
       "example": {
         "status": "platform example; runtime verification pending",
@@ -11910,11 +11979,10 @@
       },
       "accessibility": [
         "Provide a meaningful accessible name for interactive content. Preserve focus order, text scaling and reduced-motion preferences.",
-        "The platform table records measured support, not screen-reader speech or physical input acceptance.",
-        "Source-declared roles: button, status. Verify the active role, name and value in the mounted host; source inspection is not assistive-technology output."
+        "The platform table records measured support, not screen-reader speech or physical input acceptance."
       ],
       "declarationIdentities": [
-        "@nyc-tron/ui/dist/components/data/Scheduler.d.ts#Scheduler"
+        "@nyc-tron/ui/dist/components/data/Scheduler.web.d.ts#Scheduler"
       ]
     },
     {
@@ -12065,7 +12133,7 @@
         },
         {
           "name": "className",
-          "type": "string",
+          "type": "string | undefined",
           "required": false
         },
         {
@@ -12080,7 +12148,7 @@
         },
         {
           "name": "padded",
-          "type": "boolean",
+          "type": "boolean | undefined",
           "required": false
         },
         {
@@ -12090,7 +12158,7 @@
         },
         {
           "name": "surface",
-          "type": "CardSurface",
+          "type": "CardSurface | undefined",
           "required": false
         },
         {
@@ -12110,7 +12178,7 @@
         },
         {
           "name": "unstyled",
-          "type": "boolean",
+          "type": "boolean | undefined",
           "required": false
         },
         {
@@ -12121,11 +12189,12 @@
       ],
       "propsFrom": "./dist/components/data/StatCard.d.ts",
       "inheritedProps": {
-        "count": 12,
+        "count": 113,
         "from": [
           "ViewProps"
         ],
         "sources": [
+          "react-native@0.89.1 declarations",
           "react-native@0.89.1/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#GestureResponderHandlers"
         ]
       },
@@ -12208,7 +12277,7 @@
         },
         {
           "name": "timestamp",
-          "type": "Pick<TimestampProps, \"format\" | \"now\" | \"locale\" | \"timeZone\" | \"dateStyle\"> | undefined",
+          "type": "Pick<TimestampProps, \"now\" | \"format\" | \"locale\" | \"timeZone\" | \"dateStyle\"> | undefined",
           "required": false
         }
       ],
@@ -12365,11 +12434,12 @@
       ],
       "propsFrom": "./dist/components/data/TreeGrid.d.ts",
       "inheritedProps": {
-        "count": 12,
+        "count": 113,
         "from": [
           "ViewProps"
         ],
         "sources": [
+          "react-native@0.89.1 declarations",
           "react-native@0.89.1/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#GestureResponderHandlers"
         ]
       },
@@ -12473,7 +12543,7 @@
         },
         {
           "name": "style",
-          "type": "any",
+          "type": "StyleProp<ViewStyle> | undefined",
           "required": false
         },
         {
@@ -12576,11 +12646,12 @@
       ],
       "propsFrom": "./dist/components/feedback/Badge.d.ts",
       "inheritedProps": {
-        "count": 12,
+        "count": 113,
         "from": [
           "ViewProps"
         ],
         "sources": [
+          "react-native@0.89.1 declarations",
           "react-native@0.89.1/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#GestureResponderHandlers"
         ]
       },
@@ -12670,7 +12741,7 @@
         },
         {
           "name": "live",
-          "type": "\"status\" | \"alert\" | undefined",
+          "type": "\"alert\" | \"status\" | undefined",
           "required": false
         },
         {
@@ -12701,11 +12772,12 @@
       ],
       "propsFrom": "./dist/components/feedback/Banner.d.ts",
       "inheritedProps": {
-        "count": 12,
+        "count": 112,
         "from": [
           "ViewProps"
         ],
         "sources": [
+          "react-native@0.89.1 declarations",
           "react-native@0.89.1/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#GestureResponderHandlers"
         ]
       },
@@ -12789,7 +12861,7 @@
         },
         {
           "name": "style",
-          "type": "any",
+          "type": "StyleProp<ViewStyle> | undefined",
           "required": false
         },
         {
@@ -13028,11 +13100,12 @@
       ],
       "propsFrom": "./dist/components/feedback/EmptyState.d.ts",
       "inheritedProps": {
-        "count": 12,
+        "count": 113,
         "from": [
           "ViewProps"
         ],
         "sources": [
+          "react-native@0.89.1 declarations",
           "react-native@0.89.1/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#GestureResponderHandlers"
         ]
       },
@@ -13119,11 +13192,12 @@
       ],
       "propsFrom": "./dist/components/feedback/ErrorMessage.d.ts",
       "inheritedProps": {
-        "count": 12,
+        "count": 113,
         "from": [
           "ViewProps"
         ],
         "sources": [
+          "react-native@0.89.1 declarations",
           "react-native@0.89.1/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#GestureResponderHandlers"
         ]
       },
@@ -13191,16 +13265,6 @@
           "required": false
         },
         {
-          "name": "style",
-          "type": "ViewProps",
-          "required": true
-        },
-        {
-          "name": "testID",
-          "type": "ViewProps",
-          "required": true
-        },
-        {
           "name": "variant",
           "type": "LoadingSkeletonVariant | undefined",
           "required": false
@@ -13208,11 +13272,13 @@
       ],
       "propsFrom": "./dist/components/feedback/LoadingSkeleton.d.ts",
       "inheritedProps": {
-        "count": 0,
+        "count": 2,
         "from": [
           "ViewProps"
         ],
-        "sources": []
+        "sources": [
+          "react-native@0.89.1 declarations"
+        ]
       },
       "otherContracts": [],
       "signatures": [
@@ -13220,7 +13286,7 @@
       ],
       "example": {
         "status": "platform example; runtime verification pending",
-        "code": "import * as React from \"react\";\nimport { Text } from \"react-native\";\nimport { LoadingSkeleton as Component } from \"@nyc-tron/ui/components/feedback/LoadingSkeleton\";\n\n// Minimal controlled data. Connect callbacks to your app's Zustand store.\nconst props = {\n    \"style\": {  },\n    \"testID\": {  },\n} satisfies React.ComponentProps<typeof Component>;\n\nexport default function Example() {\n  return <Component {...props} />;\n}\n",
+        "code": "import * as React from \"react\";\nimport { Text } from \"react-native\";\nimport { LoadingSkeleton as Component } from \"@nyc-tron/ui/components/feedback/LoadingSkeleton\";\n\n// Minimal controlled data. Connect callbacks to your app's Zustand store.\nconst props = {\n    ...({  }),\n} satisfies React.ComponentProps<typeof Component>;\n\nexport default function Example() {\n  return <Component {...props} />;\n}\n",
         "limitations": []
       },
       "accessibility": [
@@ -13459,11 +13525,12 @@
       ],
       "propsFrom": "./dist/components/feedback/ProgressBar.web.d.ts",
       "inheritedProps": {
-        "count": 12,
+        "count": 110,
         "from": [
           "ViewProps"
         ],
         "sources": [
+          "react-native@0.89.1 declarations",
           "react-native@0.89.1/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#GestureResponderHandlers"
         ]
       },
@@ -13562,11 +13629,12 @@
       ],
       "propsFrom": "./dist/components/feedback/Spinner.web.d.ts",
       "inheritedProps": {
-        "count": 12,
+        "count": 111,
         "from": [
           "ViewProps"
         ],
         "sources": [
+          "react-native@0.89.1 declarations",
           "react-native@0.89.1/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#GestureResponderHandlers"
         ]
       },
@@ -13639,16 +13707,6 @@
           "required": false
         },
         {
-          "name": "style",
-          "type": "ViewProps",
-          "required": true
-        },
-        {
-          "name": "testID",
-          "type": "ViewProps",
-          "required": true
-        },
-        {
           "name": "tone",
           "type": "StatusDotTone | undefined",
           "required": false
@@ -13656,11 +13714,13 @@
       ],
       "propsFrom": "./dist/components/feedback/StatusDot.d.ts",
       "inheritedProps": {
-        "count": 0,
+        "count": 2,
         "from": [
           "ViewProps"
         ],
-        "sources": []
+        "sources": [
+          "react-native@0.89.1 declarations"
+        ]
       },
       "otherContracts": [],
       "signatures": [
@@ -13668,7 +13728,7 @@
       ],
       "example": {
         "status": "platform example; runtime verification pending",
-        "code": "import * as React from \"react\";\nimport { Text } from \"react-native\";\nimport { StatusDot as Component } from \"@nyc-tron/ui/components/feedback/StatusDot\";\n\n// Minimal controlled data. Connect callbacks to your app's Zustand store.\nconst props = {\n    \"style\": {  },\n    \"testID\": {  },\n} satisfies React.ComponentProps<typeof Component>;\n\nexport default function Example() {\n  return <Component {...props} />;\n}\n",
+        "code": "import * as React from \"react\";\nimport { Text } from \"react-native\";\nimport { StatusDot as Component } from \"@nyc-tron/ui/components/feedback/StatusDot\";\n\n// Minimal controlled data. Connect callbacks to your app's Zustand store.\nconst props = {\n    ...({  }),\n} satisfies React.ComponentProps<typeof Component>;\n\nexport default function Example() {\n  return <Component {...props} />;\n}\n",
         "limitations": []
       },
       "accessibility": [
@@ -13730,6 +13790,11 @@
           "required": false
         },
         {
+          "name": "countdown",
+          "type": "React.ReactNode",
+          "required": false
+        },
+        {
           "name": "description",
           "type": "string | undefined",
           "required": false
@@ -13751,7 +13816,7 @@
         },
         {
           "name": "live",
-          "type": "ToastLive | \"off\" | undefined",
+          "type": "\"off\" | ToastLive | undefined",
           "required": false
         },
         {
@@ -13787,17 +13852,18 @@
       ],
       "propsFrom": "./dist/components/feedback/Toast.web.d.ts",
       "inheritedProps": {
-        "count": 12,
+        "count": 112,
         "from": [
           "ViewProps"
         ],
         "sources": [
+          "react-native@0.89.1 declarations",
           "react-native@0.89.1/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#GestureResponderHandlers"
         ]
       },
       "otherContracts": [],
       "signatures": [
-        "export declare function Toast({ ref, tone, title, description, action, onDismiss, dismissLabel, live, icon, className, titleClassName, descriptionClassName, actionClassName, unstyled, ...rest }: ToastProps): import(\"react\").JSX.Element;"
+        "export declare function Toast({ ref, tone, title, description, action, countdown, onDismiss, dismissLabel, live, icon, className, titleClassName, descriptionClassName, actionClassName, unstyled, ...rest }: ToastProps): import(\"react\").JSX.Element;"
       ],
       "example": {
         "status": "platform example; runtime verification pending",
@@ -13995,11 +14061,12 @@
       ],
       "propsFrom": "./dist/components/feedback/Toast.web.d.ts",
       "inheritedProps": {
-        "count": 12,
+        "count": 113,
         "from": [
           "ViewProps"
         ],
         "sources": [
+          "react-native@0.89.1 declarations",
           "react-native@0.89.1/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#GestureResponderHandlers"
         ]
       },
@@ -14160,11 +14227,12 @@
       ],
       "propsFrom": "./dist/components/files/DropZone.web.d.ts",
       "inheritedProps": {
-        "count": 12,
+        "count": 113,
         "from": [
           "ViewProps"
         ],
         "sources": [
+          "react-native@0.89.1 declarations",
           "react-native@0.89.1/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#GestureResponderHandlers"
         ]
       },
@@ -14737,7 +14805,7 @@
         },
         {
           "name": "color",
-          "type": "any",
+          "type": "____ColorValue_Internal | undefined",
           "required": false
         },
         {
@@ -14802,7 +14870,7 @@
         },
         {
           "name": "style",
-          "type": "any",
+          "type": "StyleProp<ViewStyle> | undefined",
           "required": false
         },
         {
@@ -14813,12 +14881,13 @@
       ],
       "propsFrom": "./dist/components/forms/Checkbox.d.ts",
       "inheritedProps": {
-        "count": 12,
+        "count": 126,
         "from": [
           "PressableProps",
           "ViewProps"
         ],
         "sources": [
+          "react-native@0.89.1 declarations",
           "react-native@0.89.1/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#GestureResponderHandlers"
         ]
       },
@@ -14907,7 +14976,8 @@
         {
           "name": "id",
           "type": "string",
-          "required": true
+          "required": true,
+          "description": "Used to locate this view from native classes. Has precedence over `nativeID` prop. > This disables the 'layout-only view removal' optimization for this view! See https://reactnative.dev/docs/view#id"
         },
         {
           "name": "inputClassName",
@@ -14962,12 +15032,13 @@
       ],
       "propsFrom": "./dist/components/forms/CurrencyInput.d.ts",
       "inheritedProps": {
-        "count": 12,
+        "count": 174,
         "from": [
           "TextInputProps",
           "ViewProps"
         ],
         "sources": [
+          "react-native@0.89.1 declarations",
           "react-native@0.89.1/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#GestureResponderHandlers"
         ]
       },
@@ -15067,7 +15138,8 @@
         {
           "name": "id",
           "type": "string | undefined",
-          "required": false
+          "required": false,
+          "description": "Used to locate this view from native classes. Has precedence over `nativeID` prop. > This disables the 'layout-only view removal' optimization for this view! See https://reactnative.dev/docs/view#id"
         },
         {
           "name": "invalid",
@@ -15107,11 +15179,12 @@
       ],
       "propsFrom": "./dist/components/forms/Field.d.ts",
       "inheritedProps": {
-        "count": 12,
+        "count": 112,
         "from": [
           "ViewProps"
         ],
         "sources": [
+          "react-native@0.89.1 declarations",
           "react-native@0.89.1/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#GestureResponderHandlers"
         ]
       },
@@ -15280,7 +15353,8 @@
         {
           "name": "disabled",
           "type": "boolean | undefined",
-          "required": false
+          "required": false,
+          "description": "Specifies the disabled state of the text view for testing purposes."
         },
         {
           "name": "nativeID",
@@ -15315,11 +15389,13 @@
       ],
       "propsFrom": "./dist/components/forms/Field.d.ts",
       "inheritedProps": {
-        "count": 0,
+        "count": 71,
         "from": [
           "TextProps"
         ],
-        "sources": []
+        "sources": [
+          "react-native@0.89.1 declarations"
+        ]
       },
       "otherContracts": [],
       "signatures": [
@@ -15401,7 +15477,8 @@
         {
           "name": "id",
           "type": "string",
-          "required": true
+          "required": true,
+          "description": "Used to locate this view from native classes. Has precedence over `nativeID` prop. > This disables the 'layout-only view removal' optimization for this view! See https://reactnative.dev/docs/view#id"
         },
         {
           "name": "inputClassName",
@@ -15451,12 +15528,13 @@
       ],
       "propsFrom": "./dist/components/forms/OTPInput.d.ts",
       "inheritedProps": {
-        "count": 12,
+        "count": 169,
         "from": [
           "TextInputProps",
           "ViewProps"
         ],
         "sources": [
+          "react-native@0.89.1 declarations",
           "react-native@0.89.1/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#GestureResponderHandlers"
         ]
       },
@@ -15624,7 +15702,7 @@
         },
         {
           "name": "style",
-          "type": "any",
+          "type": "StyleProp<ViewStyle> | undefined",
           "required": false
         },
         {
@@ -15640,12 +15718,13 @@
       ],
       "propsFrom": "./dist/components/forms/Radio.web.d.ts",
       "inheritedProps": {
-        "count": 12,
+        "count": 126,
         "from": [
           "PressableProps",
           "ViewProps"
         ],
         "sources": [
+          "react-native@0.89.1 declarations",
           "react-native@0.89.1/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#GestureResponderHandlers"
         ]
       },
@@ -15765,11 +15844,12 @@
       ],
       "propsFrom": "./dist/components/forms/Radio.web.d.ts",
       "inheritedProps": {
-        "count": 12,
+        "count": 112,
         "from": [
           "ViewProps"
         ],
         "sources": [
+          "react-native@0.89.1 declarations",
           "react-native@0.89.1/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#GestureResponderHandlers"
         ]
       },
@@ -15873,7 +15953,7 @@
         },
         {
           "name": "style",
-          "type": "any",
+          "type": "StyleProp<ViewStyle> | undefined",
           "required": false
         },
         {
@@ -15889,12 +15969,13 @@
       ],
       "propsFrom": "./dist/components/forms/Radio.web.d.ts",
       "inheritedProps": {
-        "count": 12,
+        "count": 126,
         "from": [
           "PressableProps",
           "ViewProps"
         ],
         "sources": [
+          "react-native@0.89.1 declarations",
           "react-native@0.89.1/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#GestureResponderHandlers"
         ]
       },
@@ -16078,8 +16159,8 @@
       "props": [
         {
           "name": "disabled",
-          "type": "boolean",
-          "required": true
+          "type": "boolean | undefined",
+          "required": false
         },
         {
           "name": "hint",
@@ -16103,8 +16184,13 @@
         },
         {
           "name": "styled",
-          "type": "boolean",
-          "required": true
+          "type": "boolean | undefined",
+          "required": false
+        },
+        {
+          "name": "testID",
+          "type": "string | undefined",
+          "required": false
         }
       ],
       "propsFrom": "./dist/components/forms/SettingSwitch.d.ts",
@@ -16115,7 +16201,7 @@
       },
       "otherContracts": [],
       "signatures": [
-        "export declare function SettingSwitch({ label, on, onChange, disabled, styled, hint }: SettingSwitchProps): import(\"react\").JSX.Element;"
+        "export declare function SettingSwitch({ label, on, onChange, disabled, styled, hint, testID }: SettingSwitchProps): import(\"react\").JSX.Element;"
       ],
       "example": {
         "status": "interactive fixture available",
@@ -16177,7 +16263,7 @@
         },
         {
           "name": "color",
-          "type": "any",
+          "type": "____ColorValue_Internal | undefined",
           "required": false
         },
         {
@@ -16217,7 +16303,7 @@
         },
         {
           "name": "style",
-          "type": "any",
+          "type": "StyleProp<ViewStyle> | undefined",
           "required": false
         },
         {
@@ -16243,12 +16329,13 @@
       ],
       "propsFrom": "./dist/components/forms/Switch.d.ts",
       "inheritedProps": {
-        "count": 12,
+        "count": 126,
         "from": [
           "PressableProps",
           "ViewProps"
         ],
         "sources": [
+          "react-native@0.89.1 declarations",
           "react-native@0.89.1/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#GestureResponderHandlers"
         ]
       },
@@ -16358,7 +16445,8 @@
         {
           "name": "maxLength",
           "type": "number | undefined",
-          "required": false
+          "required": false,
+          "description": "Limits the maximum number of characters that can be entered. Use this instead of implementing the logic in JS to avoid flicker."
         },
         {
           "name": "maxRows",
@@ -16388,7 +16476,8 @@
         {
           "name": "rows",
           "type": "number | undefined",
-          "required": false
+          "required": false,
+          "description": "Sets the number of rows for a `TextInput`. Use it with multiline set to `true` to be able to fill the lines."
         },
         {
           "name": "showCount",
@@ -16403,12 +16492,13 @@
       ],
       "propsFrom": "./dist/components/forms/Textarea.d.ts",
       "inheritedProps": {
-        "count": 12,
+        "count": 175,
         "from": [
           "TextInputProps",
           "ViewProps"
         ],
         "sources": [
+          "react-native@0.89.1 declarations",
           "react-native@0.89.1/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#GestureResponderHandlers"
         ]
       },
@@ -17060,7 +17150,7 @@
         },
         {
           "name": "style",
-          "type": "any",
+          "type": "StyleProp<ViewStyle> | undefined",
           "required": false
         },
         {
@@ -17192,7 +17282,7 @@
         },
         {
           "name": "style",
-          "type": "any",
+          "type": "StyleProp<ViewStyle> | undefined",
           "required": false
         },
         {
@@ -17322,7 +17412,7 @@
         },
         {
           "name": "style",
-          "type": "any",
+          "type": "StyleProp<ViewStyle> | undefined",
           "required": false
         },
         {
@@ -17455,7 +17545,7 @@
         },
         {
           "name": "style",
-          "type": "any",
+          "type": "StyleProp<ViewStyle> | undefined",
           "required": false
         },
         {
@@ -17590,7 +17680,7 @@
         },
         {
           "name": "style",
-          "type": "any",
+          "type": "StyleProp<ViewStyle> | undefined",
           "required": false
         },
         {
@@ -17720,7 +17810,7 @@
         },
         {
           "name": "style",
-          "type": "any",
+          "type": "StyleProp<ViewStyle> | undefined",
           "required": false
         },
         {
@@ -17853,7 +17943,7 @@
         },
         {
           "name": "style",
-          "type": "any",
+          "type": "StyleProp<ViewStyle> | undefined",
           "required": false
         },
         {
@@ -18000,7 +18090,7 @@
         },
         {
           "name": "style",
-          "type": "any",
+          "type": "StyleProp<TextStyle> | undefined",
           "required": false
         },
         {
@@ -18078,7 +18168,8 @@
         {
           "name": "aria-label",
           "type": "string | undefined",
-          "required": false
+          "required": false,
+          "description": "Alias for accessibilityLabel https://reactnative.dev/docs/view#accessibilitylabel https://github.com/facebook/react-native/issues/34424"
         },
         {
           "name": "className",
@@ -18108,12 +18199,13 @@
       ],
       "propsFrom": "./dist/components/html/semantic.web.d.ts",
       "inheritedProps": {
-        "count": 12,
+        "count": 179,
         "from": [
           "TextInputProps",
           "ViewProps"
         ],
         "sources": [
+          "react-native@0.89.1 declarations",
           "react-native@0.89.1/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#GestureResponderHandlers"
         ]
       },
@@ -18242,7 +18334,7 @@
         },
         {
           "name": "style",
-          "type": "any",
+          "type": "StyleProp<TextStyle> | undefined",
           "required": false
         },
         {
@@ -18382,7 +18474,7 @@
         },
         {
           "name": "style",
-          "type": "any",
+          "type": "StyleProp<TextStyle> | undefined",
           "required": false
         },
         {
@@ -18539,7 +18631,7 @@
         },
         {
           "name": "style",
-          "type": "any",
+          "type": "StyleProp<TextStyle> | undefined",
           "required": false
         },
         {
@@ -18676,7 +18768,7 @@
         },
         {
           "name": "style",
-          "type": "any",
+          "type": "StyleProp<ViewStyle> | undefined",
           "required": false
         },
         {
@@ -18808,7 +18900,7 @@
         },
         {
           "name": "style",
-          "type": "any",
+          "type": "StyleProp<ViewStyle> | undefined",
           "required": false
         },
         {
@@ -18940,7 +19032,7 @@
         },
         {
           "name": "style",
-          "type": "any",
+          "type": "StyleProp<ViewStyle> | undefined",
           "required": false
         },
         {
@@ -19082,7 +19174,7 @@
         },
         {
           "name": "style",
-          "type": "any",
+          "type": "StyleProp<TextStyle> | undefined",
           "required": false
         },
         {
@@ -19214,7 +19306,7 @@
         },
         {
           "name": "style",
-          "type": "any",
+          "type": "StyleProp<ViewStyle> | undefined",
           "required": false
         },
         {
@@ -19344,7 +19436,7 @@
         },
         {
           "name": "style",
-          "type": "any",
+          "type": "StyleProp<ViewStyle> | undefined",
           "required": false
         },
         {
@@ -19475,7 +19567,7 @@
         },
         {
           "name": "style",
-          "type": "any",
+          "type": "StyleProp<ViewStyle> | undefined",
           "required": false
         },
         {
@@ -19606,7 +19698,7 @@
         },
         {
           "name": "style",
-          "type": "any",
+          "type": "StyleProp<ViewStyle> | undefined",
           "required": false
         },
         {
@@ -19747,7 +19839,7 @@
         },
         {
           "name": "style",
-          "type": "any",
+          "type": "StyleProp<ViewStyle> | undefined",
           "required": false
         },
         {
@@ -19878,7 +19970,7 @@
         },
         {
           "name": "style",
-          "type": "any",
+          "type": "StyleProp<ViewStyle> | undefined",
           "required": false
         },
         {
@@ -20019,12 +20111,12 @@
         },
         {
           "name": "scope",
-          "type": "\"col\" | \"row\" | undefined",
+          "type": "\"row\" | \"col\" | undefined",
           "required": false
         },
         {
           "name": "style",
-          "type": "any",
+          "type": "StyleProp<ViewStyle> | undefined",
           "required": false
         },
         {
@@ -20155,7 +20247,7 @@
         },
         {
           "name": "style",
-          "type": "any",
+          "type": "StyleProp<ViewStyle> | undefined",
           "required": false
         },
         {
@@ -20298,7 +20390,7 @@
         },
         {
           "name": "style",
-          "type": "any",
+          "type": "StyleProp<TextStyle> | undefined",
           "required": false
         },
         {
@@ -20391,11 +20483,12 @@
       ],
       "propsFrom": "./dist/components/layout/AdaptiveColumns.d.ts",
       "inheritedProps": {
-        "count": 12,
+        "count": 114,
         "from": [
           "ViewProps"
         ],
         "sources": [
+          "react-native@0.89.1 declarations",
           "react-native@0.89.1/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#GestureResponderHandlers"
         ]
       },
@@ -20466,11 +20559,12 @@
       ],
       "propsFrom": "./dist/components/layout/AdaptiveColumns.d.ts",
       "inheritedProps": {
-        "count": 12,
+        "count": 114,
         "from": [
           "ViewProps"
         ],
         "sources": [
+          "react-native@0.89.1 declarations",
           "react-native@0.89.1/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#GestureResponderHandlers"
         ]
       },
@@ -20635,7 +20729,7 @@
       "props": [
         {
           "name": "align",
-          "type": "\"start\" | \"end\" | \"center\" | undefined",
+          "type": "\"center\" | \"start\" | \"end\" | undefined",
           "required": false
         },
         {
@@ -20651,11 +20745,12 @@
       ],
       "propsFrom": "./dist/components/layout/ContentFrame.d.ts",
       "inheritedProps": {
-        "count": 12,
+        "count": 114,
         "from": [
           "ViewProps"
         ],
         "sources": [
+          "react-native@0.89.1 declarations",
           "react-native@0.89.1/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#GestureResponderHandlers"
         ]
       },
@@ -20729,11 +20824,12 @@
       ],
       "propsFrom": "./dist/components/layout/Divider.d.ts",
       "inheritedProps": {
-        "count": 12,
+        "count": 113,
         "from": [
           "ViewProps"
         ],
         "sources": [
+          "react-native@0.89.1 declarations",
           "react-native@0.89.1/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#GestureResponderHandlers"
         ]
       },
@@ -20807,11 +20903,12 @@
       ],
       "propsFrom": "./dist/components/layout/SceneFrame.d.ts",
       "inheritedProps": {
-        "count": 12,
+        "count": 114,
         "from": [
           "ViewProps"
         ],
         "sources": [
+          "react-native@0.89.1 declarations",
           "react-native@0.89.1/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#GestureResponderHandlers"
         ]
       },
@@ -20957,11 +21054,12 @@
       ],
       "propsFrom": "./dist/components/navigation/CollapsibleDrawer.d.ts",
       "inheritedProps": {
-        "count": 12,
+        "count": 113,
         "from": [
           "ViewProps"
         ],
         "sources": [
+          "react-native@0.89.1 declarations",
           "react-native@0.89.1/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#GestureResponderHandlers"
         ]
       },
@@ -21114,6 +21212,11 @@
           "required": false
         },
         {
+          "name": "returnFocusRef",
+          "type": "any",
+          "required": false
+        },
+        {
           "name": "size",
           "type": "DialogSize | undefined",
           "required": false
@@ -21152,7 +21255,7 @@
       },
       "otherContracts": [],
       "signatures": [
-        "export declare function AlertDialog({ ref, open, onOpenChange, title, description, children, confirmLabel, cancelLabel, onConfirm, onCancel, tone, busy, closeOnConfirm, dismissible, closeOnBackdrop, size, testID, className, overlayClassName, contentClassName, titleClassName, descriptionClassName, footerClassName, unstyled, colorScheme, }: AlertDialogProps): import(\"react\").JSX.Element;"
+        "export declare function AlertDialog({ ref, open, onOpenChange, returnFocusRef, title, description, children, confirmLabel, cancelLabel, onConfirm, onCancel, tone, busy, closeOnConfirm, dismissible, closeOnBackdrop, size, testID, className, overlayClassName, contentClassName, titleClassName, descriptionClassName, footerClassName, unstyled, colorScheme, }: AlertDialogProps): import(\"react\").JSX.Element;"
       ],
       "example": {
         "status": "platform example; runtime verification pending",
@@ -21735,8 +21838,13 @@
           "required": false
         },
         {
+          "name": "returnFocusRef",
+          "type": "any",
+          "required": false
+        },
+        {
           "name": "role",
-          "type": "\"dialog\" | \"alertdialog\" | undefined",
+          "type": "\"alertdialog\" | \"dialog\" | undefined",
           "required": false
         },
         {
@@ -21783,7 +21891,7 @@
       },
       "otherContracts": [],
       "signatures": [
-        "export declare function Dialog({ ref, open, onOpenChange, title, accessibilityLabel, showCloseButton, closeButtonLabel, description, children, footer, dismissible, closeOnBackdrop, busy, size, initialFocusRef, onDismiss, safeAreaInsets, reduceMotion, backdropLabel, role, testID, className, overlayClassName, contentClassName, titleClassName, descriptionClassName, bodyClassName, footerClassName, unstyled, colorScheme: _colorScheme, }: DialogProps): import(\"react\").JSX.Element;"
+        "export declare function Dialog({ ref, open, onOpenChange, title, accessibilityLabel, showCloseButton, closeButtonLabel, description, children, footer, dismissible, closeOnBackdrop, busy, size, initialFocusRef, returnFocusRef, onDismiss, safeAreaInsets, reduceMotion, backdropLabel, role, testID, className, overlayClassName, contentClassName, titleClassName, descriptionClassName, bodyClassName, footerClassName, unstyled, colorScheme: _colorScheme, }: DialogProps): import(\"react\").JSX.Element;"
       ],
       "example": {
         "status": "platform example; runtime verification pending",
@@ -22050,11 +22158,12 @@
       ],
       "propsFrom": "./dist/components/overlays/Portal.d.ts",
       "inheritedProps": {
-        "count": 12,
+        "count": 113,
         "from": [
           "ViewProps"
         ],
         "sources": [
+          "react-native@0.89.1 declarations",
           "react-native@0.89.1/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#GestureResponderHandlers"
         ]
       },
@@ -22255,6 +22364,11 @@
           "required": false
         },
         {
+          "name": "returnFocusRef",
+          "type": "any",
+          "required": false
+        },
+        {
           "name": "snapLabel",
           "type": "string | undefined",
           "required": false
@@ -22266,7 +22380,7 @@
         },
         {
           "name": "style",
-          "type": "any",
+          "type": "StyleProp<ViewStyle> | undefined",
           "required": false
         },
         {
@@ -22428,11 +22542,12 @@
       ],
       "propsFrom": "./dist/components/shell/AdaptiveDock.d.ts",
       "inheritedProps": {
-        "count": 12,
+        "count": 113,
         "from": [
           "ViewProps"
         ],
         "sources": [
+          "react-native@0.89.1 declarations",
           "react-native@0.89.1/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#GestureResponderHandlers"
         ]
       },
@@ -22584,11 +22699,12 @@
       ],
       "propsFrom": "./dist/components/shell/AssetBrowser.d.ts",
       "inheritedProps": {
-        "count": 12,
+        "count": 113,
         "from": [
           "ViewProps"
         ],
         "sources": [
+          "react-native@0.89.1 declarations",
           "react-native@0.89.1/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#GestureResponderHandlers"
         ]
       },
@@ -22655,7 +22771,8 @@
         {
           "name": "disabled",
           "type": "boolean | undefined",
-          "required": false
+          "required": false,
+          "description": "Whether the press behavior is disabled."
         },
         {
           "name": "items",
@@ -22695,12 +22812,13 @@
       ],
       "propsFrom": "./dist/components/shell/ContextMenu.d.ts",
       "inheritedProps": {
-        "count": 12,
+        "count": 127,
         "from": [
           "PressableProps",
           "ViewProps"
         ],
         "sources": [
+          "react-native@0.89.1 declarations",
           "react-native@0.89.1/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#GestureResponderHandlers"
         ]
       },
@@ -22812,11 +22930,12 @@
       ],
       "propsFrom": "./dist/components/shell/ContextualToolbar.d.ts",
       "inheritedProps": {
-        "count": 12,
+        "count": 113,
         "from": [
           "ViewProps"
         ],
         "sources": [
+          "react-native@0.89.1 declarations",
           "react-native@0.89.1/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#GestureResponderHandlers"
         ]
       },
@@ -22939,11 +23058,12 @@
       ],
       "propsFrom": "./dist/components/shell/DocumentTabBar.d.ts",
       "inheritedProps": {
-        "count": 12,
+        "count": 113,
         "from": [
           "ViewProps"
         ],
         "sources": [
+          "react-native@0.89.1 declarations",
           "react-native@0.89.1/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#GestureResponderHandlers"
         ]
       },
@@ -23330,11 +23450,12 @@
       ],
       "propsFrom": "./dist/components/shell/FocusScope.d.ts",
       "inheritedProps": {
-        "count": 12,
+        "count": 113,
         "from": [
           "ViewProps"
         ],
         "sources": [
+          "react-native@0.89.1 declarations",
           "react-native@0.89.1/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#GestureResponderHandlers"
         ]
       },
@@ -23446,11 +23567,12 @@
       ],
       "propsFrom": "./dist/components/shell/HistoryPanel.d.ts",
       "inheritedProps": {
-        "count": 12,
+        "count": 113,
         "from": [
           "ViewProps"
         ],
         "sources": [
+          "react-native@0.89.1 declarations",
           "react-native@0.89.1/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#GestureResponderHandlers"
         ]
       },
@@ -23557,11 +23679,12 @@
       ],
       "propsFrom": "./dist/components/shell/InspectorPanel.d.ts",
       "inheritedProps": {
-        "count": 12,
+        "count": 113,
         "from": [
           "ViewProps"
         ],
         "sources": [
+          "react-native@0.89.1 declarations",
           "react-native@0.89.1/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#GestureResponderHandlers"
         ]
       },
@@ -23668,11 +23791,12 @@
       ],
       "propsFrom": "./dist/components/shell/InspectorSearch.d.ts",
       "inheritedProps": {
-        "count": 12,
+        "count": 113,
         "from": [
           "ViewProps"
         ],
         "sources": [
+          "react-native@0.89.1 declarations",
           "react-native@0.89.1/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#GestureResponderHandlers"
         ]
       },
@@ -23799,11 +23923,12 @@
       ],
       "propsFrom": "./dist/components/shell/InspectorSection.d.ts",
       "inheritedProps": {
-        "count": 12,
+        "count": 113,
         "from": [
           "ViewProps"
         ],
         "sources": [
+          "react-native@0.89.1 declarations",
           "react-native@0.89.1/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#GestureResponderHandlers"
         ]
       },
@@ -23997,7 +24122,8 @@
         {
           "name": "disabled",
           "type": "boolean | undefined",
-          "required": false
+          "required": false,
+          "description": "Whether the press behavior is disabled."
         },
         {
           "name": "editScope",
@@ -24042,12 +24168,13 @@
       ],
       "propsFrom": "./dist/components/shell/MenuButton.d.ts",
       "inheritedProps": {
-        "count": 12,
+        "count": 125,
         "from": [
           "PressableProps",
           "ViewProps"
         ],
         "sources": [
+          "react-native@0.89.1 declarations",
           "react-native@0.89.1/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#GestureResponderHandlers"
         ]
       },
@@ -24212,11 +24339,12 @@
       ],
       "propsFrom": "./dist/components/shell/NumericScrubField.d.ts",
       "inheritedProps": {
-        "count": 12,
+        "count": 113,
         "from": [
           "ViewProps"
         ],
         "sources": [
+          "react-native@0.89.1 declarations",
           "react-native@0.89.1/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#GestureResponderHandlers"
         ]
       },
@@ -24394,11 +24522,12 @@
       ],
       "propsFrom": "./dist/components/shell/PaneSplitter.d.ts",
       "inheritedProps": {
-        "count": 12,
+        "count": 113,
         "from": [
           "ViewProps"
         ],
         "sources": [
+          "react-native@0.89.1 declarations",
           "react-native@0.89.1/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#GestureResponderHandlers"
         ]
       },
@@ -24559,11 +24688,12 @@
       ],
       "propsFrom": "./dist/components/shell/PrecisionScrubber.d.ts",
       "inheritedProps": {
-        "count": 12,
+        "count": 113,
         "from": [
           "ViewProps"
         ],
         "sources": [
+          "react-native@0.89.1 declarations",
           "react-native@0.89.1/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#GestureResponderHandlers"
         ]
       },
@@ -24696,11 +24826,12 @@
       ],
       "propsFrom": "./dist/components/shell/PresetGallery.d.ts",
       "inheritedProps": {
-        "count": 12,
+        "count": 113,
         "from": [
           "ViewProps"
         ],
         "sources": [
+          "react-native@0.89.1 declarations",
           "react-native@0.89.1/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#GestureResponderHandlers"
         ]
       },
@@ -24812,11 +24943,12 @@
       ],
       "propsFrom": "./dist/components/shell/PropertyRow.d.ts",
       "inheritedProps": {
-        "count": 12,
+        "count": 113,
         "from": [
           "ViewProps"
         ],
         "sources": [
+          "react-native@0.89.1 declarations",
           "react-native@0.89.1/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#GestureResponderHandlers"
         ]
       },
@@ -24973,11 +25105,12 @@
       ],
       "propsFrom": "./dist/components/shell/RangeSlider.d.ts",
       "inheritedProps": {
-        "count": 12,
+        "count": 113,
         "from": [
           "ViewProps"
         ],
         "sources": [
+          "react-native@0.89.1 declarations",
           "react-native@0.89.1/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#GestureResponderHandlers"
         ]
       },
@@ -25105,11 +25238,12 @@
       ],
       "propsFrom": "./dist/components/shell/RibbonTabs.d.ts",
       "inheritedProps": {
-        "count": 12,
+        "count": 113,
         "from": [
           "ViewProps"
         ],
         "sources": [
+          "react-native@0.89.1 declarations",
           "react-native@0.89.1/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#GestureResponderHandlers"
         ]
       },
@@ -25272,11 +25406,12 @@
       ],
       "propsFrom": "./dist/components/shell/RotaryKnob.d.ts",
       "inheritedProps": {
-        "count": 12,
+        "count": 113,
         "from": [
           "ViewProps"
         ],
         "sources": [
+          "react-native@0.89.1 declarations",
           "react-native@0.89.1/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#GestureResponderHandlers"
         ]
       },
@@ -25429,11 +25564,12 @@
       ],
       "propsFrom": "./dist/components/shell/SliderField.d.ts",
       "inheritedProps": {
-        "count": 12,
+        "count": 113,
         "from": [
           "ViewProps"
         ],
         "sources": [
+          "react-native@0.89.1 declarations",
           "react-native@0.89.1/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#GestureResponderHandlers"
         ]
       },
@@ -25556,11 +25692,12 @@
       ],
       "propsFrom": "./dist/components/shell/SplitButton.d.ts",
       "inheritedProps": {
-        "count": 12,
+        "count": 113,
         "from": [
           "ViewProps"
         ],
         "sources": [
+          "react-native@0.89.1 declarations",
           "react-native@0.89.1/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#GestureResponderHandlers"
         ]
       },
@@ -25678,11 +25815,12 @@
       ],
       "propsFrom": "./dist/components/shell/StatusBar.d.ts",
       "inheritedProps": {
-        "count": 12,
+        "count": 113,
         "from": [
           "ViewProps"
         ],
         "sources": [
+          "react-native@0.89.1 declarations",
           "react-native@0.89.1/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#GestureResponderHandlers"
         ]
       },
@@ -25789,11 +25927,12 @@
       ],
       "propsFrom": "./dist/components/shell/ToastAndProgress.d.ts",
       "inheritedProps": {
-        "count": 12,
+        "count": 113,
         "from": [
           "ViewProps"
         ],
         "sources": [
+          "react-native@0.89.1 declarations",
           "react-native@0.89.1/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#GestureResponderHandlers"
         ]
       },
@@ -25920,11 +26059,12 @@
       ],
       "propsFrom": "./dist/components/shell/ToolRail.d.ts",
       "inheritedProps": {
-        "count": 12,
+        "count": 113,
         "from": [
           "ViewProps"
         ],
         "sources": [
+          "react-native@0.89.1 declarations",
           "react-native@0.89.1/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#GestureResponderHandlers"
         ]
       },
@@ -26072,11 +26212,12 @@
       ],
       "propsFrom": "./dist/components/shell/UnitInput.d.ts",
       "inheritedProps": {
-        "count": 12,
+        "count": 113,
         "from": [
           "ViewProps"
         ],
         "sources": [
+          "react-native@0.89.1 declarations",
           "react-native@0.89.1/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#GestureResponderHandlers"
         ]
       },
@@ -26248,11 +26389,12 @@
       ],
       "propsFrom": "./dist/components/shell/WorkspaceHost.d.ts",
       "inheritedProps": {
-        "count": 12,
+        "count": 113,
         "from": [
           "ViewProps"
         ],
         "sources": [
+          "react-native@0.89.1 declarations",
           "react-native@0.89.1/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#GestureResponderHandlers"
         ]
       },
@@ -26394,11 +26536,12 @@
       ],
       "propsFrom": "./dist/components/shell/WorkspacePresetSwitcher.d.ts",
       "inheritedProps": {
-        "count": 12,
+        "count": 113,
         "from": [
           "ViewProps"
         ],
         "sources": [
+          "react-native@0.89.1 declarations",
           "react-native@0.89.1/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#GestureResponderHandlers"
         ]
       },
@@ -26787,7 +26930,7 @@
         },
         {
           "name": "style",
-          "type": "any",
+          "type": "StyleProp<ViewStyle> | undefined",
           "required": false
         },
         {
