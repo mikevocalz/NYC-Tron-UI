@@ -11,6 +11,8 @@ const modules = {
   "react/jsx-runtime": {jsx: element, jsxs: element},
   "react-native": {Pressable: "Pressable", View: "View", Text: "Text", ActivityIndicator: "ActivityIndicator", Platform, StyleSheet: {flatten}},
   "./styles.ts": {joinClasses: (...values) => values.filter(Boolean).join(" ")},
+  // No TronThemeProvider: the theme target is the 44pt default.
+  "./theme/theme-context.ts": {useTargetSize: () => 44},
 };
 // Button maps its accessibility state through the real web role table.
 const load = (file, exportsObject = {}) => {

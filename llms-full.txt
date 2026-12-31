@@ -285,6 +285,8 @@ Changes by release and migration notes.
 
 ### 2.0.0 - 2026-12-19: Merged after the branch
 
+Add an optional targetSize theme value (at least 44, default 44), themeTargetSize(theme) and the useTargetSize() hook. Inside a TronThemeProvider whose theme sets it, Button, IconButton, Switch, SettingSwitch, Checkbox, Radio, SegmentedControl, TabBar, pressable ListItem, Sheet, Toast, AlertDialog, SliderField, SearchBar and TextField use it as their minimum press size; without one they render as before.
+
 Timed action toasts show the seconds left beside the action, the store gains timeLeft(id), and spoken toasts name their action ("Deleted 3 photos. Undo available.").
 
 Add optional easing, connected-transition, canvas and scrim theme tokens and minTargetSize for physical touch targets; the kit Switch and kit toasts follow the theme's motion.

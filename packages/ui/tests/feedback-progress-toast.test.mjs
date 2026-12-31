@@ -372,7 +372,8 @@ test("toast semantics: live regions, 44pt dismiss, external store, safe logical 
   assert.ok(shared.includes('role="alert" accessibilityLiveRegion="assertive"'));
   assert.ok(shared.includes('role="status" accessibilityLiveRegion="polite"'));
   assert.ok(shared.includes("min-h-11 min-w-11"));
-  assert.ok(shared.includes("minWidth:44,minHeight:44"));
+  assert.ok(shared.includes("minWidth:target,minHeight:target")&&shared.includes("const target=useTargetSize();"),
+    "the dismiss target is the theme's targetSize, 44 without a provider");
   assert.ok(shared.includes("accessibilityLabel={dismissLabel??`Dismiss ${title}`}"));
   assert.ok(shared.includes("useSyncExternalStore")&&shared.includes("createContext"));
   assert.ok(!/useState\b/.test(shared),"the queue is not React state");

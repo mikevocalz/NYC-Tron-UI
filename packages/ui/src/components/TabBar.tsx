@@ -1,6 +1,7 @@
 import { useRef, type ComponentRef, type ReactNode } from "react";
 import { I18nManager, Platform, Pressable, Text, View, type ViewProps } from "react-native";
 import { joinClasses } from "./styles.ts";
+import { useTargetSize } from "./theme/theme-context.ts";
 import { domIsRTL, isModified, nextChoiceIndex, rovingStop, webKey } from "./forms/choice-keys.ts";
 
 /** Handed to an icon render function so the glyph can follow the active state. */
@@ -43,13 +44,17 @@ const renderIcon=(icon:TabBarTab["icon"],state:TabIconState)=>typeof icon==="fun
  * Presentational tab bar: the router or pane owner holds the active tab and
  * passes it in. In `tabs` mode on web the active tab is the only Tab stop and
  * arrows (flipped in RTL) move and activate, Home/End jump. Every tab is at
- * least 44pt in both dimensions.
+ * least the theme's `targetSize` (44pt without a provider) in both dimensions.
  */
 export function TabBar({
   tabs,semantics="tabs",density="navigation","aria-label":ariaLabel="Navigation",
   className,tabClassName,labelClassName,unstyled=false,...rest
 }:TabBarProps){
   const styled=!unstyled,nav=semantics==="navigation",compact=density==="compact";
+  // The classes below give 44 (56 tall for full-width tabs). A larger theme
+  // target is applied inline, which every host honours over a class name.
+  const target=useTargetSize();
+  const raised=target>44?{minWidth:target,minHeight:compact?target:Math.max(target,56)}:undefined;
   const refs=useRef<(ComponentRef<typeof Pressable>|null)[]>([]);
   const off=tabs.map(t=>!!t.disabled);
   const activeIndex=tabs.findIndex(t=>t.active);
@@ -87,6 +92,7 @@ export function TabBar({
         disabled={tab.disabled}
         accessibilityState={nav?{disabled:!!tab.disabled}:{selected:active,disabled:!!tab.disabled}}
         onPress={tab.onPress}
+        style={raised}
         {...linkProps}
         {...(web?{
           "aria-current":nav&&active?"page":undefined,

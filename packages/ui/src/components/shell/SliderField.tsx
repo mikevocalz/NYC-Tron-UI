@@ -5,6 +5,7 @@ import {assertRange,formatStepValue,stepDecimalPlaces,type RangeConfig} from "./
 import type {DragPoint,DragTransport} from "../gestures/drag-transport.ts";
 import {PanResponderDrag} from "../gestures/PanResponderDrag.tsx";
 import {joinClasses} from "../styles.ts";
+import {useTargetSize} from "../theme/theme-context.ts";
 import {nodeIsRTL} from "./shell-keys.ts";
 import {applySliderKey,fractionOf,valueAtOffset} from "./slider-model.ts";
 import {useScopedValueDrag} from "./useScopedValueDrag.ts";
@@ -44,14 +45,16 @@ type Local={preview:number|undefined;focused:boolean};
  * Press or drag anywhere on the track; the thumb previews and the value
  * commits once on release. Escape or a second pointer cancels. Arrow keys
  * step (Shift ten, Alt a tenth), PageUp/PageDown move ten steps, Home/End
- * jump. Screen readers adjust it with increment and decrement. The track is
- * 44pt tall and fills from the reading-direction start.
+ * jump. Screen readers adjust it with increment and decrement. The row, the
+ * Reset button and the track are at least the theme's `targetSize` tall (44pt
+ * without a provider); the track fills from the reading-direction start.
  */
 export function SliderField({
   scope="SliderField",revision=0,label,value,min,max,step,detents,onPreview,onCommit,defaultValue,unit,context,disabled=false,hideLabel=false,
   transport:Transport=PanResponderDrag,className,unstyled=false,style,...rest
 }:SliderFieldProps){
   const styled=!unstyled;
+  const target=useTargetSize();
   const range={min,max,step,detents};
   assertRange(range);
   if(!Number.isFinite(value)||defaultValue!==undefined&&(!Number.isFinite(defaultValue)||defaultValue<min||defaultValue>max))throw new RangeError("Invalid slider value/default");
@@ -105,10 +108,12 @@ export function SliderField({
   const text=formatStepValue(shown,step)+(unit??"");
   const canReset=defaultValue!==undefined&&defaultValue!==value;
   return <View {...rest} {...{className:joinClasses("gap-1",className)}} style={[{opacity:disabled?0.5:1},style]}>
-    <View style={{flexDirection:"row",alignItems:"center",gap:8,minHeight:44}}>
+    <View style={{flexDirection:"row",alignItems:"center",gap:8,minHeight:target}}>
       {hideLabel?<View style={{flex:1}}/>:<Text {...{className:joinClasses(styled&&"text-text text-sm")}} style={{flex:1}} numberOfLines={1}>{label}</Text>}
       {canReset?<Pressable accessibilityRole="button" accessibilityLabel={"Reset "+label} disabled={disabled}
         onPress={()=>commit(defaultValue!)}
+        // `min-h-11 min-w-11` give 44; a larger theme target goes inline so every host applies it.
+        style={target>44?{minHeight:target,minWidth:target}:undefined}
         {...{className:joinClasses("min-h-11 min-w-11 items-center justify-center",styled&&"rounded-control px-2 focus-visible:ring-2 focus-visible:ring-focus hover:bg-surface-sunken")}}>
         <Text {...{className:joinClasses(styled&&"text-text-muted text-xs")}}>Reset</Text>
       </Pressable>:null}
@@ -136,7 +141,7 @@ export function SliderField({
         onBlur={()=>store.setState({focused:false})}
         {...{onKeyDown,focusable:!disabled,onPointerEnter:measure,
           className:joinClasses(styled&&"rounded-control focus-visible:outline-none",styled&&focused&&"ring-2 ring-focus")}}
-        style={{minHeight:44,justifyContent:"center",paddingHorizontal:14,...(Platform.OS==="web"?{cursor:disabled?"default":"pointer",userSelect:"none"}:{})} as object}>
+        style={{minHeight:target,justifyContent:"center",paddingHorizontal:14,...(Platform.OS==="web"?{cursor:disabled?"default":"pointer",userSelect:"none"}:{})} as object}>
         <View pointerEvents="none" {...{className:joinClasses(styled&&"rounded-control border border-border bg-surface-sunken")}}
           style={{height:6,flexDirection:"row",alignItems:"center"}}>
           {/* The fill is a border so forced-colors mode keeps it. */}

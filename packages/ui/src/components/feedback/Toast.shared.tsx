@@ -16,7 +16,7 @@ import { createSystemFlag, type SystemFlag } from "./progress-model.ts";
 import { createToastStore, type ToastItem, type ToastStore, type ToastTone } from "./toast-model.ts";
 import { isQtHost } from "../platform-host.ts";
 import { themeMotion } from "@nyc-tron/core/theme";
-import { useTronTheme } from "../theme/theme-context.ts";
+import { useTargetSize, useTronTheme } from "../theme/theme-context.ts";
 import type { ToastApi, ToastPlacement, ToastProps, ToastProviderProps, ToastViewportProps } from "./Toast.types.ts";
 
 type KeyEvent=Parameters<NonNullable<ViewProps["onKeyDown"]>>[0];
@@ -104,7 +104,8 @@ const tones:Record<ToastTone,string>={
 
 /**
  * Presentational toast card: drawn status mark, title, optional description,
- * one action and a 44pt close control. Tone shows in the border and the mark,
+ * one action and a close control at least the theme's `targetSize` (44pt
+ * without a provider); the action is a Button, which uses the same minimum. Tone shows in the border and the mark,
  * and the title carries the meaning in words, so color is never the only
  * signal. On its own it is a polite live region; inside ToastViewport the
  * viewport's regions announce it instead.
@@ -115,6 +116,7 @@ export function Toast({
 }:ToastProps) {
   if(!title.trim())throw new TypeError("A toast needs a title in words");
   const styled=!unstyled;
+  const target=useTargetSize();
   return (
     <View {...rest} ref={ref}
       {...(live==="off"?{}:{role:live,accessibilityLiveRegion:live==="alert"?"assertive" as const:"polite" as const})}
@@ -135,8 +137,9 @@ export function Toast({
       </View>
       {onDismiss ? (
         <Pressable onPress={onDismiss} accessibilityRole="button" accessibilityLabel={dismissLabel??`Dismiss ${title}`}
-          // Negative margins keep the 44pt target from growing the card.
-          style={{marginVertical:-10,minWidth:44,minHeight:44}}
+          // Negative margins keep a 44pt target from growing the card. They stay
+          // inside the card's 12pt padding, so a larger target grows the card.
+          style={{marginVertical:-10,minWidth:target,minHeight:target}}
           {...{className:joinClasses("min-h-11 min-w-11 items-center justify-center",
             styled&&"rounded-control hover:bg-surface-sunken active:opacity-70 focus-visible:ring-2 focus-visible:ring-focus")}}>
           <CloseGlyph/>

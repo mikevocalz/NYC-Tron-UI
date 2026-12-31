@@ -11,7 +11,7 @@ import {
 } from "react-native";
 import { themeMotion } from "@nyc-tron/core/theme";
 import { createSystemFlag } from "../feedback/progress-model.ts";
-import { useTronTheme } from "../theme/theme-context.ts";
+import { useTargetSize, useTronTheme } from "../theme/theme-context.ts";
 import { joinClasses } from "../styles.ts";
 import { isModified, webKey } from "./choice-keys.ts";
 import {
@@ -54,6 +54,7 @@ export function Switch({
   ref,value,onValueChange,label,size="md",disabled=false,animationMs,colorScheme:_colorScheme,color:_color,style,
   className,trackClassName,thumbClassName,labelClassName,unstyled=false,...rest
 }:SwitchProps){
+  const target=useTargetSize();
   const name=requireName("Switch",label,rest.accessibilityLabel);
   const motion=themeMotion(useTronTheme()?.theme);
   const duration=validateDuration(animationMs??motion.fastMs);
@@ -91,7 +92,7 @@ export function Switch({
       disabled={disabled}
       // RN Web also presses on the Enter/Space keyup; onKeyDown already toggled.
       onPress={event=>{if(keyHost&&isKeyboardPress(event))return;toggle();}}
-      style={[{minHeight:44,minWidth:44},style]}
+      style={[{minHeight:target,minWidth:target},style]}
       {...{className:joinClasses("flex-row items-center",
         styled&&"gap-3 rounded-control focus-visible:ring-2 focus-visible:ring-focus",
         disabled&&"opacity-50",className)}}>

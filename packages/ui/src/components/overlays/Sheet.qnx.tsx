@@ -8,6 +8,7 @@ import {
   adjacentSheetSnap,nearestSheetSnap,requireSheetTitle,SHEET_HEADER_MIN,
   SHEET_TARGET_SIZE,visibleSheetSnapHeight,
 } from "./sheet-model.ts";
+import {useTargetSize} from "../theme/theme-context.ts";
 import type {SheetProps} from "./Sheet.types.ts";
 
 export type {SheetController,SheetProps,SheetSnapPoint} from "./Sheet.types.ts";
@@ -18,14 +19,16 @@ export function Sheet(props:SheetProps){
   const name=requireSheetTitle(props.title);
   useReturnFocus(visible,props.returnFocusRef);
   const {height,width}=useWindowDimensions();
-  const [header,headerStore]=useLocalStore(()=>SHEET_HEADER_MIN);
+  // The grip and close control grow with the theme target; 44 without a provider.
+  const targetSize=Math.max(SHEET_TARGET_SIZE,useTargetSize());
+  const [header,headerStore]=useLocalStore(()=>SHEET_HEADER_MIN-SHEET_TARGET_SIZE+targetSize);
   const [preview,previewStore]=useLocalStore<number|null>(()=>null);
   const measured=useRef(0);
   const drag=useRef<{y:number;height:number}|null>(null);
   const dismissible=props.dismissible??true;
   const adjustable=(snaps?.length??0)>1;
-  const showGrip=dismissible&&height>=header+SHEET_TARGET_SIZE;
-  const minimum=header+(showGrip?SHEET_TARGET_SIZE:0);
+  const showGrip=dismissible&&height>=header+targetSize;
+  const minimum=header+(showGrip?targetSize:0);
   const heights=snaps?.map(point=>visibleSheetSnapHeight(point,height,minimum))??[];
   const rank=heights.map((value,i)=>({value,i})).sort((a,b)=>a.value-b.value)
     .findIndex(item=>item.i===index)+1;
@@ -73,11 +76,11 @@ export function Sheet(props:SheetProps){
       cancel();
       if(!start||Math.abs(pageY-start.y)<8)return;
       const target=start.height+start.y-pageY;
-      const threshold=heights.length?Math.min(...heights)-SHEET_TARGET_SIZE:start.height/2;
+      const threshold=heights.length?Math.min(...heights)-targetSize:start.height/2;
       if(dismissible&&target<threshold)dismissSystem();
       else if(heights.length)commands.snapToIndex(nearestSheetSnap(heights,target,index));
     }}
-    style={{height:SHEET_TARGET_SIZE,alignItems:"center",justifyContent:"center"}}>
+    style={{height:targetSize,alignItems:"center",justifyContent:"center"}}>
     <View pointerEvents="none" style={{width:40,height:4,borderRadius:2}} {...{className:"bg-text-muted"}}/>
   </View>:undefined;
 
@@ -94,7 +97,7 @@ export function Sheet(props:SheetProps){
           {...{className:joinClasses(!props.unstyled&&"rounded-t-card bg-surface-raised")}}>
           <SheetSurface props={props} onClose={commands.dismiss} handle={handle}
             fill={!!snaps||preview!==null}
-            onHeaderLayout={event=>headerStore.set(Math.max(SHEET_TARGET_SIZE,event.nativeEvent.layout.height))}/>
+            onHeaderLayout={event=>headerStore.set(Math.max(targetSize,event.nativeEvent.layout.height))}/>
         </View>
       </View>
     </Modal>

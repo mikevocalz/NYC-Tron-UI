@@ -11,7 +11,8 @@ const View = Symbol("View"), Pressable = Symbol("Pressable"), Text = Symbol("Tex
 const element = (type, props) => ({ type, props });
 function load(os) {
   const cache = new Map([
-    ["react", { useRef: () => ({ current: [] }) }],
+    // createContext/useContext serve theme-context.ts; no provider, so useContext gives null.
+    ["react", { useRef: () => ({ current: [] }), createContext: value => ({ value }), useContext: context => context.value }],
     ["react-native", { View, Pressable, Text, Platform: { OS: os }, I18nManager: { isRTL: false } }],
     ["react/jsx-runtime", { jsx: element, jsxs: element, Fragment: Symbol("Fragment") }],
   ]);

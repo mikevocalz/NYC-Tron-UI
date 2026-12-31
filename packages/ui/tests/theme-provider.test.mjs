@@ -47,6 +47,7 @@ test("TronThemeProvider is its own platform-split subpath, off the root barrel",
     const text=read(file);
     assert.match(text,/export function TronThemeProvider\(/,file);
     assert.match(text,/export \{ useTronTheme \}/,file);
+    assert.match(text,/export \{ useTargetSize \} from "\.\/theme-context\.ts"/,file);
     assert.match(text,/export type \{[^}]*TronThemeProviderProps[^}]*\}/,file);
   }
   assert.match(read("TronThemeProvider.web.tsx"),/platform="web"/);
@@ -60,6 +61,8 @@ test("the provider scopes variables through Uniwind and adds no app state or For
   // The context lives apart from the provider so kit components read it without importing Uniwind.
   const context=read("theme-context.ts");
   assert.match(context,/createContext<TronThemeContextValue\|null>\(null\)/,"useTronTheme returns null outside a provider");
+  assert.match(context,/export function useTargetSize\(\):number \{\n  return useContext\(TronThemeContext\)\?\.theme\.targetSize\?\?44;/,
+    "useTargetSize reads the provider theme and is 44 without one");
   assert.doesNotMatch(context,/from\s+["']uniwind/);
   assert.match(shared,/from "\.\/theme-context\.ts"/);
   for(const file of ["TronThemeProvider.shared.tsx","TronThemeProvider.web.tsx","TronThemeProvider.native.tsx",

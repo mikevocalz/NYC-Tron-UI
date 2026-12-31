@@ -13,6 +13,7 @@ import {
   defaultMinSize, fillMaxWidth, selectable, semantics, testID as composeTestID, weight,
 } from "@expo/ui/jetpack-compose/modifiers";
 import { joinClasses } from "../styles.ts";
+import { useTargetSize } from "../theme/theme-context.ts";
 import { radioSymbol, requireName } from "./toggle-model.ts";
 import type { RadioGroupItemProps, RadioGroupProps } from "./Radio.types.ts";
 
@@ -77,6 +78,7 @@ export function RadioGroup({
 export function RadioGroupItem({
   ref,value,label,description,disabled=false,style,className,testID,accessibilityLabel,accessibilityHint,
 }:RadioGroupItemProps){
+  const target=useTargetSize();
   const group=use(RadioGroupContext);
   if(!group)throw new Error("RadioGroupItem must be rendered inside a RadioGroup");
   const name=requireName("RadioGroupItem",label,accessibilityLabel);
@@ -87,7 +89,7 @@ export function RadioGroupItem({
   const wide=!!(label||description);
   const control=Platform.OS==="android"
     ? <Row verticalAlignment="center" horizontalArrangement={{spacedBy:12}}
-        modifiers={[...(wide?[fillMaxWidth()]:[]),defaultMinSize({minWidth:48,minHeight:48}),
+        modifiers={[...(wide?[fillMaxWidth()]:[]),defaultMinSize({minWidth:Math.max(48,target),minHeight:Math.max(48,target)}),
           ...(off?[]:[selectable(checked,select,"radioButton")]),
           ...(accessibilityLabel||!label?[semantics({contentDescription:name})]:[]),
           ...(testID?[composeTestID(testID)]:[])]}>
@@ -101,7 +103,7 @@ export function RadioGroupItem({
         ) : null}
       </Row>
     : <SwiftUIButton onPress={select} testID={testID}
-        modifiers={[buttonStyle("plain"),frame({minHeight:44,maxWidth:wide?Infinity:undefined,alignment:"leading"}),
+        modifiers={[buttonStyle("plain"),frame({minHeight:target,maxWidth:wide?Infinity:undefined,alignment:"leading"}),
           contentShape(shapes.rectangle()),swiftUIAccessibilityLabel(name),
           ...(checked?[accessibilityAddTraits(["isSelected"])]:[]),
           ...(hint?[swiftUIAccessibilityHint(hint)]:[]),
@@ -117,7 +119,7 @@ export function RadioGroupItem({
         </HStack>
       </SwiftUIButton>;
   return (
-    <View ref={ref} style={[{minHeight:44,minWidth:44,justifyContent:"center"},style]} {...{className:joinClasses(className)}}>
+    <View ref={ref} style={[{minHeight:target,minWidth:target,justifyContent:"center"},style]} {...{className:joinClasses(className)}}>
       <Host colorScheme={group.colorScheme} layoutDirection={I18nManager.isRTL?"rightToLeft":"leftToRight"}
         matchContents={wide?{vertical:true}:true} style={wide?{width:"100%"}:undefined}>
         {control}

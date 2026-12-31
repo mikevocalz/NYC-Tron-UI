@@ -1,6 +1,7 @@
 import { useRef, type ComponentRef } from "react";
 import { I18nManager, Platform, Pressable, Text, View, type ViewProps, type StyleProp, type ViewStyle, type TextStyle } from "react-native";
 import { joinClasses } from "./styles.ts";
+import { useTargetSize } from "./theme/theme-context.ts";
 import { domIsRTL, isModified, nextChoiceIndex, rovingStop, webKey } from "./forms/choice-keys.ts";
 
 export interface SegmentedOption<T extends string=string> {
@@ -33,7 +34,8 @@ export interface SegmentedControlProps<T extends string=string> extends Omit<Vie
  * Exclusive choice among a few options, as a WAI-ARIA radio group. On web the
  * checked segment is the only Tab stop; arrows (flipped in RTL) move and
  * select with wrapping, Home/End jump, disabled segments are skipped. Native
- * screen readers reach every segment. Segments are at least 44pt tall and the
+ * screen readers reach every segment. Segments are at least the theme's
+ * `targetSize` (44pt without a provider) in both dimensions and the
  * well wraps onto extra rows instead of overflowing a narrow pane.
  */
 export function SegmentedControl<T extends string=string>({
@@ -41,6 +43,7 @@ export function SegmentedControl<T extends string=string>({
   "aria-label":ariaLabel,"aria-labelledby":ariaLabelledBy,...rest
 }:SegmentedControlProps<T>){
   const styled=!unstyled;
+  const target=useTargetSize();
   const refs=useRef<(ComponentRef<typeof Pressable>|null)[]>([]);
   const off=options.map(o=>disabled||!!o.disabled);
   const checked=options.findIndex(o=>o.value===value);
@@ -71,7 +74,7 @@ export function SegmentedControl<T extends string=string>({
         role="radio" aria-checked={active} disabled={off[i]}
         accessibilityState={{checked:active,disabled:off[i]}}
         style={({pressed})=>[
-          {minHeight:44,minWidth:44,alignItems:"center",justifyContent:"center"},
+          {minHeight:target,minWidth:target,alignItems:"center",justifyContent:"center"},
           typeof segmentStyle==="function"?segmentStyle({selected:active,disabled:!!off[i],pressed}):segmentStyle,
         ]}
         onPress={()=>select(i)}

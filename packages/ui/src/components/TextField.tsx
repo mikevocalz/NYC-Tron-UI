@@ -1,6 +1,7 @@
 import type { ComponentRef, ReactNode, Ref } from 'react';
 import { Platform, TextInput, Text, View, type TextInputProps } from 'react-native';
 import { joinClasses } from './styles.ts';
+import { useTargetSize } from './theme/theme-context.ts';
 import { HelperText, Label } from './forms/Field.tsx';
 /** NYC-Tron semantic native text input. App colors/radii are theme-owned. */
 export interface TextFieldProps extends TextInputProps {
@@ -41,6 +42,7 @@ export function TextField({
  const description=descriptionProp??helperText;
  const error=errorProp??errorText;
  const styled=!unstyled;
+ const target=useTargetSize();
  const callerLabel=props['aria-label']??props.accessibilityLabel;
  // A generated label reference would take precedence over the caller's name.
  const labelledBy=props['aria-labelledby']??props.accessibilityLabelledBy??(callerLabel==null?id+'-label':undefined);
@@ -63,6 +65,8 @@ export function TextField({
     {startAdornment ?? null}
     <TextInput
      {...props}
+     // `min-h-11` gives 44; a larger theme target goes inline so every host applies it.
+     style={target>44?[{minHeight:target},props.style]:props.style}
      editable={editable}
      accessibilityLabel={callerLabel??label}
      accessibilityLabelledBy={labelledBy}

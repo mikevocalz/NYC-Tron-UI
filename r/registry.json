@@ -12,6 +12,8 @@
         "general components"
       ],
       "registryDependencies": [
+        "@nyc-tron/core/presets/tron",
+        "@nyc-tron/core/theme",
         "@nyc-tron/styles"
       ],
       "files": [
@@ -19,6 +21,21 @@
           "path": "packages/ui/src/components/Button.tsx",
           "type": "registry:ui",
           "target": "@components/nyc-tron/ui/components/Button.tsx"
+        },
+        {
+          "path": "packages/ui/src/components/theme/TronThemeProvider.types.ts",
+          "type": "registry:lib",
+          "target": "@components/nyc-tron/ui/components/theme/TronThemeProvider.types.ts"
+        },
+        {
+          "path": "packages/ui/src/components/theme/theme-context.ts",
+          "type": "registry:lib",
+          "target": "@components/nyc-tron/ui/components/theme/theme-context.ts"
+        },
+        {
+          "path": "packages/ui/src/components/theme/theme-provider-model.ts",
+          "type": "registry:lib",
+          "target": "@components/nyc-tron/ui/components/theme/theme-provider-model.ts"
         },
         {
           "path": "packages/ui/src/components/web-aria-state.ts",
@@ -154,6 +171,8 @@
         "general components"
       ],
       "registryDependencies": [
+        "@nyc-tron/core/presets/tron",
+        "@nyc-tron/core/theme",
         "@nyc-tron/styles"
       ],
       "files": [
@@ -161,6 +180,21 @@
           "path": "packages/ui/src/components/IconButton.tsx",
           "type": "registry:ui",
           "target": "@components/nyc-tron/ui/components/IconButton.tsx"
+        },
+        {
+          "path": "packages/ui/src/components/theme/TronThemeProvider.types.ts",
+          "type": "registry:lib",
+          "target": "@components/nyc-tron/ui/components/theme/TronThemeProvider.types.ts"
+        },
+        {
+          "path": "packages/ui/src/components/theme/theme-context.ts",
+          "type": "registry:lib",
+          "target": "@components/nyc-tron/ui/components/theme/theme-context.ts"
+        },
+        {
+          "path": "packages/ui/src/components/theme/theme-provider-model.ts",
+          "type": "registry:lib",
+          "target": "@components/nyc-tron/ui/components/theme/theme-provider-model.ts"
         },
         {
           "path": "packages/ui/src/components/web-aria-state.ts",
@@ -242,6 +276,8 @@
         "general components"
       ],
       "registryDependencies": [
+        "@nyc-tron/core/presets/tron",
+        "@nyc-tron/core/theme",
         "@nyc-tron/styles"
       ],
       "files": [
@@ -249,6 +285,21 @@
           "path": "packages/ui/src/components/List.tsx",
           "type": "registry:ui",
           "target": "@components/nyc-tron/ui/components/List.tsx"
+        },
+        {
+          "path": "packages/ui/src/components/theme/TronThemeProvider.types.ts",
+          "type": "registry:lib",
+          "target": "@components/nyc-tron/ui/components/theme/TronThemeProvider.types.ts"
+        },
+        {
+          "path": "packages/ui/src/components/theme/theme-context.ts",
+          "type": "registry:lib",
+          "target": "@components/nyc-tron/ui/components/theme/theme-context.ts"
+        },
+        {
+          "path": "packages/ui/src/components/theme/theme-provider-model.ts",
+          "type": "registry:lib",
+          "target": "@components/nyc-tron/ui/components/theme/theme-provider-model.ts"
         },
         {
           "path": "packages/ui/src/components/web-aria-state.ts",
@@ -326,6 +377,8 @@
         "general components"
       ],
       "registryDependencies": [
+        "@nyc-tron/core/presets/tron",
+        "@nyc-tron/core/theme",
         "@nyc-tron/forms/choice-keys",
         "@nyc-tron/styles"
       ],
@@ -334,6 +387,21 @@
           "path": "packages/ui/src/components/SegmentedControl.tsx",
           "type": "registry:ui",
           "target": "@components/nyc-tron/ui/components/SegmentedControl.tsx"
+        },
+        {
+          "path": "packages/ui/src/components/theme/TronThemeProvider.types.ts",
+          "type": "registry:lib",
+          "target": "@components/nyc-tron/ui/components/theme/TronThemeProvider.types.ts"
+        },
+        {
+          "path": "packages/ui/src/components/theme/theme-context.ts",
+          "type": "registry:lib",
+          "target": "@components/nyc-tron/ui/components/theme/theme-context.ts"
+        },
+        {
+          "path": "packages/ui/src/components/theme/theme-provider-model.ts",
+          "type": "registry:lib",
+          "target": "@components/nyc-tron/ui/components/theme/theme-provider-model.ts"
         }
       ],
       "meta": {
@@ -411,6 +479,8 @@
         "general components"
       ],
       "registryDependencies": [
+        "@nyc-tron/core/presets/tron",
+        "@nyc-tron/core/theme",
         "@nyc-tron/forms/choice-keys",
         "@nyc-tron/styles"
       ],
@@ -419,6 +489,21 @@
           "path": "packages/ui/src/components/TabBar.tsx",
           "type": "registry:ui",
           "target": "@components/nyc-tron/ui/components/TabBar.tsx"
+        },
+        {
+          "path": "packages/ui/src/components/theme/TronThemeProvider.types.ts",
+          "type": "registry:lib",
+          "target": "@components/nyc-tron/ui/components/theme/TronThemeProvider.types.ts"
+        },
+        {
+          "path": "packages/ui/src/components/theme/theme-context.ts",
+          "type": "registry:lib",
+          "target": "@components/nyc-tron/ui/components/theme/theme-context.ts"
+        },
+        {
+          "path": "packages/ui/src/components/theme/theme-provider-model.ts",
+          "type": "registry:lib",
+          "target": "@components/nyc-tron/ui/components/theme/theme-provider-model.ts"
         }
       ],
       "meta": {
@@ -446,6 +531,8 @@
         "general components"
       ],
       "registryDependencies": [
+        "@nyc-tron/core/presets/tron",
+        "@nyc-tron/core/theme",
         "@nyc-tron/forms/Field",
         "@nyc-tron/styles"
       ],
@@ -454,6 +541,21 @@
           "path": "packages/ui/src/components/TextField.tsx",
           "type": "registry:ui",
           "target": "@components/nyc-tron/ui/components/TextField.tsx"
+        },
+        {
+          "path": "packages/ui/src/components/theme/TronThemeProvider.types.ts",
+          "type": "registry:lib",
+          "target": "@components/nyc-tron/ui/components/theme/TronThemeProvider.types.ts"
+        },
+        {
+          "path": "packages/ui/src/components/theme/theme-context.ts",
+          "type": "registry:lib",
+          "target": "@components/nyc-tron/ui/components/theme/theme-context.ts"
+        },
+        {
+          "path": "packages/ui/src/components/theme/theme-provider-model.ts",
+          "type": "registry:lib",
+          "target": "@components/nyc-tron/ui/components/theme/theme-provider-model.ts"
         }
       ],
       "meta": {
@@ -825,6 +927,7 @@
           "TRON_CONNECTED_MS",
           "TRON_EASING",
           "TRON_NATIVE_METRICS",
+          "TRON_TARGET_SIZE",
           "TRON_THEME_TOKENS",
           "TronDeviceProfile",
           "TronEasing",
@@ -844,6 +947,7 @@
           "minTargetSize",
           "themeCssVariables",
           "themeMotion",
+          "themeTargetSize",
           "validateTheme"
         ],
         "support": true
@@ -2577,6 +2681,8 @@
         "@expo/ui@^59.0.0"
       ],
       "registryDependencies": [
+        "@nyc-tron/core/presets/tron",
+        "@nyc-tron/core/theme",
         "@nyc-tron/forms/choice-keys",
         "@nyc-tron/styles"
       ],
@@ -2615,6 +2721,21 @@
           "path": "packages/ui/src/components/forms/toggle-model.ts",
           "type": "registry:lib",
           "target": "@components/nyc-tron/ui/components/forms/toggle-model.ts"
+        },
+        {
+          "path": "packages/ui/src/components/theme/TronThemeProvider.types.ts",
+          "type": "registry:lib",
+          "target": "@components/nyc-tron/ui/components/theme/TronThemeProvider.types.ts"
+        },
+        {
+          "path": "packages/ui/src/components/theme/theme-context.ts",
+          "type": "registry:lib",
+          "target": "@components/nyc-tron/ui/components/theme/theme-context.ts"
+        },
+        {
+          "path": "packages/ui/src/components/theme/theme-provider-model.ts",
+          "type": "registry:lib",
+          "target": "@components/nyc-tron/ui/components/theme/theme-provider-model.ts"
         },
         {
           "path": "packages/ui/src/components/useWebAriaPatch.ts",
@@ -5567,6 +5688,8 @@
         "zustand@^5.0.0"
       ],
       "registryDependencies": [
+        "@nyc-tron/core/presets/tron",
+        "@nyc-tron/core/theme",
         "@nyc-tron/gestures/PanResponderDrag",
         "@nyc-tron/gestures/drag-controller",
         "@nyc-tron/gestures/drag-transport",
@@ -5587,6 +5710,21 @@
           "path": "packages/ui/src/components/shell/useScopedValueDrag.ts",
           "type": "registry:lib",
           "target": "@components/nyc-tron/ui/components/shell/useScopedValueDrag.ts"
+        },
+        {
+          "path": "packages/ui/src/components/theme/TronThemeProvider.types.ts",
+          "type": "registry:lib",
+          "target": "@components/nyc-tron/ui/components/theme/TronThemeProvider.types.ts"
+        },
+        {
+          "path": "packages/ui/src/components/theme/theme-context.ts",
+          "type": "registry:lib",
+          "target": "@components/nyc-tron/ui/components/theme/theme-context.ts"
+        },
+        {
+          "path": "packages/ui/src/components/theme/theme-provider-model.ts",
+          "type": "registry:lib",
+          "target": "@components/nyc-tron/ui/components/theme/theme-provider-model.ts"
         }
       ],
       "meta": {
@@ -7010,6 +7148,7 @@
           "TronThemeContextValue",
           "TronThemeProvider",
           "TronThemeProviderProps",
+          "useTargetSize",
           "useTronTheme"
         ],
         "packageDocs": "llms/ui-theme.txt",

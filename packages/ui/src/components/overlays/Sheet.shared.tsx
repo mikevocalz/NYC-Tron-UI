@@ -3,6 +3,7 @@ import {Platform,Pressable,ScrollView,Text,View,type ViewProps} from "react-nati
 import {joinClasses} from "../styles.ts";
 import {useLocalStore} from "../useLocalStore.ts";
 import {isSheetSnapIndex,requireCloseLabel,requireSheetTitle,resolveSnapPoints,sheetPresentation,SHEET_TARGET_SIZE,type SheetPresentation} from "./sheet-model.ts";
+import {useTargetSize} from "../theme/theme-context.ts";
 import type {SheetController,SheetProps} from "./Sheet.types.ts";
 
 export function useSheet({open,defaultOpen=false,onOpenChange,controllerRef,snapPoints,dismissible=true}:SheetProps){
@@ -64,6 +65,7 @@ export function SheetSurface({props,onClose,handle,fill,onHeaderLayout}:{
   const {ref,title,children,closeLabel,closeIcon,testID,style,className,headerClassName,titleClassName,
     closeClassName,bodyClassName,bodyMode="scroll",unstyled=false}=props;
   const name=requireSheetTitle(title),close=requireCloseLabel(closeLabel),styled=!unstyled;
+  const targetSize=Math.max(SHEET_TARGET_SIZE,useTargetSize());
   return (
     <View ref={ref} testID={testID} style={[{minHeight:0},fill&&{flex:1},style]}
       {...{className:joinClasses("w-full min-w-0",styled&&"bg-surface-raised",className)}}>
@@ -72,7 +74,7 @@ export function SheetSurface({props,onClose,handle,fill,onHeaderLayout}:{
         <Text accessibilityRole="header" aria-level={2}
           {...{className:joinClasses("min-w-0 flex-1",styled&&"text-lg font-semibold leading-6 text-text",titleClassName)}}>{name}</Text>
         <Pressable onPress={onClose} accessibilityRole="button" accessibilityLabel={close}
-          testID={testID?testID+"-close":undefined} style={{minWidth:SHEET_TARGET_SIZE,minHeight:SHEET_TARGET_SIZE}}
+          testID={testID?testID+"-close":undefined} style={{minWidth:targetSize,minHeight:targetSize}}
           {...{className:joinClasses("shrink-0 items-center justify-center",
             styled&&"rounded-control focus-visible:ring-2 focus-visible:ring-focus forced-colors:focus-visible:outline hover:bg-surface-sunken active:opacity-80 motion-reduce:transition-none",
             closeClassName)}}>

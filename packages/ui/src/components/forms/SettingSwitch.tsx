@@ -18,7 +18,8 @@ export interface SettingSwitchProps {
 }
 
 /**
- * Labeled on/off row shared by settings panels: a 44pt row with the label on
+ * Labeled on/off row shared by settings panels: a row at least the theme's
+ * `targetSize` tall (44pt without a provider) with the label on
  * the start side and the track on the end side (mirrored in RTL).
  *
  * It renders `Switch` through its portable kit implementation on every host,
