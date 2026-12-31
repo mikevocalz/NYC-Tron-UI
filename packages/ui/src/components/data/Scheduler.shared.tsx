@@ -239,6 +239,14 @@ export function SchedulerBody({
   const web=Platform.OS==="web";
   const themed=schedulerThemeStyles(useTronTheme()?.theme);
   const timeOf=(instant:Date)=>formatMinute(zonedMinutesOfDay(instant,day.timeZone));
+  // The name repeats the block's visible text in order, so speech and the
+  // screen agree (WCAG 2.5.3); the time range is named even when it is clipped.
+  // Each line below ends in a space: on web the lines are sibling divs, and
+  // without it axe reads "Design review2:00 PM" as the visible text.
+  const eventName=(event:SchedulerEvent)=>[
+    event.title,`${timeOf(event.start)} – ${timeOf(event.end)}`,
+    event.kind,event.status,event.recurrenceLabel,event.conflict?"Conflict":undefined,
+  ].filter(Boolean).join(", ");
   // Resize handles are half an hour tall, centred on the event's edge.
   const handleHeight=hourHeight/2;
   const showsToday=view==="day"?dayKey===todayKey:columns.some(column=>column.id===todayKey);
@@ -381,7 +389,7 @@ export function SchedulerBody({
                         snapX={view==="day"&&allowResourceMove?geometry.columnWidth:0} snapY={snapPx} enabled={canMove} horizontalEnabled={view==="day"&&allowResourceMove}
                         onCommit={(dx,dy)=>moveEvent(event,dx,dy)}>
                         <Pressable accessibilityRole="button"
-                          accessibilityLabel={`${event.title}, ${timeOf(event.start)} to ${timeOf(event.end)}`}
+                          accessibilityLabel={eventName(event)}
                           accessibilityState={accessibilityStateForRole("button",{selected,disabled:!onEventSelect})}
                           {...(web?{"aria-pressed":selected}:{})}
                           accessibilityActions={[{name:"increment",label:"Move later"},{name:"decrement",label:"Move earlier"},{name:"expand",label:"Extend event"},{name:"collapse",label:"Shorten event"}]}
@@ -398,12 +406,12 @@ export function SchedulerBody({
                           style={[{flex:1,minWidth:0},themed.event,selected&&themed.eventOn]}
                           {...{className:joinClasses("overflow-hidden rounded-control border border-border bg-surface-raised p-2",selected&&"border-primary bg-surface-sunken")}}>
                           {renderEvent?renderEvent(event,selected):<>
-                            <Text numberOfLines={2} style={themed.title} {...{className:"text-xs font-semibold text-text"}}>{event.title}</Text>
-                            {height>hourHeight*0.625?<Text numberOfLines={1} style={themed.muted} {...{className:"text-xs text-text-muted"}}>{timeOf(event.start)} – {timeOf(event.end)}</Text>:null}
-                            {event.kind?<Text numberOfLines={1} style={themed.muted} {...{className:"text-xs text-text-muted"}}>{event.kind}</Text>:null}
-                            {event.status?<Text numberOfLines={1} style={themed.muted} {...{className:"text-xs text-text-muted"}}>{event.status}</Text>:null}
-                            {event.recurrenceLabel?<Text numberOfLines={1} style={themed.muted} {...{className:"text-xs text-text-muted"}}>{event.recurrenceLabel}</Text>:null}
-                            {event.conflict?<Text numberOfLines={1} style={themed.conflict} {...{className:"text-xs text-danger"}}>Conflict</Text>:null}
+                            <Text numberOfLines={2} style={themed.title} {...{className:"text-xs font-semibold text-text"}}>{event.title}{" "}</Text>
+                            {height>hourHeight*0.625?<Text numberOfLines={1} style={themed.muted} {...{className:"text-xs text-text-muted"}}>{timeOf(event.start)} – {timeOf(event.end)}{" "}</Text>:null}
+                            {event.kind?<Text numberOfLines={1} style={themed.muted} {...{className:"text-xs text-text-muted"}}>{event.kind}{" "}</Text>:null}
+                            {event.status?<Text numberOfLines={1} style={themed.muted} {...{className:"text-xs text-text-muted"}}>{event.status}{" "}</Text>:null}
+                            {event.recurrenceLabel?<Text numberOfLines={1} style={themed.muted} {...{className:"text-xs text-text-muted"}}>{event.recurrenceLabel}{" "}</Text>:null}
+                            {event.conflict?<Text numberOfLines={1} style={themed.conflict} {...{className:"text-xs text-danger"}}>Conflict{" "}</Text>:null}
                           </>}
                         </Pressable>
                       </Drag>

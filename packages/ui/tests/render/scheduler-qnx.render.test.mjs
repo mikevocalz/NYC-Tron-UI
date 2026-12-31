@@ -91,8 +91,8 @@ function all(node, predicate, found = []) {
   all(node.props.children, predicate, found);
   return found;
 }
-const texts = tree => all(tree, node => node.type === "Text").map(node => [node.props.children].flat().join(""));
-const eventLabels = tree => all(tree, node => node.type === "Pressable" && /, .* to /.test(node.props.accessibilityLabel ?? ""))
+const texts = tree => all(tree, node => node.type === "Text").map(node => [node.props.children].flat().join("").trim());
+const eventLabels = tree => all(tree, node => node.type === "Pressable" && /, .* – /.test(node.props.accessibilityLabel ?? ""))
   .map(node => node.props.accessibilityLabel);
 
 // Runs fn with the main realm's Intl removed as well and a fixed device zone,
@@ -141,7 +141,7 @@ for (const condition of ["qnx", "marathon"]) {
       const dayTexts = texts(dayTree);
       for (const label of ["8AM", "9AM", "10AM", "11AM", "12PM"]) assert.ok(dayTexts.includes(label), `hour label ${label}`);
       assert.ok(dayTexts.includes("2026-06-15"), "the day key comes from local getters");
-      assert.deepEqual(eventLabels(dayTree), ["Standup, 9:30 AM to 10:45 AM"]);
+      assert.deepEqual(eventLabels(dayTree), ["Standup, 9:30 AM – 10:45 AM"]);
       assert.ok(dayTexts.includes("9:30 AM – 10:45 AM"));
       // The event sits 1.5 hours below the 8 AM rule at the default 64px hour.
       const drag = all(dayTree, node => node.type === "Animated.View" && node.props.onPanResponderRelease)[0];
@@ -150,7 +150,7 @@ for (const condition of ["qnx", "marathon"]) {
       const weekTree = h.render(Scheduler, { day, now, view: "week", focusedResourceId: "a" });
       const weekTexts = texts(weekTree);
       for (const label of ["Sun 14", "Mon 15", "Sat 20", "8AM", "11AM"]) assert.ok(weekTexts.includes(label), label);
-      assert.deepEqual(eventLabels(weekTree), ["Standup, 9:30 AM to 10:45 AM"]);
+      assert.deepEqual(eventLabels(weekTree), ["Standup, 9:30 AM – 10:45 AM"]);
       assert.equal([...h.imports].some(name => /gesture-handler|reanimated|react-dom/.test(name)), false);
     });
   });
@@ -170,11 +170,11 @@ test("qnx: Scheduler with Intl absent lays out a UTC schedule from the UTC gette
     const dayTree = h.render(Scheduler, { day, now, view: "day" });
     const dayTexts = texts(dayTree);
     assert.ok(dayTexts.includes("2026-03-02"));
-    assert.deepEqual(eventLabels(dayTree).sort(), ["Lunch, 11:30 AM to 12:00 PM", "Review, 8:00 AM to 9:15 AM"]);
+    assert.deepEqual(eventLabels(dayTree).sort(), ["Lunch, 11:30 AM – 12:00 PM", "Review, 8:00 AM – 9:15 AM"]);
     const weekTree = h.render(Scheduler, { day, now, view: "week", focusedResourceId: "a" });
     const weekTexts = texts(weekTree);
     for (const label of ["Sun 1", "Mon 2", "Sat 7", "8AM", "12PM"]) assert.ok(weekTexts.includes(label), label);
-    assert.deepEqual(eventLabels(weekTree), ["Review, 8:00 AM to 9:15 AM"]);
+    assert.deepEqual(eventLabels(weekTree), ["Review, 8:00 AM – 9:15 AM"]);
   });
   assert.equal(typeof Intl.DateTimeFormat, "function", "the main realm's Intl is restored");
 });
@@ -184,7 +184,7 @@ test("qnx: with Intl present the same UTC schedule formats identically", () => {
   const { Scheduler } = h.module();
   const day = schedule("UTC", "2026-03-02T00:00:00Z", [lesson("Review", "2026-03-02T08:00:00Z", "2026-03-02T09:15:00Z")]);
   const tree = h.render(Scheduler, { day, now: new Date("2026-03-02T10:00:00Z"), view: "day" });
-  assert.deepEqual(eventLabels(tree), ["Review, 8:00 AM to 9:15 AM"]);
+  assert.deepEqual(eventLabels(tree), ["Review, 8:00 AM – 9:15 AM"]);
 });
 
 // A theme no stock preset uses, so every value seen below must come from it.
@@ -216,7 +216,7 @@ test("qnx: gutter labels, grid lines, the now line and event blocks take their c
   const style = flat(block.props.style);
   assert.deepEqual([style.backgroundColor, style.borderColor, style.borderWidth, style.borderRadius],
     [theme.colors.surfaceRaised, theme.colors.border, theme.shape.borderWidth, theme.shape.controlRadius]);
-  const title = all(block, node => node.type === "Text" && node.props.children === "Review")[0];
+  const title = all(block, node => node.type === "Text" && [node.props.children].flat().join("").trim() === "Review")[0];
   assert.equal(flat(title.props.style).color, theme.colors.text);
   const range = all(block, node => node.type === "Text" && /AM/.test([node.props.children].flat().join("")))[0];
   assert.equal(flat(range.props.style).color, theme.colors.textMuted);
@@ -250,7 +250,7 @@ test("qnx: formatHour and formatTime replace every hour label and event time", (
   const shown = texts(tree);
   for (const label of ["08:00", "09:00", "15:00", "16:00"]) assert.ok(shown.includes(label), label);
   assert.equal(shown.some(text => /AM|PM/.test(text)), false, "no 12-hour text is left");
-  assert.deepEqual(eventLabels(tree), ["Review, 09:30 to 15:00"]);
+  assert.deepEqual(eventLabels(tree), ["Review, 09:30 – 15:00"]);
   assert.ok(shown.includes("09:30 – 15:00"));
   const slot = all(tree, node => node.type === "Pressable" && /^Create event/.test(node.props.accessibilityLabel ?? ""))
     .map(node => node.props.accessibilityLabel);
@@ -311,4 +311,14 @@ test("qnx: labels override the week status line and the empty state", () => {
   assert.ok(week.includes("Semaine") && !week.includes("Week view"));
   const empty = texts(h.render(Scheduler, { day: { ...day, resources: [] }, now: new Date("2026-03-02T10:00:00Z"), view: "day", labels: { noResources: "Aucune salle" } }));
   assert.ok(empty.includes("Aucune salle") && !empty.includes("No resources to display"));
+});
+
+test("qnx: an event's name repeats its visible text in order", () => {
+  const h = harness("qnx", { intl: false });
+  const { Scheduler } = h.module();
+  const event = { ...lesson("Review", "2026-03-02T08:00:00Z", "2026-03-02T09:15:00Z"), kind: "Lesson", conflict: true };
+  const tree = h.render(Scheduler, { day: schedule("UTC", "2026-03-02T00:00:00Z", [event]), now: new Date("2026-03-02T10:00:00Z"), view: "day" });
+  const block = all(tree, node => node.type === "Pressable" && /^Review, /.test(node.props.accessibilityLabel ?? ""))[0];
+  assert.equal(block.props.accessibilityLabel, "Review, 8:00 AM – 9:15 AM, Lesson, Conflict");
+  assert.deepEqual(texts(block), ["Review", "8:00 AM – 9:15 AM", "Lesson", "Conflict"]);
 });
