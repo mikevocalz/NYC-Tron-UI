@@ -1,13 +1,14 @@
 import { type ComponentType, type ReactNode } from "react";
-import { Pressable, ScrollView, Text, View, type LayoutChangeEvent } from "react-native";
+import { Platform, Pressable, ScrollView, Text, View, type LayoutChangeEvent } from "react-native";
 import { joinClasses } from "../styles.ts";
 import { useLocalStore } from "../useLocalStore.ts";
+import { accessibilityStateForRole } from "../web-aria-state.ts";
 import type {SchedulerEventDragProps} from "./SchedulerEventDrag.types.ts";
 import {
   assignSchedulerLanes, columnsForSchedulerView, columnIdForSchedulerEvent,
-  currentTimeOffset, eventRect, eventsForSchedulerView, proposeScheduleMove,
+  currentTimeOffset, eventRect, eventsForSchedulerView, hasIntlDateTimeFormat, proposeScheduleMove,
   proposeScheduleResize, resolveSchedulerColumns, schedulerDayKey, schedulerGridHeight,
-  schedulerHourRules, type SchedulerDay, type SchedulerEvent,
+  schedulerHourRules, SCHEDULER_LOCAL_TIME_ZONE, zonedMinutesOfDay, type SchedulerDay, type SchedulerEvent,
   type SchedulerResizeEdge, type SchedulerResource, type SchedulerView,
 } from "./scheduler-model.ts";
 
@@ -16,6 +17,7 @@ export type {
   SchedulerEvent, SchedulerEventPlacement, SchedulerEventRect, SchedulerResizeEdge,
   SchedulerResource, SchedulerView,
 } from "./scheduler-model.ts";
+export { SCHEDULER_LOCAL_TIME_ZONE } from "./scheduler-model.ts";
 
 export interface SchedulerSlotSelection {
   /** Resource ID in day view, or the focused resource ID in week view. */
@@ -41,6 +43,8 @@ export interface SchedulerLabels {
   day?: string;
   week?: string;
   now?: string;
+  /** Accessible name of the scrollable hour grid on web. Defaults to "Schedule". */
+  grid?: string;
   moveEvent?: (title: string) => string;
   resizeStart?: (title: string) => string;
   resizeEnd?: (title: string) => string;
@@ -88,8 +92,21 @@ function formatHourLabel(hour:number):string {
   const normalized=hour%12===0?12:hour%12;
   return `${normalized}${suffix}`;
 }
+/**
+ * "9:30 AM" in the schedule zone. Without Intl (Hermes built without it on
+ * react-native-qnx) the wall clock comes from zonedMinutesOfDay: UTC for
+ * "UTC", the device zone otherwise.
+ */
 function formatTime(instant:Date,timeZone:string):string {
-  return new Intl.DateTimeFormat("en-US",{timeZone,hour:"numeric",minute:"2-digit"}).format(instant);
+  if(hasIntlDateTimeFormat()){
+    return new Intl.DateTimeFormat("en-US",{
+      timeZone:timeZone===SCHEDULER_LOCAL_TIME_ZONE?undefined:timeZone,hour:"numeric",minute:"2-digit",
+    }).format(instant);
+  }
+  const minutes=zonedMinutesOfDay(instant,timeZone);
+  const hour=Math.floor(minutes/60);
+  const normalized=hour%12===0?12:hour%12;
+  return `${normalized}:${String(minutes%60).padStart(2,"0")} ${hour<12?"AM":"PM"}`;
 }
 function keyFromEvent(event:{key?:string;nativeEvent?:{key?:string}}):string|undefined {
   return event.key??event.nativeEvent?.key;
@@ -147,6 +164,7 @@ export function SchedulerBody({
   const todayKey=schedulerDayKey(now,day.timeZone);
   const dayKey=schedulerDayKey(day.dayStart,day.timeZone);
   const snapPx=(slotMinutes/60)*hourHeight;
+  const web=Platform.OS==="web";
 
   const byColumn=new Map(columns.map(column=>[
     column.id,
@@ -195,7 +213,8 @@ export function SchedulerBody({
     <View {...{className:"flex-row flex-wrap items-center justify-between gap-3"}}>
       <View {...{className:"flex-row items-center gap-1 rounded-control border border-border bg-surface-raised p-1"}}>
         {(["day","week"] as const).map(value=><Pressable key={value}
-          accessibilityRole="button" accessibilityState={{selected:view===value}}
+          accessibilityRole="button" accessibilityState={accessibilityStateForRole("button",{selected:view===value})}
+          {...(web?{"aria-pressed":view===value}:{})}
           disabled={!onViewChange||view===value} onPress={()=>onViewChange?.(value)}
           {...{className:joinClasses("rounded-control px-3 py-2",view===value&&"bg-surface-selected")}}>
           <Text {...{className:"text-sm font-medium text-text"}}>{value==="day"?(labels?.day??"Day"):(labels?.week??"Week")}</Text>
@@ -211,7 +230,10 @@ export function SchedulerBody({
     </View>:<View {...{className:"min-h-0 flex-1 overflow-hidden rounded-card border border-border bg-surface-raised"}}>
       <ScrollView horizontal style={{flex:1}} contentContainerStyle={{flexGrow:1}} showsHorizontalScrollIndicator>
         <View style={{width:geometry.contentWidth,flex:1}}>
-          <ScrollView style={{flex:1}} stickyHeaderIndices={[0]} showsVerticalScrollIndicator>
+          {/* On web the hour grid is itself a tab stop, so keyboard users can
+              scroll it when no event or slot inside is pressable. */}
+          <ScrollView style={{flex:1}} stickyHeaderIndices={[0]} showsVerticalScrollIndicator
+            {...(web?{tabIndex:0,"aria-label":labels?.grid??"Schedule"}:{})}>
             <View style={{width:geometry.contentWidth}} {...{className:"flex-row border-b border-border bg-surface-raised"}}>
               <View style={{width:timeGutterWidth}}/>
               {columns.map(column=><View key={column.id} style={{width:geometry.columnWidth}} {...{className:"flex-row items-center border-s border-border px-3 py-3"}}>
@@ -270,7 +292,8 @@ export function SchedulerBody({
                         onCommit={(dx,dy)=>moveEvent(event,dx,dy)}>
                         <Pressable accessibilityRole="button"
                           accessibilityLabel={`${event.title}, ${formatTime(event.start,day.timeZone)} to ${formatTime(event.end,day.timeZone)}`}
-                          accessibilityState={{selected,disabled:!onEventSelect}}
+                          accessibilityState={accessibilityStateForRole("button",{selected,disabled:!onEventSelect})}
+                          {...(web?{"aria-pressed":selected}:{})}
                           accessibilityActions={[{name:"increment",label:"Move later"},{name:"decrement",label:"Move earlier"},{name:"expand",label:"Extend event"},{name:"collapse",label:"Shorten event"}]}
                           onAccessibilityAction={action=>{if(action.nativeEvent.actionName==="increment")nudgeEvent(event,slotMinutes);if(action.nativeEvent.actionName==="decrement")nudgeEvent(event,-slotMinutes);if(action.nativeEvent.actionName==="expand")nudgeResize(event,"end",slotMinutes);if(action.nativeEvent.actionName==="collapse")nudgeResize(event,"end",-slotMinutes);}}
                           onKeyDown={keyEvent=>{
