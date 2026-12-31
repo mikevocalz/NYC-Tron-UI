@@ -2,6 +2,7 @@ import type { ReactNode,Ref,ComponentRef } from "react";
 import { ActivityIndicator, Platform, Pressable, StyleSheet, Text, View, type PressableProps } from "react-native";
 import { accessibilityStateForRole } from "./web-aria-state.ts";
 import { joinClasses } from "./styles.ts";
+import { useTargetSize } from "./theme/theme-context.ts";
 
 /**
  * Brand-neutral accessible press control. Native Chrome/Fluent/SwiftUI
@@ -15,7 +16,11 @@ export type ButtonSize="sm"|"md"|"lg";
 export interface ButtonProps extends Omit<PressableProps,"children"|"disabled"> {
   ref?:Ref<ComponentRef<typeof Pressable>>;
   title:string;
-  /** Optional app-owned minimum layout target, at least 44 points. */
+  /**
+   * Optional app-owned minimum layout target, at least 44 points. The
+   * default is the theme's `targetSize` (44 without a provider); a smaller
+   * value here never shrinks the target below it.
+   */
   targetSize?:number;
   numberOfLines?:number;
   icon?:ReactNode;
@@ -69,12 +74,13 @@ export function Button({
   className,unstyled=false,labelClassName,iconClassName,onPress,style,...rest
 }:ButtonProps) {
   if(numberOfLines!==undefined&&(!Number.isInteger(numberOfLines)||numberOfLines<1||numberOfLines>64))throw new RangeError('Invalid button label line limit');
+  const themeTarget=targetAtLeast(useTargetSize(),minimumPressTarget);
   const off=disabled||loading;
   const selected=variants[variant];
   const requestedTarget=typeof targetSize==="number"&&Number.isFinite(targetSize)
-    ? targetAtLeast(targetSize,minimumPressTarget) : undefined;
-  const minWidth=requestedTarget??minimumPressTarget;
-  const minHeight=requestedTarget??(!unstyled&&size==="lg"?48:minimumPressTarget);
+    ? targetAtLeast(targetSize,themeTarget) : undefined;
+  const minWidth=requestedTarget??themeTarget;
+  const minHeight=requestedTarget??(!unstyled&&size==="lg"?Math.max(48,themeTarget):themeTarget);
   return (
     <Pressable
       {...rest}

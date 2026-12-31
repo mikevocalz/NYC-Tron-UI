@@ -9,6 +9,7 @@
 import { useId } from "react";
 import { Platform, Pressable, Text, View } from "react-native";
 import { joinClasses } from "../styles.ts";
+import { useTargetSize } from "../theme/theme-context.ts";
 import { isModified, webKey } from "./choice-keys.ts";
 import {
   a11yChecked, isKeyboardPress, keyRepeat, nextCheckedState, requireName, toggleKeyAction,
@@ -34,6 +35,7 @@ export function Checkbox({
   className,rowClassName,boxClassName,markClassName,labelClassName,descriptionClassName,errorClassName,
   unstyled=false,...rest
 }:CheckboxProps){
+  const target=useTargetSize();
   const name=requireName("Checkbox",label,rest.accessibilityLabel);
   const styled=!unstyled;
   const id=useId();
@@ -64,7 +66,7 @@ export function Checkbox({
         disabled={disabled}
         // RN Web also presses on the Space/Enter keyup; onKeyDown owns the keyboard.
         onPress={event=>{if(Platform.OS==="web"&&isKeyboardPress(event))return;toggle();}}
-        style={{minHeight:44,minWidth:44,flexDirection:"row",alignItems:"flex-start"}}
+        style={{minHeight:target,minWidth:target,flexDirection:"row",alignItems:"flex-start"}}
         {...{className:joinClasses("flex-row items-start",
           styled&&"gap-3 py-2.5 rounded-control focus-visible:ring-2 focus-visible:ring-focus",
           disabled&&"opacity-50",rowClassName)}}>

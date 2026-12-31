@@ -14,6 +14,7 @@ import {useRestoreFocus} from "./focus-restore.ts";
 import {closeOnEscapeRelease} from "./escape-key.ts";
 import {SheetSurface,useSheet} from "./Sheet.shared.tsx";
 import {adjacentSheetSnap,nearestSheetSnap,requireSheetTitle,SHEET_HEADER_MIN,SHEET_TARGET_SIZE,sheetViewport,visibleSheetSnapHeight} from "./sheet-model.ts";
+import {useTargetSize} from "../theme/theme-context.ts";
 import type {SheetProps} from "./Sheet.types.ts";
 
 export type {SheetController,SheetProps,SheetSnapPoint} from "./Sheet.types.ts";
@@ -47,19 +48,21 @@ export function Sheet(props:SheetProps){
   const {visible,index,snaps,commands,dismissSystem}=model;
   const name=requireSheetTitle(props.title);
   const dismissible=props.dismissible??true;
+  // The grip and close control grow with the theme target; 44 without a provider.
+  const targetSize=Math.max(SHEET_TARGET_SIZE,useTargetSize());
   useRestoreFocus(visible);
   const [height=0,bottom=0]=useSyncExternalStore(subscribeViewport,readViewport,serverViewport).split(":").map(Number);
-  const [headerHeight,headerStore]=useLocalStore(()=>SHEET_HEADER_MIN);
+  const [headerHeight,headerStore]=useLocalStore(()=>SHEET_HEADER_MIN-SHEET_TARGET_SIZE+targetSize);
   const resizing=(snaps?.length??0)>1;
-  const showGrip=(dismissible||resizing)&&height>=headerHeight+SHEET_TARGET_SIZE;
-  const minimum=headerHeight+(showGrip?SHEET_TARGET_SIZE:0);
+  const showGrip=(dismissible||resizing)&&height>=headerHeight+targetSize;
+  const minimum=headerHeight+(showGrip?targetSize:0);
   const heights=snaps?.map(point=>visibleSheetSnapHeight(point,height,minimum))??[];
   const [dragHeight,dragStore]=useLocalStore<number|null>(()=>null);
   const panel=useRef<ComponentRef<typeof View>|null>(null);
   const drag=useRef<Drag|null>(null);
   const [gripNode,setGripNode]=useLocalStore<ComponentRef<typeof View>|null>(()=>null);
-  const latest=useRef({height,index,heights,dismissible,dismissSystem,commands});
-  useEffect(()=>{latest.current={height,index,heights,dismissible,dismissSystem,commands};});
+  const latest=useRef({height,index,heights,dismissible,dismissSystem,commands,targetSize});
+  useEffect(()=>{latest.current={height,index,heights,dismissible,dismissSystem,commands,targetSize};});
   useEffect(()=>{
     if(!visible||!gripNode)return;
     // React Native Web does not forward every PointerEvent prop. The grip's
@@ -87,7 +90,7 @@ export function Sheet(props:SheetProps){
       dragStore.set(null);
       if(value===null||event.type!=="pointerup")return;
       const next=latest.current;
-      const floor=next.heights.length?Math.max(0,Math.min(...next.heights)-SHEET_TARGET_SIZE):current.startHeight/2;
+      const floor=next.heights.length?Math.max(0,Math.min(...next.heights)-next.targetSize):current.startHeight/2;
       if(next.dismissible&&value<floor){next.dismissSystem();return;}
       if(next.heights.length)next.commands.snapToIndex(nearestSheetSnap(next.heights,value,next.index));
     };
@@ -128,6 +131,7 @@ export function Sheet(props:SheetProps){
     aria-orientation={resizing?"vertical":undefined}
     aria-valuemin={resizing?1:undefined} aria-valuemax={resizing?heights.length:undefined} aria-valuenow={resizing?rank:undefined}
     tabIndex={resizing?0:-1} onKeyDown={resizing?onSnapKey:undefined}
+    style={targetSize>SHEET_TARGET_SIZE?{height:targetSize}:undefined}
     {...{className:"h-11 shrink-0 touch-none cursor-grab items-center justify-center focus-visible:ring-2 focus-visible:ring-focus forced-colors:focus-visible:outline"}}>
     <View style={{flexShrink:0}} {...{className:"h-1 w-10 rounded-full bg-text-muted forced-colors:border"}}/>
   </View>:undefined;
@@ -149,7 +153,7 @@ export function Sheet(props:SheetProps){
           {...{className:joinClasses("overflow-hidden",!props.unstyled&&"rounded-t-card bg-surface-raised",
             dragHeight===null&&"motion-safe:transition-[height] motion-reduce:transition-none")}}>
           <SheetSurface props={props} onClose={commands.dismiss} handle={handle} fill={!!snaps||dragHeight!==null}
-            onHeaderLayout={event=>headerStore.set(Math.max(SHEET_TARGET_SIZE,event.nativeEvent.layout.height))}/>
+            onHeaderLayout={event=>headerStore.set(Math.max(targetSize,event.nativeEvent.layout.height))}/>
         </View>
       </View>
     </Modal>

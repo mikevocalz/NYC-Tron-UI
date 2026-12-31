@@ -40,9 +40,10 @@ that shows errors or the Forge controls. `themeCssVariables(theme)` from
 ### Native-only metrics
 
 `shape.borderWidth`, `density`, `motion.fastMs`, `motion.standardMs`,
-`motion.connectedMs` and `motion.easing` have no Tailwind class token. Native
-adapters map them to platform resources (stroke width, control density,
-animation durations and curves).
+`motion.connectedMs`, `motion.easing` and `targetSize` have no Tailwind class
+token. Native adapters map them to platform resources (stroke width, control
+density, animation durations and curves); controls read `targetSize` from the
+nearest `TronThemeProvider`.
 
 `motion.connectedMs` (a shared element moving between screens) and
 `motion.easing` (`standard`, `emphasized` and `exit` cubic Bézier curves) are
@@ -65,6 +66,23 @@ that panel, rounded to the nearest unit and then up to a 4-unit grid. 44
 units is about 7 mm only on a 160 dpi baseline. On a 277.8 ppi panel shown at
 a pixel ratio of 1, 44 units is 4.5 mm, so the function returns 80 (7.3 mm).
 The app supplies the panel's ppi from its device profile.
+
+Put the result in the theme's optional `targetSize` (at least 44; the
+default is 44) to raise every control's minimum press size from one place:
+
+```ts
+const theme=createTronTheme(tronDarkTheme,{targetSize:minTargetSize({ppi:277.8,pixelRatio:1})});
+```
+
+Read it with `themeTargetSize(theme)` from `@nyc-tron/core/theme`, or with
+`useTargetSize()` from `@nyc-tron/ui/components/theme/TronThemeProvider` inside
+components; both return 44 when the value is unset or no provider is above.
+These controls use it as their minimum width and height: Button, IconButton,
+Switch and SettingSwitch, Checkbox, Radio, SegmentedControl segments, TabBar
+tabs, a pressable ListItem, the Sheet close control and grip, the Toast close
+control and action, AlertDialog buttons, SliderField (row, Reset and track),
+the SearchBar clear control, and the TextField input (minimum height). A
+`targetSize` prop on Button or IconButton still wins when it is larger.
 
 ### Deprecated `TronTheme` keys
 

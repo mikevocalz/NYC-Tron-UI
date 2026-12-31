@@ -57,7 +57,7 @@
   "inputs": [
     {
       "path": "docs/api-signatures.json",
-      "sha256": "5a6bfb7fc9831466cdade5bc7023fb4d675a8ce425e6847bfc5e137296fb90e1"
+      "sha256": "dc863225c8c64a6909a86479983e9d0bb4fa03ee1102efee6bd42db249cf7892"
     },
     {
       "path": "docs/api-signatures-windows.json",
@@ -78,7 +78,7 @@
   ],
   "summary": {
     "packageCount": 21,
-    "publicSymbolExportCount": 2022,
+    "publicSymbolExportCount": 2027,
     "componentCount": 224,
     "declarationIdentityCount": 200,
     "proposedStable": 10,
@@ -20610,6 +20610,14 @@
       ]
     },
     {
+      "declarationIdentity": "@nyc-tron/core/dist/theme.d.ts#TRON_TARGET_SIZE",
+      "reason": "non-callable exported value",
+      "exports": [
+        "@nyc-tron/core#TRON_TARGET_SIZE",
+        "@nyc-tron/core/theme#TRON_TARGET_SIZE"
+      ]
+    },
+    {
       "declarationIdentity": "@nyc-tron/core/dist/theme.d.ts#TRON_THEME_TOKENS",
       "reason": "non-callable exported value",
       "exports": [
@@ -20759,6 +20767,14 @@
       "exports": [
         "@nyc-tron/core#themeMotion",
         "@nyc-tron/core/theme#themeMotion"
+      ]
+    },
+    {
+      "declarationIdentity": "@nyc-tron/core/dist/theme.d.ts#themeTargetSize",
+      "reason": "callable model/helper with a non-React return type",
+      "exports": [
+        "@nyc-tron/core#themeTargetSize",
+        "@nyc-tron/core/theme#themeTargetSize"
       ]
     },
     {
@@ -28658,6 +28674,13 @@
       "reason": "type-only declaration",
       "exports": [
         "@nyc-tron/ui/components/theme/TronThemeProvider#TronThemeProviderProps"
+      ]
+    },
+    {
+      "declarationIdentity": "@nyc-tron/ui/dist/components/theme/theme-context.d.ts#useTargetSize",
+      "reason": "callable model/helper with a non-React return type",
+      "exports": [
+        "@nyc-tron/ui/components/theme/TronThemeProvider#useTargetSize"
       ]
     },
     {

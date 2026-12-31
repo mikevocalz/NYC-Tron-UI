@@ -57,6 +57,14 @@ export interface TronTheme {
   readonly shape:TronThemeShape;
   readonly density:"comfortable"|"compact"|"touch";
   readonly motion:TronThemeMotion;
+  /**
+   * Optional (2026-12-31): the smallest press target, in layout units, that
+   * Tron controls draw. At least 44. Read it through `themeTargetSize` (or
+   * `useTargetSize()` in `@nyc-tron/ui`), which returns 44 when it is unset.
+   * Size it for the panel with `minTargetSize`: a 277.8 ppi screen at pixel
+   * ratio 1 needs 80.
+   */
+  readonly targetSize?:number;
 }
 /** Input accepts either the current key or its deprecated alias for each value. */
 export interface TronThemeInput {
@@ -64,6 +72,7 @@ export interface TronThemeInput {
   readonly shape:Partial<TronThemeShape>&{readonly controlRadius:number;readonly borderWidth:number};
   readonly density:TronTheme["density"];
   readonly motion:TronTheme["motion"];
+  readonly targetSize?:number;
 }
 
 /** Theme key -> CSS variable read by component recipes. */
@@ -83,7 +92,10 @@ export const TRON_THEME_TOKENS={
   shape:Record<"controlRadius"|"cardRadius",string>;
 };
 /** Theme values that are native adapter metrics with no CSS class token. */
-export const TRON_NATIVE_METRICS=["shape.borderWidth","density","motion.fastMs","motion.standardMs","motion.connectedMs","motion.easing"] as const;
+export const TRON_NATIVE_METRICS=["shape.borderWidth","density","motion.fastMs","motion.standardMs","motion.connectedMs","motion.easing","targetSize"] as const;
+
+/** The default and smallest press target, in layout units (44 pt, Apple's minimum). */
+export const TRON_TARGET_SIZE=44;
 
 const COLOR_ALIASES=[["surfaceRaised","surface"],["text","foreground"],["textMuted","muted"],["surfaceSunken","background"]] as const;
 const REQUIRED_COLORS=["primary","onPrimary","surfaceRaised","surfaceSunken","border","text","textMuted","focus"] as const;
@@ -117,10 +129,22 @@ export function validateTheme(theme:TronThemeInput):TronTheme {
     ...(connectedMs===undefined?[]:[connectedMs])]
     .some(n=>typeof n!=="number"||!Number.isFinite(n)||n<0))throw new RangeError("Invalid native theme metric");
   if(easing!==undefined)for(const name of EASING_NAMES)validateEasingCurve(easing[name],name);
+  const {targetSize}=theme;
+  if(targetSize!==undefined&&(typeof targetSize!=="number"||!Number.isFinite(targetSize)||targetSize<TRON_TARGET_SIZE))
+    throw new RangeError("Invalid target size: must be a finite number of at least "+TRON_TARGET_SIZE);
   const motion:TronThemeMotion={fastMs:theme.motion.fastMs,standardMs:theme.motion.standardMs,
     ...(connectedMs===undefined?{}:{connectedMs}),
     ...(easing===undefined?{}:{easing:{standard:easing.standard,emphasized:easing.emphasized,exit:easing.exit}})};
-  return {colors,shape,density:theme.density,motion};
+  return {colors,shape,density:theme.density,motion,...(targetSize===undefined?{}:{targetSize})};
+}
+
+/**
+ * The theme's minimum press target in layout units, or 44 when there is no
+ * theme or it leaves `targetSize` out. Controls use it as their minimum width
+ * and height.
+ */
+export function themeTargetSize(theme?:Pick<TronTheme,"targetSize">|null):number {
+  return theme?.targetSize??TRON_TARGET_SIZE;
 }
 
 const EASING_NAMES=["standard","emphasized","exit"] as const;
@@ -215,6 +239,7 @@ export interface TronThemeOverrides {
   readonly shape?:Partial<TronThemeShape>;
   readonly density?:TronTheme["density"];
   readonly motion?:Partial<TronThemeMotion>;
+  readonly targetSize?:number;
 }
 
 function definedEntries<T extends object>(value:T|undefined):Record<string,unknown> {
@@ -241,6 +266,7 @@ export function createTronTheme(base:TronTheme|TronThemeInput,overrides:TronThem
     shape:{...base.shape,...shapeChanges} as TronThemeInput["shape"],
     density:overrides.density??base.density,
     motion:{...base.motion,...definedEntries(overrides.motion)} as TronTheme["motion"],
+    ...((overrides.targetSize??base.targetSize)===undefined?{}:{targetSize:overrides.targetSize??base.targetSize}),
   });
 }
 

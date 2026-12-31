@@ -9,7 +9,8 @@ function renderNative(OS,props){
  const node=(type,props)=>({type,props});
  const modules={
   'react/jsx-runtime':{jsx:node,jsxs:node,Fragment:'fragment'},
-  'react':{createContext:()=>({}),use:()=>null,useId:()=>':r0:',useMemo:fn=>fn()},
+  // useContext serves theme-context.ts; no provider, so the theme target is 44.
+  'react':{createContext:()=>({}),use:()=>null,useContext:()=>null,useId:()=>':r0:',useMemo:fn=>fn()},
   'react-native':{TextInput:'input',View:'view',Text:'text',Platform:{OS}},
  };
  const loaded=new Map();

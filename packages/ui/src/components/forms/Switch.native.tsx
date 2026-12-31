@@ -11,6 +11,7 @@ import { Host, Switch as UniversalSwitch } from "@expo/ui";
 import { accessibilityLabel as swiftUIAccessibilityLabel, frame, labelsHidden } from "@expo/ui/swift-ui/modifiers";
 import { defaultMinSize, semantics } from "@expo/ui/jetpack-compose/modifiers";
 import { joinClasses } from "../styles.ts";
+import { useTargetSize } from "../theme/theme-context.ts";
 import { requireName, switchGeometry, validateDuration } from "./toggle-model.ts";
 import type { SwitchProps } from "./Switch.types.ts";
 
@@ -39,20 +40,21 @@ export function Switch({
   ref,value,onValueChange,label,size="md",disabled=false,animationMs=150,colorScheme,color,style,className,
   labelClassName,unstyled=false,testID,accessibilityLabel,
 }:SwitchProps){
+  const target=useTargetSize();
   const name=requireName("Switch",label,accessibilityLabel);
   // Same validation as the kit, so a bad prop fails on every platform.
   switchGeometry(size);validateDuration(animationMs);
   const styled=!unstyled;
   const toggle=()=>{if(!disabled)onValueChange(!value);};
   const modifiers=Platform.OS==="android"
-    ? [defaultMinSize({minWidth:48,minHeight:48}),semantics({contentDescription:name})]
-    : [frame({minHeight:44}),labelsHidden(),swiftUIAccessibilityLabel(name)];
+    ? [defaultMinSize({minWidth:Math.max(48,target),minHeight:Math.max(48,target)}),semantics({contentDescription:name})]
+    : [frame({minHeight:target}),labelsHidden(),swiftUIAccessibilityLabel(name)];
   return (
-    <View ref={ref} style={[{minHeight:44,minWidth:44,flexDirection:"row",alignItems:"center"},style]}
+    <View ref={ref} style={[{minHeight:target,minWidth:target,flexDirection:"row",alignItems:"center"},style]}
       {...{className:joinClasses("flex-row items-center",styled&&"gap-3",className)}}>
       {label ? (
         <Pressable accessible={false} importantForAccessibility="no-hide-descendants" accessibilityElementsHidden
-          disabled={disabled} onPress={toggle} style={{flexShrink:1,minHeight:44,justifyContent:"center"}}
+          disabled={disabled} onPress={toggle} style={{flexShrink:1,minHeight:target,justifyContent:"center"}}
           {...{className:"min-w-0 flex-1"}}>
           <Text {...{className:joinClasses(styled&&"text-base leading-6 text-text",disabled&&"opacity-50",labelClassName)}}>
             {label}

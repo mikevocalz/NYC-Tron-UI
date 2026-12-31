@@ -2,6 +2,7 @@ import type { ReactNode } from "react";
 import { Platform, Pressable, View, type PressableProps } from "react-native";
 import { joinClasses } from "./styles.ts";
 import { accessibilityStateForRole } from "./web-aria-state.ts";
+import { useTargetSize } from "./theme/theme-context.ts";
 
 export type IconButtonVariant="primary"|"secondary"|"outline"|"ghost"|"danger";
 export interface IconButtonProps extends Omit<PressableProps,"children"|"disabled"|"style"> {
@@ -14,7 +15,12 @@ export interface IconButtonProps extends Omit<PressableProps,"children"|"disable
   /** Both sizes meet the 44pt minimum; `sm` suits dense pane chrome. */
   size?:"sm"|"md";
   disabled?:boolean;
-  /** App-owned minimum target in points, at least 44. */
+  /**
+   * App-owned minimum target in points, at least 44. The default is the
+   * theme's `targetSize` (44 without a provider) or 48 for `md`, whichever
+   * is larger; a smaller value here never shrinks the target below the
+   * theme's.
+   */
   targetSize?:number;
   /** Toggle state. Omit for ordinary actions; pass false for an untoggled toggle. */
   selected?:boolean;
@@ -42,10 +48,14 @@ export function IconButton({
   selected,cornerRadius,className,style,unstyled=false,onPress,targetSize,...rest
 }:IconButtonProps){
   if(targetSize!==undefined&&(!Number.isFinite(targetSize)||targetSize<44))throw new RangeError('Icon button target must be at least 44 points');
+  const themeTarget=useTargetSize();
   const styled=!unstyled;
   const radius=cornerRadius===undefined?undefined:{borderRadius:cornerRadius};
-  const target={minWidth:targetSize??(size==='sm'?44:48),minHeight:targetSize??(size==='sm'?44:48)};
-  const merged:PressableProps["style"]=typeof style==='function'?state=>[target,radius,style(state),targetSize===undefined?undefined:target]:[target,radius,style,targetSize===undefined?undefined:target];
+  const side=targetSize===undefined?Math.max(themeTarget,size==='sm'?44:48):Math.max(targetSize,themeTarget);
+  const target={minWidth:side,minHeight:side};
+  // An explicit target, or a theme target above 44, holds over the authored style.
+  const enforced=targetSize!==undefined||themeTarget>44?target:undefined;
+  const merged:PressableProps["style"]=typeof style==='function'?state=>[target,radius,style(state),enforced]:[target,radius,style,enforced];
   return <Pressable {...rest} style={merged}
     accessibilityRole="button" aria-label={ariaLabel} accessibilityLabel={ariaLabel} accessibilityHint={accessibilityHint}
     // Web reads the toggle state from aria-pressed; native keeps the selected trait.

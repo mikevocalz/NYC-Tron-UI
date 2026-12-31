@@ -1,6 +1,7 @@
 import { Children, isValidElement, type ReactNode } from "react";
 import { Platform, Pressable, Text, View, type ViewProps } from "react-native";
 import { joinClasses } from "./styles.ts";
+import { useTargetSize } from "./theme/theme-context.ts";
 import { accessibilityStateForRole } from "./web-aria-state.ts";
 
 export interface ListProps extends Omit<ViewProps,"children"|"role"> {
@@ -47,7 +48,8 @@ export function List({children,className,unstyled=false,"aria-label":ariaLabel,.
 
 /**
  * One row: leading slot, title over supporting text, trailing slot. With
- * `onPress` the row is a 44pt button whose spoken name is the title and
+ * `onPress` the row is a button at least the theme's `targetSize` tall
+ * (44pt without a provider) whose spoken name is the title and
  * supporting text, so the secondary line is never lost to a screen reader.
  * Leading and trailing use logical order and swap sides in RTL.
  */
@@ -56,6 +58,7 @@ export function ListItem({
   className,titleClassName,supportingClassName,unstyled=false,...rest
 }:ListItemProps){
   const styled=!unstyled;
+  const target=useTargetSize();
   const title=typeof children==="string"||typeof children==="number"
     ?<Text {...{className:joinClasses(styled&&"text-base text-text",titleClassName)}}>{children}</Text>
     :children;
@@ -83,7 +86,9 @@ export function ListItem({
   // contains the visible text as checkers and speech input read it.
   const label=Platform.OS!=="web"&&(typeof children==="string"||typeof children==="number")
     ?[String(children),supportingText].filter(Boolean).join(", "):undefined;
-  return <Pressable {...rest} accessibilityRole="button" accessibilityLabel={label}
+  // `min-h-11` gives 44; a larger theme target goes inline so every host applies it.
+  return <Pressable {...rest} style={target>44?[{minHeight:target},rest.style]:rest.style}
+    accessibilityRole="button" accessibilityLabel={label}
     accessibilityHint={accessibilityHint} disabled={disabled} onPress={onPress}
     accessibilityState={accessibilityStateForRole("button",{disabled,...(selected===undefined?{}:{selected})})}
     {...(Platform.OS==="web"&&selected!==undefined?{"aria-current":selected?"true":undefined}:{})}

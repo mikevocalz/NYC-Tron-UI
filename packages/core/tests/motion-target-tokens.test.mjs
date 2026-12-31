@@ -2,8 +2,8 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { tronDarkTheme, tronLightTheme } from "../src/presets/tron.ts";
 import {
-  createTronTheme, cssEasing, minTargetSize, themeCssVariables, themeMotion, validateTheme,
-  TRON_CONNECTED_MS, TRON_EASING,
+  createTronTheme, cssEasing, minTargetSize, themeCssVariables, themeMotion, themeTargetSize, validateTheme,
+  TRON_CONNECTED_MS, TRON_EASING, TRON_TARGET_SIZE,
 } from "../src/theme.ts";
 
 const base={
@@ -71,4 +71,24 @@ test("minTargetSize is the larger of 44 units and 7 mm on the panel",()=>{
     assert.throws(()=>minTargetSize(bad),/target size/);
   assert.throws(()=>minTargetSize({ppi:160,pixelRatio:1},{grid:0}),/grid/);
   assert.throws(()=>minTargetSize({ppi:160,pixelRatio:1},{minMillimetres:-1}),/minMillimetres/);
+});
+
+test("targetSize is optional, at least 44, survives createTronTheme and reads as 44 when unset",()=>{
+  assert.equal(themeTargetSize(),TRON_TARGET_SIZE);
+  assert.equal(themeTargetSize(null),44);
+  const plain=validateTheme(base);
+  assert.ok(!("targetSize" in plain),"an unset target is not invented");
+  assert.equal(themeTargetSize(plain),44);
+  for(const theme of [tronLightTheme,tronDarkTheme])assert.equal(themeTargetSize(theme),44,"presets keep 44");
+  assert.equal(validateTheme({...base,targetSize:80}).targetSize,80);
+  for(const bad of [43,0,-1,Number.NaN,Number.POSITIVE_INFINITY,"80"])
+    assert.throws(()=>validateTheme({...base,targetSize:bad}),/target size/,String(bad));
+  const r1=createTronTheme(tronDarkTheme,{targetSize:minTargetSize({ppi:277.8,pixelRatio:1})});
+  assert.equal(r1.targetSize,80);
+  assert.equal(themeTargetSize(r1),80);
+  assert.equal(createTronTheme(r1,{colors:{primary:"#7c3aed"}}).targetSize,80,"other overrides keep the base target");
+  assert.equal(createTronTheme(r1,{targetSize:undefined}).targetSize,80,"undefined leaves the base value");
+  assert.equal(createTronTheme(r1,{targetSize:96}).targetSize,96);
+  assert.throws(()=>createTronTheme(tronDarkTheme,{targetSize:40}),/target size/);
+  assert.ok(!("--target-size" in themeCssVariables(r1)),"targetSize is a native metric with no CSS variable");
 });

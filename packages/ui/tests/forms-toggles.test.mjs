@@ -158,8 +158,10 @@ test("kit implementations expose role and state to assistive tech",()=>{
   for(const [f,t] of [["Switch",sw],["Checkbox",cb],["Radio",r]]){
     assert.match(t,/onKeyDown/,f+" web keyboard");
     assert.match(t,/isKeyboardPress\(event\)/,f+" ignores RN Web's keyup press");
-    assert.match(t,/minHeight:44/,f+" 44pt target");
-    assert.match(t,/minWidth:44/,f+" 44pt target");
+    // The target is the theme's targetSize, 44 without a provider (theme-target-size.render.test.mjs).
+    assert.match(t,/const target ?= ?useTargetSize\(\);/,f+" reads the theme target");
+    assert.match(t,/minHeight: ?target/,f+" theme target height");
+    assert.match(t,/minWidth: ?target/,f+" theme target width");
     assert.match(t,/unstyled/,f);
     assert.match(t,/focus-visible:ring-focus/,f+" visible focus");
   }
@@ -199,7 +201,8 @@ test("universal files render @expo/ui's universal controls and stay web safe",()
     assert.doesNotMatch(t,/@expo\/ui\/(?:swift-ui|jetpack-compose)/,c+" loads no native-only module");
     assert.match(t,/<Host matchContents colorScheme=\{colorScheme\} seedColor=\{color\}/,c+" tint only from an explicit color");
     assert.match(t,/expoUiWebHostStyle\(color!==undefined\)/,c+" maps --expo-ui-* onto Tron tokens");
-    assert.match(t,/minHeight:44,minWidth:44/,c+" 44pt target");
+    assert.match(t,/const target=useTargetSize\(\);/,c+" reads the theme target");
+    assert.match(t,/minHeight:target,minWidth:target/,c+" theme target, 44pt without a provider");
     assert.match(t,/<Pressable focusable=\{false\}/,c+" label toggles without a second tab stop");
     assert.match(t,/requireName\(/,c);
   }
@@ -253,8 +256,8 @@ test("native forks add names through SwiftUI and Compose modifiers on the univer
     assert.match(t,/I18nManager\.isRTL/,f+" RTL reaches the native tree");
     assert.match(t,/layoutDirection=\{/,f+" RTL reaches the native tree");
     assert.match(t,/Platform\.OS==="android"/,f);
-    assert.match(t,/defaultMinSize\(\{minWidth:48,minHeight:48\}\)|defaultMinSize\(\{minHeight:48\}\)/,f+" 48dp row");
-    assert.match(t,/frame\(\{minHeight:44/,f+" 44pt row");
+    assert.match(t,/defaultMinSize\(\{minWidth:Math\.max\(48,target\),minHeight:Math\.max\(48,target\)\}\)/,f+" 48dp row, or the theme target when larger");
+    assert.match(t,/frame\(\{minHeight:target/,f+" theme target row, 44pt without a provider");
   }
   assert.doesNotMatch(src(kit("Radio")),/from ["']@expo\/ui/,"Radio web fork has no native dependency");
 });

@@ -1,6 +1,7 @@
 import { createContext, use, useMemo } from "react";
 import { Pressable, Text, View } from "react-native";
 import { joinClasses } from "../styles.ts";
+import { useTargetSize } from "../theme/theme-context.ts";
 import { requireName } from "./toggle-model.ts";
 import type { RadioGroupItemProps, RadioGroupProps } from "./Radio.types.ts";
 
@@ -40,6 +41,7 @@ export function RadioGroupItem({
   ref, value, label, description, disabled = false, style, className, indicatorClassName,
   dotClassName, labelClassName, descriptionClassName, unstyled, ...rest
 }: RadioGroupItemProps) {
+  const target = useTargetSize();
   const group = use(Group);
   if (!group) throw new Error("RadioGroupItem must be rendered inside a RadioGroup");
   const name = requireName("RadioGroupItem", label, rest["aria-label"] ?? rest.accessibilityLabel);
@@ -52,7 +54,7 @@ export function RadioGroupItem({
       accessibilityState={{ ...rest.accessibilityState, checked, disabled: off }}
       aria-checked={checked} aria-disabled={off} disabled={off} focusable={!off && rest.focusable !== false}
       onPress={() => { if (!off && !checked) group.onValueChange(value); }}
-      style={[{ minHeight: 44, minWidth: 44, flexDirection: "row", alignItems: "center" }, style]}
+      style={[{ minHeight: target, minWidth: target, flexDirection: "row", alignItems: "center" }, style]}
       {...{ className: joinClasses(styled && "gap-3 py-2.5 rounded-control focus-visible:ring-2 focus-visible:ring-focus",
         styled && off && "opacity-50", className) }}>
       <View aria-hidden importantForAccessibility="no-hide-descendants"

@@ -1,6 +1,7 @@
 import { createContext, use, useCallback, useEffect, useId, useMemo, useRef, useState, type ComponentRef } from "react";
 import { I18nManager, Platform, Pressable, Text, View } from "react-native";
 import { joinClasses } from "../styles.ts";
+import { useTargetSize } from "../theme/theme-context.ts";
 import { domIsRTL, isModified, nextChoiceIndex, webKey } from "./choice-keys.ts";
 import {
   documentOrder, isKeyboardPress, keyRepeat, radioTabStop, requireName, toggleKeyAction,
@@ -90,6 +91,7 @@ export function RadioGroupItem({
   ref,value,label,description,disabled=false,style,className,indicatorClassName,dotClassName,
   labelClassName,descriptionClassName,unstyled,...rest
 }:RadioGroupItemProps){
+  const target=useTargetSize();
   const group=use(RadioGroupContext);
   if(!group)throw new Error("RadioGroupItem must be rendered inside a RadioGroup");
   const name=requireName("RadioGroupItem",label,rest.accessibilityLabel);
@@ -134,7 +136,7 @@ export function RadioGroupItem({
       disabled={off}
       // RN Web also presses on the Space/Enter keyup; onKeyDown owns the keyboard.
       onPress={event=>{if(Platform.OS==="web"&&isKeyboardPress(event))return;select();}}
-      style={[{minHeight:44,minWidth:44,flexDirection:"row",alignItems:"flex-start"},style]}
+      style={[{minHeight:target,minWidth:target,flexDirection:"row",alignItems:"flex-start"},style]}
       {...{className:joinClasses("flex-row items-start",
         styled&&"gap-3 py-2.5 rounded-control focus-visible:ring-2 focus-visible:ring-focus",
         off&&"opacity-50",className)}}>
