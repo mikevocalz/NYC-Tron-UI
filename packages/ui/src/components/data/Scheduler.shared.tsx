@@ -1,4 +1,4 @@
-import { type ComponentType, type ReactNode } from "react";
+import { useRef, type ComponentRef, type ComponentType, type ReactNode } from "react";
 import { Platform, Pressable, ScrollView, StyleSheet, Text, View, type LayoutChangeEvent } from "react-native";
 import type { TronTheme } from "@nyc-tron/core/theme";
 import { joinClasses } from "../styles.ts";
@@ -11,7 +11,7 @@ import {
   currentTimeOffset, eventRect, eventsForSchedulerView, proposeScheduleMove,
   proposeScheduleResize, resolveSchedulerColumns, schedulerDayKey, schedulerGridHeight,
   schedulerHourRules, zonedMinutesOfDay, type SchedulerDay, type SchedulerEvent,
-  type SchedulerResizeEdge, type SchedulerResource, type SchedulerView,
+  type SchedulerColumn, type SchedulerResizeEdge, type SchedulerResource, type SchedulerView,
 } from "./scheduler-model.ts";
 
 export type {
@@ -51,6 +51,10 @@ export interface SchedulerLabels {
   resizeStart?: (title: string) => string;
   resizeEnd?: (title: string) => string;
   emptySlot?: (resource: string, hour: string) => string;
+  /** Status line beside the view switch in week view. Defaults to "Week view". */
+  weekView?: string;
+  /** Shown when no resource column is left to draw. Defaults to "No resources to display". */
+  noResources?: string;
 }
 
 export interface SchedulerProps {
@@ -68,6 +72,24 @@ export interface SchedulerProps {
   allowResourceMove?: boolean;
   allowResize?: boolean;
   showCurrentTime?: boolean;
+  /**
+   * Draw the Day/Week switch and its status line. Set false when the host
+   * has its own view tabs; then no toolbar row is drawn at all.
+   * @default true
+   */
+  showViewSwitcher?: boolean;
+  /**
+   * Minutes since midnight to scroll the hour grid to when it first lays out.
+   * Left undefined, the grid opens one hour above the current time when
+   * `showCurrentTime` is on and the schedule shows today, else at the top.
+   */
+  initialScrollMinute?: number;
+  /**
+   * Text for a column header, such as "Mon" instead of "Mon 15" on a narrow
+   * screen. The column's full label stays its accessible name.
+   * @default column.label
+   */
+  formatColumnLabel?: (column: SchedulerColumn) => string;
   availability?: readonly SchedulerAvailability[];
   labels?: SchedulerLabels;
   onViewChange?: (view: SchedulerView) => void;
@@ -122,10 +144,12 @@ export function formatSchedulerTime(minuteOfDay:number):string {
  */
 function schedulerThemeStyles(theme:TronTheme|undefined){
   if(!theme)return {
-    line:StyleSheet.hairlineWidth, label:{}, rule:{}, now:{}, frame:{}, toolbar:{}, empty:{}, segment:{}, segmentOn:{},
+    line:StyleSheet.hairlineWidth, label:{}, rule:{}, now:{}, frame:{}, toolbar:{}, empty:{}, segment:{}, segmentOn:{}, header:{},
     event:{}, eventOn:{}, title:{}, muted:{}, conflict:{}, tone:()=>({}),
   };
   const c=theme.colors, line=theme.shape.borderWidth;
+  // The theme has no spacing scale; density is its spacing token.
+  const unit={compact:2,comfortable:4,touch:6}[theme.density];
   const tones={available:c.success??c.primary,blocked:c.accent??c.primary,busy:c.surfaceSunken,unavailable:c.danger??c.textMuted};
   return {
     line,
@@ -133,9 +157,10 @@ function schedulerThemeStyles(theme:TronTheme|undefined){
     rule:{backgroundColor:c.border},
     now:{backgroundColor:c.accent??c.primary},
     frame:{backgroundColor:c.surfaceRaised,borderColor:c.border,borderWidth:line,borderRadius:theme.shape.cardRadius},
-    toolbar:{backgroundColor:c.surfaceRaised,borderColor:c.border,borderWidth:line,borderRadius:theme.shape.controlRadius},
+    toolbar:{backgroundColor:c.surfaceRaised,borderColor:c.border,borderWidth:line,borderRadius:theme.shape.controlRadius,padding:unit},
     empty:{borderColor:c.border,borderWidth:line,borderRadius:theme.shape.cardRadius},
-    segment:{borderRadius:theme.shape.controlRadius},
+    segment:{borderRadius:theme.shape.controlRadius,paddingHorizontal:unit*3,paddingVertical:unit*2},
+    header:{paddingHorizontal:unit*3,paddingVertical:unit*3,borderColor:c.border,borderStartWidth:line},
     segmentOn:{backgroundColor:c.surfaceSunken},
     event:{backgroundColor:c.surfaceRaised,borderColor:c.border,borderWidth:line,borderRadius:theme.shape.controlRadius},
     eventOn:{backgroundColor:c.surfaceSunken,borderColor:c.primary},
@@ -178,7 +203,8 @@ export function SchedulerBody({
   hourHeight=DEFAULT_HOUR_HEIGHT, slotMinutes=15,
   minimumColumnWidth=DEFAULT_COLUMN_WIDTH, timeGutterWidth=DEFAULT_GUTTER_WIDTH,
   selectedEventId=null, editable=false, allowResourceMove=false, allowResize=true,
-  showCurrentTime=true, availability=[], labels, onViewChange, onEventSelect,
+  showCurrentTime=true, showViewSwitcher=true, initialScrollMinute, formatColumnLabel,
+  availability=[], labels, onViewChange, onEventSelect,
   onEventMove, onEventResize, onEmptySlotPress, formatHour=formatSchedulerHour,
   formatTime:formatMinute=formatSchedulerTime, renderEvent, renderResourceHeader,
   className, testID,
@@ -215,6 +241,17 @@ export function SchedulerBody({
   const timeOf=(instant:Date)=>formatMinute(zonedMinutesOfDay(instant,day.timeZone));
   // Resize handles are half an hour tall, centred on the event's edge.
   const handleHeight=hourHeight/2;
+  const showsToday=view==="day"?dayKey===todayKey:columns.some(column=>column.id===todayKey);
+  const scrollMinute=initialScrollMinute??(showCurrentTime&&showsToday?zonedMinutesOfDay(now,day.timeZone)-60:undefined);
+  const scrollY=scrollMinute===undefined?0:clamp((scrollMinute/60-day.startHour)*hourHeight,0,gridHeight);
+  const grid=useRef<ComponentRef<typeof ScrollView>>(null);
+  const scrolled=useRef(false);
+  // Scroll once, after the first content layout, so every host can honour it.
+  const onGridContentSize=()=>{
+    if(scrolled.current)return;
+    scrolled.current=true;
+    if(scrollY>0)grid.current?.scrollTo({y:scrollY,animated:false});
+  };
 
   const byColumn=new Map(columns.map(column=>[
     column.id,
@@ -260,7 +297,7 @@ export function SchedulerBody({
   };
 
   return <View onLayout={onLayout} testID={testID} {...{className:joinClasses("w-full min-w-0 flex-1 overflow-hidden gap-3",className)}}>
-    <View {...{className:"flex-row flex-wrap items-center justify-between gap-3"}}>
+    {showViewSwitcher?<View {...{className:"flex-row flex-wrap items-center justify-between gap-3"}}>
       <View style={themed.toolbar} {...{className:"flex-row items-center gap-1 rounded-control border border-border bg-surface-raised p-1"}}>
         {(["day","week"] as const).map(value=><Pressable key={value}
           accessibilityRole="button" accessibilityState={accessibilityStateForRole("button",{selected:view===value})}
@@ -272,23 +309,23 @@ export function SchedulerBody({
         </Pressable>)}
       </View>
       <Text accessibilityLiveRegion="polite" role="status" style={themed.muted} {...{className:"text-xs text-text-muted"}}>
-        {view==="day"?dayKey:"Week view"}
+        {view==="day"?dayKey:(labels?.weekView??"Week view")}
       </Text>
-    </View>
+    </View>:null}
 
     {columns.length===0?<View role="status" style={themed.empty} {...{className:"flex-1 items-center justify-center rounded-card border border-border p-6"}}>
-      <Text style={themed.title} {...{className:"font-medium text-text"}}>No resources to display</Text>
+      <Text style={themed.title} {...{className:"font-medium text-text"}}>{labels?.noResources??"No resources to display"}</Text>
     </View>:<View style={themed.frame} {...{className:"min-h-0 flex-1 overflow-hidden rounded-card border border-border bg-surface-raised"}}>
       <ScrollView horizontal style={{flex:1}} contentContainerStyle={{flexGrow:1}} showsHorizontalScrollIndicator>
         <View style={{width:geometry.contentWidth,flex:1}}>
           {/* On web the hour grid is itself a tab stop, so keyboard users can
               scroll it when no event or slot inside is pressable. */}
-          <ScrollView style={{flex:1}} stickyHeaderIndices={[0]} showsVerticalScrollIndicator
+          <ScrollView ref={grid} onContentSizeChange={onGridContentSize} style={{flex:1}} stickyHeaderIndices={[0]} showsVerticalScrollIndicator
             {...(web?{tabIndex:0,"aria-label":labels?.grid??"Schedule"}:{})}>
             <View style={{width:geometry.contentWidth}} {...{className:"flex-row border-b border-border bg-surface-raised"}}>
               <View style={{width:timeGutterWidth}}/>
-              {columns.map(column=><View key={column.id} style={{width:geometry.columnWidth}} {...{className:"flex-row items-center border-s border-border px-3 py-3"}}>
-                {view==="day"&&column.resource&&renderResourceHeader?renderResourceHeader(column.resource):<Text numberOfLines={1} style={themed.title} {...{className:"flex-1 text-sm font-semibold text-text"}}>{column.label}</Text>}
+              {columns.map(column=><View key={column.id} style={[{width:geometry.columnWidth},themed.header]} {...{className:"flex-row items-center border-s border-border px-3 py-3"}}>
+                {view==="day"&&column.resource&&renderResourceHeader?renderResourceHeader(column.resource):<Text numberOfLines={1} accessibilityLabel={column.label} style={themed.title} {...{className:"flex-1 text-sm font-semibold text-text"}}>{formatColumnLabel?formatColumnLabel(column):column.label}</Text>}
               </View>)}
             </View>
             <View style={{width:geometry.contentWidth,height:gridHeight+hourHeight/2,flexDirection:"row"}}>

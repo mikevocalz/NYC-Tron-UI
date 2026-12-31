@@ -63,11 +63,20 @@ Ownership rules:
 - The current implementation offers an empty-hour callback, not drag-to-create across an arbitrary interval.
 - Cross-day drag in week view is not enabled; horizontal movement is reserved for resource changes in day view.
 
+## Display, labels and theme
+
+- `showViewSwitcher={false}` drops the Day/Week switch and its status line, for hosts with their own view tabs.
+- `initialScrollMinute` sets where the hour grid opens. Without it the grid opens one hour above the current time when `showCurrentTime` is on and today is shown, else at the top.
+- `formatHour(hour)` sets gutter labels and the hour in the empty-slot name; `formatTime(minuteOfDay)` sets every event time. Both default to 12-hour en-US text ("3PM", "9:30 AM"); pass formatters that return "15:00" and "09:30" for a 24-hour clock.
+- `formatColumnLabel(column)` sets a header's text, such as "Mon" for "Mon 15" on a narrow screen; the full label stays the accessible name.
+- `labels` covers every built-in string: `day`, `week`, `weekView`, `noResources`, `grid`, `now` and the move, resize and empty-slot names.
+- Inside a `TronThemeProvider`, colours, radii, border widths and header and toolbar padding (from `density`) are set inline from the theme, which is what QNX and Marathon draw since they do not bundle Uniwind. Without a provider the className tokens read the app's theme CSS variables. The theme has no type scale, so text keeps the host's font.
+
 ## Time and data correctness
 
 - Event `start` and `end` are absolute instants. The display date is a separate civil date; never parse date-only strings through `new Date("YYYY-MM-DD")`.
 - Require one explicit IANA `timeZone` for the displayed schedule. The current component does not support mixed resource time zones in one grid.
-- Use `Intl.DateTimeFormat.formatToParts` for wall-clock minutes and civil date keys; never apply a fixed UTC offset.
+- Use `Intl.DateTimeFormat.formatToParts` for wall-clock minutes and civil date keys; never apply a fixed UTC offset. On Hermes built without Intl (react-native-qnx on Marathon R1), the Scheduler reads `"UTC"` with UTC getters and treats every other zone, and the `"local"` sentinel, as the device zone.
 - Event duration and overlap use elapsed instants, so DST transitions preserve actual duration. Move/resize resolution preserves the reference offset during repeated fall-back times and shifts nonexistent spring-forward times to the next valid local time. Repeated fall-back labels can still look identical; hosts should include zone abbreviations in custom event renderers where disambiguation matters.
 - A slot callback returns `dateKey`, `startMinute`, `endMinute` and `timeZone`; the host converts this wall-clock selection into a booking instant and must define its disambiguation policy. Scheduler move/resize operations use the shared zone resolver.
 - Use half-open intervals `[start, end)` for overlap and adjacency. An event ending at 10:00 does not collide with one starting at 10:00.

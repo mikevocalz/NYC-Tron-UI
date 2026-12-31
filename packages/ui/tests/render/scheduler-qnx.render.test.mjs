@@ -256,3 +256,59 @@ test("qnx: formatHour and formatTime replace every hour label and event time", (
     .map(node => node.props.accessibilityLabel);
   assert.ok(slot.includes("Create event for Room A at 15:00"));
 });
+
+const gridOf = tree => all(tree, node => node.type === "ScrollView" && node.props.onContentSizeChange)[0];
+function scrollAfterLayout(tree) {
+  const grid = gridOf(tree), calls = [];
+  grid.props.ref.current = { scrollTo: options => calls.push(options) };
+  grid.props.onContentSizeChange(0, 1000);
+  grid.props.onContentSizeChange(0, 1000);
+  return JSON.parse(JSON.stringify(calls));
+}
+
+test("qnx: showViewSwitcher={false} draws no toolbar row", () => {
+  const h = harness("qnx", { intl: false });
+  const { Scheduler } = h.module();
+  const day = schedule("UTC", "2026-03-02T00:00:00Z", []);
+  const shown = texts(h.render(Scheduler, { day, now: new Date("2026-03-02T10:00:00Z"), view: "week" }));
+  assert.ok(shown.includes("Day") && shown.includes("Week view"));
+  const hidden = h.render(Scheduler, { day, now: new Date("2026-03-02T10:00:00Z"), view: "week", showViewSwitcher: false });
+  const left = texts(hidden);
+  for (const text of ["Day", "Week", "Week view"]) assert.equal(left.includes(text), false, text);
+  assert.equal(all(hidden, node => node.props.role === "status").length, 0);
+});
+
+test("qnx: the hour grid scrolls once to initialScrollMinute, or near now on today", () => {
+  const h = harness("qnx", { intl: false });
+  const { Scheduler } = h.module();
+  const day = { ...schedule("UTC", "2026-03-02T00:00:00Z", []), startHour: 0, endHour: 24 };
+  const now = new Date("2026-03-02T10:30:00Z");
+  // 9:00 with 64-unit hours.
+  assert.deepEqual(scrollAfterLayout(h.render(Scheduler, { day, now, view: "day", initialScrollMinute: 540 })), [{ y: 576, animated: false }]);
+  // Today, no explicit minute: one hour above 10:30.
+  const today = harness("qnx", { intl: false });
+  assert.deepEqual(scrollAfterLayout(today.render(today.module().Scheduler, { day, now, view: "day" })), [{ y: 608, animated: false }]);
+  // Another day, no explicit minute: stays at the top.
+  const fresh = harness("qnx", { intl: false });
+  assert.deepEqual(scrollAfterLayout(fresh.render(fresh.module().Scheduler, { day, now: new Date("2026-03-05T10:30:00Z"), view: "day" })), []);
+});
+
+test("qnx: formatColumnLabel shortens headers and keeps the full label as the name", () => {
+  const h = harness("qnx", { intl: false });
+  const { Scheduler } = h.module();
+  const day = schedule("UTC", "2026-03-02T00:00:00Z", []);
+  const tree = h.render(Scheduler, { day, now: new Date("2026-03-02T10:00:00Z"), view: "week", formatColumnLabel: column => column.label.split(" ")[0] });
+  const headers = all(tree, node => node.type === "Text" && node.props.numberOfLines === 1 && /^(Sun|Mon|Tue|Wed|Thu|Fri|Sat)/.test(node.props.accessibilityLabel ?? ""));
+  assert.deepEqual(headers.map(node => node.props.children), ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"]);
+  assert.deepEqual(headers.map(node => node.props.accessibilityLabel), ["Sun 1", "Mon 2", "Tue 3", "Wed 4", "Thu 5", "Fri 6", "Sat 7"]);
+});
+
+test("qnx: labels override the week status line and the empty state", () => {
+  const h = harness("qnx", { intl: false });
+  const { Scheduler } = h.module();
+  const day = schedule("UTC", "2026-03-02T00:00:00Z", []);
+  const week = texts(h.render(Scheduler, { day, now: new Date("2026-03-02T10:00:00Z"), view: "week", labels: { weekView: "Semaine" } }));
+  assert.ok(week.includes("Semaine") && !week.includes("Week view"));
+  const empty = texts(h.render(Scheduler, { day: { ...day, resources: [] }, now: new Date("2026-03-02T10:00:00Z"), view: "day", labels: { noResources: "Aucune salle" } }));
+  assert.ok(empty.includes("Aucune salle") && !empty.includes("No resources to display"));
+});
