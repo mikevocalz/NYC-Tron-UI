@@ -21,7 +21,7 @@ const element = (type, props, key) => ({ type, props, key });
 const react = {
   useState: init => [typeof init === "function" ? init() : init, () => {}],
   useRef: value => ({ current: value }), useEffect() {}, useLayoutEffect() {}, useMemo: fn => fn(),
-  useId: () => ":r0:", useSyncExternalStore: (subscribe, get) => get(), useCallback: fn => fn, use: context => context?.value, createContext: value => ({ Provider: host("Provider"), value }),
+  useId: () => ":r0:", useSyncExternalStore: (subscribe, get) => get(), useCallback: fn => fn, use: context => context?.value, useContext: context => context?.value, createContext: value => ({ Provider: host("Provider"), value }),
 };
 const external = new Map([
   ["react-native", RN],

@@ -25,11 +25,17 @@ jobs:
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
         with:
           node-version: '24.19.0'
-      - uses: actions/setup-java@v4
+      - uses: actions/setup-java@v6
         if: runner.os == 'Linux'
         with:
           distribution: temurin
           java-version: '17'
+      - name: Restore the CI Gradle home
+        if: runner.os == 'Linux'
+        uses: ./.github/actions/android-gradle-home
+        with:
+          mode: restore
+          cache-key: device-cloud-build
       - run: node --test tooling/device-cloud/*.test.mjs
       - name: Pack the current revision
         run: |
@@ -47,6 +53,12 @@ jobs:
           cd android
           bash "$GITHUB_WORKSPACE/tooling/native/gradle-assemble.sh" assembleRelease --no-daemon --max-workers=4 -PreactNativeArchitectures=arm64-v8a
           cp app/build/outputs/apk/release/app-release.apk "$RUNNER_TEMP/lab.apk"
+      - name: Save the Gradle module cache
+        if: runner.os == 'Linux'
+        uses: ./.github/actions/android-gradle-home
+        with:
+          mode: save
+          cache-key: device-cloud-build
       - name: Build iPhone and iPad package for BrowserStack re-signing
         if: runner.os == 'macOS'
         env:

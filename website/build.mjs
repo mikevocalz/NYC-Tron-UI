@@ -4,6 +4,7 @@ import { fileURLToPath } from 'node:url';
 import { createHash } from 'node:crypto';
 import { spawnSync } from 'node:child_process';
 import { buildHost } from './start/static.mjs';
+import { coverage } from './coverage.mjs';
 import { guides, resolveGuides, documentedExample } from './guides.mjs';
 const here=dirname(fileURLToPath(import.meta.url)),root=resolve(here,'..');
 const gen=spawnSync(process.execPath,['tooling/library-docs.mjs'],{cwd:root,stdio:'inherit'});if(gen.status)process.exit(gen.status);
@@ -17,10 +18,10 @@ const page=(path,title)=>{
   mkdirSync(join(dist,path),{recursive:true});
   writeFileSync(join(dist,path,'index.html'),shell(title,assets));
 };
-page('','Documentation');page('components','Components');
+page('','Documentation');page('components','Components');page('testing','Testing');
 for(const c of catalog.components){writeFileSync(join(dist,'data/components',c.slug+'.json'),JSON.stringify(c));writeFileSync(join(here,'generated/examples',c.slug+'.tsx'),c.example.code);page(join('components',c.slug),c.symbol);}
 for(const g of resolvedGuides){writeFileSync(join(dist,'data/guides',g.slug+'.json'),JSON.stringify(g));page(join('guides',g.slug),g.title);}
-writeFileSync(join(dist,'data/index.json'),JSON.stringify({ownerConfirmation:catalog.ownerConfirmation,components:catalog.components.map(({id,slug,symbol,package:p,importPath,category,proposedStability,stability,ownerConfirmation})=>({id,slug,symbol,package:p,importPath,category,proposedStability,stability,ownerConfirmation})),guides:resolvedGuides.map(({slug,title})=>({slug,title}))}));
+writeFileSync(join(dist,'data/index.json'),JSON.stringify({coverage:coverage(root),ownerConfirmation:catalog.ownerConfirmation,components:catalog.components.map(({id,slug,symbol,package:p,importPath,category,proposedStability,stability,ownerConfirmation})=>({id,slug,symbol,package:p,importPath,category,proposedStability,stability,ownerConfirmation})),guides:resolvedGuides.map(({slug,title})=>({slug,title}))}));
 writeFileSync(join(dist,'App.example.tsx'),documentedExample);
 const tailwind=spawnSync(process.execPath,[join(here,'node_modules/@tailwindcss/cli/dist/index.mjs'),'-i',join(here,'src/theme.css'),'-o',join(dist,'theme.css'),'--minify'],{cwd:here,stdio:'inherit'});if(tailwind.status)process.exit(tailwind.status);
 const digest=path=>createHash('sha256').update(readFileSync(join(root,path))).digest('hex');

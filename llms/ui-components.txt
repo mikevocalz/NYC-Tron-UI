@@ -30,7 +30,7 @@ Props:
 - `title: string` (required)
 - `unstyled?: boolean | undefined`
 - `variant?: ButtonVariant | undefined`
-- Inherits 12 React Native props from PressableProps, ViewProps (react-native@0.89.1/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#GestureResponderHandlers declarations).
+- Inherits 128 React Native props from PressableProps, ViewProps (react-native@0.89.1, react-native@0.89.1/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#GestureResponderHandlers declarations).
 
 Example (interactive fixture available):
 
@@ -66,7 +66,7 @@ Props:
 - `padded?: boolean | undefined`
 - `surface?: CardSurface | undefined`
 - `unstyled?: boolean | undefined`
-- Inherits 12 React Native props from ViewProps (react-native@0.89.1/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#GestureResponderHandlers declarations).
+- Inherits 113 React Native props from ViewProps (react-native@0.89.1, react-native@0.89.1/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#GestureResponderHandlers declarations).
 
 Example (interactive fixture available):
 
@@ -106,7 +106,7 @@ Props:
 - `onStart: () => void` (required)
 - `transport?: any`
 - `unstyled?: boolean | undefined`
-- Inherits 12 React Native props from ViewProps (react-native@0.89.1/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#GestureResponderHandlers declarations).
+- Inherits 112 React Native props from ViewProps (react-native@0.89.1, react-native@0.89.1/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#GestureResponderHandlers declarations).
 
 Example (platform example; runtime verification pending):
 
@@ -147,7 +147,7 @@ import { FieldGroup } from "@nyc-tron/ui/components/FieldGroup";
 Props:
 - `children?: React.ReactNode`
 - `className?: string | undefined`
-- Inherits 12 React Native props from ViewProps (react-native@0.89.1/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#GestureResponderHandlers declarations).
+- Inherits 113 React Native props from ViewProps (react-native@0.89.1, react-native@0.89.1/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#GestureResponderHandlers declarations).
 
 Example (platform example; runtime verification pending):
 
@@ -192,7 +192,7 @@ Props:
 - `titleClassName?: string | undefined`
 - `titleUppercase?: boolean | undefined`
 - `unstyled?: boolean | undefined`
-- Inherits 12 React Native props from ViewProps (react-native@0.89.1/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#GestureResponderHandlers declarations).
+- Inherits 112 React Native props from ViewProps (react-native@0.89.1, react-native@0.89.1/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#GestureResponderHandlers declarations).
 
 Example (platform example; runtime verification pending):
 
@@ -229,19 +229,19 @@ import { IconButton } from "@nyc-tron/ui/components/IconButton";
 - Platforms: supported (recorded measurement): macos, windows; not verified: ios, android, web, visionos, quest, pico, qnx, marathon (desktop measurements: docs/desktop-support.json)
 
 Props:
-- `accessibilityHint?: string | undefined`
-- `aria-label: string` (required)
+- `accessibilityHint?: string | undefined`: An accessibility hint helps users understand what will happen when they perform an action on the accessibility element when that result is not obvious from the accessibility label. See https://reactnative.dev/docs/view#accessibilityHint
+- `aria-label: string` (required): Alias for accessibilityLabel https://reactnative.dev/docs/view#accessibilitylabel https://github.com/facebook/react-native/issues/34424
 - `className?: string | undefined`
 - `cornerRadius?: number | undefined`
 - `disabled?: boolean | undefined`
 - `icon: React.ReactNode` (required)
 - `selected?: boolean | undefined`
 - `size?: "sm" | "md" | undefined`
-- `style?: any`
+- `style?: ____ViewStyleProp_Internal | ((state: PressableStateCallbackType) => ViewStyleProp) | undefined`
 - `targetSize?: number | undefined`
 - `unstyled?: boolean | undefined`
 - `variant?: IconButtonVariant | undefined`
-- Inherits 12 React Native props from PressableProps, ViewProps (react-native@0.89.1/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#GestureResponderHandlers declarations).
+- Inherits 125 React Native props from PressableProps, ViewProps (react-native@0.89.1, react-native@0.89.1/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#GestureResponderHandlers declarations).
 
 Example (platform example; runtime verification pending):
 
@@ -327,11 +327,11 @@ import { List } from "@nyc-tron/ui/components/List";
 - Platforms: supported (recorded measurement): macos, windows; not verified: ios, android, web, visionos, quest, pico, qnx, marathon (desktop measurements: docs/desktop-support.json)
 
 Props:
-- `aria-label?: string | undefined`
+- `aria-label?: string | undefined`: Alias for accessibilityLabel https://reactnative.dev/docs/view#accessibilitylabel https://github.com/facebook/react-native/issues/34424
 - `children?: React.ReactNode`
 - `className?: string | undefined`
 - `unstyled?: boolean | undefined`
-- Inherits 12 React Native props from ViewProps (react-native@0.89.1/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#GestureResponderHandlers declarations).
+- Inherits 111 React Native props from ViewProps (react-native@0.89.1, react-native@0.89.1/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#GestureResponderHandlers declarations).
 
 Example (platform example; runtime verification pending):
 
@@ -367,7 +367,7 @@ import { ListItem } from "@nyc-tron/ui/components/List";
 - Platforms: supported (recorded measurement): macos, windows; not verified: ios, android, web, visionos, quest, pico, qnx, marathon (desktop measurements: docs/desktop-support.json)
 
 Props:
-- `accessibilityHint?: string | undefined`
+- `accessibilityHint?: string | undefined`: An accessibility hint helps users understand what will happen when they perform an action on the accessibility element when that result is not obvious from the accessibility label. See https://reactnative.dev/docs/view#accessibilityHint
 - `children?: React.ReactNode`
 - `className?: string | undefined`
 - `disabled?: boolean | undefined`
@@ -379,7 +379,7 @@ Props:
 - `titleClassName?: string | undefined`
 - `trailing?: React.ReactNode`
 - `unstyled?: boolean | undefined`
-- Inherits 12 React Native props from ViewProps (react-native@0.89.1/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#GestureResponderHandlers declarations).
+- Inherits 111 React Native props from ViewProps (react-native@0.89.1, react-native@0.89.1/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#GestureResponderHandlers declarations).
 
 Example (platform example; runtime verification pending):
 
@@ -433,7 +433,7 @@ Props:
 - `selectedId?: string | null | undefined`
 - `selectedItemClassName?: string | undefined`
 - `unstyled?: boolean | undefined`
-- Inherits 12 React Native props from ViewProps (react-native@0.89.1/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#GestureResponderHandlers declarations).
+- Inherits 113 React Native props from ViewProps (react-native@0.89.1, react-native@0.89.1/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#GestureResponderHandlers declarations).
 
 Example (interactive fixture available):
 
@@ -477,7 +477,7 @@ Props:
 - `isRTL?: boolean | undefined`
 - `rail: React.ReactNode` (required)
 - `ref?: React.Ref<any> | undefined`
-- Inherits 12 React Native props from ViewProps (react-native@0.89.1/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#GestureResponderHandlers declarations).
+- Inherits 113 React Native props from ViewProps (react-native@0.89.1, react-native@0.89.1/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#GestureResponderHandlers declarations).
 
 Example (interactive fixture available):
 
@@ -520,7 +520,7 @@ Props:
 - `isRTL?: boolean | undefined`
 - `rail: React.ReactNode` (required)
 - `ref?: React.Ref<any> | undefined`
-- Inherits 12 React Native props from ViewProps (react-native@0.89.1/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#GestureResponderHandlers declarations).
+- Inherits 113 React Native props from ViewProps (react-native@0.89.1, react-native@0.89.1/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#GestureResponderHandlers declarations).
 
 Example (platform example; runtime verification pending):
 
@@ -559,19 +559,19 @@ import { SegmentedControl } from "@nyc-tron/ui/components/SegmentedControl";
 - Platforms: supported (recorded measurement): macos, windows; not verified: ios, android, web, visionos, quest, pico, qnx, marathon (desktop measurements: docs/desktop-support.json)
 
 Props:
-- `aria-label?: string | undefined`
-- `aria-labelledby?: string | undefined`
+- `aria-label?: string | undefined`: Alias for accessibilityLabel https://reactnative.dev/docs/view#accessibilitylabel https://github.com/facebook/react-native/issues/34424
+- `aria-labelledby?: string | undefined`: Identifies the element that labels the element it is applied to. When the assistive technology focuses on the component with this props, the text is read aloud. The value should should match the nativeID of the related element.
 - `className?: string | undefined`
 - `disabled?: boolean | undefined`
 - `labelClassName?: string | undefined`
-- `labelStyle?: any`
+- `labelStyle?: StyleProp<TextStyle> | undefined`
 - `onChange: (value: T) => void` (required)
 - `options: readonly SegmentedOption<T>[]` (required)
 - `segmentClassName?: string | undefined`
-- `segmentStyle?: any`
+- `segmentStyle?: StyleProp<ViewStyle> | ((state: { selected: boolean; disabled: boolean; pressed: boolean; }) => StyleProp<ViewStyle>) | undefined`
 - `unstyled?: boolean | undefined`
 - `value: "" | T` (required)
-- Inherits 12 React Native props from ViewProps (react-native@0.89.1/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#GestureResponderHandlers declarations).
+- Inherits 110 React Native props from ViewProps (react-native@0.89.1, react-native@0.89.1/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#GestureResponderHandlers declarations).
 
 Example (interactive fixture available):
 
@@ -629,7 +629,7 @@ Props:
 - `triggerClassName?: string | undefined`
 - `unstyled?: boolean | undefined`
 - `value: string` (required)
-- Inherits 12 React Native props from ViewProps (react-native@0.89.1/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#GestureResponderHandlers declarations).
+- Inherits 112 React Native props from ViewProps (react-native@0.89.1, react-native@0.89.1/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#GestureResponderHandlers declarations).
 
 Example (interactive fixture available):
 
@@ -673,15 +673,15 @@ import { TabBar } from "@nyc-tron/ui/components/TabBar";
 - Platforms: supported (recorded measurement): macos, windows; not verified: ios, android, web, visionos, quest, pico, qnx, marathon (desktop measurements: docs/desktop-support.json)
 
 Props:
-- `aria-label?: string | undefined`
+- `aria-label?: string | undefined`: Alias for accessibilityLabel https://reactnative.dev/docs/view#accessibilitylabel https://github.com/facebook/react-native/issues/34424
 - `className?: string | undefined`
 - `density?: "navigation" | "compact" | undefined`
 - `labelClassName?: string | undefined`
-- `semantics?: "tabs" | "navigation" | undefined`
+- `semantics?: "navigation" | "tabs" | undefined`
 - `tabClassName?: string | undefined`
 - `tabs: readonly TabBarTab[]` (required)
 - `unstyled?: boolean | undefined`
-- Inherits 12 React Native props from ViewProps (react-native@0.89.1/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#GestureResponderHandlers declarations).
+- Inherits 111 React Native props from ViewProps (react-native@0.89.1, react-native@0.89.1/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#GestureResponderHandlers declarations).
 
 Example (interactive fixture available):
 
@@ -729,14 +729,14 @@ Props:
 - `error?: string | undefined`
 - `errorText?: string | undefined`
 - `helperText?: string | undefined`
-- `id: string` (required)
+- `id: string` (required): Used to locate this view from native classes. Has precedence over `nativeID` prop. > This disables the 'layout-only view removal' optimization for this view! See https://reactnative.dev/docs/view#id
 - `inputClassName?: string | undefined`
 - `label: string` (required)
 - `labelClassName?: string | undefined`
 - `ref?: React.Ref<any> | undefined`
 - `startAdornment?: React.ReactNode`
 - `unstyled?: boolean | undefined`
-- Inherits 12 React Native props from TextInputProps, ViewProps (react-native@0.89.1/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#GestureResponderHandlers declarations).
+- Inherits 180 React Native props from TextInputProps, ViewProps (react-native@0.89.1, react-native@0.89.1/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#GestureResponderHandlers declarations).
 
 Example (interactive fixture available):
 
@@ -778,7 +778,7 @@ Props:
 - `title?: string | undefined`
 - `titleClassName?: string | undefined`
 - `unstyled?: boolean | undefined`
-- Inherits 12 React Native props from ViewProps (react-native@0.89.1/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#GestureResponderHandlers declarations).
+- Inherits 112 React Native props from ViewProps (react-native@0.89.1, react-native@0.89.1/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#GestureResponderHandlers declarations).
 
 Example (platform example; runtime verification pending):
 
@@ -826,7 +826,7 @@ Props:
 - `hidden?: boolean | undefined`
 - `id?: string | undefined`
 - `lang?: string | undefined`
-- `style?: any`
+- `style?: StyleProp<ViewStyle> | undefined`
 - `testID?: string | undefined`
 - `title?: string | undefined`
 
@@ -875,7 +875,7 @@ Props:
 - `hidden?: boolean | undefined`
 - `id?: string | undefined`
 - `lang?: string | undefined`
-- `style?: any`
+- `style?: StyleProp<ViewStyle> | undefined`
 - `testID?: string | undefined`
 - `title?: string | undefined`
 
@@ -924,7 +924,7 @@ Props:
 - `hidden?: boolean | undefined`
 - `id?: string | undefined`
 - `lang?: string | undefined`
-- `style?: any`
+- `style?: StyleProp<ViewStyle> | undefined`
 - `testID?: string | undefined`
 - `title?: string | undefined`
 
@@ -974,7 +974,7 @@ Props:
 - `hidden?: boolean | undefined`
 - `id?: string | undefined`
 - `lang?: string | undefined`
-- `style?: any`
+- `style?: StyleProp<ViewStyle> | undefined`
 - `testID?: string | undefined`
 - `title?: string | undefined`
 
@@ -1024,7 +1024,7 @@ Props:
 - `id?: string | undefined`
 - `lang?: string | undefined`
 - `onSubmit?: (() => void) | undefined`
-- `style?: any`
+- `style?: StyleProp<ViewStyle> | undefined`
 - `testID?: string | undefined`
 - `title?: string | undefined`
 
@@ -1073,7 +1073,7 @@ Props:
 - `hidden?: boolean | undefined`
 - `id?: string | undefined`
 - `lang?: string | undefined`
-- `style?: any`
+- `style?: StyleProp<ViewStyle> | undefined`
 - `testID?: string | undefined`
 - `title: string` (required)
 
@@ -1123,7 +1123,7 @@ Props:
 - `hidden?: boolean | undefined`
 - `id?: string | undefined`
 - `lang?: string | undefined`
-- `style?: any`
+- `style?: StyleProp<ViewStyle> | undefined`
 - `testID?: string | undefined`
 - `title?: string | undefined`
 
@@ -1175,7 +1175,7 @@ Props:
 - `level?: HeadingLevel | undefined`
 - `numberOfLines?: number | undefined`
 - `selectable?: boolean | undefined`
-- `style?: any`
+- `style?: StyleProp<TextStyle> | undefined`
 - `testID?: string | undefined`
 - `title?: string | undefined`
 
@@ -1213,13 +1213,13 @@ import { Input } from "@nyc-tron/ui/components/html";
 - Platforms: supported (recorded measurement): macos, windows; not verified: ios, android, web, visionos, quest, pico, qnx, marathon (desktop measurements: docs/desktop-support.json)
 
 Props:
-- `aria-label?: string | undefined`
+- `aria-label?: string | undefined`: Alias for accessibilityLabel https://reactnative.dev/docs/view#accessibilitylabel https://github.com/facebook/react-native/issues/34424
 - `className?: string | undefined`
 - `id?: string | undefined`
 - `max?: string | undefined`
 - `min?: string | undefined`
 - `type?: InputType | undefined`
-- Inherits 12 React Native props from TextInputProps, ViewProps (react-native@0.89.1/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#GestureResponderHandlers declarations).
+- Inherits 179 React Native props from TextInputProps, ViewProps (react-native@0.89.1, react-native@0.89.1/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#GestureResponderHandlers declarations).
 
 Example (platform example; runtime verification pending):
 
@@ -1269,7 +1269,7 @@ Props:
 - `lang?: string | undefined`
 - `numberOfLines?: number | undefined`
 - `selectable?: boolean | undefined`
-- `style?: any`
+- `style?: StyleProp<TextStyle> | undefined`
 - `testID?: string | undefined`
 - `title?: string | undefined`
 
@@ -1320,7 +1320,7 @@ Props:
 - `lang?: string | undefined`
 - `numberOfLines?: number | undefined`
 - `selectable?: boolean | undefined`
-- `style?: any`
+- `style?: StyleProp<TextStyle> | undefined`
 - `testID?: string | undefined`
 - `title?: string | undefined`
 
@@ -1374,7 +1374,7 @@ Props:
 - `onPress?: ((event: GestureResponderEvent) => void) | undefined`
 - `rel?: string | undefined`
 - `selectable?: boolean | undefined`
-- `style?: any`
+- `style?: StyleProp<TextStyle> | undefined`
 - `target?: "_blank" | "_self" | "_parent" | "_top" | undefined`
 - `testID?: string | undefined`
 - `title?: string | undefined`
@@ -1424,7 +1424,7 @@ Props:
 - `hidden?: boolean | undefined`
 - `id?: string | undefined`
 - `lang?: string | undefined`
-- `style?: any`
+- `style?: StyleProp<ViewStyle> | undefined`
 - `testID?: string | undefined`
 - `title?: string | undefined`
 
@@ -1473,7 +1473,7 @@ Props:
 - `hidden?: boolean | undefined`
 - `id?: string | undefined`
 - `lang?: string | undefined`
-- `style?: any`
+- `style?: StyleProp<ViewStyle> | undefined`
 - `testID?: string | undefined`
 - `title?: string | undefined`
 
@@ -1522,7 +1522,7 @@ Props:
 - `hidden?: boolean | undefined`
 - `id?: string | undefined`
 - `lang?: string | undefined`
-- `style?: any`
+- `style?: StyleProp<ViewStyle> | undefined`
 - `testID?: string | undefined`
 - `title?: string | undefined`
 
@@ -1573,7 +1573,7 @@ Props:
 - `lang?: string | undefined`
 - `numberOfLines?: number | undefined`
 - `selectable?: boolean | undefined`
-- `style?: any`
+- `style?: StyleProp<TextStyle> | undefined`
 - `testID?: string | undefined`
 - `title?: string | undefined`
 
@@ -1622,7 +1622,7 @@ Props:
 - `hidden?: boolean | undefined`
 - `id?: string | undefined`
 - `lang?: string | undefined`
-- `style?: any`
+- `style?: StyleProp<ViewStyle> | undefined`
 - `testID?: string | undefined`
 - `title?: string | undefined`
 
@@ -1671,7 +1671,7 @@ Props:
 - `hidden?: boolean | undefined`
 - `id?: string | undefined`
 - `lang?: string | undefined`
-- `style?: any`
+- `style?: StyleProp<ViewStyle> | undefined`
 - `testID?: string | undefined`
 - `title?: string | undefined`
 
@@ -1721,7 +1721,7 @@ Props:
 - `hidden?: boolean | undefined`
 - `id?: string | undefined`
 - `lang?: string | undefined`
-- `style?: any`
+- `style?: StyleProp<ViewStyle> | undefined`
 - `testID?: string | undefined`
 - `title?: string | undefined`
 
@@ -1771,7 +1771,7 @@ Props:
 - `hidden?: boolean | undefined`
 - `id?: string | undefined`
 - `lang?: string | undefined`
-- `style?: any`
+- `style?: StyleProp<ViewStyle> | undefined`
 - `testID?: string | undefined`
 - `title?: string | undefined`
 
@@ -1823,7 +1823,7 @@ Props:
 - `id?: string | undefined`
 - `lang?: string | undefined`
 - `rowSpan?: number | undefined`
-- `style?: any`
+- `style?: StyleProp<ViewStyle> | undefined`
 - `testID?: string | undefined`
 - `title?: string | undefined`
 
@@ -1873,7 +1873,7 @@ Props:
 - `hidden?: boolean | undefined`
 - `id?: string | undefined`
 - `lang?: string | undefined`
-- `style?: any`
+- `style?: StyleProp<ViewStyle> | undefined`
 - `testID?: string | undefined`
 - `title?: string | undefined`
 
@@ -1925,8 +1925,8 @@ Props:
 - `id?: string | undefined`
 - `lang?: string | undefined`
 - `rowSpan?: number | undefined`
-- `scope?: "col" | "row" | undefined`
-- `style?: any`
+- `scope?: "row" | "col" | undefined`
+- `style?: StyleProp<ViewStyle> | undefined`
 - `testID?: string | undefined`
 - `title?: string | undefined`
 
@@ -1976,7 +1976,7 @@ Props:
 - `hidden?: boolean | undefined`
 - `id?: string | undefined`
 - `lang?: string | undefined`
-- `style?: any`
+- `style?: StyleProp<ViewStyle> | undefined`
 - `testID?: string | undefined`
 - `title?: string | undefined`
 
@@ -2028,7 +2028,7 @@ Props:
 - `lang?: string | undefined`
 - `numberOfLines?: number | undefined`
 - `selectable?: boolean | undefined`
-- `style?: any`
+- `style?: StyleProp<TextStyle> | undefined`
 - `testID?: string | undefined`
 - `title?: string | undefined`
 

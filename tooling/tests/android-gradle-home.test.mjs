@@ -31,7 +31,7 @@ function gradleJobs() {
 test('every Gradle job restores the CI Gradle home first and saves the module cache right after its first build', () => {
   const jobs = gradleJobs();
   assert.deepEqual(jobs.map(({ file, name }) => file + ':' + name).sort(), [
-    'expo59-adapters.yml:android', 'install-paths.yml:android',
+    'device-cloud.yml:build', 'expo59-adapters.yml:android', 'install-paths.yml:android',
     'kitchen-sink.yml:android', 'native-controls-port.yml:android',
   ]);
   for (const { file, name, job } of jobs) {
@@ -49,7 +49,10 @@ test('every Gradle job restores the CI Gradle home first and saves the module ca
     assert.ok(key(steps[restore]).startsWith(file.replace('.yml', '') + '-' + name));
     assert.equal(steps.filter(step => step.includes('android-gradle-home')).length, 2);
     // A change to the shared Gradle home reruns this workflow's Android job.
+    // A workflow without a pull_request trigger (device-cloud.yml runs only by
+    // dispatch on main) has no PR run to rerun.
     const source = read('.github/workflows/' + file);
+    if (!/\n  pull_request:/.test(source)) continue;
     const paths = source.slice(source.indexOf('  pull_request:'), source.indexOf('\n  workflow_dispatch:'));
     for (const path of ['.github/actions/android-gradle-home/**', 'tooling/native/ci-gradle/**']) {
       assert.ok(paths.includes(path), file + ' pull_request paths include ' + path);
