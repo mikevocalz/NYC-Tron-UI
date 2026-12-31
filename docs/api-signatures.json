@@ -4413,6 +4413,8 @@
           "target": "./dist/components/content/Image.d.ts",
           "conditions": {
             "types": "./dist/components/content/Image.d.ts",
+            "marathon": "./dist/components/content/Image.qnx.js",
+            "qnx": "./dist/components/content/Image.qnx.js",
             "react-native": "./dist/components/content/Image.js",
             "default": "./dist/components/content/Image.js"
           },
@@ -4473,6 +4475,8 @@
           "target": "./dist/components/content/Photo.d.ts",
           "conditions": {
             "types": "./dist/components/content/Photo.d.ts",
+            "marathon": "./dist/components/content/Photo.qnx.js",
+            "qnx": "./dist/components/content/Photo.qnx.js",
             "react-native": "./dist/components/content/Photo.js",
             "default": "./dist/components/content/Photo.js"
           },

@@ -520,6 +520,16 @@
       ],
       "files": [
         {
+          "path": "packages/ui/src/components/content/Image.qnx.tsx",
+          "type": "registry:ui",
+          "target": "@components/nyc-tron/ui/components/content/Image.qnx.tsx"
+        },
+        {
+          "path": "packages/ui/src/components/content/Image.shared.tsx",
+          "type": "registry:ui",
+          "target": "@components/nyc-tron/ui/components/content/Image.shared.tsx"
+        },
+        {
           "path": "packages/ui/src/components/content/Image.tsx",
           "type": "registry:ui",
           "target": "@components/nyc-tron/ui/components/content/Image.tsx"
@@ -626,6 +636,11 @@
         "@nyc-tron/content/Image"
       ],
       "files": [
+        {
+          "path": "packages/ui/src/components/content/Photo.qnx.tsx",
+          "type": "registry:ui",
+          "target": "@components/nyc-tron/ui/components/content/Photo.qnx.tsx"
+        },
         {
           "path": "packages/ui/src/components/content/Photo.tsx",
           "type": "registry:ui",
