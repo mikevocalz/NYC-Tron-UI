@@ -7,11 +7,17 @@ import {tmpdir} from 'node:os';
 import {fileURLToPath} from 'node:url';
 const pkg=resolve(dirname(fileURLToPath(import.meta.url)),'..');
 const root=resolve(pkg,'../..');
+// Run the pnpm pinned in the root packageManager field, not whatever pnpm is on
+// PATH: a global pnpm of another version may refuse or try to switch versions.
+const [manager,pinned]=JSON.parse(readFileSync(join(root,'package.json'),'utf8')).packageManager.split('+')[0].split('@');
 
 test('geometry tarball retains both existing port licenses alongside Floating UI',()=>{
  const out=mkdtempSync(join(tmpdir(),'geometry-provenance-'));
  try{
-  const packed=execFileSync('pnpm',['pack','--json','--pack-destination',out],{cwd:pkg,encoding:'utf8',stdio:['ignore','pipe','pipe'],shell:process.platform==='win32'});
+  assert.equal(manager,'pnpm');
+  assert.match(pinned,/^\d+\.\d+\.\d+$/);
+  // npx is npx.cmd on Windows, which execFileSync only runs through a shell.
+  const packed=execFileSync('npx',['--yes','pnpm@'+pinned,'pack','--json','--pack-destination',out],{cwd:pkg,encoding:'utf8',stdio:['ignore','pipe','pipe'],shell:process.platform==='win32'});
   const name=JSON.parse(packed.slice(packed.indexOf('{'))).filename;
   const archive=resolve(out,name);
   const extract=path=>execFileSync('tar',['-xOf',archive,'package/'+path]);

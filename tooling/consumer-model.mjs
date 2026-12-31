@@ -1,4 +1,5 @@
 import { createHash } from "node:crypto";
+import { realpathSync } from "node:fs";
 import { basename, resolve } from "node:path";
 
 /** Exact release artifacts, never a workspace source alias or registry fallback. */
@@ -44,13 +45,26 @@ export function verifyArchiveHash(file, bytes, expected) {
   }
 }
 
+// Compare files by real path: npm records the archive relative to the project,
+// and on macOS a tmpdir() project (/var/...) and its archive can sit on opposite
+// sides of the /var -> /private/var symlink. A path that does not exist keeps its
+// lexical form, so it can only match an identical lexical path.
+function realPath(path) {
+  try {
+    return realpathSync(path);
+  } catch (error) {
+    if (error.code === "ENOENT") return resolve(path);
+    throw error;
+  }
+}
+
 /** Bind npm's actual file dependency and integrity to the producer's archive. */
 export function verifyInstalledArchive(name, archive, bytes, lockEntry, project) {
   verifyArchiveHash(basename(archive.path), bytes, archive.sha256);
   const integrity = "sha512-" + createHash("sha512").update(bytes).digest("base64");
   if (lockEntry?.link || lockEntry?.version !== archive.version || lockEntry?.integrity !== integrity ||
       !lockEntry?.resolved?.startsWith("file:") ||
-      resolve(project, decodeURIComponent(lockEntry.resolved.slice(5))) !== resolve(archive.path)) {
+      realPath(resolve(project, decodeURIComponent(lockEntry.resolved.slice(5)))) !== realPath(archive.path)) {
     throw new Error(name + " installed lock differs from the canonical archive");
   }
 }
