@@ -36,6 +36,14 @@ export interface CalendarMonthGridProps {
   /** Selected civil date, `YYYY-MM-DD`. An empty string or undefined means nothing is selected. */
   value?:string;
   onValueChange:(date:string)=>void;
+  /**
+   * Called with the first day of the newly shown month, `YYYY-MM-01`, when the
+   * month buttons, keyboard navigation or a press on a neighbouring month's day
+   * move the grid to another month. Not called on the first render, or when a
+   * new {@linkcode CalendarMonthGridProps.value} moves the grid. Use it to keep
+   * a host header or {@linkcode CalendarMonthGridProps.markedDates} in step.
+   */
+  onVisibleMonthChange?:(month:string)=>void;
   /** Inclusive civil bounds. Days outside them stay visible and cannot be chosen. */
   minimumDate?:string;
   maximumDate?:string;
@@ -116,7 +124,7 @@ function Chevron({direction}:{direction:"previous"|"next"}){
  * owns the selected value, its time zone and what a date means.
  */
 export function CalendarMonthGrid({
-  label,value,onValueChange,minimumDate,maximumDate,today=civilToday(),weekStartsOn=0,locale,markedDates,labels,disabled=false,className,testID,
+  label,value,onValueChange,onVisibleMonthChange,minimumDate,maximumDate,today=civilToday(),weekStartsOn=0,locale,markedDates,labels,disabled=false,className,testID,
 }:CalendarMonthGridProps){
   const bounds={min:minimumDate,max:maximumDate};
   checkBounds(bounds);
@@ -133,7 +141,14 @@ export function CalendarMonthGrid({
   },[state,focused,selected,disabled,store]);
   const titleId=useId();
   const month=firstOfMonth(focused);
-  const move=(date:string,moveFocus:boolean)=>store.set({focused:date,forValue:selected,moveFocus});
+  const move=(date:string,moveFocus:boolean)=>{
+    // Read the store, not this render's month: a press on a neighbouring
+    // month's day focuses and then chooses it within one render.
+    const shown=firstOfMonth(store.get().focused);
+    store.set({focused:date,forValue:selected,moveFocus});
+    const next=firstOfMonth(date);
+    if(next!==shown)onVisibleMonthChange?.(next);
+  };
   const stepMonth=(delta:number)=>{
     const target=addMonths(focused,delta);
     move(minimumDate!==undefined&&target<minimumDate?minimumDate:maximumDate!==undefined&&target>maximumDate?maximumDate:target,false);

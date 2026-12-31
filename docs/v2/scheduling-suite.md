@@ -14,7 +14,7 @@ The scheduler must be useful as a controlled UI over application-owned data. It 
 
 The repository already has useful calendar primitives:
 
-- `CalendarMonthGrid` provides a controlled civil-date month grid, bounds, locale labels, week-start configuration, and keyboard date navigation. `markedDates` takes per-day item counts from the host, draws a theme-coloured dot under each marked day and adds the count to the day's accessible name through `labels.events`.
+- `CalendarMonthGrid` provides a controlled civil-date month grid, bounds, locale labels, week-start configuration, and keyboard date navigation. `markedDates` takes per-day item counts from the host, draws a theme-coloured dot under each marked day and adds the count to the day's accessible name through `labels.events`. `onVisibleMonthChange` reports the first day of the shown month when the user moves the grid to another month, so the host can load that month's counts.
 - `YearGrid` provides year/decade selection.
 - `DaySchedule` provides a read-only single-day agenda or resource timeline.
 - `Timeline` provides a read-only chronological activity list.

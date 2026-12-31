@@ -4,21 +4,28 @@ import { readFileSync } from "node:fs";
 import { runInNewContext } from "node:vm";
 import ts from "@typescript/typescript6";
 
-// Runs the real CalendarMonthGrid once with stub React hooks and React Native
-// hosts, then reads the element tree. `intl: false` hides Intl inside the vm,
-// as on a Hermes build without ICU.
+// Runs the real CalendarMonthGrid with stub React hooks and React Native hosts,
+// then reads the element tree. Each load is one component instance: its local
+// store persists across calls and layout effects run during the call.
+// `intl: false` hides Intl inside the vm, as on a Hermes build without ICU.
 const View = Symbol("View"), Pressable = Symbol("Pressable"), Text = Symbol("Text");
 const element = (type, props) => ({ type, props });
 function load(os, { intl = true } = {}) {
+  let store;
   const cache = new Map([
     ["react", {
-      useId: () => "title", useRef: initial => ({ current: initial }), useLayoutEffect: () => {},
+      useId: () => "title", useRef: initial => ({ current: initial }), useLayoutEffect: effect => { effect(); },
     }],
     ["react-native", { View, Pressable, Text, Platform: { OS: os }, I18nManager: { isRTL: false } }],
     ["react/jsx-runtime", { jsx: element, jsxs: element, Fragment: Symbol("Fragment") }],
-    // One render needs only the initial roving-focus state.
     [new URL("../../src/components/useLocalStore.ts", import.meta.url).href, {
-      useLocalStore: initial => [initial(), { set: () => {} }],
+      useLocalStore: initial => {
+        if (!store) {
+          let state = initial();
+          store = { get: () => state, set: next => { state = typeof next === "function" ? next(state) : next; } };
+        }
+        return [store.get(), store];
+      },
     }],
   ]);
   const globals = intl ? {} : { Intl: undefined };
@@ -104,4 +111,62 @@ test("a visible count that is negative or fractional throws", () => {
   assert.throws(() => Grid({ ...base, markedDates: { "2026-12-03": -1 } }), { name: "RangeError", message: /whole number/ });
   assert.throws(() => Grid({ ...base, markedDates: { "2026-12-03": 1.5 } }), { name: "RangeError" });
   assert.doesNotThrow(() => Grid({ ...base, markedDates: { "2027-06-01": -1 } }), "days outside the shown month are not read");
+});
+
+const find = (tree, match) => {
+  if (match(tree)) return tree;
+  for (const child of children(tree)) { const hit = find(child, match); if (hit) return hit; }
+  return undefined;
+};
+const button = (tree, name) => find(tree, node => node.type === Pressable && node.props.accessibilityLabel === name);
+const title = tree => find(tree, node => node.type === Text && node.props.nativeID === "title").props.children;
+const keydown = key => ({ key, preventDefault() {}, currentTarget: null });
+
+test("onVisibleMonthChange reports month button steps, not the first render", () => {
+  const Grid = load("qnx");
+  const seen = [];
+  const props = { ...base, onVisibleMonthChange: month => seen.push(month) };
+  let tree = Grid(props);
+  assert.deepEqual(seen, []);
+  button(tree, "Next month").props.onPress();
+  tree = Grid(props);
+  assert.equal(title(tree), "January 2027");
+  button(tree, "Previous month").props.onPress();
+  button(Grid(props), "Previous month").props.onPress();
+  assert.deepEqual(seen, ["2027-01-01", "2026-12-01", "2026-11-01"]);
+});
+
+test("onVisibleMonthChange fires when keyboard focus crosses a month edge", () => {
+  const Grid = load("web");
+  const seen = [];
+  const props = { ...base, value: "2026-12-30", onVisibleMonthChange: month => seen.push(month) };
+  cellFor(Grid(props), "Wednesday, December 30, 2026").props.onKeyDown(keydown("ArrowRight"));
+  assert.deepEqual(seen, [], "a step inside the month does not fire");
+  cellFor(Grid(props), "Thursday, December 31, 2026").props.onKeyDown(keydown("ArrowRight"));
+  assert.deepEqual(seen, ["2027-01-01"]);
+  assert.equal(title(Grid(props)), "January 2027");
+});
+
+test("pressing a neighbouring month's day reports the month once", () => {
+  const Grid = load("web");
+  const seen = [], chosen = [];
+  const props = { ...base, onValueChange: date => chosen.push(date), onVisibleMonthChange: month => seen.push(month) };
+  const cell = cellFor(Grid(props), "Friday, January 1, 2027");
+  cell.props.onFocus();
+  cell.props.onPress();
+  assert.deepEqual(seen, ["2027-01-01"]);
+  assert.deepEqual(chosen, ["2027-01-01"]);
+});
+
+test("a new value shows its month without calling onVisibleMonthChange", () => {
+  const Grid = load("qnx");
+  const seen = [];
+  const props = { ...base, value: "2026-12-10", onVisibleMonthChange: month => seen.push(month) };
+  assert.equal(title(Grid(props)), "December 2026");
+  assert.equal(title(Grid({ ...props, value: "2027-03-15" })), "March 2027");
+  const tree = Grid({ ...props, value: "2027-03-15" });
+  assert.equal(title(tree), "March 2027");
+  assert.equal(cellFor(tree, "Monday, March 15, 2027").props.accessibilityState.selected, true);
+  button(tree, "Next month").props.onPress();
+  assert.deepEqual(seen, ["2027-04-01"], "only the button step after the value change fires");
 });
