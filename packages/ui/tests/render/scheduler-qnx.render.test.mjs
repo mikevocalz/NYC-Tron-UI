@@ -322,3 +322,17 @@ test("qnx: an event's name repeats its visible text in order", () => {
   assert.equal(block.props.accessibilityLabel, "Review, 8:00 AM – 9:15 AM, Lesson, Conflict");
   assert.deepEqual(texts(block), ["Review", "8:00 AM – 9:15 AM", "Lesson", "Conflict"]);
 });
+
+test("qnx: the column header row sits outside the vertical scroller, so an initial scroll keeps it on screen", () => {
+  const h = harness("qnx", { intl: false });
+  const { Scheduler } = h.module();
+  const day = { ...schedule("UTC", "2026-03-02T00:00:00Z", []), startHour: 0, endHour: 24 };
+  const tree = h.render(Scheduler, { day, now: new Date("2026-03-02T10:30:00Z"), view: "week", initialScrollMinute: 540 });
+  const grid = gridOf(tree);
+  assert.equal(grid.props.stickyHeaderIndices, undefined);
+  const isHeader = node => node.type === "Text" && node.props.accessibilityLabel === "Mon 2";
+  assert.equal(all(grid, isHeader).length, 0, "header is not inside the vertical scroller");
+  const horizontal = all(tree, node => node.type === "ScrollView" && node.props.horizontal)[0];
+  assert.equal(all(horizontal, isHeader).length, 1, "header scrolls sideways with the columns");
+  assert.deepEqual(scrollAfterLayout(tree), [{ y: 576, animated: false }]);
+});
