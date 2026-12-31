@@ -57,7 +57,7 @@
   "inputs": [
     {
       "path": "docs/api-signatures.json",
-      "sha256": "7a902ff28ad45dd66d4d85c6886ae9d7997afbd0aeaf0231355e521b6b3cdd4a"
+      "sha256": "66e926f84ced39305f845a26c3ee3399982dd6933f2dce0a505b44def98c0f1a"
     },
     {
       "path": "docs/api-signatures-windows.json",
@@ -78,7 +78,7 @@
   ],
   "summary": {
     "packageCount": 21,
-    "publicSymbolExportCount": 2019,
+    "publicSymbolExportCount": 2020,
     "componentCount": 224,
     "declarationIdentityCount": 200,
     "proposedStable": 10,
@@ -7963,9 +7963,9 @@
           "entries": [
             {
               "exposure": "@nyc-tron/ui/components/data/Scheduler#Scheduler",
-              "condition": "react-native",
-              "file": "packages/ui/src/components/data/Scheduler.native.tsx",
-              "build": "native"
+              "condition": "marathon",
+              "file": "packages/ui/src/components/data/Scheduler.web.tsx",
+              "build": "web"
             }
           ]
         }
@@ -24609,6 +24609,13 @@
       "reason": "type-only declaration",
       "exports": [
         "@nyc-tron/ui/components/data/DaySchedule#DayScheduleEntry"
+      ]
+    },
+    {
+      "declarationIdentity": "@nyc-tron/ui/dist/components/data/scheduler-model.d.ts#SCHEDULER_LOCAL_TIME_ZONE",
+      "reason": "non-callable exported value",
+      "exports": [
+        "@nyc-tron/ui/components/data/Scheduler#SCHEDULER_LOCAL_TIME_ZONE"
       ]
     },
     {

@@ -270,7 +270,7 @@ Props:
 - `reduceMotion?: boolean | undefined`
 - `ref?: React.Ref<any> | undefined`
 - `returnFocusRef?: any`
-- `role?: "dialog" | "alertdialog" | undefined`
+- `role?: "alertdialog" | "dialog" | undefined`
 - `safeAreaInsets?: DialogInsets | undefined`
 - `showCloseButton?: boolean | undefined`
 - `size?: DialogSize | undefined`
@@ -412,7 +412,7 @@ Props:
 - `name?: string | undefined`
 - `ref?: React.Ref<any> | undefined`
 - `unstyled?: boolean | undefined`
-- Inherits 12 React Native props from ViewProps (react-native@0.89.1/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#GestureResponderHandlers declarations).
+- Inherits 113 React Native props from ViewProps (react-native@0.89.1, react-native@0.89.1/types_generated/Libraries/Components/View/ViewPropTypes.d.ts#GestureResponderHandlers declarations).
 
 Example (platform example; runtime verification pending):
 
@@ -501,7 +501,7 @@ Props:
 - `returnFocusRef?: any`
 - `snapLabel?: string | undefined`
 - `snapPoints?: readonly SheetSnapPoint[] | undefined`
-- `style?: any`
+- `style?: StyleProp<ViewStyle> | undefined`
 - `testID?: string | undefined`
 - `title: string` (required)
 - `titleClassName?: string | undefined`

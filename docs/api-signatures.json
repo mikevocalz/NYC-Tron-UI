@@ -4672,11 +4672,15 @@
           "conditions": {
             "types": "./dist/components/data/Scheduler.web.d.ts",
             "qnx": "./dist/components/data/Scheduler.web.js",
+            "marathon": "./dist/components/data/Scheduler.web.js",
             "browser": "./dist/components/data/Scheduler.web.js",
             "react-native": "./dist/components/data/Scheduler.native.js",
             "default": "./dist/components/data/Scheduler.web.js"
           },
           "symbols": {
+            "SCHEDULER_LOCAL_TIME_ZONE": [
+              "@nyc-tron/ui/dist/components/data/scheduler-model.d.ts#SCHEDULER_LOCAL_TIME_ZONE"
+            ],
             "Scheduler": [
               "@nyc-tron/ui/dist/components/data/Scheduler.web.d.ts#Scheduler"
             ],
@@ -14909,7 +14913,7 @@
     },
     "@nyc-tron/ui/dist/components/data/Scheduler.shared.d.ts#SchedulerLabels": {
       "signatures": [
-        "export interface SchedulerLabels {\n    day?: string;\n    week?: string;\n    now?: string;\n    moveEvent?: (title: string) => string;\n    resizeStart?: (title: string) => string;\n    resizeEnd?: (title: string) => string;\n    emptySlot?: (resource: string, hour: string) => string;\n}"
+        "export interface SchedulerLabels {\n    day?: string;\n    week?: string;\n    now?: string;\n    grid?: string;\n    moveEvent?: (title: string) => string;\n    resizeStart?: (title: string) => string;\n    resizeEnd?: (title: string) => string;\n    emptySlot?: (resource: string, hour: string) => string;\n}"
       ],
       "references": []
     },
@@ -15107,6 +15111,12 @@
     "@nyc-tron/ui/dist/components/data/pagination-model.d.ts#PageWindow": {
       "signatures": [
         "export interface PageWindow {\n    page: number;\n    pageCount: number;\n    first: number;\n    last: number;\n    totalCount: number;\n    hasPrevious: boolean;\n    hasNext: boolean;\n}"
+      ],
+      "references": []
+    },
+    "@nyc-tron/ui/dist/components/data/scheduler-model.d.ts#SCHEDULER_LOCAL_TIME_ZONE": {
+      "signatures": [
+        "export declare const SCHEDULER_LOCAL_TIME_ZONE = \"local\";"
       ],
       "references": []
     },
@@ -16576,7 +16586,7 @@
     },
     "@nyc-tron/ui/dist/components/forms/SettingSwitch.d.ts#SettingSwitch": {
       "signatures": [
-        "export declare function SettingSwitch({ label, on, onChange, disabled, styled, hint }: SettingSwitchProps): import(\"react\").JSX.Element;"
+        "export declare function SettingSwitch({ label, on, onChange, disabled, styled, hint, testID }: SettingSwitchProps): import(\"react\").JSX.Element;"
       ],
       "references": [
         "@nyc-tron/ui/dist/components/forms/SettingSwitch.d.ts#SettingSwitchProps",
@@ -16587,7 +16597,7 @@
     },
     "@nyc-tron/ui/dist/components/forms/SettingSwitch.d.ts#SettingSwitchProps": {
       "signatures": [
-        "export interface SettingSwitchProps {\n    label: string;\n    on: boolean;\n    onChange: (on: boolean) => void;\n    disabled: boolean;\n    styled: boolean;\n    hint?: string | undefined;\n}"
+        "export interface SettingSwitchProps {\n    label: string;\n    on: boolean;\n    onChange: (on: boolean) => void;\n    disabled?: boolean;\n    styled?: boolean;\n    hint?: string | undefined;\n    testID?: string;\n}"
       ],
       "references": []
     },

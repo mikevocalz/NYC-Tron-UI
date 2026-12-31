@@ -1258,12 +1258,18 @@
           "path": "packages/ui/src/components/data/scheduler-model.ts",
           "type": "registry:lib",
           "target": "@components/nyc-tron/ui/components/data/scheduler-model.ts"
+        },
+        {
+          "path": "packages/ui/src/components/web-aria-state.ts",
+          "type": "registry:lib",
+          "target": "@components/nyc-tron/ui/components/web-aria-state.ts"
         }
       ],
       "meta": {
         "package": "@nyc-tron/ui",
         "subpath": "@nyc-tron/ui/components/data/Scheduler",
         "exports": [
+          "SCHEDULER_LOCAL_TIME_ZONE",
           "Scheduler",
           "SchedulerAvailability",
           "SchedulerBounds",
