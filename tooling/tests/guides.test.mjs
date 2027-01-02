@@ -14,7 +14,8 @@ const text = path => readFileSync(join(root, path), 'utf8').replace(/\r\n/g, '\n
 const uiVersion = JSON.parse(text('packages/ui/package.json')).version;
 
 test('every site guide is read from one Markdown file', () => {
-  assert.equal(guides.length, 9);
+  assert.equal(guides.length, 10);
+  assert.ok(guides.some(g => g.slug === "openui"));
   assert.deepEqual(guides.map(g => g.slug), GUIDE_SOURCES.map(g => g.slug));
   assert.equal(new Set(GUIDE_SOURCES.map(g => g.path)).size, GUIDE_SOURCES.length);
   for (const { slug, path } of GUIDE_SOURCES) {

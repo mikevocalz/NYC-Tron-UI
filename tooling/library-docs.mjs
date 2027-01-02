@@ -3,6 +3,7 @@ import { readFileSync, writeFileSync, mkdirSync, existsSync } from 'node:fs';
 import { createHash } from 'node:crypto';
 import { createPropsReader } from '../website/props.mjs';
 import {isMainModule} from './library-components.mjs';
+import { GUIDE_SOURCES } from '../website/guides.mjs';
 import { createRequire } from 'node:module';
 import { dirname, resolve, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -160,5 +161,5 @@ export default function Example() {
  }
  return{status:['Button','Card','TextField','NavigationRail','NavigationShell'].includes(c.symbol)&&c.package==='@nyc-tron/ui'?'interactive fixture available':'platform example; runtime verification pending',code,limitations:rows.flatMap(([,v])=>v.limitations)};
 }
-export function generateDocs(){const manifest=json('docs/library/components.json');return{schemaVersion:1,manifestCount:manifest.components.length,ownerConfirmation:manifest.ownerConfirmation,components:manifest.components.map(docsFor),guides:['getting-started','installation','theming','platform-support','migration','changelog','versioning','contributing','distribution']};}
+export function generateDocs(){const manifest=json('docs/library/components.json');return{schemaVersion:1,manifestCount:manifest.components.length,ownerConfirmation:manifest.ownerConfirmation,components:manifest.components.map(docsFor),guides:GUIDE_SOURCES.map(g=>g.slug)};}
 if(isMainModule(import.meta.url)){const docs=generateDocs();mkdirSync(join(root,'website/generated'),{recursive:true});writeFileSync(join(root,'website/generated/catalog.json'),JSON.stringify(docs,null,2)+'\n');if(process.argv.includes('--check-examples')){const errors=[...snapshots.keys()].flatMap(path=>propsReaders.get(path).checkExamples(docs.components.filter(c=>c.variants[0].snapshot===path)));writeFileSync(join(root,'website/generated/example-validation.json'),JSON.stringify({checked:docs.components.length,errors},null,2)+'\n');console.log('Example declaration checks: '+docs.components.length+' examples; '+errors.length+' errors.');if(errors.length)process.exitCode=1;}console.log(`Docs catalog: ${docs.components.length} component pages; ${docs.components.reduce((n,c)=>n+c.documentation.reduce((m,v)=>m+v.props.length,0),0)} declared/inherited property rows; ${docs.guides.length} guides; owner labels remain ${docs.ownerConfirmation}.`);}

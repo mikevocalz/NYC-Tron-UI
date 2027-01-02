@@ -31,7 +31,7 @@ Commit the regenerated `docs/library/documentation.json` with source changes.
 
 ## Edit a guide
 
-The nine guides are Markdown files. [guides.mjs](guides.mjs) lists them in
+The guides are Markdown files. [guides.mjs](guides.mjs) lists them in
 site order and turns each one into the page data at build time; the same
 objects produce `llms/guides.txt` and the guides in `llms-full.txt`. Edit the
 Markdown, then regenerate and check:

@@ -1,0 +1,36 @@
+{
+  "name": "@nyc-tron/openui-ai",
+  "version": "0.1.0",
+  "description": "Server-only AI SDK adapter for spatial generative streams",
+  "private": true,
+  "license": "MIT",
+  "type": "module",
+  "sideEffects": false,
+  "packageManager": "pnpm@12.30.1",
+  "exports": {
+    "./server": {
+      "types": "./dist/server.d.ts",
+      "browser": null,
+      "react-native": null,
+      "default": "./dist/server.js"
+    }
+  },
+  "peerDependencies": {
+    "@nyc-tron/openui-spatial": "^0.1.0"
+  },
+  "dependencies": {
+    "ai": "7.1.23",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "@nyc-tron/openui-spatial": "link:../openui-spatial",
+    "typescript": "6.0.3"
+  },
+  "files": ["dist", "README.md", "LICENSE"],
+  "scripts": {
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "build": "tsc -p tsconfig.json",
+    "test": "node --experimental-strip-types --test tests/*.test.mjs",
+    "prepack": "pnpm build"
+  }
+}

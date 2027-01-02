@@ -29,6 +29,7 @@ export const GUIDE_SOURCES = [
   ['versioning', 'docs/VERSIONING.md'],
   ['contributing', 'CONTRIBUTING.md'],
   ['distribution', 'docs/DISTRIBUTION_PROPOSAL.md'],
+  ['openui', 'docs/guides/openui.md'],
 ].map(([slug, path]) => ({ slug, path }));
 
 /** The release the installation guide installs: the version the release workflow packs for core and UI. */

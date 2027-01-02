@@ -30,6 +30,15 @@ dashboard, browser matrix and opt-in device runs.
 Component stability labels follow the owner-confirmed manifest
 ([docs/library/README.md](docs/library/README.md#owner-confirmed-labels)).
 
+## Generative UI previews
+
+The opt-in [OpenUI adapter](integrations/openui/README.md) streams model-generated
+interfaces using Tron components. The [spatial schema and session](integrations/openui-spatial/README.md)
+share the OpenUI Lang parser with the independent [native Viro scene adapter](integrations/openui-viro/README.md).
+The [multimodal conversation runtime](integrations/openui-spatial/MULTIMODAL.md) adds opt-in AI SDK, Gemini Live, native PCM capture/spatial speech, actual Viro input and a playback-driven avatar jaw envelope. The app owns model credentials, theme, avatar rig, tracking, asset catalog and action permissions.
+The previews are source-only and outside the 21-archive Tron 2.0 release inventory.
+The Viro scene preview targets Expo SDK 59.0.7 / RN 0.89.1 using a pinned source build of the SDK 59-compatible Viro 3.6.0 fork. The registry Viro 3.6.0 package is not interchangeable with that fork.
+
 ## Scheduling suite
 
 The first-class calendar and scheduler architecture, responsive layout contract, interaction model, Moyo Learn reference analysis, and migration gates are documented in [Scheduling suite](docs/v2/scheduling-suite.md). The controlled interactive scheduler is available at `@nyc-tron/ui/components/data/Scheduler`; Moyo retains its app-owned Zustand store, booking and permission rules.
