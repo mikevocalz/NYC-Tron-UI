@@ -104,3 +104,27 @@ declarations are rejected. A turn can accept a host-supplied
 `allowedTargetPanelIds` at `turn.start`, restricted to existing visible panels.
 Pass that same list to the Viro host; authorization still must check the
 exact current source, target, operation and ID before a press is acted on.
+
+## Multimodal session runtime
+
+`@nyc-tron/openui-spatial/runtime` wraps the existing reducer with an
+app-owned store and async transport. It validates transport events, bounds
+memory, aborts prior requests, fails closed on a truncated turn and collects
+explicit selection context. Use `readSpatialNDJSON` with your authenticated
+HTTP response; event starts cannot expand host-authorized panel targets.
+`createSpatialInteraction` handles focus (last focused panel), selection,
+context and separately authorized commands. Native hover never triggers an
+action. Explicit selection or explicit confirmation of the focused panel is
+required for a deictic follow-up.
+
+`@nyc-tron/openui-spatial/live-runtime` uses the same store for independent
+duplex provider callbacks and playback. It rejects mismatched/reused turns,
+stops cancelled speech, retains completed panels and allows speech from a
+successful turn to drain. The audio sink and the app's provider connection
+are host-owned; errors require close/reconnect rather than replay.
+
+See [the multimodal integration guide](MULTIMODAL.md), the [AI SDK
+adapter](../openui-ai/README.md), [Gemini Live](../openui-live/README.md) and
+[native voice](../openui-voice/README.md). Keep secrets and session
+authorization on your server; the model can propose UI, not execute
+arbitrary code, access a raw tracking feed or mutate a scene.

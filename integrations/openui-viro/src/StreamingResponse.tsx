@@ -1,10 +1,14 @@
-import React, { useMemo, useRef } from "react";
+import React, { useLayoutEffect, useMemo, useRef } from "react";
 import {
   Viro3DObject, ViroImage, ViroNode, ViroQuad, ViroVideo, ViroText, ViroClickStateTypes,
   ViroUI, ViroUICard, ViroUIButton, ViroUISlot,
 } from "@reactvision/react-viro";
 import { parseSpatialResponse, type SpatialLeaf, type SpatialPanel } from "@nyc-tron/openui-spatial/schema";
 import { activePage, BODY_FONT, chartRatio, fitMedia, GAP, layoutPanel, LINE_HEIGHT, validPanelSize, validVector, type Row } from "./layout.ts";
+
+import { createViroPanelInputBindings, type PanelInputContext, type SpatialPanelInputEvent, type ViroPanelInputBackend } from "./panel-input.ts";
+export type { SpatialPanelInputEvent, ViroPanelInputBackend, ViroPanelInputKind, ViroHandAnchors } from "./panel-input.ts";
+export { resolveViroHandAnchors } from "./panel-input.ts";
 
 type Vec3 = [number, number, number];
 type ImageSource = React.ComponentProps<typeof ViroImage>["source"];
@@ -44,6 +48,11 @@ export interface SpatialHost {
   statusPose?: Vec3;
   /** Retained panel IDs owned and visible in this session, never supplied by the generated program. */
   allowedTargetPanelIds?: readonly string[];
+  /** Active native input path, known by the host. Do not infer this from a numeric source ID. */
+  panelInputBackend?: ViroPanelInputBackend;
+  /** Real focus/blur/completed-click proposals on the panel face/content; no app mutation.
+   * Native child buttons, resize and drag handles keep their own event handling. */
+  onPanelInput?: (event: SpatialPanelInputEvent) => void;
   onAction?: (id: string, panelId: string) => void;
   /** Host must allow the exact action, source, target and operation; absence denies. */
   authorizeSpatialAction?: (action: SpatialActionRequest) => boolean;
@@ -59,6 +68,9 @@ export interface SpatialHost {
 }
 export interface ViroSpatialResponseProps {
   response: string;
+  /** App-owned stable session turn ID. Required to enable onPanelInput;
+   * omitted by older consumers that do not opt into selection. */
+  turnId?: string;
   isStreaming: boolean;
   allowedActionIds?: readonly string[];
   /** Host-owned per-turn dismissal tombstones; do not recreate on subsequent chunks. */
@@ -236,8 +248,34 @@ function PanelGrip({ panelId, height, onMove }: { panelId: string; height: numbe
   </ViroNode>;
 }
 
+/** Register native handlers only on the existing panel ancestor. ViroCore
+ * resolves each event by bubbling it to the first capable ancestor, so
+ * nested button, drag and resize handlers retain priority. */
+function PanelNode({ panel, pose, turnId, host, children }: {
+  panel: SpatialPanel; pose: PanelPresentation; turnId?: string; host: SpatialHost; children: React.ReactNode;
+}) {
+  const live = useRef<PanelInputContext | null>(null);
+  const { onPanelInput, panelInputBackend } = host;
+  const enabled = !!turnId && !!onPanelInput;
+  // Publish the current callback only after the native tree commits; drop
+  // delayed events when the stable panel node unmounts or selection is disabled.
+  useLayoutEffect(() => {
+    live.current = turnId && onPanelInput ? {
+      target: { turnId, panelId: panel.id }, backend: panelInputBackend ?? "unknown", emit: onPanelInput,
+    } : null;
+    return () => { live.current = null; };
+  }, [turnId, panel.id, onPanelInput, panelInputBackend]);
+  const bindings = useMemo(() => createViroPanelInputBindings(() => live.current), []);
+  return <ViroNode position={pose.position} rotation={pose.rotation}
+    onHover={enabled ? bindings.onHover : undefined}
+    onGaze={enabled ? bindings.onGaze : undefined}
+    onClick={enabled ? bindings.onClick : undefined}>
+    {children}
+  </ViroNode>;
+}
+
 /** Mount inside a Viro scene; this is not a React Native View or a WebView. */
-export function ViroSpatialResponse({ response, isStreaming, allowedActionIds = [], dismissedPanelIds = [], host }: ViroSpatialResponseProps) {
+export function ViroSpatialResponse({ response, turnId, isStreaming, allowedActionIds = [], dismissedPanelIds = [], host }: ViroSpatialResponseProps) {
   const parsed = useMemo(() => parseSpatialResponse(response, isStreaming, host.allowedTargetPanelIds), [response, isStreaming, host.allowedTargetPanelIds]);
   const visible = parsed.panels.map((panel, index) => ({panel, index})).filter(({panel}) => !dismissedPanelIds.includes(panel.id));
   const panelIds = new Set([...visible.map(({panel}) => panel.id), ...(host.allowedTargetPanelIds ?? [])].filter(id => !dismissedPanelIds.includes(id)));
@@ -251,11 +289,12 @@ export function ViroSpatialResponse({ response, isStreaming, allowedActionIds = 
   return <>{visible.map(({panel, index}) => {
     let pose: PanelPresentation | null = null;
     try { pose = host.getPanel(panel, index); } catch { /* Anchor adapters fail closed. */ }
-    if (!pose || !validVector(pose.position) || (pose.rotation && !validVector(pose.rotation))) return null;
+    if (!pose || !validVector(pose.position) || (pose.rotation && !validVector(pose.rotation)) ||
+      !validPanelSize(pose.width ?? panel.width, pose.height ?? panel.height)) return null;
     // Keep the enclosing native node mounted across rotation and content updates.
     // The host returns null for dismissed panels, and must abort/discard a cancelled stream.
-    return <ViroNode key={panel.id} position={pose.position} rotation={pose.rotation}>
+    return <PanelNode key={turnId ? `${turnId}:${panel.id}` : panel.id} turnId={turnId} panel={panel} host={host} pose={pose}>
       <Panel panel={panel} presentation={pose} host={host} panelIds={panelIds} allowed={allowedActionIds} isStreaming={isStreaming} />
-    </ViroNode>;
+    </PanelNode>;
   })}</>;
 }

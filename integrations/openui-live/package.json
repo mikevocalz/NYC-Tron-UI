@@ -1,0 +1,32 @@
+{
+  "name": "@nyc-tron/openui-live",
+  "version": "0.1.0",
+  "description": "Gemini Live transport for authorized OpenUI spatial panels and realtime dialogue/audio",
+  "private": true,
+  "license": "MIT",
+  "type": "module",
+  "sideEffects": false,
+  "packageManager": "pnpm@12.30.1",
+  "exports": {
+    "./gemini": {
+      "types": "./dist/gemini-live.d.ts",
+      "default": "./dist/gemini-live.js"
+    }
+  },
+  "peerDependencies": {
+    "@google/genai": "^3.12.0",
+    "@nyc-tron/openui-spatial": "0.1.0"
+  },
+  "devDependencies": {
+    "@nyc-tron/openui-spatial": "link:../openui-spatial",
+    "@google/genai": "3.12.0",
+    "typescript": "6.0.3"
+  },
+  "files": ["dist","README.md","LICENSE"],
+  "scripts": {
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "build": "tsc -p tsconfig.json",
+    "test": "node --experimental-strip-types --test tests/*.test.mjs",
+    "prepack": "pnpm build"
+  }
+}

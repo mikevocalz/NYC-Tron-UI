@@ -54,7 +54,7 @@ For AI chat, the separately scoped [OpenUI preview](../../integrations/openui/RE
 requires a locally built matching v2 UI peer, not a published rc.3 package.
 Use its `/schema` on the server and guarded `/StreamingResponse` on the client.
 Do not add OpenUI to regular UI dependencies, promise unsupported model widgets,
-or dispatch an action without host authorization. For Viro scenes use [OpenUI spatial](../../integrations/openui-spatial/README.md) and the [Viro adapter](../../integrations/openui-viro/README.md). Use the pinned Expo SDK 59 / RN 0.89 Viro fork and native scene primitives; do not mount flat React Native UI inside a Viro scene.
+or dispatch an action without host authorization. For Viro scenes use [OpenUI spatial](../../integrations/openui-spatial/README.md) and the [Viro adapter](../../integrations/openui-viro/README.md). Use the pinned Expo SDK 59 / RN 0.89 Viro fork and native scene primitives; do not mount flat React Native UI inside a Viro scene. For conversational voice, native selection and audio, follow the [multimodal runtime guide](../../integrations/openui-spatial/MULTIMODAL.md). Keep provider secrets, geometry, asset authorization and rig behavior inside the consuming app.
 
 ## Import one component per subpath
 

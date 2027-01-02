@@ -6,6 +6,9 @@ on:
       - "integrations/openui/**"
       - "integrations/openui-spatial/**"
       - "integrations/openui-viro/**"
+      - "integrations/openui-ai/**"
+      - "integrations/openui-live/**"
+      - "integrations/openui-voice/**"
       - "packages/ui/**"
       - "packages/core/**"
       - "pnpm-lock.yaml"
@@ -73,6 +76,34 @@ jobs:
           corepack pnpm --ignore-workspace install --frozen-lockfile --ignore-scripts
           corepack pnpm --ignore-workspace peers check
           corepack pnpm --ignore-workspace verify:sdk59
+          corepack pnpm --ignore-workspace typecheck
+          corepack pnpm --ignore-workspace build
+          corepack pnpm --ignore-workspace test
+          corepack pnpm --ignore-workspace pack
+
+  multimodal-preview:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix:
+        adapter: [openui-ai, openui-live, openui-voice]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24.19.0"
+      - run: corepack enable
+      - name: Build shared spatial schema and runtime
+        working-directory: integrations/openui-spatial
+        run: |
+          corepack pnpm --ignore-workspace install --frozen-lockfile --ignore-scripts
+          corepack pnpm --ignore-workspace build
+      - name: Qualify isolated adapter
+        working-directory: integrations/${{ matrix.adapter }}
+        run: |
+          corepack pnpm --ignore-workspace install --frozen-lockfile --ignore-scripts
+          corepack pnpm --ignore-workspace peers check
           corepack pnpm --ignore-workspace typecheck
           corepack pnpm --ignore-workspace build
           corepack pnpm --ignore-workspace test

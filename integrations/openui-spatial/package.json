@@ -15,6 +15,14 @@
     "./session": {
       "types": "./dist/spatial-session.d.ts",
       "default": "./dist/spatial-session.js"
+    },
+    "./runtime": {
+      "types": "./dist/spatial-runtime.d.ts",
+      "default": "./dist/spatial-runtime.js"
+    },
+    "./live-runtime": {
+      "types": "./dist/spatial-live-runtime.d.ts",
+      "default": "./dist/spatial-live-runtime.js"
     }
   },
   "dependencies": {
@@ -28,7 +36,8 @@
     "dist",
     "README.md",
     "LICENSE",
-    "DEMO.md"
+    "DEMO.md",
+    "MULTIMODAL.md"
   ],
   "scripts": {
     "typecheck": "tsc -p tsconfig.json --noEmit",

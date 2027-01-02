@@ -135,3 +135,25 @@ The fork records Android bridge compilation with RN 0.89.1, but this source buil
 does not prove native binary/runtime compatibility. The visionOS framework is not
 included in the source checkout; its optional React Native visionOS peer does not
 admit RN 0.89. Physical headset and individual native target qualification remain separate gates.
+
+## Native multimodal input
+
+Supply the app-owned stable `turnId` on each `ViroSpatialResponse` and set
+`host.panelInputBackend` to the actual native input backend. The optional
+`host.onPanelInput` receives passive focus/blur and completed-click selection
+with exact turn/panel IDs. Nested onPress, drag and resize handlers retain their
+own action contract.
+
+Use `resolveViroHandAnchors(event.nativeEvent)` from the scene navigator's
+actual `onHandUpdate` event. Missing joints/tracking return null; the host
+transforms the real joints to the anchor parent instead of inventing poses.
+OpenXR's pinned bridge shares input codes for hand pinch and primary controller
+trigger, so the adapter reports `hand-or-controller`, not a guessed modality.
+Eye-gaze focus is only emitted when the native eye-gaze source is actually
+reported. VisionOS hand ray support is source-level only; not runtime-qualified.
+
+For voice follow-up forward `{...event.target, kind: event.type, source:
+event.input === "gaze" || event.input === "hand" ? event.input : "unknown"}`
+to the spatial runtime's `input`. Keep hit positions and raw joints local.
+Focus is not consent; call `selectFocused()` only in response to the
+user's explicit confirmation. See the [multimodal guide](../openui-spatial/MULTIMODAL.md).

@@ -35,7 +35,7 @@ Component stability labels follow the owner-confirmed manifest
 The opt-in [OpenUI adapter](integrations/openui/README.md) streams model-generated
 interfaces using Tron components. The [spatial schema and session](integrations/openui-spatial/README.md)
 share the OpenUI Lang parser with the independent [native Viro scene adapter](integrations/openui-viro/README.md).
-The app owns the model, voice, theme, tracking, asset catalog and action permissions.
+The [multimodal conversation runtime](integrations/openui-spatial/MULTIMODAL.md) adds opt-in AI SDK, Gemini Live, native PCM capture/spatial speech, actual Viro input and a playback-driven avatar jaw envelope. The app owns model credentials, theme, avatar rig, tracking, asset catalog and action permissions.
 The previews are source-only and outside the 21-archive Tron 2.0 release inventory.
 The Viro scene preview targets Expo SDK 59.0.7 / RN 0.89.1 using a pinned source build of the SDK 59-compatible Viro 3.6.0 fork. The registry Viro 3.6.0 package is not interchangeable with that fork.
 

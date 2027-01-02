@@ -113,3 +113,5 @@ client, and applying the same theme. Actual build and device acceptance remain
 separate gates.
 
 For native spatial generative UI, see [OpenUI spatial](../integrations/openui-spatial/README.md) and [Viro](../integrations/openui-viro/README.md). The native preview uses an isolated Expo SDK 59 / RN 0.89 build against the pinned Viro fork; follow its source-build instructions rather than substituting the registry package.
+
+For duplex conversation and provider adapters, follow the [multimodal guide](../integrations/openui-spatial/MULTIMODAL.md). Install only the isolated previews required by the host. Native voice needs a development build with React Native Audio API, not Expo Go.
