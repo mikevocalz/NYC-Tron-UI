@@ -1,6 +1,6 @@
 /**
  * Historical design/audit registry, not a current completion claim. Current
- * source ownership and acceptance live in docs/completion/library-progress.json.
+ * source ownership and acceptance live in Nitro Forge's component program.
  * These are cross-app NYC-Tron contracts; engine-backed behavior lives in Forge.
  * The InstrumentKnob, InstrumentXYPad, PatchGraph and ImageCropOverlay
  * prototypes left this list when their sources moved to

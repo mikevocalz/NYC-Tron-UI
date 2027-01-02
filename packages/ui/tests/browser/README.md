@@ -96,6 +96,9 @@ Other pages, each driven by the spec of the same name:
 - `command-ownership`: ContextualToolbar, DocumentTabBar, RibbonTabs,
   SplitButton and ToolRail drop stale commands on selection replacement, close
   menus when disabled, and dispatch exact controlled identities.
+- `control-density`: Button, IconButton and a German-labelled PrecisionScrubber
+  keeping a 48 pt target in a 280 pt column, wrapping the long label and
+  committing once per press.
 - `precision-ownership`: PrecisionScrubber beside the inspector's UnitInput,
   SliderField, RangeSlider and RotaryKnob abandoning held gestures on scope
   replacement, disable and unmount, and rejecting late commits.
@@ -112,7 +115,3 @@ Other pages, each driven by the spec of the same name:
 - `pointer-input`, `shell-consumers` and `workspace-continuity`: the
   `examples/native-instruments` PointerInputDemo, ShellDemo and
   WorkspaceContinuityDemo.
-
-`fixtures/control-density.tsx` (`/control-density`) has no spec; it renders
-Button, IconButton and a German-labelled PrecisionScrubber at a 48 pt target
-size for manual review.

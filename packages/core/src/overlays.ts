@@ -39,4 +39,17 @@ export function hasUsableRegion(regions:readonly Rect2D[]):boolean {
 }
 
 /** App-owned command identity shared by portable and native menu adapters. */
-export type CommandMenuItem=Readonly<{id:string;label:string;description?:string;disabled?:boolean;danger?:boolean}>;
+export type CommandMenuItem=Readonly<{
+ id:string;label:string;description?:string;disabled?:boolean;danger?:boolean;
+ /**
+  * A checkable command: `true` or `false` shows its on/off state (a check
+  * mark, `menuitemcheckbox` on web, the checked state on native). Leave it
+  * out for a plain command.
+  */
+ checked?:boolean;
+ /**
+  * Heading of the section this command belongs to. Consecutive items with the
+  * same section are drawn under one heading, which is not a command itself.
+  */
+ section?:string;
+}>;

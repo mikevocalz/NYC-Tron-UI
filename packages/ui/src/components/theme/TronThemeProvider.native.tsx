@@ -2,6 +2,7 @@ import type { TronThemeProviderProps } from "./TronThemeProvider.types.ts";
 import { TronThemeProviderBase, useTronTheme } from "./TronThemeProvider.shared.tsx";
 export type { TronColorSchemePreference, TronResolvedColorScheme, TronThemeContextValue, TronThemeProviderProps } from "./TronThemeProvider.types.ts";
 export { useTronTheme };
+export { useTargetSize } from "./theme-context.ts";
 
 /**
  * Optional theme provider (iOS and Android build). Applies a `TronTheme` to

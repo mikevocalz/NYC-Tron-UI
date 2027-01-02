@@ -76,6 +76,12 @@ test("toRegions accepts the v2 array and a { regions } body, drops malformed ent
   assert.deepEqual(toRegions([{ ...hinge, margins: undefined }])[0].margins, margins);
 });
 
+test("the empty report and equality are the shared @nyc-tron/core/folds ones", async () => {
+  const folds = await import("@nyc-tron/core/folds");
+  assert.equal(NO_REGIONS, folds.NO_RESERVED_REGIONS);
+  assert.ok(Object.isFrozen(NO_REGIONS));
+});
+
 test("regionsEqual compares by value", () => {
   assert.ok(regionsEqual([hinge], [{ ...hinge, margins: { ...margins } }]));
   assert.ok(!regionsEqual([hinge], [{ ...hinge, state: "halfOpened" }]));
@@ -93,7 +99,9 @@ function load(entry, mocks) {
       module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2022, jsx: ts.JsxEmit.ReactJSX } }).outputText;
     runInNewContext(code, { exports, globalThis: mocks.globalThis ?? {}, window: mocks.window,
       navigator: mocks.navigator, Object, Array, Math, Number,
-      require: name => name in mocks ? mocks[name] : run(resolve(dirname(path), name)) }, { filename: path });
+      // Sibling @nyc-tron/core modules are pure; load their real source.
+      require: name => name in mocks ? mocks[name] : run(name.startsWith("@nyc-tron/core/")
+        ? join(root, "../core/src", name.slice(15) + ".ts") : resolve(dirname(path), name)) }, { filename: path });
     return exports;
   };
   return run(join(root, "src", entry));

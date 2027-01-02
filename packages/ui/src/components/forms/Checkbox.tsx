@@ -10,6 +10,7 @@ import { useId, useLayoutEffect, useRef, type ComponentRef } from "react";
 import { Platform, Pressable, Text, View, type ViewStyle } from "react-native";
 import { Host, Checkbox as UniversalCheckbox } from "@expo/ui";
 import { joinClasses } from "../styles.ts";
+import { useTargetSize } from "../theme/theme-context.ts";
 import { applyIndeterminate, ariaValue, expoUiWebHostStyle, findAriaTarget } from "../expo-ui-web-model.ts";
 import { useWebAriaPatch } from "../useWebAriaPatch.ts";
 import { nextCheckedState, requireName } from "./toggle-model.ts";
@@ -44,6 +45,7 @@ export function Checkbox({
   ref,checked,onCheckedChange,label,description,error,disabled=false,colorScheme,color,style,className,
   rowClassName,labelClassName,descriptionClassName,errorClassName,unstyled=false,testID,accessibilityLabel,
 }:CheckboxProps){
+  const target=useTargetSize();
   const name=requireName("Checkbox",label,accessibilityLabel);
   const styled=!unstyled;
   const id=useId();
@@ -68,7 +70,7 @@ export function Checkbox({
     <View ref={ref} style={style} {...{className:joinClasses(styled&&"gap-1",className)}}>
       <View style={{flexDirection:"row",alignItems:"flex-start"}}
         {...{className:joinClasses("flex-row items-start",styled&&"gap-3",rowClassName)}}>
-        <View ref={control} style={{minHeight:44,minWidth:44,justifyContent:"center",alignItems:"center",flexShrink:0}}
+        <View ref={control} style={{minHeight:target,minWidth:target,justifyContent:"center",alignItems:"center",flexShrink:0}}
           {...{className:joinClasses(styled&&"rounded-control has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-focus")}}>
           {Platform.OS==="web"&&!disabled?<WebToggleTarget onPress={toggle}/>:null}
           <Host matchContents colorScheme={colorScheme} seedColor={color} ignoreSafeArea="all"
@@ -80,7 +82,7 @@ export function Checkbox({
         </View>
         {label||description ? (
           <Pressable focusable={false} disabled={disabled} onPress={toggle}
-            style={{flexShrink:1,minHeight:44,justifyContent:"center"}}
+            style={{flexShrink:1,minHeight:target,justifyContent:"center"}}
             {...{className:joinClasses("min-w-0 flex-1",styled&&"gap-0.5 py-2.5",disabled&&"opacity-50")}}>
             {label ? <Text {...{className:joinClasses(styled&&"text-base leading-6 text-text",labelClassName)}}>{label}</Text> : null}
             {description ? <Text nativeID={descId}

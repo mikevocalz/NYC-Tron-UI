@@ -68,6 +68,19 @@ test("Pagination reports the range, guards the ends and changes page size", asyn
   await expect(page.getByRole("combobox", { name: "Rows per page" })).toHaveCount(0);
 });
 
+test("ToggleChip is a pressed-state button that Space and Enter toggle", async ({ page }) => {
+  await page.goto("/v2-starter-ports");
+  const chip = page.getByRole("button", { name: "Videos" });
+  await expect(chip).toHaveAttribute("aria-pressed", "false");
+  await chip.click();
+  await expect(chip).toHaveAttribute("aria-pressed", "true");
+  await chip.focus();
+  await page.keyboard.press("Space");
+  await expect(chip).toHaveAttribute("aria-pressed", "false");
+  await page.keyboard.press("Enter");
+  await expect(chip).toHaveAttribute("aria-pressed", "true");
+});
+
 test("FilterBar removes chips by name, adds and clears", async ({ page }) => {
   await page.goto("/v2-starter-ports");
   const group = page.getByRole("group", { name: "Filters" });
@@ -247,6 +260,7 @@ test("Image and Photo reserve layout and expose meaningful or decorative semanti
   expect(box?.height).toBeCloseTo(90);
   await expect(page.getByRole("img",{name:"Unavailable swatch"}).getByText("Preview unavailable")).toBeVisible();
   await expect(page.getByTestId("decorative-image")).toHaveAttribute("aria-hidden","true");
+  await expect(photo.locator("img")).toHaveAttribute("data-nimg","fill");
   await expect(photo.locator("img")).toHaveJSProperty("naturalWidth",1);
 });
 

@@ -126,7 +126,7 @@ The `library` subpath also exports the module-scoped `tronLibrary` for inspectin
 | Badge | @nyc-tron/ui/components/feedback/Badge |
 | ActionButton | @nyc-tron/ui/components/Button |
 
-These are the first six deliberately narrow component contracts. Charts, data tables, inputs, maps, 3D/XR and app-specific components can be added via schema-backed adapters after their platform and action contracts are validated; they are not shipped by this preview.
+These are the first six deliberately narrow component contracts. The flat renderer remains limited to these six contracts. The independent [spatial schema and session](../openui-spatial/README.md) and [Viro scene adapter](../openui-viro/README.md) use the same OpenUI Lang engine for spatial panels, images, galleries, models, video, charts, maps, volumes and approved spatial actions. They remain source-only previews.
 
 ## Security and runtime boundaries
 

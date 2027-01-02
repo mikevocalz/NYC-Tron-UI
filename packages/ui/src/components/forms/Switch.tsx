@@ -9,6 +9,7 @@ import { useRef, type ComponentRef } from "react";
 import { Platform, Pressable, Text, View, type ViewStyle } from "react-native";
 import { Host, Switch as UniversalSwitch } from "@expo/ui";
 import { joinClasses } from "../styles.ts";
+import { useTargetSize } from "../theme/theme-context.ts";
 import { expoUiWebHostStyle } from "../expo-ui-web-model.ts";
 import { useWebAriaPatch } from "../useWebAriaPatch.ts";
 import { requireName, switchGeometry, validateDuration } from "./toggle-model.ts";
@@ -39,6 +40,7 @@ export function Switch({
   ref,value,onValueChange,label,size="md",disabled=false,animationMs=150,colorScheme,color,style,
   className,labelClassName,unstyled=false,testID,accessibilityLabel,
 }:SwitchProps){
+  const target=useTargetSize();
   const name=requireName("Switch",label,accessibilityLabel);
   // Same validation as the kit, so a bad prop fails on every platform.
   switchGeometry(size);validateDuration(animationMs);
@@ -51,17 +53,17 @@ export function Switch({
     onValueChange(!value);
   };
   return (
-    <View ref={ref} style={[{minHeight:44,minWidth:44,flexDirection:"row",alignItems:"center"},style]}
+    <View ref={ref} style={[{minHeight:target,minWidth:target,flexDirection:"row",alignItems:"center"},style]}
       {...{className:joinClasses("flex-row items-center",styled&&"gap-3",className)}}>
       {label ? (
         <Pressable focusable={false} disabled={disabled} onPress={toggle}
-          style={{flexShrink:1,minHeight:44,justifyContent:"center"}} {...{className:"min-w-0 flex-1"}}>
+          style={{flexShrink:1,minHeight:target,justifyContent:"center"}} {...{className:"min-w-0 flex-1"}}>
           <Text {...{className:joinClasses(styled&&"text-base leading-6 text-text",disabled&&"opacity-50",labelClassName)}}>
             {label}
           </Text>
         </Pressable>
       ) : null}
-      <View ref={control} style={{minHeight:44,minWidth:44,justifyContent:"center",alignItems:"center",flexShrink:0}}
+      <View ref={control} style={{minHeight:target,minWidth:target,justifyContent:"center",alignItems:"center",flexShrink:0}}
         {...{className:joinClasses(styled&&"rounded-control has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-focus")}}>
         {Platform.OS==="web"&&!disabled?<WebToggleTarget onPress={toggle}/>:null}
         <Host matchContents colorScheme={colorScheme} seedColor={color} ignoreSafeArea="all"

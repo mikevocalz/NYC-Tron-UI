@@ -44,12 +44,12 @@ export function EditorInspectorScreen({ model }: { model: ReferenceModel }) {
         <View style={{ minHeight: 570, overflow: "hidden" }} {...{ className: "rounded-sm border border-border bg-surface-raised" }}>
           <InspectorPanel testID="reference-inspector" scope="reference-cover" selection={{ kind: "single", title: "Cover properties", detail: "Live preview · local session" }}
             query={state.inspectorQuery} onQueryChange={inspectorQuery => model.store.setState({ inspectorQuery })}>
-            <InspectorSection title="Typography" expanded={state.typographyExpanded}
-              onExpandedChange={typographyExpanded => model.store.setState({ typographyExpanded })}>
+            <InspectorSection label="Typography" open={state.typographyExpanded}
+              onOpenChange={typographyExpanded => model.store.setState({ typographyExpanded })}>
               <PropertyRow label="Headline" stackBelow={600}>
                 {({ disabled }) => <TextField id="reference-headline" testID="reference-headline" label="Cover headline" value={state.document.headline} maxLength={100}
                   returnKeyType="done" submitBehavior="blurAndSubmit"
-                  editable={!disabled} onChangeText={headline => model.editDocument({ headline })} errorText={state.documentError} />}
+                  editable={!disabled} onChangeText={headline => model.editDocument({ headline })} error={state.documentError} />}
               </PropertyRow>
               <PropertyRow label="Supporting text" keywords={["subtitle"]} stackBelow={600}>
                 {({ disabled }) => <TextField id="reference-subtitle" label="Cover subtitle" value={state.document.subtitle}

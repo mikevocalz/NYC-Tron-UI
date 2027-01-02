@@ -17,6 +17,7 @@ import {
   clickable, defaultMinSize, fillMaxWidth, semantics, testID as composeTestID, weight,
 } from "@expo/ui/jetpack-compose/modifiers";
 import { joinClasses } from "../styles.ts";
+import { useTargetSize } from "../theme/theme-context.ts";
 import { Checkbox as KitCheckbox } from "./Checkbox.kit.tsx";
 import { checkboxDescription, keepsFocusAfterSwap, nextCheckedState, requireName, toggleableState } from "./toggle-model.ts";
 import type { CheckboxProps } from "./Checkbox.types.ts";
@@ -80,6 +81,7 @@ function NativeCheckbox({
   className,rowClassName,labelClassName,descriptionClassName,errorClassName,unstyled=false,testID,
   accessibilityLabel,accessibilityHint,
 }:CheckboxProps){
+  const target=useTargetSize();
   const name=requireName("Checkbox",label,accessibilityLabel);
   const styled=!unstyled;
   const toggle=()=>{if(!disabled)onCheckedChange(nextCheckedState(checked));};
@@ -94,12 +96,12 @@ function NativeCheckbox({
   if(android){
     // Every state on one TriStateCheckbox: the universal Checkbox has no mixed state.
     return (
-      <View ref={ref} style={[{minHeight:44,minWidth:44},style]} {...{className:joinClasses(styled&&"gap-1",className)}}>
+      <View ref={ref} style={[{minHeight:target,minWidth:target},style]} {...{className:joinClasses(styled&&"gap-1",className)}}>
         <Host colorScheme={colorScheme} seedColor={color} layoutDirection={direction}
           matchContents={label||description?{vertical:true}:true} style={label||description?{width:"100%"}:undefined}>
           <Row verticalAlignment="center" horizontalArrangement={{spacedBy:12}}
             modifiers={[
-              ...(label||description?[fillMaxWidth()]:[]),defaultMinSize({minWidth:48,minHeight:48}),
+              ...(label||description?[fillMaxWidth()]:[]),defaultMinSize({minWidth:Math.max(48,target),minHeight:Math.max(48,target)}),
               clickable(toggle),
               semantics({contentDescription:checkboxDescription({name,description,error,checked})}),
               ...(testID?[composeTestID(testID)]:[]),
@@ -120,13 +122,13 @@ function NativeCheckbox({
   }
 
   // iOS (Android returned the tri-state row above).
-  const modifiers=[frame({minHeight:44}),labelsHidden(),swiftUIAccessibilityLabel(name),
+  const modifiers=[frame({minHeight:target}),labelsHidden(),swiftUIAccessibilityLabel(name),
     ...(hint?[swiftUIAccessibilityHint(hint)]:[])];
   return (
     <View ref={ref} style={style} {...{className:joinClasses(styled&&"gap-1",className)}}>
       <View style={{flexDirection:"row",alignItems:"flex-start"}}
         {...{className:joinClasses("flex-row items-start",styled&&"gap-3",rowClassName)}}>
-        <View style={{minHeight:44,minWidth:44,justifyContent:"center",alignItems:"center",flexShrink:0}}>
+        <View style={{minHeight:target,minWidth:target,justifyContent:"center",alignItems:"center",flexShrink:0}}>
           <Host matchContents colorScheme={colorScheme} seedColor={color} layoutDirection={direction}>
             <UniversalCheckbox value={checked===true} disabled={disabled} testID={testID} modifiers={modifiers}
               onValueChange={next=>{if(!disabled&&next!==(checked===true))onCheckedChange(next);}}/>
@@ -134,7 +136,7 @@ function NativeCheckbox({
         </View>
         {label||description ? (
           <Pressable accessible={false} importantForAccessibility="no-hide-descendants" accessibilityElementsHidden
-            disabled={disabled} onPress={toggle} style={{flexShrink:1,minHeight:44,justifyContent:"center"}}
+            disabled={disabled} onPress={toggle} style={{flexShrink:1,minHeight:target,justifyContent:"center"}}
             {...{className:joinClasses("min-w-0 flex-1",styled&&"gap-0.5 py-2.5",disabled&&"opacity-50")}}>
             {label ? <Text {...{className:joinClasses(styled&&"text-base leading-6 text-text",labelClassName)}}>{label}</Text> : null}
             {description ? <Text

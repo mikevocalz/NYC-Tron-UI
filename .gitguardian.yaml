@@ -1,0 +1,9 @@
+# GitGuardian configuration (https://docs.gitguardian.com/ggshield-docs/reference/gitguardian-yaml).
+version: 2
+secret:
+  # The archived iOS evidence once held a per-run process marker
+  # (Date.now() + Math.random()); it now reads archived-process-marker-ios-2.
+  # The match below is the SHA-256 of that marker, so the value itself is not in the tree.
+  ignored_matches:
+    - name: archived iOS evidence process token (older commits)
+      match: 3954d4a9e09ce8f1d73b7205b65049c43106fa25e1ee2b3c0ada8de0b827aa72

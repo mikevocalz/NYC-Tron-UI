@@ -1,4 +1,4 @@
-import { themeCssVariables, validateTheme, type TronTheme } from "../theme.ts";
+import { themeCssVariables, TRON_CONNECTED_MS, TRON_EASING, validateTheme, type TronTheme } from "../theme.ts";
 
 /**
  * NYC-Tron's optional default theme: neutral light and dark values that
@@ -12,7 +12,8 @@ import { themeCssVariables, validateTheme, type TronTheme } from "../theme.ts";
  * are at least 4.5:1; border and focus are at least 3:1 against both
  * surfaces. The colors are the reference values in docs/THEME_TOKENS.md
  * with a darker light border and a lighter dark border, so a bordered input
- * meets WCAG 1.4.11 on its own.
+ * meets WCAG 1.4.11 on its own. `canvas` is black in both appearances,
+ * because photos read best on black; `scrim` is 60 % black.
  */
 export const tronLightTheme:TronTheme=validateTheme({
   colors:{
@@ -21,9 +22,10 @@ export const tronLightTheme:TronTheme=validateTheme({
     border:"#7a8799",text:"#15181d",textMuted:"#5a626e",
     danger:"#b42318",onDanger:"#ffffff",accent:"#1f7a6d",
     info:"#1d5fa8",success:"#1e7a3c",focus:"#1f5fd1",
+    canvas:"#000000",scrim:"rgba(0, 0, 0, 0.6)",
   },
   shape:{controlRadius:8,cardRadius:12,borderWidth:1},
-  density:"comfortable",motion:{fastMs:120,standardMs:240},
+  density:"comfortable",motion:{fastMs:120,standardMs:240,connectedMs:TRON_CONNECTED_MS,easing:TRON_EASING},
 });
 
 /** Dark counterpart of {@linkcode tronLightTheme}; same shape, density and motion. */
@@ -34,9 +36,10 @@ export const tronDarkTheme:TronTheme=validateTheme({
     border:"#6b7584",text:"#e8ebf0",textMuted:"#a3abb7",
     danger:"#ff8a80",onDanger:"#2b0703",accent:"#5fd0bf",
     info:"#8ab8ff",success:"#6fd08c",focus:"#7aa7ff",
+    canvas:"#000000",scrim:"rgba(0, 0, 0, 0.6)",
   },
   shape:{controlRadius:8,cardRadius:12,borderWidth:1},
-  density:"comfortable",motion:{fastMs:120,standardMs:240},
+  density:"comfortable",motion:{fastMs:120,standardMs:240,connectedMs:TRON_CONNECTED_MS,easing:TRON_EASING},
 });
 
 const block=(indent:string,vars:Readonly<Record<string,string>>)=>

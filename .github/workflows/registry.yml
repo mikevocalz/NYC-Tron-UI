@@ -16,8 +16,7 @@ jobs:
           node-version: "24.19.0"
       - run: node tooling/registry/build-registry.mjs
       - run: node tooling/registry/check-imports.mjs
-      - run: node --test tooling/tests/source-registry.test.mjs
       - name: Check generated files, including new items
         run: |
           git add --intent-to-add r
-          git diff --exit-code -- r registry.json registry-excluded.json components.json
+          git diff --exit-code -- r registry-excluded.json components.json

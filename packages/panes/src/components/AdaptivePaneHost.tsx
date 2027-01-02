@@ -13,7 +13,10 @@ import {
 import { createStore, type StoreApi } from "zustand/vanilla";
 import { useStore } from "zustand";
 import {
+  DEFAULT_PANE_HOST_LABELS,
+  describePaneLayout,
   resolvePanePlan,
+  type PaneHostLabels,
   type PanePlanInput,
   type PanePlan,
 } from "@nyc-tron/core/pane-plan";
@@ -68,6 +71,8 @@ export interface AdaptivePaneHostProps extends Omit<ViewProps, "children"> {
   readonly masterClassName?: string;
   readonly detailClassName?: string;
   readonly inspectorClassName?: string;
+  /** Pane names read by screen readers and the close buttons. The app supplies translations. */
+  readonly labels?: Partial<PaneHostLabels>;
   readonly onPlanChange?: (plan: PanePlan) => void;
 }
 
@@ -106,11 +111,13 @@ export function AdaptivePaneHost({
   masterClassName,
   detailClassName,
   inspectorClassName,
+  labels: labelsProp,
   onPlanChange,
   onLayout,
   style,
   ...rest
 }: AdaptivePaneHostProps) {
+  const labels = { ...DEFAULT_PANE_HOST_LABELS, ...labelsProp };
   const sizeStore = useRef<StoreApi<Size> | null>(null);
   if (!sizeStore.current)
     sizeStore.current = createStore<Size>(() => ({ width: 0, height: 0 }));
@@ -182,26 +189,33 @@ export function AdaptivePaneHost({
     onLayout?.(event);
   };
 
+  // Visibility, covering, modality and dismissal follow the rules shared with
+  // the nitro-ui host (@nyc-tron/core/pane-plan describePaneLayout). A compact
+  // master overlay or an inspector sheet (or an overlay inspector at least as
+  // wide as the detail pane) covers the detail pane, so screen readers must
+  // not reach the content behind it.
+  const layout = plan
+    ? describePaneLayout(plan, {
+        hasInspector: Boolean(inspector),
+        canDismissMaster: Boolean(onDismissMaster),
+        canDismissInspector: Boolean(onDismissInspector),
+        isRTL,
+      })
+    : null;
+  // compactPrimary shows the master in the detail frame on single-pane plans.
   const primaryOnly =
     compactPrimary && (!plan || plan.arrangement === "single");
-  const masterVisible =
-    primaryOnly || Boolean(plan && plan.master.placement !== "hidden");
-  const inspectorVisible = Boolean(
-    plan && inspector && plan.inspector.placement !== "closed",
-  );
+  const masterVisible = primaryOnly || Boolean(layout?.master.visible);
+  const inspectorVisible = Boolean(layout?.inspector.visible);
   const isMasterOverlay = plan?.master.placement === "overlay";
-  const isInspectorSheet =
-    inspectorVisible && plan?.inspector.placement === "contained-sheet";
-  const isInspectorModal =
-    inspectorVisible && (isInspectorSheet || isMasterOverlay);
-  // A compact master overlay or a full-width inspector sheet covers the
-  // detail pane, so screen readers must not reach the content behind it.
-  const detailCovered = isMasterOverlay || isInspectorSheet;
-  const dismissTop = inspectorVisible
-    ? onDismissInspector
-    : isMasterOverlay
-      ? onDismissMaster
-      : undefined;
+  const isInspectorModal = Boolean(layout?.inspector.modal);
+  const detailCovered = Boolean(layout?.detail.covered);
+  const dismissTop =
+    layout?.dismissTarget === "inspector"
+      ? onDismissInspector
+      : layout?.dismissTarget === "master"
+        ? onDismissMaster
+        : undefined;
   const dismissRef = useRef(dismissTop);
   dismissRef.current = dismissTop;
   const backActive = Boolean(dismissTop);
@@ -266,7 +280,7 @@ export function AdaptivePaneHost({
       {...{
         className: css(
           "overflow-hidden",
-          label === "Master pane" && presentation?.primaryBackground === "none"
+          rank === 3 && presentation?.primaryBackground === "none"
             ? ""
             : "bg-surface-raised",
           classes,
@@ -339,7 +353,7 @@ export function AdaptivePaneHost({
     >
       {content(
         detail,
-        "Detail pane",
+        labels.detail,
         detailClassName,
         plan
           ? rectStyle(plan.detail.rect)
@@ -351,7 +365,7 @@ export function AdaptivePaneHost({
       {isMasterOverlay && plan ? (
         <Pressable
           accessibilityRole="button"
-          accessibilityLabel="Close master pane"
+          accessibilityLabel={labels.closeMaster}
           accessible={false}
           accessibilityElementsHidden
           importantForAccessibility="no-hide-descendants"
@@ -366,7 +380,7 @@ export function AdaptivePaneHost({
       ) : null}
       {content(
         master,
-        "Master pane",
+        labels.master,
         masterClassName,
         plan
           ? rectStyle(primaryOnly ? plan.detail.rect : plan.master.rect)
@@ -376,13 +390,13 @@ export function AdaptivePaneHost({
         !masterVisible || isInspectorModal,
         isMasterOverlay && !isInspectorModal,
         isMasterOverlay ? onDismissMaster : undefined,
-        "Close master pane",
+        labels.closeMaster,
         isRTL ? "left" : "right",
       )}
       {inspector
         ? content(
             inspector,
-            "Inspector pane",
+            labels.inspector,
             inspectorClassName,
             plan ? rectStyle(plan.inspector.rect) : { display: "none" },
             inspectorVisible,
@@ -390,7 +404,7 @@ export function AdaptivePaneHost({
             !inspectorVisible,
             isInspectorModal,
             onDismissInspector,
-            "Close inspector",
+            labels.closeInspector,
             plan?.inspector.edge,
           )
         : null}

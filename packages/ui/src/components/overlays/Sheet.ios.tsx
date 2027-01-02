@@ -5,6 +5,7 @@ import {useWindowDimensions} from "react-native";
 import {useLocalStore} from "../useLocalStore.ts";
 import {SheetSurface,useSheet,useSheetPresentation} from "./Sheet.shared.tsx";
 import {SHEET_HEADER_MIN,SHEET_TARGET_SIZE,sheetSnapHeight} from "./sheet-model.ts";
+import {useTargetSize} from "../theme/theme-context.ts";
 import type {SheetProps} from "./Sheet.types.ts";
 
 const sameDetent=(a:PresentationDetent,b:PresentationDetent)=>{
@@ -16,6 +17,7 @@ const sameDetent=(a:PresentationDetent,b:PresentationDetent)=>{
 export function Sheet(props:SheetProps){
   const {visible,snaps,index,commands,dismissSystem}=useSheet(props);
   const dismissible=props.dismissible??true;
+  const targetSize=Math.max(SHEET_TARGET_SIZE,useTargetSize());
   const presence=useSheetPresentation(visible);
   const {width,height}=useWindowDimensions();
   // A presented RN root can report its intrinsic height even when SwiftUI
@@ -24,7 +26,7 @@ export function Sheet(props:SheetProps){
   const [viewport,viewportStore]=useLocalStore<null|{generation:number;width:number;height:number}>(()=>null);
   const {generation}=presence;
   const measured=viewport?.generation===generation?viewport:null;
-  const [headerHeight,headerStore]=useLocalStore(()=>SHEET_HEADER_MIN);
+  const [headerHeight,headerStore]=useLocalStore(()=>SHEET_HEADER_MIN-SHEET_TARGET_SIZE+targetSize);
   const detents=snaps?.map(point=>point==="half"?"medium":point==="full"?"large"
     :sheetSnapHeight(point,height)<headerHeight?{height:headerHeight}:point);
   const surface=snaps?{...props,style:[props.style,{
@@ -59,7 +61,7 @@ export function Sheet(props:SheetProps){
         ]}>
           <RNHostView matchContents={detents?false:{vertical:true}}>
             <SheetSurface props={surface} onClose={commands.dismiss} fill={!!detents}
-              onHeaderLayout={event=>headerStore.set(Math.max(SHEET_TARGET_SIZE,event.nativeEvent.layout.height))}/>
+              onHeaderLayout={event=>headerStore.set(Math.max(targetSize,event.nativeEvent.layout.height))}/>
           </RNHostView>
         </Group>
       </BottomSheet>

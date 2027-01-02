@@ -120,7 +120,7 @@ function checkedConsumer(consumer) {
   const reviewed = readFileSync(new URL('./expo59-ui-fixture.tsx', import.meta.url));
   assert.deepEqual(fixture, reviewed, 'The installed consumer fixture must match the reviewed source');
   return { candidate, fixtureSha256: sha256(fixture), runnerSha256: sha256(readFileSync(new URL(import.meta.url))),
-    version: '59.0.0', directLeaves, modes: MODES,
+    version: '59.0.4', directLeaves, modes: MODES,
     scope: 'Direct Expo UI-backed leaves are mounted in both modes. The UI root does not export these leaves. No adapter packages are installed.' };
 }
 

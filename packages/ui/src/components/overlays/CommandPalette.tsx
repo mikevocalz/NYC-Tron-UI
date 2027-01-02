@@ -110,7 +110,8 @@ export function CommandPalette({scope="command-palette",revision=0,open,onOpenCh
     <TextField id={listId+"-search"} label={label} ref={field} value={query} maxLength={2048} autoFocus
       placeholder={placeholder} autoCorrect={false} autoCapitalize="none"
       returnKeyType="go" submitBehavior="submit"
-      // RN web reads only blurOnSubmit; without it Enter blurs the field and focus leaves the palette.
+      // React Native Web before 0.22 reads only blurOnSubmit; without it Enter blurs the field and focus
+      // leaves the palette. 0.22 reads submitBehavior and ignores blurOnSubmit.
       {...{blurOnSubmit:false}}
       role="combobox" aria-expanded aria-controls={listId}
       {...{"aria-activedescendant":activeId?optionId(activeId):undefined,"aria-autocomplete":"list"}}

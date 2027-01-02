@@ -95,7 +95,7 @@
     "@nyc-tron/core": "workspace:^",
     "@nyc-tron/ui": "workspace:^",
     "nitro-core": "1.0.0-nightly.145.g8bde43445887",
-    "nitro-ui-renderer": "0.3.0",
+    "nitro-ui-renderer": "0.7.0",
     "react": "19.3.0"
   },
   "peerDependenciesMeta": {
@@ -106,12 +106,12 @@
   "devDependencies": {
     "@nyc-tron/core": "workspace:*",
     "@nyc-tron/ui": "workspace:*",
-    "@types/react": "~19.3.0",
+    "@types/react": "~19.3.4",
     "nitro-core": "1.0.0-nightly.145.g8bde43445887",
     "nitrogen": "1.0.0-nightly.145.g8bde43445887",
-    "nitro-ui-renderer": "0.3.0",
-    "nitro-ui-runtime": "0.3.0",
+    "nitro-ui-renderer": "0.7.0",
+    "nitro-ui-runtime": "0.7.0",
     "react": "19.3.0",
-    "typescript": "7.0.2"
+    "typescript": "7.1.2"
   }
 }

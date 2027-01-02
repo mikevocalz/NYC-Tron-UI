@@ -352,6 +352,7 @@
     },
     "./components/feedback/Spinner": {
       "types": "./dist/components/feedback/Spinner.web.d.ts",
+      "marathon": "./dist/components/feedback/Spinner.kit.js",
       "qnx": "./dist/components/feedback/Spinner.kit.js",
       "browser": "./dist/components/feedback/Spinner.web.js",
       "react-native": "./dist/components/feedback/Spinner.native.js",
@@ -359,6 +360,7 @@
     },
     "./components/feedback/ProgressBar": {
       "types": "./dist/components/feedback/ProgressBar.web.d.ts",
+      "marathon": "./dist/components/feedback/ProgressBar.kit.js",
       "qnx": "./dist/components/feedback/ProgressBar.kit.js",
       "browser": "./dist/components/feedback/ProgressBar.web.js",
       "react-native": "./dist/components/feedback/ProgressBar.native.js",
@@ -366,6 +368,7 @@
     },
     "./components/feedback/Toast": {
       "types": "./dist/components/feedback/Toast.web.d.ts",
+      "marathon": "./dist/components/feedback/Toast.kit.js",
       "qnx": "./dist/components/feedback/Toast.kit.js",
       "browser": "./dist/components/feedback/Toast.web.js",
       "react-native": "./dist/components/feedback/Toast.native.js",
@@ -389,6 +392,7 @@
     },
     "./components/forms/OptionPicker": {
       "types": "./dist/components/forms/OptionPicker.web.d.ts",
+      "marathon": "./dist/components/forms/OptionPicker.kit.js",
       "qnx": "./dist/components/forms/OptionPicker.kit.js",
       "browser": "./dist/components/forms/OptionPicker.web.js",
       "react-native": "./dist/components/forms/OptionPicker.native.js",
@@ -416,6 +420,7 @@
     },
     "./components/forms/Radio": {
       "types": "./dist/components/forms/Radio.web.d.ts",
+      "marathon": "./dist/components/forms/Radio.kit.js",
       "qnx": "./dist/components/forms/Radio.kit.js",
       "browser": "./dist/components/forms/Radio.web.js",
       "react-native": "./dist/components/forms/Radio.native.js",
@@ -431,6 +436,7 @@
     },
     "./components/overlays/Lightbox": {
       "types": "./dist/components/overlays/Lightbox.web.d.ts",
+      "marathon": "./dist/components/overlays/Lightbox.web.js",
       "qnx": "./dist/components/overlays/Lightbox.web.js",
       "browser": "./dist/components/overlays/Lightbox.web.js",
       "react-native": "./dist/components/overlays/Lightbox.native.js",
@@ -438,6 +444,7 @@
     },
     "./components/overlays/Dialog": {
       "types": "./dist/components/overlays/Dialog.web.d.ts",
+      "marathon": "./dist/components/overlays/Dialog.web.js",
       "qnx": "./dist/components/overlays/Dialog.web.js",
       "browser": "./dist/components/overlays/Dialog.web.js",
       "react-native": "./dist/components/overlays/Dialog.native.js",
@@ -445,6 +452,7 @@
     },
     "./components/overlays/Sheet": {
       "types": "./dist/components/overlays/Sheet.d.ts",
+      "marathon": "./dist/components/overlays/Sheet.qnx.js",
       "qnx": "./dist/components/overlays/Sheet.qnx.js",
       "browser": "./dist/components/overlays/Sheet.js",
       "react-native": "./dist/components/overlays/Sheet.native.js",
@@ -452,6 +460,7 @@
     },
     "./components/overlays/AlertDialog": {
       "types": "./dist/components/overlays/AlertDialog.web.d.ts",
+      "marathon": "./dist/components/overlays/AlertDialog.web.js",
       "qnx": "./dist/components/overlays/AlertDialog.web.js",
       "browser": "./dist/components/overlays/AlertDialog.web.js",
       "react-native": "./dist/components/overlays/AlertDialog.native.js",
@@ -486,6 +495,11 @@
       "types": "./dist/components/shell/ContextMenu.d.ts",
       "react-native": "./dist/components/shell/ContextMenu.js",
       "default": "./dist/components/shell/ContextMenu.js"
+    },
+    "./components/shell/FocusScope": {
+      "types": "./dist/components/shell/FocusScope.d.ts",
+      "react-native": "./dist/components/shell/FocusScope.js",
+      "default": "./dist/components/shell/FocusScope.js"
     },
     "./components/shell/PresetGallery": {
       "types": "./dist/components/shell/PresetGallery.d.ts",
@@ -564,6 +578,7 @@
     },
     "./components/gestures/GestureHandlerDrag": {
       "types": "./dist/components/gestures/GestureHandlerDrag.d.ts",
+      "marathon": "./dist/components/gestures/GestureHandlerDrag.kit.js",
       "qnx": "./dist/components/gestures/GestureHandlerDrag.kit.js",
       "react-native": "./dist/components/gestures/GestureHandlerDrag.js",
       "default": "./dist/components/gestures/GestureHandlerDrag.js"
@@ -606,6 +621,7 @@
     },
     "./components/files/DropZone": {
       "types": "./dist/components/files/DropZone.web.d.ts",
+      "marathon": "./dist/components/files/DropZone.qnx.js",
       "qnx": "./dist/components/files/DropZone.qnx.js",
       "browser": "./dist/components/files/DropZone.web.js",
       "react-native": "./dist/components/files/DropZone.native.js",
@@ -759,6 +775,11 @@
       "react-native": "./dist/components/shell/progress-model.js",
       "default": "./dist/components/shell/progress-model.js"
     },
+    "./components/shell/job-feedback-model": {
+      "types": "./dist/components/shell/job-feedback-model.d.ts",
+      "react-native": "./dist/components/shell/job-feedback-model.js",
+      "default": "./dist/components/shell/job-feedback-model.js"
+    },
     "./components/shell/NumericScrubField": {
       "types": "./dist/components/shell/NumericScrubField.d.ts",
       "react-native": "./dist/components/shell/NumericScrubField.js",
@@ -830,6 +851,11 @@
       "react-native": "./dist/components/forms/CalendarMonthGrid.js",
       "default": "./dist/components/forms/CalendarMonthGrid.js"
     },
+    "./components/forms/civil-date": {
+      "types": "./dist/components/forms/civil-date.d.ts",
+      "react-native": "./dist/components/forms/civil-date.js",
+      "default": "./dist/components/forms/civil-date.js"
+    },
     "./components/layout/Collapsible": {
       "types": "./dist/components/layout/Collapsible.d.ts",
       "react-native": "./dist/components/layout/Collapsible.js",
@@ -870,11 +896,15 @@
     },
     "./components/content/Image": {
       "types": "./dist/components/content/Image.d.ts",
+      "marathon": "./dist/components/content/Image.qnx.js",
+      "qnx": "./dist/components/content/Image.qnx.js",
       "react-native": "./dist/components/content/Image.js",
       "default": "./dist/components/content/Image.js"
     },
     "./components/content/Photo": {
       "types": "./dist/components/content/Photo.d.ts",
+      "marathon": "./dist/components/content/Photo.qnx.js",
+      "qnx": "./dist/components/content/Photo.qnx.js",
       "react-native": "./dist/components/content/Photo.js",
       "default": "./dist/components/content/Photo.js"
     },
@@ -900,6 +930,14 @@
       "browser": "./dist/components/forms/app-form.web.js",
       "react-native": "./dist/components/forms/app-form.native.js",
       "default": "./dist/components/forms/app-form.web.js"
+    },
+    "./components/data/Scheduler": {
+      "types": "./dist/components/data/Scheduler.web.d.ts",
+      "qnx": "./dist/components/data/Scheduler.web.js",
+      "marathon": "./dist/components/data/Scheduler.web.js",
+      "browser": "./dist/components/data/Scheduler.web.js",
+      "react-native": "./dist/components/data/Scheduler.native.js",
+      "default": "./dist/components/data/Scheduler.web.js"
     }
   },
   "scripts": {
@@ -918,10 +956,17 @@
     "react-native-gesture-handler": ">=3.3.0 <4",
     "uniwind": ">=1.12.2 <2",
     "zustand": "^5.0.0",
-    "@tanstack/react-form": "^1.33.6"
+    "@tanstack/react-form": "^1.33.6",
+    "solito": "^5.0.0",
+    "expo-image": "^59.0.0",
+    "next": "^16.5.3",
+    "react-native-reanimated": ">=4.0.0 <5",
+    "react-native-worklets": ">=0.5.0 <1"
   },
   "peerDependenciesMeta": {
-    "@nyc-tron/native-navigation": { "optional": true },
+    "@nyc-tron/native-navigation": {
+      "optional": true
+    },
     "@nyc-tron/core": {
       "optional": true
     },
@@ -945,26 +990,44 @@
     },
     "@tanstack/react-form": {
       "optional": true
+    },
+    "solito": {
+      "optional": true
+    },
+    "expo-image": {
+      "optional": true
+    },
+    "next": {
+      "optional": true
+    },
+    "react-native-reanimated": {
+      "optional": true
+    },
+    "react-native-worklets": {
+      "optional": true
     }
   },
   "devDependencies": {
-    "@expo/ui": "59.0.0",
+    "@expo/ui": "59.0.4",
     "@nyc-tron/core": "workspace:*",
     "@tanstack/react-table": "9.3.1",
-    "@types/react": "~19.3.0",
+    "@types/react": "~19.3.4",
     "@typescript/typescript6": "6.0.2",
-    "expo": "59.0.0",
+    "expo": "59.0.5",
     "expo-drag-drop-content-view": "0.9.2",
-    "expo-linear-gradient": "59.0.0",
     "react": "19.3.0",
     "react-dom": "19.3.0",
     "react-native": "0.89.1",
-    "react-native-gesture-handler": "3.5.0",
-    "react-native-skia": "3.10.1",
-    "typescript": "7.0.2",
-    "uniwind": "1.13.2",
+    "react-native-gesture-handler": "3.5.1",
+    "typescript": "7.1.2",
+    "uniwind": "1.14.1",
     "zustand": "5.1.0",
-    "@tanstack/react-form": "1.33.6"
+    "@tanstack/react-form": "1.33.6",
+    "solito": "5.0.0",
+    "expo-image": "59.0.4",
+    "next": "16.5.3",
+    "react-native-reanimated": "4.8.1",
+    "react-native-worklets": "0.14.2"
   },
   "main": "./dist/index.js",
   "types": "./dist/index.d.ts",

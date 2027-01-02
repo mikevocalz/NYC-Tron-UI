@@ -1,5 +1,8 @@
 import assert from "node:assert/strict";
+import { readdirSync } from "node:fs";
 import { test } from "node:test";
+import { join } from "node:path";
+import { fileURLToPath } from "node:url";
 import { discoverTests } from "../test-files.mjs";
 
 const files = discoverTests();
@@ -13,9 +16,24 @@ test("discovery lists every package test directory, not a hand-kept subset", () 
     "packages/windows-fluent/rnw-fabric/tests/fabric-source.test.mjs",
     "packages/ui/tests/render/screen-reader-audit.render.test.mjs",
     "packages/icons/tests/ownership.test.js",
+    "packages/expo-controls/tests/date-range-model.test.mjs",
+    "tooling/v2/nitro/tests/nitro-runtime-lock.test.mjs",
   ]) {
     assert.ok(files.includes(expected), "missing " + expected);
   }
+});
+
+test("no package keeps a test under src/, where discovery never looks", () => {
+  const stray = [];
+  const walk = (dir, inSrc) => {
+    for (const entry of readdirSync(dir, { withFileTypes: true })) {
+      if (entry.name === "node_modules") continue;
+      if (entry.isDirectory()) walk(join(dir, entry.name), inSrc || entry.name === "src");
+      else if (inSrc && /\.test\.(mjs|js)$/.test(entry.name)) stray.push(join(dir, entry.name));
+    }
+  };
+  walk(fileURLToPath(new URL("../../packages/", import.meta.url)), false);
+  assert.deepEqual(stray, []);
 });
 
 test("discovery skips Playwright browser suites and fixtures", () => {

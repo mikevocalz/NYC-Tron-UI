@@ -5,10 +5,10 @@
   "scripts": {"test": "playwright test"},
   "dependencies": {
     "esbuild": "0.28.2",
-    "playwright": "1.62.1",
+    "playwright": "1.66.1",
     "react": "19.3.0",
     "react-dom": "19.3.0",
-    "react-native-web": "0.21.4",
+    "react-native-web": "0.22.0",
     "zustand": "5.1.0"
   }
 }

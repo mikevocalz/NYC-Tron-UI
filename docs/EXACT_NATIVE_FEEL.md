@@ -62,7 +62,7 @@ Use current container coordinates, actual reported folds, safe areas and keyboar
 geometry. The [pinned foldable skill](../AGENTS.md) defines multi-hinge, book,
 tabletop and lifecycle handling. Keep known device capability separate from
 changing window size. Availability and native validation remain recorded in
-[Support](SUPPORT.md) and [Readiness](ROSTER.md).
+[Support](SUPPORT.md) and [v1 readiness record](ROSTER.md).
 
 ## What to learn from the source
 

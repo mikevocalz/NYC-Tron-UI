@@ -13,6 +13,33 @@ name: Dismiss native text keyboard
           id: "delete"
       - tapOn:
           id: "Done"
+      # XCTest can report a tap even when UIKit cancels the touch. On
+      # Settings, Done also submits, so never tap again after a save.
+      - runFlow:
+          when:
+            visible:
+              id: "reference-workspace-name"
+          commands:
+            - waitForAnimationToEnd:
+                timeout: 10000
+            - runFlow:
+                when:
+                  visible:
+                    id: "Done"
+                commands:
+                  - assertVisible:
+                      id: "delete"
+                  - assertVisible:
+                      id: "reference-workspace-name"
+                      text: "Native UI workspace"
+                  - assertVisible:
+                      id: "reference-workspace-title"
+                  - assertNotVisible:
+                      id: "reference-workspace-title"
+                      text: "Native UI workspace"
+                  - takeScreenshot: settings-keyboard-still-open
+                  - tapOn:
+                      id: "Done"
       - assertNotVisible:
           id: "delete"
       - assertNotVisible:

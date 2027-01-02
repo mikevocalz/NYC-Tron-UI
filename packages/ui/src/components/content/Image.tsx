@@ -1,7 +1,8 @@
-import type { ReactNode } from "react";
-import { Image as NativeImage, View, useColorScheme, type ImageResizeMode, type ImageSourcePropType, type StyleProp, type ViewStyle } from "react-native";
-import { useLocalStore } from "../useLocalStore.ts";
-import { joinClasses } from "../styles.ts";
+"use client";
+import { SolitoImage } from "solito/image";
+import type { ComponentProps, ReactNode } from "react";
+import type { ImageResizeMode, StyleProp, ViewStyle } from "react-native";
+import { ImageFrame, NativePicture, pictureSrc, type PictureProps } from "./Image.shared.tsx";
 
 export type ContentImageSource = string | number | { readonly src:string; readonly width:number; readonly height:number };
 
@@ -23,35 +24,20 @@ export interface ImageProps {
   testID?:string;
 }
 
-function resolveSource(value:ContentImageSource):ImageSourcePropType {
-  if(typeof value==="number") return value;
-  return typeof value==="string"?{uri:value}:{uri:value.src,width:value.width,height:value.height};
-}
-
-function ImageLayers({source,placeholder,fallback,fit}:{source:ContentImageSource;placeholder?:ContentImageSource;fallback?:ReactNode;fit:ImageResizeMode}){
-  const [state,store]=useLocalStore<"loading"|"ready"|"failed">(()=>"loading");
-  const fill={position:"absolute" as const,width:"100%" as const,height:"100%" as const};
-  const decorative={accessible:false,accessibilityElementsHidden:true,importantForAccessibility:"no-hide-descendants" as const,"aria-hidden":true};
-  return <View {...decorative} style={{width:"100%",height:"100%",alignItems:"center",justifyContent:"center"}}>
-    {state!=="ready"&&placeholder?<NativeImage source={resolveSource(placeholder)} resizeMode={fit} style={fill} accessible={false}/>:null}
-    {state==="failed"?fallback:<NativeImage source={resolveSource(source)} resizeMode={fit} style={fill} accessible={false}
-      onLoad={()=>store.set("ready")} onError={()=>store.set("failed")}/>}
-  </View>;
+function Picture(props:PictureProps){
+  const {source,fit,onLoad,onError}=props;
+  // Solito 5 rejects repeat. Preserve RN's tiling for that mode only.
+  if(fit==="repeat")return <NativePicture {...props}/>;
+  // Metro asset IDs are numbers. Solito passes them through to expo-image
+  // even though its shared src declaration uses Next's web type.
+  return <SolitoImage src={pictureSrc(source) as ComponentProps<typeof SolitoImage>["src"]}
+    alt="" fill unoptimized {...(fit==="none"?{contentFit:"none" as const}:{resizeMode:fit})}
+    onLoadingComplete={onLoad} onError={onError}/>;
 }
 
 /** Theme-aware content image with one accessible name and stable layout during loading. */
-export function Image({source,alt,darkSource,scheme,fit="cover",aspectRatio,placeholder,fallback,rounded=true,className,style,testID}:ImageProps){
-  const systemScheme=useColorScheme();
-  const chosen=(scheme??systemScheme)==="dark"&&darkSource!==undefined?darkSource:source;
-  const ratio=aspectRatio??(typeof chosen==="object"?chosen.width/chosen.height:undefined);
-  if(ratio!==undefined&&(!Number.isFinite(ratio)||ratio<=0))throw new RangeError("Image aspectRatio must be positive and finite");
-  const hidden=alt.trim().length===0;
-  const key=typeof chosen==="object"?chosen.src:chosen;
-  return <View testID={testID} accessible={!hidden} accessibilityRole={hidden?undefined:"image"}
-    accessibilityLabel={hidden?undefined:alt} aria-hidden={hidden||undefined} accessibilityElementsHidden={hidden}
-    importantForAccessibility={hidden?"no-hide-descendants":undefined}
-    style={[ratio===undefined?undefined:{aspectRatio:ratio},style]}
-    {...{className:joinClasses("relative overflow-hidden bg-surface-sunken",rounded&&"rounded-control",className)}}>
-    <ImageLayers key={key} source={chosen} placeholder={placeholder} fallback={fallback} fit={fit}/>
-  </View>;
+export function Image({source,alt,darkSource,scheme,fit,aspectRatio,placeholder,fallback,rounded,className,style,testID}:ImageProps){
+  return <ImageFrame Picture={Picture} source={source} alt={alt} darkSource={darkSource} scheme={scheme} fit={fit}
+    aspectRatio={aspectRatio} placeholder={placeholder} fallback={fallback} rounded={rounded}
+    className={className} style={style} testID={testID}/>;
 }

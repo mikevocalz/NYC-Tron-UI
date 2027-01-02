@@ -35,7 +35,8 @@ test("OTP fields preserve zeroes, normalize a full browser paste, and expose one
   await expect(otp).toHaveAccessibleDescription("Use all six digits");
   await page.evaluate(()=>navigator.clipboard.writeText("０１-２３ 456"));
   await otp.focus();
-  await page.keyboard.press("Control+V");
+  // ControlOrMeta is Meta on macOS and Control elsewhere, so the paste lands on every host.
+  await page.keyboard.press("ControlOrMeta+V");
   await expect(otp).toHaveValue("012345");
   await otp.press("Backspace");
   await expect(otp).toHaveValue("01234");

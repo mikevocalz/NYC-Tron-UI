@@ -3,13 +3,14 @@
 // data-status="rendered" or "failed", so one throwing component cannot hide
 // the others. Values are app-owned and live in one zustand store.
 import { Component, type ReactNode } from "react";
-import { AppRegistry, ScrollView, Text, View } from "react-native";
+import { AppRegistry, Pressable, ScrollView, Text, View } from "react-native";
 import { create } from "zustand";
-import { Card as RootCard, NavigationShell as RootShell } from "@nyc-tron/ui";
+import { Card as RootCard, NavigationShell as RootShell, RailLayout as RootRailLayout } from "@nyc-tron/ui";
 import { Card } from "@nyc-tron/ui/components/Card";
 import { FieldGroup, FieldSection } from "@nyc-tron/ui/components/FieldGroup";
-import { NavigationRail, NavigationShell } from "@nyc-tron/ui/components/NavigationRail";
+import { NavigationRail, NavigationShell, RailLayout } from "@nyc-tron/ui/components/NavigationRail";
 import { TreeGrid } from "@nyc-tron/ui/components/data/TreeGrid";
+import { Scheduler } from "@nyc-tron/ui/components/data/Scheduler";
 import { ProgressBar } from "@nyc-tron/ui/components/feedback/ProgressBar";
 import { Spinner } from "@nyc-tron/ui/components/feedback/Spinner";
 import { Toast, ToastProvider, ToastViewport, useToast } from "@nyc-tron/ui/components/feedback/Toast";
@@ -35,17 +36,20 @@ import { Portal, PortalHost, PortalProvider } from "@nyc-tron/ui/components/over
 import { Sheet } from "@nyc-tron/ui/components/overlays/Sheet";
 import { AssetBrowser } from "@nyc-tron/ui/components/shell/AssetBrowser";
 import { FindReplaceContent } from "@nyc-tron/ui/components/shell/FindReplaceContent";
+import { FocusScope, createFocusScope, useFocusItem } from "@nyc-tron/ui/components/shell/FocusScope";
 import { FindReplacePopover } from "@nyc-tron/ui/components/shell/FindReplacePopover";
 import { HistoryPanel } from "@nyc-tron/ui/components/shell/HistoryPanel";
 import { InspectorSearch } from "@nyc-tron/ui/components/shell/InspectorSearch";
 import { MenuButton } from "@nyc-tron/ui/components/shell/MenuButton";
+import { NumericScrubField } from "@nyc-tron/ui/components/shell/NumericScrubField";
 import { ToastAndProgress } from "@nyc-tron/ui/components/shell/ToastAndProgress";
 import { InspectorPanelContext, InspectorSectionContext } from "@nyc-tron/ui/components/shell/inspector-context";
 import { TronThemeProvider } from "@nyc-tron/ui/components/theme/TronThemeProvider";
 import { Button } from "@nyc-tron/ui/components/Button";
 import { NativeDropdown as RootNativeDropdown } from "@nyc-tron/expo-controls";
 import { NativeDropdown } from "@nyc-tron/expo-controls/NativeDropdown";
-import { ContextMenu } from "@nyc-tron/expo-controls/ContextMenu";
+import { ContextMenu, NativeContextMenu as AliasNativeContextMenu } from "@nyc-tron/expo-controls/ContextMenu";
+import { NativeContextMenu } from "@nyc-tron/expo-controls/NativeContextMenu";
 import { FindReplacePopover as ExpoFindReplacePopover } from "@nyc-tron/expo-controls/FindReplacePopover";
 import { NativeActionMenu } from "@nyc-tron/expo-controls/NativeActionMenu";
 import { NativePopover } from "@nyc-tron/expo-controls/NativePopover";
@@ -84,6 +88,31 @@ const series = [{ id: "a", label: "Visits", points: [{ x: 1, y: 3 }, { x: 2, y: 
 // Charts take resolved colors; derive them from the active app theme.
 const chartColors = chartColorsFromTheme((new URLSearchParams(location.search).get("theme") === "dark" ? tronDarkTheme : tronLightTheme).colors);
 const fold = [{ kind: "division" as const, x: 400, y: 0, width: 0, height: 600, margins: { top: 0, left: 0, bottom: 0, right: 0 }, active: true }];
+const schedulerDay = {
+  dayStart: new Date("2026-12-23T12:00:00Z"),
+  timeZone: "UTC",
+  startHour: 9,
+  endHour: 17,
+  resources: [{ id: "studio", label: "Studio" }],
+  events: [{
+    id: "session",
+    resourceId: "studio",
+    title: "Design review",
+    start: new Date("2026-12-23T14:00:00Z"),
+    end: new Date("2026-12-23T15:00:00Z"),
+  }],
+};
+
+// One scope for the catalog's FocusScope entry; arrow keys move between its
+// two items and Enter activates the focused one.
+const focusScope = createFocusScope({ onBack: () => log("scope back") });
+function ScopeItem({ id, label }: { id: string; label: string }) {
+  const { ringClassName, ref } = useFocusItem({ id, onActivate: () => log(`scope ${id}`) });
+  return <Pressable ref={ref as never} accessibilityRole="button" onPress={() => log(`scope ${id}`)}
+    {...{ className: `rounded-control border border-border px-3 py-2 ${ringClassName}` }}>
+    <Text {...{ className: "text-text" }}>{label}</Text>
+  </Pressable>;
+}
 
 // `?only=<id>` renders a single entry, for isolating a failure.
 const ONLY = new URLSearchParams(location.search).get("only");
@@ -115,6 +144,15 @@ function Catalog() {
     <ToastProvider viewport={false}>
 
     <Entry id="Card"><Card><Text {...{ className: "text-text" }}>Card body</Text></Card><RootCard><Text {...{ className: "text-text" }}>Root Card body</Text></RootCard></Entry>
+    {/* RailLayout is the new name of NavigationShell; both names render the same component. */}
+    <Entry id="RailLayout">
+      {[RailLayout, RootRailLayout].map((Layout, index) => <View key={index} style={{ height: 160 }}>
+        <Layout edge="right" rail={<NavigationRail edge="right" label={index ? "Root layout sections" : "Layout sections"}
+          items={[{ id: "library", label: index ? "Root layout library" : "Layout library" }, { id: "editor", label: index ? "Root layout editor" : "Layout editor" }]}
+          selectedId={s.rail} onSelectionChange={rail => set({ rail })}/>}>
+          <Text {...{ className: "text-text" }}>{`Layout section: ${s.rail}`}</Text>
+        </Layout></View>)}
+    </Entry>
     <Entry id="NavigationShell">
       {[NavigationShell, RootShell].map((Shell, index) => <View key={index} style={{ height: 160 }}>
         <Shell edge="left" rail={<NavigationRail edge="left" label={index ? "Root sections" : "Sections"}
@@ -126,6 +164,10 @@ function Catalog() {
     <Entry id="FieldGroup"><FieldGroup title="Account"><FieldSection title="Profile"><Text {...{ className: "text-text" }}>Name and avatar</Text></FieldSection></FieldGroup></Entry>
     <Entry id="TreeGrid"><View style={{ height: 160 }}><TreeGrid label="Files" columns={[{ id: "size", title: "Size" }]}
       nodes={[{ id: "src", label: "src", values: { size: "4 files" }, children: [{ id: "a", label: "app.tsx", values: { size: "2 KB" } }] }]}/></View></Entry>
+    <Entry id="FocusScope"><FocusScope scope={focusScope} style={{ flexDirection: "row", gap: 8 }}>
+      <ScopeItem id="first" label="First stop"/><ScopeItem id="second" label="Second stop"/>
+    </FocusScope></Entry>
+    <Entry id="Scheduler"><View style={{ height: 280 }}><Scheduler day={schedulerDay} now={new Date("2026-12-23T14:30:00Z")} view="day"/></View></Entry>
     <Entry id="ProgressBar"><ProgressBar label="Upload" value={40} showValue/><ProgressBar label="Syncing" indeterminate/></Entry>
     <Entry id="Spinner"><Spinner label="Loading orders"/></Entry>
     <Entry id="Toast"><Toast title="Draft saved" description="Saved to this device." onDismiss={() => log("toast dismissed")}/>
@@ -180,6 +222,8 @@ function Catalog() {
     <Entry id="HistoryPanel"><HistoryPanel documentId="doc" revision="1" cursor={s.cursor} onJump={jump => set({ cursor: typeof jump === "number" ? jump : (jump as { cursor: number }).cursor })}
       entries={[{ id: "h1", label: "Typed title" }, { id: "h2", label: "Bolded heading" }]}/></Entry>
     <Entry id="InspectorSearch"><InspectorSearch query={s.query} onQueryChange={query => set({ query })}/></Entry>
+    {/* NumericScrubField is the older name of PrecisionScrubber. */}
+    <Entry id="NumericScrubField"><NumericScrubField label="Layer opacity" value={40} min={0} max={100} step={1} unit="%" onCommit={value => log(`scrub ${value}`)}/></Entry>
     <Entry id="MenuButton"><MenuButton label="More actions" items={[{ id: "dup", label: "Duplicate" }, { id: "del", label: "Delete", danger: true }]}
       onSelect={item => log(`menu ${typeof item === "string" ? item : item.id}`)}><Text {...{ className: "text-text" }}>More</Text></MenuButton></Entry>
     <Entry id="ToastAndProgress"><ToastAndProgress scope="catalog" onDismissToast={noop} onJobAction={(id, action) => log(`job ${id} ${action}`)}
@@ -196,6 +240,10 @@ function Catalog() {
     </Entry>
     <Entry id="ContextMenu"><ContextMenu accessibilityLabel="Photo actions" actions={[{ id: "share", title: "Share" }]} onAction={id => log(`context ${id}`)}>
       <Text {...{ className: "text-text" }}>Right-click this photo</Text></ContextMenu></Entry>
+    {/* NativeContextMenu is the new name of the expo-controls ContextMenu. */}
+    <Entry id="NativeContextMenu">{[NativeContextMenu, AliasNativeContextMenu].map((Menu, index) =>
+      <Menu key={index} accessibilityLabel={index ? "Clip actions" : "Layer actions"} actions={[{ id: "copy", title: "Copy" }]} onAction={id => log(`native context ${id}`)}>
+        <Text {...{ className: "text-text" }}>{index ? "Right-click this clip" : "Right-click this layer"}</Text></Menu>)}</Entry>
     <Entry id="ExpoFindReplacePopover"><ExpoFindReplacePopover open={s.expoFindOpen} onOpenChange={expoFindOpen => set({ expoFindOpen })} trigger={<Text {...{ className: "text-text" }}>Find in note</Text>}
       document={{ id: "doc", revision: "1" }} onFind={() => ({ token: "t", total: 0, matches: [] })} onNavigate={noop} onReplace={noop}/></Entry>
     <Entry id="NativeActionMenu"><NativeActionMenu accessibilityLabel="Row actions" actions={[{ id: "archive", title: "Archive" }]} onAction={id => log(`action ${id}`)}

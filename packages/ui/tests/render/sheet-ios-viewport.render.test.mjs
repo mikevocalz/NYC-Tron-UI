@@ -24,6 +24,8 @@ test("iOS bounds scrollable content to the presented sheet across resizes and re
       presentationDetents:v=>v,presentationDragIndicator:v=>v,
     },
     "./sheet-model.ts":model,
+    // No TronThemeProvider: the theme target is the 44pt default.
+    "../theme/theme-context.ts":{useTargetSize:()=>44},
     "./Sheet.shared.tsx":{
       SheetSurface:"SheetSurface",
       useSheet:props=>({visible:true,snaps:props.snapPoints,index:0,commands:{}}),

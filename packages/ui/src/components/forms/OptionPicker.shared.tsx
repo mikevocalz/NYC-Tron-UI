@@ -21,7 +21,11 @@ export interface OptionPickerProps {
   value?: string;
   onValueChange: (value: string) => void;
   layout?: "list" | "cards";
+  /** Help text under the choices. */
+  description?: string;
+  /** @deprecated Use `description`, the name Field, TextField and Select share. */
   hint?: string;
+  /** What is wrong and how to fix it. Shown instead of the description and announced. */
   error?: string;
   disabled?: boolean;
   className?: string;
@@ -35,8 +39,10 @@ interface RadioComponents {
 /** The host-specific radio owns focus, checked state and native control semantics. */
 export function createOptionPicker({ Group, Item }: RadioComponents) {
   return function OptionPicker({
-    label, options, value, onValueChange, layout = "list", hint, error, disabled = false, className,
+    label, options, value, onValueChange, layout = "list", description, hint: hintProp, error, disabled = false, className,
   }: OptionPickerProps) {
+    // The canonical name wins over the deprecated one.
+    const hint = description ?? hintProp;
     const id = useId();
     const { fontScale } = useWindowDimensions();
     const cards = layout === "cards";

@@ -126,7 +126,7 @@ for(const appearance of ["light","dark","forced"])test(`sheet heading and contro
       const [r,g,b]=css.match(/[\d.]+/g).slice(0,3).map(n=>channel(Number(n)/255));
       return 0.2126*r+0.7152*g+0.0722*b;
     };
-    const fg=luminance(getComputedStyle(root.querySelector('[role="heading"]')).color);
+    const fg=luminance(getComputedStyle(root.querySelector('h1,h2,h3,h4,h5,h6,[role="heading"]')).color);
     const bg=luminance(getComputedStyle(root).backgroundColor);
     return (Math.max(fg,bg)+.05)/(Math.min(fg,bg)+.05);
   });

@@ -17,6 +17,8 @@ export interface ToastProps extends Omit<ViewProps,"children"|"role"> {
   description?:string;
   /** One action, drawn as a secondary button under the copy. */
   action?:ToastAction;
+  /** Drawn after the action button. `ToastViewport` passes the seconds left on a timed action toast. */
+  countdown?:ReactNode;
   /** Shows a 44pt close control. */
   onDismiss?:()=>void;
   /** Screen-reader name of the close control. @default `Dismiss ${title}` */

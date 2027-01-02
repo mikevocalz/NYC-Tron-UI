@@ -53,7 +53,7 @@ test("pointer cannot invoke disabled actions or descendants and enabled selectio
 test("outside close button dismisses without invoking an action",async({page})=>{
   const trigger=page.getByRole("button",{name:"Document actions",exact:true});
   await trigger.click();
-  await page.getByRole("button",{name:"Close menu",exact:true}).click({position:{x:1,y:1}});
+  await page.getByRole("button",{name:"Dismiss menu",exact:true}).click({position:{x:1,y:1}});
   await expect(page.getByRole("menu")).toHaveCount(0);
   await expect(page.getByTestId("selection")).toHaveText("none");
 });
@@ -77,8 +77,28 @@ test("Tab and Shift+Tab stay inside the open action menu and Escape returns focu
 test("selecting a menu item with the keyboard returns focus to the trigger",async({page})=>{
   const trigger=page.getByRole("button",{name:"Document actions",exact:true});
   await trigger.focus();await page.keyboard.press("Enter");
+  // Choose only once the menu is open with Edit focused, as a user would see it.
+  const edit=page.getByRole("menuitem",{name:"Edit",exact:true});
+  await expect(page.getByRole("menu")).toBeVisible();
+  await expect(edit).toBeFocused();
   await page.keyboard.press("Enter");
   await expect(page.getByTestId("selection")).toHaveText("edit");
+  await expect(page.getByRole("menu")).toHaveCount(0);
+  await expect(trigger).toBeFocused();
+});
+
+test("an Enter typed straight after the opening Enter chooses the first item",async({page})=>{
+  // Regression guard for the trigger measurement gap: queue both key presses
+  // in one CDP burst so the second keydown is dispatched before any timer the
+  // page sets. The menu must mount and take focus in the task that opened it.
+  const trigger=page.getByRole("button",{name:"Document actions",exact:true});
+  await trigger.focus();
+  const cdp=await page.context().newCDPSession(page);
+  const key=type=>cdp.send("Input.dispatchKeyEvent",
+    {type,key:"Enter",code:"Enter",windowsVirtualKeyCode:13,...(type==="keyDown"?{text:"\r"}:null)});
+  await Promise.all([key("keyDown"),key("keyUp"),key("keyDown"),key("keyUp")]);
+  await expect(page.getByTestId("selection")).toHaveText("edit");
+  await expect(page.getByTestId("action-count")).toHaveText("1");
   await expect(trigger).toBeFocused();
 });
 

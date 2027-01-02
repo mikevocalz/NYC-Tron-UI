@@ -6,7 +6,7 @@ export * from '#nitro/AccessibleView'
 
 /**
  * A layout container that carries screen-reader semantics, which the NitroUI
- * 0.3.0 renderer's `View` does not expose: a label, a role, selection, hiding
+ * 0.7.0 renderer's `View` does not expose: a label, a role, selection, hiding
  * a covered subtree and trapping focus in a modal pane. iOS sets UIKit
  * accessibility properties; Android sets the view's content description,
  * importance and an AccessibilityNodeInfo class name and selection.

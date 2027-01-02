@@ -36,7 +36,7 @@ function useBoundField<T extends string|boolean>(kind:"string"|"boolean"){
   return {field,value,error};
 }
 
-export type BoundTextFieldProps=Omit<TextFieldProps,"value"|"defaultValue"|"onChangeText"|"onChange"|"onBlur"|"errorText">;
+export type BoundTextFieldProps=Omit<TextFieldProps,"value"|"defaultValue"|"onChangeText"|"onChange"|"onBlur"|"error"|"errorText">;
 export type BoundTextareaProps=Omit<TextareaProps,"value"|"defaultValue"|"onChangeText"|"onChange"|"onBlur">&{
   label:string;
   id?:string;
@@ -45,17 +45,17 @@ export type BoundTextareaProps=Omit<TextareaProps,"value"|"defaultValue"|"onChan
 };
 export type BoundCheckboxProps=Omit<CheckboxProps,"checked"|"onCheckedChange"|"error">;
 export type BoundSwitchProps=Omit<SwitchProps,"value"|"onValueChange">&{label:string};
-type WithoutBinding<P>=P extends unknown?Omit<P,"value"|"onValueChange"|"errorText">:never;
+type WithoutBinding<P>=P extends unknown?Omit<P,"value"|"onValueChange"|"error"|"errorText">:never;
 export type BoundSelectProps=WithoutBinding<SelectProps>;
 export type BoundSubmitButtonProps=Omit<ButtonProps,"loading"|"onPress">;
 
 function BoundTextField(props:BoundTextFieldProps){
   const {field,value,error}=useBoundField<string>("string");
-  return <TextField {...props} value={value} onChangeText={field.handleChange} onBlur={field.handleBlur} errorText={error}/>;
+  return <TextField {...props} value={value} onChangeText={field.handleChange} onBlur={field.handleBlur} error={error}/>;
 }
 function BoundSelect(props:BoundSelectProps){
   const {field,value,error}=useBoundField<string>("string");
-  return <Select {...props} value={value} onValueChange={next=>{field.handleChange(next);field.handleBlur();}} errorText={error}/>;
+  return <Select {...props} value={value} onValueChange={next=>{field.handleChange(next);field.handleBlur();}} error={error}/>;
 }
 function BoundSubmitButton({disabled=false,...props}:BoundSubmitButtonProps){
   const form=useFormContext();

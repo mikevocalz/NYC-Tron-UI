@@ -7,7 +7,7 @@ const read=path=>readFileSync(new URL(path,root),"utf8");
 
 test("RNW 0.85 native codegen includes Fabric view and strongly typed events",()=>{
  const p=JSON.parse(read("package.json"));
- assert.equal(p.devDependencies["react-native-windows"],"0.85.0");
+ assert.equal(p.devDependencies["react-native-windows"],"0.85.4");
  assert.equal(p.devDependencies["react-native"],"0.85.3");
  assert.equal(p.codegenConfig.windows.generators[0],"componentsWindows");
  const spec=read("src/TronNavigationViewNativeComponent.ts");

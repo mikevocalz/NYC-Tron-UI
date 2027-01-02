@@ -25,7 +25,7 @@ test('coverage distinguishes a new export, source edits, and explicitly excluded
   const reference = [fixtureRow('Button', 'b'.repeat(64)), fixtureRow('NewControl'), fixtureRow('Config')];
   const result = buildCoverage({ installed, reference, decisions: decisions(coveredRule, missingRule, excludedRule), tronComponents: [owner] });
   assert.equal(result.componentCount, 2);
-  assert.equal(result.inventories.installed.version, '59.0.0');
+  assert.equal(result.inventories.installed.version, '59.0.4');
   assert.equal(result.inventories.installed.sha256, inventoryDigest(reference));
   assert.deepEqual(referenceFromCoverage(result, inventoryDigest(installed), result.inventories.historical.version), installed);
   assert.equal(result.components[0].declaringSourceDelta, 'changed');
@@ -36,7 +36,7 @@ test('coverage distinguishes a new export, source edits, and explicitly excluded
   assert.equal(result.excludedValues[0].symbol, 'Config');
 
   assert.deepEqual(referenceFromCoverage(result, inventoryDigest(reference)), [reference[0], reference[2], reference[1]]);
-  result.components[1].sourceByVersion['59.0.0'].sha256 = '0'.repeat(64);
+  result.components[1].sourceByVersion['59.0.4'].sha256 = '0'.repeat(64);
   assert.throws(() => referenceFromCoverage(result, inventoryDigest(reference)), /SHA-256 mismatch/);
 });
 

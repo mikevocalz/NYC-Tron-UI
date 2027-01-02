@@ -1,17 +1,19 @@
 import { useEffect, useRef } from "react";
 import { AccessibilityInfo, Platform } from "react-native";
+import { isQtHost } from "../platform-host.ts";
 
 /**
- * Speak `text` at low priority after current speech. react-native-web has no
- * `announceForAccessibilityWithOptions`; calling it there threw inside an
- * effect and unmounted the whole screen, so fall back to the plain call.
+ * Speak `text` at low priority after current speech. react-native-web before
+ * 0.22 has no `announceForAccessibilityWithOptions`; calling it there threw
+ * inside an effect and unmounted the whole screen, so fall back to the plain
+ * call. In 0.22 both calls exist and do nothing.
  * Qt supports priority but no native announcement queue; request low priority
  * there without claiming that speech is queued behind another announcement.
  */
 export function announce(text: string): void {
   const info: Partial<typeof AccessibilityInfo> = AccessibilityInfo;
   if (typeof info.announceForAccessibilityWithOptions === "function") {
-    const qt=String(Platform.OS)==="qnx"||String(Platform.OS)==="marathon";
+    const qt=isQtHost();
     info.announceForAccessibilityWithOptions(text, qt?{priority:"low"}:{queue:true,priority:"low"});
   } else {
     info.announceForAccessibility?.(text);

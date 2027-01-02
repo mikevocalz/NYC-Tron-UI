@@ -9,7 +9,7 @@ and documented platform contracts.** No NYC-MON palette is imposed on consumers.
 
 > **Source version 2.0.0** is pending archive verification and owner approval.
 > Check [GitHub Releases](https://github.com/mikevocalz/NYC-Tron-UI/releases) for published downloads.
-> The latest v1 tag is [v1.0.0-rc.3](https://github.com/mikevocalz/NYC-Tron-UI/tree/v1.0.0-rc.3).
+> Upgrading from a v1 prerelease? Read the [migration guide](docs/MIGRATION.md).
 > The [v2 release](docs/v2/release-archives.md) requires 21 verified archives
 > and SHA256SUMS. Packages ship through GitHub Releases and remain private on npm.
 > The workspace and [native adapter tests](docs/v2/expo59-adapter-qualification.md)
@@ -17,87 +17,49 @@ and documented platform contracts.** No NYC-MON palette is imposed on consumers.
 > a separate host. Editor controls ship from Nitro Forge under
 > [D10](docs/V1_DECISIONS.md#d10-editor-controls-move-to-nitro-forge).
 
-## Start here — install only what you need
-
-Tron is a modular React Native component library, **not a required app
-framework**. Choose the release compatible with the host, then choose its
-packages and import individual component subpaths.
-
-| I want to… | Install / read |
-| --- | --- |
-| Build an ordinary app | `@nyc-tron/core` (theme and layout) + `@nyc-tron/ui` (general components) |
-| Add only a few components | Install the UI package and use component subpaths, or [copy eligible source components](#copy-components-with-shadcn) |
-| Add adaptive panes, native controls or charts | Add only the corresponding packages and required peers; see [package selector](docs/INSTALLATION.md#choose-your-packages) |
-| Use my own brand, styling library or design tokens | [Styling guide](docs/STYLING.md) |
-| Stream AI-generated UI in chat | Optional [OpenUI preview](integrations/openui/README.md) — source only, not a released package |
-| Build an editor | Use `@nitro-forge/editor-controls` in addition to needed Tron UI packages |
-
-### Quick install: published prerelease
-
-For a host compatible with the published archive’s peer requirements, use the documented v1 rc.3
-release archives (confirm the assets on the [release page](https://github.com/mikevocalz/NYC-Tron-UI/releases/tag/v1.0.0-rc.3)):
-
-```sh
-pnpm add \
-  https://github.com/mikevocalz/NYC-Tron-UI/releases/download/v1.0.0-rc.3/nyc-tron-core-1.0.0-rc.3.tgz \
-  https://github.com/mikevocalz/NYC-Tron-UI/releases/download/v1.0.0-rc.3/nyc-tron-ui-1.0.0-rc.3.tgz
-```
-
-Use the same URLs with `npm install --allow-remote=all` on npm 12. A Bun
-consumer may use `bun add` with those URLs after confirming its peer and
-native build compatibility. The repository's own qualified toolchain remains
-pnpm. Do not install these private packages by bare npm names or mix releases.
-See the [complete install guide](docs/INSTALLATION.md) for checksum verification,
-host requirements, source installs and additional packages.
-
-```tsx
-import { Button } from "@nyc-tron/ui/components/Button";
-
-export function Welcome() {
-  return <Button title="Continue" onPress={() => { /* app action */ }} />;
-}
-```
-
-The download includes the selected package's distribution files; subpath
-imports keep unrelated components and optional peers outside the reachable
-module graph. A subpath is not a separately downloaded package.
-
-### Styling is app-owned
-
-The default recipes use semantic Tailwind v4 + Uniwind classes. The host
-can provide its own colors, fonts, radii, spacing, dark mode and motion.
-Supported React Native `style` props and `unstyled` variants allow custom
-presentation. Unistyles can be evaluated through those style props or its
-third-party wrappers; **complete class-free Unistyles parity is not currently
-qualified**. Tron does not require Unistyles, and adding it does not resolve
-Tron's existing class recipes. See the [styling guide](docs/STYLING.md) for
-exact choices and limitations.
-
 ## Documentation and examples
 
-The [documentation app](website/README.md) builds a page for every exported
-component, with generated props, examples, accessibility notes and platform
-records. Run it locally with `npm --prefix website ci --ignore-scripts`,
-`npm --prefix website run build`, then `npm --prefix website start`. Its
-stability labels follow the owner-confirmed manifest
+[Browse the visual catalog](https://mikevocalz.github.io/NYC-Tron-UI/components/),
+[open Storybook](https://mikevocalz.github.io/NYC-Tron-UI/storybook/) or
+[try the Button playground](https://mikevocalz.github.io/NYC-Tron-UI/components/button/).
+Each page includes example code, props, accessibility notes and platform records.
+See the [documentation build guide](website/README.md) and the
+[on-device Storybook example](examples/storybook-native/README.md).
+See [test coverage](website/README.md#test-coverage) for the verification
+dashboard, browser matrix and opt-in device runs.
+Component stability labels follow the owner-confirmed manifest
 ([docs/library/README.md](docs/library/README.md#owner-confirmed-labels)).
+
+## Generative UI previews
+
+The opt-in [OpenUI adapter](integrations/openui/README.md) streams model-generated
+interfaces using Tron components. The [spatial schema and session](integrations/openui-spatial/README.md)
+share the OpenUI Lang parser with the independent [native Viro scene adapter](integrations/openui-viro/README.md).
+The app owns the model, voice, theme, tracking, asset catalog and action permissions.
+The previews are source-only and outside the 21-archive Tron 2.0 release inventory.
+The published Viro 3.6.0 host is a separate RN 0.88 / Expo 58 lane.
+
+## Scheduling suite
+
+The first-class calendar and scheduler architecture, responsive layout contract, interaction model, Moyo Learn reference analysis, and migration gates are documented in [Scheduling suite](docs/v2/scheduling-suite.md). The controlled interactive scheduler is available at `@nyc-tron/ui/components/data/Scheduler`; Moyo retains its app-owned Zustand store, booking and permission rules.
 
 ## For AI agents
 
 Coding agents should start at [llms.txt](llms.txt), a short index in the
 [llms.txt](https://llmstxt.org/) format that links one text file per component
 group under [llms/](llms/). [llms-full.txt](llms-full.txt) holds every component
-and guide in one file. [registry/components.json](registry/components.json) is
-the machine-readable index (schema: [registry/schema.json](registry/schema.json)):
+and guide in one file. [agent-index/components.json](agent-index/components.json) is
+the machine-readable component index (schema: [agent-index/schema.json](agent-index/schema.json)):
 one item per public component export with its import statement, props summary,
 minimal example, accessibility notes, proposed stability and recorded platform
-status. The registry indexes package imports; it is not a copy-in source
-registry. The agent rules are in
+status. The index lists package imports; it is not the shadcn copy-in
+registry under `r/`. The agent rules are in
 [skills/nyc-tron-ui/SKILL.md](skills/nyc-tron-ui/SKILL.md).
 
-All of these files are generated from `docs/library/components.json` and the
-documentation catalog. After an inventory change, install the docs tooling and
-regenerate them:
+All of these files are generated from `docs/library/components.json`, the
+documentation catalog and the Markdown guides listed in
+[website/guides.mjs](website/guides.mjs). After an inventory or guide change,
+install the docs tooling and regenerate them:
 
 ```sh
 npm --prefix website ci --ignore-scripts
@@ -111,7 +73,7 @@ stale.
 
 The [source registry](r/registry.json) lets an app own a copy of a component.
 For updates through versioned packages, use the release archives instead.
-The [package index](registry/components.json) remains the reference for public
+The [package index](agent-index/components.json) remains the reference for public
 imports and platform evidence.
 
 In a React Native app with TypeScript, Uniwind and the semantic theme configured,
@@ -140,33 +102,6 @@ After a source change, run `node tooling/registry/build-registry.mjs` and
 exports, signatures and existing docs. It writes only the copy registry and
 its staging files.
 
-## Generative UI integration preview
-
-The optional [`@nyc-tron/openui` adapter](integrations/openui/README.md)
-uses upstream OpenUI Lang and React Lang 1.3.1, **not the stock OpenUI visual
-kit or a fork of its engine**. It maps the stream to Tron's own Card,
-StatCard, Badge and Button, plus React Native text and layout. The existing
-application theme, transport, model, state, permissions and navigation
-remain authoritative.
-
-```text
-Application AI endpoint -> OpenUI Lang deltas -> @nyc-tron/openui
-                                                -> Tron component registry
-                                                -> app theme / platform view
-```
-
-The preview has three independent entry points: `/schema` for the backend,
-`/StreamingResponse` for chat messages and `/library` for the client registry.
-The host owns the allowlist and must authorize any action. No AI renderer is
-added to core or UI package dependencies.
-
-**Availability:** preview PR #131, source-built alongside v2 core/UI,
-not a published tarball. Its peer range requires UI 2.x (not v1 rc.3).
-It remains outside the 21-archive v2 release inventory. See the
-[build and install walkthrough](integrations/openui/README.md) and
-[demo](integrations/openui/DEMO.md). Charts, tables, forms, maps and XR
-are future registry entries, not claimed preview capabilities.
-
 ## Use only the parts you need
 
 For the Expo Exact-inspired presentation direction, read
@@ -185,10 +120,9 @@ import { PrecisionScrubber } from "@nyc-tron/ui/components/shell/PrecisionScrubb
 Editor controls such as `WaveformLane` and `NativeSeekBar` moved to
 `@nitro-forge/editor-controls` in [Nitro Forge](https://github.com/mikevocalz/nitro-forge).
 Replace `@nyc-tron/ui/components/forge/<path>` with
-`@nitro-forge/editor-controls/<path>`; [MIGRATION.md](docs/MIGRATION.md#editor-controls-moved-to-nitro-forge-d10)
-lists the three paths that stayed in Tron under `components/shell`. Both
-changes shipped in v1.0.0-rc.3. rc.2 still has the old
-`components/forge/*` paths and not the `components/shell/precision*` ones.
+`@nitro-forge/editor-controls/<path>`. The
+[migration guide](docs/MIGRATION.md#editor-controls-moved-to-nitro-forge-d10)
+lists the three paths that stayed in Tron under `components/shell`.
 
 Pure layout policies are independently importable:
 
@@ -251,9 +185,8 @@ native accessibility, focus/hit geometry, and the OS's essential behaviors.
 The default recipes need the semantic variables listed in
 [Theme tokens](docs/THEME_TOKENS.md), defined for light and dark.
 
-See the [styling choices and Unistyles limitations](docs/STYLING.md),
-[Architecture](docs/ARCHITECTURE.md), [Component ownership](docs/COMPONENT_OWNERSHIP.md),
-[Source provenance](THIRD_PARTY_NOTICES.md), [Readiness](docs/ROSTER.md).
+See [Architecture](docs/ARCHITECTURE.md), [Component inventory](docs/library/README.md),
+[Source provenance](THIRD_PARTY_NOTICES.md), [v1 readiness record](docs/ROSTER.md).
 
 ## Responsive data and spreadsheet views
 
@@ -300,17 +233,18 @@ https://github.com/mikevocalz/NYC-Tron-UI/releases/download/v<version>/nyc-tron-
 ```
 
 `<name>` is the package name without the `@nyc-tron/` scope, for example
-`nyc-tron-reserved-regions-1.0.0.tgz` and
-`nyc-tron-windows-fluent-fabric-1.0.0.tgz`.
+`nyc-tron-reserved-regions-2.0.0.tgz` and
+`nyc-tron-windows-fluent-fabric-2.0.0.tgz`. The
+[release archive inventory](docs/v2/release-archives.md) lists all 21 archives.
 
-For the documented published prerelease v1.0.0-rc.3 (confirm the assets on its release page):
+For 2.0.0 (the URLs work once the v2.0.0 release is published):
 
 ```json
 {
   "dependencies": {
-    "@nyc-tron/core": "https://github.com/mikevocalz/NYC-Tron-UI/releases/download/v1.0.0-rc.3/nyc-tron-core-1.0.0-rc.3.tgz",
-    "@nyc-tron/ui": "https://github.com/mikevocalz/NYC-Tron-UI/releases/download/v1.0.0-rc.3/nyc-tron-ui-1.0.0-rc.3.tgz",
-    "@nyc-tron/panes": "https://github.com/mikevocalz/NYC-Tron-UI/releases/download/v1.0.0-rc.3/nyc-tron-panes-1.0.0-rc.3.tgz"
+    "@nyc-tron/core": "https://github.com/mikevocalz/NYC-Tron-UI/releases/download/v2.0.0/nyc-tron-core-2.0.0.tgz",
+    "@nyc-tron/ui": "https://github.com/mikevocalz/NYC-Tron-UI/releases/download/v2.0.0/nyc-tron-ui-2.0.0.tgz",
+    "@nyc-tron/panes": "https://github.com/mikevocalz/NYC-Tron-UI/releases/download/v2.0.0/nyc-tron-panes-2.0.0.tgz"
   }
 }
 ```
@@ -335,7 +269,7 @@ To check the tarballs before pinning them, download them with the release's
 `SHA256SUMS` and verify:
 
 ```sh
-gh release download v1.0.0-rc.3 --repo mikevocalz/NYC-Tron-UI \
+gh release download v2.0.0 --repo mikevocalz/NYC-Tron-UI \
   -p SHA256SUMS -p 'nyc-tron-core-*.tgz' -p 'nyc-tron-ui-*.tgz'
 shasum -a 256 -c SHA256SUMS --ignore-missing
 ```
@@ -344,19 +278,20 @@ shasum -a 256 -c SHA256SUMS --ignore-missing
 tarball's integrity hash in the lockfile on first install, so later installs
 fail if a release asset changes.
 
-Upgrading from `v0.1.0-alpha.4`: see [Migration](docs/MIGRATION.md).
+Upgrading from v1.0.0-rc.3 or `v0.1.0-alpha.4`: see [Migration](docs/MIGRATION.md).
 
 App icons and launcher names: [App identity](docs/APP_IDENTITY.md) covers the
 icon tool and the launcher label check you can run on your own app config.
 
 ### Add NYC-Tron UI to an Expo app
 
-Both paths use one command with the release tarball URLs. This example uses the documented rc.3 prerelease:
+Both paths use one command with the release tarball URLs. `<v>` is the
+release version without the leading `v`:
 
 ```sh
 npm install --allow-remote=all \
-  https://github.com/mikevocalz/NYC-Tron-UI/releases/download/v1.0.0-rc.3/nyc-tron-core-1.0.0-rc.3.tgz \
-  https://github.com/mikevocalz/NYC-Tron-UI/releases/download/v1.0.0-rc.3/nyc-tron-ui-1.0.0-rc.3.tgz
+  https://github.com/mikevocalz/NYC-Tron-UI/releases/download/v<v>/nyc-tron-core-<v>.tgz \
+  https://github.com/mikevocalz/NYC-Tron-UI/releases/download/v<v>/nyc-tron-ui-<v>.tgz
 ```
 
 npm 12 refuses remote tarballs unless `--allow-remote` permits them; npm 11
@@ -434,7 +369,7 @@ and header; [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) lists them, and
 upstream license texts ship with the affected package under `licenses/` or
 `third-party/`, as listed by its manifest.
 
-`@nyc-tron/platform-services` depends on `mediabunny` 1.65.2, unmodified,
+`@nyc-tron/platform-services` depends on `mediabunny` 1.66.8, unmodified,
 which is MPL-2.0. Its license text ships at
 `packages/platform-services/third-party/mediabunny/LICENSE`, and
 THIRD_PARTY_NOTICES.md gives the source location. An app that distributes
@@ -442,16 +377,16 @@ Mediabunny code must retain its notices and source-availability statement. The o
 this satisfies MPL-2.0 for tarball distribution is a release gate in
 [v1.0.0 decisions](docs/V1_DECISIONS.md) D2.
 
-Maintainers: `pnpm pack:release` builds and packs the fourteen workspace
-packages into `release-packs/`. The release workflow retains the two additional
-Windows Fabric and AppKit archives installed by their native acceptance jobs,
-for sixteen archives total. It waits for the source, browser, installed-tarball
-consumer, iOS/Android native, desktop and reference-flow gates at the same
-candidate, refuses mismatched versions, and never replaces an existing release.
-Complete the recorded conditions in [v1.0.0 decisions](docs/V1_DECISIONS.md)
-before tagging or running the release workflow.
-The [rc.2 checklist](docs/completion/reports/RC2-RELEASE-CHECKLIST.md) records
-the preparation, remaining checks and rollback conditions for that candidate.
+Maintainers: `pnpm pack:release` builds and packs the workspace packages into
+`release-packs/`. The release workflow assembles the 21 archives listed in the
+[release archive inventory](docs/v2/release-archives.md): freshly packed
+workspace archives, the core and UI archives installed by the kitchen-sink job,
+and the Windows Fabric and AppKit archives installed by their native acceptance
+jobs. It waits for the source, browser, installed-tarball consumer, iOS/Android
+native, desktop and reference-flow gates at the same candidate, refuses
+mismatched versions, and never replaces an existing release. Complete the
+recorded conditions in [v1.0.0 decisions](docs/V1_DECISIONS.md) before tagging
+or running the release workflow.
 
 ## Development
 
@@ -470,7 +405,7 @@ reachable public declaration graph, packs the workspace packages, and checks
 the tarball contents. Intentional API changes require an explicit, reviewed
 snapshot update; the normal check never rewrites a baseline. Commands for both
 the workspace and isolated Windows snapshots are in
-[release-gate evidence](docs/completion/reports/V1-RELEASE-GATES.md#public-api-gate).
+[release-gate evidence](internal/completion/reports/V1-RELEASE-GATES.md#public-api-gate).
 
 The installed-consumer workflow also exercises real React Native Web against
 freshly installed archives. Native compile and runtime evidence is tracked

@@ -67,7 +67,7 @@ const styles = StyleSheet.create({
 Use host palette values for background, border and text contrast in the real
 app. Keep touch-target sizes, state, accessible labels and focus semantics.
 Not every component supports `unstyled` or arbitrary nested style slots; look
-up the exact props in the [component index](../registry/components.json).
+up the exact props in the [component index](../agent-index/components.json).
 If a necessary nested style is missing, extend that component's typed
 contract and test it instead of hiding the issue with an undocumented override.
 

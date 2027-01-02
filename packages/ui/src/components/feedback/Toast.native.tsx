@@ -42,7 +42,8 @@ function SnackbarViewport({placement="bottom",insets,colorScheme,label:_label,cl
       sent.current.set(toast.id,toast.revision);
       const {id,revision,action}=toast;
       void snackbars.showSnackbar({
-        message:toastAnnouncement(toast),withDismissAction:true,duration:snackbarDuration(toast.duration),
+        // The snackbar draws the action itself, so the message leaves it out.
+        message:toastAnnouncement(toast.description===undefined?{title:toast.title}:{title:toast.title,description:toast.description}),withDismissAction:true,duration:snackbarDuration(toast.duration),
         ...(action?{actionLabel:action.label}:{}),
       }).then(result=>{
         if(result==="actionPerformed")action?.onPress();

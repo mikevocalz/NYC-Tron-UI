@@ -6,7 +6,7 @@ import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { buildQtCoverage, checkReactNativeApi, createSourceAuditor, renderQtCoverage, selectRuntimeExport, validateQtRows, verifyGeneratedReport } from "../../qt-component-coverage.mjs";
-import { parseCanonicalBaseline, readLegacyProgramBaseline } from "../../../docs/completion/reports/2026-11-22-forge-program/historical-program-reader.mjs";
+import { parseCanonicalBaseline, readLegacyProgramBaseline } from "../../../internal/completion/reports/2026-11-22-forge-program/historical-program-reader.mjs";
 
 const root = fileURLToPath(new URL("../../..", import.meta.url));
 const canonical = parseCanonicalBaseline(readLegacyProgramBaseline(root));
@@ -33,7 +33,7 @@ function fixture(t) {
 }
 
 test("the dated map preserves its pinned source graph, frozen roster and unverified acceptance", () => {
-  const archive = "docs/completion/reports/2026-11-23-qt-case-study";
+  const archive = "internal/completion/reports/2026-11-23-qt-case-study";
   const record = JSON.parse(readFileSync(join(root, archive, "ARCHIVE.json"), "utf8"));
   assert.equal(record.sourceRevision,"0cdebcb7358598f296e043f8ffa5c1ee62c0545e");
   for (const [name, expected] of Object.entries(record.sha256)) assert.equal(createHash("sha256").update(readFileSync(join(root,archive,name))).digest("hex"),expected);

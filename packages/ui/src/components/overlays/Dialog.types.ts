@@ -6,6 +6,7 @@
  * native Dialog.
  */
 import type {ComponentRef,ReactNode,Ref,RefObject} from "react";
+import type {ReturnFocusTarget} from "./return-focus.ts";
 import type {View} from "react-native";
 import type {DialogDismissReason,DialogInsets,DialogSize} from "./dialog-model.ts";
 export type {DialogDismissReason,DialogInsets,DialogSize} from "./dialog-model.ts";
@@ -45,6 +46,14 @@ interface DialogOptions {
   size?:DialogSize;
   /** Web: element that takes keyboard focus on open. Defaults to the first focusable control, then the panel. iOS and Android move focus into the dialog themselves. */
   initialFocusRef?:RefObject<{focus?:()=>void}|null>;
+  /**
+   * The control that opened this overlay. When it closes, keyboard focus and
+   * the screen reader go back to it wherever the kit overlay draws off the
+   * web: QNX and Marathon, which have no DOM focus history, and the kit
+   * fallback on iOS and Android. The web restores the element focused before
+   * opening, and the system sheets and alerts restore focus themselves.
+   */
+  returnFocusRef?:ReturnFocusTarget;
   /** Called with the reason before `onOpenChange(false)` for every allowed close request. */
   onDismiss?:(reason:DialogDismissReason)=>void;
   /**

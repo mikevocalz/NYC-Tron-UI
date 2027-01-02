@@ -90,6 +90,7 @@ test("Sheet keeps independent, type-compatible platform entry points",()=>{
   const e=pkg.exports["./components/overlays/Sheet"];
   assert.deepEqual(e,{
     types:"./dist/components/overlays/Sheet.d.ts",
+    marathon:"./dist/components/overlays/Sheet.qnx.js",
     qnx:"./dist/components/overlays/Sheet.qnx.js",
     browser:"./dist/components/overlays/Sheet.js",
     "react-native":"./dist/components/overlays/Sheet.native.js",

@@ -1,0 +1,645 @@
+{
+  "method": "Instrumented local React DevTools hook records matching exported symbol identities in committed fiber trees. Aliases can share one rendered type. No keyboard, pointer or other per-component behavior is inferred.",
+  "imported": 194,
+  "mounted": 194,
+  "missing": [],
+  "all": [
+    {
+      "route": "/v2-catalog",
+      "roots": 46,
+      "imports": [
+        "@nyc-tron/expo-controls#NativeDropdown",
+        "@nyc-tron/expo-controls/ContextMenu#ContextMenu",
+        "@nyc-tron/expo-controls/FindReplacePopover#FindReplacePopover",
+        "@nyc-tron/expo-controls/NativeActionMenu#NativeActionMenu",
+        "@nyc-tron/expo-controls/NativeDropdown#NativeDropdown",
+        "@nyc-tron/expo-controls/NativePopover#NativePopover",
+        "@nyc-tron/expo-controls/NativeSliderField#NativeSliderField",
+        "@nyc-tron/expo-controls/NativeSplitButton#NativeSplitButton",
+        "@nyc-tron/expo-controls/Tooltip#Tooltip",
+        "@nyc-tron/icons/native#ForgeIcon",
+        "@nyc-tron/icons/native#ForgeIconButton",
+        "@nyc-tron/icons/native#TronIcon",
+        "@nyc-tron/icons/native#TronIconButton",
+        "@nyc-tron/icons/web#ForgeIcon",
+        "@nyc-tron/icons/web#ForgeIconButton",
+        "@nyc-tron/icons/web#TronIcon",
+        "@nyc-tron/icons/web#TronIconButton",
+        "@nyc-tron/native-charts#NativeChart",
+        "@nyc-tron/native-charts/NativeChart#NativeChart",
+        "@nyc-tron/native-controls#ArcKnob",
+        "@nyc-tron/native-controls#DisplayP3DiscLayer",
+        "@nyc-tron/native-controls#XYPad",
+        "@nyc-tron/native-controls/ArcKnob#ArcKnob",
+        "@nyc-tron/native-controls/DisplayP3DiscLayer#DisplayP3DiscLayer",
+        "@nyc-tron/native-controls/NativePointerInput#NativePointerInput",
+        "@nyc-tron/native-controls/NativeVideoPlayer#NativeVideoPlayer",
+        "@nyc-tron/native-controls/XYPad#XYPad",
+        "@nyc-tron/native-navigation/NativeNavigationRail#NativeNavigationRail",
+        "@nyc-tron/panes#AdaptivePaneHost",
+        "@nyc-tron/panes/AdaptivePaneHost#AdaptivePaneHost",
+        "@nyc-tron/panes/SafeAreaFoldableLayout#SafeAreaFoldableLayout",
+        "@nyc-tron/reserved-regions#ReservedRegionsOverride",
+        "@nyc-tron/reserved-regions/ReservedRegionsOverride#ReservedRegionsOverride",
+        "@nyc-tron/ui#Button",
+        "@nyc-tron/ui#Card",
+        "@nyc-tron/ui#NavigationRail",
+        "@nyc-tron/ui#NavigationShell",
+        "@nyc-tron/ui/components/Button#Button",
+        "@nyc-tron/ui/components/Card#Card",
+        "@nyc-tron/ui/components/FieldGroup#FieldGroup",
+        "@nyc-tron/ui/components/FieldGroup#FieldSection",
+        "@nyc-tron/ui/components/NavigationRail#NavigationRail",
+        "@nyc-tron/ui/components/NavigationRail#NavigationShell",
+        "@nyc-tron/ui/components/data/TreeGrid#TreeGrid",
+        "@nyc-tron/ui/components/feedback/ProgressBar#ProgressBar",
+        "@nyc-tron/ui/components/feedback/Spinner#Spinner",
+        "@nyc-tron/ui/components/feedback/Toast#Toast",
+        "@nyc-tron/ui/components/feedback/Toast#ToastProvider",
+        "@nyc-tron/ui/components/feedback/Toast#ToastViewport",
+        "@nyc-tron/ui/components/forms/Checkbox#Checkbox",
+        "@nyc-tron/ui/components/forms/Field#Field",
+        "@nyc-tron/ui/components/forms/Field#HelperText",
+        "@nyc-tron/ui/components/forms/Field#Label",
+        "@nyc-tron/ui/components/forms/Radio#Radio",
+        "@nyc-tron/ui/components/forms/Radio#RadioGroup",
+        "@nyc-tron/ui/components/forms/Radio#RadioGroupItem",
+        "@nyc-tron/ui/components/forms/SettingSwitch#SettingSwitch",
+        "@nyc-tron/ui/components/forms/Switch#Switch",
+        "@nyc-tron/ui/components/forms/Textarea#Textarea",
+        "@nyc-tron/ui/components/gestures/GestureHandlerDrag#GestureHandlerDrag",
+        "@nyc-tron/ui/components/gestures/PanResponderDrag#PanResponderDrag",
+        "@nyc-tron/ui/components/gestures/canvas-gesture-relations#CanvasGestureRelations",
+        "@nyc-tron/ui/components/gestures/editor-interaction-scope#EditorInteractionScope",
+        "@nyc-tron/ui/components/html#Article",
+        "@nyc-tron/ui/components/html#Aside",
+        "@nyc-tron/ui/components/html#Input",
+        "@nyc-tron/ui/components/layout/AdaptiveColumns#AdaptiveColumn",
+        "@nyc-tron/ui/components/layout/AdaptiveColumns#AdaptiveColumns",
+        "@nyc-tron/ui/components/layout/ContentFrame#ContentFrame",
+        "@nyc-tron/ui/components/navigation/CollapsibleDrawer#CollapsibleDrawer",
+        "@nyc-tron/ui/components/overlays/AlertDialog#AlertDialog",
+        "@nyc-tron/ui/components/overlays/AnchoredPopover#AnchoredPopover",
+        "@nyc-tron/ui/components/overlays/CommandPopover#CommandPopover",
+        "@nyc-tron/ui/components/overlays/Dialog#Dialog",
+        "@nyc-tron/ui/components/overlays/Portal#Portal",
+        "@nyc-tron/ui/components/overlays/Portal#PortalHost",
+        "@nyc-tron/ui/components/overlays/Portal#PortalProvider",
+        "@nyc-tron/ui/components/overlays/Sheet#Sheet",
+        "@nyc-tron/ui/components/shell/AssetBrowser#AssetBrowser",
+        "@nyc-tron/ui/components/shell/FindReplaceContent#FindReplaceContent",
+        "@nyc-tron/ui/components/shell/FindReplacePopover#FindReplacePopover",
+        "@nyc-tron/ui/components/shell/HistoryPanel#HistoryPanel",
+        "@nyc-tron/ui/components/shell/InspectorSearch#InspectorSearch",
+        "@nyc-tron/ui/components/shell/MenuButton#MenuButton",
+        "@nyc-tron/ui/components/shell/ToastAndProgress#ToastAndProgress",
+        "@nyc-tron/ui/components/shell/inspector-context#InspectorPanelContext",
+        "@nyc-tron/ui/components/shell/inspector-context#InspectorSectionContext",
+        "@nyc-tron/ui/components/theme/TronThemeProvider#TronThemeProvider"
+      ],
+      "mounted": [
+        "@nyc-tron/expo-controls#NativeDropdown",
+        "@nyc-tron/expo-controls/ContextMenu#ContextMenu",
+        "@nyc-tron/expo-controls/FindReplacePopover#FindReplacePopover",
+        "@nyc-tron/expo-controls/NativeActionMenu#NativeActionMenu",
+        "@nyc-tron/expo-controls/NativeDropdown#NativeDropdown",
+        "@nyc-tron/expo-controls/NativePopover#NativePopover",
+        "@nyc-tron/expo-controls/NativeSliderField#NativeSliderField",
+        "@nyc-tron/expo-controls/NativeSplitButton#NativeSplitButton",
+        "@nyc-tron/expo-controls/Tooltip#Tooltip",
+        "@nyc-tron/icons/native#ForgeIcon",
+        "@nyc-tron/icons/native#ForgeIconButton",
+        "@nyc-tron/icons/native#TronIcon",
+        "@nyc-tron/icons/native#TronIconButton",
+        "@nyc-tron/icons/web#ForgeIcon",
+        "@nyc-tron/icons/web#ForgeIconButton",
+        "@nyc-tron/icons/web#TronIcon",
+        "@nyc-tron/icons/web#TronIconButton",
+        "@nyc-tron/native-charts#NativeChart",
+        "@nyc-tron/native-charts/NativeChart#NativeChart",
+        "@nyc-tron/native-controls#ArcKnob",
+        "@nyc-tron/native-controls#DisplayP3DiscLayer",
+        "@nyc-tron/native-controls#XYPad",
+        "@nyc-tron/native-controls/ArcKnob#ArcKnob",
+        "@nyc-tron/native-controls/DisplayP3DiscLayer#DisplayP3DiscLayer",
+        "@nyc-tron/native-controls/NativePointerInput#NativePointerInput",
+        "@nyc-tron/native-controls/NativeVideoPlayer#NativeVideoPlayer",
+        "@nyc-tron/native-controls/XYPad#XYPad",
+        "@nyc-tron/native-navigation/NativeNavigationRail#NativeNavigationRail",
+        "@nyc-tron/panes#AdaptivePaneHost",
+        "@nyc-tron/panes/AdaptivePaneHost#AdaptivePaneHost",
+        "@nyc-tron/panes/SafeAreaFoldableLayout#SafeAreaFoldableLayout",
+        "@nyc-tron/reserved-regions#ReservedRegionsOverride",
+        "@nyc-tron/reserved-regions/ReservedRegionsOverride#ReservedRegionsOverride",
+        "@nyc-tron/ui#Button",
+        "@nyc-tron/ui#Card",
+        "@nyc-tron/ui#NavigationRail",
+        "@nyc-tron/ui#NavigationShell",
+        "@nyc-tron/ui/components/Button#Button",
+        "@nyc-tron/ui/components/Card#Card",
+        "@nyc-tron/ui/components/FieldGroup#FieldGroup",
+        "@nyc-tron/ui/components/FieldGroup#FieldSection",
+        "@nyc-tron/ui/components/NavigationRail#NavigationRail",
+        "@nyc-tron/ui/components/NavigationRail#NavigationShell",
+        "@nyc-tron/ui/components/data/TreeGrid#TreeGrid",
+        "@nyc-tron/ui/components/feedback/ProgressBar#ProgressBar",
+        "@nyc-tron/ui/components/feedback/Spinner#Spinner",
+        "@nyc-tron/ui/components/feedback/Toast#Toast",
+        "@nyc-tron/ui/components/feedback/Toast#ToastProvider",
+        "@nyc-tron/ui/components/feedback/Toast#ToastViewport",
+        "@nyc-tron/ui/components/forms/Checkbox#Checkbox",
+        "@nyc-tron/ui/components/forms/Field#Field",
+        "@nyc-tron/ui/components/forms/Field#HelperText",
+        "@nyc-tron/ui/components/forms/Field#Label",
+        "@nyc-tron/ui/components/forms/Radio#Radio",
+        "@nyc-tron/ui/components/forms/Radio#RadioGroup",
+        "@nyc-tron/ui/components/forms/Radio#RadioGroupItem",
+        "@nyc-tron/ui/components/forms/SettingSwitch#SettingSwitch",
+        "@nyc-tron/ui/components/forms/Switch#Switch",
+        "@nyc-tron/ui/components/forms/Textarea#Textarea",
+        "@nyc-tron/ui/components/gestures/GestureHandlerDrag#GestureHandlerDrag",
+        "@nyc-tron/ui/components/gestures/PanResponderDrag#PanResponderDrag",
+        "@nyc-tron/ui/components/gestures/canvas-gesture-relations#CanvasGestureRelations",
+        "@nyc-tron/ui/components/gestures/editor-interaction-scope#EditorInteractionScope",
+        "@nyc-tron/ui/components/html#Article",
+        "@nyc-tron/ui/components/html#Aside",
+        "@nyc-tron/ui/components/html#Input",
+        "@nyc-tron/ui/components/layout/AdaptiveColumns#AdaptiveColumn",
+        "@nyc-tron/ui/components/layout/AdaptiveColumns#AdaptiveColumns",
+        "@nyc-tron/ui/components/layout/ContentFrame#ContentFrame",
+        "@nyc-tron/ui/components/navigation/CollapsibleDrawer#CollapsibleDrawer",
+        "@nyc-tron/ui/components/overlays/AlertDialog#AlertDialog",
+        "@nyc-tron/ui/components/overlays/AnchoredPopover#AnchoredPopover",
+        "@nyc-tron/ui/components/overlays/CommandPopover#CommandPopover",
+        "@nyc-tron/ui/components/overlays/Dialog#Dialog",
+        "@nyc-tron/ui/components/overlays/Portal#Portal",
+        "@nyc-tron/ui/components/overlays/Portal#PortalHost",
+        "@nyc-tron/ui/components/overlays/Portal#PortalProvider",
+        "@nyc-tron/ui/components/overlays/Sheet#Sheet",
+        "@nyc-tron/ui/components/shell/AssetBrowser#AssetBrowser",
+        "@nyc-tron/ui/components/shell/FindReplaceContent#FindReplaceContent",
+        "@nyc-tron/ui/components/shell/FindReplacePopover#FindReplacePopover",
+        "@nyc-tron/ui/components/shell/HistoryPanel#HistoryPanel",
+        "@nyc-tron/ui/components/shell/InspectorSearch#InspectorSearch",
+        "@nyc-tron/ui/components/shell/MenuButton#MenuButton",
+        "@nyc-tron/ui/components/shell/ToastAndProgress#ToastAndProgress",
+        "@nyc-tron/ui/components/shell/inspector-context#InspectorPanelContext",
+        "@nyc-tron/ui/components/shell/inspector-context#InspectorSectionContext",
+        "@nyc-tron/ui/components/theme/TronThemeProvider#TronThemeProvider"
+      ],
+      "errors": []
+    },
+    {
+      "route": "/v2-starter-ports",
+      "roots": 7,
+      "imports": [
+        "@nyc-tron/ui#TextField",
+        "@nyc-tron/ui/components/LinkButton#LinkButton",
+        "@nyc-tron/ui/components/TextField#TextField",
+        "@nyc-tron/ui/components/content/Image#Image",
+        "@nyc-tron/ui/components/content/MaskedValue#MaskedValue",
+        "@nyc-tron/ui/components/content/Photo#Photo",
+        "@nyc-tron/ui/components/content/Timestamp#Timestamp",
+        "@nyc-tron/ui/components/data/Checklist#CheckRow",
+        "@nyc-tron/ui/components/data/Checklist#Checklist",
+        "@nyc-tron/ui/components/data/FilterBar#FilterBar",
+        "@nyc-tron/ui/components/data/FilterBar#FilterChip",
+        "@nyc-tron/ui/components/data/Pagination#Pagination",
+        "@nyc-tron/ui/components/data/Timeline#Timeline",
+        "@nyc-tron/ui/components/data/VirtualList#VirtualList",
+        "@nyc-tron/ui/components/feedback/CircularProgress#CircularProgress",
+        "@nyc-tron/ui/components/feedback/CopyButton#CopyButton",
+        "@nyc-tron/ui/components/feedback/NotificationPreview#NotificationPreview",
+        "@nyc-tron/ui/components/forms/CalendarMonthGrid#CalendarMonthGrid",
+        "@nyc-tron/ui/components/forms/YearGrid#YearGrid",
+        "@nyc-tron/ui/components/html#Fieldset",
+        "@nyc-tron/ui/components/html#Form",
+        "@nyc-tron/ui/components/html#FormSubmitButton",
+        "@nyc-tron/ui/components/html#Label",
+        "@nyc-tron/ui/components/html#Legend",
+        "@nyc-tron/ui/components/html#Table",
+        "@nyc-tron/ui/components/html#TableBody",
+        "@nyc-tron/ui/components/html#TableCaption",
+        "@nyc-tron/ui/components/html#TableCell",
+        "@nyc-tron/ui/components/html#TableHead",
+        "@nyc-tron/ui/components/html#TableHeaderCell",
+        "@nyc-tron/ui/components/html#TableRow",
+        "@nyc-tron/ui/components/layout/Collapsible#Collapsible"
+      ],
+      "mounted": [
+        "@nyc-tron/ui#TextField",
+        "@nyc-tron/ui/components/LinkButton#LinkButton",
+        "@nyc-tron/ui/components/TextField#TextField",
+        "@nyc-tron/ui/components/content/Image#Image",
+        "@nyc-tron/ui/components/content/MaskedValue#MaskedValue",
+        "@nyc-tron/ui/components/content/Photo#Photo",
+        "@nyc-tron/ui/components/content/Timestamp#Timestamp",
+        "@nyc-tron/ui/components/data/Checklist#CheckRow",
+        "@nyc-tron/ui/components/data/Checklist#Checklist",
+        "@nyc-tron/ui/components/data/FilterBar#FilterBar",
+        "@nyc-tron/ui/components/data/FilterBar#FilterChip",
+        "@nyc-tron/ui/components/data/Pagination#Pagination",
+        "@nyc-tron/ui/components/data/Timeline#Timeline",
+        "@nyc-tron/ui/components/data/VirtualList#VirtualList",
+        "@nyc-tron/ui/components/feedback/CircularProgress#CircularProgress",
+        "@nyc-tron/ui/components/feedback/CopyButton#CopyButton",
+        "@nyc-tron/ui/components/feedback/NotificationPreview#NotificationPreview",
+        "@nyc-tron/ui/components/forms/CalendarMonthGrid#CalendarMonthGrid",
+        "@nyc-tron/ui/components/forms/YearGrid#YearGrid",
+        "@nyc-tron/ui/components/html#Fieldset",
+        "@nyc-tron/ui/components/html#Form",
+        "@nyc-tron/ui/components/html#FormSubmitButton",
+        "@nyc-tron/ui/components/html#Label",
+        "@nyc-tron/ui/components/html#Legend",
+        "@nyc-tron/ui/components/html#Table",
+        "@nyc-tron/ui/components/html#TableBody",
+        "@nyc-tron/ui/components/html#TableCaption",
+        "@nyc-tron/ui/components/html#TableCell",
+        "@nyc-tron/ui/components/html#TableHead",
+        "@nyc-tron/ui/components/html#TableHeaderCell",
+        "@nyc-tron/ui/components/html#TableRow",
+        "@nyc-tron/ui/components/layout/Collapsible#Collapsible"
+      ],
+      "errors": []
+    },
+    {
+      "route": "/primitives",
+      "roots": 3,
+      "imports": [
+        "@nyc-tron/ui#Button",
+        "@nyc-tron/ui/components/Button#Button",
+        "@nyc-tron/ui/components/content/KeyValueList#KeyValueList",
+        "@nyc-tron/ui/components/feedback/Badge#Badge",
+        "@nyc-tron/ui/components/feedback/Banner#Banner",
+        "@nyc-tron/ui/components/feedback/EmptyState#EmptyState",
+        "@nyc-tron/ui/components/feedback/ErrorMessage#ErrorMessage",
+        "@nyc-tron/ui/components/files/DropZone#DropZone",
+        "@nyc-tron/ui/components/files/FilePicker#FilePicker",
+        "@nyc-tron/ui/components/html#Footer",
+        "@nyc-tron/ui/components/html#Header",
+        "@nyc-tron/ui/components/html#Heading",
+        "@nyc-tron/ui/components/html#Input",
+        "@nyc-tron/ui/components/html#Link",
+        "@nyc-tron/ui/components/html#Main",
+        "@nyc-tron/ui/components/html#Nav",
+        "@nyc-tron/ui/components/html#Page",
+        "@nyc-tron/ui/components/html#Paragraph",
+        "@nyc-tron/ui/components/html#Section",
+        "@nyc-tron/ui/components/html#Text",
+        "@nyc-tron/ui/components/theme/NightScope#NightScope"
+      ],
+      "mounted": [
+        "@nyc-tron/ui#Button",
+        "@nyc-tron/ui/components/Button#Button",
+        "@nyc-tron/ui/components/content/KeyValueList#KeyValueList",
+        "@nyc-tron/ui/components/feedback/Badge#Badge",
+        "@nyc-tron/ui/components/feedback/Banner#Banner",
+        "@nyc-tron/ui/components/feedback/EmptyState#EmptyState",
+        "@nyc-tron/ui/components/feedback/ErrorMessage#ErrorMessage",
+        "@nyc-tron/ui/components/files/DropZone#DropZone",
+        "@nyc-tron/ui/components/files/FilePicker#FilePicker",
+        "@nyc-tron/ui/components/html#Footer",
+        "@nyc-tron/ui/components/html#Header",
+        "@nyc-tron/ui/components/html#Heading",
+        "@nyc-tron/ui/components/html#Input",
+        "@nyc-tron/ui/components/html#Link",
+        "@nyc-tron/ui/components/html#Main",
+        "@nyc-tron/ui/components/html#Nav",
+        "@nyc-tron/ui/components/html#Page",
+        "@nyc-tron/ui/components/html#Paragraph",
+        "@nyc-tron/ui/components/html#Section",
+        "@nyc-tron/ui/components/html#Text",
+        "@nyc-tron/ui/components/theme/NightScope#NightScope"
+      ],
+      "errors": []
+    },
+    {
+      "route": "/precision-ownership",
+      "roots": 3,
+      "imports": [
+        "@nyc-tron/ui#Button",
+        "@nyc-tron/ui/components/Button#Button",
+        "@nyc-tron/ui/components/shell/InspectorPanel#InspectorPanel",
+        "@nyc-tron/ui/components/shell/InspectorSection#InspectorSection",
+        "@nyc-tron/ui/components/shell/NumericScrubField#NumericScrubField",
+        "@nyc-tron/ui/components/shell/PrecisionScrubber#PrecisionScrubber",
+        "@nyc-tron/ui/components/shell/PropertyRow#PropertyRow",
+        "@nyc-tron/ui/components/shell/RangeSlider#RangeSlider",
+        "@nyc-tron/ui/components/shell/RotaryKnob#RotaryKnob",
+        "@nyc-tron/ui/components/shell/SliderField#SliderField",
+        "@nyc-tron/ui/components/shell/UnitInput#UnitInput"
+      ],
+      "mounted": [
+        "@nyc-tron/ui#Button",
+        "@nyc-tron/ui/components/Button#Button",
+        "@nyc-tron/ui/components/shell/InspectorPanel#InspectorPanel",
+        "@nyc-tron/ui/components/shell/InspectorSection#InspectorSection",
+        "@nyc-tron/ui/components/shell/NumericScrubField#NumericScrubField",
+        "@nyc-tron/ui/components/shell/PrecisionScrubber#PrecisionScrubber",
+        "@nyc-tron/ui/components/shell/PropertyRow#PropertyRow",
+        "@nyc-tron/ui/components/shell/RangeSlider#RangeSlider",
+        "@nyc-tron/ui/components/shell/RotaryKnob#RotaryKnob",
+        "@nyc-tron/ui/components/shell/SliderField#SliderField",
+        "@nyc-tron/ui/components/shell/UnitInput#UnitInput"
+      ],
+      "errors": []
+    },
+    {
+      "route": "/forms",
+      "roots": 1,
+      "imports": [
+        "@nyc-tron/expo-controls/Select#Select",
+        "@nyc-tron/ui/components/FieldGroup#FieldGroup",
+        "@nyc-tron/ui/components/IconButton#IconButton",
+        "@nyc-tron/ui/components/List#List",
+        "@nyc-tron/ui/components/List#ListItem",
+        "@nyc-tron/ui/components/SegmentedControl#SegmentedControl",
+        "@nyc-tron/ui/components/Select#Select",
+        "@nyc-tron/ui/components/TabBar#TabBar",
+        "@nyc-tron/ui/components/Toolbar#Toolbar"
+      ],
+      "mounted": [
+        "@nyc-tron/expo-controls/Select#Select",
+        "@nyc-tron/ui/components/FieldGroup#FieldGroup",
+        "@nyc-tron/ui/components/IconButton#IconButton",
+        "@nyc-tron/ui/components/List#List",
+        "@nyc-tron/ui/components/List#ListItem",
+        "@nyc-tron/ui/components/SegmentedControl#SegmentedControl",
+        "@nyc-tron/ui/components/Select#Select",
+        "@nyc-tron/ui/components/TabBar#TabBar",
+        "@nyc-tron/ui/components/Toolbar#Toolbar"
+      ],
+      "errors": []
+    },
+    {
+      "route": "/overlay-ownership",
+      "roots": 3,
+      "imports": [
+        "@nyc-tron/ui#Button",
+        "@nyc-tron/ui/components/Button#Button",
+        "@nyc-tron/ui/components/files/FileImportExportSheet#FileImportExportSheet",
+        "@nyc-tron/ui/components/overlays/CommandPalette#CommandPalette",
+        "@nyc-tron/ui/components/shell/ContextMenu#ContextMenu",
+        "@nyc-tron/ui/components/shell/KeyboardShortcutHUD#KeyboardShortcutHUD",
+        "@nyc-tron/ui/components/shell/PresetGallery#PresetGallery",
+        "@nyc-tron/ui/components/shell/StatusBar#StatusBar"
+      ],
+      "mounted": [
+        "@nyc-tron/ui#Button",
+        "@nyc-tron/ui/components/Button#Button",
+        "@nyc-tron/ui/components/files/FileImportExportSheet#FileImportExportSheet",
+        "@nyc-tron/ui/components/overlays/CommandPalette#CommandPalette",
+        "@nyc-tron/ui/components/shell/ContextMenu#ContextMenu",
+        "@nyc-tron/ui/components/shell/KeyboardShortcutHUD#KeyboardShortcutHUD",
+        "@nyc-tron/ui/components/shell/PresetGallery#PresetGallery",
+        "@nyc-tron/ui/components/shell/StatusBar#StatusBar"
+      ],
+      "errors": []
+    },
+    {
+      "route": "/command-ownership",
+      "roots": 5,
+      "imports": [
+        "@nyc-tron/ui#Button",
+        "@nyc-tron/ui/components/Button#Button",
+        "@nyc-tron/ui/components/shell/ContextualToolbar#ContextualToolbar",
+        "@nyc-tron/ui/components/shell/DocumentTabBar#DocumentTabBar",
+        "@nyc-tron/ui/components/shell/RibbonTabs#RibbonTabs",
+        "@nyc-tron/ui/components/shell/SplitButton#SplitButton",
+        "@nyc-tron/ui/components/shell/ToolRail#ToolRail"
+      ],
+      "mounted": [
+        "@nyc-tron/ui#Button",
+        "@nyc-tron/ui/components/Button#Button",
+        "@nyc-tron/ui/components/shell/ContextualToolbar#ContextualToolbar",
+        "@nyc-tron/ui/components/shell/DocumentTabBar#DocumentTabBar",
+        "@nyc-tron/ui/components/shell/RibbonTabs#RibbonTabs",
+        "@nyc-tron/ui/components/shell/SplitButton#SplitButton",
+        "@nyc-tron/ui/components/shell/ToolRail#ToolRail"
+      ],
+      "errors": []
+    },
+    {
+      "route": "/workspace5",
+      "roots": 16,
+      "imports": [
+        "@nyc-tron/ui#Button",
+        "@nyc-tron/ui/components/Button#Button",
+        "@nyc-tron/ui/components/files/FileImportExportSheet#FileImportExportSheet",
+        "@nyc-tron/ui/components/shell/ContextualToolbar#ContextualToolbar",
+        "@nyc-tron/ui/components/shell/WorkspaceHost#WorkspaceHost",
+        "@nyc-tron/ui/components/shell/WorkspacePresetSwitcher#WorkspacePresetSwitcher"
+      ],
+      "mounted": [
+        "@nyc-tron/ui#Button",
+        "@nyc-tron/ui/components/Button#Button",
+        "@nyc-tron/ui/components/files/FileImportExportSheet#FileImportExportSheet",
+        "@nyc-tron/ui/components/shell/ContextualToolbar#ContextualToolbar",
+        "@nyc-tron/ui/components/shell/WorkspaceHost#WorkspaceHost",
+        "@nyc-tron/ui/components/shell/WorkspacePresetSwitcher#WorkspacePresetSwitcher"
+      ],
+      "errors": []
+    },
+    {
+      "route": "/shell-commands",
+      "roots": 4,
+      "imports": [
+        "@nyc-tron/ui/components/shell/ContextMenu#ContextMenu",
+        "@nyc-tron/ui/components/shell/FocusAndA11yLayer#FocusAndA11yLayer",
+        "@nyc-tron/ui/components/shell/KeyboardShortcutHUD#KeyboardShortcutHUD",
+        "@nyc-tron/ui/components/shell/PresetGallery#PresetGallery",
+        "@nyc-tron/ui/components/shell/RibbonTabs#RibbonTabs",
+        "@nyc-tron/ui/components/shell/SplitButton#SplitButton"
+      ],
+      "mounted": [
+        "@nyc-tron/ui/components/shell/ContextMenu#ContextMenu",
+        "@nyc-tron/ui/components/shell/FocusAndA11yLayer#FocusAndA11yLayer",
+        "@nyc-tron/ui/components/shell/KeyboardShortcutHUD#KeyboardShortcutHUD",
+        "@nyc-tron/ui/components/shell/PresetGallery#PresetGallery",
+        "@nyc-tron/ui/components/shell/RibbonTabs#RibbonTabs",
+        "@nyc-tron/ui/components/shell/SplitButton#SplitButton"
+      ],
+      "errors": []
+    },
+    {
+      "route": "/shell-layout",
+      "roots": 12,
+      "imports": [
+        "@nyc-tron/ui/components/shell/AdaptiveDock#AdaptiveDock",
+        "@nyc-tron/ui/components/shell/DocumentTabBar#DocumentTabBar",
+        "@nyc-tron/ui/components/shell/PaneSplitter#PaneSplitter",
+        "@nyc-tron/ui/components/shell/StatusBar#StatusBar",
+        "@nyc-tron/ui/components/shell/ToolRail#ToolRail"
+      ],
+      "mounted": [
+        "@nyc-tron/ui/components/shell/AdaptiveDock#AdaptiveDock",
+        "@nyc-tron/ui/components/shell/DocumentTabBar#DocumentTabBar",
+        "@nyc-tron/ui/components/shell/PaneSplitter#PaneSplitter",
+        "@nyc-tron/ui/components/shell/StatusBar#StatusBar",
+        "@nyc-tron/ui/components/shell/ToolRail#ToolRail"
+      ],
+      "errors": []
+    },
+    {
+      "route": "/dashboard-controls",
+      "roots": 1,
+      "imports": [
+        "@nyc-tron/expo-controls/CalendarDatePicker#CalendarDatePicker",
+        "@nyc-tron/expo-controls/CalendarDatePicker#CalendarTimePicker",
+        "@nyc-tron/ui/components/feedback/LoadingSkeleton#LoadingSkeleton",
+        "@nyc-tron/ui/components/layout/Divider#Divider"
+      ],
+      "mounted": [
+        "@nyc-tron/expo-controls/CalendarDatePicker#CalendarDatePicker",
+        "@nyc-tron/expo-controls/CalendarDatePicker#CalendarTimePicker",
+        "@nyc-tron/ui/components/feedback/LoadingSkeleton#LoadingSkeleton",
+        "@nyc-tron/ui/components/layout/Divider#Divider"
+      ],
+      "errors": []
+    },
+    {
+      "route": "/dashboard-actions-range",
+      "roots": 1,
+      "imports": [
+        "@nyc-tron/expo-controls/CalendarDateRangePicker#CalendarDateRangePicker",
+        "@nyc-tron/ui/components/data/RelationshipPicker#RelationshipPicker",
+        "@nyc-tron/ui/components/data/SortableList#SortableList",
+        "@nyc-tron/ui/components/files/UploadManager#UploadManager"
+      ],
+      "mounted": [
+        "@nyc-tron/expo-controls/CalendarDateRangePicker#CalendarDateRangePicker",
+        "@nyc-tron/ui/components/data/RelationshipPicker#RelationshipPicker",
+        "@nyc-tron/ui/components/data/SortableList#SortableList",
+        "@nyc-tron/ui/components/files/UploadManager#UploadManager"
+      ],
+      "errors": []
+    },
+    {
+      "route": "/starter-stat-lightbox",
+      "roots": 1,
+      "imports": [
+        "@nyc-tron/ui#Button",
+        "@nyc-tron/ui/components/Button#Button",
+        "@nyc-tron/ui/components/data/StatCard#StatCard",
+        "@nyc-tron/ui/components/overlays/Lightbox#Lightbox"
+      ],
+      "mounted": [
+        "@nyc-tron/ui#Button",
+        "@nyc-tron/ui/components/Button#Button",
+        "@nyc-tron/ui/components/data/StatCard#StatCard",
+        "@nyc-tron/ui/components/overlays/Lightbox#Lightbox"
+      ],
+      "errors": []
+    },
+    {
+      "route": "/dashboard-schedule",
+      "roots": 1,
+      "imports": [
+        "@nyc-tron/ui#Button",
+        "@nyc-tron/ui/components/Button#Button",
+        "@nyc-tron/ui/components/data/DaySchedule#DaySchedule"
+      ],
+      "mounted": [
+        "@nyc-tron/ui#Button",
+        "@nyc-tron/ui/components/Button#Button",
+        "@nyc-tron/ui/components/data/DaySchedule#DaySchedule"
+      ],
+      "errors": []
+    },
+    {
+      "route": "/data-table-priority",
+      "roots": 3,
+      "imports": [
+        "@nyc-tron/ui#Button",
+        "@nyc-tron/ui/components/Button#Button",
+        "@nyc-tron/ui/components/data/DataTable#DataTable"
+      ],
+      "mounted": [
+        "@nyc-tron/ui#Button",
+        "@nyc-tron/ui/components/Button#Button",
+        "@nyc-tron/ui/components/data/DataTable#DataTable"
+      ],
+      "errors": []
+    },
+    {
+      "route": "/",
+      "roots": 2,
+      "imports": [
+        "@nyc-tron/ui/components/DragGrabHandle#DragGrabHandle",
+        "@nyc-tron/ui/components/shell/NumericScrubField#NumericScrubField",
+        "@nyc-tron/ui/components/shell/PrecisionScrubber#PrecisionScrubber"
+      ],
+      "mounted": [
+        "@nyc-tron/ui/components/DragGrabHandle#DragGrabHandle",
+        "@nyc-tron/ui/components/shell/NumericScrubField#NumericScrubField",
+        "@nyc-tron/ui/components/shell/PrecisionScrubber#PrecisionScrubber"
+      ],
+      "errors": []
+    },
+    {
+      "route": "/commerce-inputs",
+      "roots": 3,
+      "imports": [
+        "@nyc-tron/ui/components/content/Avatar#Avatar",
+        "@nyc-tron/ui/components/forms/CurrencyInput#CurrencyInput",
+        "@nyc-tron/ui/components/forms/OTPInput#OTPInput"
+      ],
+      "mounted": [
+        "@nyc-tron/ui/components/content/Avatar#Avatar",
+        "@nyc-tron/ui/components/forms/CurrencyInput#CurrencyInput",
+        "@nyc-tron/ui/components/forms/OTPInput#OTPInput"
+      ],
+      "errors": []
+    },
+    {
+      "route": "/starter-components",
+      "roots": 2,
+      "imports": [
+        "@nyc-tron/ui/components/feedback/StatusDot#StatusDot",
+        "@nyc-tron/ui/components/forms/OptionPicker#OptionPicker",
+        "@nyc-tron/ui/components/layout/SceneFrame#SceneFrame"
+      ],
+      "mounted": [
+        "@nyc-tron/ui/components/feedback/StatusDot#StatusDot",
+        "@nyc-tron/ui/components/forms/OptionPicker#OptionPicker",
+        "@nyc-tron/ui/components/layout/SceneFrame#SceneFrame"
+      ],
+      "errors": []
+    },
+    {
+      "route": "/search-timezone",
+      "roots": 1,
+      "imports": [
+        "@nyc-tron/ui/components/forms/SearchBar#SearchBar",
+        "@nyc-tron/ui/components/forms/TimezonePicker#TimezonePicker"
+      ],
+      "mounted": [
+        "@nyc-tron/ui/components/forms/SearchBar#SearchBar",
+        "@nyc-tron/ui/components/forms/TimezonePicker#TimezonePicker"
+      ],
+      "errors": []
+    },
+    {
+      "route": "/spatial-lifecycle",
+      "roots": 2,
+      "imports": [
+        "@nyc-tron/spatial/SpatialEntry#SpatialEntry"
+      ],
+      "mounted": [
+        "@nyc-tron/spatial/SpatialEntry#SpatialEntry"
+      ],
+      "errors": []
+    },
+    {
+      "route": "/window-chrome",
+      "roots": 1,
+      "imports": [
+        "@nyc-tron/ui/components/window/WindowTitleBar#WindowTitleBar"
+      ],
+      "mounted": [
+        "@nyc-tron/ui/components/window/WindowTitleBar#WindowTitleBar"
+      ],
+      "errors": []
+    }
+  ]
+}

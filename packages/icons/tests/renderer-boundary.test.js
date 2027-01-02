@@ -18,7 +18,23 @@ registerHooks({
     return url.startsWith("icon-test:") ? {format:"module",source:mocks[url.slice(10)],shortCircuit:true} : nextLoad(url,context);
   }
 });
-const {ForgeIcon,ForgeIconButton}=await import("../src/ForgeIcon.js");
+const {TronIcon:ForgeIcon,TronIconButton:ForgeIconButton}=await import("../src/TronIcon.js");
+
+test("ForgeIcon names are deprecated aliases of the Tron components",async()=>{
+ const main=await import("../src/TronIcon.js");
+ const legacy=await import("../src/ForgeIcon.js");
+ assert.equal(main.ForgeIcon,main.TronIcon);
+ assert.equal(main.ForgeIconButton,main.TronIconButton);
+ assert.equal(legacy.ForgeIcon,main.TronIcon);
+ assert.equal(legacy.ForgeIconButton,main.TronIconButton);
+ const fs=await import("node:fs");
+ const dts=fs.readFileSync(new URL("../src/TronIcon.d.ts",import.meta.url),"utf8");
+ assert.match(dts,/@deprecated Use `TronIcon`\. Same component\.\s*\*\/\s*TronIcon as ForgeIcon,/);
+ assert.match(dts,/@deprecated Use `TronIconButton`\. Same component\.\s*\*\/\s*TronIconButton as ForgeIconButton,/);
+ const index=fs.readFileSync(new URL("../src/index.d.ts",import.meta.url),"utf8");
+ for(const name of ["Variant","State","Size","Options","Presentation"])
+   assert.match(index,new RegExp("@deprecated Use `TronIcon"+name+"`\\.\\s*\\*/\\s*export (type|interface) ForgeIcon"+name),name);
+});
 
 test("host Rive renderer can supply artboards beyond authored SVG subset",()=>{
  const artboard={nativeArtboard:"chart-funnel"};
@@ -109,4 +125,29 @@ test("web icons pass only ARIA attributes to the DOM, never RN-only props",()=>{
   assert.equal(labelled.props["aria-label"],"Home");
   assert.equal(labelled.props["aria-hidden"],undefined);
  }finally{globalThis.__iconTestPlatform.OS="ios";}
+});
+
+// React Native Web 0.22 writes accessibilityState.selected as aria-selected,
+// which ARIA does not allow on a button. Web gives a toggle aria-pressed and
+// an ordinary action button no pressed state; native keeps the selected trait.
+test("icon button exposes selection as aria-pressed on web and the selected trait on native",()=>{
+ const make=props=>ForgeIconButton({name:"file/save",label:"Save",onPress(){},...props});
+ globalThis.__iconTestPlatform.OS="web";
+ try{
+  const action=make({});
+  assert.deepEqual(action.props.accessibilityState,{disabled:false,busy:false});
+  assert.equal("aria-pressed" in action.props,false);
+  const toggle=make({selected:true});
+  assert.deepEqual(toggle.props.accessibilityState,{disabled:false,busy:false});
+  assert.equal(toggle.props["aria-pressed"],true);
+  assert.equal(make({selected:false}).props["aria-pressed"],false);
+ }finally{globalThis.__iconTestPlatform.OS="ios";}
+ for(const os of ["ios","android"]){
+  globalThis.__iconTestPlatform.OS=os;
+  try{
+   assert.deepEqual(make({}).props.accessibilityState,{selected:false,disabled:false,busy:false});
+   assert.deepEqual(make({selected:true}).props.accessibilityState,{selected:true,disabled:false,busy:false});
+   assert.equal(make({selected:true}).props["aria-pressed"],undefined);
+  }finally{globalThis.__iconTestPlatform.OS="ios";}
+ }
 });

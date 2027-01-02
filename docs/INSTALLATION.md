@@ -4,7 +4,7 @@
 
 | Distribution | Availability | Use it for |
 | --- | --- | --- |
-| Published release archives | GitHub Releases; latest documented v1 tag is `v1.0.0-rc.3` | Pinned repeatable consumers |
+| Published release archives | GitHub Releases; choose a compatible published version | Pinned repeatable consumers |
 | Source version 2.0.0 | Candidate; stable publication requires the exact owner approval and archive verification | Qualified preview/test hosts only |
 | Source registry | Eligible components at a pinned repository revision | App-owned component source, manual upgrades |
 | OpenUI adapter 0.1.0 | Independent preview in PR #131; no published archive | Experimental AI chat with matching v2 UI peer and actual host qualification |
@@ -50,7 +50,7 @@ In the app workspace, use the exact same-version URLs. For the documented
 rc.3 release:
 
 ```sh
-pnpm add https://github.com/mikevocalz/NYC-Tron-UI/releases/download/v1.0.0-rc.3/nyc-tron-core-1.0.0-rc.3.tgz https://github.com/mikevocalz/NYC-Tron-UI/releases/download/v1.0.0-rc.3/nyc-tron-ui-1.0.0-rc.3.tgz
+pnpm add https://github.com/mikevocalz/NYC-Tron-UI/releases/download/v2.0.0/nyc-tron-core-2.0.0.tgz https://github.com/mikevocalz/NYC-Tron-UI/releases/download/v2.0.0/nyc-tron-ui-2.0.0.tgz
 ```
 
 For npm 12, substitute `npm install --allow-remote=all`; for eligible Bun
@@ -78,7 +78,7 @@ bundler's actual output and native binary contents must be measured. Basic
 components do not import the optional charts, editors, native adapters or
 OpenUI engine. The [UI peer table](../packages/ui/README.md#peer-dependencies)
 lists which subpaths require extra dependencies. Check the
-[public component index](../registry/components.json) for exact import paths.
+[public component index](../agent-index/components.json) for exact import paths.
 
 ## Alternative: copy source with shadcn
 
@@ -111,3 +111,5 @@ Do not add it to normal apps, and do not install it against rc.3. The
 v2 core/UI pair plus the adapter, adding it to the authorized server and chat
 client, and applying the same theme. Actual build and device acceptance remain
 separate gates.
+
+For native spatial generative UI, see [OpenUI spatial](../integrations/openui-spatial/README.md) and [Viro](../integrations/openui-viro/README.md). The previews intentionally use separate runtime lanes.

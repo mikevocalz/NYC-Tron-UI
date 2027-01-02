@@ -7,7 +7,7 @@ const appRequire = createRequire(path.join(__dirname, 'package.json'));
 const config = getDefaultConfig(__dirname);
 config.watchFolders = [...new Set([...(config.watchFolders ?? []), path.resolve(__dirname, '../../packages'), path.resolve(__dirname, '../native-feel')])];
 // Workspace sources use the same runtime as the app's native build.
-const shared = ['react', 'react-native', 'expo', 'expo-modules-core', '@expo/ui', 'zustand', 'uniwind', 'react-native-safe-area-context', 'react-native-gesture-handler', 'react-native-skia'];
+const shared = ['react', 'react-native', 'expo', 'expo-modules-core', '@expo/ui', 'zustand', 'uniwind', 'react-native-safe-area-context', 'react-native-gesture-handler'];
 const resolveRequest = config.resolver.resolveRequest;
 config.resolver.resolveRequest = (context, name, platform) => {
   const root = shared.find(value => name === value || name.startsWith(value + '/'));

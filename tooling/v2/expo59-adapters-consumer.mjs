@@ -121,7 +121,7 @@ export function prepareAdapterConsumer(packs, output, digest, platform) {
     const patch = new URL('patches/nitro-v1-cocoapods.patch', fixture);
     execFileSync('git', ['apply', fileURLToPath(patch)], { cwd: output, stdio: 'inherit' });
   }
-  console.log('Six scoped packed Expo 59 adapters verified, with strict Tron peers');
+  console.log('Six packed archives verified on Expo 59 with strict Tron peers');
 }
 
 if (isMainModule(import.meta.url)) {

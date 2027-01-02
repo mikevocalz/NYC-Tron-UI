@@ -50,6 +50,7 @@ export function RelationshipPicker({
           return <View key={option.id} role="listitem" {...{ className: "gap-1 rounded-control border border-border p-2" }}>
             <Text {...{ className: "text-text" }}>{option.label}</Text>
             {option.description ? <Text {...{ className: "text-sm text-text-muted" }}>{option.description}</Text> : null}
+            {/* Native reads the selected trait; on web Button drops it and the Select/Remove label says the state. */}
             <Button title={action} variant="secondary" accessibilityState={{ selected: checked }}
               disabled={disabled || option.disabled || (!checked && maxSelections !== undefined && selected.size >= maxSelections)}
               onPress={() => {

@@ -89,7 +89,7 @@ export interface NavigationRailProps extends Omit<ViewProps,"children"> {
   itemClassName?:string;
   selectedItemClassName?:string;
   labelClassName?:string;
-  /** Inner border placement when standalone. NavigationShell owns the composed edge. */
+  /** Inner border placement when standalone. RailLayout owns the composed edge. */
   edge?:RailEdge;
   /** The same enclosing view receives style, className and testID. */
   ref?:Ref<ComponentRef<typeof View>>;
@@ -135,6 +135,20 @@ export function NavigationRail({
     if(stop>=0)refs.current[stop]?.focus();
     else if(inRail&&active instanceof HTMLElement)active.blur();
   },[web,local.focused,focusedAvailable,stop,store,host]);
+
+  // An input method owns its composing keys. React Native Web 0.22 starts a
+  // press on a composing Space or Enter over a tab, and prevents its default,
+  // before the rail's own key handler can step aside, so they stop here.
+  useLayoutEffect(()=>{
+    const root=host.current as unknown as EventTarget|null;
+    if(!web||typeof root?.addEventListener!=="function")return;
+    const composing=(event:Event)=>{
+      const key=event as KeyboardEvent;
+      if(key.isComposing||key.keyCode===229)event.stopPropagation();
+    };
+    root.addEventListener("keydown",composing,true);
+    return ()=>root.removeEventListener("keydown",composing,true);
+  },[web,host]);
 
   const rememberFocus=(id:string|null)=>store.set(current=>
     current.focused===id?current:{...current,focused:id});
@@ -210,7 +224,10 @@ export function NavigationRail({
           disabled={item.disabled}
           accessibilityRole="tab"
           {...(ios?{accessibilityRole:"button" as const}:null)}
-          accessibilityLabel={item.label}
+          // An expanded web rail names each tab from its visible label (WCAG
+          // 2.5.3 Label in Name; the icon is hidden). Native screen readers and
+          // the collapsed rail, which shows only an icon or initial, keep it.
+          accessibilityLabel={web&&!collapsed?undefined:item.label}
           accessibilityState={{selected:active,disabled:disabled[index]}}
           aria-selected={active}
           aria-disabled={item.disabled}
@@ -252,7 +269,8 @@ export function NavigationRail({
   </ScrollView>;
   return portable;
 }
-export interface NavigationShellProps extends Omit<ViewProps,"children"> {
+/** Props for {@linkcode RailLayout}. */
+export interface RailLayoutProps extends Omit<ViewProps,"children"> {
   children:ReactNode;
   rail:ReactNode;
   /** Physical placement, independent of text direction. */
@@ -265,10 +283,13 @@ export interface NavigationShellProps extends Omit<ViewProps,"children"> {
   ref?:Ref<ComponentRef<typeof View>>;
 }
 
-/** Preserves the physical edge without resetting the rail or content locale. */
-export function NavigationShell({
+/**
+ * Places a rail at a physical edge beside the content. Preserves the physical
+ * edge without resetting the rail or content locale.
+ */
+export function RailLayout({
  children,rail,edge,className,contentClassName,isRTL,style,ref,...props
-}:NavigationShellProps){
+}:RailLayoutProps){
  const [host,connect]=useHostView(ref);
  const web=Platform.OS==="web";
  const [inheritedRTL,direction]=useNavigationStore(()=>false);
@@ -300,3 +321,12 @@ export function NavigationShell({
     {edge==="left"?[railSlot,content]:[content,railSlot]}
   </View>;
 }
+
+/**
+ * @deprecated Use `RailLayout`. Same component. `NavigationShell` is also the
+ * name of the shell-kind type in `@nyc-tron/core/navigation` and of the
+ * `@nyc-tron/nitro-ui` layout, so this name is kept only for existing imports.
+ */
+export const NavigationShell:typeof RailLayout=RailLayout;
+/** @deprecated Use `RailLayoutProps`. */
+export type NavigationShellProps=RailLayoutProps;

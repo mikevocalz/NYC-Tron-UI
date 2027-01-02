@@ -41,6 +41,8 @@ name: Settings native edit and save
       text: "Save settings"
     direction: DOWN
     timeout: 20000
+    visibilityPercentage: 100
+    centerElement: true
 - tapOn: "Save settings"
 - scrollUntilVisible:
     element:

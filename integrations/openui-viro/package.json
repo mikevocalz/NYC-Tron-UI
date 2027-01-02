@@ -1,0 +1,45 @@
+{
+  "name": "@nyc-tron/openui-viro",
+  "description": "Optional native Viro scene renderer for NYC-Tron OpenUI streaming responses",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "sideEffects": false,
+  "exports": {
+    "./StreamingResponse": {
+      "types": "./dist/StreamingResponse.d.ts",
+      "default": "./dist/StreamingResponse.js"
+    },
+    "./layout": {
+      "types": "./dist/layout.d.ts",
+      "default": "./dist/layout.js"
+    }
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "peerDependencies": {
+    "@reactvision/react-viro": ">=3.6.0 <4",
+    "react": ">=19",
+    "react-native": ">=0.88.0 <0.89.0",
+    "@nyc-tron/openui-spatial": "^0.1.0"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "node --experimental-strip-types --test tests/*.test.mjs",
+    "prepack": "pnpm build"
+  },
+  "packageManager": "pnpm@12.30.1",
+  "devDependencies": {
+    "@reactvision/react-viro": "3.6.0",
+    "@types/react": "19.3.4",
+    "react": "19.3.1",
+    "react-native": "0.88.2",
+    "typescript": "6.0.3",
+    "@nyc-tron/openui-spatial": "link:../openui-spatial"
+  }
+}

@@ -1,16 +1,14 @@
 import assert from 'node:assert/strict';
-import { spawnSync } from 'node:child_process';
-import { mkdirSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
-import { join, relative, resolve } from 'node:path';
+import { mkdirSync, readFileSync, readdirSync, renameSync, writeFileSync } from 'node:fs';
+import { basename, join, relative, resolve } from 'node:path';
 import { parseArgs } from 'node:util';
-import { requireKitchenIosExecutionTarget } from '../kitchen-sink/ios-execution-target.mjs';
-import { KITCHEN_FLOW_TIMEOUT_MS, maestroEnvironment, verifyMaestroVersion } from '../kitchen-sink/maestro-version.mjs';
-import { maestroFlowArguments, printFlowFailure } from '../kitchen-sink/native-proof.mjs';
+import { kitchenAndroidTransport } from '../kitchen-sink/android-transport.mjs';
 import { closeHostedPixelLauncher } from '../kitchen-sink/native-launch.mjs';
+import { verifyMaestroVersion } from '../kitchen-sink/maestro-version.mjs';
+import { runMaestroFlow } from '../kitchen-sink/native-proof.mjs';
 import { prepareKitchenIos } from '../kitchen-sink/prepare-ios.mjs';
 import { sha256 } from '../kitchen-sink/prepare-consumer.mjs';
 import { isMainModule } from '../library-components.mjs';
-import { requirePassedFlow } from '../native/ui-evidence.mjs';
 import { ADAPTER_APP_ID, checkInstalledAdapters } from './expo59-adapters-consumer.mjs';
 
 const screenshots = ['expo59-adapter-controls.png', 'expo59-adapter-navigation.png', 'expo59-adapter-instruments.png', 'expo59-adapter-chart.png'];
@@ -23,9 +21,7 @@ const coverage = {
   '@nyc-tron/native-charts': ['NativeChart reports Swift Charts / Compose summary before and after line-to-column change; chart pixels not asserted'],
 };
 
-export function adapterFlow({ platform, device, host = process.platform, env = process.env } = {}) {
-  const hostedAndroid = platform === 'android' && host === 'linux' && device === 'emulator-5554' &&
-    env.GITHUB_ACTIONS === 'true' && env.RUNNER_ENVIRONMENT === 'github-hosted';
+export function adapterFlow({ hostedAndroid = false } = {}) {
   const flow = [`appId: ${ADAPTER_APP_ID}`, 'name: Installed Expo 59 native adapters', '---',
     '- launchApp:', '    clearState: true',
     ...(hostedAndroid ? closeHostedPixelLauncher : []),
@@ -59,38 +55,42 @@ export function adapterFlow({ platform, device, host = process.platform, env = p
   return flow.join('\n') + '\n';
 }
 
-export function proveAdapters({ consumer, manifestHash, platform, device, app, maestro, output }) {
+export function runAdapterFlow({ platform, device, maestro, output, transport, spawn }) {
+  // Keep failed attempts beside the current flow. Screenshots from an earlier
+  // attempt must never satisfy the four required captures.
+  const directory = join(output, 'session');
+  const run = runMaestroFlow({ device, platform, directory, maestro, source: adapterFlow({ hostedAndroid: platform === 'android' && Boolean(transport) }),
+    label: `expo59-adapters/${platform}`, appId: ADAPTER_APP_ID, transport, spawn });
+  const files = readdirSync(directory, { recursive: true });
+  const images = screenshots.map(name => {
+    const matched = files.filter(path => basename(path) === name);
+    assert.equal(matched.length, 1, 'Expected a current-run screenshot: ' + name);
+    const path = join(directory, matched[0]);
+    assert.equal(readFileSync(path).subarray(0, 8).toString('hex'), '89504e470d0a1a0a');
+    return path;
+  });
+  // Keep the established locations of the canonical flow, JUnit and log.
+  const canonical = [run.flow, run.junit, run.log].map(path => {
+    const target = join(output, relative(directory, path));
+    renameSync(path, target);
+    return target;
+  });
+  const artifacts = [...canonical, join(output, 'maestro-version.json'), ...images,
+    ...(run.transportRecovery ? [run.transportRecovery] : [])]
+    .map(path => ({ path: relative(output, path), sha256: sha256(readFileSync(path)) }));
+  return { verdict: run.verdict, executionTarget: run.executionTarget ?? { udid: device }, artifacts };
+}
+
+export function proveAdapters({ consumer, manifestHash, platform, device, app, maestro, output, androidAdb }) {
   assert.ok((platform === 'ios' && app && !device) || (platform === 'android' && device && !app));
+  const transport = androidAdb ? kitchenAndroidTransport({ adb: androidAdb, platform, device, appId: ADAPTER_APP_ID }) : undefined;
   consumer = resolve(consumer);
   output = resolve(output);
   const candidate = checkInstalledAdapters(consumer, manifestHash);
   mkdirSync(output);
   verifyMaestroVersion({ maestro, output });
   if (app) device = prepareKitchenIos({ app }).udid;
-  const flow = join(output, 'flow.yaml'), junit = join(output, 'report.xml'), log = join(output, 'maestro.log');
-  writeFileSync(flow, adapterFlow({ platform, device }));
-  const args = maestroFlowArguments({ device, platform, junit, directory: output, flow });
-  const result = spawnSync(maestro, args, { cwd: output, encoding: 'utf8', timeout: KITCHEN_FLOW_TIMEOUT_MS,
-    maxBuffer: 32 * 1024 * 1024, env: maestroEnvironment() });
-  writeFileSync(log, (result.stdout ?? '') + (result.stderr ?? '') + '\nExit code: ' + result.status + '\n');
-  if (result.error || result.status !== 0) {
-    process.stderr.write(readFileSync(log, 'utf8').split('\n').slice(-60).join('\n'));
-    printFlowFailure({ label: `expo59-adapters/${platform}`, junit, debug: join(output, 'debug') });
-    throw new Error(`Expo 59 adapter flow failed: ${result.error?.message ?? result.status}`);
-  }
-  const xml = readFileSync(junit, 'utf8');
-  const verdict = requirePassedFlow(xml);
-  const executionTarget = platform === 'ios' ? requireKitchenIosExecutionTarget(xml, device) : { udid: device };
-  const files = readdirSync(output, { recursive: true });
-  const images = screenshots.map(name => {
-    const matched = files.filter(path => path === name || path.endsWith('/' + name));
-    assert.equal(matched.length, 1, 'Expected a current-run screenshot: ' + name);
-    const path = join(output, matched[0]);
-    assert.equal(readFileSync(path).subarray(0, 8).toString('hex'), '89504e470d0a1a0a');
-    return path;
-  });
-  const artifacts = [flow, junit, log, join(output, 'maestro-version.json'), ...images]
-    .map(path => ({ path: relative(output, path), sha256: sha256(readFileSync(path)) }));
+  const { executionTarget, verdict, artifacts } = runAdapterFlow({ platform, device, maestro, output, transport });
   writeFileSync(join(output, 'qualification.json'), JSON.stringify({
     schemaVersion: 1, kind: 'expo59-native-adapter-qualification', status: 'passed', platform,
     executionTarget, candidate, verdict, coverage, artifacts,
@@ -101,9 +101,9 @@ export function proveAdapters({ consumer, manifestHash, platform, device, app, m
 }
 
 if (isMainModule(import.meta.url)) {
-  const keys = ['consumer', 'manifest-sha256', 'platform', 'device', 'app', 'maestro', 'output'];
+  const keys = ['consumer', 'manifest-sha256', 'platform', 'device', 'app', 'maestro', 'output', 'android-adb'];
   const { values } = parseArgs({ options: Object.fromEntries(keys.map(name => [name, { type: 'string' }])) });
-  const { consumer, 'manifest-sha256': manifestHash, platform, device, app, maestro, output } = values;
+  const { consumer, 'manifest-sha256': manifestHash, platform, device, app, maestro, output, 'android-adb': androidAdb } = values;
   if (!consumer || !manifestHash || !maestro || !output) throw new Error('Require candidate, native target, Maestro, and output');
-  proveAdapters({ consumer, manifestHash, platform, device, app, maestro, output });
+  proveAdapters({ consumer, manifestHash, platform, device, app, maestro, output, androidAdb });
 }
