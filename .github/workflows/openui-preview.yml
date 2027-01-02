@@ -41,7 +41,7 @@ jobs:
 
   spatial-preview:
     runs-on: ubuntu-latest
-    timeout-minutes: 25
+    timeout-minutes: 35
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -56,11 +56,23 @@ jobs:
           corepack pnpm --ignore-workspace build
           corepack pnpm --ignore-workspace test
           corepack pnpm --ignore-workspace pack
-      - name: Qualify published Viro 3.6 / React Native 0.88 preview
+      - uses: actions/checkout@v4
+        with:
+          repository: mikevocalz/viro
+          ref: c2e78351328676dc316911e1ab31a9292c5d50fd
+          path: .build/viro-sdk59
+          persist-credentials: false
+      - name: Build pinned SDK 59 Viro source
+        working-directory: .build/viro-sdk59
+        run: |
+          npm ci --ignore-scripts
+          npm run build
+      - name: Qualify Viro 3.6 / Expo SDK 59 / React Native 0.89 preview
         working-directory: integrations/openui-viro
         run: |
           corepack pnpm --ignore-workspace install --frozen-lockfile --ignore-scripts
           corepack pnpm --ignore-workspace peers check
+          corepack pnpm --ignore-workspace verify:sdk59
           corepack pnpm --ignore-workspace typecheck
           corepack pnpm --ignore-workspace build
           corepack pnpm --ignore-workspace test

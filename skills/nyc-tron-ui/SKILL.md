@@ -54,7 +54,7 @@ For AI chat, the separately scoped [OpenUI preview](../../integrations/openui/RE
 requires a locally built matching v2 UI peer, not a published rc.3 package.
 Use its `/schema` on the server and guarded `/StreamingResponse` on the client.
 Do not add OpenUI to regular UI dependencies, promise unsupported model widgets,
-or dispatch an action without host authorization. For Viro scenes use [OpenUI spatial](../../integrations/openui-spatial/README.md) and the [Viro adapter](../../integrations/openui-viro/README.md). Keep Viro on its qualified native lane; do not import flat Tron UI into that lane.
+or dispatch an action without host authorization. For Viro scenes use [OpenUI spatial](../../integrations/openui-spatial/README.md) and the [Viro adapter](../../integrations/openui-viro/README.md). Use the pinned Expo SDK 59 / RN 0.89 Viro fork and native scene primitives; do not mount flat React Native UI inside a Viro scene.
 
 ## Import one component per subpath
 

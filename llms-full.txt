@@ -494,7 +494,7 @@ Mount @nyc-tron/openui-viro/StreamingResponse inside an existing Viro scene. The
 
 ### Availability
 
-These independent previews are not published and not counted among the 21 Tron 2.0 release archives. Viro 3.6.0's declared native lane is RN 0.88 / Expo 58, separate from Tron 2.0's RN 0.89 / Expo 59. Do not override native peer ranges. Native render, headset performance and screen-reader acceptance require device-specific evidence.
+These independent previews are not published and not counted among the 21 Tron 2.0 release archives. The spatial renderer targets Expo SDK 59.0.7 / RN 0.89.1 / React 19.3.0 against the pinned SDK 59-compatible Viro 3.6.0 fork (not the registry Viro package). Do not override native peer ranges. Native render, headset performance and screen-reader acceptance require device-specific evidence.
 
 # @nyc-tron/ui/components (top level)
 

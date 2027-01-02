@@ -69,7 +69,7 @@ The server generates a typed vocabulary and the host streams raw language
 to the client. The guarded renderer maps the six registered contracts to
 Tron presentation and passes only permitted explicit action IDs back to the
 host. It does not own model SDKs, routes, auth or chat persistence. Keep
-app-owned themes and native renderer boundaries. Spatial streams use the renderer-independent [spatial schema and session](../integrations/openui-spatial/README.md), with [Viro](../integrations/openui-viro/README.md) on its separately compatible runtime lane. See
+app-owned themes and native renderer boundaries. Spatial streams use the renderer-independent [spatial schema and session](../integrations/openui-spatial/README.md), with [Viro](../integrations/openui-viro/README.md) on its pinned Expo SDK 59 / RN 0.89 source-build lane. See
 [OpenUI](../integrations/openui/README.md) and [styling](STYLING.md).
 
 ### Component API
